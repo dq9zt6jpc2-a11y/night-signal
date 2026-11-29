@@ -334,6 +334,7 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
     publication_verified, publication_output = publication_audit(issue_date)
     owner_heartbeats: dict[str, dict[str, Any]] = {}
     last_owner_dates = {}
+    last_owner_outcomes = {}
     for role in ("primary", "recovery"):
         record = remote_json(repository, OWNER_STATUS_BRANCH, f"cloud-owner/{role}.json")
         recorded_date = str((record or {}).get("issue_date", ""))
@@ -341,6 +342,7 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
             record, issue_date=recorded_date, role=role
         ):
             last_owner_dates[role] = recorded_date
+            last_owner_outcomes[role] = record.get("outcome", "")
         heartbeat = valid_owner_heartbeat(record, issue_date=issue_date, role=role)
         if heartbeat is not None:
             owner_heartbeats[role] = heartbeat
@@ -397,6 +399,7 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
         }
     )
     result["last_owner_issue_dates"] = last_owner_dates
+    result["last_owner_outcomes"] = last_owner_outcomes
     return result
 
 
