@@ -11,7 +11,7 @@ complete="$(jq -r '.edition_complete' "$audit")"
 if [[ "$published" == true && "$complete" == true ]]; then exit 0; fi
 mark_handled() { echo "handled=true" >> "$out"; }
 list_runs() {
-  gh run list --workflow "$1" --branch main --created ">=$issue_date" --limit 100 \
+  gh run list --workflow "$1" --branch main --created ">=${issue_date}T00:00:00+09:00" --limit 100 \
     --json databaseId,displayTitle,status,conclusion,event,headSha
 }
 publications="$(list_runs cloud-review-publish.yml)"
@@ -56,6 +56,19 @@ probe="Independent editor watchdog probe $issue_date"
 supplement="Independent editor supplement $issue_date"
 if [[ "$published" == true ]]; then
   mark_handled
+  # A completed supplement is more valuable than a new inference request.
+  # If its direct publish dispatch was lost, retry this exact review only once.
+  supplemented="$(jq -r --arg title "$supplement" '[.[] | select(.displayTitle == $title and .conclusion == "success")] | first | .databaseId // empty' <<< "$editors")"
+  if [[ "$supplemented" =~ ^[0-9]+$ ]]; then
+    recovery_title="Publish reviewed NIGHT SIGNAL $issue_date recovery independent $supplemented"
+    if jq -e --arg title "$recovery_title" 'any(.[]; .displayTitle == $title)' <<< "$publications" >/dev/null; then
+      echo "This supplement already received its bounded publication recovery."
+      exit 0
+    fi
+    gh workflow run cloud-review-publish.yml --ref main -f "issue_date=$issue_date" \
+      -f "independent_run_id=$supplemented" -f recovery_attempt=1
+    exit 0
+  fi
   [[ "$now" < "2045" ]] || { echo "No remaining supplement budget."; exit 0; }
   if jq -e --arg title "$supplement" 'any(.[]; .displayTitle == $title)' <<< "$editors" >/dev/null; then
     echo "Bounded supplement already attempted."
@@ -71,7 +84,7 @@ run_id="$(jq -r --arg probe "$probe" --arg supplement "$supplement" '[.[] | sele
 if [[ "$run_id" =~ ^[0-9]+$ ]]; then
   mark_handled
   title="Publish reviewed NIGHT SIGNAL $issue_date"
-  count="$(jq -r --arg title "$title" '[.[] | select(.displayTitle == $title)] | length' <<< "$publications")"
+  count="$(jq -r --arg title "$title" '[.[] | select(.displayTitle == $title or (.displayTitle | startswith($title + " recovery independent ")))] | length' <<< "$publications")"
   [[ "$count" -lt 2 ]] || { echo "Bounded reviewed-publication retry exhausted."; exit 0; }
   gh workflow run cloud-review-publish.yml --ref main -f "issue_date=$issue_date" \
     -f "independent_run_id=$run_id" -f recovery_attempt=1
