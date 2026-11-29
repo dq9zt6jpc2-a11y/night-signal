@@ -1485,6 +1485,26 @@ def editor_candidate_boundary(
     )
 
 
+AI_CONTROL_TOPIC = "ai_compute_semiconductor_controls"
+AI_CONTROL_TITLE_RE = re.compile(
+    r"ASML|MATCH Act|EUV|DUV|HBM|GPU|semiconductor|AI chips?|advanced computing|"
+    r"先端半導体|半導体製造装置|露光装置|半导体|光刻机", re.I
+)
+AI_CONTROL_CHANGE_RE = re.compile(
+    r"export controls?|remote access|servic(?:e|ing)|restric|licen[cs]|sanction|"
+    r"oppos|resist|ban|prohibit|impos|rule|法案|規制|許可|保守|修理|制裁|出口管制|限制",
+    re.I,
+)
+AI_CONTROL_REGION_RE = re.compile(
+    r"中国|台湾|\b(?:China|Chinese|Taiwan|PRC|Macau|Singapore|Malaysia)\b",
+    re.I,
+)
+
+
+def ai_control_material_title(title: str) -> bool:
+    return bool(AI_CONTROL_TITLE_RE.search(title) and AI_CONTROL_CHANGE_RE.search(title))
+
+
 def material_event_candidate(title: str, excerpt: str) -> bool:
     """Reject generic descriptions while preserving concrete changes and analysis."""
     title_text = reader_facing_text(title, 500)
@@ -1496,6 +1516,7 @@ def material_event_candidate(title: str, excerpt: str) -> bool:
         return False
     return bool(
         PUBLICATION_EVENT_RE.search(combined)
+        or ai_control_material_title(title_text)
         or MATERIAL_SIGNAL_RE.search(combined)
         or SPORTS_RESULT_RE.search(combined)
         or (
@@ -2210,6 +2231,7 @@ def record_title_has_material_change(
         return True
     return bool(
         REALIZED_MATERIAL_CHANGE_RE.search(title)
+        or ai_control_material_title(title)
         or MATERIAL_RESULT_TITLE_RE.search(title)
         or (re.search(r"オールスター|ALL[ -]STAR", title, re.I) and "選出" in title)
         or ACTUAL_EARNINGS_EVENT_RE.search(title)
@@ -2234,6 +2256,12 @@ def record_matches_macro_scope(
     if scope_re is None:
         return True
     material_text = editor_source_text(record, 1600)
+    if (
+        category.get("label") == "アジア経済"
+        and ai_control_material_title(title)
+        and AI_CONTROL_REGION_RE.search(f"{title} {material_text}")
+    ):
+        return True
     body_scope_re = MACRO_BODY_SCOPE_RE.get(str(category.get("label", "")))
     region_match = bool(
         scope_re.search(title)
@@ -2312,6 +2340,8 @@ def publication_evidence_record(
     title = record_public_title(record)
     excerpt = reader_facing_text(record.get("excerpt") or record.get("evidence") or "", 2400)
     category_label = str(category.get("label", ""))
+    if category_label == "OpenAI" and explicitly_historical_announcement(title, excerpt, issue_date):
+        return False
     if (
         not title
         or not excerpt
@@ -3293,6 +3323,22 @@ def discovery_queries(category: dict[str, Any], issue_date: str) -> list[dict[st
                         }
                     )
 
+    if any(t.get("id") == AI_CONTROL_TOPIC for t in category.get("watch_topics", []) if isinstance(t, dict)):
+        for locale in default_locales:
+            for name, query in (
+                ("compute", '(GPU OR "AI chips" OR "advanced computing") ("remote access" OR "export controls" OR BIS OR 中国 OR 輸出規制)'),
+                ("equipment", '(ASML OR EUV OR DUV OR "MATCH Act" OR 半導体製造装置) (China OR Chinese OR 中国 OR servicing OR 保守 OR "export controls")'),
+            ):
+                queries.append({
+                    "query_id": f"topic:{AI_CONTROL_TOPIC}:targeted-{name}:{locale.get('id', 'default')}",
+                    "purpose": "watch_topic",
+                    "watch_topic_ids": [AI_CONTROL_TOPIC],
+                    "query": f"{query} when:3d",
+                    "provider": "google_news_rss",
+                    "channel": "web",
+                    "locale": locale,
+                })
+
     axis_only_terms = list(
         dict.fromkeys(
             str(term).strip()
@@ -3878,6 +3924,35 @@ def record_explicit_event_dates(
         f"{record_public_title(record)} {lead}",
         issue_day,
     )
+
+
+def explicitly_historical_announcement(title: str, lead: str, issue_date: str) -> bool:
+    """Conservative extra check for a dated old announcement presented as new."""
+    issue_day = date.fromisoformat(issue_date)
+    event_re = re.compile(
+        r"発表|公開|発売|提供開始|要請|求めた|求める|"
+        r"\b(?:announc\w*|releas\w*|launch\w*|ask\w*|request\w*|unveil\w*)\b", re.I
+    )
+    if not event_re.search(title):
+        return False
+    # Keep reports of a concrete new development, not mere publication dates.
+    if re.search(r"訂正|修正|新たに|追加|更新|判明|今回|\b(?:correct\w*|update\w*|newly|reveal\w*)\b", title, re.I):
+        return False
+    # Only the first substantive clause is used, not dates in background.
+    first = re.split(r"[。！？\n]|(?<=[.!?])\s+(?=[A-Z])", lead.strip(), maxsplit=1)[0][:620]
+    if not event_re.search(first):
+        return False
+    event_dates = explicit_title_event_dates(first, issue_day)
+    if event_dates:
+        return all((issue_day - d).days > 7 for d in event_dates)
+    for year, month in re.findall(r"(?<!\d)(20\d{2})\s*年\s*(\d{1,2})\s*月", first):
+        if 1 <= int(month) <= 12 and (issue_day.year - int(year)) * 12 + issue_day.month - int(month) >= 2:
+            return True
+    english = re.search(
+        r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+(20\d{2})\b",
+        first, re.I,
+    )
+    return bool(english and int(english.group(1)) < issue_day.year)
 
 
 def record_is_delayed_untrusted_recap(
@@ -4966,6 +5041,10 @@ def derived_watch_topic(
         for topic_id in record.get("watch_topic_ids", [])
         if str(topic_id) in valid_topic_ids
     ]
+    # The specific strategic supply-chain event takes precedence over broad
+    # macro terms when the actual headline establishes the subject.
+    if AI_CONTROL_TOPIC in valid_topic_ids and texts and ai_control_material_title(texts[0]):
+        return AI_CONTROL_TOPIC
     if evidence_topics:
         return min(
             valid_topic_ids,
@@ -5509,6 +5588,9 @@ def normalize_result(
         rejection_checks = [
             ("invalid_summary_point", invalid_point_shape),
             ("expired_plan_claim", any(expired_plan_claim(fact, issue_date) for fact in facts)),
+            ("historical_announcement_as_new",
+             category.get("label") == "OpenAI" and change_class == "new_event"
+             and bool(facts) and explicitly_historical_announcement(title, facts[0], issue_date)),
             ("unsupported_summary_point", bool(unsupported_facts)),
             (
                 "invalid_source_fact_id",
@@ -5873,6 +5955,23 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
 
 
 def self_test() -> None:
+    assert ai_control_material_title("ASML China servicing restrictions: Dutch PM opposes MATCH Act")
+    assert ai_control_material_title("BIS issues rule addressing remote access to advanced semiconductors")
+    assert not ai_control_material_title("GPU gaming benchmark")
+    assert explicitly_historical_announcement(
+        "OpenAI asks investors to avoid rivals",
+        "OpenAI asked investors in October 2024 to avoid funding competitors.",
+        "2026-11-29",
+    )
+    assert explicitly_historical_announcement(
+        "OpenAIが新モデルを発表", "OpenAIは11月17日に新モデルを発表した。", "2026-11-29"
+    )
+    assert not explicitly_historical_announcement(
+        "OpenAIが利用枠を修正", "11月17日に発表したモデルについて11月28日に修正した。", "2026-11-29"
+    )
+    assert not explicitly_historical_announcement(
+        "OpenAIが新モデルを発表", "OpenAIは11月28日に新モデルを発表した。", "2026-11-29"
+    )
     period_facts = [{
         "text": "Trade reached 116.41 billion yuan in the first three quarters of 2026.",
     }]
