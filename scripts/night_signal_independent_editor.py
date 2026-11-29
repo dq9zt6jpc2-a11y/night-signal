@@ -331,7 +331,14 @@ Do not repeat the input or add an events envelope. For material strategic change
 (export controls, compute supply, power, AI research capability, major business
 economics), prioritize the actual new decision, action or evidence, not the
 publication date. State the current change first; older announcements are context
-only. A proposal is not an enacted rule. Prefer official sources for policy.
+only. Even when the source headline is old, title the item with the new action,
+not the earlier release. Do not repeat historical specs, results or prices except
+minimal explicitly dated context essential to the current delta. Review hiring,
+permits, deployments, tests, capacity, costs, research and adoption as leading
+signals; a new job listing alone does not establish expansion or a new project.
+Distinguish newly disclosed evidence from a newly occurred event. Seek the
+strongest alternative explanation and time horizon. A proposal is not an enacted
+rule. Prefer primary sources for policy and technical or operating changes.
 When two independent body sources support it, optionally add to an item:
 "analysis":{"inference":"日本語の因果・影響の推論","counterargument":"最も強い反証",
 "remaining_uncertainty":"次に確認すべき事実・条件","confidence":"medium",
