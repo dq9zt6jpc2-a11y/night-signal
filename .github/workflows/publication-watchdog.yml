@@ -150,7 +150,7 @@ jobs:
       - name: Reuse the same review for one deterministic recovery
         id: recovery
         continue-on-error: true
-        if: ${{ steps.initial.outputs.published != 'true' && steps.initial.outputs.recoverable == 'true' && steps.checkpoint.outputs.handled != 'true' }}
+        if: ${{ steps.initial.outputs.published != 'true' && steps.initial.outputs.recoverable == 'true' && steps.checkpoint.outcome == 'success' && steps.checkpoint.outputs.handled != 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -234,7 +234,7 @@ jobs:
             | tee "$RUNNER_TEMP/editor-recovery-operational-audit.json"
 
       - name: Start bounded independent recovery when the owner misses the deadline window
-        if: ${{ always() && steps.final.outcome == 'success' && steps.final.outputs.published != 'true' && steps.checkpoint.outputs.handled != 'true' && vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED == 'true' && vars.NIGHT_SIGNAL_EDITOR_AUTO_PUBLISH == 'true' }}
+        if: ${{ always() && steps.final.outcome == 'success' && steps.final.outputs.published != 'true' && steps.checkpoint.outcome == 'success' && steps.checkpoint.outputs.handled != 'true' && vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED == 'true' && vars.NIGHT_SIGNAL_EDITOR_AUTO_PUBLISH == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/dispatch_editor_watchdog_probe.sh "$RUNNER_TEMP/final-operational-audit.json"
