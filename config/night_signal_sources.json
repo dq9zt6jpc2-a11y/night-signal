@@ -103,6 +103,14 @@
       {"label": "YOASOBI YouTube", "url": "https://www.youtube.com/channel/UCvpredjG93ifbCP1Y77JyFA", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "アジア経済": [
+      {"label":"BIS News and Updates","url":"https://www.bis.gov/news-updates","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["ai_compute_semiconductor_controls"]},
+      {"label":"BIS Federal Register Notices","url":"https://www.bis.gov/regulations/federal-register-notices","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["ai_compute_semiconductor_controls"]},
+      {"label":"US Senate Foreign Relations Committee","url":"https://www.foreign.senate.gov/press","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["ai_compute_semiconductor_controls"]},
+      {"label":"US Government Publishing Office","url":"https://www.govinfo.gov/","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["ai_compute_semiconductor_controls"]},
+      {"label":"Netherlands Government official news","url":"https://www.government.nl/latest/news","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["ai_compute_semiconductor_controls"]},
+      {"label":"Dutch cabinet statements","url":"https://www.rijksoverheid.nl/documenten","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["ai_compute_semiconductor_controls"]},
+      {"label":"ASML news","url":"https://www.asml.com/en/news","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["ai_compute_semiconductor_controls"]},
+      {"label":"TSMC press releases","url":"https://pr.tsmc.com/english/news","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["ai_compute_semiconductor_controls"]},
       {"label": "Reserve Bank of India", "url": "https://www.rbi.org.in/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["india_macro_policy", "india_vietnam_markets_supply_chain"]},
       {"label": "India MOSPI", "url": "https://www.mospi.gov.in/", "source_role": "primary_or_official", "channel": "web", "source_class": "official_dataset", "depth_topic_ids": ["india_macro_policy"]},
       {"label": "Vietnam GSO", "url": "https://www.gso.gov.vn/en/homepage/", "source_role": "primary_or_official", "channel": "web", "source_class": "official_dataset", "depth_topic_ids": ["vietnam_macro_investment", "india_vietnam_markets_supply_chain"]},
