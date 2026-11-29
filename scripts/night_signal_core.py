@@ -2329,6 +2329,53 @@ def record_title_has_material_change(
     )
 
 
+MACRO_PERSONAL_FEATURE_RE = re.compile(
+    r"登山家|登頂|8000メートル峰|8,000メートル峰|配当生活|高配当株特集|"
+    r"投資体験|資産形成術|貯金術|節約術|ニュースな本|"
+    r"\b(?:personal investing journey|my dividend income|mountaineer|mountaineering|climber|book excerpt)\b",
+    re.I,
+)
+MACRO_PERSONAL_GUIDE_RE = re.compile(
+    r"つくり方|作り方|儲け方|稼ぎ方|買い方|おすすめ銘柄|オススメ銘柄|"
+    r"\b(?:how to (?:invest|save|make money)|stocks to buy|best dividend stocks)\b",
+    re.I,
+)
+MACRO_SUBJECT_EXTRA_RE = re.compile(
+    r"iDeCo|NISA|確定拠出年金|年金制度|社会保険料|最低賃金|関税|輸出|輸入|貿易|"
+    r"消費支出|財政|金融政策|雇用統計|政策金利|景気動向|投資収支|"
+    r"\b(?:pension reform|retirement contributions?|trade balance|exchange rates?|"
+    r"fiscal policy|monetary policy|unemployment|payrolls?|consumer prices?|wages?|"
+    r"gross domestic product|interest rates?|minimum wage|industrial production|"
+    r"stock market|foreign direct investment)\b",
+    re.I,
+)
+MACRO_POLICY_ACTOR_RE = re.compile(
+    r"日銀|日本銀行|財務省|経産省|内閣府|厚労省|中央銀行|FRB|連邦準備|"
+    r"\b(?:central bank|Federal Reserve|Bank of Japan|PBOC|RBI|Treasury|Ministry of Finance)\b",
+    re.I,
+)
+
+
+def macro_subject_relevant(category_label: str, title: str, body: str = "") -> bool:
+    """Require an economic subject, not an incidental profession or page-shell term."""
+    topic_re = MACRO_TOPIC_SCOPE_RE.get(category_label)
+    if topic_re is None:
+        return True
+    if category_label == "アジア経済" and ai_control_material_title(title) and AI_CONTROL_REGION_RE.search(f"{title} {body[:1600]}"):
+        return True
+    if MACRO_PERSONAL_FEATURE_RE.search(title) or MACRO_PERSONAL_GUIDE_RE.search(title):
+        return False
+    if ACTUAL_EARNINGS_EVENT_RE.search(title) or MATERIAL_EARNINGS_EXCEPTION_RE.search(title):
+        return True
+    if topic_re.search(title) or MACRO_SUBJECT_EXTRA_RE.search(title):
+        return True
+    return bool(
+        MACRO_POLICY_ACTOR_RE.search(title)
+        and REALIZED_MATERIAL_CHANGE_RE.search(title)
+        and (topic_re.search(body[:600]) or MACRO_SUBJECT_EXTRA_RE.search(body[:600]))
+    )
+
+
 def record_matches_macro_scope(
     category: dict[str, Any],
     title: str,
@@ -2338,7 +2385,9 @@ def record_matches_macro_scope(
     scope_re = MACRO_CATEGORY_SCOPE_RE.get(str(category.get("label", "")))
     if scope_re is None:
         return True
-    material_text = editor_source_text(record, 1600)
+    material_text = article_source_window(record)[:1600]
+    if not macro_subject_relevant(str(category.get("label", "")), title, material_text):
+        return False
     if (
         category.get("label") == "アジア経済"
         and ai_control_material_title(title)
@@ -2362,7 +2411,8 @@ def record_matches_macro_scope(
     return bool(
         region_match
         and topic_re is not None
-        and topic_re.search(f"{title} {material_text}")
+        and (topic_re.search(title) or MACRO_SUBJECT_EXTRA_RE.search(title)
+             or MACRO_POLICY_ACTOR_RE.search(title))
     )
 
 
@@ -5724,6 +5774,7 @@ def normalize_result(
         ]
         rejection_checks = [
             ("invalid_summary_point", invalid_point_shape),
+            ("macro_subject_relevance", not macro_subject_relevant(str(category.get("label", "")), title, summary)),
             ("f1_subject_or_importance", category.get("label") == "F1" and (not f1_subject_relevant(title, summary) or f1_minor_item(title, summary))),
             ("expired_plan_claim", any(expired_plan_claim(fact, issue_date) for fact in facts)),
             ("historical_announcement_as_new",
@@ -6093,6 +6144,18 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
 
 
 def self_test() -> None:
+    for label in ("日本経済", "アジア経済", "北米経済"):
+        assert not macro_subject_relevant(label, "日本人女性初、8000メートル峰14座を制覇", "看護師。賃金や消費の関連記事")
+        assert not macro_subject_relevant(label, "高配当株特集で介護士マン氏の配当生活のつくり方を紹介", "株式市場")
+        assert not macro_subject_relevant(label, "ビッグマックで計算すると1ドル＝78円なのに、なぜ160円？ | ニュースな本", "為替")
+    assert macro_subject_relevant("日本経済", "東京23区CPI2.9%上昇", "")
+    assert macro_subject_relevant("日本経済", "日経平均株価、1211円高", "")
+    assert macro_subject_relevant("日本経済", "iDeCo拠出額の上限引き上げ", "")
+    assert macro_subject_relevant("日本経済", "食料品の消費税1％案の法案審議", "")
+    assert macro_subject_relevant("日本経済", "中国からの輸入額が30兆円を突破", "")
+    assert macro_subject_relevant("北米経済", "US payrolls rise", "")
+    assert macro_subject_relevant("アジア経済", "BIS Issues Rule Addressing Remote Access to American Super Intelligence Technology", "The rule covers China.")
+    assert not record_matches_macro_scope({"label": "日本経済"}, "日本人女性初、8000メートル峰14座を制覇", {"excerpt": "日本人の登山家・看護師。関連記事：雇用、消費、株式市場。"})
     assert not category_identity_ok("F1", "ホンダ、FIA道路安全指数で初の5スター評価を獲得", "Honda FIA")
     assert not category_identity_ok("F1", "マルク・マルケス、MotoGP引退を表明", "Fernando Alonso comments on retirement")
     assert not category_identity_ok("F1", "山越陽悠、F3チーム離脱", "FIA F3")
