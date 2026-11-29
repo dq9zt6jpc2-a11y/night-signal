@@ -9,6 +9,7 @@ on:
       - 'scripts/publication_*.py'
       - 'scripts/night_signal_operational_audit.py'
       - 'scripts/recover_release_checkpoint.sh'
+      - 'scripts/test_release_checkpoint_recovery.py'
       - 'scripts/night_signal_editor_recovery_decision.py'
       - 'scripts/dispatch_editor_watchdog_probe.sh'
   pull_request:
@@ -20,6 +21,7 @@ on:
       - 'scripts/publication_*.py'
       - 'scripts/night_signal_operational_audit.py'
       - 'scripts/recover_release_checkpoint.sh'
+      - 'scripts/test_release_checkpoint_recovery.py'
 
 permissions:
   contents: read
@@ -35,3 +37,11 @@ jobs:
         run: |
           bash -n scripts/recover_release_checkpoint.sh
           python3 scripts/night_signal_operational_audit.py --self-test
+      - name: Test bounded checkpoint recovery without real dispatches
+        run: python3 scripts/test_release_checkpoint_recovery.py
+      - name: Observe currently deployed reader pages (advisory, no publication)
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        run: |
+          ISSUE_DATE="$(cat .night-signal-issue-date)"
+          python3 scripts/publication_audit.py "$ISSUE_DATE" --public-content-only --static-correction
