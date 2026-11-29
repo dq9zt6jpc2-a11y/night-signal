@@ -11,7 +11,9 @@
   "schedule_delay_contingency_minutes": 105,
   "schedule_heartbeats_jst": [
     "07:57",
+    "09:57",
     "10:57",
+    "12:37",
     "13:17",
     "13:47"
   ],
