@@ -27,9 +27,24 @@ def assess(report, now, policy, owner_slots, trial_minutes, recovery_cutoff=time
     # trigger after the Evidence collector finishes can lose the whole window.
     last_dates = report.get("last_owner_issue_dates", {})
     yesterday = (issue - timedelta(days=1)).isoformat()
-    if (report.get("stage") == "review_missing_owner_heartbeat_missing"
-            and all(last_dates.get(role) and last_dates[role] < yesterday
-                    for role in ("primary", "recovery"))):
+    # A missing/stale owner must not hold sealed Evidence until a later
+    # scheduled heartbeat. The primary has priority when it has a fresh,
+    # active heartbeat, but not after explicitly reporting evidence_missing.
+    # No unverified provider or paid route is enabled by this decision.
+    last_outcomes = report.get("last_owner_outcomes", {})
+    current_outcomes = report.get("owner_heartbeat_outcomes", {})
+    primary_unproven = (
+        last_dates.get("primary", "") < yesterday
+        or last_outcomes.get("primary") in {"evidence_missing", "recovery_exhausted"}
+    )
+    if (
+        report.get("stage") == "review_missing_owner_heartbeat_missing"
+        and primary_unproven
+    ) or (
+        report.get("stage") == "review_missing_after_owner_heartbeat"
+        and current_outcomes.get("primary") == "evidence_missing"
+        and not any(value == "started" for value in current_outcomes.values())
+    ):
         ready_after = datetime.combine(issue, policy.final_collection_not_before, zone)
     # Evidence is already sealed. Reserve time for Pages, orchestration, and safety.
     downstream = policy.pages_timeout_minutes + policy.workflow_overhead_budget_minutes + policy.deadline_safety_margin_minutes
