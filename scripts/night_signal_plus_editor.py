@@ -575,6 +575,41 @@ def unreported_official_result_urls(
     return sorted(missing)
 
 
+def strategic_coverage_audit(requests, response_by_id, cards):
+    """Record omissions and source/analysis gaps separately from publication quotas."""
+    published_by_event = {}
+    for card in cards:
+        published_by_event.setdefault(str(card.get("_review_event_id", "")), []).append(card)
+    audit = []
+    for request in requests:
+        rid = str(request.get("request_id", ""))
+        decisions = {str(e.get("event_id")): str(e.get("decision")) for e in
+                     response_by_id.get(rid, {}).get("events", []) if isinstance(e, dict)}
+        for event in request.get("payload", {}).get("events", []):
+            rows = event.get("evidence", [])
+            if not any(core.ai_control_material_title(str(row.get("title", ""))) for row in rows):
+                continue
+            eid = str(event.get("id", ""))
+            selected = published_by_event.get(f"{rid}:{eid}", [])
+            official = {str(row.get("url", "")) for row in rows
+                        if row.get("evidence_depth") == "body" and row.get("source_class") == "official"}
+            cited = {str(source.get("url", "")) for card in selected
+                     for source in card.get("detail", {}).get("sources", [])}
+            has_analysis = any(card.get("detail", {}).get("summary_basis", {}).get("analysis_basis")
+                               for card in selected)
+            audit.append({
+                "request_id": rid, "event_id": eid, "titles": [row.get("title", "") for row in rows],
+                "decision": decisions.get(eid, "unreviewed"),
+                "body_source_count": sum(row.get("evidence_depth") == "body" for row in rows),
+                "primary_body_available": bool(official - {""}),
+                "primary_body_cited": bool((official - {""}) & cited),
+                "published": bool(selected),
+                "analysis_published": has_analysis,
+                "had_previous_updates": bool(event.get("previous_updates")),
+            })
+    return audit
+
+
 def category_review_audit(
     evidence: dict[str, Any],
     requests: list[dict[str, Any]],
@@ -690,6 +725,14 @@ def category_review_audit(
         )
         category_cards = cards_by_category.get(label, [])
         missing_official_results = unreported_official_result_urls(category_requests, category_cards)
+        strategic = strategic_coverage_audit(category_requests, response_by_id, category_cards)
+        strategic_follow_up = any(
+            row["decision"] in {"pending_validation", "unreviewed", "insufficient_evidence"}
+            or (row["published"] and (not row["primary_body_cited"] or not row["analysis_published"]))
+            or (not row["published"] and row["primary_body_available"] and not row["had_previous_updates"]
+                and row["decision"] not in {"duplicate_current_issue_event", "duplicate_previous_event"})
+            for row in strategic
+        )
         final_cards = len(category_cards)
         low_count = final_cards <= 1
         recall_risk = bool(missing_official_results) or bool(
@@ -701,7 +744,7 @@ def category_review_audit(
             and final_cards * 5 <= candidate_events
         )
         needs_follow_up = bool(
-            recall_risk or decisions.get("pending_validation", 0)
+            recall_risk or strategic_follow_up or decisions.get("pending_validation", 0)
             or (
                 low_count
                 and (
@@ -753,6 +796,8 @@ def category_review_audit(
                 ),
                 "recall_risk": recall_risk,
                 "unreported_official_result_urls": missing_official_results,
+                "strategic_coverage": strategic,
+                "strategic_follow_up": strategic_follow_up,
                 "needs_follow_up": needs_follow_up,
             }
         )
@@ -925,6 +970,7 @@ def apply_review(
         "model_requests_from_repository": 0,
         "additional_paid_api_requests": 0,
         "category_audit": category_audit,
+        "strategic_follow_up_categories": [audit["category"] for audit in category_audit if audit["strategic_follow_up"]],
         "low_count_categories_needing_follow_up": [
             audit["category"]
             for audit in category_audit
@@ -941,6 +987,9 @@ def apply_review(
 
 
 def self_test() -> None:
+    strategic_request = {"request_id": "r", "payload": {"events": [{"id": "g", "evidence": [{"title": "BIS restricts GPU remote access", "url": "https://bis.gov/example", "source_class": "official", "evidence_depth": "body"}]}]}}
+    strategic = strategic_coverage_audit([strategic_request], {"r": {"events": [{"event_id": "g", "decision": "pending_validation"}]}}, [])
+    assert len(strategic) == 1 and strategic[0]["primary_body_available"] and not strategic[0]["published"]
     result_url = "https://example.invalid/result"
     result_request = {
         "payload": {"events": [{"id": "g001", "previous_updates": []}]},
