@@ -1,0 +1,24 @@
+name: Check NIGHT SIGNAL editorial quality
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/night_signal_core.py'
+      - 'scripts/night_signal_evidence.py'
+      - 'scripts/night_signal_state.py'
+      - 'config/night_signal_coverage.json'
+      - 'config/night_signal_sources.json'
+      - '.github/workflows/editorial-quality-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  editorial-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validate source registry and core regression tests
+        run: |
+          PYTHONPATH=scripts python3 -c 'import night_signal_core as c; import night_signal_evidence as e; e.validate_source_configuration(c.load_object(c.COVERAGE_CONFIG), c.load_object(c.SOURCE_CONFIG)); c.self_test()'
