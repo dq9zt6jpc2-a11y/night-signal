@@ -1875,11 +1875,24 @@ def editor_required_source_facts(
 ) -> dict[str, list[dict[str, str]]]:
     """Deduplicate repeated source facts without discarding distinct additions."""
     required: dict[str, list[dict[str, str]]] = {}
+    dated_event_context: dict[str, list[str]] = {}
+    if issue_date:
+        for evidence_id, record in evidence_entries:
+            event_id = str(record.get("_editor_event_id") or evidence_id)
+            dated_event_context.setdefault(event_id, []).extend(
+                sentence_parts(article_source_window(record), limit=8000)
+            )
     titles_by_event: dict[str, str] = {}
     for evidence_id, record in evidence_entries:
         event_id = str(record.get("_editor_event_id") or evidence_id)
         titles_by_event.setdefault(event_id, record_public_title(record))
         event_facts = required.setdefault(event_id, [])
+        # A source wholly about an explicitly dated old release supplies
+        # optional context; a current correction in another source still
+        # has mandatory material facts. Retain all source IDs for citation.
+        recap_source = bool(issue_date and historical_headline_with_mixed_updates(
+            record_public_title(record), dated_event_context.get(event_id, []), issue_date
+        ))
         for fact in editor_source_fact_inventory(evidence_id, record):
             # Keep stable fact ids in the packet inventory, but never make a
             # publisher's related-story/navigation tail mandatory summary
@@ -1894,6 +1907,14 @@ def editor_required_source_facts(
             # Dated prior actions are available in the immutable inventory as
             # context, not compulsory new-news prose. Never remove their IDs.
             if issue_date and dated_prior_action(fact["text"], issue_date):
+                continue
+            if recap_source and not any(
+                0 <= (date.fromisoformat(issue_date) - d).days <= 3
+                for d in explicit_title_event_dates(fact["text"], date.fromisoformat(issue_date))
+            ) and not re.search(
+                r"修正|訂正|利用枠|新たに|変更|判明|\b(?:correct\w*|update\w*|newly|reveal\w*)\b",
+                fact["text"], re.I,
+            ):
                 continue
             # A publisher can inject an isolated promo, article-description,
             # extraction warning, or sentence fragment between real body
@@ -5857,7 +5878,11 @@ def normalize_result(
             ("f1_subject_or_importance", category.get("label") == "F1" and (not f1_subject_relevant(title, summary) or f1_minor_item(title, summary))),
             ("expired_plan_claim", any(expired_plan_claim(fact, issue_date) for fact in facts)),
             ("historical_announcement_as_new",
-             historical_headline_with_mixed_updates(title, facts, issue_date)),
+             historical_headline_with_mixed_updates(
+                 title, [*facts, *(
+                     fact for record in source_records
+                     for fact in sentence_parts(article_source_window(record), limit=8000)
+                 )], issue_date)),
             ("unsupported_summary_point", bool(unsupported_facts)),
             (
                 "invalid_source_fact_id",
