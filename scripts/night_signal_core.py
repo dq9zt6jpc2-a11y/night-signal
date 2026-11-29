@@ -4176,7 +4176,7 @@ def dated_prior_action(fact: str, issue_date: str) -> bool:
     return True
 
 
-def historical_headline_with_mixed_updates(title: str, facts: list[str], issue_date: str) -> bool:
+def historical_headline_with_mixed_updates(title: str, facts: list[str], issue_date: str, *, source_facts: list[str] | None = None) -> bool:
     """Do not let a different current announcement validate an old named release."""
     if explicitly_historical_announcement(title, "。".join(facts), issue_date):
         return True
@@ -4188,7 +4188,7 @@ def historical_headline_with_mixed_updates(title: str, facts: list[str], issue_d
     if re.search(r"修正|訂正|追加|更新|比較|検証|評価|判明|利用枠|"
                  r"\b(?:correct\w*|update\w*|benchmark\w*|compar\w*)\b", title, re.I):
         return False
-    same_subject = [fact for fact in facts if any(anchor.casefold() in fact.casefold() for anchor in anchors)]
+    same_subject = [fact for fact in [*facts, *(source_facts or [])] if any(anchor.casefold() in fact.casefold() for anchor in anchors)]
     return bool(same_subject and explicitly_historical_announcement(title, "。".join(same_subject), issue_date))
 
 
@@ -5879,10 +5879,10 @@ def normalize_result(
             ("expired_plan_claim", any(expired_plan_claim(fact, issue_date) for fact in facts)),
             ("historical_announcement_as_new",
              historical_headline_with_mixed_updates(
-                 title, [*facts, *(
+                 title, facts, issue_date, source_facts=[
                      fact for record in source_records
                      for fact in sentence_parts(article_source_window(record), limit=8000)
-                 )], issue_date)),
+                 ])),
             ("unsupported_summary_point", bool(unsupported_facts)),
             (
                 "invalid_source_fact_id",
@@ -6255,6 +6255,8 @@ def self_test() -> None:
     assert historical_headline_with_mixed_updates("OpenAI、GPT-6.2 AstraとSolを公開", mixed, "2026-11-29")
     assert not historical_headline_with_mixed_updates("OpenAI、GPT-6.2の利用枠を修正", mixed, "2026-11-29")
     assert not historical_headline_with_mixed_updates("OpenAI、GPT-6.2の性能を検証", mixed, "2026-11-29")
+    assert historical_headline_with_mixed_updates("OpenAI、GPT-6.2 AstraとSolを公開", ["API料金を低減。"], "2026-11-29", source_facts=mixed)
+    assert not historical_headline_with_mixed_updates("OpenAI、法人向けの新機能を発表", ["企業データを保護する新機能。"], "2026-11-29", source_facts=mixed)
     assert dated_prior_action(mixed[0], "2026-11-29")
     assert not dated_prior_action(mixed[1], "2026-11-29")
     assert not dated_prior_action("11月17日の公開以来、現在の利用件数は100万件に達した。", "2026-11-29")
