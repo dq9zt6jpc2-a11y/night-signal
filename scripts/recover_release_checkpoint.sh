@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Recover only the most advanced sealed same-day checkpoint.
+set -euo pipefail
+audit="${1:?Missing operational audit}"
+out="${2:?Missing output file}"
+issue_date="$(jq -er '.issue_date | select(test("^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"))' "$audit")"
+[[ "$issue_date" == "$(TZ=Asia/Tokyo date +%F)" ]] || exit 0
+now="$(TZ=Asia/Tokyo date +%H%M)"
+published="$(jq -r '.published' "$audit")"
+complete="$(jq -r '.edition_complete' "$audit")"
+if [[ "$published" == true && "$complete" == true ]]; then exit 0; fi
+mark_handled() { echo "handled=true" >> "$out"; }
+list_runs() {
+  gh run list --workflow "$1" --branch main --created ">=$issue_date" --limit 100 \
+    --json databaseId,displayTitle,status,conclusion,event,headSha
+}
+publications="$(list_runs cloud-review-publish.yml)"
+pages="$(list_runs pages.yml)"
+if jq -e 'length >= 100 or any(.[]; .status != "completed")' <<< "$publications" >/dev/null ||
+   jq -e 'length >= 100 or any(.[]; .status != "completed")' <<< "$pages" >/dev/null; then
+  mark_handled
+  echo "A release is already running or the run history is truncated."
+  exit 0
+fi
+# A committed site must be redeployed, not collected or reviewed again.
+if [[ "$published" != true && -f .night-signal-issue-date &&
+      "$(<.night-signal-issue-date)" == "$issue_date" &&
+      -f "state/$issue_date/issue.json" &&
+      -f "state/$issue_date/plus_review_receipt.json" &&
+      -f "site/$issue_date/index.html" ]]; then
+  mark_handled
+  [[ "$now" < "2210" ]] || { echo "No remaining Pages recovery budget."; exit 0; }
+  tree="$(git rev-parse HEAD:site)"
+  git fetch origin main
+  [[ "$(git rev-parse FETCH_HEAD:site)" == "$tree" ]] || { echo "Site changed; wait for fresh checkout."; exit 0; }
+  request_id="watchdog-$issue_date-$tree"
+  title="Publish NIGHT SIGNAL $issue_date $request_id"
+  if jq -e --arg title "$title" 'any(.[]; .displayTitle == $title)' <<< "$pages" >/dev/null; then
+    echo "The one committed-tree Pages recovery was already attempted."
+    exit 0
+  fi
+  gh workflow run pages.yml --ref main -f "issue_date=$issue_date" \
+    -f deploy_edited_final_evidence=true -f "expected_site_tree=$tree" -f "request_id=$request_id"
+  exit 0
+fi
+# Reuse a successful independent review if the publisher dispatch was lost.
+[[ "$now" < "2130" ]] || exit 0
+if [[ "${FREE_AI_VERIFIED:-}" != true || "${AUTO_PUBLISH_ENABLED:-}" != true ]]; then exit 0; fi
+editors="$(list_runs independent-editor-trial.yml)"
+if jq -e 'length >= 100 or any(.[]; .status != "completed")' <<< "$editors" >/dev/null; then
+  mark_handled
+  echo "Editor active or history truncated."
+  exit 0
+fi
+probe="Independent editor watchdog probe $issue_date"
+supplement="Independent editor supplement $issue_date"
+if [[ "$published" == true ]]; then
+  mark_handled
+  [[ "$now" < "2045" ]] || { echo "No remaining supplement budget."; exit 0; }
+  if jq -e --arg title "$supplement" 'any(.[]; .displayTitle == $title)' <<< "$editors" >/dev/null; then
+    echo "Bounded supplement already attempted."
+    exit 0
+  fi
+  run_id="$(jq -r --arg title "$probe" '[.[] | select(.displayTitle == $title and .conclusion == "success")] | first | .databaseId // empty' <<< "$editors")"
+  [[ "$run_id" =~ ^[0-9]+$ ]] || { echo "No validated independent checkpoint for pending events."; exit 0; }
+  gh workflow run independent-editor-trial.yml --ref main -f "issue_date=$issue_date" \
+    -f "resume_run_id=$run_id" -f supplement=true
+  exit 0
+fi
+run_id="$(jq -r --arg probe "$probe" --arg supplement "$supplement" '[.[] | select((.displayTitle == $probe or .displayTitle == $supplement) and .conclusion == "success")] | first | .databaseId // empty' <<< "$editors")"
+if [[ "$run_id" =~ ^[0-9]+$ ]]; then
+  mark_handled
+  title="Publish reviewed NIGHT SIGNAL $issue_date"
+  count="$(jq -r --arg title "$title" '[.[] | select(.displayTitle == $title)] | length' <<< "$publications")"
+  [[ "$count" -lt 2 ]] || { echo "Bounded reviewed-publication retry exhausted."; exit 0; }
+  gh workflow run cloud-review-publish.yml --ref main -f "issue_date=$issue_date" \
+    -f "independent_run_id=$run_id" -f recovery_attempt=1
+fi

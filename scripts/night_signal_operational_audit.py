@@ -304,7 +304,31 @@ def valid_owner_heartbeat(
     return value
 
 
-def publication_audit(issue_date: str) -> tuple[bool, str]:
+def release_status(current, feedback):
+    """A later audit must never turn a missed deadline or provisional edition into success."""
+    if not isinstance(current, dict) or not current.get("root_sha256"):
+        return {"edition_complete": False, "pending_editorial_events": None,
+                "confirmed_complete_by_deadline": False}
+    complete = current.get("edition_complete") is True
+    history = (feedback or {}).get("reader_verifications", [])
+    if not isinstance(history, list):
+        history = []
+    candidates = [current, (feedback or {}).get("first_reader_verification"), *history]
+    # An old receipt without an explicit completeness flag is not evidence
+    # that the old edition was complete.
+    deadline_met = any(
+        isinstance(row, dict) and row.get("issue_date") == current.get("issue_date")
+        and row.get("edition_complete") is True
+        and row.get("confirmed_by_deadline") is True
+        for row in candidates
+    )
+    return {"edition_complete": complete,
+            "pending_editorial_events": current.get("pending_editorial_events"),
+            "confirmed_complete_by_deadline": complete and deadline_met}
+
+
+def publication_audit(issue_date: str) -> tuple[bool, str, dict]:
+
     result = subprocess.run(
         [sys.executable, "scripts/publication_audit.py", issue_date],
         cwd=ROOT,
@@ -312,13 +336,23 @@ def publication_audit(issue_date: str) -> tuple[bool, str]:
         capture_output=True,
     )
     output = "\n".join(value for value in (result.stdout.strip(), result.stderr.strip()) if value)
-    return result.returncode == 0, output[-4000:]
+    receipt = {}
+    for line in result.stdout.splitlines():
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(row, dict) and row.get("issue_date") == issue_date and row.get("root_sha256"):
+            receipt = row
+    return result.returncode == 0, output[-4000:], receipt
 
 
 def write_github_output(path: Path, result: dict[str, Any]) -> None:
     values = {
         "stage": result["stage"],
         "published": str(bool(result["published"])).lower(),
+        "edition_complete": str(bool(result.get("edition_complete"))).lower(),
+        "confirmed_complete_by_deadline": str(bool(result.get("confirmed_complete_by_deadline"))).lower(),
         "recoverable": str(bool(result["recoverable"])).lower(),
         "needs_editor_action": str(bool(result["needs_editor_action"])).lower(),
         "activation_proven_today": str(bool(result["activation_proven_today"])).lower(),
@@ -331,9 +365,10 @@ def write_github_output(path: Path, result: dict[str, Any]) -> None:
 
 
 def audit(issue_date: str, repository: str) -> dict[str, Any]:
-    publication_verified, publication_output = publication_audit(issue_date)
+    publication_verified, publication_output, current_receipt = publication_audit(issue_date)
     owner_heartbeats: dict[str, dict[str, Any]] = {}
     last_owner_dates = {}
+    last_owner_outcomes = {}
     for role in ("primary", "recovery"):
         record = remote_json(repository, OWNER_STATUS_BRANCH, f"cloud-owner/{role}.json")
         recorded_date = str((record or {}).get("issue_date", ""))
@@ -341,6 +376,7 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
             record, issue_date=recorded_date, role=role
         ):
             last_owner_dates[role] = recorded_date
+            last_owner_outcomes[role] = record.get("outcome", "")
         heartbeat = valid_owner_heartbeat(record, issue_date=issue_date, role=role)
         if heartbeat is not None:
             owner_heartbeats[role] = heartbeat
@@ -353,13 +389,10 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
             owner_heartbeats=owner_heartbeats,
             correction=None,
         )
-        result.update(
-            {
-                "issue_date": issue_date,
-                "repository": repository,
-                "publication_audit_tail": publication_output,
-            }
-        )
+        feedback = remote_json(repository, f"night-signal-feedback-{issue_date}", f"cloud-feedback/{issue_date}/status.json")
+        result.update(release_status(current_receipt, feedback))
+        result.update({"issue_date": issue_date, "repository": repository,
+                       "publication_audit_tail": publication_output, "reader_receipt": current_receipt})
         return result
     evidence = remote_json(
         repository,
@@ -396,11 +429,21 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
             "publication_audit_tail": publication_output,
         }
     )
+    result.update(release_status({}, None))
     result["last_owner_issue_dates"] = last_owner_dates
+    result["last_owner_outcomes"] = last_owner_outcomes
     return result
 
 
 def self_test() -> None:
+    late = {"issue_date": "2099-01-01", "root_sha256": "abc", "edition_complete": True,
+            "pending_editorial_events": 0, "confirmed_by_deadline": False}
+    early = {**late, "confirmed_by_deadline": True}
+    partial = {**early, "edition_complete": False, "pending_editorial_events": 4}
+    assert not release_status(late, {"first_reader_verification": partial})["confirmed_complete_by_deadline"]
+    assert release_status(late, {"first_reader_verification": early})["confirmed_complete_by_deadline"]
+    assert not release_status(partial, {"first_reader_verification": early})["edition_complete"]
+    assert not release_status(late, None)["confirmed_complete_by_deadline"]
     if not transient_network_error(
         "error connecting to api.github.com; check your internet connection"
     ):
