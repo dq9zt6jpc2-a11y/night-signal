@@ -9,6 +9,7 @@ public URL/content alignment.
 from __future__ import annotations
 
 import hashlib
+import concurrent.futures
 import json
 import subprocess
 import sys
@@ -104,7 +105,7 @@ def ensure_pushed_to_origin() -> None:
 
 def read_public(url: str) -> str:
     try:
-        request = urllib.request.Request(url, headers={"User-Agent": "night-signal-publication-audit"})
+        request = urllib.request.Request(url, headers={"User-Agent": "night-signal-publication-audit", "Cache-Control": "no-cache", "Pragma": "no-cache"})
         with urllib.request.urlopen(request, timeout=20) as response:
             return response.read().decode("utf-8", errors="replace")
     except Exception as exc:  # noqa: BLE001 - audit must surface network failures plainly.
@@ -164,11 +165,18 @@ def ensure_public_url(issue_date: str) -> dict[str, str]:
         "index.html": hashlib.sha256(root_html.encode()).hexdigest(),
         f"{issue_date}/index.html": hashlib.sha256(dated_html.encode()).hexdigest(),
     }
-    for detail in sorted(set(re.findall(r'href="(details/[a-zA-Z0-9_.-]+\.html)"', local_index))):
+    details = sorted(set(re.findall(r'href="(details/[a-zA-Z0-9_.-]+\.html)"', local_index)))
+
+    def verify_detail(detail: str) -> tuple[str, str]:
         expected_detail = (local_issue / detail).read_text(encoding="utf-8")
         if read_public(f"{PUBLIC_ROOT}{issue_date}/{detail}") != expected_detail:
             fail(f"public detail differs from the verified build: {detail}")
-        files[f"{issue_date}/{detail}"] = hashlib.sha256(expected_detail.encode()).hexdigest()
+        return f"{issue_date}/{detail}", hashlib.sha256(expected_detail.encode()).hexdigest()
+
+    # All linked detail pages remain mandatory; parallel reads reduce the
+    # audit's wall-clock cost and exposure to serial CDN delays.
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        files.update(pool.map(verify_detail, details))
     return files
 
 
@@ -202,8 +210,13 @@ def main() -> int:
         timing.load_policy().publication_deadline,
         tzinfo=zone,
     )
+    issue = json.loads(read_local(ROOT / "state" / issue_date / "issue.json"))
+    pending = len(issue.get("pending_editorial_events", []))
     print(json.dumps({
         "issue_date": issue_date,
+        "pending_editorial_events": pending,
+        "edition_complete": pending == 0,
+        "confirmed_complete_by_deadline": pending == 0 and confirmed_at <= deadline,
         "confirmed_at": confirmed_at.isoformat(),
         "deadline": deadline.isoformat(),
         "confirmed_by_deadline": confirmed_at <= deadline,
