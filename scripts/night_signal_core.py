@@ -3404,6 +3404,22 @@ def discovery_queries(category: dict[str, Any], issue_date: str) -> list[dict[st
                         }
                     )
 
+    if category.get("label") == "F1":
+        for locale in default_locales:
+            for topic_id, query in (
+                ("honda_aston_pu", '(F1 OR "Formula 1") (Honda OR HRC OR "Aston Martin") ("power unit" OR PU OR ADUO OR ERS OR development OR パワーユニット OR 回生 OR 開発)'),
+                ("fia_regulation_development", '(F1 OR "Formula 1") FIA (regulations OR ADUO OR "technical directive" OR "cost cap" OR 規則 OR 技術指令)'),
+            ):
+                queries.append({
+                    "query_id": f"topic:{topic_id}:f1-focused:{locale.get('id', 'default')}",
+                    "purpose": "watch_topic",
+                    "watch_topic_ids": [topic_id],
+                    "query": f"{query} when:3d",
+                    "provider": "google_news_rss",
+                    "channel": "web",
+                    "locale": locale,
+                })
+
     if any(t.get("id") == AI_CONTROL_TOPIC for t in category.get("watch_topics", []) if isinstance(t, dict)):
         for locale in default_locales:
             for name, query in (
@@ -6080,6 +6096,7 @@ def self_test() -> None:
     assert not category_identity_ok("F1", "ホンダ、FIA道路安全指数で初の5スター評価を獲得", "Honda FIA")
     assert not category_identity_ok("F1", "マルク・マルケス、MotoGP引退を表明", "Fernando Alonso comments on retirement")
     assert not category_identity_ok("F1", "山越陽悠、F3チーム離脱", "FIA F3")
+    assert not category_identity_ok("F1", "山越陽悠、2027年シーズンからファン・アメルスフォールト・レーシングを離脱", "FIA F3でポールポジションを獲得した。")
     assert not category_identity_ok("F1", "Honda unveils a new road car", "FIA Honda")
     assert not category_identity_ok("F1", "Ferrari unveils a new road car", "Ferrari")
     assert category_identity_ok("F1", "FIA issues technical directive", "F1 teams must comply with the new regulation.")
