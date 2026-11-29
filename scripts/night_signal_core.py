@@ -1871,14 +1871,28 @@ def editor_source_fact_inventory(
 
 def editor_required_source_facts(
     evidence_entries: list[tuple[str, dict[str, Any]]],
+    issue_date: str = "",
 ) -> dict[str, list[dict[str, str]]]:
     """Deduplicate repeated source facts without discarding distinct additions."""
     required: dict[str, list[dict[str, str]]] = {}
+    dated_event_context: dict[str, list[str]] = {}
+    if issue_date:
+        for evidence_id, record in evidence_entries:
+            event_id = str(record.get("_editor_event_id") or evidence_id)
+            dated_event_context.setdefault(event_id, []).extend(
+                sentence_parts(article_source_window(record), limit=8000)
+            )
     titles_by_event: dict[str, str] = {}
     for evidence_id, record in evidence_entries:
         event_id = str(record.get("_editor_event_id") or evidence_id)
         titles_by_event.setdefault(event_id, record_public_title(record))
         event_facts = required.setdefault(event_id, [])
+        # A source wholly about an explicitly dated old release supplies
+        # optional context; a current correction in another source still
+        # has mandatory material facts. Retain all source IDs for citation.
+        recap_source = bool(issue_date and historical_headline_with_mixed_updates(
+            record_public_title(record), dated_event_context.get(event_id, []), issue_date
+        ))
         for fact in editor_source_fact_inventory(evidence_id, record):
             # Keep stable fact ids in the packet inventory, but never make a
             # publisher's related-story/navigation tail mandatory summary
@@ -1890,6 +1904,18 @@ def editor_required_source_facts(
             if not cleaned_fact:
                 continue
             fact = {**fact, "text": cleaned_fact}
+            # Dated prior actions are available in the immutable inventory as
+            # context, not compulsory new-news prose. Never remove their IDs.
+            if issue_date and dated_prior_action(fact["text"], issue_date):
+                continue
+            if recap_source and not any(
+                0 <= (date.fromisoformat(issue_date) - d).days <= 3
+                for d in explicit_title_event_dates(fact["text"], date.fromisoformat(issue_date))
+            ) and not re.search(
+                r"修正|訂正|利用枠|新たに|変更|判明|\b(?:correct\w*|update\w*|newly|reveal\w*)\b",
+                fact["text"], re.I,
+            ):
+                continue
             # A publisher can inject an isolated promo, article-description,
             # extraction warning, or sentence fragment between real body
             # paragraphs.  Skip that one fact without truncating later body
@@ -3503,6 +3529,42 @@ def discovery_queries(category: dict[str, Any], issue_date: str) -> list[dict[st
                 "target_source_class": "official",
             })
 
+    # Bounded discovery of leading indicators, without treating an undated
+    # careers listing or an old permit as a newly occurred event.
+    vision_queries = {
+        "OpenAI": (
+            ("strategic_talent_japan_gtm", '(OpenAI OR ChatGPT) ("job posting" OR hiring OR 招聘 OR 採用 OR "research engineer") (robotics OR inference OR research OR advertising OR enterprise OR 日本)'),
+            ("enterprise_infrastructure", '(OpenAI OR Stargate) (permit OR interconnection OR commissioning OR capacity OR "power supply" OR 許認可 OR 受電 OR 稼働)'),
+        ),
+        "SoftBank": (
+            ("ai_infrastructure", '(SoftBank OR "SB Energy" OR Stargate OR Arm OR Graphcore OR Ampere) (permit OR interconnection OR commissioning OR hiring OR 受電 OR 採用 OR 量産)'),
+        ),
+        "Honda": (
+            ("regional_production", '(Honda OR ホンダ OR 本田) (factory OR production OR hiring OR 工場 OR 生産 OR 採用) (investment OR capacity OR expansion OR 投資 OR 能力 OR 拡張)'),
+        ),
+        "F1": (
+            ("honda_aston_pu", '(Honda OR "Aston Martin" OR HRC) (F1 OR "Formula 1") (hiring OR dynamometer OR reliability OR development OR 採用 OR 信頼性 OR 開発)'),
+        ),
+        "SpaceX": (
+            ("starship_status", '(SpaceX OR Starship) (permit OR FAA OR testing OR commissioning OR hiring OR 許可 OR 試験 OR 採用)'),
+            ("ai_mna_compute", '(SpaceX OR xAI OR Cursor OR Grok) (compute OR power OR training OR hiring OR infrastructure OR 計算資源 OR 採用)'),
+        ),
+    }
+    configured_ids = {str(t.get("id")) for t in category.get("watch_topics", []) if isinstance(t, dict)}
+    for topic_id, query in vision_queries.get(category.get("label"), ()):
+        if topic_id not in configured_ids:
+            continue
+        for locale in default_locales:
+            queries.append({
+                "query_id": f"topic:{topic_id}:vision-leading:{locale.get('id', 'default')}:{len(queries)}",
+                "purpose": "watch_topic",
+                "watch_topic_ids": [topic_id],
+                "query": f"{query} when:3d",
+                "provider": "google_news_rss",
+                "channel": "web",
+                "locale": locale,
+            })
+
     axis_only_terms = list(
         dict.fromkeys(
             str(term).strip()
@@ -4090,6 +4152,44 @@ def record_explicit_event_dates(
         f"{record_public_title(record)} {lead}",
         issue_day,
     )
+
+
+DATED_ACTION_RE = re.compile(
+    r"発表|公開|発売|提供開始|要請|求めた|決定|締結|承認|施行|稼働開始|着工|修正|訂正|"
+    r"\b(?:announc\w*|releas\w*|launch\w*|ask\w*|request\w*|unveil\w*|"
+    r"approv\w*|sign\w*|enact\w*|correct\w*|commenc\w*)\b", re.I
+)
+
+
+def dated_prior_action(fact: str, issue_date: str) -> bool:
+    """Only clear dated prior actions, not old reporting periods or future milestones."""
+    if not DATED_ACTION_RE.search(fact):
+        return False
+    issue_day = date.fromisoformat(issue_date)
+    dates = explicit_title_event_dates(fact, issue_day)
+    if not dates or not all((issue_day - day).days > 7 for day in dates):
+        return False
+    # A recent result can refer to an earlier launch, contract or approval.
+    if re.search(r"以来|以降|を受け|に続|を経て|現在|新たに|初めて|"
+                 r"\b(?:since|following|after|now|newly)\b", fact, re.I):
+        return False
+    return True
+
+
+def historical_headline_with_mixed_updates(title: str, facts: list[str], issue_date: str, *, source_facts: list[str] | None = None) -> bool:
+    """Do not let a different current announcement validate an old named release."""
+    if explicitly_historical_announcement(title, "。".join(facts), issue_date):
+        return True
+    # Prefer exact named product/version anchors over coincidental action verbs.
+    # When there are no distinct anchors, leave the conservative original test.
+    anchors = set(re.findall(r"\b(?:GPT|Claude|Gemini|Grok|Llama)[ -]?\d+(?:\.\d+)*\b", title, re.I))
+    if not anchors or not re.search(r"発表|公開|発売|提供開始|\b(?:announc\w*|releas\w*|launch\w*|unveil\w*)\b", title, re.I):
+        return False
+    if re.search(r"修正|訂正|追加|更新|比較|検証|評価|判明|利用枠|"
+                 r"\b(?:correct\w*|update\w*|benchmark\w*|compar\w*)\b", title, re.I):
+        return False
+    same_subject = [fact for fact in [*facts, *(source_facts or [])] if any(anchor.casefold() in fact.casefold() for anchor in anchors)]
+    return bool(same_subject and explicitly_historical_announcement(title, "。".join(same_subject), issue_date))
 
 
 def explicitly_historical_announcement(title: str, lead: str, issue_date: str) -> bool:
@@ -5019,7 +5119,7 @@ def category_prompt(
     records: list[dict[str, Any]],
 ) -> dict[str, Any]:
     selected = editor_evidence_records(category, issue_date, records)
-    required_facts_by_event = editor_required_source_facts(selected)
+    required_facts_by_event = editor_required_source_facts(selected, issue_date)
 
     def build_payload() -> dict[str, Any]:
         events: list[dict[str, Any]] = []
@@ -5473,7 +5573,7 @@ def normalize_result(
     if evidence_entries is None:
         evidence_entries = editor_evidence_records(category, issue_date, records)
     records_by_id = dict(evidence_entries)
-    required_facts_by_event = editor_required_source_facts(evidence_entries)
+    required_facts_by_event = editor_required_source_facts(evidence_entries, issue_date)
     source_facts_by_id = {
         fact["id"]: {**fact, "evidence_id": evidence_id}
         for evidence_id, record in evidence_entries
@@ -5778,8 +5878,11 @@ def normalize_result(
             ("f1_subject_or_importance", category.get("label") == "F1" and (not f1_subject_relevant(title, summary) or f1_minor_item(title, summary))),
             ("expired_plan_claim", any(expired_plan_claim(fact, issue_date) for fact in facts)),
             ("historical_announcement_as_new",
-             change_class == "new_event"
-             and explicitly_historical_announcement(title, "。".join(facts), issue_date)),
+             historical_headline_with_mixed_updates(
+                 title, facts, issue_date, source_facts=[
+                     fact for record in source_records
+                     for fact in sentence_parts(article_source_window(record), limit=8000)
+                 ])),
             ("unsupported_summary_point", bool(unsupported_facts)),
             (
                 "invalid_source_fact_id",
@@ -6144,6 +6247,21 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
 
 
 def self_test() -> None:
+    mixed = [
+        "GPT-6.2 AstraとSolは11月17日に公開された。",
+        "11月26日に利用量の計算ミスを修正した。",
+        "11月28日に別のプライバシー推論機能を発表した。",
+    ]
+    assert historical_headline_with_mixed_updates("OpenAI、GPT-6.2 AstraとSolを公開", mixed, "2026-11-29")
+    assert not historical_headline_with_mixed_updates("OpenAI、GPT-6.2の利用枠を修正", mixed, "2026-11-29")
+    assert not historical_headline_with_mixed_updates("OpenAI、GPT-6.2の性能を検証", mixed, "2026-11-29")
+    assert historical_headline_with_mixed_updates("OpenAI、GPT-6.2 AstraとSolを公開", ["API料金を低減。"], "2026-11-29", source_facts=mixed)
+    assert not historical_headline_with_mixed_updates("OpenAI、法人向けの新機能を発表", ["企業データを保護する新機能。"], "2026-11-29", source_facts=mixed)
+    assert dated_prior_action(mixed[0], "2026-11-29")
+    assert not dated_prior_action(mixed[1], "2026-11-29")
+    assert not dated_prior_action("11月17日の公開以来、現在の利用件数は100万件に達した。", "2026-11-29")
+    assert not dated_prior_action("2025年11月17日の統計を11月28日に公表した。", "2026-11-29")
+    assert any("vision-leading" in q["query_id"] for q in discovery_queries(configured_category_contracts()["OpenAI"], "2026-11-29"))
     for label in ("日本経済", "アジア経済", "北米経済"):
         assert not macro_subject_relevant(label, "日本人女性初、8000メートル峰14座を制覇", "看護師。賃金や消費の関連記事")
         assert not macro_subject_relevant(label, "高配当株特集で介護士マン氏の配当生活のつくり方を紹介", "株式市場")

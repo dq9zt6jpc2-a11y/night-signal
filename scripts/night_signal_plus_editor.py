@@ -358,6 +358,9 @@ def prepare_packet(
             "every_required_source_fact_must_be_covered": True,
             "every_published_item_requires_information_complete": True,
             "summary_review_steps": [
+                "Vision: identify consequential new evidence of future technical capability, adoption, economics, supply constraints, regulation, investment, execution, or changed competitive position. Review every category and topic, including weak or unexpected signals; no quota or padding. Distinguish observations from inference and alternative explanations.",
+                "Lead with the specific new change, not the old event or headline of a recent retelling. Separate each fact by its event date and subject; retain only the minimum older context needed for the new change. Never repeat release specs or prior facts as fresh news. If an old article contains a distinct recently disclosed change, report that change independently.",
+                "A job advertisement is a signal, not proof of a new project or headcount growth. Seek dated postings, role or location changes, permits, contracts, commissioning, trials and actual operating evidence; distinguish newly observed from newly created. An undated listing alone is not a new event.",
                 "Before accepting an event, identify what changed in the issue window and where the article body establishes when it changed. A recently republished article, related link, past reporting period, or a planned effective date cannot establish a new announcement. Keep historical details only as context for a supported current change.",
                 "Read current article body facts first. Separate the actual event, attribution, dates, numbers, scope, and conditions before writing the title.",
                 "Each summary point must be an object with nonempty text, evidence_ids, and source_fact_ids. Replace any point that merely repeats the headline with a concrete additional fact from the cited body.",
@@ -575,6 +578,29 @@ def unreported_official_result_urls(
     return sorted(missing)
 
 
+def topic_discovery_audit(category, checks):
+    """Trace actual attempted discovery by watch topic, not article counts."""
+    audit = []
+    for topic in category.get("watch_topics", []):
+        if not isinstance(topic, dict) or not topic.get("id"):
+            continue
+        tid = str(topic["id"])
+        matching = [check for check in checks if isinstance(check, dict) and
+                    (tid in check.get("watch_topic_ids", []) or
+                     str(check.get("query_id", "")).startswith(("topic:" + tid + ":", "depth:" + tid + ":")))]
+        audit.append({
+            "topic": tid,
+            "queries_recorded": len(matching),
+            "resolved_candidates": sum(int(c.get("resolved_candidate_count", 0)) for c in matching),
+            "unresolved_queries": sum(c.get("slot_state") == "searched_unresolved" for c in matching),
+            "leading_signal_queries": sum(":vision-leading:" in str(c.get("query_id", "")) for c in matching),
+            "status": "not_checked" if not matching else
+                      "unresolved" if any(c.get("slot_state") == "searched_unresolved" for c in matching) else
+                      "checked_not_proof_of_completeness",
+        })
+    return audit
+
+
 def strategic_coverage_audit(requests, response_by_id, cards):
     """Record omissions and source/analysis gaps separately from publication quotas."""
     published_by_event = {}
@@ -684,6 +710,7 @@ def category_review_audit(
         discovery_checks = (
             entry.get("discovery_checks", []) if isinstance(entry, dict) else []
         )
+        topic_audit = topic_discovery_audit(category, discovery_checks)
         unavailable_sources = sum(
             isinstance(check, dict)
             and check.get("slot_state") == "source_unavailable"
@@ -768,6 +795,8 @@ def category_review_audit(
             {
                 "category": label,
                 "candidate_events": candidate_events,
+                "watch_topic_discovery": topic_audit,
+                "watch_topics_unverified": [row["topic"] for row in topic_audit if row["status"] != "checked_not_proof_of_completeness"],
                 "body_events": body_events,
                 "body_events_without_previous_updates": (
                     body_events_without_previous_updates
@@ -993,6 +1022,11 @@ def apply_review(
 
 
 def self_test() -> None:
+    coverage = topic_discovery_audit({"watch_topics": [{"id": "a"}, {"id": "b"}]}, [
+        {"query_id": "topic:a:vision-leading:en", "slot_state": "searched_unresolved", "resolved_candidate_count": 0}
+    ])
+    assert coverage[0]["status"] == "unresolved" and coverage[0]["leading_signal_queries"] == 1
+    assert coverage[1]["status"] == "not_checked"
     strategic_request = {"request_id": "r", "payload": {"events": [{"id": "g", "evidence": [{"title": "BIS restricts GPU remote access", "source_class": "official", "evidence_depth": "body"}]}]}, "_records": [{"_editor_event_id": "g", "title": "BIS restricts GPU remote access", "url": "https://bis.gov/example", "source_class": "official", "source_role": "primary_or_official", "excerpt": "BIS restricts GPU remote access. The new rule covers advanced computing systems used by companies headquartered in China. A license is required for certain data centers."}]}
     strategic = strategic_coverage_audit([strategic_request], {"r": {"events": [{"event_id": "g", "decision": "pending_validation"}]}}, [])
     assert len(strategic) == 1 and strategic[0]["primary_body_available"] and not strategic[0]["published"]

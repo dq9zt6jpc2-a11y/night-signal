@@ -64,6 +64,25 @@ or source-backed analysis and `previous_updates` contains no matching delta, tre
 that body Evidence as sufficient novelty context. Do not require the article to
 repeat its publication date inside the prose.
 
+Vision is to recognize meaningful changes before they become obvious. Within
+every category, distinguish actual technical capability, adoption, economics,
+supply constraints, policy, investment, execution and competitive position from
+noise. Look for dated primary evidence, including hiring changes, regulatory
+filings, equipment orders, construction, power connections and real operating
+results. A job ad is not proof of a project; distinguish replacement hiring from
+expansion and an observed listing from a newly posted listing. Look for contrary
+evidence, and do not invent a forecast or a causal link. No publication quota.
+
+Separate the age of each reported action from the publication date of its
+source. A mixed recap must be led by the distinct new action; omit obsolete
+release specifications and other known facts except the minimal dated context
+needed to understand that action. Keep the original fact IDs for grounding even
+when a historical fact is not mandatory in the new summary. Newly disclosed
+evidence about an older event may qualify, but label the disclosure rather than
+the old event as new. Do not treat a completed search as proof of completeness:
+review topic-level audit gaps and distinguish no supported change from source
+unavailability. Do not publish candidates or operational diagnostics as news.
+
 Write `state/$ISSUE_DATE/editor_review.json` with this shape:
 
 ```json
