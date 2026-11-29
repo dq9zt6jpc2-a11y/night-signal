@@ -591,8 +591,12 @@ def strategic_coverage_audit(requests, response_by_id, cards):
                 continue
             eid = str(event.get("id", ""))
             selected = published_by_event.get(f"{rid}:{eid}", [])
-            official = {str(row.get("url", "")) for row in rows
-                        if row.get("evidence_depth") == "body" and row.get("source_class") == "official"}
+            # Public packet rows intentionally omit URLs. Resolve the URLs from
+            # the matching internal records, not from invented packet fields.
+            official = {str(record.get("url", "")) for record in request.get("_records", [])
+                        if str(record.get("_editor_event_id", "")) == eid
+                        and core.effective_source_class(record) == "official"
+                        and core.record_evidence_depth(core.record_public_title(record), record) == "body"}
             cited = {str(source.get("url", "")) for card in selected
                      for source in card.get("detail", {}).get("sources", [])}
             has_analysis = any(card.get("detail", {}).get("summary_basis", {}).get("analysis_basis")
@@ -987,7 +991,7 @@ def apply_review(
 
 
 def self_test() -> None:
-    strategic_request = {"request_id": "r", "payload": {"events": [{"id": "g", "evidence": [{"title": "BIS restricts GPU remote access", "url": "https://bis.gov/example", "source_class": "official", "evidence_depth": "body"}]}]}}
+    strategic_request = {"request_id": "r", "payload": {"events": [{"id": "g", "evidence": [{"title": "BIS restricts GPU remote access", "source_class": "official", "evidence_depth": "body"}]}]}, "_records": [{"_editor_event_id": "g", "title": "BIS restricts GPU remote access", "url": "https://bis.gov/example", "source_class": "official", "source_role": "primary_or_official", "excerpt": "BIS restricts GPU remote access. The new rule covers advanced computing systems used by companies headquartered in China. A license is required for certain data centers."}]}
     strategic = strategic_coverage_audit([strategic_request], {"r": {"events": [{"event_id": "g", "decision": "pending_validation"}]}}, [])
     assert len(strategic) == 1 and strategic[0]["primary_body_available"] and not strategic[0]["published"]
     result_url = "https://example.invalid/result"
