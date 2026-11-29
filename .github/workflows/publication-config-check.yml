@@ -7,13 +7,19 @@ on:
       - '.github/workflows/**'
       - 'config/night_signal_operations.json'
       - 'scripts/publication_*.py'
+      - 'scripts/night_signal_operational_audit.py'
+      - 'scripts/recover_release_checkpoint.sh'
       - 'scripts/night_signal_editor_recovery_decision.py'
       - 'scripts/dispatch_editor_watchdog_probe.sh'
   pull_request:
     paths:
+      - 'scripts/night_signal_editor_recovery_decision.py'
+      - 'scripts/dispatch_editor_watchdog_probe.sh'
       - '.github/workflows/**'
       - 'config/night_signal_operations.json'
       - 'scripts/publication_*.py'
+      - 'scripts/night_signal_operational_audit.py'
+      - 'scripts/recover_release_checkpoint.sh'
 
 permissions:
   contents: read
@@ -25,3 +31,7 @@ jobs:
       - uses: actions/checkout@v5
       - name: Check the publication schedule against the operating policy
         run: python3 scripts/publication_schedule_audit.py
+      - name: Check recovery syntax and deadline classification
+        run: |
+          bash -n scripts/recover_release_checkpoint.sh
+          python3 scripts/night_signal_operational_audit.py --self-test
