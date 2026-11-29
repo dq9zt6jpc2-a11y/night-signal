@@ -174,7 +174,8 @@ def near_window_wait_seconds(
         policy.final_collection_not_before,
         tzinfo=ZoneInfo(policy.timezone),
     )
-    seconds = int((start - current).total_seconds())
+    from math import ceil
+    seconds = ceil((start - current).total_seconds())
     if 0 < seconds <= max_wait_minutes * 60:
         return seconds
     return 0

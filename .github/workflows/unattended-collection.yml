@@ -52,7 +52,7 @@ jobs:
     needs: owner_guard
     if: ${{ needs.owner_guard.outputs.proceed == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 105
+    timeout-minutes: 125
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -86,7 +86,7 @@ jobs:
         run: |
           ACTION="$(python3 scripts/publication_timing.py --decision --event-name "$GITHUB_EVENT_NAME")"
           if [[ "$GITHUB_EVENT_NAME" == "schedule" && "$ACTION" == "wait" ]]; then
-            WAIT_SECONDS="$(python3 scripts/publication_timing.py --near-window-wait-seconds --max-wait-minutes 30)"
+            WAIT_SECONDS="$(python3 scripts/publication_timing.py --near-window-wait-seconds --max-wait-minutes 50)"
             if (( WAIT_SECONDS > 0 )); then
               echo "Retaining this runner for ${WAIT_SECONDS}s until the final collection window."
               sleep "$WAIT_SECONDS"

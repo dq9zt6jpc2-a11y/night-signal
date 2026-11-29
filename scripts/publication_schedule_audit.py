@@ -84,7 +84,7 @@ def main() -> int:
         fail("Evidence collection cannot publish the isolated cloud handoff")
     if "--near-window-wait-seconds" not in collection:
         fail("near-window scheduled runners are still discarded before 13:15")
-    if "timeout-minutes: 105" not in collection:
+    if "timeout-minutes: 125" not in collection or "--max-wait-minutes 50" not in collection:
         fail("Evidence owner timeout does not cover bounded waiting plus collection")
     if "models: read" in collection or "models.github.ai" in collection:
         fail("active collection must not depend on retired GitHub Models")
