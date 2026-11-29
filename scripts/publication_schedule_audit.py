@@ -80,6 +80,8 @@ def main() -> int:
         fail("Evidence collection needs one non-cancelling owner")
     if "cancel-in-progress: false" not in collection:
         fail("a delayed Evidence run must not cancel an active collector")
+    if 'gh workflow run publication-watchdog.yml --ref main' not in collection or 'needs.collect.outputs.sealed' not in collection:
+        fail("sealed Evidence needs a direct watchdog wakeup in addition to completion events")
     if "contents: write" not in collection:
         fail("Evidence collection cannot publish the isolated cloud handoff")
     if "--near-window-wait-seconds" not in collection:
