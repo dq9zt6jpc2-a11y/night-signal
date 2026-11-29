@@ -4,9 +4,6 @@ on:
   schedule:
     - cron: "17 01 * * *"
   workflow_dispatch:
-  pull_request:
-    paths:
-      - '.github/workflows/editor-readiness.yml'
 
 permissions:
   contents: read
@@ -17,9 +14,8 @@ concurrency:
 
 jobs:
   readiness:
-    # Only the reviewed first-party setup branch can run the one-time premerge
-    # check. Ordinary pull requests and forks never receive provider credentials.
-    if: github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'quality/final-publication-hardening')
+    # Production credentials are restricted to trusted main after premerge verification.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
