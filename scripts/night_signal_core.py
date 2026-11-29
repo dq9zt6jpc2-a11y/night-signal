@@ -1487,12 +1487,12 @@ def editor_candidate_boundary(
 
 AI_CONTROL_TOPIC = "ai_compute_semiconductor_controls"
 AI_CONTROL_TITLE_RE = re.compile(
-    r"ASML|MATCH Act|EUV|DUV|HBM|GPU|semiconductor|AI chips?|advanced computing|"
+    r"ASML|MATCH Act|EUV|DUV|HBM|GPU|semiconductor|AI chips?|advanced computing|AI半導体|計算資源|"
     r"先端半導体|半導体製造装置|露光装置|半导体|光刻机", re.I
 )
 AI_CONTROL_CHANGE_RE = re.compile(
-    r"export controls?|remote access|servic(?:e|ing)|restric|licen[cs]|sanction|"
-    r"oppos|resist|ban|prohibit|impos|rule|法案|規制|許可|保守|修理|制裁|出口管制|限制",
+    r"export controls?|remote access|servicing|restric|licen[cs]|sanction|"
+    r"oppos|resist|\bban(?:s|ned|ning)?\b|prohibit|impos|\brules?\b|法案|規制|許可|保守|制裁|出口管制|限制",
     re.I,
 )
 AI_CONTROL_REGION_RE = re.compile(
@@ -1549,7 +1549,7 @@ ARTICLE_REQUIRED_FACT_TAIL_RE = re.compile(
     r"(?:氏|さん)[（(][^）)]{0,60}[）)]\s*19\d{2}年|"
     r"まずは一度、?ぜひ|"
     r"What to do before the window closes|"
-    r"Reference\s*[:：]",
+    r"Reference\s*[:：]|NIKKEI Prime|NIKKEI BizGate|NIKKEI FT the World|フォローする\s*有料会員",
     re.I,
 )
 ARTICLE_OPTIONAL_REQUIRED_FACT_RE = re.compile(
@@ -1628,6 +1628,9 @@ def article_source_window(record: dict[str, Any]) -> str:
         start = author_close + len("閉じる")
     related_links = raw.find("【関連リンク】", start)
     end = related_links if related_links >= 0 else len(raw)
+    tail = ARTICLE_REQUIRED_FACT_TAIL_RE.search(raw, min(end, start + 120), end)
+    if tail:
+        end = tail.start()
     for match in ARTICLE_CONTENT_END_RE.finditer(raw, max(0, start + 120), end):
         end = match.start()
         break
@@ -2340,8 +2343,6 @@ def publication_evidence_record(
     title = record_public_title(record)
     excerpt = reader_facing_text(record.get("excerpt") or record.get("evidence") or "", 2400)
     category_label = str(category.get("label", ""))
-    if category_label == "OpenAI" and explicitly_historical_announcement(title, excerpt, issue_date):
-        return False
     if (
         not title
         or not excerpt
@@ -3339,6 +3340,23 @@ def discovery_queries(category: dict[str, Any], issue_date: str) -> list[dict[st
                     "locale": locale,
                 })
 
+        for host, query in (
+            ("bis.gov", '("remote access" OR "advanced computing" OR "export controls")'),
+            ("foreign.senate.gov", '("MATCH Act" OR "semiconductor manufacturing equipment")'),
+            ("rijksoverheid.nl", '("MATCH Act" OR ASML)'),
+        ):
+            queries.append({
+                "query_id": f"topic:{AI_CONTROL_TOPIC}:primary:{host}",
+                "purpose": "watch_topic",
+                "watch_topic_ids": [AI_CONTROL_TOPIC],
+                "query": f"site:{host} {query} when:3d",
+                "provider": "bing_rss",
+                "fallback_provider": "google_news_rss",
+                "channel": "web",
+                "allowed_hosts": [host],
+                "target_source_class": "official",
+            })
+
     axis_only_terms = list(
         dict.fromkeys(
             str(term).strip()
@@ -3485,6 +3503,7 @@ def depth_recovery_queries(
         len(body_events) >= 2
         and len(weak_topics) < weak_threshold
         and not headline_topics
+        and not any(t.get("id") == AI_CONTROL_TOPIC for t in weak_topics)
     ):
         return []
 
@@ -3505,6 +3524,7 @@ def depth_recovery_queries(
     prioritized = sorted(
         weak_topics,
         key=lambda topic: (
+            str(topic["id"]) != AI_CONTROL_TOPIC,
             str(topic["id"]) not in headline_topics,
             str(topic["id"]),
         ),
@@ -3938,21 +3958,33 @@ def explicitly_historical_announcement(title: str, lead: str, issue_date: str) -
     # Keep reports of a concrete new development, not mere publication dates.
     if re.search(r"訂正|修正|新たに|追加|更新|判明|今回|\b(?:correct\w*|update\w*|newly|reveal\w*)\b", title, re.I):
         return False
-    # Only the first substantive clause is used, not dates in background.
-    first = re.split(r"[。！？\n]|(?<=[.!?])\s+(?=[A-Z])", lead.strip(), maxsplit=1)[0][:620]
-    if not event_re.search(first):
-        return False
-    event_dates = explicit_title_event_dates(first, issue_day)
-    if event_dates:
-        return all((issue_day - d).days > 7 for d in event_dates)
-    for year, month in re.findall(r"(?<!\d)(20\d{2})\s*年\s*(\d{1,2})\s*月", first):
-        if 1 <= int(month) <= 12 and (issue_day.year - int(year)) * 12 + issue_day.month - int(month) >= 2:
-            return True
-    english = re.search(
-        r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+(20\d{2})\b",
-        first, re.I,
+    # Consider all factual points, but only clauses describing the same kind
+    # of announcement as the headline. Do not confuse historic context with
+    # a new announcement; a recent matching action defeats the stale signal.
+    action_groups = (
+        r"発表|公開|発売|提供開始|\b(?:announc\w*|releas\w*|launch\w*|unveil\w*)\b",
+        r"要請|求めた|求める|\b(?:ask\w*|request\w*)\b",
     )
-    return bool(english and int(english.group(1)) < issue_day.year)
+    groups = [re.compile(pattern, re.I) for pattern in action_groups if re.search(pattern, title, re.I)]
+    older = False
+    for clause in re.split(r"[。！？\n]|(?<=[.!?])\s+(?=[A-Z])", lead.strip()):
+        if not any(group.search(clause) for group in groups):
+            continue
+        event_dates = explicit_title_event_dates(clause, issue_day)
+        if any(0 <= (issue_day - d).days <= 7 for d in event_dates):
+            return False
+        if event_dates and all((issue_day - d).days > 7 for d in event_dates):
+            older = True
+        for year, month in re.findall(r"(?<!\d)(20\d{2})\s*年\s*(\d{1,2})\s*月", clause):
+            if 1 <= int(month) <= 12 and (issue_day.year - int(year)) * 12 + issue_day.month - int(month) >= 2:
+                older = True
+        english = re.search(
+            r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+(20\d{2})\b",
+            clause, re.I,
+        )
+        if english and int(english.group(1)) < issue_day.year:
+            older = True
+    return older
 
 
 def record_is_delayed_untrusted_recap(
@@ -5589,8 +5621,8 @@ def normalize_result(
             ("invalid_summary_point", invalid_point_shape),
             ("expired_plan_claim", any(expired_plan_claim(fact, issue_date) for fact in facts)),
             ("historical_announcement_as_new",
-             category.get("label") == "OpenAI" and change_class == "new_event"
-             and bool(facts) and explicitly_historical_announcement(title, facts[0], issue_date)),
+             change_class == "new_event"
+             and explicitly_historical_announcement(title, "。".join(facts), issue_date)),
             ("unsupported_summary_point", bool(unsupported_facts)),
             (
                 "invalid_source_fact_id",
@@ -5721,7 +5753,7 @@ def normalize_result(
                 "source_published_date": source_date,
                 "topic_value_class": topic_value,
                 "priority_class": (
-                    str(item.get("priority_class"))
+                    "top" if topic == AI_CONTROL_TOPIC else str(item.get("priority_class"))
                     if item.get("priority_class") in {"top", "priority", "standard"}
                     else "standard"
                 ),
@@ -5958,6 +5990,9 @@ def self_test() -> None:
     assert ai_control_material_title("ASML China servicing restrictions: Dutch PM opposes MATCH Act")
     assert ai_control_material_title("BIS issues rule addressing remote access to advanced semiconductors")
     assert not ai_control_material_title("GPU gaming benchmark")
+    assert not ai_control_material_title("GPU repair service in China")
+    assert explicitly_historical_announcement("OpenAIがGPTを公開", "高品質なモデルを提供。11月17日に公開された。", "2026-11-29")
+    assert not explicitly_historical_announcement("OpenAIが新モデルを発表", "11月17日に旧モデルを公開した。11月28日に新モデルを発表した。", "2026-11-29")
     assert explicitly_historical_announcement(
         "OpenAI asks investors to avoid rivals",
         "OpenAI asked investors in October 2024 to avoid funding competitors.",
