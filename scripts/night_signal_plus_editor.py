@@ -593,10 +593,12 @@ def strategic_coverage_audit(requests, response_by_id, cards):
             selected = published_by_event.get(f"{rid}:{eid}", [])
             # Public packet rows intentionally omit URLs. Resolve the URLs from
             # the matching internal records, not from invented packet fields.
+            official_titles = {str(row.get("title", "")) for row in rows
+                               if row.get("evidence_depth") == "body" and row.get("source_class") == "official"}
             official = {str(record.get("url", "")) for record in request.get("_records", [])
                         if str(record.get("_editor_event_id", "")) == eid
                         and core.effective_source_class(record) == "official"
-                        and core.record_evidence_depth(core.record_public_title(record), record) == "body"}
+                        and core.record_public_title(record) in official_titles}
             cited = {str(source.get("url", "")) for card in selected
                      for source in card.get("detail", {}).get("sources", [])}
             has_analysis = any(card.get("detail", {}).get("summary_basis", {}).get("analysis_basis")
