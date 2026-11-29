@@ -1451,8 +1451,79 @@ def reader_public_copy_ok(text: str, *, kind: str) -> bool:
     return not state_contract.public_render_copy_violations(text, kind=kind)
 
 
+F1_DIRECT_RE = re.compile(
+    r"(?<![A-Za-z0-9])F1(?![A-Za-z0-9])|\bFormula\s*(?:1|One)\b|フォーミュラ1|"
+    r"ADUO|パワーユニット|グリッド降格|ポールポジション", re.I
+)
+F1_NON_COMPETITION_RE = re.compile(
+    r"MotoGP|モトGP|ロードレース|道路安全|Road Safety Index|"
+    r"(?<![A-Za-z0-9])F[23](?![A-Za-z0-9])|\bFormula [23]\b|"
+    r"IndyCar|インディカー|NASCAR|WRC|ラリー選手権|WEC|耐久選手権|Formula E|フォーミュラE",
+    re.I,
+)
+F1_SEAT_CHANGE_RE = re.compile(
+    r"F1.{0,45}(?:昇格|参戦|起用|デビュー|契約|シート)|"
+    r"(?:昇格|参戦|起用|デビュー).{0,30}F1|"
+    r"\b(?:F1|Formula 1)\b.{0,60}\b(?:seat|promotion|debut|signs|contract)\b",
+    re.I,
+)
+F1_PU_TECH_RE = re.compile(
+    r"\b(?:power unit|PU|ERS|MGU-K|gearbox|energy recovery|combustion|engine|drivetrain)\b|"
+    r"パワーユニット|エンジン|回生|ギアボックス|駆動系|電力配分", re.I
+)
+F1_HONDA_ASTON_RE = re.compile(r"Honda|ホンダ|Aston Martin|アストンマーティン|HRC", re.I)
+F1_REG_TECH_RE = re.compile(
+    r"規則|規制|ルール|技術指令|予算上限|空力試験|空力開発|開発制限|ADUO|"
+    r"\b(?:regulations?|technical directive|cost cap|aerodynamic testing|development restrictions?)\b",
+    re.I,
+)
+F1_MINOR_ENFORCEMENT_RE = re.compile(
+    r"ピットレーン.{0,35}(?:速度|違反|罰金)|"
+    r"\bpit[- ]lane\b.{0,70}\b(?:speed|speeding|fine|infringement)\b|"
+    r"\b(?:fined|fine)\b.{0,60}\bpit[- ]lane\b",
+    re.I,
+)
+F1_MATERIAL_SANCTION_RE = re.compile(
+    r"グリッド降格|失格|出場停止|選手権ポイント|ポイント剥奪|予算上限|空力試験|"
+    r"\b(?:grid penalty|grid drop|disqualif\w*|championship points|cost cap|aerodynamic testing)\b",
+    re.I,
+)
+
+
+def f1_subject_relevant(title: str, summary: str = "") -> bool:
+    """Require an actual F1 subject, rather than an incidental FIA or driver mention."""
+    if F1_NON_COMPETITION_RE.search(title) and not F1_SEAT_CHANGE_RE.search(title):
+        return False
+    if ENTITY_SCOPE_NOISE_RE["F1"].search(title) and not F1_SEAT_CHANGE_RE.search(title):
+        return False
+    if F1_DIRECT_RE.search(title):
+        return True
+    if F1_COMPETITION_IDENTITY_RE.search(title):
+        return True
+    # Japanese team names are ambiguous outside F1; require competition context.
+    if re.search(r"アストンマーティン|メルセデス|フェラーリ|マクラーレン|レッドブル|ウィリアムズ|アロンソ|ラッセル|ノリス|フェルスタッペン", title):
+        if re.search(r"GP|予選|決勝|グリッド|フリー走行|PU|パワーユニット|空力|選手権|予算上限|レース", title, re.I):
+            return True
+        if F1_DIRECT_RE.search(summary[:600]):
+            return True
+    return bool(
+        F1_HONDA_ASTON_RE.search(title)
+        and F1_PU_TECH_RE.search(title)
+        and F1_DIRECT_RE.search(summary[:600])
+    )
+
+
+def f1_minor_item(title: str, summary: str = "") -> bool:
+    return bool(
+        F1_MINOR_ENFORCEMENT_RE.search(title)
+        and not F1_MATERIAL_SANCTION_RE.search(f"{title} {summary[:1000]}")
+    )
+
+
 def category_identity_ok(category_label: str, title: str, summary: str) -> bool:
     category = configured_category_contracts().get(category_label, {})
+    if category_label == "F1":
+        return f1_subject_relevant(title, summary)
     if category_label == "OpenAI" and ENTITY_SCOPE_NOISE_RE["OpenAI"].search(title):
         return False
     if not category.get("allow_sports_results", False) and SPORTS_RESULT_RE.search(title):
@@ -1483,7 +1554,7 @@ def editor_candidate_boundary(
         and not state_contract.navigation_shell_text(text)
         and not state_contract.NO_UPDATE_ASSERTION_RE.search(text)
         and material_event_candidate(title, excerpt)
-        and category_identity_ok(category_label, f"{source_label} {title}", excerpt)
+        and category_identity_ok(category_label, title if category_label == "F1" else f"{source_label} {title}", excerpt)
     )
 
 
@@ -2183,8 +2254,10 @@ def record_is_low_importance_routine(
         and not SPACEX_LAUNCH_EXCEPTION_RE.search(title)
     ):
         return True
+    if category_label == "F1" and f1_minor_item(title, excerpt):
+        return True
     entity_noise = ENTITY_SCOPE_NOISE_RE.get(category_label)
-    if entity_noise is not None and entity_noise.search(title):
+    if entity_noise is not None and entity_noise.search(title) and not (category_label == "F1" and F1_SEAT_CHANGE_RE.search(title)):
         return True
     if (
         category_label == "SoftBank"
@@ -5075,6 +5148,15 @@ def derived_watch_topic(
         for topic_id in record.get("watch_topic_ids", [])
         if str(topic_id) in valid_topic_ids
     ]
+    if category.get("label") == "F1" and texts:
+        title = texts[0]
+        # Query hits are discovery metadata, not evidence of topical relevance.
+        if "honda_aston_pu" in valid_topic_ids and F1_HONDA_ASTON_RE.search(title) and F1_PU_TECH_RE.search(title):
+            return "honda_aston_pu"
+        if "fia_regulation_development" in valid_topic_ids and F1_REG_TECH_RE.search(title):
+            return "fia_regulation_development"
+        if "race_schedule_results" in valid_topic_ids:
+            return "race_schedule_results"
     # The specific strategic supply-chain event takes precedence over broad
     # macro terms when the actual headline establishes the subject.
     if AI_CONTROL_TOPIC in valid_topic_ids and texts and ai_control_material_title(texts[0]):
@@ -5621,6 +5703,7 @@ def normalize_result(
         ]
         rejection_checks = [
             ("invalid_summary_point", invalid_point_shape),
+            ("f1_subject_or_importance", category.get("label") == "F1" and (not f1_subject_relevant(title, summary) or f1_minor_item(title, summary))),
             ("expired_plan_claim", any(expired_plan_claim(fact, issue_date) for fact in facts)),
             ("historical_announcement_as_new",
              change_class == "new_event"
@@ -5989,6 +6072,19 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
 
 
 def self_test() -> None:
+    assert not category_identity_ok("F1", "ホンダ、FIA道路安全指数で初の5スター評価を獲得", "Honda FIA")
+    assert not category_identity_ok("F1", "マルク・マルケス、MotoGP引退を表明", "Fernando Alonso comments on retirement")
+    assert not category_identity_ok("F1", "山越陽悠、F3チーム離脱", "FIA F3")
+    assert not category_identity_ok("F1", "Honda unveils a new road car", "FIA Honda")
+    assert f1_minor_item("FIA、Audiのピットレーン違反で罰金を科す", "500ユーロの罰金")
+    assert not f1_minor_item("F1ピットレーン違反でグリッド降格", "グリッド降格")
+    assert category_identity_ok("F1", "F1ウィリアムズ、予算超過で罰金と空力試験枠削減", "")
+    assert category_identity_ok("F1", "F1カタールGP、予選でラッセルがポールポジション獲得", "")
+    assert category_identity_ok("F1", "F2 champion signs F1 seat", "")
+    f1_contract = configured_category_contracts()["F1"]
+    assert derived_watch_topic(f1_contract, [{"watch_topic_ids": ["honda_aston_pu"]}], "アストンマーティン、アロンソのGP出場を確認") == "race_schedule_results"
+    assert derived_watch_topic(f1_contract, [], "Honda・Aston Martinのパワーユニット開発") == "honda_aston_pu"
+    assert derived_watch_topic(f1_contract, [], "F1のタイヤ使用ルール変更") == "fia_regulation_development"
     assert ai_control_material_title("ASML China servicing restrictions: Dutch PM opposes MATCH Act")
     assert ai_control_material_title("BIS issues rule addressing remote access to advanced semiconductors")
     assert ai_control_material_title("BIS Issues Rule Addressing Remote Access to American Super Intelligence Technology")
