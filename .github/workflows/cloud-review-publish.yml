@@ -98,6 +98,12 @@ jobs:
               exit 1
             fi
             run="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$INDEPENDENT_RUN_ID")"
+            # A directly dispatched consumer can start before the producer finishes its last job.
+            for attempt in {1..12}; do
+              [[ "$(jq -r .status <<< "$run")" == "completed" ]] && break
+              sleep 5
+              run="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$INDEPENDENT_RUN_ID")"
+            done
             sha="$(jq -er '.head_sha | select(test("^[0-9a-f]{40}$"))' <<< "$run")"
             jq -e --arg repo "$GITHUB_REPOSITORY" '
               .path == ".github/workflows/independent-editor-trial.yml" and

@@ -42,6 +42,7 @@ jobs:
     outputs:
       resume: ${{ steps.resume.outputs.eligible }}
       retry_at: ${{ steps.resume.outputs.retry_at }}
+      ready: ${{ steps.generate.outcome == 'success' && steps.save.outcome == 'success' }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -173,3 +174,18 @@ jobs:
             -f "history_commit=$HISTORY_COMMIT" \
             -f "resume_run_id=$GITHUB_RUN_ID" \
             -f "watchdog_probe=$WATCHDOG_PROBE"
+
+  publish_review:
+    needs: trial
+    if: ${{ needs.trial.outputs.ready == 'true' && !inputs.sample && (inputs.watchdog_probe || inputs.supplement) && github.ref == 'refs/heads/main' && vars.NIGHT_SIGNAL_EDITOR_AUTO_PUBLISH == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch validated publication directly
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_DATE: ${{ inputs.issue_date }}
+        run: gh workflow run cloud-review-publish.yml --ref main -f "issue_date=$ISSUE_DATE" -f "independent_run_id=$GITHUB_RUN_ID"
