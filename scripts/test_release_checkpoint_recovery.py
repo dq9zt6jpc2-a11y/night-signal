@@ -112,6 +112,19 @@ else: sys.exit(2)
         self.assertIn("resume_run_id=123", calls[0])
         self.assertEqual(self.run_case(published=True, editors=[self.probe(), {"displayTitle": "Independent editor supplement " + TODAY, "status": "completed"}]), ([], True))
 
+    def test_completed_supplement_recovered_once(self):
+        supplement = {"displayTitle": "Independent editor supplement " + TODAY,
+                      "databaseId": 456, "status": "completed", "conclusion": "success"}
+        calls, handled = self.run_case(published=True, editors=[self.probe(), supplement])
+        self.assertTrue(handled)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][2], "cloud-review-publish.yml")
+        self.assertIn("independent_run_id=456", calls[0])
+        self.assertIn("recovery_attempt=1", calls[0])
+        recovered = {"displayTitle": "Publish reviewed NIGHT SIGNAL " + TODAY + " recovery independent 456",
+                     "status": "completed", "conclusion": "success"}
+        self.assertEqual(self.run_case(published=True, editors=[supplement], releases=[recovered]), ([], True))
+
     def test_free_only_and_api_failure(self):
         self.assertEqual(self.run_case(editors=[self.probe()], free=False)[0], [])
         self.assertEqual(self.run_case(committed=True, api_failure=True)[0], [])
