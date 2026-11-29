@@ -29,7 +29,7 @@ if [[ "$published" != true && -f .night-signal-issue-date &&
       -f "state/$issue_date/plus_review_receipt.json" &&
       -f "site/$issue_date/index.html" ]]; then
   mark_handled
-  [[ "$now" -lt 2210 ]] || { echo "No remaining Pages recovery budget."; exit 0; }
+  [[ "$now" < "2210" ]] || { echo "No remaining Pages recovery budget."; exit 0; }
   tree="$(git rev-parse HEAD:site)"
   git fetch origin main
   [[ "$(git rev-parse FETCH_HEAD:site)" == "$tree" ]] || { echo "Site changed; wait for fresh checkout."; exit 0; }
@@ -44,7 +44,7 @@ if [[ "$published" != true && -f .night-signal-issue-date &&
   exit 0
 fi
 # Reuse a successful independent review if the publisher dispatch was lost.
-[[ "$now" -lt 2130 ]] || exit 0
+[[ "$now" < "2130" ]] || exit 0
 if [[ "${FREE_AI_VERIFIED:-}" != true || "${AUTO_PUBLISH_ENABLED:-}" != true ]]; then exit 0; fi
 editors="$(list_runs independent-editor-trial.yml)"
 if jq -e 'length >= 100 or any(.[]; .status != "completed")' <<< "$editors" >/dev/null; then
@@ -56,7 +56,7 @@ probe="Independent editor watchdog probe $issue_date"
 supplement="Independent editor supplement $issue_date"
 if [[ "$published" == true ]]; then
   mark_handled
-  [[ "$now" -lt 2045 ]] || { echo "No remaining supplement budget."; exit 0; }
+  [[ "$now" < "2045" ]] || { echo "No remaining supplement budget."; exit 0; }
   if jq -e --arg title "$supplement" 'any(.[]; .displayTitle == $title)' <<< "$editors" >/dev/null; then
     echo "Bounded supplement already attempted."
     exit 0
