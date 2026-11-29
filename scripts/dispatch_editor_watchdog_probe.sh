@@ -10,7 +10,7 @@ fi
 issue_date="$(jq -er .issue_date <<< "$decision")"
 title="Independent editor watchdog probe $issue_date"
 runs="$(gh run list --workflow independent-editor-trial.yml --branch main \
-  --created ">=$issue_date" --limit 100 --json displayTitle,status,conclusion,databaseId)"
+  --created ">=${issue_date}T00:00:00+09:00" --limit 100 --json displayTitle,status,conclusion,databaseId)"
 if jq -e --arg title "$title" \
   'length >= 100 or any(.[]; .status != "completed")' <<< "$runs" > /dev/null; then
   echo "An editor run is active, this issue was already probed, or the run query may be truncated."
