@@ -1460,6 +1460,8 @@ def category_identity_ok(category_label: str, title: str, summary: str) -> bool:
     terms = category_identity_terms(category_label)
     if not terms:
         return True
+    if category_label == "アジア経済" and ai_control_material_title(title) and AI_CONTROL_REGION_RE.search(f"{title} {summary}"):
+        return True
     text = f"{title} {summary}".lower()
     if category_label == "F1" and F1_COMPETITION_IDENTITY_RE.search(text):
         return True
@@ -1487,7 +1489,7 @@ def editor_candidate_boundary(
 
 AI_CONTROL_TOPIC = "ai_compute_semiconductor_controls"
 AI_CONTROL_TITLE_RE = re.compile(
-    r"ASML|MATCH Act|EUV|DUV|HBM|GPU|semiconductor|AI chips?|advanced computing|AI半導体|計算資源|"
+    r"ASML|MATCH Act|EUV|DUV|HBM|GPU|semiconductor|AI chips?|advanced computing|super intelligence|AI半導体|計算資源|"
     r"先端半導体|半導体製造装置|露光装置|半导体|光刻机", re.I
 )
 AI_CONTROL_CHANGE_RE = re.compile(
@@ -1496,7 +1498,7 @@ AI_CONTROL_CHANGE_RE = re.compile(
     re.I,
 )
 AI_CONTROL_REGION_RE = re.compile(
-    r"中国|台湾|\b(?:China|Chinese|Taiwan|PRC|Macau|Singapore|Malaysia)\b",
+    r"中国|台湾|懸念国|\b(?:China|Chinese|Taiwan|PRC|Macau|Singapore|Malaysia|countries of concern|Country Group D:5)\b",
     re.I,
 )
 
@@ -5989,8 +5991,11 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
 def self_test() -> None:
     assert ai_control_material_title("ASML China servicing restrictions: Dutch PM opposes MATCH Act")
     assert ai_control_material_title("BIS issues rule addressing remote access to advanced semiconductors")
+    assert ai_control_material_title("BIS Issues Rule Addressing Remote Access to American Super Intelligence Technology")
     assert not ai_control_material_title("GPU gaming benchmark")
     assert not ai_control_material_title("GPU repair service in China")
+    assert category_identity_ok("アジア経済", "BIS Issues Rule Addressing Remote Access to American Super Intelligence Technology", "The rule covers companies headquartered in countries of concern.")
+    assert not category_identity_ok("アジア経済", "US GPU launch", "A gaming card is launched in America.")
     assert explicitly_historical_announcement("OpenAIがGPTを公開", "高品質なモデルを提供。11月17日に公開された。", "2026-11-29")
     assert not explicitly_historical_announcement("OpenAIが新モデルを発表", "11月17日に旧モデルを公開した。11月28日に新モデルを発表した。", "2026-11-29")
     assert explicitly_historical_announcement(
