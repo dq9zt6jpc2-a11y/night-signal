@@ -4,8 +4,12 @@ run-name: Audit NIGHT SIGNAL publication ${{ inputs.issue_date || github.run_id 
 on:
   schedule:
     - cron: "30 04 * * *"
+    - cron: "37 06 * * *"
     - cron: "17 07 * * *"
+    - cron: "07 08 * * *"
+    - cron: "07 09 * * *"
     - cron: "15 10 * * *"
+    - cron: "07 11 * * *"
   workflow_run:
     workflows:
       - Publish reviewed NIGHT SIGNAL
