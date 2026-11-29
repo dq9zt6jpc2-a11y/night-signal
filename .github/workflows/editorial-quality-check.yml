@@ -1,0 +1,37 @@
+name: Check NIGHT SIGNAL editorial quality
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/night_signal_core.py'
+      - 'scripts/night_signal_editor.py'
+      - 'scripts/night_signal_plus_editor.py'
+      - 'scripts/night_signal_independent_editor.py'
+      - 'scripts/night_signal_evidence.py'
+      - 'scripts/night_signal_state.py'
+      - 'config/night_signal_coverage.json'
+      - 'config/night_signal_sources.json'
+      - '.github/workflows/editorial-quality-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  editorial-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validate source registry and core regression tests
+        run: |
+          PYTHONPATH=scripts python3 -c 'import night_signal_core as c; import night_signal_evidence as e; e.validate_source_configuration(c.load_object(c.COVERAGE_CONFIG), c.load_object(c.SOURCE_CONFIG)); c.self_test(); import night_signal_plus_editor as p; p.self_test()'
+      - name: Verify independent editor analysis transport and event isolation
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          import night_signal_independent_editor as e
+          event = {"id": "g001", "evidence": [{"id": "e001", "body": "[e001:f01] A fact"}, {"id": "e002", "body": "[e002:f01] A second source"}]}
+          item = {"title": "規制強化", "topic": "decision_or_policy", "priority": "top", "change": "new_event", "points": [["事実", "e001:f01"]], "analysis": {"inference": "影響の可能性", "counterargument": "反証", "remaining_uncertainty": "確認事項", "confidence": "medium", "evidence_ids": ["e001", "e002"]}}
+          assert e.expand_compact_review({"decision":"publish","items":[item]}, event)["events"][0]["items"][0]["analysis"] == item["analysis"]
+          item["analysis"]["evidence_ids"] = ["e001","e999"]
+          assert "analysis" not in e.expand_compact_review({"decision":"publish","items":[item]}, event)["events"][0]["items"][0]
+          PY

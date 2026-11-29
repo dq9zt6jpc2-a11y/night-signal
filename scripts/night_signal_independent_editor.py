@@ -60,9 +60,18 @@ def expand_compact_review(raw, event):
             refs = list(dict.fromkeys(point[1:]))
             points.append({"text": point[0], "source_fact_ids": refs,
                            "evidence_ids": list(dict.fromkeys(inventory[ref] for ref in refs))})
-        items.append({"title": item.get("title"), "summary_points": points,
-                      "information_complete": True, "topic_value_class": item.get("topic"),
-                      "priority_class": item.get("priority"), "change_class": item.get("change")})
+        expanded = {"title": item.get("title"), "summary_points": points,
+                    "information_complete": True, "topic_value_class": item.get("topic"),
+                    "priority_class": item.get("priority"), "change_class": item.get("change")}
+        # Optional analysis is validated independently and cannot invalidate
+        # the factual news item. Only same-event evidence IDs are permitted.
+        analysis = item.get("analysis")
+        if isinstance(analysis, dict):
+            refs = analysis.get("evidence_ids")
+            valid_ids = {row["id"] for row in event["evidence"]}
+            if isinstance(refs, list) and all(isinstance(ref, str) and ref in valid_ids for ref in refs):
+                expanded["analysis"] = analysis
+        items.append(expanded)
     return {"events": [{"event_id": event["id"], "decision": raw.get("decision"), "items": items}]}
 
 
@@ -218,7 +227,8 @@ def category_rounds(tasks):
     def priority(index):
         rows = tasks[index][1]["evidence"]
         body = [r for r in rows if r.get("evidence_depth") == "body"]
-        return (not body, not any(r.get("source_class") == "official" for r in body), index)
+        strategic = any(editor.core.ai_control_material_title(r.get("title", "")) for r in body)
+        return (not body, not strategic, not any(r.get("source_class") == "official" for r in body), index)
 
     ordered = [sorted(group, key=priority) for group in groups.values()]
     return [group[n] for n in range(max(map(len, ordered), default=0)) for group in ordered if n < len(group)]
@@ -317,7 +327,16 @@ background_or_navigation, wrong_entity_or_category, no_material_update, insuffic
 For headline-only material use insufficient_evidence unless a distinct supported exclusion applies.
 Check the actual entity; similar names across industries are not evidence of relevance.
 Reader-facing titles and every summary point must be in Japanese, including for English sources.
-Do not repeat the input, include analysis, or add an events envelope.
+Do not repeat the input or add an events envelope. For material strategic changes
+(export controls, compute supply, power, AI research capability, major business
+economics), prioritize the actual new decision, action or evidence, not the
+publication date. State the current change first; older announcements are context
+only. A proposal is not an enacted rule. Prefer official sources for policy.
+When two independent body sources support it, optionally add to an item:
+"analysis":{"inference":"日本語の因果・影響の推論","counterargument":"最も強い反証",
+"remaining_uncertainty":"次に確認すべき事実・条件","confidence":"medium",
+"evidence_ids":["e001","e002"]}. Separate inference from confirmed facts.
+If analysis cannot be supported, omit it; never delay or weaken the verified news.
 """
     compact_policy = inference_policy(packet["policy"])
     tasks = [
