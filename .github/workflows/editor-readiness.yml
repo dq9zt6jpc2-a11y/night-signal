@@ -1,0 +1,57 @@
+name: Check NIGHT SIGNAL editor readiness
+
+on:
+  schedule:
+    - cron: "17 01 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: night-signal-editor-readiness
+  cancel-in-progress: false
+
+jobs:
+  readiness:
+    # Production credentials are restricted to trusted main after premerge verification.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify existing free-only editor configuration and live inference
+        env:
+          FREE_VERIFIED: ${{ vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED }}
+          AUTO_PUBLISH: ${{ vars.NIGHT_SIGNAL_EDITOR_AUTO_PUBLISH }}
+          ACCOUNT: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          TOKEN: ${{ secrets.NIGHT_SIGNAL_WORKERS_AI_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+          if os.environ.get("FREE_VERIFIED") != "true" or os.environ.get("AUTO_PUBLISH") != "true":
+              sys.exit("Required free-only or auto-publication permission is not enabled; no inference requested.")
+          account, token = os.environ.get("ACCOUNT", ""), os.environ.get("TOKEN", "")
+          if not re.fullmatch(r"[0-9a-f]{32}", account) or not token:
+              sys.exit("Existing editor credentials are unavailable; no inference requested.")
+          payload = {"messages": [{"role": "user", "content": 'Return exactly {"ok":true} as JSON.'}],
+                     "max_completion_tokens": 32, "temperature": 0,
+                     "chat_template_kwargs": {"enable_thinking": False},
+                     "response_format": {"type": "json_object"}}
+          request = Request("https://api.cloudflare.com/client/v4/accounts/" + account +
+                            "/ai/run/@cf/zai-org/glm-4.7-flash",
+                            data=json.dumps(payload).encode(),
+                            headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
+          try:
+              with urlopen(request, timeout=40) as response:
+                  result = json.load(response)
+              choice = result["result"]["choices"][0]
+              if choice.get("finish_reason") != "stop" or json.loads(choice["message"]["content"]) != {"ok": True}:
+                  sys.exit("Editor did not return the expected complete JSON response.")
+          except HTTPError as exc:
+              sys.exit("Existing editor inference returned HTTP " + str(exc.code))
+          except (URLError, TimeoutError, ValueError, KeyError, IndexError, TypeError):
+              sys.exit("Existing editor inference could not be validated.")
+          print("PASS: configured free-only policy, automatic publication permission, credentials, model endpoint and complete JSON response. Full daily quota is not proven.")
+          PY
