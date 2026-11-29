@@ -214,7 +214,10 @@ def main() -> int:
     report = dict(issue_date=day, needs_editor_action=True, evidence_ready=True)
     for clock, override, reason in [
         ("16:17", {}, "eligible_for_independent_editor"),
-        ("18:59", {}, "insufficient_deadline_budget"),
+        ("17:35", {}, "eligible_for_independent_editor"),
+        ("17:36", {}, "eligible_for_late_recovery"),
+        ("18:53", {}, "eligible_for_late_recovery"),
+        ("18:59", {}, "eligible_for_late_recovery"),
         ("19:15", {}, "eligible_for_late_recovery"),
         ("19:15", {"published": True}, "existing_publication_or_review"),
         ("19:15", {"evidence_ready": False}, "final_evidence_missing"),

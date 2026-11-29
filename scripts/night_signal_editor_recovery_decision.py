@@ -46,7 +46,7 @@ def assess(report, now, policy, owner_slots, trial_minutes, recovery_cutoff=time
         reason = "no_editor_action_requested"
     elif now < ready_after:
         reason = "waiting_for_web_recovery_window"
-    elif deadline <= now and now + timedelta(minutes=2 * trial_minutes + downstream) <= datetime.combine(issue, recovery_cutoff, zone):
+    elif now > latest_single and now + timedelta(minutes=2 * trial_minutes + downstream) <= datetime.combine(issue, recovery_cutoff, zone):
         reason = "eligible_for_late_recovery"
     elif now > latest_single:
         reason = "insufficient_deadline_budget"
