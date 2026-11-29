@@ -14,6 +14,8 @@ on:
     workflows:
       - Publish reviewed NIGHT SIGNAL
       - NIGHT SIGNAL Evidence Collection
+      - NIGHT SIGNAL Independent Editor Trial
+      - Publish NIGHT SIGNAL
     types:
       - completed
   workflow_dispatch:
@@ -69,6 +71,10 @@ jobs:
             --requested-issue-date "${REQUESTED_ISSUE_DATE:-}")"
           if [[ "$GITHUB_EVENT_NAME" == "workflow_run" ]]; then
             REVIEW_BRANCH="$(jq -r '.workflow_run.head_branch // ""' "$GITHUB_EVENT_PATH")"
+            RUN_TITLE="$(jq -r '.workflow_run.display_title // ""' "$GITHUB_EVENT_PATH")"
+            if [[ "$RUN_TITLE" =~ ^(Publish\ reviewed\ NIGHT\ SIGNAL|Publish\ NIGHT\ SIGNAL|Independent\ editor\ (watchdog\ probe|supplement|trial))[[:space:]]+(20[0-9]{2}-[0-9]{2}-[0-9]{2}) ]]; then
+              ISSUE_DATE="${BASH_REMATCH[3]}"
+            fi
             if [[ "$REVIEW_BRANCH" =~ ^night-signal-review-(20[0-9]{2}-[0-9]{2}-[0-9]{2})$ ]]; then
               ISSUE_DATE="${BASH_REMATCH[1]}"
             fi
@@ -132,10 +138,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/night_signal_archive_gaps.py >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Recover the most advanced existing release checkpoint
+        id: checkpoint
+        if: ${{ steps.initial.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FREE_AI_VERIFIED: ${{ vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED }}
+          AUTO_PUBLISH_ENABLED: ${{ vars.NIGHT_SIGNAL_EDITOR_AUTO_PUBLISH }}
+        run: bash scripts/recover_release_checkpoint.sh "$RUNNER_TEMP/initial-operational-audit.json" "$GITHUB_OUTPUT"
+
       - name: Reuse the same review for one deterministic recovery
         id: recovery
         continue-on-error: true
-        if: ${{ steps.initial.outputs.published != 'true' && steps.initial.outputs.recoverable == 'true' }}
+        if: ${{ steps.initial.outputs.published != 'true' && steps.initial.outputs.recoverable == 'true' && steps.checkpoint.outputs.handled != 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -193,8 +208,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [[ "${{ steps.initial.outputs.published }}" == "true" ]]; then
+            cp "$RUNNER_TEMP/initial-operational-audit.json" "$RUNNER_TEMP/final-operational-audit.json"
             echo "stage=published_verified" >> "$GITHUB_OUTPUT"
             echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "edition_complete=${{ steps.initial.outputs.edition_complete }}" >> "$GITHUB_OUTPUT"
+            echo "confirmed_complete_by_deadline=${{ steps.initial.outputs.confirmed_complete_by_deadline }}" >> "$GITHUB_OUTPUT"
             echo "recoverable=false" >> "$GITHUB_OUTPUT"
             echo "needs_editor_action=false" >> "$GITHUB_OUTPUT"
             echo "activation_proven_today=${{ steps.initial.outputs.activation_proven_today }}" >> "$GITHUB_OUTPUT"
@@ -216,7 +234,7 @@ jobs:
             | tee "$RUNNER_TEMP/editor-recovery-operational-audit.json"
 
       - name: Start bounded independent recovery when the owner misses the deadline window
-        if: ${{ success() && steps.initial.outputs.published != 'true' && vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED == 'true' && vars.NIGHT_SIGNAL_EDITOR_AUTO_PUBLISH == 'true' }}
+        if: ${{ always() && steps.final.outcome == 'success' && steps.final.outputs.published != 'true' && steps.checkpoint.outputs.handled != 'true' && vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED == 'true' && vars.NIGHT_SIGNAL_EDITOR_AUTO_PUBLISH == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/dispatch_editor_watchdog_probe.sh "$RUNNER_TEMP/final-operational-audit.json"
@@ -234,7 +252,15 @@ jobs:
         if: ${{ always() }}
         run: |
           if [[ "${{ steps.final.outputs.published }}" == "true" ]]; then
-            echo "Verified publication is live for $ISSUE_DATE."
+            if [[ "${{ steps.final.outputs.edition_complete }}" == "true" && "${{ steps.final.outputs.confirmed_complete_by_deadline }}" == "true" ]]; then
+              echo "Complete reader-verified publication met the 19:00 deadline for $ISSUE_DATE."
+              exit 0
+            fi
+            if [[ "$(python3 scripts/publication_timing.py --issue-deadline "$ISSUE_DATE")" == "missed" || "$ISSUE_DATE" < "$(TZ=Asia/Tokyo date +%F)" ]]; then
+              echo "::error::Reader-visible issue exists, but complete on-time publication has not been verified: $ISSUE_DATE"
+              exit 1
+            fi
+            echo "Provisional publication is visible before deadline; completeness remains under monitoring."
             exit 0
           fi
           STAGE="${{ steps.final.outputs.stage }}"
