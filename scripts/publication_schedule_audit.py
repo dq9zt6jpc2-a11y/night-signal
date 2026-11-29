@@ -213,6 +213,10 @@ def main() -> int:
     day = "2026-11-28"
     report = dict(issue_date=day, needs_editor_action=True, evidence_ready=True)
     for clock, override, reason in [
+        ("15:37", {"stage": "review_missing_owner_heartbeat_missing", "last_owner_issue_dates": {"primary": "2026-11-26"}}, "eligible_for_independent_editor"),
+        ("15:37", {"stage": "review_missing_owner_heartbeat_missing", "last_owner_issue_dates": {"primary": "2026-11-27"}, "last_owner_outcomes": {"primary": "evidence_missing"}}, "eligible_for_independent_editor"),
+        ("15:37", {"stage": "review_missing_owner_heartbeat_missing", "last_owner_issue_dates": {"primary": "2026-11-27"}, "last_owner_outcomes": {"primary": "review_submitted"}}, "waiting_for_web_recovery_window"),
+        ("15:37", {"stage": "review_missing_after_owner_heartbeat", "owner_heartbeat_outcomes": {"primary": "evidence_missing"}}, "eligible_for_independent_editor"),
         ("16:17", {}, "eligible_for_independent_editor"),
         ("17:35", {}, "eligible_for_independent_editor"),
         ("17:36", {}, "eligible_for_late_recovery"),
@@ -243,7 +247,7 @@ def main() -> int:
     if operations.get("reliability_report_retention_days") != 30:
         fail("operational reliability history must be retained for 30 days")
     watchdog_heartbeats = operations.get("publication_watchdog_heartbeats_jst")
-    if watchdog_heartbeats != ["13:30", "16:17", "19:15"]:
+    if watchdog_heartbeats != ["13:30", "15:37", "16:17", "17:07", "18:07", "19:15", "20:07"]:
         fail("publication watchdog policy drifted from the bounded recovery window")
     expected_watchdog_minutes = sorted(
         timing.minutes(timing.parse_clock(value)) for value in watchdog_heartbeats
