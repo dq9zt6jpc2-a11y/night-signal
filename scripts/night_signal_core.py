@@ -1498,7 +1498,12 @@ def f1_subject_relevant(title: str, summary: str = "") -> bool:
         return False
     if F1_DIRECT_RE.search(title):
         return True
-    if F1_COMPETITION_IDENTITY_RE.search(title):
+    if F1_COMPETITION_IDENTITY_RE.search(title) and (
+        re.search(r"\b(?:GP|grand prix|qualifying|race|pit|FP[123]|grid|chassis|aero\w*|championship|power unit|cost cap|driver|penalis\w*|penaliz\w*|technical directive)\b", title, re.I)
+        or F1_DIRECT_RE.search(summary[:600])
+    ):
+        return True
+    if F1_REG_TECH_RE.search(title) and re.search(r"\bFIA\b", title, re.I) and F1_DIRECT_RE.search(summary[:600]):
         return True
     # Japanese team names are ambiguous outside F1; require competition context.
     if re.search(r"アストンマーティン|メルセデス|フェラーリ|マクラーレン|レッドブル|ウィリアムズ|アロンソ|ラッセル|ノリス|フェルスタッペン", title):
@@ -6076,6 +6081,8 @@ def self_test() -> None:
     assert not category_identity_ok("F1", "マルク・マルケス、MotoGP引退を表明", "Fernando Alonso comments on retirement")
     assert not category_identity_ok("F1", "山越陽悠、F3チーム離脱", "FIA F3")
     assert not category_identity_ok("F1", "Honda unveils a new road car", "FIA Honda")
+    assert not category_identity_ok("F1", "Ferrari unveils a new road car", "Ferrari")
+    assert category_identity_ok("F1", "FIA issues technical directive", "F1 teams must comply with the new regulation.")
     assert f1_minor_item("FIA、Audiのピットレーン違反で罰金を科す", "500ユーロの罰金")
     assert not f1_minor_item("F1ピットレーン違反でグリッド降格", "グリッド降格")
     assert category_identity_ok("F1", "F1ウィリアムズ、予算超過で罰金と空力試験枠削減", "")
