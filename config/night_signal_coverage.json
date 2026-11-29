@@ -1316,7 +1316,7 @@
     },
     {
       "label": "アジア経済",
-      "identity_terms": ["アジア", "中国", "インド", "台湾", "韓国", "ASEAN", "ベトナム"],
+      "identity_terms": ["アジア","中国","インド","台湾","韓国","ASEAN","ベトナム","China","Chinese"],
       "section_id": "asia",
       "required_local_horizon_locales": ["zh-CN", "vi-VN", "hi-IN"],
       "required_watch_topic_channels": [
@@ -1406,8 +1406,8 @@
         }
       ],
       "watch_topics": [
-        {
-          "id": "india_macro_policy",
+        {"id":"ai_compute_semiconductor_controls","terms":["\"AI chips\"","\"advanced computing\"","\"remote access\"","\"GPU cloud\"","\"export controls\"","\"MATCH Act\"","\"semiconductor manufacturing equipment\"","ASML","EUV","DUV","HBM","先端半導体","GPU規制","輸出規制","露光装置","半导体","出口管制"],"event_classes":["regulation_safety","infrastructure","operations_market"]},
+        {"id": "india_macro_policy",
           "primary_evidence_hosts": [
             "rbi.org.in",
             "mospi.gov.in"
