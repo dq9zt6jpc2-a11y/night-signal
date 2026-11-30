@@ -28,6 +28,8 @@
   },
   "reliability_report_retention_days": 30,
   "publication_watchdog_heartbeats_jst": [
+    "00:37",
+    "02:37",
     "13:30",
     "15:37",
     "16:17",
