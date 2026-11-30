@@ -167,6 +167,25 @@ else: sys.exit(2)
         self.assertIn("resume_run_id=456", calls[0])
         self.assertIn("supplement=true", calls[0])
 
+    def test_progress_allows_bounded_additional_supplements(self):
+        first = {"displayTitle": "Independent editor supplement " + TODAY,
+                 "databaseId": 456, "status": "completed", "conclusion": "success"}
+        second = {**first, "databaseId": 789}
+        third = {**first, "databaseId": 999}
+        for history, source in [([first], "456"), ([second, first], "789")]:
+            calls, handled = self.run_case(published=True, committed=True, today="2026-12-01",
+                                           now="0037", editors=history, published_source=source)
+            self.assertTrue(handled)
+            self.assertEqual(len(calls), 1)
+            self.assertIn("resume_run_id=" + source, calls[0])
+            self.assertIn("supplement=true", calls[0])
+        for history, source in [([first, second], "456"),
+                                ([{**first, "conclusion": "failure"}], "456"),
+                                ([first, second, third], "999")]:
+            calls, _ = self.run_case(published=True, committed=True, today="2026-12-01",
+                                     now="0037", editors=history, published_source=source)
+            self.assertEqual(calls, [])
+
     def test_free_only_and_api_failure(self):
         self.assertEqual(self.run_case(editors=[self.probe()], free=False)[0], [])
         self.assertEqual(self.run_case(committed=True, api_failure=True)[0], [])
