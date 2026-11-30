@@ -391,6 +391,7 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
         )
         feedback = remote_json(repository, f"night-signal-feedback-{issue_date}", f"cloud-feedback/{issue_date}/status.json")
         result.update(release_status(current_receipt, feedback))
+        result["published_independent_run_id"] = str((feedback or {}).get("independent_run_id", ""))
         result.update({"issue_date": issue_date, "repository": repository,
                        "publication_audit_tail": publication_output, "reader_receipt": current_receipt})
         return result
