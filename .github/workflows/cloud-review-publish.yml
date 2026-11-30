@@ -6,7 +6,9 @@ on:
     branches:
       - "night-signal-review-*"
       - "night-signal-preflight-*"
+      - "main"
     paths:
+      - "operator-corrections/**/review_patch.json"
       - "cloud-review/**/editor_review.json"
       - "cloud-preflight/**/editor_draft.json"
       - "cloud-review/**/editor_correction.json"
@@ -65,7 +67,26 @@ jobs:
           RECOVERY_ATTEMPT: ${{ inputs.recovery_attempt || '0' }}
         run: |
           DRAFT_REF=""
-          if [[ "$GITHUB_EVENT_NAME" == "push" && "$GITHUB_REF_NAME" == night-signal-preflight-* ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == "push" && "$GITHUB_REF_NAME" == "main" ]]; then
+            ISSUE_DATE="$(cat .night-signal-issue-date)"
+            [[ "$ISSUE_DATE" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]]
+            today="$(TZ=Asia/Tokyo date +%F)"
+            yesterday="$(TZ=Asia/Tokyo date -d yesterday +%F)"
+            hour="$(TZ=Asia/Tokyo date +%H)"
+            [[ "$ISSUE_DATE" == "$today" || ( "$ISSUE_DATE" == "$yesterday" && "$hour" < "06" ) ]]
+            [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+            patch="operator-corrections/$ISSUE_DATE/review_patch.json"
+            before="$(jq -er .before "$GITHUB_EVENT_PATH")"
+            git diff --name-only "$before" "$GITHUB_SHA" -- "$patch" | grep -Fx "$patch"
+            git show "$GITHUB_SHA:$patch" > "$RUNNER_TEMP/operator-patch.json"
+            python3 scripts/night_signal_operator_correction.py "state/$ISSUE_DATE/editor_review.json" "$RUNNER_TEMP/operator-patch.json" "$RUNNER_TEMP/editor_review.json" "$ISSUE_DATE"
+            echo "OPERATOR_CORRECTION=true" >> "$GITHUB_ENV"
+            echo "CORRECTION_PATH=" >> "$GITHUB_ENV"
+            echo "ISSUE_DATE=$ISSUE_DATE" >> "$GITHUB_ENV"
+            echo "RECOVERY_ATTEMPT=1" >> "$GITHUB_ENV"
+            echo "BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+            exit 0
+          elif [[ "$GITHUB_EVENT_NAME" == "push" && "$GITHUB_REF_NAME" == night-signal-preflight-* ]]; then
             DRAFT_REF="$GITHUB_REF_NAME"
             ISSUE_DATE="${DRAFT_REF#night-signal-preflight-}"
             REVIEW_REF="night-signal-review-$ISSUE_DATE"
@@ -155,7 +176,7 @@ jobs:
             echo "published=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if [[ -n "$CORRECTION_PATH" ]]; then
+          if [[ "${OPERATOR_CORRECTION:-}" == "true" || -n "$CORRECTION_PATH" ]]; then
             echo "published=false" >> "$GITHUB_OUTPUT"
             echo "Correction overlay requires a same-day rebuild."
             exit 0
@@ -192,7 +213,10 @@ jobs:
             CORRECTION_ARGS+=(--correction-path "$CORRECTION_PATH")
           fi
           {
-            if [[ -n "$INDEPENDENT_RUN_ID" ]]; then
+            if [[ "${OPERATOR_CORRECTION:-}" == "true" ]]; then
+              python3 scripts/night_signal_plus_editor.py "$ISSUE_DATE" --apply-review "$RUNNER_TEMP/editor_review.json"
+              cp "$RUNNER_TEMP/editor_review.json" "state/$ISSUE_DATE/editor_review.json"
+            elif [[ -n "$INDEPENDENT_RUN_ID" ]]; then
               jq -e --arg issue "$ISSUE_DATE" '
                 .issue_date == $issue and .evaluation.provider == "cloudflare-workers-ai"
               ' "$RUNNER_TEMP/editor_review.json" >/dev/null
