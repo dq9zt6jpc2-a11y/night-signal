@@ -90,9 +90,13 @@ jobs:
 
       - name: Resolve issue date
         env:
-          REQUESTED_ISSUE_DATE: ${{ needs.owner_guard.outputs.trigger_issue_date || inputs.issue_date || '' }}
+          REQUESTED_ISSUE_DATE: ${{ inputs.issue_date || '' }}
+          TRIGGER_ISSUE_DATE: ${{ needs.owner_guard.outputs.trigger_issue_date }}
         run: |
           ISSUE_DATE="$(python3 scripts/night_signal_publish.py --resolve-issue-date --event-name "$GITHUB_EVENT_NAME" --requested-issue-date "${REQUESTED_ISSUE_DATE:-}")"
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            [[ "$ISSUE_DATE" == "$TRIGGER_ISSUE_DATE" ]]
+          fi
           echo "ISSUE_DATE=$ISSUE_DATE" >> "$GITHUB_ENV"
 
       - name: Record the issue date for the completion watchdog
