@@ -251,9 +251,15 @@ def bounded_editor_attempt(call, reserve_retry, reserve_length=None):
             if kind == "draft":
                 # Keep the correction context through a subsequent transport timeout.
                 extra = (
-                    "\nCorrect this validation error using the original article facts: "
+                    "\nReassess the editorial decision from the original article body and prior updates. "
+                    "A failed publish draft is not proof that the event belongs in the issue. "
+                    "If the same event was already covered, use duplicate_previous_event; "
+                    "if the subject is outside this category, use wrong_entity_or_category; "
+                    "if there is only background or no substantive supported change, use the applicable exclusion. "
+                    "Do not exclude a supported material new event merely because wording failed. "
+                    "If publishing, correct this validation error and cover all required source fact IDs: "
                     + str(exc)[:2400]
-                    + ". Return concise Japanese. Cover all required source fact IDs."
+                    + ". Return concise Japanese. Exclusions must have an empty items array."
                 )
 
 
@@ -640,7 +646,11 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                 if not extra and not was_truncated:
                     prior = prior_errors.get((request_id, event_id))
                     if prior:
-                        extra = "\nPrevious attempt failed validation. Correct the following issue using only the supplied evidence: " + prior
+                        extra = ("\nPrevious attempt failed validation. First reassess whether the body "
+                                 "supports a new material event in this category. Check previous_updates, "
+                                 "the actual subject and the source date; use a justified exclusion when "
+                                 "appropriate. Otherwise repair the supported event, retaining all required "
+                                 "facts. Do not exclude merely to avoid a validation failure. Diagnostics: " + prior)
                 try:
                     raw = (staged_review(infer, message, source_event, reserve_segment, extra) if was_truncated
                            else infer(instructions + extra, message))

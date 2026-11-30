@@ -2496,6 +2496,7 @@ def known_subject_mismatch_v2(category_label: str, title: str) -> bool:
     if category_label in MACRO_CATEGORY_SCOPE_RE:
         return bool(re.search(
             r"Chicken and Garden Update|鶏の飼育日記|"
+            r"\bfed up with drivers\b.{0,130}\b(?:trash|garbage|dumping)\b|"
             r"(?:日銀|日本銀行|BOJ).{0,50}(?:金融教育コンテスト|日銀グランプリ)",
             title, re.I))
     return False
@@ -6331,6 +6332,9 @@ def self_test() -> None:
     assert not known_subject_mismatch_v2("SpaceX", "Falcon 9が衛星を打ち上げ")
     assert known_subject_mismatch_v2("北米経済", "Transport Evolved Chicken and Garden Update: These Birds Are Fed Up Of Getting Cooped Up!")
     assert not known_subject_mismatch_v2("北米経済", "鳥インフルエンザで米国の鶏卵価格が上昇")
+    assert known_subject_mismatch_v2("北米経済", "Fed up with drivers discarding their household trash and illegal dumping, expressway operators have announced the removal of trash bins")
+    assert not known_subject_mismatch_v2("北米経済", "Fed warns of inflation from rising garbage collection costs")
+
     assert known_subject_mismatch_v2("日本経済", "日銀、学生向け金融教育コンテストの最優秀賞を発表")
     assert not known_subject_mismatch_v2("日本経済", "日銀、政策金利引き上げを決定")
     clean = clean_extracted_body_v2("SpaceX has pledged to use Nvidia processors. This Rare Signal Is Flashing Again. The company disclosed a contract. As the Lord Leads, Pray with Us… For wisdom for US officials.")
