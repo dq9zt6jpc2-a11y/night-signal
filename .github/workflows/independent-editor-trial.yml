@@ -156,7 +156,7 @@ jobs:
               steps.save.outcome == 'success' }}
         run: |
           directory="$RUNNER_TEMP/independent-editor"
-          if [[ -f "$directory/model_usage.json" ]] && jq -e '.blocked_reason == "local free-resource reserve exhausted" or .blocked_reason == "UTC quota reset during run"' "$directory/model_usage.json" >/dev/null; then
+          if [[ -f "$directory/model_usage.json" ]] && jq -e '.blocked_reason == "UTC quota reset during run" or (.prior_micro_neurons + .charged_upper_estimate_micro_neurons >= .local_limit_micro_neurons)' "$directory/model_usage.json" >/dev/null; then
             echo "Resource reserve exhausted; retain checkpoints, do not repeat inference in this run."
             exit 0
           fi
