@@ -431,6 +431,55 @@ def compact_text(text: str) -> str:
     return re.sub(r"\s+", "", text)
 
 
+HEADLINE_ABSTRACT_LEAK_TERMS = [
+    "個人の文脈",
+    "安全の文脈",
+    "同じ地図",
+    "CPUの現場",
+    "投資枠とインフラ",
+    "ロスター更新",
+    "打ち上げ結果",
+    "製品”と“資本",
+    "扱い始める",
+    "温度感",
+    "前に出す",
+    "同じ線",
+    "現物",
+    "足回り",
+    "見る日",
+    "読む日",
+    "意味",
+    "更新導線",
+    "進捗",
+    "再確認",
+    "上書き",
+    "落とし込",
+    "固定する",
+    "確認する",
+    "読む",
+    "見る",
+]
+
+PUBLIC_ABSTRACT_FRAMING_TERMS = [
+    "説明軸",
+    "IR文脈",
+    "読み筋",
+    "読める状態",
+    "見せる材料",
+    "更新局面",
+    "並行管理",
+    "競争軸",
+    "発表局面",
+    "材料になっている",
+]
+
+HEADLINE_FORBIDDEN_CHARS = ["→", "“", "”"]
+GENERIC_HEADLINE_STARTS = ["何が", "なぜ", "どう見る", "読み方", "ポイント"]
+def headline_has_abstract_phrase(heading: str) -> bool:
+    abstract_check = heading.replace("進捗率", "")
+    return any(term in abstract_check for term in HEADLINE_ABSTRACT_LEAK_TERMS + PUBLIC_ABSTRACT_FRAMING_TERMS)
+
+
 def public_copy_violations(text: str, *, kind: str) -> list[str]:
     stripped = text.strip()
     compact = compact_text(stripped)
@@ -449,6 +498,8 @@ def public_copy_violations(text: str, *, kind: str) -> list[str]:
     if pattern_leaks:
         violations.append("procedure wording: " + ", ".join(pattern_leaks[:4]))
     if kind == "title":
+        if headline_has_abstract_phrase(stripped):
+            violations.append("abstract phrase")
         if any(char in stripped for char in TITLE_FORBIDDEN_CHARS):
             violations.append("decorative title punctuation")
         if any(stripped.startswith(prefix) for prefix in GENERIC_TITLE_STARTS):
