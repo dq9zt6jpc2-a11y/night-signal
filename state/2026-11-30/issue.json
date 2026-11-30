@@ -1,0 +1,1965 @@
+{
+  "issue_date": "2026-11-30",
+  "cards": [
+    {
+      "watch_topic_id": "ipo_financing",
+      "title": "OpenAI、IPOは2027年を視野に、SpaceXは2026年に750億ドル調達",
+      "summary": "OpenAIは未上場のAI企業として、最後の巨大IPOの候補へと移りつつある。 SpaceXはすでに上場し、Anthropicも株式市場にデビューした。 SpaceXは2026年6月、約1.77兆ドルの企業価値を掲げ、750億ドルを調達する大型IPOを実施した。 SEC提出資料によると、2026年9月までの9カ月間の売上高は332億ドル、営業損失は13億ドルだった。 報道によれば、2026年11月には企業価値1.25兆ドルで、資金調達の最初の110億ドルを確保していた。 OpenAIのIPOは「2027年」が視野に入るが、確定ではない。 公開から2カ月後の2023年1月、ChatGPTの月間利用者は1億人に達したと報じられた。 OpenAI自身も後年、公開から5日で100万人、2カ月で1億人に到達したと振り返っている。 2023年2月には有料プラン「ChatGPT Plus」が始まり、3月にはGPT-4がChatGPT Plus向けに公開された。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-1ba82215e17d-2026-11-30.html",
+        "sources": [
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/expert/articles/b32f636944d432aceadc77f1ed4b23dacdc829dd"
+          }
+        ],
+        "summary": "OpenAIは未上場のAI企業として、最後の巨大IPOの候補へと移りつつある。 SpaceXはすでに上場し、Anthropicも株式市場にデビューした。 SpaceXは2026年6月、約1.77兆ドルの企業価値を掲げ、750億ドルを調達する大型IPOを実施した。 SEC提出資料によると、2026年9月までの9カ月間の売上高は332億ドル、営業損失は13億ドルだった。 報道によれば、2026年11月には企業価値1.25兆ドルで、資金調達の最初の110億ドルを確保していた。 OpenAIのIPOは「2027年」が視野に入るが、確定ではない。 公開から2カ月後の2023年1月、ChatGPTの月間利用者は1億人に達したと報じられた。 OpenAI自身も後年、公開から5日で100万人、2カ月で1億人に到達したと振り返っている。 2023年2月には有料プラン「ChatGPT Plus」が始まり、3月にはGPT-4がChatGPT Plus向けに公開された。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIは未上場のAI企業として、最後の巨大IPOの候補へと移りつつある。",
+            "SpaceXはすでに上場し、Anthropicも株式市場にデビューした。",
+            "SpaceXは2026年6月、約1.77兆ドルの企業価値を掲げ、750億ドルを調達する大型IPOを実施した。",
+            "SEC提出資料によると、2026年9月までの9カ月間の売上高は332億ドル、営業損失は13億ドルだった。",
+            "報道によれば、2026年11月には企業価値1.25兆ドルで、資金調達の最初の110億ドルを確保していた。",
+            "OpenAIのIPOは「2027年」が視野に入るが、確定ではない。",
+            "公開から2カ月後の2023年1月、ChatGPTの月間利用者は1億人に達したと報じられた。",
+            "OpenAI自身も後年、公開から5日で100万人、2カ月で1億人に到達したと振り返っている。",
+            "2023年2月には有料プラン「ChatGPT Plus」が始まり、3月にはGPT-4がChatGPT Plus向けに公開された。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIは未上場のAI企業として、最後の巨大IPOの候補へと移りつつある。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/expert/articles/b32f636944d432aceadc77f1ed4b23dacdc829dd"
+              ]
+            },
+            {
+              "fact": "SpaceXはすでに上場し、Anthropicも株式市場にデビューした。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/expert/articles/b32f636944d432aceadc77f1ed4b23dacdc829dd"
+              ]
+            },
+            {
+              "fact": "SpaceXは2026年6月、約1.77兆ドルの企業価値を掲げ、750億ドルを調達する大型IPOを実施した。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/expert/articles/b32f636944d432aceadc77f1ed4b23dacdc829dd"
+              ]
+            },
+            {
+              "fact": "SEC提出資料によると、2026年9月までの9カ月間の売上高は332億ドル、営業損失は13億ドルだった。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/expert/articles/b32f636944d432aceadc77f1ed4b23dacdc829dd"
+              ]
+            },
+            {
+              "fact": "報道によれば、2026年11月には企業価値1.25兆ドルで、資金調達の最初の110億ドルを確保していた。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/expert/articles/b32f636944d432aceadc77f1ed4b23dacdc829dd"
+              ]
+            },
+            {
+              "fact": "OpenAIのIPOは「2027年」が視野に入るが、確定ではない。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/expert/articles/b32f636944d432aceadc77f1ed4b23dacdc829dd"
+              ]
+            },
+            {
+              "fact": "公開から2カ月後の2023年1月、ChatGPTの月間利用者は1億人に達したと報じられた。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/expert/articles/b32f636944d432aceadc77f1ed4b23dacdc829dd"
+              ]
+            },
+            {
+              "fact": "OpenAI自身も後年、公開から5日で100万人、2カ月で1億人に到達したと振り返っている。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/expert/articles/b32f636944d432aceadc77f1ed4b23dacdc829dd"
+              ]
+            },
+            {
+              "fact": "2023年2月には有料プラン「ChatGPT Plus」が始まり、3月にはGPT-4がChatGPT Plus向けに公開された。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/expert/articles/b32f636944d432aceadc77f1ed4b23dacdc829dd"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "enterprise_infrastructure",
+      "title": "OpenAI、GPT-6.2 AstraとSolの公開に伴い利用枠消費の加速を修正",
+      "summary": "OpenAIはGPT-6.2 AstraとSolの提供開始時に利用量の課金誤りを修正し、修正後はユーザーが利用枠の上限に達する速度がAstraで40%、Solで25%速まった。 OpenAIが最新AI「GPT-6.2 Astra」と日常業務向け「GPT-6.2 Sol」を公開しました。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-11-28",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-4451faec5a13-2026-11-30.html",
+        "sources": [
+          {
+            "label": "finance.biggo.jp",
+            "url": "https://finance.biggo.jp/news/9da16396-1528-4aab-a7a4-0c6ead9d795d"
+          },
+          {
+            "label": "dxmagazine.jp",
+            "url": "https://dxmagazine.jp/news/2665ko236-2/"
+          }
+        ],
+        "summary": "OpenAIはGPT-6.2 AstraとSolの提供開始時に利用量の課金誤りを修正し、修正後はユーザーが利用枠の上限に達する速度がAstraで40%、Solで25%速まった。 OpenAIが最新AI「GPT-6.2 Astra」と日常業務向け「GPT-6.2 Sol」を公開しました。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIはGPT-6.2 AstraとSolの提供開始時に利用量の課金誤りを修正し、修正後はユーザーが利用枠の上限に達する速度がAstraで40%、Solで25%速まった。",
+            "OpenAIが最新AI「GPT-6.2 Astra」と日常業務向け「GPT-6.2 Sol」を公開しました。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIはGPT-6.2 AstraとSolの提供開始時に利用量の課金誤りを修正し、修正後はユーザーが利用枠の上限に達する速度がAstraで40%、Solで25%速まった。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/9da16396-1528-4aab-a7a4-0c6ead9d795d"
+              ]
+            },
+            {
+              "fact": "OpenAIが最新AI「GPT-6.2 Astra」と日常業務向け「GPT-6.2 Sol」を公開しました。",
+              "source_urls": [
+                "https://dxmagazine.jp/news/2665ko236-2/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "strategic_talent_japan_gtm",
+      "title": "OpenAI、AIコーディング普及に伴い重要性を主体性と分野専門性へ",
+      "summary": "OpenAIは3月にPython開発ツール企業のAstralを買収し、4月には開発者向けツール企業Pierre Computerの買収計画を公表した。 同社は現在800件以上の求人を掲載しており、AI分野の競争激化に対応して採用を拡大している。 AIコーディングツールの進化を受け、単なるコーディング力よりも主体性や判断力、製品理解、特定分野の専門性を重視する方針に転換した。 製品全体を自分ごととして担う当事者意識を重視しており、AIエージェント製品担当者は生物学や生命科学など特定分野に深い専門性を持つ人材も積極的に採用している。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-41b6184d058a-2026-11-30.html",
+        "sources": [
+          {
+            "label": "digitaltoday.co.kr",
+            "url": "https://www.digitaltoday.co.kr/jp/view/132431/openai-executive-reveals-hiring-criteria-more-important-than-coding-skills"
+          }
+        ],
+        "summary": "OpenAIは3月にPython開発ツール企業のAstralを買収し、4月には開発者向けツール企業Pierre Computerの買収計画を公表した。 同社は現在800件以上の求人を掲載しており、AI分野の競争激化に対応して採用を拡大している。 AIコーディングツールの進化を受け、単なるコーディング力よりも主体性や判断力、製品理解、特定分野の専門性を重視する方針に転換した。 製品全体を自分ごととして担う当事者意識を重視しており、AIエージェント製品担当者は生物学や生命科学など特定分野に深い専門性を持つ人材も積極的に採用している。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIは3月にPython開発ツール企業のAstralを買収し、4月には開発者向けツール企業Pierre Computerの買収計画を公表した。",
+            "同社は現在800件以上の求人を掲載しており、AI分野の競争激化に対応して採用を拡大している。",
+            "AIコーディングツールの進化を受け、単なるコーディング力よりも主体性や判断力、製品理解、特定分野の専門性を重視する方針に転換した。",
+            "製品全体を自分ごととして担う当事者意識を重視しており、AIエージェント製品担当者は生物学や生命科学など特定分野に深い専門性を持つ人材も積極的に採用している。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIは3月にPython開発ツール企業のAstralを買収し、4月には開発者向けツール企業Pierre Computerの買収計画を公表した。",
+              "source_urls": [
+                "https://www.digitaltoday.co.kr/jp/view/132431/openai-executive-reveals-hiring-criteria-more-important-than-coding-skills"
+              ]
+            },
+            {
+              "fact": "同社は現在800件以上の求人を掲載しており、AI分野の競争激化に対応して採用を拡大している。",
+              "source_urls": [
+                "https://www.digitaltoday.co.kr/jp/view/132431/openai-executive-reveals-hiring-criteria-more-important-than-coding-skills"
+              ]
+            },
+            {
+              "fact": "AIコーディングツールの進化を受け、単なるコーディング力よりも主体性や判断力、製品理解、特定分野の専門性を重視する方針に転換した。",
+              "source_urls": [
+                "https://www.digitaltoday.co.kr/jp/view/132431/openai-executive-reveals-hiring-criteria-more-important-than-coding-skills"
+              ]
+            },
+            {
+              "fact": "製品全体を自分ごととして担う当事者意識を重視しており、AIエージェント製品担当者は生物学や生命科学など特定分野に深い専門性を持つ人材も積極的に採用している。",
+              "source_urls": [
+                "https://www.digitaltoday.co.kr/jp/view/132431/openai-executive-reveals-hiring-criteria-more-important-than-coding-skills"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "enterprise_infrastructure",
+      "title": "ChatGPT for Android、Dotsをデフォルトアシスタントに設定可能に",
+      "summary": "APK解析により、ChatGPT for Androidに「useDotAsAssistant」というコードが発見され、OpenAIのAIエージェント「Dots」をAndroidのデフォルトデジタルアシスタントとして設定できる可能性が示された。 同アプリのAPK解析では、通話・SMS送受信・画面読み取りといったAgenticな操作機能の実装準備も確認されており、ChatGPTがチャットツールから「スマートフォンを操作するAIアシスタント」へ本格転換しようとしている。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "technical_or_product_shift",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-1cac7edee322-2026-11-30.html",
+        "sources": [
+          {
+            "label": "ai.freelance-job.com",
+            "url": "https://ai.freelance-job.com/article/6b0ca93749a7d098b472036e"
+          }
+        ],
+        "summary": "APK解析により、ChatGPT for Androidに「useDotAsAssistant」というコードが発見され、OpenAIのAIエージェント「Dots」をAndroidのデフォルトデジタルアシスタントとして設定できる可能性が示された。 同アプリのAPK解析では、通話・SMS送受信・画面読み取りといったAgenticな操作機能の実装準備も確認されており、ChatGPTがチャットツールから「スマートフォンを操作するAIアシスタント」へ本格転換しようとしている。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "APK解析により、ChatGPT for Androidに「useDotAsAssistant」というコードが発見され、OpenAIのAIエージェント「Dots」をAndroidのデフォルトデジタルアシスタントとして設定できる可能性が示された。",
+            "同アプリのAPK解析では、通話・SMS送受信・画面読み取りといったAgenticな操作機能の実装準備も確認されており、ChatGPTがチャットツールから「スマートフォンを操作するAIアシスタント」へ本格転換しようとしている。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "APK解析により、ChatGPT for Androidに「useDotAsAssistant」というコードが発見され、OpenAIのAIエージェント「Dots」をAndroidのデフォルトデジタルアシスタントとして設定できる可能性が示された。",
+              "source_urls": [
+                "https://ai.freelance-job.com/article/6b0ca93749a7d098b472036e"
+              ]
+            },
+            {
+              "fact": "同アプリのAPK解析では、通話・SMS送受信・画面読み取りといったAgenticな操作機能の実装準備も確認されており、ChatGPTがチャットツールから「スマートフォンを操作するAIアシスタント」へ本格転換しようとしている。",
+              "source_urls": [
+                "https://ai.freelance-job.com/article/6b0ca93749a7d098b472036e"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ipo_financing",
+      "title": "シスコとOpenAI、eBPFを活用したインフラ防御技術「Shirudo」を発表",
+      "summary": "シスコとOpenAIは、eBPF技術を活用し、カーネルのソースコードを変更せずにインフラの防御機能を組み込むプロジェクト「Shirudo」を発表した。 Shirudoは、AIエージェントが脆弱性を発見し、サービスを中断することなく一時的な防御策（Shield）を作成・適用できる仕組みを提供する。 両社は、最近確認された重大な脆弱性「Java4shell」やPHPの脆弱性に対し、Shirudoが悪用を検知・ブロックするコードを生成できることを検証した。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "technical_or_product_shift",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-8bedf83e388a-2026-11-30.html",
+        "sources": [
+          {
+            "label": "cloud.watch.impress.co.jp",
+            "url": "https://cloud.watch.impress.co.jp/docs/news/2159921.html"
+          }
+        ],
+        "summary": "シスコとOpenAIは、eBPF技術を活用し、カーネルのソースコードを変更せずにインフラの防御機能を組み込むプロジェクト「Shirudo」を発表した。 Shirudoは、AIエージェントが脆弱性を発見し、サービスを中断することなく一時的な防御策（Shield）を作成・適用できる仕組みを提供する。 両社は、最近確認された重大な脆弱性「Java4shell」やPHPの脆弱性に対し、Shirudoが悪用を検知・ブロックするコードを生成できることを検証した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "シスコとOpenAIは、eBPF技術を活用し、カーネルのソースコードを変更せずにインフラの防御機能を組み込むプロジェクト「Shirudo」を発表した。",
+            "Shirudoは、AIエージェントが脆弱性を発見し、サービスを中断することなく一時的な防御策（Shield）を作成・適用できる仕組みを提供する。",
+            "両社は、最近確認された重大な脆弱性「Java4shell」やPHPの脆弱性に対し、Shirudoが悪用を検知・ブロックするコードを生成できることを検証した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "シスコとOpenAIは、eBPF技術を活用し、カーネルのソースコードを変更せずにインフラの防御機能を組み込むプロジェクト「Shirudo」を発表した。",
+              "source_urls": [
+                "https://cloud.watch.impress.co.jp/docs/news/2159921.html"
+              ]
+            },
+            {
+              "fact": "Shirudoは、AIエージェントが脆弱性を発見し、サービスを中断することなく一時的な防御策（Shield）を作成・適用できる仕組みを提供する。",
+              "source_urls": [
+                "https://cloud.watch.impress.co.jp/docs/news/2159921.html"
+              ]
+            },
+            {
+              "fact": "両社は、最近確認された重大な脆弱性「Java4shell」やPHPの脆弱性に対し、Shirudoが悪用を検知・ブロックするコードを生成できることを検証した。",
+              "source_urls": [
+                "https://cloud.watch.impress.co.jp/docs/news/2159921.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "regional_production",
+      "title": "ホンダ、インド向け初の電動SUV『ALPHA』を12月2日に世界初公開",
+      "summary": "ホンダは2026年12月2日にインドでホンダALPHAの世界初公開を行う。 ホンダALPHAは、ホンダ・デザイン・センター・ジャパンがデザインしたインド生産初の電動SUVである。 ホンダALPHAは、ホンダの電動化における重要な節目を意味する。 ホンダALPHAは、北米でEV3車種の中止があったものの開発は継続され、航続500km級の新型SUVとして姿を現す。",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-cc35af12a19a-2026-11-30.html",
+        "sources": [
+          {
+            "label": "news.infoseek.co.jp",
+            "url": "https://news.infoseek.co.jp/article/response_419575/"
+          }
+        ],
+        "summary": "ホンダは2026年12月2日にインドでホンダALPHAの世界初公開を行う。 ホンダALPHAは、ホンダ・デザイン・センター・ジャパンがデザインしたインド生産初の電動SUVである。 ホンダALPHAは、ホンダの電動化における重要な節目を意味する。 ホンダALPHAは、北米でEV3車種の中止があったものの開発は継続され、航続500km級の新型SUVとして姿を現す。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ホンダは2026年12月2日にインドでホンダALPHAの世界初公開を行う。",
+            "ホンダALPHAは、ホンダ・デザイン・センター・ジャパンがデザインしたインド生産初の電動SUVである。",
+            "ホンダALPHAは、ホンダの電動化における重要な節目を意味する。",
+            "ホンダALPHAは、北米でEV3車種の中止があったものの開発は継続され、航続500km級の新型SUVとして姿を現す。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ホンダは2026年12月2日にインドでホンダALPHAの世界初公開を行う。",
+              "source_urls": [
+                "https://news.infoseek.co.jp/article/response_419575/"
+              ]
+            },
+            {
+              "fact": "ホンダALPHAは、ホンダ・デザイン・センター・ジャパンがデザインしたインド生産初の電動SUVである。",
+              "source_urls": [
+                "https://news.infoseek.co.jp/article/response_419575/"
+              ]
+            },
+            {
+              "fact": "ホンダALPHAは、ホンダの電動化における重要な節目を意味する。",
+              "source_urls": [
+                "https://news.infoseek.co.jp/article/response_419575/"
+              ]
+            },
+            {
+              "fact": "ホンダALPHAは、北米でEV3車種の中止があったものの開発は継続され、航続500km級の新型SUVとして姿を現す。",
+              "source_urls": [
+                "https://news.infoseek.co.jp/article/response_419575/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "regional_production",
+      "title": "ホンダ、国土交通省の新制度を活用し米国製アキュラ「インテグラ・タイプS」を日本に導入",
+      "summary": "ホンダは国土交通省が2026年2月に創設した米国製乗用車に関する認定制度を活用し、米国オハイオ州メアリズビル四輪車工場で生産されたアキュラ「インテグラ・タイプS」を日本に導入する。 2023年の北米発売以来、米国オハイオ州のメアリズビル四輪車工場で生産されている。",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-1f5c5b54bff7-2026-11-30.html",
+        "sources": [
+          {
+            "label": "carview.yahoo.co.jp",
+            "url": "https://carview.yahoo.co.jp/news/detail/99a3e1fe25ffcebc8d2d04d7a2aa6941a54ce12b/?mode=top"
+          }
+        ],
+        "summary": "ホンダは国土交通省が2026年2月に創設した米国製乗用車に関する認定制度を活用し、米国オハイオ州メアリズビル四輪車工場で生産されたアキュラ「インテグラ・タイプS」を日本に導入する。 2023年の北米発売以来、米国オハイオ州のメアリズビル四輪車工場で生産されている。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ホンダは国土交通省が2026年2月に創設した米国製乗用車に関する認定制度を活用し、米国オハイオ州メアリズビル四輪車工場で生産されたアキュラ「インテグラ・タイプS」を日本に導入する。",
+            "2023年の北米発売以来、米国オハイオ州のメアリズビル四輪車工場で生産されている。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ホンダは国土交通省が2026年2月に創設した米国製乗用車に関する認定制度を活用し、米国オハイオ州メアリズビル四輪車工場で生産されたアキュラ「インテグラ・タイプS」を日本に導入する。",
+              "source_urls": [
+                "https://carview.yahoo.co.jp/news/detail/99a3e1fe25ffcebc8d2d04d7a2aa6941a54ce12b/?mode=top"
+              ]
+            },
+            {
+              "fact": "2023年の北米発売以来、米国オハイオ州のメアリズビル四輪車工場で生産されている。",
+              "source_urls": [
+                "https://carview.yahoo.co.jp/news/detail/99a3e1fe25ffcebc8d2d04d7a2aa6941a54ce12b/?mode=top"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "race_schedule_results",
+      "title": "F1が2030年V8復帰に向けたエンジンフリーズを合意",
+      "summary": "F1は2030年からV8エンジンへの復帰を合意し、新エンジン規則の枠組みを確定させた",
+      "section_id": "f1",
+      "category": "F1",
+      "source_published_date": "2026-11-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-eb729f155c9c-2026-11-30.html",
+        "sources": [
+          {
+            "label": "planetf1.com",
+            "url": "https://www.planetf1.com/news/f1-v8-engines-2028-engine-freeze-laurent-mekies"
+          }
+        ],
+        "summary": "F1は2030年からV8エンジンへの復帰を合意し、新エンジン規則の枠組みを確定させた",
+        "summary_basis": {
+          "confirmed_facts": [
+            "F1は2030年からV8エンジンへの復帰を合意し、新エンジン規則の枠組みを確定させた"
+          ],
+          "fact_sources": [
+            {
+              "fact": "F1は2030年からV8エンジンへの復帰を合意し、新エンジン規則の枠組みを確定させた",
+              "source_urls": [
+                "https://www.planetf1.com/news/f1-v8-engines-2028-engine-freeze-laurent-mekies"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "race_schedule_results",
+      "title": "2027年F1ドライバーグリッドが確定、ハースがオリバー・ビーマーを起用",
+      "summary": "2027年F1ドライバーグリッドが22ドライバーと11チームで構成される完全な形で確定した。 ハースはエステバン・オコンとオリバー・ビーマーを2027年のドライバーペアリングとして再契約した。 両ドライバーはF1経験を持ち、チームは2027年に向けてより競争力のある車を提供し、より強い結果を目指すことを目指す。",
+      "section_id": "f1",
+      "category": "F1",
+      "source_published_date": "2026-11-28",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-bc334b55ce10-2026-11-30.html",
+        "sources": [
+          {
+            "label": "autox.com",
+            "url": "https://www.autox.com/formula-one-sports/f1-2027-grid-confirmed-as-oliver-bearman-signs-new-haas-deal-125158/"
+          }
+        ],
+        "summary": "2027年F1ドライバーグリッドが22ドライバーと11チームで構成される完全な形で確定した。 ハースはエステバン・オコンとオリバー・ビーマーを2027年のドライバーペアリングとして再契約した。 両ドライバーはF1経験を持ち、チームは2027年に向けてより競争力のある車を提供し、より強い結果を目指すことを目指す。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "2027年F1ドライバーグリッドが22ドライバーと11チームで構成される完全な形で確定した。",
+            "ハースはエステバン・オコンとオリバー・ビーマーを2027年のドライバーペアリングとして再契約した。",
+            "両ドライバーはF1経験を持ち、チームは2027年に向けてより競争力のある車を提供し、より強い結果を目指すことを目指す。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "2027年F1ドライバーグリッドが22ドライバーと11チームで構成される完全な形で確定した。",
+              "source_urls": [
+                "https://www.autox.com/formula-one-sports/f1-2027-grid-confirmed-as-oliver-bearman-signs-new-haas-deal-125158/"
+              ]
+            },
+            {
+              "fact": "ハースはエステバン・オコンとオリバー・ビーマーを2027年のドライバーペアリングとして再契約した。",
+              "source_urls": [
+                "https://www.autox.com/formula-one-sports/f1-2027-grid-confirmed-as-oliver-bearman-signs-new-haas-deal-125158/"
+              ]
+            },
+            {
+              "fact": "両ドライバーはF1経験を持ち、チームは2027年に向けてより競争力のある車を提供し、より強い結果を目指すことを目指す。",
+              "source_urls": [
+                "https://www.autox.com/formula-one-sports/f1-2027-grid-confirmed-as-oliver-bearman-signs-new-haas-deal-125158/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "race_schedule_results",
+      "title": "ラファエル・カマラ、クアタルGPでグリッド降格ペナルティ",
+      "summary": "ラファエル・カマラはクアタルGPの予選後にグリッド降格のペナルティを受け、最終グリッドの18番手からスタートすることになった。 FIAはカマラがQ2終了後にチームメイトのガブリエル・ボルトレートを妨害したとして、3グリッド降格のペナルティを科した。",
+      "section_id": "f1",
+      "category": "F1",
+      "source_published_date": "2026-11-29",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-c02ac94dfb13-2026-11-30.html",
+        "sources": [
+          {
+            "label": "gpfans.com",
+            "url": "https://www.gpfans.com/en/f1-news/1093532/f1-fia-grid-penalty-qatar-grand-prix-rafael-camara-haas/"
+          }
+        ],
+        "summary": "ラファエル・カマラはクアタルGPの予選後にグリッド降格のペナルティを受け、最終グリッドの18番手からスタートすることになった。 FIAはカマラがQ2終了後にチームメイトのガブリエル・ボルトレートを妨害したとして、3グリッド降格のペナルティを科した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ラファエル・カマラはクアタルGPの予選後にグリッド降格のペナルティを受け、最終グリッドの18番手からスタートすることになった。",
+            "FIAはカマラがQ2終了後にチームメイトのガブリエル・ボルトレートを妨害したとして、3グリッド降格のペナルティを科した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ラファエル・カマラはクアタルGPの予選後にグリッド降格のペナルティを受け、最終グリッドの18番手からスタートすることになった。",
+              "source_urls": [
+                "https://www.gpfans.com/en/f1-news/1093532/f1-fia-grid-penalty-qatar-grand-prix-rafael-camara-haas/"
+              ]
+            },
+            {
+              "fact": "FIAはカマラがQ2終了後にチームメイトのガブリエル・ボルトレートを妨害したとして、3グリッド降格のペナルティを科した。",
+              "source_urls": [
+                "https://www.gpfans.com/en/f1-news/1093532/f1-fia-grid-penalty-qatar-grand-prix-rafael-camara-haas/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-29"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "race_schedule_results",
+      "title": "メルセデス、アントネッリがFP3で最速、予選でラッセルがポールポジションを獲得",
+      "summary": "2026年F1第22戦カタールGPのフリー走行3回目（FP3）で、アンドレア・キミ・アントネッリが1分22秒400のトップタイムを記録し、チームメイトのジョージ・ラッセルを0.249秒上回った。 メルセデスはFP3で1-2を独占し、ライバル勢は0.5秒前後の差をつけられていた。 ジョージ・ラッセルがポールポジションを獲得し、アントネッリが2番手につけた。",
+      "section_id": "f1",
+      "category": "F1",
+      "source_published_date": "2026-11-29",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-79121ac168fa-2026-11-30.html",
+        "sources": [
+          {
+            "label": "formula1-data.com",
+            "url": "https://formula1-data.com/article/qatar-fp3-digest-2026"
+          },
+          {
+            "label": "article.auone.jp",
+            "url": "https://article.auone.jp/cd733d11-dbc7-4f20-af6c-e7ffb8693e05"
+          }
+        ],
+        "summary": "2026年F1第22戦カタールGPのフリー走行3回目（FP3）で、アンドレア・キミ・アントネッリが1分22秒400のトップタイムを記録し、チームメイトのジョージ・ラッセルを0.249秒上回った。 メルセデスはFP3で1-2を独占し、ライバル勢は0.5秒前後の差をつけられていた。 ジョージ・ラッセルがポールポジションを獲得し、アントネッリが2番手につけた。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "2026年F1第22戦カタールGPのフリー走行3回目（FP3）で、アンドレア・キミ・アントネッリが1分22秒400のトップタイムを記録し、チームメイトのジョージ・ラッセルを0.249秒上回った。",
+            "メルセデスはFP3で1-2を独占し、ライバル勢は0.5秒前後の差をつけられていた。",
+            "ジョージ・ラッセルがポールポジションを獲得し、アントネッリが2番手につけた。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "2026年F1第22戦カタールGPのフリー走行3回目（FP3）で、アンドレア・キミ・アントネッリが1分22秒400のトップタイムを記録し、チームメイトのジョージ・ラッセルを0.249秒上回った。",
+              "source_urls": [
+                "https://formula1-data.com/article/qatar-fp3-digest-2026"
+              ]
+            },
+            {
+              "fact": "メルセデスはFP3で1-2を独占し、ライバル勢は0.5秒前後の差をつけられていた。",
+              "source_urls": [
+                "https://formula1-data.com/article/qatar-fp3-digest-2026"
+              ]
+            },
+            {
+              "fact": "ジョージ・ラッセルがポールポジションを獲得し、アントネッリが2番手につけた。",
+              "source_urls": [
+                "https://article.auone.jp/cd733d11-dbc7-4f20-af6c-e7ffb8693e05"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-29"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "race_schedule_results",
+      "title": "マクラーレン、F1カタールGP予選で2列目を確保",
+      "summary": "マクラーレンは2026年F1カタールGPの予選でメルセデスに次ぐチームとしてセカンドロウを独占した。 1966年に始まった鈴鹿1000kmレースの歴史を、50回大会を記念して振り返るメモリアルブックが3,000円で販売されている。",
+      "section_id": "f1",
+      "category": "F1",
+      "source_published_date": "2026-11-29",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-4a04e0b929c8-2026-11-30.html",
+        "sources": [
+          {
+            "label": "as-web.jp",
+            "url": "https://www.as-web.jp/f1/1378740"
+          }
+        ],
+        "summary": "マクラーレンは2026年F1カタールGPの予選でメルセデスに次ぐチームとしてセカンドロウを独占した。 1966年に始まった鈴鹿1000kmレースの歴史を、50回大会を記念して振り返るメモリアルブックが3,000円で販売されている。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "マクラーレンは2026年F1カタールGPの予選でメルセデスに次ぐチームとしてセカンドロウを独占した。",
+            "1966年に始まった鈴鹿1000kmレースの歴史を、50回大会を記念して振り返るメモリアルブックが3,000円で販売されている。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "マクラーレンは2026年F1カタールGPの予選でメルセデスに次ぐチームとしてセカンドロウを独占した。",
+              "source_urls": [
+                "https://www.as-web.jp/f1/1378740"
+              ]
+            },
+            {
+              "fact": "1966年に始まった鈴鹿1000kmレースの歴史を、50回大会を記念して振り返るメモリアルブックが3,000円で販売されている。",
+              "source_urls": [
+                "https://www.as-web.jp/f1/1378740"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-29"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "dragon_iss",
+      "title": "SpaceXのFalcon 9がCygnus XL貨物船を打ち上げ、第1段階を着陸成功",
+      "summary": "SpaceXのFalcon 9ロケットが2026年11月29日、フロリダ州ケープカナベラル宇宙軍基地から打ち上げ、第1段階を7.5分後に着陸成功させた。 打ち上げられた貨物は5トン以上で、ロケットの上段は打ち上げから約15分後に低軌道へ展開した。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-5477a95e92f2-2026-11-30.html",
+        "sources": [
+          {
+            "label": "tech.yahoo.com",
+            "url": "https://tech.yahoo.com/science/articles/spacex-falcon-9-rocket-launching-110000465.html"
+          }
+        ],
+        "summary": "SpaceXのFalcon 9ロケットが2026年11月29日、フロリダ州ケープカナベラル宇宙軍基地から打ち上げ、第1段階を7.5分後に着陸成功させた。 打ち上げられた貨物は5トン以上で、ロケットの上段は打ち上げから約15分後に低軌道へ展開した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "SpaceXのFalcon 9ロケットが2026年11月29日、フロリダ州ケープカナベラル宇宙軍基地から打ち上げ、第1段階を7.5分後に着陸成功させた。",
+            "打ち上げられた貨物は5トン以上で、ロケットの上段は打ち上げから約15分後に低軌道へ展開した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "SpaceXのFalcon 9ロケットが2026年11月29日、フロリダ州ケープカナベラル宇宙軍基地から打ち上げ、第1段階を7.5分後に着陸成功させた。",
+              "source_urls": [
+                "https://tech.yahoo.com/science/articles/spacex-falcon-9-rocket-launching-110000465.html"
+              ]
+            },
+            {
+              "fact": "打ち上げられた貨物は5トン以上で、ロケットの上段は打ち上げから約15分後に低軌道へ展開した。",
+              "source_urls": [
+                "https://tech.yahoo.com/science/articles/spacex-falcon-9-rocket-launching-110000465.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "dragon_iss",
+      "title": "SpaceX、Falcon 9でCygnus NG-25を打ち上げ、ブースターB1096をLZ-40に着陸",
+      "summary": "SpaceXは2026年11月29日午前10時47分（EST）にカナバナル宇宙軍基地のSLC-40からFalcon 9ロケットを打ち上げ、北ロッキー・グレムマンのCygnus NG-25貨物船をISSへ向けて打ち上げた。 打ち上げられたブースターB1096は9回目の飛行であり、約8分後にRTLS（ローンチ・アンド・リターン・トゥ・ランチ・サイト）方式でLZ-40に着陸した。 Cygnus NG-25は拡張型のCygnus XL圧力貨物モジュールを搭載し、約5,000 kgの貨物を運搬する。 SpaceXはX上でCygnus XLの分離に成功したことを確認した。 ISSへのドッキングは2026年12月1日午前2時35分（EST）に予定されている。 出典：@planet4589 — 2026年11月29日 主要な数値 詳細 値 発射時刻 10:47 a.m.",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-fb839b16c872-2026-11-30.html",
+        "sources": [
+          {
+            "label": "basenor.com",
+            "url": "https://www.basenor.com/blogs/news/spacex-launches-cygnus-ng-25-to-iss-lands-booster-at-lz-40"
+          },
+          {
+            "label": "seekingalpha.com",
+            "url": "https://seekingalpha.com/news/4677140-spacex-launches-northrop-grumman-cargo-ship-with-iss-supplies-holiday-treats"
+          }
+        ],
+        "summary": "SpaceXは2026年11月29日午前10時47分（EST）にカナバナル宇宙軍基地のSLC-40からFalcon 9ロケットを打ち上げ、北ロッキー・グレムマンのCygnus NG-25貨物船をISSへ向けて打ち上げた。 打ち上げられたブースターB1096は9回目の飛行であり、約8分後にRTLS（ローンチ・アンド・リターン・トゥ・ランチ・サイト）方式でLZ-40に着陸した。 Cygnus NG-25は拡張型のCygnus XL圧力貨物モジュールを搭載し、約5,000 kgの貨物を運搬する。 SpaceXはX上でCygnus XLの分離に成功したことを確認した。 ISSへのドッキングは2026年12月1日午前2時35分（EST）に予定されている。 出典：@planet4589 — 2026年11月29日 主要な数値 詳細 値 発射時刻 10:47 a.m.",
+        "summary_basis": {
+          "confirmed_facts": [
+            "SpaceXは2026年11月29日午前10時47分（EST）にカナバナル宇宙軍基地のSLC-40からFalcon 9ロケットを打ち上げ、北ロッキー・グレムマンのCygnus NG-25貨物船をISSへ向けて打ち上げた。",
+            "打ち上げられたブースターB1096は9回目の飛行であり、約8分後にRTLS（ローンチ・アンド・リターン・トゥ・ランチ・サイト）方式でLZ-40に着陸した。",
+            "Cygnus NG-25は拡張型のCygnus XL圧力貨物モジュールを搭載し、約5,000 kgの貨物を運搬する。",
+            "SpaceXはX上でCygnus XLの分離に成功したことを確認した。",
+            "ISSへのドッキングは2026年12月1日午前2時35分（EST）に予定されている。",
+            "出典：@planet4589 — 2026年11月29日 主要な数値 詳細 値 発射時刻 10:47 a.m."
+          ],
+          "fact_sources": [
+            {
+              "fact": "SpaceXは2026年11月29日午前10時47分（EST）にカナバナル宇宙軍基地のSLC-40からFalcon 9ロケットを打ち上げ、北ロッキー・グレムマンのCygnus NG-25貨物船をISSへ向けて打ち上げた。",
+              "source_urls": [
+                "https://www.basenor.com/blogs/news/spacex-launches-cygnus-ng-25-to-iss-lands-booster-at-lz-40",
+                "https://seekingalpha.com/news/4677140-spacex-launches-northrop-grumman-cargo-ship-with-iss-supplies-holiday-treats"
+              ]
+            },
+            {
+              "fact": "打ち上げられたブースターB1096は9回目の飛行であり、約8分後にRTLS（ローンチ・アンド・リターン・トゥ・ランチ・サイト）方式でLZ-40に着陸した。",
+              "source_urls": [
+                "https://www.basenor.com/blogs/news/spacex-launches-cygnus-ng-25-to-iss-lands-booster-at-lz-40"
+              ]
+            },
+            {
+              "fact": "Cygnus NG-25は拡張型のCygnus XL圧力貨物モジュールを搭載し、約5,000 kgの貨物を運搬する。",
+              "source_urls": [
+                "https://www.basenor.com/blogs/news/spacex-launches-cygnus-ng-25-to-iss-lands-booster-at-lz-40"
+              ]
+            },
+            {
+              "fact": "SpaceXはX上でCygnus XLの分離に成功したことを確認した。",
+              "source_urls": [
+                "https://www.basenor.com/blogs/news/spacex-launches-cygnus-ng-25-to-iss-lands-booster-at-lz-40"
+              ]
+            },
+            {
+              "fact": "ISSへのドッキングは2026年12月1日午前2時35分（EST）に予定されている。",
+              "source_urls": [
+                "https://www.basenor.com/blogs/news/spacex-launches-cygnus-ng-25-to-iss-lands-booster-at-lz-40"
+              ]
+            },
+            {
+              "fact": "出典：@planet4589 — 2026年11月29日 主要な数値 詳細 値 発射時刻 10:47 a.m.",
+              "source_urls": [
+                "https://www.basenor.com/blogs/news/spacex-launches-cygnus-ng-25-to-iss-lands-booster-at-lz-40"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "starship_status",
+      "title": "野村證券、NVIDIAの2027年NVL72ラック予測を上方修正、SpaceXの計算能力拡張が主因",
+      "summary": "野村證券はNVIDIAの2027年NVL72ラック出荷量を7万5,000台に上方修正した。 NVIDIAの2027年NVL72ラック予測の増加分の主な源泉をSpaceXの計算能力拡張に求めた。 野村はSpaceXが2026年下半期からNVIDIAの最大顧客となり、2027年のラック出荷量の20%から40%を占めると予想する。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-11-29",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "priority",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-785f8d701a54-2026-11-30.html",
+        "sources": [
+          {
+            "label": "finance.biggo.jp",
+            "url": "https://finance.biggo.jp/news/bf506b99-6a17-49d9-b2fd-9ac1b1230419"
+          }
+        ],
+        "summary": "野村證券はNVIDIAの2027年NVL72ラック出荷量を7万5,000台に上方修正した。 NVIDIAの2027年NVL72ラック予測の増加分の主な源泉をSpaceXの計算能力拡張に求めた。 野村はSpaceXが2026年下半期からNVIDIAの最大顧客となり、2027年のラック出荷量の20%から40%を占めると予想する。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "野村證券はNVIDIAの2027年NVL72ラック出荷量を7万5,000台に上方修正した。",
+            "NVIDIAの2027年NVL72ラック予測の増加分の主な源泉をSpaceXの計算能力拡張に求めた。",
+            "野村はSpaceXが2026年下半期からNVIDIAの最大顧客となり、2027年のラック出荷量の20%から40%を占めると予想する。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "野村證券はNVIDIAの2027年NVL72ラック出荷量を7万5,000台に上方修正した。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/bf506b99-6a17-49d9-b2fd-9ac1b1230419"
+              ]
+            },
+            {
+              "fact": "NVIDIAの2027年NVL72ラック予測の増加分の主な源泉をSpaceXの計算能力拡張に求めた。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/bf506b99-6a17-49d9-b2fd-9ac1b1230419"
+              ]
+            },
+            {
+              "fact": "野村はSpaceXが2026年下半期からNVIDIAの最大顧客となり、2027年のラック出荷量の20%から40%を占めると予想する。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/bf506b99-6a17-49d9-b2fd-9ac1b1230419"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-29"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "business_contracts",
+      "title": "SpaceXとテスラの合併交渉が進展、株主優待20%以上を想定",
+      "summary": "SpaceXとテスラは2026年末までに合併に合意する可能性があるとWSJが報じ、株主優待率は少なくとも20%と見込まれている。 SpaceXはゴールドマン・サックスとモルガン・スタンレー、テスラはエバレコを顧問に迎え、独立取締役特別委員会を設置して交渉を進めている。 マーク・ザッカーバーグ氏はSpaceXの過半数の議決権を、テスラの約20%の議決権を保持しており、合併後は連結会社の過半数の議決権を維持する可能性がある。 SpaceXは約1.8兆ドル、テスラは約1.6兆ドルと評価されており、テスラ株主には少なくとも20%の優待が提供される見通しである。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-791a605866c4-2026-11-30.html",
+        "sources": [
+          {
+            "label": "kaohooninternational.com",
+            "url": "https://www.kaohooninternational.com/markets/595687"
+          }
+        ],
+        "summary": "SpaceXとテスラは2026年末までに合併に合意する可能性があるとWSJが報じ、株主優待率は少なくとも20%と見込まれている。 SpaceXはゴールドマン・サックスとモルガン・スタンレー、テスラはエバレコを顧問に迎え、独立取締役特別委員会を設置して交渉を進めている。 マーク・ザッカーバーグ氏はSpaceXの過半数の議決権を、テスラの約20%の議決権を保持しており、合併後は連結会社の過半数の議決権を維持する可能性がある。 SpaceXは約1.8兆ドル、テスラは約1.6兆ドルと評価されており、テスラ株主には少なくとも20%の優待が提供される見通しである。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "SpaceXとテスラは2026年末までに合併に合意する可能性があるとWSJが報じ、株主優待率は少なくとも20%と見込まれている。",
+            "SpaceXはゴールドマン・サックスとモルガン・スタンレー、テスラはエバレコを顧問に迎え、独立取締役特別委員会を設置して交渉を進めている。",
+            "マーク・ザッカーバーグ氏はSpaceXの過半数の議決権を、テスラの約20%の議決権を保持しており、合併後は連結会社の過半数の議決権を維持する可能性がある。",
+            "SpaceXは約1.8兆ドル、テスラは約1.6兆ドルと評価されており、テスラ株主には少なくとも20%の優待が提供される見通しである。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "SpaceXとテスラは2026年末までに合併に合意する可能性があるとWSJが報じ、株主優待率は少なくとも20%と見込まれている。",
+              "source_urls": [
+                "https://www.kaohooninternational.com/markets/595687"
+              ]
+            },
+            {
+              "fact": "SpaceXはゴールドマン・サックスとモルガン・スタンレー、テスラはエバレコを顧問に迎え、独立取締役特別委員会を設置して交渉を進めている。",
+              "source_urls": [
+                "https://www.kaohooninternational.com/markets/595687"
+              ]
+            },
+            {
+              "fact": "マーク・ザッカーバーグ氏はSpaceXの過半数の議決権を、テスラの約20%の議決権を保持しており、合併後は連結会社の過半数の議決権を維持する可能性がある。",
+              "source_urls": [
+                "https://www.kaohooninternational.com/markets/595687"
+              ]
+            },
+            {
+              "fact": "SpaceXは約1.8兆ドル、テスラは約1.6兆ドルと評価されており、テスラ株主には少なくとも20%の優待が提供される見通しである。",
+              "source_urls": [
+                "https://www.kaohooninternational.com/markets/595687"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "dragon_iss",
+      "title": "FALCON署名方式の量子耐性が完全に証明され、NIST標準化への道が開かれる",
+      "summary": "FALCON署名方式は、NISTが2022年に量子耐性暗号標準として選定した3つの方式の1つである。 米メリーランド大学の研究チームは、量子コンピュータ攻撃に対する完全なセキュリティ証明を提供し、FALCONの量子ランダムオラクルモデル（QROM）における耐性を確認した。 この証明は、FALCONの安全性をRISIS問題とNTRU学習問題という2つの数学的問題に結びつけるものであり、古典および量子攻撃に対する耐性を示している。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "technical_or_product_shift",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-5d0c9dcb097b-2026-11-30.html",
+        "sources": [
+          {
+            "label": "quantumzeitgeist.com",
+            "url": "https://quantumzeitgeist.com/falcon-signature-scheme-proven-quantum-computer-resistance/"
+          }
+        ],
+        "summary": "FALCON署名方式は、NISTが2022年に量子耐性暗号標準として選定した3つの方式の1つである。 米メリーランド大学の研究チームは、量子コンピュータ攻撃に対する完全なセキュリティ証明を提供し、FALCONの量子ランダムオラクルモデル（QROM）における耐性を確認した。 この証明は、FALCONの安全性をRISIS問題とNTRU学習問題という2つの数学的問題に結びつけるものであり、古典および量子攻撃に対する耐性を示している。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "FALCON署名方式は、NISTが2022年に量子耐性暗号標準として選定した3つの方式の1つである。",
+            "米メリーランド大学の研究チームは、量子コンピュータ攻撃に対する完全なセキュリティ証明を提供し、FALCONの量子ランダムオラクルモデル（QROM）における耐性を確認した。",
+            "この証明は、FALCONの安全性をRISIS問題とNTRU学習問題という2つの数学的問題に結びつけるものであり、古典および量子攻撃に対する耐性を示している。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "FALCON署名方式は、NISTが2022年に量子耐性暗号標準として選定した3つの方式の1つである。",
+              "source_urls": [
+                "https://quantumzeitgeist.com/falcon-signature-scheme-proven-quantum-computer-resistance/"
+              ]
+            },
+            {
+              "fact": "米メリーランド大学の研究チームは、量子コンピュータ攻撃に対する完全なセキュリティ証明を提供し、FALCONの量子ランダムオラクルモデル（QROM）における耐性を確認した。",
+              "source_urls": [
+                "https://quantumzeitgeist.com/falcon-signature-scheme-proven-quantum-computer-resistance/"
+              ]
+            },
+            {
+              "fact": "この証明は、FALCONの安全性をRISIS問題とNTRU学習問題という2つの数学的問題に結びつけるものであり、古典および量子攻撃に対する耐性を示している。",
+              "source_urls": [
+                "https://quantumzeitgeist.com/falcon-signature-scheme-proven-quantum-computer-resistance/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "starship_status",
+      "title": "SpaceX、FCCが承認した100万基の軌道コンピューティングモジュールの衛星群の計画",
+      "summary": "SpaceXは、FCCが2026年11月25日に承認した100万基の衛星（軌道コンピューティングモジュール）の計画を有している。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-11-29",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-402bdfcba285-2026-11-30.html",
+        "sources": [
+          {
+            "label": "tikr.com",
+            "url": "https://www.tikr.com/ja/blog/deutsche-bank-sees-a-2030-launch-deficit-if-spacex-keeps-starship-for-itself-thats-rocket-labs-opening?"
+          }
+        ],
+        "summary": "SpaceXは、FCCが2026年11月25日に承認した100万基の衛星（軌道コンピューティングモジュール）の計画を有している。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "SpaceXは、FCCが2026年11月25日に承認した100万基の衛星（軌道コンピューティングモジュール）の計画を有している。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "SpaceXは、FCCが2026年11月25日に承認した100万基の衛星（軌道コンピューティングモジュール）の計画を有している。",
+              "source_urls": [
+                "https://www.tikr.com/ja/blog/deutsche-bank-sees-a-2030-launch-deficit-if-spacex-keeps-starship-for-itself-thats-rocket-labs-opening?"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-29"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "starship_status",
+      "title": "SpaceXのFalcon 9が9回目の飛行で打ち上げ成功、Space Forceミッションも計画",
+      "summary": "SpaceXのFalcon 9の1段が9回目の飛行で打ち上げから約8分後にキャンバス・ケープに着陸し、ソニックブームを発生させた SpaceXは本日、カリフォルニア州バンデンバーグ宇宙軍基地から分類された米国宇宙軍のUSSF-380ミッションを打ち上げる計画である",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-46846a084ca3-2026-11-30.html",
+        "sources": [
+          {
+            "label": "rollingout.com",
+            "url": "https://rollingout.com/2026/11/29/spacex-cygnus-rasta-pasta-space-station/"
+          }
+        ],
+        "summary": "SpaceXのFalcon 9の1段が9回目の飛行で打ち上げから約8分後にキャンバス・ケープに着陸し、ソニックブームを発生させた SpaceXは本日、カリフォルニア州バンデンバーグ宇宙軍基地から分類された米国宇宙軍のUSSF-380ミッションを打ち上げる計画である",
+        "summary_basis": {
+          "confirmed_facts": [
+            "SpaceXのFalcon 9の1段が9回目の飛行で打ち上げから約8分後にキャンバス・ケープに着陸し、ソニックブームを発生させた",
+            "SpaceXは本日、カリフォルニア州バンデンバーグ宇宙軍基地から分類された米国宇宙軍のUSSF-380ミッションを打ち上げる計画である"
+          ],
+          "fact_sources": [
+            {
+              "fact": "SpaceXのFalcon 9の1段が9回目の飛行で打ち上げから約8分後にキャンバス・ケープに着陸し、ソニックブームを発生させた",
+              "source_urls": [
+                "https://rollingout.com/2026/11/29/spacex-cygnus-rasta-pasta-space-station/"
+              ]
+            },
+            {
+              "fact": "SpaceXは本日、カリフォルニア州バンデンバーグ宇宙軍基地から分類された米国宇宙軍のUSSF-380ミッションを打ち上げる計画である",
+              "source_urls": [
+                "https://rollingout.com/2026/11/29/spacex-cygnus-rasta-pasta-space-station/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "prices_wages_boj",
+      "title": "日銀、学生向け金融教育コンテスト「第22回日銀グランプリ」の最優秀賞を発表",
+      "summary": "日銀が主催する学生向け金融教育コンテスト「第22回日銀グランプリ」の決勝大会が2026年11月30日に開催され、最優秀賞、優秀賞および特別賞が選定された。 決勝大会に進出した4チームの応募作品および講評、当日の報告・質疑応答等の動画については、日本銀行ホームページに後日掲載する予定です。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-23186a28dd8f-2026-11-30.html",
+        "sources": [
+          {
+            "label": "boj.or.jp",
+            "url": "https://www.boj.or.jp/about/nichigin_gp/ngp_release/ngp261130.htm"
+          }
+        ],
+        "summary": "日銀が主催する学生向け金融教育コンテスト「第22回日銀グランプリ」の決勝大会が2026年11月30日に開催され、最優秀賞、優秀賞および特別賞が選定された。 決勝大会に進出した4チームの応募作品および講評、当日の報告・質疑応答等の動画については、日本銀行ホームページに後日掲載する予定です。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "日銀が主催する学生向け金融教育コンテスト「第22回日銀グランプリ」の決勝大会が2026年11月30日に開催され、最優秀賞、優秀賞および特別賞が選定された。",
+            "決勝大会に進出した4チームの応募作品および講評、当日の報告・質疑応答等の動画については、日本銀行ホームページに後日掲載する予定です。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "日銀が主催する学生向け金融教育コンテスト「第22回日銀グランプリ」の決勝大会が2026年11月30日に開催され、最優秀賞、優秀賞および特別賞が選定された。",
+              "source_urls": [
+                "https://www.boj.or.jp/about/nichigin_gp/ngp_release/ngp261130.htm"
+              ]
+            },
+            {
+              "fact": "決勝大会に進出した4チームの応募作品および講評、当日の報告・質疑応答等の動画については、日本銀行ホームページに後日掲載する予定です。",
+              "source_urls": [
+                "https://www.boj.or.jp/about/nichigin_gp/ngp_release/ngp261130.htm"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "investment_policy_markets",
+      "title": "ドル・円が159円66銭まで上昇し、日経平均株価が前日比897円75銭高の5万9608円86銭と大幅高",
+      "summary": "ドル・円は159円66銭まで本日高値を更新した後、足元では159円59銭付近で推移している。 日経平均株価は前日比897円75銭高の5万9608円86銭と大幅に上昇した。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-6768850dc816-2026-11-30.html",
+        "sources": [
+          {
+            "label": "s.kabutan.jp",
+            "url": "https://s.kabutan.jp/news/n202611300226/"
+          }
+        ],
+        "summary": "ドル・円は159円66銭まで本日高値を更新した後、足元では159円59銭付近で推移している。 日経平均株価は前日比897円75銭高の5万9608円86銭と大幅に上昇した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ドル・円は159円66銭まで本日高値を更新した後、足元では159円59銭付近で推移している。",
+            "日経平均株価は前日比897円75銭高の5万9608円86銭と大幅に上昇した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ドル・円は159円66銭まで本日高値を更新した後、足元では159円59銭付近で推移している。",
+              "source_urls": [
+                "https://s.kabutan.jp/news/n202611300226/"
+              ]
+            },
+            {
+              "fact": "日経平均株価は前日比897円75銭高の5万9608円86銭と大幅に上昇した。",
+              "source_urls": [
+                "https://s.kabutan.jp/news/n202611300226/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "employment_consumption",
+      "title": "消費税減税の恩恵は年金世帯の食費削減に限られる",
+      "summary": "高市内閣が2027年4月から実施する消費税減税は、65歳以上の世帯の食費を月平均約5110円削減するにとどまる。 現役世代の住宅ローン負担は、金利上昇により年間30万円増加するリスクがある。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-11-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-9a646c489ae3-2026-11-30.html",
+        "sources": [
+          {
+            "label": "president.jp",
+            "url": "https://president.jp/articles/-/122755?page=1"
+          }
+        ],
+        "summary": "高市内閣が2027年4月から実施する消費税減税は、65歳以上の世帯の食費を月平均約5110円削減するにとどまる。 現役世代の住宅ローン負担は、金利上昇により年間30万円増加するリスクがある。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "高市内閣が2027年4月から実施する消費税減税は、65歳以上の世帯の食費を月平均約5110円削減するにとどまる。",
+            "現役世代の住宅ローン負担は、金利上昇により年間30万円増加するリスクがある。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "高市内閣が2027年4月から実施する消費税減税は、65歳以上の世帯の食費を月平均約5110円削減するにとどまる。",
+              "source_urls": [
+                "https://president.jp/articles/-/122755?page=1"
+              ]
+            },
+            {
+              "fact": "現役世代の住宅ローン負担は、金利上昇により年間30万円増加するリスクがある。",
+              "source_urls": [
+                "https://president.jp/articles/-/122755?page=1"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "investment_policy_markets",
+      "title": "ドル・円相場、159円台半ばで推移、日銀植田総裁の講演と月末の実需筋動向が焦点",
+      "summary": "午前9時現在、1ドル＝159円57～57銭と前週末（午後5時、159円34～34銭）比23銭のドル高・円安。 前週末の海外市場では、欧州時間は米株価指数先物の上昇などを受け、159円30銭台から159円50銭台へ水準を切り上げた。 その後、米国時間に入ると、米株高・長期金利上昇などを背景に、一時159円60銭近辺まで値を上げた。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-c7c6b1f7101a-2026-11-30.html",
+        "sources": [
+          {
+            "label": "finance.yahoo.co.jp",
+            "url": "https://finance.yahoo.co.jp/news/detail/56aa964d5b3e7c802c57f6a1fe88158698b225c4"
+          }
+        ],
+        "summary": "午前9時現在、1ドル＝159円57～57銭と前週末（午後5時、159円34～34銭）比23銭のドル高・円安。 前週末の海外市場では、欧州時間は米株価指数先物の上昇などを受け、159円30銭台から159円50銭台へ水準を切り上げた。 その後、米国時間に入ると、米株高・長期金利上昇などを背景に、一時159円60銭近辺まで値を上げた。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "午前9時現在、1ドル＝159円57～57銭と前週末（午後5時、159円34～34銭）比23銭のドル高・円安。",
+            "前週末の海外市場では、欧州時間は米株価指数先物の上昇などを受け、159円30銭台から159円50銭台へ水準を切り上げた。",
+            "その後、米国時間に入ると、米株高・長期金利上昇などを背景に、一時159円60銭近辺まで値を上げた。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "午前9時現在、1ドル＝159円57～57銭と前週末（午後5時、159円34～34銭）比23銭のドル高・円安。",
+              "source_urls": [
+                "https://finance.yahoo.co.jp/news/detail/56aa964d5b3e7c802c57f6a1fe88158698b225c4"
+              ]
+            },
+            {
+              "fact": "前週末の海外市場では、欧州時間は米株価指数先物の上昇などを受け、159円30銭台から159円50銭台へ水準を切り上げた。",
+              "source_urls": [
+                "https://finance.yahoo.co.jp/news/detail/56aa964d5b3e7c802c57f6a1fe88158698b225c4"
+              ]
+            },
+            {
+              "fact": "その後、米国時間に入ると、米株高・長期金利上昇などを背景に、一時159円60銭近辺まで値を上げた。",
+              "source_urls": [
+                "https://finance.yahoo.co.jp/news/detail/56aa964d5b3e7c802c57f6a1fe88158698b225c4"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "employment_consumption",
+      "title": "日銀資金循環統計：家計の投資信託残高が6月末に193兆円、前年比36.8％増",
+      "summary": "日銀が2026年9月17日に公表した資金循環統計（2026年第2四半期速報）によると、家計が保有する投資信託の残高は2026年6月末時点で193兆円となった。 家計の金融資産全体は2519兆円で、投資信託はそのうち7.7％を占めている。 投資信託の残高は前年比36.8％増加しており、現金・預金（44.9％）や株式等（19.3％）を上回る伸びとなっている。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-11-28",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-03e6e52e04eb-2026-11-30.html",
+        "sources": [
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/588c80aa4470a6255911f2ea5c189ee14ba142a0"
+          }
+        ],
+        "summary": "日銀が2026年9月17日に公表した資金循環統計（2026年第2四半期速報）によると、家計が保有する投資信託の残高は2026年6月末時点で193兆円となった。 家計の金融資産全体は2519兆円で、投資信託はそのうち7.7％を占めている。 投資信託の残高は前年比36.8％増加しており、現金・預金（44.9％）や株式等（19.3％）を上回る伸びとなっている。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "日銀が2026年9月17日に公表した資金循環統計（2026年第2四半期速報）によると、家計が保有する投資信託の残高は2026年6月末時点で193兆円となった。",
+            "家計の金融資産全体は2519兆円で、投資信託はそのうち7.7％を占めている。",
+            "投資信託の残高は前年比36.8％増加しており、現金・預金（44.9％）や株式等（19.3％）を上回る伸びとなっている。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "日銀が2026年9月17日に公表した資金循環統計（2026年第2四半期速報）によると、家計が保有する投資信託の残高は2026年6月末時点で193兆円となった。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/588c80aa4470a6255911f2ea5c189ee14ba142a0"
+              ]
+            },
+            {
+              "fact": "家計の金融資産全体は2519兆円で、投資信託はそのうち7.7％を占めている。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/588c80aa4470a6255911f2ea5c189ee14ba142a0"
+              ]
+            },
+            {
+              "fact": "投資信託の残高は前年比36.8％増加しており、現金・預金（44.9％）や株式等（19.3％）を上回る伸びとなっている。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/588c80aa4470a6255911f2ea5c189ee14ba142a0"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "official_release",
+      "title": "幾田りら、音楽の原点をたどるドキュメンタリーがディズニープラスで配信決定",
+      "summary": "幾田りらの音楽の原点をたどるドキュメンタリーが、2026年10月28日にディズニープラスで配信される。 ディズニープラスで独占配信中の『再婚承認を要求します』の4人から、あなたの性格を診断！",
+      "section_id": "yoasobi_ikuta",
+      "category": "YOASOBI / 幾田りら",
+      "source_published_date": "2026-11-28",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-678543f65093-2026-11-30.html",
+        "sources": [
+          {
+            "label": "oricon.co.jp",
+            "url": "https://www.oricon.co.jp/news/2490137/"
+          }
+        ],
+        "summary": "幾田りらの音楽の原点をたどるドキュメンタリーが、2026年10月28日にディズニープラスで配信される。 ディズニープラスで独占配信中の『再婚承認を要求します』の4人から、あなたの性格を診断！",
+        "summary_basis": {
+          "confirmed_facts": [
+            "幾田りらの音楽の原点をたどるドキュメンタリーが、2026年10月28日にディズニープラスで配信される。",
+            "ディズニープラスで独占配信中の『再婚承認を要求します』の4人から、あなたの性格を診断！"
+          ],
+          "fact_sources": [
+            {
+              "fact": "幾田りらの音楽の原点をたどるドキュメンタリーが、2026年10月28日にディズニープラスで配信される。",
+              "source_urls": [
+                "https://www.oricon.co.jp/news/2490137/"
+              ]
+            },
+            {
+              "fact": "ディズニープラスで独占配信中の『再婚承認を要求します』の4人から、あなたの性格を診断！",
+              "source_urls": [
+                "https://www.oricon.co.jp/news/2490137/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "staff_social_x_instagram",
+      "title": "YOASOBI、作家発掘・育成プロジェクト「『はじめての』文芸部」発の新曲「KILLA」を配信リリース",
+      "summary": "YOASOBIは、直木賞作家4名とのコラボレーションプロジェクト『はじめての』から派生した次世代の文芸界を担う作家を発掘・育成するプログラム「『はじめての』文芸部」発の新曲「KILLA」を2026年11月11日に配信リリースした。",
+      "section_id": "yoasobi_ikuta",
+      "category": "YOASOBI / 幾田りら",
+      "source_published_date": "2026-11-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-3e02a46c5ba0-2026-11-30.html",
+        "sources": [
+          {
+            "label": "barks.jp",
+            "url": "https://barks.jp/news/1107354/"
+          }
+        ],
+        "summary": "YOASOBIは、直木賞作家4名とのコラボレーションプロジェクト『はじめての』から派生した次世代の文芸界を担う作家を発掘・育成するプログラム「『はじめての』文芸部」発の新曲「KILLA」を2026年11月11日に配信リリースした。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "YOASOBIは、直木賞作家4名とのコラボレーションプロジェクト『はじめての』から派生した次世代の文芸界を担う作家を発掘・育成するプログラム「『はじめての』文芸部」発の新曲「KILLA」を2026年11月11日に配信リリースした。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "YOASOBIは、直木賞作家4名とのコラボレーションプロジェクト『はじめての』から派生した次世代の文芸界を担う作家を発掘・育成するプログラム「『はじめての』文芸部」発の新曲「KILLA」を2026年11月11日に配信リリースした。",
+              "source_urls": [
+                "https://barks.jp/news/1107354/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "china_macro_policy",
+      "title": "中国製造業ＰＭＩ、11月は49.4に小幅上昇 50割れ続く",
+      "summary": "中国製造業ＰＭＩは11月に前月の49.3から49.4へ小幅上昇したが、50を割り込む状態が続いた。 非製造業ＰＭＩは11月に49.7で前月と横ばいだった。 総合ＰＭＩは49.7から50.0へ上昇した。 ロイターのLi⁠angping Gaoは、北京３０日付で、中国国家統計局が３０日に発表した１１月の製造業購買担当者景気指数（ＰＭＩ）は４９．４と、前月の４９．３から上昇したが、引き続き活動縮小を示したと報じた。 １１月のサービス業と建設業を対象とする非製造業ＰＭＩは４９．７と、１０月から横ばいだった。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-23c27ea44b10-2026-11-30.html",
+        "sources": [
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/ca06ef9f4d4c51e342b3224bc17fee8410377ac5"
+          }
+        ],
+        "summary": "中国製造業ＰＭＩは11月に前月の49.3から49.4へ小幅上昇したが、50を割り込む状態が続いた。 非製造業ＰＭＩは11月に49.7で前月と横ばいだった。 総合ＰＭＩは49.7から50.0へ上昇した。 ロイターのLi⁠angping Gaoは、北京３０日付で、中国国家統計局が３０日に発表した１１月の製造業購買担当者景気指数（ＰＭＩ）は４９．４と、前月の４９．３から上昇したが、引き続き活動縮小を示したと報じた。 １１月のサービス業と建設業を対象とする非製造業ＰＭＩは４９．７と、１０月から横ばいだった。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "中国製造業ＰＭＩは11月に前月の49.3から49.4へ小幅上昇したが、50を割り込む状態が続いた。",
+            "非製造業ＰＭＩは11月に49.7で前月と横ばいだった。",
+            "総合ＰＭＩは49.7から50.0へ上昇した。",
+            "ロイターのLi⁠angping Gaoは、北京３０日付で、中国国家統計局が３０日に発表した１１月の製造業購買担当者景気指数（ＰＭＩ）は４９．４と、前月の４９．３から上昇したが、引き続き活動縮小を示したと報じた。",
+            "１１月のサービス業と建設業を対象とする非製造業ＰＭＩは４９．７と、１０月から横ばいだった。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "中国製造業ＰＭＩは11月に前月の49.3から49.4へ小幅上昇したが、50を割り込む状態が続いた。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/ca06ef9f4d4c51e342b3224bc17fee8410377ac5"
+              ]
+            },
+            {
+              "fact": "非製造業ＰＭＩは11月に49.7で前月と横ばいだった。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/ca06ef9f4d4c51e342b3224bc17fee8410377ac5"
+              ]
+            },
+            {
+              "fact": "総合ＰＭＩは49.7から50.0へ上昇した。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/ca06ef9f4d4c51e342b3224bc17fee8410377ac5"
+              ]
+            },
+            {
+              "fact": "ロイターのLi⁠angping Gaoは、北京３０日付で、中国国家統計局が３０日に発表した１１月の製造業購買担当者景気指数（ＰＭＩ）は４９．４と、前月の４９．３から上昇したが、引き続き活動縮小を示したと報じた。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/ca06ef9f4d4c51e342b3224bc17fee8410377ac5"
+              ]
+            },
+            {
+              "fact": "１１月のサービス業と建設業を対象とする非製造業ＰＭＩは４９．７と、１０月から横ばいだった。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/ca06ef9f4d4c51e342b3224bc17fee8410377ac5"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "米国の輸出管理規制が中国向けクラウドGPU貸与に適用され、CoreWeaveの契約ベース資金モデルに影響",
+      "summary": "米国商務省がNvidia GPUの中国向け貸与に新たな制限を設け、CoreWeaveはこれに基づき取引先の選定と契約構造を再考する必要がある CoreWeave (CRWV)は、米国の中国向けクラウドGPUレンタルに関する規制の強化に直面している。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-11-29",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-37e918f0ddac-2026-11-30.html",
+        "sources": [
+          {
+            "label": "simplywall.st",
+            "url": "https://simplywall.st/stocks/us/software/nasdaq-crwv/coreweave/news/coreweave-crwv-grapples-with-tighter-us-rules-on-chinese-clo"
+          }
+        ],
+        "summary": "米国商務省がNvidia GPUの中国向け貸与に新たな制限を設け、CoreWeaveはこれに基づき取引先の選定と契約構造を再考する必要がある CoreWeave (CRWV)は、米国の中国向けクラウドGPUレンタルに関する規制の強化に直面している。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "米国商務省がNvidia GPUの中国向け貸与に新たな制限を設け、CoreWeaveはこれに基づき取引先の選定と契約構造を再考する必要がある",
+            "CoreWeave (CRWV)は、米国の中国向けクラウドGPUレンタルに関する規制の強化に直面している。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "米国商務省がNvidia GPUの中国向け貸与に新たな制限を設け、CoreWeaveはこれに基づき取引先の選定と契約構造を再考する必要がある",
+              "source_urls": [
+                "https://simplywall.st/stocks/us/software/nasdaq-crwv/coreweave/news/coreweave-crwv-grapples-with-tighter-us-rules-on-chinese-clo"
+              ]
+            },
+            {
+              "fact": "CoreWeave (CRWV)は、米国の中国向けクラウドGPUレンタルに関する規制の強化に直面している。",
+              "source_urls": [
+                "https://simplywall.st/stocks/us/software/nasdaq-crwv/coreweave/news/coreweave-crwv-grapples-with-tighter-us-rules-on-chinese-clo"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-29"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "ASMLの中国ビジネスに新たな政策リスク：オランダ政府が米国の規制案に反発",
+      "summary": "オランダ政府は米国の規制案に反発し、ASMLの中国向けビジネスに新たな政策リスクを生じさせている ASMLは2026年の売上の約20%を中国に依存すると見込んでおり、規制の強化は売上構成に直接的な影響を及ぼす可能性がある",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-11-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-58f1a0b06d57-2026-11-30.html",
+        "sources": [
+          {
+            "label": "ad-hoc-news.de",
+            "url": "https://www.ad-hoc-news.de/boerse/news/corporate-news/asml-holding-stock-faces-new-china-risk-as-dutch-government-resists-us-curbs/70564755"
+          }
+        ],
+        "summary": "オランダ政府は米国の規制案に反発し、ASMLの中国向けビジネスに新たな政策リスクを生じさせている ASMLは2026年の売上の約20%を中国に依存すると見込んでおり、規制の強化は売上構成に直接的な影響を及ぼす可能性がある",
+        "summary_basis": {
+          "confirmed_facts": [
+            "オランダ政府は米国の規制案に反発し、ASMLの中国向けビジネスに新たな政策リスクを生じさせている",
+            "ASMLは2026年の売上の約20%を中国に依存すると見込んでおり、規制の強化は売上構成に直接的な影響を及ぼす可能性がある"
+          ],
+          "fact_sources": [
+            {
+              "fact": "オランダ政府は米国の規制案に反発し、ASMLの中国向けビジネスに新たな政策リスクを生じさせている",
+              "source_urls": [
+                "https://www.ad-hoc-news.de/boerse/news/corporate-news/asml-holding-stock-faces-new-china-risk-as-dutch-government-resists-us-curbs/70564755"
+              ]
+            },
+            {
+              "fact": "ASMLは2026年の売上の約20%を中国に依存すると見込んでおり、規制の強化は売上構成に直接的な影響を及ぼす可能性がある",
+              "source_urls": [
+                "https://www.ad-hoc-news.de/boerse/news/corporate-news/asml-holding-stock-faces-new-china-risk-as-dutch-government-resists-us-curbs/70564755"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "米商務省、中国企業の海外データセンター経由のAI計算資源利用を規制へ",
+      "summary": "米商務省BISが、中国企業による海外データセンター経由の先端AI半導体利用を規制した。 中国のAI企業は、先端チップを直接輸入できなくても、東南アジアなどにある海外データセンターの計算資源を借りることでNVIDIA製チップを活用してきた。 中国のAIモデルはテキスト、コーディング、企業向け業務では競争力を維持するものの、膨大な計算能力を要する分野では米国との差が広がるとの見通しを示した。 シャ氏は、Moonshot AIやZ.AIといった比較的小規模なスタートアップが、まず規制の影響を受けやすいと分析した。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-58f0189de0a0-2026-11-30.html",
+        "sources": [
+          {
+            "label": "digitaltoday.co.kr",
+            "url": "https://www.digitaltoday.co.kr/jp/view/132370/us-blocks-chinas-workarounds-via-overseas-data-centres-china-ai-model-launch-cycle-may-stretch-to-a-year"
+          }
+        ],
+        "summary": "米商務省BISが、中国企業による海外データセンター経由の先端AI半導体利用を規制した。 中国のAI企業は、先端チップを直接輸入できなくても、東南アジアなどにある海外データセンターの計算資源を借りることでNVIDIA製チップを活用してきた。 中国のAIモデルはテキスト、コーディング、企業向け業務では競争力を維持するものの、膨大な計算能力を要する分野では米国との差が広がるとの見通しを示した。 シャ氏は、Moonshot AIやZ.AIといった比較的小規模なスタートアップが、まず規制の影響を受けやすいと分析した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "米商務省BISが、中国企業による海外データセンター経由の先端AI半導体利用を規制した。",
+            "中国のAI企業は、先端チップを直接輸入できなくても、東南アジアなどにある海外データセンターの計算資源を借りることでNVIDIA製チップを活用してきた。",
+            "中国のAIモデルはテキスト、コーディング、企業向け業務では競争力を維持するものの、膨大な計算能力を要する分野では米国との差が広がるとの見通しを示した。",
+            "シャ氏は、Moonshot AIやZ.AIといった比較的小規模なスタートアップが、まず規制の影響を受けやすいと分析した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "米商務省BISが、中国企業による海外データセンター経由の先端AI半導体利用を規制した。",
+              "source_urls": [
+                "https://www.digitaltoday.co.kr/jp/view/132370/us-blocks-chinas-workarounds-via-overseas-data-centres-china-ai-model-launch-cycle-may-stretch-to-a-year"
+              ]
+            },
+            {
+              "fact": "中国のAI企業は、先端チップを直接輸入できなくても、東南アジアなどにある海外データセンターの計算資源を借りることでNVIDIA製チップを活用してきた。",
+              "source_urls": [
+                "https://www.digitaltoday.co.kr/jp/view/132370/us-blocks-chinas-workarounds-via-overseas-data-centres-china-ai-model-launch-cycle-may-stretch-to-a-year"
+              ]
+            },
+            {
+              "fact": "中国のAIモデルはテキスト、コーディング、企業向け業務では競争力を維持するものの、膨大な計算能力を要する分野では米国との差が広がるとの見通しを示した。",
+              "source_urls": [
+                "https://www.digitaltoday.co.kr/jp/view/132370/us-blocks-chinas-workarounds-via-overseas-data-centres-china-ai-model-launch-cycle-may-stretch-to-a-year"
+              ]
+            },
+            {
+              "fact": "シャ氏は、Moonshot AIやZ.AIといった比較的小規模なスタートアップが、まず規制の影響を受けやすいと分析した。",
+              "source_urls": [
+                "https://www.digitaltoday.co.kr/jp/view/132370/us-blocks-chinas-workarounds-via-overseas-data-centres-china-ai-model-launch-cycle-may-stretch-to-a-year"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "india_vietnam_markets_supply_chain",
+      "title": "ホンダ、インド生産初の電動SUV『ALPHA』を2026年12月2日に世界初公開",
+      "summary": "ホンダはインドで初となる電動SUV『ALPHA』を2026年12月2日に世界初公開する。 外装スケッチでは、流れるようなプロポーションと力強いスタンスを組み合わせたSUVシルエットが描かれている。 モデルの詳細は、12月2日の世界初公開時に発表される。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-3b676c1a3924-2026-11-30.html",
+        "sources": [
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/73003aab6daab75d11d56b341ff2fcf3760c485c"
+          }
+        ],
+        "summary": "ホンダはインドで初となる電動SUV『ALPHA』を2026年12月2日に世界初公開する。 外装スケッチでは、流れるようなプロポーションと力強いスタンスを組み合わせたSUVシルエットが描かれている。 モデルの詳細は、12月2日の世界初公開時に発表される。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ホンダはインドで初となる電動SUV『ALPHA』を2026年12月2日に世界初公開する。",
+            "外装スケッチでは、流れるようなプロポーションと力強いスタンスを組み合わせたSUVシルエットが描かれている。",
+            "モデルの詳細は、12月2日の世界初公開時に発表される。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ホンダはインドで初となる電動SUV『ALPHA』を2026年12月2日に世界初公開する。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/73003aab6daab75d11d56b341ff2fcf3760c485c"
+              ]
+            },
+            {
+              "fact": "外装スケッチでは、流れるようなプロポーションと力強いスタンスを組み合わせたSUVシルエットが描かれている。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/73003aab6daab75d11d56b341ff2fcf3760c485c"
+              ]
+            },
+            {
+              "fact": "モデルの詳細は、12月2日の世界初公開時に発表される。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/73003aab6daab75d11d56b341ff2fcf3760c485c"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "us_markets_fund_flows_rates",
+      "title": "スポーツ関連投資がS&P 500を上回る 2026年、Gabelli Opportunities in Live and Sports ETFが8%上昇",
+      "summary": "Gabelli Opportunities in Live and Sports ETFが2026年8%上昇し、S&P 500の4%上昇を上回った スポーツ関連ETFがベンチマーク指数の上昇を上回っている スポーツ関連投資が2026年、株式などの資産が激しいボラティリティに見舞われる中、広場市場を凌駕している NBAの価値は1998年以来3,000%超、NFLとNHLは2,000%超上昇し、S&P 500の669%上昇を上回った プライベートエクイティ取引が2021-2023年から2024-2025年にかけてほぼ倍増した",
+      "section_id": "north_america",
+      "category": "北米経済",
+      "source_published_date": "2026-11-29",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-94fc4fabc2d6-2026-11-30.html",
+        "sources": [
+          {
+            "label": "businessinsider.com",
+            "url": "https://www.businessinsider.com/sports-investments-beat-the-sp500-wells-fargo-2026-11"
+          }
+        ],
+        "summary": "Gabelli Opportunities in Live and Sports ETFが2026年8%上昇し、S&P 500の4%上昇を上回った スポーツ関連ETFがベンチマーク指数の上昇を上回っている スポーツ関連投資が2026年、株式などの資産が激しいボラティリティに見舞われる中、広場市場を凌駕している NBAの価値は1998年以来3,000%超、NFLとNHLは2,000%超上昇し、S&P 500の669%上昇を上回った プライベートエクイティ取引が2021-2023年から2024-2025年にかけてほぼ倍増した",
+        "summary_basis": {
+          "confirmed_facts": [
+            "Gabelli Opportunities in Live and Sports ETFが2026年8%上昇し、S&P 500の4%上昇を上回った",
+            "スポーツ関連ETFがベンチマーク指数の上昇を上回っている",
+            "スポーツ関連投資が2026年、株式などの資産が激しいボラティリティに見舞われる中、広場市場を凌駕している",
+            "NBAの価値は1998年以来3,000%超、NFLとNHLは2,000%超上昇し、S&P 500の669%上昇を上回った",
+            "プライベートエクイティ取引が2021-2023年から2024-2025年にかけてほぼ倍増した"
+          ],
+          "fact_sources": [
+            {
+              "fact": "Gabelli Opportunities in Live and Sports ETFが2026年8%上昇し、S&P 500の4%上昇を上回った",
+              "source_urls": [
+                "https://www.businessinsider.com/sports-investments-beat-the-sp500-wells-fargo-2026-11"
+              ]
+            },
+            {
+              "fact": "スポーツ関連ETFがベンチマーク指数の上昇を上回っている",
+              "source_urls": [
+                "https://www.businessinsider.com/sports-investments-beat-the-sp500-wells-fargo-2026-11"
+              ]
+            },
+            {
+              "fact": "スポーツ関連投資が2026年、株式などの資産が激しいボラティリティに見舞われる中、広場市場を凌駕している",
+              "source_urls": [
+                "https://www.businessinsider.com/sports-investments-beat-the-sp500-wells-fargo-2026-11"
+              ]
+            },
+            {
+              "fact": "NBAの価値は1998年以来3,000%超、NFLとNHLは2,000%超上昇し、S&P 500の669%上昇を上回った",
+              "source_urls": [
+                "https://www.businessinsider.com/sports-investments-beat-the-sp500-wells-fargo-2026-11"
+              ]
+            },
+            {
+              "fact": "プライベートエクイティ取引が2021-2023年から2024-2025年にかけてほぼ倍増した",
+              "source_urls": [
+                "https://www.businessinsider.com/sports-investments-beat-the-sp500-wells-fargo-2026-11"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-29"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "us_prices_jobs_fed",
+      "title": "アジアの金価格は、米国の雇用統計発表を前に1％以上上昇した",
+      "summary": "11月30日午前（シンガポール時間）の現物金価格は1オンスあたり3,685ドルとなり、約1.27％上昇した。 米国労働省は12月4日に2026年11月の雇用統計を発表する予定だ。 2026年12月渡しの米国金先物価格は1オンスあたり4,181.70ドルとなり、0.5％上昇した。",
+      "section_id": "north_america",
+      "category": "北米経済",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-628aef0a75d8-2026-11-30.html",
+        "sources": [
+          {
+            "label": "vietnam.vn",
+            "url": "https://www.vietnam.vn/ja/gia-vang-tai-chau-a-tang-hon-1-truoc-them-bao-cao-viec-lam-cua-my"
+          }
+        ],
+        "summary": "11月30日午前（シンガポール時間）の現物金価格は1オンスあたり3,685ドルとなり、約1.27％上昇した。 米国労働省は12月4日に2026年11月の雇用統計を発表する予定だ。 2026年12月渡しの米国金先物価格は1オンスあたり4,181.70ドルとなり、0.5％上昇した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "11月30日午前（シンガポール時間）の現物金価格は1オンスあたり3,685ドルとなり、約1.27％上昇した。",
+            "米国労働省は12月4日に2026年11月の雇用統計を発表する予定だ。",
+            "2026年12月渡しの米国金先物価格は1オンスあたり4,181.70ドルとなり、0.5％上昇した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "11月30日午前（シンガポール時間）の現物金価格は1オンスあたり3,685ドルとなり、約1.27％上昇した。",
+              "source_urls": [
+                "https://www.vietnam.vn/ja/gia-vang-tai-chau-a-tang-hon-1-truoc-them-bao-cao-viec-lam-cua-my"
+              ]
+            },
+            {
+              "fact": "米国労働省は12月4日に2026年11月の雇用統計を発表する予定だ。",
+              "source_urls": [
+                "https://www.vietnam.vn/ja/gia-vang-tai-chau-a-tang-hon-1-truoc-them-bao-cao-viec-lam-cua-my"
+              ]
+            },
+            {
+              "fact": "2026年12月渡しの米国金先物価格は1オンスあたり4,181.70ドルとなり、0.5％上昇した。",
+              "source_urls": [
+                "https://www.vietnam.vn/ja/gia-vang-tai-chau-a-tang-hon-1-truoc-them-bao-cao-viec-lam-cua-my"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "us_prices_jobs_fed",
+      "title": "米連邦準備制度理事会、カナダ人向け小切手の処理を12月4日に終了",
+      "summary": "米連邦準備制度理事会は2026年12月4日をもって、カナダ人向け小切手の処理を終了する 米連邦準備制度理事会の決定は、カナダの移住者（スノーバーズ）に影響を与え、代替手段の利用や手数料・入金所要時間の増加が想定される 米国政府は、米国の家族を最優先するという方針に基づき、パスポートの取り消しを7段階目として実施しています。 米国連邦準備制度理事会は、2026年12月4日から、カナダのサンバーズ向けの節約メリットを取り消すことになりました。 投資家にとっては、来週の連邦準備制度理事会による四半世紀の利上げが、インフレ目標範囲の引き上げとほぼ確実視されているという良い知らせです。",
+      "section_id": "north_america",
+      "category": "北米経済",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-3edd37255199-2026-11-30.html",
+        "sources": [
+          {
+            "label": "thetravel.com",
+            "url": "https://www.thetravel.com/us-federal-reserve-cancels-money-saving-perk-canadian-snowbirds-december-4-global-affairs-canada-update/"
+          },
+          {
+            "label": "fool.com",
+            "url": "https://www.fool.com/investing/2026/11/29/federal-reserve-guarantee-hike-rates-december-good-news-for-investors/"
+          }
+        ],
+        "summary": "米連邦準備制度理事会は2026年12月4日をもって、カナダ人向け小切手の処理を終了する 米連邦準備制度理事会の決定は、カナダの移住者（スノーバーズ）に影響を与え、代替手段の利用や手数料・入金所要時間の増加が想定される 米国政府は、米国の家族を最優先するという方針に基づき、パスポートの取り消しを7段階目として実施しています。 米国連邦準備制度理事会は、2026年12月4日から、カナダのサンバーズ向けの節約メリットを取り消すことになりました。 投資家にとっては、来週の連邦準備制度理事会による四半世紀の利上げが、インフレ目標範囲の引き上げとほぼ確実視されているという良い知らせです。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "米連邦準備制度理事会の決定は、カナダの移住者（スノーバーズ）に影響を与え、代替手段の利用や手数料・入金所要時間の増加が想定される",
+            "米国政府は、米国の家族を最優先するという方針に基づき、パスポートの取り消しを7段階目として実施しています。",
+            "米国連邦準備制度理事会は、2026年12月4日から、カナダのサンバーズ向けの節約メリットを取り消すことになりました。",
+            "投資家にとっては、来週の連邦準備制度理事会による四半世紀の利上げが、インフレ目標範囲の引き上げとほぼ確実視されているという良い知らせです。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "米連邦準備制度理事会の決定は、カナダの移住者（スノーバーズ）に影響を与え、代替手段の利用や手数料・入金所要時間の増加が想定される",
+              "source_urls": [
+                "https://www.thetravel.com/us-federal-reserve-cancels-money-saving-perk-canadian-snowbirds-december-4-global-affairs-canada-update/"
+              ]
+            },
+            {
+              "fact": "米国政府は、米国の家族を最優先するという方針に基づき、パスポートの取り消しを7段階目として実施しています。",
+              "source_urls": [
+                "https://www.thetravel.com/us-federal-reserve-cancels-money-saving-perk-canadian-snowbirds-december-4-global-affairs-canada-update/"
+              ]
+            },
+            {
+              "fact": "米国連邦準備制度理事会は、2026年12月4日から、カナダのサンバーズ向けの節約メリットを取り消すことになりました。",
+              "source_urls": [
+                "https://www.thetravel.com/us-federal-reserve-cancels-money-saving-perk-canadian-snowbirds-december-4-global-affairs-canada-update/"
+              ]
+            },
+            {
+              "fact": "投資家にとっては、来週の連邦準備制度理事会による四半世紀の利上げが、インフレ目標範囲の引き上げとほぼ確実視されているという良い知らせです。",
+              "source_urls": [
+                "https://www.fool.com/investing/2026/11/29/federal-reserve-guarantee-hike-rates-december-good-news-for-investors/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-29",
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "us_markets_fund_flows_rates",
+      "title": "Anthropic、Nasdaq-100への追加を12月に開始",
+      "summary": "Anthropicは12月の取引開始時にNasdaq-100指数に追加される見通しである。 Nasdaqは新規上場企業が指数に参加するために、過去には3カ月以上の取引実績を必要としていたが、現在は約15取引日でトップ40入りが可能となっている。 ANTとQQQ：パフォーマンス比較主要な財務指標 ANT – Anthropic $91.88 + 10.98 % ( + $9.09 ) QQQ – Invesco QQQ Trust $650.99 + 2.69 % ( + $17.06 ) 市場規模 $1.2T 52週レンジ $73.85 - $115.10 売上総利益率 48.61 % P/E比率 -10.05 EPS (TTM) -$9.15 配当・利回り N/A 52週レンジ $555.60 - $762.86 配当・利回り $3.09 (0.47%) ANT – Anthropic $91.88 + 10.98 % ( + $9.09 ) 市場規模 $1.2T 52週レンジ $73.85 - $115.10 売上総利益率 48.61 % P/E比率 -10.05 EPS (TTM) -$9.15 配当・利回り N/A QQQ – Invesco QQQ Trust $650.99 + 2.69 % ( + $17.06 ) 52週レンジ $555.60 - $762.86 配当・利回り $3.09 (0.47%) QQQ",
+      "section_id": "north_america",
+      "category": "北米経済",
+      "source_published_date": "2026-11-29",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-d578e3158f66-2026-11-30.html",
+        "sources": [
+          {
+            "label": "fool.com",
+            "url": "https://www.fool.com/investing/2026/11/28/anthropic-is-headed-for-the-nasdaq-100-here-s-what-that-means-for-qqq-investors/"
+          }
+        ],
+        "summary": "Anthropicは12月の取引開始時にNasdaq-100指数に追加される見通しである。 Nasdaqは新規上場企業が指数に参加するために、過去には3カ月以上の取引実績を必要としていたが、現在は約15取引日でトップ40入りが可能となっている。 ANTとQQQ：パフォーマンス比較主要な財務指標 ANT – Anthropic $91.88 + 10.98 % ( + $9.09 ) QQQ – Invesco QQQ Trust $650.99 + 2.69 % ( + $17.06 ) 市場規模 $1.2T 52週レンジ $73.85 - $115.10 売上総利益率 48.61 % P/E比率 -10.05 EPS (TTM) -$9.15 配当・利回り N/A 52週レンジ $555.60 - $762.86 配当・利回り $3.09 (0.47%) ANT – Anthropic $91.88 + 10.98 % ( + $9.09 ) 市場規模 $1.2T 52週レンジ $73.85 - $115.10 売上総利益率 48.61 % P/E比率 -10.05 EPS (TTM) -$9.15 配当・利回り N/A QQQ – Invesco QQQ Trust $650.99 + 2.69 % ( + $17.06 ) 52週レンジ $555.60 - $762.86 配当・利回り $3.09 (0.47%) QQQ",
+        "summary_basis": {
+          "confirmed_facts": [
+            "Anthropicは12月の取引開始時にNasdaq-100指数に追加される見通しである。",
+            "Nasdaqは新規上場企業が指数に参加するために、過去には3カ月以上の取引実績を必要としていたが、現在は約15取引日でトップ40入りが可能となっている。",
+            "ANTとQQQ：パフォーマンス比較主要な財務指標 ANT – Anthropic $91.88 + 10.98 % ( + $9.09 ) QQQ – Invesco QQQ Trust $650.99 + 2.69 % ( + $17.06 ) 市場規模 $1.2T 52週レンジ $73.85 - $115.10 売上総利益率 48.61 % P/E比率 -10.05 EPS (TTM) -$9.15 配当・利回り N/A 52週レンジ $555.60 - $762.86 配当・利回り $3.09 (0.47%) ANT – Anthropic $91.88 + 10.98 % ( + $9.09 ) 市場規模 $1.2T 52週レンジ $73.85 - $115.10 売上総利益率 48.61 % P/E比率 -10.05 EPS (TTM) -$9.15 配当・利回り N/A QQQ – Invesco QQQ Trust $650.99 + 2.69 % ( + $17.06 ) 52週レンジ $555.60 - $762.86 配当・利回り $3.09 (0.47%) QQQ"
+          ],
+          "fact_sources": [
+            {
+              "fact": "Anthropicは12月の取引開始時にNasdaq-100指数に追加される見通しである。",
+              "source_urls": [
+                "https://www.fool.com/investing/2026/11/28/anthropic-is-headed-for-the-nasdaq-100-here-s-what-that-means-for-qqq-investors/"
+              ]
+            },
+            {
+              "fact": "Nasdaqは新規上場企業が指数に参加するために、過去には3カ月以上の取引実績を必要としていたが、現在は約15取引日でトップ40入りが可能となっている。",
+              "source_urls": [
+                "https://www.fool.com/investing/2026/11/28/anthropic-is-headed-for-the-nasdaq-100-here-s-what-that-means-for-qqq-investors/"
+              ]
+            },
+            {
+              "fact": "ANTとQQQ：パフォーマンス比較主要な財務指標 ANT – Anthropic $91.88 + 10.98 % ( + $9.09 ) QQQ – Invesco QQQ Trust $650.99 + 2.69 % ( + $17.06 ) 市場規模 $1.2T 52週レンジ $73.85 - $115.10 売上総利益率 48.61 % P/E比率 -10.05 EPS (TTM) -$9.15 配当・利回り N/A 52週レンジ $555.60 - $762.86 配当・利回り $3.09 (0.47%) ANT – Anthropic $91.88 + 10.98 % ( + $9.09 ) 市場規模 $1.2T 52週レンジ $73.85 - $115.10 売上総利益率 48.61 % P/E比率 -10.05 EPS (TTM) -$9.15 配当・利回り N/A QQQ – Invesco QQQ Trust $650.99 + 2.69 % ( + $17.06 ) 52週レンジ $555.60 - $762.86 配当・利回り $3.09 (0.47%) QQQ",
+              "source_urls": [
+                "https://www.fool.com/investing/2026/11/28/anthropic-is-headed-for-the-nasdaq-100-here-s-what-that-means-for-qqq-investors/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-29"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "us_prices_jobs_fed",
+      "title": "米国第3四半期GDPが3.4%から4.3%へ上方修正、FRBの12月利上げ確率99%に上昇",
+      "summary": "米国商務省は第3四半期のGDP年率換算成長率を3.4%から4.3%へ上方修正した 10月のPCE価格指数が前年同月比3.8%上昇、コアPCEが同3.3%上昇し、FRBの2%目標を著しく上回っている 力強い成長と粘着性の高いインフレが併存する中、市場の利上げ懸念が金融緩和への転換期待に取って代わり、12月の25ベーシスポイント（bp）利上げ確率は99%に上昇した",
+      "section_id": "north_america",
+      "category": "北米経済",
+      "source_published_date": "2026-11-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "priority",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-5d0f791a37a5-2026-11-30.html",
+        "sources": [
+          {
+            "label": "finance.biggo.jp",
+            "url": "https://finance.biggo.jp/news/c913bd25-f712-4e11-bbb3-4375fb9a3692"
+          }
+        ],
+        "summary": "米国商務省は第3四半期のGDP年率換算成長率を3.4%から4.3%へ上方修正した 10月のPCE価格指数が前年同月比3.8%上昇、コアPCEが同3.3%上昇し、FRBの2%目標を著しく上回っている 力強い成長と粘着性の高いインフレが併存する中、市場の利上げ懸念が金融緩和への転換期待に取って代わり、12月の25ベーシスポイント（bp）利上げ確率は99%に上昇した",
+        "summary_basis": {
+          "confirmed_facts": [
+            "米国商務省は第3四半期のGDP年率換算成長率を3.4%から4.3%へ上方修正した",
+            "10月のPCE価格指数が前年同月比3.8%上昇、コアPCEが同3.3%上昇し、FRBの2%目標を著しく上回っている",
+            "力強い成長と粘着性の高いインフレが併存する中、市場の利上げ懸念が金融緩和への転換期待に取って代わり、12月の25ベーシスポイント（bp）利上げ確率は99%に上昇した"
+          ],
+          "fact_sources": [
+            {
+              "fact": "米国商務省は第3四半期のGDP年率換算成長率を3.4%から4.3%へ上方修正した",
+              "source_urls": [
+                "https://finance.biggo.jp/news/c913bd25-f712-4e11-bbb3-4375fb9a3692"
+              ]
+            },
+            {
+              "fact": "10月のPCE価格指数が前年同月比3.8%上昇、コアPCEが同3.3%上昇し、FRBの2%目標を著しく上回っている",
+              "source_urls": [
+                "https://finance.biggo.jp/news/c913bd25-f712-4e11-bbb3-4375fb9a3692"
+              ]
+            },
+            {
+              "fact": "力強い成長と粘着性の高いインフレが併存する中、市場の利上げ懸念が金融緩和への転換期待に取って代わり、12月の25ベーシスポイント（bp）利上げ確率は99%に上昇した",
+              "source_urls": [
+                "https://finance.biggo.jp/news/c913bd25-f712-4e11-bbb3-4375fb9a3692"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-28"
+          ]
+        }
+      }
+    }
+  ],
+  "coverage_manifest": {
+    "contract_version": "2026-07-11.02",
+    "date": "2026-11-30",
+    "collection_completed_at_jst": "2026-11-30T13:27:07+09:00",
+    "collection_mode": "web_evidence_plus_review",
+    "evidence_sha256": "7017e16db7027e61a780b28bb1f7ce74b4f274857757b33c7aaa18408126172d",
+    "editor_contract_sha256": "d6c3ebf3edf97dd3dff4a22b78881bb748af6ce2d29e7417f703b37f53bce819"
+  },
+  "pending_editorial_events": [
+    {
+      "category": "OpenAI",
+      "request_id": "openai-02-343ca45f1c61da77",
+      "event_id": "g005",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g005\": [\"e001:f01\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-02-343ca45f1c61da77",
+      "event_id": "g004",
+      "reason": "incomplete missing fact repair"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-01-97ac2472046904e3",
+      "event_id": "g003",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"SpaceX、史上最大規模のIPOを実施し、約20%の株式を個人投資家に割り当て\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"SpaceXは2026年6月11日にNasdaqで555.6百万株のクラスA株式を1株135ドルで上場させ、75億ドルを調達した。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f04\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-01-97ac2472046904e3",
+      "event_id": "g006",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"SpaceX、Falcon 9でノースロップ・グラムマンのCygnus XL貨物船をISSへ打ち上げ\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"SpaceXのFalcon 9ロケットは2026年11月29日10時47分EST（1547 GMT）にフロリダ州ケープカナベラル宇宙軍基地から打ち上げられ、ノースロップ・グラムマンのCygnus XL貨物船を低軌道へ送った。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e008:f04\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-02-12700e5f5cd42106",
+      "event_id": "g007",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"SpaceX、NVIDIAプロセッサーを排他的に使用するとの公約を維持\", \"reasons\": [\"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-02-12700e5f5cd42106",
+      "event_id": "g008",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"テキサス州がスターザイドのデータセンター用ガスプラント3基の許可を再開\", \"reasons\": [\"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"category_identity\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"テキサス州は2026年11月16日、スターザイドのデータセンター用ガスプラント3基の許可を承認した。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f04\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-02-12700e5f5cd42106",
+      "event_id": "g011",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"エア・ニュージーランド、2027年から国内機と長距離機にStarlinkを展開\", \"reasons\": [\"invalid_summary_point\", \"unsupported_summary_point\"], \"unsupported_facts\": [\"エア・ニュージーランドはStarlinkを機内インターネットのソリューションとして選定し、2023年に単一のボーイング737とATRプロペラ機での試験を実施した\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e006:f01\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-03-b819785094a59bec",
+      "event_id": "g013",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g013\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g013\", \"title\": \"米連邦通信委員会、SpaceXの1億個の軌道計算モジュールを用いた宇宙データセンター展開を承認\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\"], \"unsupported_facts\": [\"米連邦通信委員会（FCC）は、SpaceXに対し、1億個のStarmind軌道モジュールを展開するデータセンター群の承認を与えた。\", \"Chair Brendan Carrは、今回の承認は「これまでにない、1億個の軌道計算モジュールをデータセンターとして展開する許可」であると述べた。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f02\", \"e001:f03\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "日本経済",
+      "request_id": "japan_economy-01-9800166aca292e1a",
+      "event_id": "g005",
+      "reason": "incomplete missing fact repair"
+    },
+    {
+      "category": "日本経済",
+      "request_id": "japan_economy-01-9800166aca292e1a",
+      "event_id": "g002",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"2027年4月から2年間、飲食料品の消費税率を8％から1％に引き下げる法案が国会で審議中\", \"reasons\": [\"summary_repetition\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "日本経済",
+      "request_id": "japan_economy-01-9800166aca292e1a",
+      "event_id": "g003",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"日経平均株価が1100円超の急騰を記録\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"日経平均株価は59,815.23円で、1,104.12円高となっている。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-01-d810430be16f29c7",
+      "event_id": "g006",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"オランダ首相がG20でトランプ大統領とMATCH法の対話を計画\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f08\", \"e002:f09\", \"e002:f10\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-01-d810430be16f29c7",
+      "event_id": "g008",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"ASML、11月16日から20日に自社株買い445,000株を実行\", \"reasons\": [\"macro_subject_relevance\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-01-d810430be16f29c7",
+      "event_id": "g005",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"オランダ首相がG20で米MATCH法の対日・対オランダ規制強化を警告し、ASMLの市場アクセス制限を懸念\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"category_identity\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"オランダ首相ロブ・ジェッテンは、2026年12月14-15日にマイアミで開催されるG20サミットにおいて、米MATCH法の対日・対オランダ規制強化を懸念し、ドナルド・トランプ米大統領と直接交渉する意向を示した。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e009:f01\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-01-d810430be16f29c7",
+      "event_id": "g004",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"米国の関税検討が新興市場向け製造業の再配置を後押し\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "北米経済",
+      "request_id": "north_america-01-0c88db78a0f36443",
+      "event_id": "g006",
+      "reason": "incomplete missing fact repair"
+    },
+    {
+      "category": "北米経済",
+      "request_id": "north_america-02-43cee4e429e207cf",
+      "event_id": "g007",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"北米太平洋岸で鳥インフルエンザの再発により鶏の屋外飼育が禁止\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    }
+  ],
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 2件、SpaceX 6件、日本経済 3件、アジア経済 4件、北米経済 2件。"
+}
