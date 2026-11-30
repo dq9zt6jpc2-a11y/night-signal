@@ -201,6 +201,50 @@
       }
     },
     {
+      "watch_topic_id": "ipo_financing",
+      "title": "OpenAIのAGI実現確率、市場予測で64%に上昇",
+      "summary": "OpenAIが2030年までにAGIを発表する確率は64%と予測されている。 They give it a 64% chance.",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-31d57fe7797c-2026-11-30.html",
+        "sources": [
+          {
+            "label": "cryptobriefing.com",
+            "url": "https://cryptobriefing.com/kalshi-openai-agi-2030-odds/"
+          }
+        ],
+        "summary": "OpenAIが2030年までにAGIを発表する確率は64%と予測されている。 They give it a 64% chance.",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIが2030年までにAGIを発表する確率は64%と予測されている。",
+            "They give it a 64% chance."
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIが2030年までにAGIを発表する確率は64%と予測されている。",
+              "source_urls": [
+                "https://cryptobriefing.com/kalshi-openai-agi-2030-odds/"
+              ]
+            },
+            {
+              "fact": "They give it a 64% chance.",
+              "source_urls": [
+                "https://cryptobriefing.com/kalshi-openai-agi-2030-odds/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "enterprise_infrastructure",
       "title": "ChatGPT for Android、Dotsをデフォルトアシスタントに設定可能に",
       "summary": "APK解析により、ChatGPT for Androidに「useDotAsAssistant」というコードが発見され、OpenAIのAIエージェント「Dots」をAndroidのデフォルトデジタルアシスタントとして設定できる可能性が示された。 同アプリのAPK解析では、通話・SMS送受信・画面読み取りといったAgenticな操作機能の実装準備も確認されており、ChatGPTがチャットツールから「スマートフォンを操作するAIアシスタント」へ本格転換しようとしている。",
@@ -673,6 +717,64 @@
       }
     },
     {
+      "watch_topic_id": "business_contracts",
+      "title": "SpaceX、史上最大規模のIPOを実施し、約20%の株式を個人投資家に割り当て",
+      "summary": "2020年初頭、パンデミックの自粛期間中に退屈し、刺激金で潤った新規個人投資家の殺到により、株式取引の取引量が急増した。 SpaceXの記録的なIPOでは、2026年6月11日に実施され、NasdaqでSPCXのティッカーの下、1株あたり135ドルで5億5,560万株のA株が販売された。 SpaceXはIPOの約20%から25%の株式を個人投資家向けに確保した。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-e9dd38e2616d-2026-11-30.html",
+        "sources": [
+          {
+            "label": "fortune.com",
+            "url": "https://fortune.com/2026/11/29/rise-of-retail-investors-ipo-market-spacex-robinhood-wall-street-investment-banks/"
+          },
+          {
+            "label": "cryptobriefing.com",
+            "url": "https://cryptobriefing.com/spacex-ipo-retail-investor-allocation/"
+          }
+        ],
+        "summary": "2020年初頭、パンデミックの自粛期間中に退屈し、刺激金で潤った新規個人投資家の殺到により、株式取引の取引量が急増した。 SpaceXの記録的なIPOでは、2026年6月11日に実施され、NasdaqでSPCXのティッカーの下、1株あたり135ドルで5億5,560万株のA株が販売された。 SpaceXはIPOの約20%から25%の株式を個人投資家向けに確保した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "2020年初頭、パンデミックの自粛期間中に退屈し、刺激金で潤った新規個人投資家の殺到により、株式取引の取引量が急増した。",
+            "SpaceXの記録的なIPOでは、2026年6月11日に実施され、NasdaqでSPCXのティッカーの下、1株あたり135ドルで5億5,560万株のA株が販売された。",
+            "SpaceXはIPOの約20%から25%の株式を個人投資家向けに確保した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "2020年初頭、パンデミックの自粛期間中に退屈し、刺激金で潤った新規個人投資家の殺到により、株式取引の取引量が急増した。",
+              "source_urls": [
+                "https://fortune.com/2026/11/29/rise-of-retail-investors-ipo-market-spacex-robinhood-wall-street-investment-banks/",
+                "https://cryptobriefing.com/spacex-ipo-retail-investor-allocation/"
+              ]
+            },
+            {
+              "fact": "SpaceXの記録的なIPOでは、2026年6月11日に実施され、NasdaqでSPCXのティッカーの下、1株あたり135ドルで5億5,560万株のA株が販売された。",
+              "source_urls": [
+                "https://fortune.com/2026/11/29/rise-of-retail-investors-ipo-market-spacex-robinhood-wall-street-investment-banks/",
+                "https://cryptobriefing.com/spacex-ipo-retail-investor-allocation/"
+              ]
+            },
+            {
+              "fact": "SpaceXはIPOの約20%から25%の株式を個人投資家向けに確保した。",
+              "source_urls": [
+                "https://fortune.com/2026/11/29/rise-of-retail-investors-ipo-market-spacex-robinhood-wall-street-investment-banks/",
+                "https://cryptobriefing.com/spacex-ipo-retail-investor-allocation/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "dragon_iss",
       "title": "SpaceX、Falcon 9でCygnus NG-25を打ち上げ、ブースターB1096をLZ-40に着陸",
       "summary": "SpaceXは2026年11月29日午前10時47分（EST）にカナバナル宇宙軍基地のSLC-40からFalcon 9ロケットを打ち上げ、北ロッキー・グレムマンのCygnus NG-25貨物船をISSへ向けて打ち上げた。 打ち上げられたブースターB1096は9回目の飛行であり、約8分後にRTLS（ローンチ・アンド・リターン・トゥ・ランチ・サイト）方式でLZ-40に着陸した。 Cygnus NG-25は拡張型のCygnus XL圧力貨物モジュールを搭載し、約5,000 kgの貨物を運搬する。 SpaceXはX上でCygnus XLの分離に成功したことを確認した。 ISSへのドッキングは2026年12月1日午前2時35分（EST）に予定されている。 出典：@planet4589 — 2026年11月29日 主要な数値 詳細 値 発射時刻 10:47 a.m.",
@@ -849,6 +951,83 @@
               "fact": "SpaceXは約1.8兆ドル、テスラは約1.6兆ドルと評価されており、テスラ株主には少なくとも20%の優待が提供される見通しである。",
               "source_urls": [
                 "https://www.kaohooninternational.com/markets/595687"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "dragon_iss",
+      "title": "SpaceX、Falcon 9でノースロップ・グラムマンのCygnus XL貨物船をISSへ打ち上げ",
+      "summary": "ロケットは10:47 a.m.に打ち上げられた。 EST (1547 GMT)はフロリダ州ケープカナベラル宇宙軍基地から。 ファルコン9の上段は、打ち上げから15分以内に低地球軌道にキュグヌス宇宙船を放出した。 Cygnus XLは約11,000ポンド（約4,990キログラム）の貨物を搭載し、ISSへの25回目の補給ミッションとしてNASA向けに運航する。 打ち上げ後約7分半でファルコン9の第1段がLZ-40へ着陸し、その後上段がCygnusを分離した。 貨物船は「S.S. Lovell」と命名され、宇宙ステーションのUnityモジュールの地球側ポートに接続され、2027年5月までドッキングする予定である。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-9643944cf463-2026-11-30.html",
+        "sources": [
+          {
+            "label": "news.ssbcrack.com",
+            "url": "https://news.ssbcrack.com/spacex-falcon-9-launches-cygnus-xl-cargo-mission-to-iss/"
+          },
+          {
+            "label": "republicworld.com",
+            "url": "https://www.republicworld.com/science/spacex-falcon-9-launches-cygnus-xl-with-11000-pounds-of-cargo-for-international-space-station-2026-11-30-142177"
+          }
+        ],
+        "summary": "ロケットは10:47 a.m.に打ち上げられた。 EST (1547 GMT)はフロリダ州ケープカナベラル宇宙軍基地から。 ファルコン9の上段は、打ち上げから15分以内に低地球軌道にキュグヌス宇宙船を放出した。 Cygnus XLは約11,000ポンド（約4,990キログラム）の貨物を搭載し、ISSへの25回目の補給ミッションとしてNASA向けに運航する。 打ち上げ後約7分半でファルコン9の第1段がLZ-40へ着陸し、その後上段がCygnusを分離した。 貨物船は「S.S. Lovell」と命名され、宇宙ステーションのUnityモジュールの地球側ポートに接続され、2027年5月までドッキングする予定である。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ロケットは10:47 a.m.に打ち上げられた。",
+            "EST (1547 GMT)はフロリダ州ケープカナベラル宇宙軍基地から。",
+            "ファルコン9の上段は、打ち上げから15分以内に低地球軌道にキュグヌス宇宙船を放出した。",
+            "Cygnus XLは約11,000ポンド（約4,990キログラム）の貨物を搭載し、ISSへの25回目の補給ミッションとしてNASA向けに運航する。",
+            "打ち上げ後約7分半でファルコン9の第1段がLZ-40へ着陸し、その後上段がCygnusを分離した。",
+            "貨物船は「S.S. Lovell」と命名され、宇宙ステーションのUnityモジュールの地球側ポートに接続され、2027年5月までドッキングする予定である。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ロケットは10:47 a.m.に打ち上げられた。",
+              "source_urls": [
+                "https://news.ssbcrack.com/spacex-falcon-9-launches-cygnus-xl-cargo-mission-to-iss/"
+              ]
+            },
+            {
+              "fact": "EST (1547 GMT)はフロリダ州ケープカナベラル宇宙軍基地から。",
+              "source_urls": [
+                "https://news.ssbcrack.com/spacex-falcon-9-launches-cygnus-xl-cargo-mission-to-iss/"
+              ]
+            },
+            {
+              "fact": "ファルコン9の上段は、打ち上げから15分以内に低地球軌道にキュグヌス宇宙船を放出した。",
+              "source_urls": [
+                "https://news.ssbcrack.com/spacex-falcon-9-launches-cygnus-xl-cargo-mission-to-iss/"
+              ]
+            },
+            {
+              "fact": "Cygnus XLは約11,000ポンド（約4,990キログラム）の貨物を搭載し、ISSへの25回目の補給ミッションとしてNASA向けに運航する。",
+              "source_urls": [
+                "https://news.ssbcrack.com/spacex-falcon-9-launches-cygnus-xl-cargo-mission-to-iss/",
+                "https://www.republicworld.com/science/spacex-falcon-9-launches-cygnus-xl-with-11000-pounds-of-cargo-for-international-space-station-2026-11-30-142177"
+              ]
+            },
+            {
+              "fact": "打ち上げ後約7分半でファルコン9の第1段がLZ-40へ着陸し、その後上段がCygnusを分離した。",
+              "source_urls": [
+                "https://news.ssbcrack.com/spacex-falcon-9-launches-cygnus-xl-cargo-mission-to-iss/"
+              ]
+            },
+            {
+              "fact": "貨物船は「S.S. Lovell」と命名され、宇宙ステーションのUnityモジュールの地球側ポートに接続され、2027年5月までドッキングする予定である。",
+              "source_urls": [
+                "https://news.ssbcrack.com/spacex-falcon-9-launches-cygnus-xl-cargo-mission-to-iss/"
               ]
             }
           ],
@@ -1164,6 +1343,54 @@
               "fact": "その後、米国時間に入ると、米株高・長期金利上昇などを背景に、一時159円60銭近辺まで値を上げた。",
               "source_urls": [
                 "https://finance.yahoo.co.jp/news/detail/56aa964d5b3e7c802c57f6a1fe88158698b225c4"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "investment_policy_markets",
+      "title": "日経平均株価が1100円超の急騰を記録",
+      "summary": "日経平均株価は9時52分現在、1121.66円高の5万9832.77円まで上昇している。 日経平均株価は9時3分現在、939.62円高の5万9650.73円まで上昇している。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-ff0676725693-2026-11-30.html",
+        "sources": [
+          {
+            "label": "finance.yahoo.co.jp",
+            "url": "https://finance.yahoo.co.jp/news/detail/865755c9e9e113efcbb8b566aba2d0ff290962fe"
+          },
+          {
+            "label": "finance.yahoo.co.jp",
+            "url": "https://finance.yahoo.co.jp/news/detail/17face15d632705d7e963dab34ffacde348d563a"
+          }
+        ],
+        "summary": "日経平均株価は9時52分現在、1121.66円高の5万9832.77円まで上昇している。 日経平均株価は9時3分現在、939.62円高の5万9650.73円まで上昇している。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "日経平均株価は9時52分現在、1121.66円高の5万9832.77円まで上昇している。",
+            "日経平均株価は9時3分現在、939.62円高の5万9650.73円まで上昇している。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "日経平均株価は9時52分現在、1121.66円高の5万9832.77円まで上昇している。",
+              "source_urls": [
+                "https://finance.yahoo.co.jp/news/detail/865755c9e9e113efcbb8b566aba2d0ff290962fe"
+              ]
+            },
+            {
+              "fact": "日経平均株価は9時3分現在、939.62円高の5万9650.73円まで上昇している。",
+              "source_urls": [
+                "https://finance.yahoo.co.jp/news/detail/17face15d632705d7e963dab34ffacde348d563a"
               ]
             }
           ],
@@ -1568,6 +1795,64 @@
       }
     },
     {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "オランダ首相がG20で米MATCH法の対日・対オランダ規制強化を警告し、ASMLの市場アクセス制限を懸念",
+      "summary": "オランダ首相のロブ・ジェッテンは、MATCH法（中国の半導体規制を対象とする法案）に関する議論のために、米国大統領ドナルド・トランプ氏とG20サミット（マイアミ、12月14-15日）で直接交渉する意向を示した。 MATCH法は、同盟国であるオランダや日本に対し、中国向け半導体製造装置の輸出規制を強化することを求め、拒否した場合に米国が単独で規制を課す権限を与える。 ジェッテン首相は、ASMLのグローバル市場へのアクセスを過度に制限することは、中国の技術革新を促進するだけだと警告した。 オランダ政府はEU、ドイツ、フランスと連携して、同法の成立を阻止するよう働きかけている。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-11-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-ca5112963e6c-2026-11-30.html",
+        "sources": [
+          {
+            "label": "finance.biggo.com",
+            "url": "https://finance.biggo.com/news/dfa229a4-2571-4e85-9eb4-5c9ca630f73f"
+          }
+        ],
+        "summary": "オランダ首相のロブ・ジェッテンは、MATCH法（中国の半導体規制を対象とする法案）に関する議論のために、米国大統領ドナルド・トランプ氏とG20サミット（マイアミ、12月14-15日）で直接交渉する意向を示した。 MATCH法は、同盟国であるオランダや日本に対し、中国向け半導体製造装置の輸出規制を強化することを求め、拒否した場合に米国が単独で規制を課す権限を与える。 ジェッテン首相は、ASMLのグローバル市場へのアクセスを過度に制限することは、中国の技術革新を促進するだけだと警告した。 オランダ政府はEU、ドイツ、フランスと連携して、同法の成立を阻止するよう働きかけている。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "オランダ首相のロブ・ジェッテンは、MATCH法（中国の半導体規制を対象とする法案）に関する議論のために、米国大統領ドナルド・トランプ氏とG20サミット（マイアミ、12月14-15日）で直接交渉する意向を示した。",
+            "MATCH法は、同盟国であるオランダや日本に対し、中国向け半導体製造装置の輸出規制を強化することを求め、拒否した場合に米国が単独で規制を課す権限を与える。",
+            "ジェッテン首相は、ASMLのグローバル市場へのアクセスを過度に制限することは、中国の技術革新を促進するだけだと警告した。",
+            "オランダ政府はEU、ドイツ、フランスと連携して、同法の成立を阻止するよう働きかけている。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "オランダ首相のロブ・ジェッテンは、MATCH法（中国の半導体規制を対象とする法案）に関する議論のために、米国大統領ドナルド・トランプ氏とG20サミット（マイアミ、12月14-15日）で直接交渉する意向を示した。",
+              "source_urls": [
+                "https://finance.biggo.com/news/dfa229a4-2571-4e85-9eb4-5c9ca630f73f"
+              ]
+            },
+            {
+              "fact": "MATCH法は、同盟国であるオランダや日本に対し、中国向け半導体製造装置の輸出規制を強化することを求め、拒否した場合に米国が単独で規制を課す権限を与える。",
+              "source_urls": [
+                "https://finance.biggo.com/news/dfa229a4-2571-4e85-9eb4-5c9ca630f73f"
+              ]
+            },
+            {
+              "fact": "ジェッテン首相は、ASMLのグローバル市場へのアクセスを過度に制限することは、中国の技術革新を促進するだけだと警告した。",
+              "source_urls": [
+                "https://finance.biggo.com/news/dfa229a4-2571-4e85-9eb4-5c9ca630f73f"
+              ]
+            },
+            {
+              "fact": "オランダ政府はEU、ドイツ、フランスと連携して、同法の成立を阻止するよう働きかけている。",
+              "source_urls": [
+                "https://finance.biggo.com/news/dfa229a4-2571-4e85-9eb4-5c9ca630f73f"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-28"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "us_markets_fund_flows_rates",
       "title": "スポーツ関連投資がS&P 500を上回る 2026年、Gabelli Opportunities in Live and Sports ETFが8%上昇",
       "summary": "Gabelli Opportunities in Live and Sports ETFが2026年8%上昇し、S&P 500の4%上昇を上回った スポーツ関連ETFがベンチマーク指数の上昇を上回っている スポーツ関連投資が2026年、株式などの資産が激しいボラティリティに見舞われる中、広場市場を凌駕している NBAの価値は1998年以来3,000%超、NFLとNHLは2,000%超上昇し、S&P 500の669%上昇を上回った プライベートエクイティ取引が2021-2023年から2024-2025年にかけてほぼ倍増した",
@@ -1861,74 +2146,44 @@
     {
       "category": "OpenAI",
       "request_id": "openai-02-343ca45f1c61da77",
-      "event_id": "g005",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g005\": [\"e001:f01\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-02-343ca45f1c61da77",
       "event_id": "g004",
       "reason": "incomplete missing fact repair"
     },
     {
       "category": "SpaceX",
-      "request_id": "spacex-01-97ac2472046904e3",
-      "event_id": "g003",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"SpaceX、史上最大規模のIPOを実施し、約20%の株式を個人投資家に割り当て\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"SpaceXは2026年6月11日にNasdaqで555.6百万株のクラスA株式を1株135ドルで上場させ、75億ドルを調達した。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f04\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-01-97ac2472046904e3",
-      "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"SpaceX、Falcon 9でノースロップ・グラムマンのCygnus XL貨物船をISSへ打ち上げ\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"SpaceXのFalcon 9ロケットは2026年11月29日10時47分EST（1547 GMT）にフロリダ州ケープカナベラル宇宙軍基地から打ち上げられ、ノースロップ・グラムマンのCygnus XL貨物船を低軌道へ送った。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e008:f04\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-02-12700e5f5cd42106",
-      "event_id": "g007",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"SpaceX、NVIDIAプロセッサーを排他的に使用するとの公約を維持\", \"reasons\": [\"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "SpaceX",
       "request_id": "spacex-02-12700e5f5cd42106",
       "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"テキサス州がスターザイドのデータセンター用ガスプラント3基の許可を再開\", \"reasons\": [\"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"category_identity\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"テキサス州は2026年11月16日、スターザイドのデータセンター用ガスプラント3基の許可を承認した。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f04\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g008\": [\"e003:f02\", \"e003:f11\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-02-12700e5f5cd42106",
       "event_id": "g011",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"エア・ニュージーランド、2027年から国内機と長距離機にStarlinkを展開\", \"reasons\": [\"invalid_summary_point\", \"unsupported_summary_point\"], \"unsupported_facts\": [\"エア・ニュージーランドはStarlinkを機内インターネットのソリューションとして選定し、2023年に単一のボーイング737とATRプロペラ機での試験を実施した\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e006:f01\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g011\": [\"e006:f08\", \"e006:f09\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-02-12700e5f5cd42106",
+      "event_id": "g007",
+      "reason": "incomplete missing fact repair"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-03-b819785094a59bec",
       "event_id": "g013",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g013\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g013\", \"title\": \"米連邦通信委員会、SpaceXの1億個の軌道計算モジュールを用いた宇宙データセンター展開を承認\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\"], \"unsupported_facts\": [\"米連邦通信委員会（FCC）は、SpaceXに対し、1億個のStarmind軌道モジュールを展開するデータセンター群の承認を与えた。\", \"Chair Brendan Carrは、今回の承認は「これまでにない、1億個の軌道計算モジュールをデータセンターとして展開する許可」であると述べた。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f02\", \"e001:f03\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g013\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g013\", \"title\": \"米連邦通信委員会、SpaceXの1億個の軌道計算モジュールを用いた宇宙データセンター展開を承認\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "日本経済",
       "request_id": "japan_economy-01-9800166aca292e1a",
       "event_id": "g005",
-      "reason": "incomplete missing fact repair"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"日経平均株価の上値抵抗とAI半導体株の反発限界\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f01\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "日本経済",
       "request_id": "japan_economy-01-9800166aca292e1a",
       "event_id": "g002",
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"2027年4月から2年間、飲食料品の消費税率を8％から1％に引き下げる法案が国会で審議中\", \"reasons\": [\"summary_repetition\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "日本経済",
-      "request_id": "japan_economy-01-9800166aca292e1a",
-      "event_id": "g003",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"日経平均株価が1100円超の急騰を記録\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"日経平均株価は59,815.23円で、1,104.12円高となっている。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "アジア経済",
-      "request_id": "asia-01-d810430be16f29c7",
-      "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"オランダ首相がG20でトランプ大統領とMATCH法の対話を計画\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f08\", \"e002:f09\", \"e002:f10\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
@@ -1939,8 +2194,8 @@
     {
       "category": "アジア経済",
       "request_id": "asia-01-d810430be16f29c7",
-      "event_id": "g005",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"オランダ首相がG20で米MATCH法の対日・対オランダ規制強化を警告し、ASMLの市場アクセス制限を懸念\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"category_identity\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"オランダ首相ロブ・ジェッテンは、2026年12月14-15日にマイアミで開催されるG20サミットにおいて、米MATCH法の対日・対オランダ規制強化を懸念し、ドナルド・トランプ米大統領と直接交渉する意向を示した。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e009:f01\"]}], \"unpublishable_items\": []}"
+      "event_id": "g006",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"オランダ首相がG20でトランプ大統領とMATCH法の対話を計画\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"2026年7月から9月の四半期の総売上は116億6200万ユーロで、設備の保守・アップグレードを担当するインストールベース管理事業は約328億900万ユーロ、つまり総額の約28%を生み出した。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
@@ -1952,7 +2207,7 @@
       "category": "北米経済",
       "request_id": "north_america-01-0c88db78a0f36443",
       "event_id": "g006",
-      "reason": "incomplete missing fact repair"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g006\": [\"e004:f01\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
     },
     {
       "category": "北米経済",
@@ -1961,5 +2216,5 @@
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"北米太平洋岸で鳥インフルエンザの再発により鶏の屋外飼育が禁止\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 2件、SpaceX 6件、日本経済 3件、アジア経済 4件、北米経済 2件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 1件、SpaceX 4件、日本経済 2件、アジア経済 3件、北米経済 2件。"
 }

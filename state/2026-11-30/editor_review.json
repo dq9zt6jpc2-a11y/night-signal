@@ -206,6 +206,41 @@
       "response": {
         "events": [
           {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAIのAGI実現確率、市場予測で64%に上昇",
+                "summary_points": [
+                  {
+                    "text": "OpenAIが2030年までにAGIを発表する確率は64%と予測されている。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02",
+                      "e001:f13"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "They give it a 64% chance.",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g006",
             "decision": "publish",
             "items": [
@@ -289,12 +324,6 @@
             "event_id": "g007",
             "decision": "insufficient_evidence",
             "items": []
-          },
-          {
-            "event_id": "g005",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g005\": [\"e001:f01\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g004",
@@ -632,6 +661,44 @@
             ]
           },
           {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceX、史上最大規模のIPOを実施し、約20%の株式を個人投資家に割り当て",
+                "summary_points": [
+                  {
+                    "text": "2020年初頭、パンデミックの自粛期間中に退屈し、刺激金で潤った新規個人投資家の殺到により、株式取引の取引量が急増した。SpaceXの記録的なIPOでは、2026年6月11日に実施され、NasdaqでSPCXのティッカーの下、1株あたり135ドルで5億5,560万株のA株が販売された。",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e004:f06",
+                      "e004:f07"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXはIPOの約20%から25%の株式を個人投資家向けに確保した。",
+                    "source_fact_ids": [
+                      "e002:f04",
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g005",
             "decision": "publish",
             "items": [
@@ -806,16 +873,63 @@
             ]
           },
           {
-            "event_id": "g003",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"SpaceX、史上最大規模のIPOを実施し、約20%の株式を個人投資家に割り当て\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"SpaceXは2026年6月11日にNasdaqで555.6百万株のクラスA株式を1株135ドルで上場させ、75億ドルを調達した。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f04\"]}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g006",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"SpaceX、Falcon 9でノースロップ・グラムマンのCygnus XL貨物船をISSへ打ち上げ\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"SpaceXのFalcon 9ロケットは2026年11月29日10時47分EST（1547 GMT）にフロリダ州ケープカナベラル宇宙軍基地から打ち上げられ、ノースロップ・グラムマンのCygnus XL貨物船を低軌道へ送った。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e008:f04\"]}], \"unpublishable_items\": []}"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceX、Falcon 9でノースロップ・グラムマンのCygnus XL貨物船をISSへ打ち上げ",
+                "summary_points": [
+                  {
+                    "text": "ロケットは10:47 a.m.に打ち上げられた。EST (1547 GMT)はフロリダ州ケープカナベラル宇宙軍基地から。ファルコン9の上段は、打ち上げから15分以内に低地球軌道にキュグヌス宇宙船を放出した。",
+                    "source_fact_ids": [
+                      "e008:f02",
+                      "e008:f03",
+                      "e008:f05"
+                    ],
+                    "evidence_ids": [
+                      "e008"
+                    ]
+                  },
+                  {
+                    "text": "Cygnus XLは約11,000ポンド（約4,990キログラム）の貨物を搭載し、ISSへの25回目の補給ミッションとしてNASA向けに運航する。",
+                    "source_fact_ids": [
+                      "e008:f09",
+                      "e008:f06",
+                      "e009:f04"
+                    ],
+                    "evidence_ids": [
+                      "e008",
+                      "e009"
+                    ]
+                  },
+                  {
+                    "text": "打ち上げ後約7分半でファルコン9の第1段がLZ-40へ着陸し、その後上段がCygnusを分離した。",
+                    "source_fact_ids": [
+                      "e008:f04",
+                      "e008:f05"
+                    ],
+                    "evidence_ids": [
+                      "e008"
+                    ]
+                  },
+                  {
+                    "text": "貨物船は「S.S. Lovell」と命名され、宇宙ステーションのUnityモジュールの地球側ポートに接続され、2027年5月までドッキングする予定である。",
+                    "source_fact_ids": [
+                      "e008:f11",
+                      "e008:f12",
+                      "e008:f13"
+                    ],
+                    "evidence_ids": [
+                      "e008"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -928,22 +1042,22 @@
             ]
           },
           {
-            "event_id": "g007",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"SpaceX、NVIDIAプロセッサーを排他的に使用するとの公約を維持\", \"reasons\": [\"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g008",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"テキサス州がスターザイドのデータセンター用ガスプラント3基の許可を再開\", \"reasons\": [\"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"category_identity\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"テキサス州は2026年11月16日、スターザイドのデータセンター用ガスプラント3基の許可を承認した。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f04\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g008\": [\"e003:f02\", \"e003:f11\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g011",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"エア・ニュージーランド、2027年から国内機と長距離機にStarlinkを展開\", \"reasons\": [\"invalid_summary_point\", \"unsupported_summary_point\"], \"unsupported_facts\": [\"エア・ニュージーランドはStarlinkを機内インターネットのソリューションとして選定し、2023年に単一のボーイング737とATRプロペラ機での試験を実施した\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e006:f01\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g011\": [\"e006:f08\", \"e006:f09\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g007",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "incomplete missing fact repair"
           }
         ]
       }
@@ -956,7 +1070,7 @@
             "event_id": "g013",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g013\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g013\", \"title\": \"米連邦通信委員会、SpaceXの1億個の軌道計算モジュールを用いた宇宙データセンター展開を承認\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\"], \"unsupported_facts\": [\"米連邦通信委員会（FCC）は、SpaceXに対し、1億個のStarmind軌道モジュールを展開するデータセンター群の承認を与えた。\", \"Chair Brendan Carrは、今回の承認は「これまでにない、1億個の軌道計算モジュールをデータセンターとして展開する許可」であると述べた。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f02\", \"e001:f03\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g013\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g013\", \"title\": \"米連邦通信委員会、SpaceXの1億個の軌道計算モジュールを用いた宇宙データセンター展開を承認\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1112,6 +1226,39 @@
             ]
           },
           {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "日経平均株価が1100円超の急騰を記録",
+                "summary_points": [
+                  {
+                    "text": "日経平均株価は9時52分現在、1121.66円高の5万9832.77円まで上昇している。",
+                    "source_fact_ids": [
+                      "e008:f01"
+                    ],
+                    "evidence_ids": [
+                      "e008"
+                    ]
+                  },
+                  {
+                    "text": "日経平均株価は9時3分現在、939.62円高の5万9650.73円まで上昇している。",
+                    "source_fact_ids": [
+                      "e009:f01"
+                    ],
+                    "evidence_ids": [
+                      "e009"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g007",
             "decision": "insufficient_evidence",
             "items": []
@@ -1120,19 +1267,13 @@
             "event_id": "g005",
             "decision": "pending_validation",
             "items": [],
-            "reason": "incomplete missing fact repair"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"日経平均株価の上値抵抗とAI半導体株の反発限界\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f01\"]}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g002",
             "decision": "pending_validation",
             "items": [],
             "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"2027年4月から2年間、飲食料品の消費税率を8％から1％に引き下げる法案が国会で審議中\", \"reasons\": [\"summary_repetition\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-          },
-          {
-            "event_id": "g003",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"日経平均株価が1100円超の急騰を記録\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"日経平均株価は59,815.23円で、1,104.12円高となっている。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1486,10 +1627,56 @@
             ]
           },
           {
-            "event_id": "g006",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"オランダ首相がG20でトランプ大統領とMATCH法の対話を計画\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f08\", \"e002:f09\", \"e002:f10\"]}], \"unpublishable_items\": []}"
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "オランダ首相がG20で米MATCH法の対日・対オランダ規制強化を警告し、ASMLの市場アクセス制限を懸念",
+                "summary_points": [
+                  {
+                    "text": "オランダ首相のロブ・ジェッテンは、MATCH法（中国の半導体規制を対象とする法案）に関する議論のために、米国大統領ドナルド・トランプ氏とG20サミット（マイアミ、12月14-15日）で直接交渉する意向を示した。",
+                    "source_fact_ids": [
+                      "e009:f01",
+                      "e009:f02"
+                    ],
+                    "evidence_ids": [
+                      "e009"
+                    ]
+                  },
+                  {
+                    "text": "MATCH法は、同盟国であるオランダや日本に対し、中国向け半導体製造装置の輸出規制を強化することを求め、拒否した場合に米国が単独で規制を課す権限を与える。",
+                    "source_fact_ids": [
+                      "e009:f04"
+                    ],
+                    "evidence_ids": [
+                      "e009"
+                    ]
+                  },
+                  {
+                    "text": "ジェッテン首相は、ASMLのグローバル市場へのアクセスを過度に制限することは、中国の技術革新を促進するだけだと警告した。",
+                    "source_fact_ids": [
+                      "e009:f05"
+                    ],
+                    "evidence_ids": [
+                      "e009"
+                    ]
+                  },
+                  {
+                    "text": "オランダ政府はEU、ドイツ、フランスと連携して、同法の成立を阻止するよう働きかけている。",
+                    "source_fact_ids": [
+                      "e009:f06"
+                    ],
+                    "evidence_ids": [
+                      "e009"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g008",
@@ -1498,10 +1685,10 @@
             "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"ASML、11月16日から20日に自社株買い445,000株を実行\", \"reasons\": [\"macro_subject_relevance\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
-            "event_id": "g005",
+            "event_id": "g006",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"オランダ首相がG20で米MATCH法の対日・対オランダ規制強化を警告し、ASMLの市場アクセス制限を懸念\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"category_identity\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"オランダ首相ロブ・ジェッテンは、2026年12月14-15日にマイアミで開催されるG20サミットにおいて、米MATCH法の対日・対オランダ規制強化を懸念し、ドナルド・トランプ米大統領と直接交渉する意向を示した。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e009:f01\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"オランダ首相がG20でトランプ大統領とMATCH法の対話を計画\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"2026年7月から9月の四半期の総売上は116億6200万ユーロで、設備の保守・アップグレードを担当するインストールベース管理事業は約328億900万ユーロ、つまり総額の約28%を生み出した。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g004",
@@ -1774,7 +1961,7 @@
             "event_id": "g006",
             "decision": "pending_validation",
             "items": [],
-            "reason": "incomplete missing fact repair"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g006\": [\"e004:f01\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
           }
         ]
       }
