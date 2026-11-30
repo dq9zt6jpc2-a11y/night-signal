@@ -245,6 +245,97 @@
       }
     },
     {
+      "watch_topic_id": "product_release",
+      "title": "Mac版ChatGPT、メモリ使用量が約40％削減",
+      "summary": "Mac版ChatGPTの基準となるメモリ使用量が1,406 MBから838 MBに減少した。 OpenAIの開発者Charlie Marsh氏がXで、Mac版ChatGPTの基準となるメモリ使用量を約2週間で40％以上減らしたと報告した。 11月8日から24日までの各バージョンを比較したところ、バージョンが進むにつれてメモリ使用量が段階的に減っていくことが確認された。 GPT-6.2のアップデートにより、複雑な指示に従う正確性が62.5%から78.1%に向上した一方で、Plus、Pro、Businessのサブスクライバー向けにChatGPTとCodexが統合された12月のシフトに伴い、重いユーザーはメッセージの制限に達するペースが顕著に速くなる。 メータリングのエラーが修正された後、サブスクライバーはモデルの最初の週よりも許容量をはるかに速く消費する。 GPT-6.2 Astraでは40%速く、GPT-6.2 Solでは25%速くなる。 また、OpenAIは過去の使用分に対して遡って課金しないと確認した。 謝罪として、Go Plus ProとBusinessのサブスクライバーに1回限りの使用量の追加が付与される。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-e003e69ee8bc-2026-11-30.html",
+        "sources": [
+          {
+            "label": "gizmodo.jp",
+            "url": "https://www.gizmodo.jp/article/2611-mac-chatgpt-memory-reduction/"
+          },
+          {
+            "label": "clarin.com",
+            "url": "https://www.clarin.com/us-news/chatgpt-honeymoon-is-over-openais-gpt-62-update-makes-users-hit-usage-limits-up-to-40-faster_0_T296HjeViK.html"
+          }
+        ],
+        "summary": "Mac版ChatGPTの基準となるメモリ使用量が1,406 MBから838 MBに減少した。 OpenAIの開発者Charlie Marsh氏がXで、Mac版ChatGPTの基準となるメモリ使用量を約2週間で40％以上減らしたと報告した。 11月8日から24日までの各バージョンを比較したところ、バージョンが進むにつれてメモリ使用量が段階的に減っていくことが確認された。 GPT-6.2のアップデートにより、複雑な指示に従う正確性が62.5%から78.1%に向上した一方で、Plus、Pro、Businessのサブスクライバー向けにChatGPTとCodexが統合された12月のシフトに伴い、重いユーザーはメッセージの制限に達するペースが顕著に速くなる。 メータリングのエラーが修正された後、サブスクライバーはモデルの最初の週よりも許容量をはるかに速く消費する。 GPT-6.2 Astraでは40%速く、GPT-6.2 Solでは25%速くなる。 また、OpenAIは過去の使用分に対して遡って課金しないと確認した。 謝罪として、Go Plus ProとBusinessのサブスクライバーに1回限りの使用量の追加が付与される。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "Mac版ChatGPTの基準となるメモリ使用量が1,406 MBから838 MBに減少した。",
+            "OpenAIの開発者Charlie Marsh氏がXで、Mac版ChatGPTの基準となるメモリ使用量を約2週間で40％以上減らしたと報告した。",
+            "11月8日から24日までの各バージョンを比較したところ、バージョンが進むにつれてメモリ使用量が段階的に減っていくことが確認された。",
+            "GPT-6.2のアップデートにより、複雑な指示に従う正確性が62.5%から78.1%に向上した一方で、Plus、Pro、Businessのサブスクライバー向けにChatGPTとCodexが統合された12月のシフトに伴い、重いユーザーはメッセージの制限に達するペースが顕著に速くなる。",
+            "メータリングのエラーが修正された後、サブスクライバーはモデルの最初の週よりも許容量をはるかに速く消費する。",
+            "GPT-6.2 Astraでは40%速く、GPT-6.2 Solでは25%速くなる。",
+            "また、OpenAIは過去の使用分に対して遡って課金しないと確認した。",
+            "謝罪として、Go Plus ProとBusinessのサブスクライバーに1回限りの使用量の追加が付与される。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "Mac版ChatGPTの基準となるメモリ使用量が1,406 MBから838 MBに減少した。",
+              "source_urls": [
+                "https://www.gizmodo.jp/article/2611-mac-chatgpt-memory-reduction/"
+              ]
+            },
+            {
+              "fact": "OpenAIの開発者Charlie Marsh氏がXで、Mac版ChatGPTの基準となるメモリ使用量を約2週間で40％以上減らしたと報告した。",
+              "source_urls": [
+                "https://www.gizmodo.jp/article/2611-mac-chatgpt-memory-reduction/"
+              ]
+            },
+            {
+              "fact": "11月8日から24日までの各バージョンを比較したところ、バージョンが進むにつれてメモリ使用量が段階的に減っていくことが確認された。",
+              "source_urls": [
+                "https://www.gizmodo.jp/article/2611-mac-chatgpt-memory-reduction/"
+              ]
+            },
+            {
+              "fact": "GPT-6.2のアップデートにより、複雑な指示に従う正確性が62.5%から78.1%に向上した一方で、Plus、Pro、Businessのサブスクライバー向けにChatGPTとCodexが統合された12月のシフトに伴い、重いユーザーはメッセージの制限に達するペースが顕著に速くなる。",
+              "source_urls": [
+                "https://www.clarin.com/us-news/chatgpt-honeymoon-is-over-openais-gpt-62-update-makes-users-hit-usage-limits-up-to-40-faster_0_T296HjeViK.html"
+              ]
+            },
+            {
+              "fact": "メータリングのエラーが修正された後、サブスクライバーはモデルの最初の週よりも許容量をはるかに速く消費する。",
+              "source_urls": [
+                "https://www.clarin.com/us-news/chatgpt-honeymoon-is-over-openais-gpt-62-update-makes-users-hit-usage-limits-up-to-40-faster_0_T296HjeViK.html"
+              ]
+            },
+            {
+              "fact": "GPT-6.2 Astraでは40%速く、GPT-6.2 Solでは25%速くなる。",
+              "source_urls": [
+                "https://www.clarin.com/us-news/chatgpt-honeymoon-is-over-openais-gpt-62-update-makes-users-hit-usage-limits-up-to-40-faster_0_T296HjeViK.html"
+              ]
+            },
+            {
+              "fact": "また、OpenAIは過去の使用分に対して遡って課金しないと確認した。",
+              "source_urls": [
+                "https://www.clarin.com/us-news/chatgpt-honeymoon-is-over-openais-gpt-62-update-makes-users-hit-usage-limits-up-to-40-faster_0_T296HjeViK.html"
+              ]
+            },
+            {
+              "fact": "謝罪として、Go Plus ProとBusinessのサブスクライバーに1回限りの使用量の追加が付与される。",
+              "source_urls": [
+                "https://www.clarin.com/us-news/chatgpt-honeymoon-is-over-openais-gpt-62-update-makes-users-hit-usage-limits-up-to-40-faster_0_T296HjeViK.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-28",
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "enterprise_infrastructure",
       "title": "ChatGPT for Android、Dotsをデフォルトアシスタントに設定可能に",
       "summary": "APK解析により、ChatGPT for Androidに「useDotAsAssistant」というコードが発見され、OpenAIのAIエージェント「Dots」をAndroidのデフォルトデジタルアシスタントとして設定できる可能性が示された。 同アプリのAPK解析では、通話・SMS送受信・画面読み取りといったAgenticな操作機能の実装準備も確認されており、ChatGPTがチャットツールから「スマートフォンを操作するAIアシスタント」へ本格転換しようとしている。",
@@ -1090,6 +1181,78 @@
     },
     {
       "watch_topic_id": "starship_status",
+      "title": "テキサス州がスターザイドのデータセンター用ガスプラント3基の許可を再開",
+      "summary": "テキサス州は16日、スターザイドのデータセンター用ガスプラント3基の許可を承認した。 スターザイドの自前のガスプラントは公共電力網から切り離されている。 グレッグ・アボット知事は8月に新規データセンターの電力接続を凍結し、9月には環境庁に許可発行を停止するよう指示した。 2027年初のスペースXの四半期決算は、投資支出がガイドライン内に留まったか、および約500億ドルの現金と証券がそのガイドラインの上限相当額を上回って保有されているかを示す。 スペースXの資本支出は2026年の前9か月間で481億ドルに達し、運用キャッシュフローは131億ドルであった。 しかしCleanviewは、テキサスが凍結解除の数日後に承認したデータセンター向けの新規自社ガス発電所2.9GWを数えた。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-11-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-8ec904205b10-2026-11-30.html",
+        "sources": [
+          {
+            "label": "tikr.com",
+            "url": "https://www.tikr.com/blog/texas-is-racing-to-approve-spacexs-24-billion-starbase-data-center-before-its-new-governor-can-halt-it?ref=tikrblog"
+          }
+        ],
+        "summary": "テキサス州は16日、スターザイドのデータセンター用ガスプラント3基の許可を承認した。 スターザイドの自前のガスプラントは公共電力網から切り離されている。 グレッグ・アボット知事は8月に新規データセンターの電力接続を凍結し、9月には環境庁に許可発行を停止するよう指示した。 2027年初のスペースXの四半期決算は、投資支出がガイドライン内に留まったか、および約500億ドルの現金と証券がそのガイドラインの上限相当額を上回って保有されているかを示す。 スペースXの資本支出は2026年の前9か月間で481億ドルに達し、運用キャッシュフローは131億ドルであった。 しかしCleanviewは、テキサスが凍結解除の数日後に承認したデータセンター向けの新規自社ガス発電所2.9GWを数えた。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "テキサス州は16日、スターザイドのデータセンター用ガスプラント3基の許可を承認した。",
+            "スターザイドの自前のガスプラントは公共電力網から切り離されている。",
+            "グレッグ・アボット知事は8月に新規データセンターの電力接続を凍結し、9月には環境庁に許可発行を停止するよう指示した。",
+            "2027年初のスペースXの四半期決算は、投資支出がガイドライン内に留まったか、および約500億ドルの現金と証券がそのガイドラインの上限相当額を上回って保有されているかを示す。",
+            "スペースXの資本支出は2026年の前9か月間で481億ドルに達し、運用キャッシュフローは131億ドルであった。",
+            "しかしCleanviewは、テキサスが凍結解除の数日後に承認したデータセンター向けの新規自社ガス発電所2.9GWを数えた。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "テキサス州は16日、スターザイドのデータセンター用ガスプラント3基の許可を承認した。",
+              "source_urls": [
+                "https://www.tikr.com/blog/texas-is-racing-to-approve-spacexs-24-billion-starbase-data-center-before-its-new-governor-can-halt-it?ref=tikrblog"
+              ]
+            },
+            {
+              "fact": "スターザイドの自前のガスプラントは公共電力網から切り離されている。",
+              "source_urls": [
+                "https://www.tikr.com/blog/texas-is-racing-to-approve-spacexs-24-billion-starbase-data-center-before-its-new-governor-can-halt-it?ref=tikrblog"
+              ]
+            },
+            {
+              "fact": "グレッグ・アボット知事は8月に新規データセンターの電力接続を凍結し、9月には環境庁に許可発行を停止するよう指示した。",
+              "source_urls": [
+                "https://www.tikr.com/blog/texas-is-racing-to-approve-spacexs-24-billion-starbase-data-center-before-its-new-governor-can-halt-it?ref=tikrblog"
+              ]
+            },
+            {
+              "fact": "2027年初のスペースXの四半期決算は、投資支出がガイドライン内に留まったか、および約500億ドルの現金と証券がそのガイドラインの上限相当額を上回って保有されているかを示す。",
+              "source_urls": [
+                "https://www.tikr.com/blog/texas-is-racing-to-approve-spacexs-24-billion-starbase-data-center-before-its-new-governor-can-halt-it?ref=tikrblog"
+              ]
+            },
+            {
+              "fact": "スペースXの資本支出は2026年の前9か月間で481億ドルに達し、運用キャッシュフローは131億ドルであった。",
+              "source_urls": [
+                "https://www.tikr.com/blog/texas-is-racing-to-approve-spacexs-24-billion-starbase-data-center-before-its-new-governor-can-halt-it?ref=tikrblog"
+              ]
+            },
+            {
+              "fact": "しかしCleanviewは、テキサスが凍結解除の数日後に承認したデータセンター向けの新規自社ガス発電所2.9GWを数えた。",
+              "source_urls": [
+                "https://www.tikr.com/blog/texas-is-racing-to-approve-spacexs-24-billion-starbase-data-center-before-its-new-governor-can-halt-it?ref=tikrblog"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "starship_status",
       "title": "SpaceX、FCCが承認した100万基の軌道コンピューティングモジュールの衛星群の計画",
       "summary": "SpaceXは、FCCが2026年11月25日に承認した100万基の衛星（軌道コンピューティングモジュール）の計画を有している。",
       "section_id": "spacex",
@@ -1170,6 +1333,136 @@
       }
     },
     {
+      "watch_topic_id": "business_contracts",
+      "title": "エア・ニュージーランド、2027年から国内機と長距離機にStarlinkを展開",
+      "summary": "Starlinkは、同社のソリューションの試験を発表してから3年後に選ばれ、その決定は当初の予想より遅くなった。 新たな計画では、国内機のファンリーに2027年初頭から、長距離機のファンリーは同年中頃からStarlinkの導入が開始される サービスは無料で提供され、乗客は機内で通話やビデオ通話を行うことはできない StarlinkはAir New Zealandの機内インターネット更新に選ばれました。 このIFCニュースは、同社が787機内装の改修を完了し、777機内装プログラムが来年開始されることに伴うものです。 長距離フライトの全機が新しい客室を備えるのは2027年末まで、更新された機内インターネットは2028年末までの予定です。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-ec6675fca1d6-2026-11-30.html",
+        "sources": [
+          {
+            "label": "paxex.aero",
+            "url": "https://paxex.aero/starlink-selected-for-air-new-zealand-inflight-internet-update/"
+          }
+        ],
+        "summary": "Starlinkは、同社のソリューションの試験を発表してから3年後に選ばれ、その決定は当初の予想より遅くなった。 新たな計画では、国内機のファンリーに2027年初頭から、長距離機のファンリーは同年中頃からStarlinkの導入が開始される サービスは無料で提供され、乗客は機内で通話やビデオ通話を行うことはできない StarlinkはAir New Zealandの機内インターネット更新に選ばれました。 このIFCニュースは、同社が787機内装の改修を完了し、777機内装プログラムが来年開始されることに伴うものです。 長距離フライトの全機が新しい客室を備えるのは2027年末まで、更新された機内インターネットは2028年末までの予定です。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "Starlinkは、同社のソリューションの試験を発表してから3年後に選ばれ、その決定は当初の予想より遅くなった。",
+            "新たな計画では、国内機のファンリーに2027年初頭から、長距離機のファンリーは同年中頃からStarlinkの導入が開始される",
+            "サービスは無料で提供され、乗客は機内で通話やビデオ通話を行うことはできない",
+            "StarlinkはAir New Zealandの機内インターネット更新に選ばれました。",
+            "このIFCニュースは、同社が787機内装の改修を完了し、777機内装プログラムが来年開始されることに伴うものです。",
+            "長距離フライトの全機が新しい客室を備えるのは2027年末まで、更新された機内インターネットは2028年末までの予定です。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "Starlinkは、同社のソリューションの試験を発表してから3年後に選ばれ、その決定は当初の予想より遅くなった。",
+              "source_urls": [
+                "https://paxex.aero/starlink-selected-for-air-new-zealand-inflight-internet-update/"
+              ]
+            },
+            {
+              "fact": "新たな計画では、国内機のファンリーに2027年初頭から、長距離機のファンリーは同年中頃からStarlinkの導入が開始される",
+              "source_urls": [
+                "https://paxex.aero/starlink-selected-for-air-new-zealand-inflight-internet-update/"
+              ]
+            },
+            {
+              "fact": "サービスは無料で提供され、乗客は機内で通話やビデオ通話を行うことはできない",
+              "source_urls": [
+                "https://paxex.aero/starlink-selected-for-air-new-zealand-inflight-internet-update/"
+              ]
+            },
+            {
+              "fact": "StarlinkはAir New Zealandの機内インターネット更新に選ばれました。",
+              "source_urls": [
+                "https://paxex.aero/starlink-selected-for-air-new-zealand-inflight-internet-update/"
+              ]
+            },
+            {
+              "fact": "このIFCニュースは、同社が787機内装の改修を完了し、777機内装プログラムが来年開始されることに伴うものです。",
+              "source_urls": [
+                "https://paxex.aero/starlink-selected-for-air-new-zealand-inflight-internet-update/"
+              ]
+            },
+            {
+              "fact": "長距離フライトの全機が新しい客室を備えるのは2027年末まで、更新された機内インターネットは2028年末までの予定です。",
+              "source_urls": [
+                "https://paxex.aero/starlink-selected-for-air-new-zealand-inflight-internet-update/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_mna_compute",
+      "title": "FCC、SpaceXのStarmind衛星コンステレーション（100万個）の展開を認可",
+      "summary": "連邦通信委員会（FCC）は、SpaceXに宇宙にデータセンターのコンステレーションを打ち上げることを認可した。 委員会はSpaceXに100万個のStarmind軌道モジュールを展開することを承認した。 Brendan Carr委員長は、FCCが「初めて、宇宙のデータセンター向けに100万個の軌道計算モジュールを展開する認可を与えた」と述べた。 FCCは、米国のリーダーシップと成長を支える計算インフラのために、地球外へ計算能力を移すことを奨励している。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-11-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-cc557d0cea91-2026-11-30.html",
+        "sources": [
+          {
+            "label": "presidentialprayerteam.org",
+            "url": "https://www.presidentialprayerteam.org/2026/11/28/fcc-approves-spacexs-starmind-satellites-for-data-centers/"
+          }
+        ],
+        "summary": "連邦通信委員会（FCC）は、SpaceXに宇宙にデータセンターのコンステレーションを打ち上げることを認可した。 委員会はSpaceXに100万個のStarmind軌道モジュールを展開することを承認した。 Brendan Carr委員長は、FCCが「初めて、宇宙のデータセンター向けに100万個の軌道計算モジュールを展開する認可を与えた」と述べた。 FCCは、米国のリーダーシップと成長を支える計算インフラのために、地球外へ計算能力を移すことを奨励している。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "連邦通信委員会（FCC）は、SpaceXに宇宙にデータセンターのコンステレーションを打ち上げることを認可した。",
+            "委員会はSpaceXに100万個のStarmind軌道モジュールを展開することを承認した。",
+            "Brendan Carr委員長は、FCCが「初めて、宇宙のデータセンター向けに100万個の軌道計算モジュールを展開する認可を与えた」と述べた。",
+            "FCCは、米国のリーダーシップと成長を支える計算インフラのために、地球外へ計算能力を移すことを奨励している。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "連邦通信委員会（FCC）は、SpaceXに宇宙にデータセンターのコンステレーションを打ち上げることを認可した。",
+              "source_urls": [
+                "https://www.presidentialprayerteam.org/2026/11/28/fcc-approves-spacexs-starmind-satellites-for-data-centers/"
+              ]
+            },
+            {
+              "fact": "委員会はSpaceXに100万個のStarmind軌道モジュールを展開することを承認した。",
+              "source_urls": [
+                "https://www.presidentialprayerteam.org/2026/11/28/fcc-approves-spacexs-starmind-satellites-for-data-centers/"
+              ]
+            },
+            {
+              "fact": "Brendan Carr委員長は、FCCが「初めて、宇宙のデータセンター向けに100万個の軌道計算モジュールを展開する認可を与えた」と述べた。",
+              "source_urls": [
+                "https://www.presidentialprayerteam.org/2026/11/28/fcc-approves-spacexs-starmind-satellites-for-data-centers/"
+              ]
+            },
+            {
+              "fact": "FCCは、米国のリーダーシップと成長を支える計算インフラのために、地球外へ計算能力を移すことを奨励している。",
+              "source_urls": [
+                "https://www.presidentialprayerteam.org/2026/11/28/fcc-approves-spacexs-starmind-satellites-for-data-centers/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-28"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "prices_wages_boj",
       "title": "日銀、学生向け金融教育コンテスト「第22回日銀グランプリ」の最優秀賞を発表",
       "summary": "日銀が主催する学生向け金融教育コンテスト「第22回日銀グランプリ」の決勝大会が2026年11月30日に開催され、最優秀賞、優秀賞および特別賞が選定された。 決勝大会に進出した4チームの応募作品および講評、当日の報告・質疑応答等の動画については、日本銀行ホームページに後日掲載する予定です。",
@@ -1204,6 +1497,64 @@
               "fact": "決勝大会に進出した4チームの応募作品および講評、当日の報告・質疑応答等の動画については、日本銀行ホームページに後日掲載する予定です。",
               "source_urls": [
                 "https://www.boj.or.jp/about/nichigin_gp/ngp_release/ngp261130.htm"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "investment_policy_markets",
+      "title": "日経平均株価が6万円の上値の壁に直面し、AI半導体株の反発は限定的",
+      "summary": "日経平均株価は6万円を上値の壁として捉え、先週は週初に58644.63円と急騰したがその後は上下を繰り返した。 [Image 1](https:// 著者のコラム一覧](https:// 三浦豊 グローバルマーケットアナリスト 1984年新日本証券（現みずほ証券）入社、大阪株式部で株式業務全般、現物、先物のディーリングに携わったのち1993年に株式部投資情報室に異動後から合併に伴い新光証券、みずほ証券と30年超、テクニカルアナリストとして従事した。 日経平均「6万円」が上値の壁に…今週は5万5000円まで下落も、AI半導体株の反発が限定的な理由｜週間マーケットナビ 元巨人投手コーチが明かす疑問と懸念\") 元に戻す [](https:// [Men Are Talking About This New 4-in-1 ED Pill (Get it online)Take the 3 minutes quiz and see if you Qualify Men's Blog Online |](https:// \"Men Are Talking About This New 4-in-1 ED Pill (Get it online)\") [](https:// \"Men Are Talking About This New 4-in-1 ED Pill (Get it online)\")[PR](https:// 元に戻す [](https:// [Neuropathy is not from Low Vitamin B.",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-3d0b2368aaa0-2026-11-30.html",
+        "sources": [
+          {
+            "label": "nikkan-gendai.com",
+            "url": "https://www.nikkan-gendai.com/articles/view/money/396188"
+          }
+        ],
+        "summary": "日経平均株価は6万円を上値の壁として捉え、先週は週初に58644.63円と急騰したがその後は上下を繰り返した。 [Image 1](https:// 著者のコラム一覧](https:// 三浦豊 グローバルマーケットアナリスト 1984年新日本証券（現みずほ証券）入社、大阪株式部で株式業務全般、現物、先物のディーリングに携わったのち1993年に株式部投資情報室に異動後から合併に伴い新光証券、みずほ証券と30年超、テクニカルアナリストとして従事した。 日経平均「6万円」が上値の壁に…今週は5万5000円まで下落も、AI半導体株の反発が限定的な理由｜週間マーケットナビ 元巨人投手コーチが明かす疑問と懸念\") 元に戻す [](https:// [Men Are Talking About This New 4-in-1 ED Pill (Get it online)Take the 3 minutes quiz and see if you Qualify Men's Blog Online |](https:// \"Men Are Talking About This New 4-in-1 ED Pill (Get it online)\") [](https:// \"Men Are Talking About This New 4-in-1 ED Pill (Get it online)\")[PR](https:// 元に戻す [](https:// [Neuropathy is not from Low Vitamin B.",
+        "summary_basis": {
+          "confirmed_facts": [
+            "日経平均株価は6万円を上値の壁として捉え、先週は週初に58644.63円と急騰したがその後は上下を繰り返した。",
+            "[Image 1](https:// 著者のコラム一覧](https:// 三浦豊 グローバルマーケットアナリスト 1984年新日本証券（現みずほ証券）入社、大阪株式部で株式業務全般、現物、先物のディーリングに携わったのち1993年に株式部投資情報室に異動後から合併に伴い新光証券、みずほ証券と30年超、テクニカルアナリストとして従事した。",
+            "日経平均「6万円」が上値の壁に…今週は5万5000円まで下落も、AI半導体株の反発が限定的な理由｜週間マーケットナビ",
+            "元巨人投手コーチが明かす疑問と懸念\") 元に戻す [](https:// [Men Are Talking About This New 4-in-1 ED Pill (Get it online)Take the 3 minutes quiz and see if you Qualify Men's Blog Online |](https:// \"Men Are Talking About This New 4-in-1 ED Pill (Get it online)\") [](https:// \"Men Are Talking About This New 4-in-1 ED Pill (Get it online)\")[PR](https:// 元に戻す [](https:// [Neuropathy is not from Low Vitamin B."
+          ],
+          "fact_sources": [
+            {
+              "fact": "日経平均株価は6万円を上値の壁として捉え、先週は週初に58644.63円と急騰したがその後は上下を繰り返した。",
+              "source_urls": [
+                "https://www.nikkan-gendai.com/articles/view/money/396188"
+              ]
+            },
+            {
+              "fact": "[Image 1](https:// 著者のコラム一覧](https:// 三浦豊 グローバルマーケットアナリスト 1984年新日本証券（現みずほ証券）入社、大阪株式部で株式業務全般、現物、先物のディーリングに携わったのち1993年に株式部投資情報室に異動後から合併に伴い新光証券、みずほ証券と30年超、テクニカルアナリストとして従事した。",
+              "source_urls": [
+                "https://www.nikkan-gendai.com/articles/view/money/396188"
+              ]
+            },
+            {
+              "fact": "日経平均「6万円」が上値の壁に…今週は5万5000円まで下落も、AI半導体株の反発が限定的な理由｜週間マーケットナビ",
+              "source_urls": [
+                "https://www.nikkan-gendai.com/articles/view/money/396188"
+              ]
+            },
+            {
+              "fact": "元巨人投手コーチが明かす疑問と懸念\") 元に戻す [](https:// [Men Are Talking About This New 4-in-1 ED Pill (Get it online)Take the 3 minutes quiz and see if you Qualify Men's Blog Online |](https:// \"Men Are Talking About This New 4-in-1 ED Pill (Get it online)\") [](https:// \"Men Are Talking About This New 4-in-1 ED Pill (Get it online)\")[PR](https:// 元に戻す [](https:// [Neuropathy is not from Low Vitamin B.",
+              "source_urls": [
+                "https://www.nikkan-gendai.com/articles/view/money/396188"
               ]
             }
           ],
@@ -2144,40 +2495,10 @@
   },
   "pending_editorial_events": [
     {
-      "category": "OpenAI",
-      "request_id": "openai-02-343ca45f1c61da77",
-      "event_id": "g004",
-      "reason": "incomplete missing fact repair"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-02-12700e5f5cd42106",
-      "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g008\": [\"e003:f02\", \"e003:f11\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-02-12700e5f5cd42106",
-      "event_id": "g011",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g011\": [\"e006:f08\", \"e006:f09\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
-    },
-    {
       "category": "SpaceX",
       "request_id": "spacex-02-12700e5f5cd42106",
       "event_id": "g007",
-      "reason": "incomplete missing fact repair"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-03-b819785094a59bec",
-      "event_id": "g013",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g013\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g013\", \"title\": \"米連邦通信委員会、SpaceXの1億個の軌道計算モジュールを用いた宇宙データセンター展開を承認\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "日本経済",
-      "request_id": "japan_economy-01-9800166aca292e1a",
-      "event_id": "g005",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"日経平均株価の上値抵抗とAI半導体株の反発限界\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f01\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"SpaceX、NVIDIAプロセッサーを排他的に使用するとの公約を維持\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "日本経済",
@@ -2195,7 +2516,7 @@
       "category": "アジア経済",
       "request_id": "asia-01-d810430be16f29c7",
       "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"オランダ首相がG20でトランプ大統領とMATCH法の対話を計画\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"2026年7月から9月の四半期の総売上は116億6200万ユーロで、設備の保守・アップグレードを担当するインストールベース管理事業は約328億900万ユーロ、つまり総額の約28%を生み出した。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"オランダ首相がG20でトランプ大統領とMATCH法の対話を計画\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"2026年7月から9月の四半期の総売上は111億6,620万ユーロで、納入機器の保守およびアップグレードを担当するインストールベース管理事業は約32億8,900万ユーロ、つまり総額の約28%を生み出した。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f09\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
@@ -2216,5 +2537,5 @@
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"北米太平洋岸で鳥インフルエンザの再発により鶏の屋外飼育が禁止\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 1件、SpaceX 4件、日本経済 2件、アジア経済 3件、北米経済 2件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 SpaceX 1件、日本経済 1件、アジア経済 3件、北米経済 2件。"
 }

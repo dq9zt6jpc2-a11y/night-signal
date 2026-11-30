@@ -1,6 +1,6 @@
 {
   "issue_date": "2026-11-30",
-  "evaluated_at_jst": "2026-12-01T00:20:44+09:00",
+  "evaluated_at_jst": "2026-12-01T00:55:51+09:00",
   "passed": true,
   "checks": {
     "all_categories_collected": true,
@@ -29,21 +29,21 @@
     "observed_urls": 744,
     "unavailable_urls": 29,
     "evidence_hosts": 321,
-    "published_updates": 41,
-    "confirmed_facts": 124,
-    "facts_with_sources": 124,
-    "summary_characters": 7759,
+    "published_updates": 46,
+    "confirmed_facts": 152,
+    "facts_with_sources": 152,
+    "summary_characters": 9835,
     "one_fact_updates": 3,
-    "facts_per_update_milli": 3024,
-    "summary_chars_per_update_milli": 189243,
-    "one_fact_update_ratio_milli": 73,
+    "facts_per_update_milli": 3304,
+    "summary_chars_per_update_milli": 213804,
+    "one_fact_update_ratio_milli": 65,
     "body_evidence_records": 601,
     "trusted_body_evidence_records": 119,
     "specialist_body_evidence_records": 25,
-    "multi_source_updates": 7,
+    "multi_source_updates": 8,
     "specialist_source_updates": 1,
     "analysis_updates": 0,
-    "body_backed_cited_urls": 48,
+    "body_backed_cited_urls": 54,
     "non_body_cited_urls": 0,
     "local_horizon_queries": 8,
     "local_horizon_relevant_results": 29,
@@ -222,14 +222,16 @@
         }
       ],
       "unavailable_web_seeds": 0,
-      "published_updates": 6,
+      "published_updates": 7,
       "published_citation_hosts": [
         "ai.freelance-job.com",
+        "clarin.com",
         "cloud.watch.impress.co.jp",
         "cryptobriefing.com",
         "digitaltoday.co.kr",
         "dxmagazine.jp",
         "finance.biggo.jp",
+        "gizmodo.jp",
         "news.yahoo.co.jp"
       ],
       "published_source_classes": [
@@ -765,7 +767,7 @@
         }
       ],
       "unavailable_web_seeds": 1,
-      "published_updates": 9,
+      "published_updates": 12,
       "published_citation_hosts": [
         "basenor.com",
         "cryptobriefing.com",
@@ -773,6 +775,8 @@
         "fortune.com",
         "kaohooninternational.com",
         "news.ssbcrack.com",
+        "paxex.aero",
+        "presidentialprayerteam.org",
         "quantumzeitgeist.com",
         "republicworld.com",
         "rollingout.com",
@@ -889,11 +893,12 @@
         }
       ],
       "unavailable_web_seeds": 1,
-      "published_updates": 6,
+      "published_updates": 7,
       "published_citation_hosts": [
         "boj.or.jp",
         "finance.yahoo.co.jp",
         "news.yahoo.co.jp",
+        "nikkan-gendai.com",
         "president.jp",
         "s.kabutan.jp"
       ],
