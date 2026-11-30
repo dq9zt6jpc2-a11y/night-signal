@@ -122,3 +122,32 @@ jobs:
           assert sum(row["passed"] for row in rows)==4
           assert not rows[1]["verified"]
           PY
+      - name: Reproduce actual mixed-event grouping, non-news and partial translation failures
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          import json
+          import night_signal_editor as ed
+          import night_signal_independent_editor as e
+          left={"title":"ChatGPT honeymoon is over: OpenAI’s GPT-6.2 update makes users hit usage limits up to 40% faster","excerpt":"ChatGPT usage limits have changed.","watch_topic_ids":["product_release"]}
+          right={"title":"Mac版ChatGPT、メモリ使用量が約40％減少。軽くなるのは大歓迎","excerpt":"OpenAI reduced Mac memory usage.","watch_topic_ids":["product_release"]}
+          assert ed.conflicting_event_actions(left,right)
+          assert not ed.conflicting_event_actions(left,{"title":"ChatGPTの利用枠が40%早く消費される"})
+          original=ed.records_describe_same_information
+          try:
+              ed.records_describe_same_information=lambda a,b:True
+              category={"label":"OpenAI","watch_topics":[{"id":"product_release"}]}
+              assert len(ed.semantically_merge_event_groups(category,[[left],[right]],strict_actions=True))==2
+              assert len(ed.semantically_merge_event_groups(category,[[left],[right]],strict_actions=False))==1
+          finally:
+              ed.records_describe_same_information=original
+          event={"evidence":[{"id":"e001","title":"Example","body":"[e001:f01] The company announced a new satellite contract. [e001:f02] The company confirmed 100 million dollars of capital expenditures."}]}
+          calls=[]
+          def infer(prompt,payload):
+              rows=json.loads(payload)
+              refs=[row["id"] for row in rows]
+              calls.append(refs)
+              return {"facts": {refs[0]: "企業は新しい衛星契約を発表した。" if refs[0]=="e001:f01" else "企業は100 million dollarsの設備投資を確認した。"}}
+          result=e.repair_missing_facts(event,["e001:f01","e001:f02"],infer,lambda:True)
+          assert calls==[["e001:f01","e001:f02"],["e001:f02"]], calls
+          assert [p["source_fact_ids"] for p in result]==[["e001:f01"],["e001:f02"]]
+          PY
