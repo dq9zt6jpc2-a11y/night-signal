@@ -9,6 +9,7 @@ on:
       - 'scripts/night_signal_independent_editor.py'
       - 'scripts/night_signal_evidence.py'
       - 'scripts/night_signal_state.py'
+      - 'scripts/quality_gate.py'
       - 'config/night_signal_coverage.json'
       - 'config/night_signal_sources.json'
       - '.github/workflows/editorial-quality-check.yml'
@@ -35,3 +36,22 @@ jobs:
           item["analysis"]["evidence_ids"] = ["e001","e999"]
           assert "analysis" not in e.expand_compact_review({"decision":"publish","items":[item]}, event)["events"][0]["items"][0]
           PY
+      - name: Reproduce November 30 headline rejection before publication
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          import night_signal_core as c
+          import night_signal_state as s
+          import quality_gate as g
+          import night_signal_independent_editor as e
+          title = "OpenAI、未上場の巨大IPO候補としての意味強化"
+          assert g.headline_has_abstract_phrase(title)
+          assert "abstract phrase" in s.public_render_copy_violations(title, kind="title")
+          assert not c.reader_public_copy_ok(title, kind="title")
+          good = "OpenAI、IPOに向けた資金調達計画を公表"
+          assert not g.headline_has_abstract_phrase(good)
+          assert c.reader_public_copy_ok(good, kind="title")
+          assert e.title_only_rejection({"reasons":["title_copy","unsupported_title"]})
+          assert not e.title_only_rejection({"reasons":["title_copy","unsupported_summary_point"]})
+          PY
+          python3 scripts/quality_gate.py --self-test
+          python3 scripts/night_signal_state.py --self-test
