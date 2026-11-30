@@ -703,12 +703,9 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
             return response
 
         def reserve_retry():
-            nonlocal retries_left
-            with retry_lock:
-                if retries_left == 0:
-                    return False
-                retries_left -= 1
-                return True
+            # Both targeted and general repairs draw from the same ceiling.
+            # A cached or headline-only event released its normal call slot.
+            return reserve_segment()
 
         try:
             response = bounded_editor_attempt(checked_response, reserve_retry, reserve_segment)
