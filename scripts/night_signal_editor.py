@@ -732,11 +732,28 @@ def bounded_candidate_groups(
     return [bounded_event_records(group) for group in selected]
 
 
+def event_action_tags(title: str) -> set[str]:
+    patterns = {
+        "usage_metering": r"利用枠|利用上限|使用制限|課金|usage limits?|usage caps?|metering|billing",
+        "memory_performance": r"メモリ使用|メモリ消費|memory (?:usage|consumption|footprint)",
+        "export_policy": r"MATCH\s*(?:Act|法)|輸出規制|export (?:controls?|restrictions?)|servicing curbs",
+        "buyback": r"自社株買い|buybacks?|share repurchases?",
+    }
+    return {key for key, pattern in patterns.items() if re.search(pattern, title, re.I)}
+
+
+def conflicting_event_actions(left: dict[str, Any], right: dict[str, Any]) -> bool:
+    a = event_action_tags(core.record_public_title(left))
+    b = event_action_tags(core.record_public_title(right))
+    return bool(a and b and not a.intersection(b))
+
+
 def semantically_merge_event_groups(
     category: dict[str, Any],
     event_groups: list[list[dict[str, Any]]],
+    *, strict_actions: bool = False,
 ) -> list[list[dict[str, Any]]]:
-    """Merge similar events without an item cap or an all-pairs comparison."""
+    """Merge similar events without an item cap; do not merge known incompatible actions."""
     ordered = sorted(
         event_groups,
         key=lambda group: event_group_priority(category, group),
@@ -774,7 +791,9 @@ def semantically_merge_event_groups(
             (
                 index
                 for index in candidate_indexes
-                if any(
+                if (not strict_actions or not any(conflicting_event_actions(record, existing)
+                        for record in group for existing in merged[index]))
+                and any(
                     records_describe_same_information(record, existing)
                     for record in group
                     for existing in merged[index]
@@ -831,7 +850,8 @@ def publication_candidate_groups(
         any(core.record_from_expanded_scope(record) for record in group)
         for group in event_groups
     )
-    semantically_merged = semantically_merge_event_groups(category, event_groups)
+    semantically_merged = semantically_merge_event_groups(category, event_groups,
+        strict_actions=issue_date >= core.EDITOR_SCOPE_POLICY_V2_FROM)
     bounded = bounded_candidate_groups(category, semantically_merged)
     print(
         json.dumps(
