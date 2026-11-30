@@ -1950,6 +1950,71 @@
     },
     {
       "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "オランダ首相がG20でトランプ大統領とMATCH法の対話を計画",
+      "summary": "オランダ首相ロブ・ジェッテンは2026年12月14日から15日のG20リーダーズ・サミットでトランプ大統領とMATCH法を議論する計画である。 MATCH法は米国と同等の半導体製造装置の輸出管理をオランダと日本に義務付ける法案であり、DUV浸漬リソグラフィ装置やクライオジェットエッチング装置などの輸出を制限し、稼働中のファブにおける装置保守のライセンスを求める。 2026年7月から9月の四半期の総売上は116億6200万ユーロで、納入機器の保守およびアップグレードを担当するインストールベース管理事業は約32億8900万ユーロ、つまり総額の約28%を生み出した。 オランダの首相は、チップ製造装置のサービス禁止がASMLの中国事業に脅威を与えるとして、トランプ大統領にMATCH法を押し通すだろう。 もし法案がサービス販売の制限を含む場合、ASMLの中国事業の保守部分、すなわち2026年の売上の約20%に影響を与える可能性がある。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-11-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-73b3a5a831bc-2026-11-30.html",
+        "sources": [
+          {
+            "label": "xenospectrum.com",
+            "url": "https://xenospectrum.com/en/match-act-asml-dutch-g20-servicing/"
+          }
+        ],
+        "summary": "オランダ首相ロブ・ジェッテンは2026年12月14日から15日のG20リーダーズ・サミットでトランプ大統領とMATCH法を議論する計画である。 MATCH法は米国と同等の半導体製造装置の輸出管理をオランダと日本に義務付ける法案であり、DUV浸漬リソグラフィ装置やクライオジェットエッチング装置などの輸出を制限し、稼働中のファブにおける装置保守のライセンスを求める。 2026年7月から9月の四半期の総売上は116億6200万ユーロで、納入機器の保守およびアップグレードを担当するインストールベース管理事業は約32億8900万ユーロ、つまり総額の約28%を生み出した。 オランダの首相は、チップ製造装置のサービス禁止がASMLの中国事業に脅威を与えるとして、トランプ大統領にMATCH法を押し通すだろう。 もし法案がサービス販売の制限を含む場合、ASMLの中国事業の保守部分、すなわち2026年の売上の約20%に影響を与える可能性がある。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "オランダ首相ロブ・ジェッテンは2026年12月14日から15日のG20リーダーズ・サミットでトランプ大統領とMATCH法を議論する計画である。",
+            "MATCH法は米国と同等の半導体製造装置の輸出管理をオランダと日本に義務付ける法案であり、DUV浸漬リソグラフィ装置やクライオジェットエッチング装置などの輸出を制限し、稼働中のファブにおける装置保守のライセンスを求める。",
+            "2026年7月から9月の四半期の総売上は116億6200万ユーロで、納入機器の保守およびアップグレードを担当するインストールベース管理事業は約32億8900万ユーロ、つまり総額の約28%を生み出した。",
+            "オランダの首相は、チップ製造装置のサービス禁止がASMLの中国事業に脅威を与えるとして、トランプ大統領にMATCH法を押し通すだろう。",
+            "もし法案がサービス販売の制限を含む場合、ASMLの中国事業の保守部分、すなわち2026年の売上の約20%に影響を与える可能性がある。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "オランダ首相ロブ・ジェッテンは2026年12月14日から15日のG20リーダーズ・サミットでトランプ大統領とMATCH法を議論する計画である。",
+              "source_urls": [
+                "https://xenospectrum.com/en/match-act-asml-dutch-g20-servicing/"
+              ]
+            },
+            {
+              "fact": "MATCH法は米国と同等の半導体製造装置の輸出管理をオランダと日本に義務付ける法案であり、DUV浸漬リソグラフィ装置やクライオジェットエッチング装置などの輸出を制限し、稼働中のファブにおける装置保守のライセンスを求める。",
+              "source_urls": [
+                "https://xenospectrum.com/en/match-act-asml-dutch-g20-servicing/"
+              ]
+            },
+            {
+              "fact": "2026年7月から9月の四半期の総売上は116億6200万ユーロで、納入機器の保守およびアップグレードを担当するインストールベース管理事業は約32億8900万ユーロ、つまり総額の約28%を生み出した。",
+              "source_urls": [
+                "https://xenospectrum.com/en/match-act-asml-dutch-g20-servicing/"
+              ]
+            },
+            {
+              "fact": "オランダの首相は、チップ製造装置のサービス禁止がASMLの中国事業に脅威を与えるとして、トランプ大統領にMATCH法を押し通すだろう。",
+              "source_urls": [
+                "https://xenospectrum.com/en/match-act-asml-dutch-g20-servicing/"
+              ]
+            },
+            {
+              "fact": "もし法案がサービス販売の制限を含む場合、ASMLの中国事業の保守部分、すなわち2026年の売上の約20%に影響を与える可能性がある。",
+              "source_urls": [
+                "https://xenospectrum.com/en/match-act-asml-dutch-g20-servicing/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
       "title": "米国の輸出管理規制が中国向けクラウドGPU貸与に適用され、CoreWeaveの契約ベース資金モデルに影響",
       "summary": "米国商務省がNvidia GPUの中国向け貸与に新たな制限を設け、CoreWeaveはこれに基づき取引先の選定と契約構造を再考する必要がある CoreWeave (CRWV)は、米国の中国向けクラウドGPUレンタルに関する規制の強化に直面している。",
       "section_id": "asia",
@@ -2515,12 +2580,6 @@
     {
       "category": "アジア経済",
       "request_id": "asia-01-d810430be16f29c7",
-      "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"オランダ首相がG20でトランプ大統領とMATCH法の対話を計画\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"2026年7月から9月の四半期の総売上は111億6,620万ユーロで、納入機器の保守およびアップグレードを担当するインストールベース管理事業は約32億8,900万ユーロ、つまり総額の約28%を生み出した。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f09\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "アジア経済",
-      "request_id": "asia-01-d810430be16f29c7",
       "event_id": "g004",
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"米国の関税検討が新興市場向け製造業の再配置を後押し\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
@@ -2537,5 +2596,5 @@
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"北米太平洋岸で鳥インフルエンザの再発により鶏の屋外飼育が禁止\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 SpaceX 1件、日本経済 1件、アジア経済 3件、北米経済 2件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 SpaceX 1件、日本経済 1件、アジア経済 2件、北米経済 2件。"
 }
