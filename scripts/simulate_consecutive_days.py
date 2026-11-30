@@ -21,7 +21,7 @@ def evidence(checked_at_jst: str) -> dict[str, str]:
 def main() -> int:
     policy = timing.load_policy()
     first_day = evidence("2099-01-01T17:20:00+09:00")
-    second_day_pre_final = evidence("2099-01-02T15:30:00+09:00")
+    second_day_pre_final = evidence("2099-01-02T13:14:00+09:00")
     second_day_final = evidence("2099-01-02T17:20:00+09:00")
     checks = {
         "day1_scheduled_recovery_reuses_final_evidence": publish.evidence_reusable(
