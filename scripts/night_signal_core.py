@@ -4397,18 +4397,9 @@ def article_search_queries(record: dict[str, Any], original_title: str) -> list[
     return list(dict.fromkeys(queries))
 
 
-# New collection records retain the raw source in Evidence, but the editor
-# sees a versioned clean body. Historical sealed records are not rewritten.
+# New discovery records carry a versioned clean body and the original source URL.
+# Historical sealed records are not rewritten.
 ARTICLE_BODY_POLICY_V2 = "clean-body-v2"
-ARTICLE_BODY_TERMINAL_V2 = re.compile(
-    r"著者のコラム一覧|■関連キーワード|今、あなたにオススメ|"
-    r"\[\s*Login to comment\s*\]|\bSort by\b.{0,50}\bOldest\b|"
-    r"\b\d+\s+Comments\b.{0,50}\b(?:Login|Sort by)\b|"
-    r"About (?:the author|Seth Miller)\b|A favor to ask while you're here|"
-    r"As the Lord Leads, Pray with Us|"
-    r"\b(?:Sponsored Content|Recommended for you|Reader Comments)\b",
-    re.I,
-)
 ARTICLE_INLINE_AD_V2 = re.compile(
     r"This Rare Signal Is Flashing Again|Total Conviction.{0,100}signal is flashing|"
     r"\bContinue\s*»|\bConsider supporting the site through a donation\b|"
@@ -4497,7 +4488,7 @@ def article_record_from_candidate(
         combined = (
             body
             if record_has_material_body(original_title, body_record)
-            else compact_text(f"{description} {body}", 2400)
+            else compact_text(clean_extracted_body_v2(f"{description} {body}"), 2400)
         )
         candidate_record = {**record, "excerpt": combined}
         if (
