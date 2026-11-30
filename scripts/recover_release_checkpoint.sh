@@ -132,6 +132,12 @@ if [[ "$published" == true ]]; then
   # If its direct publish dispatch was lost, retry this exact review only once.
   supplemented="$(jq -r --arg title "$supplement" '[.[] | select(.displayTitle == $title and .conclusion == "success")] | first | .databaseId // empty' <<< "$editors")"
   if [[ "$supplemented" =~ ^[0-9]+$ ]]; then
+    # The currently published supplement is not a lost handoff. In
+    # particular, do not republish it when the continuation cap was reached.
+    if [[ "$supplemented" == "$(jq -r '.published_independent_run_id // ""' "$audit")" ]]; then
+      echo "Latest supplement is already reader-visible; no lost handoff."
+      exit 0
+    fi
     recovery_title="Publish reviewed NIGHT SIGNAL $issue_date recovery independent $supplemented"
     if jq -e --arg title "$recovery_title" 'any(.[]; .displayTitle == $title)' <<< "$publications" >/dev/null; then
       echo "This supplement already received its bounded publication recovery."
