@@ -4,9 +4,9 @@ run-name: "${{ (inputs.validation_only || startsWith(github.ref_name, 'night-sig
 on:
   push:
     branches:
-      - "main"
       - "night-signal-review-*"
       - "night-signal-preflight-*"
+      - "main"
     paths:
       - "operator-corrections/**/review_patch.json"
       - "cloud-review/**/editor_review.json"
@@ -76,6 +76,8 @@ jobs:
             [[ "$ISSUE_DATE" == "$today" || ( "$ISSUE_DATE" == "$yesterday" && "$hour" < "06" ) ]]
             [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
             patch="operator-corrections/$ISSUE_DATE/review_patch.json"
+            before="$(jq -er .before "$GITHUB_EVENT_PATH")"
+            git diff --name-only "$before" "$GITHUB_SHA" -- "$patch" | grep -Fx "$patch"
             git show "$GITHUB_SHA:$patch" > "$RUNNER_TEMP/operator-patch.json"
             python3 scripts/night_signal_operator_correction.py "state/$ISSUE_DATE/editor_review.json" "$RUNNER_TEMP/operator-patch.json" "$RUNNER_TEMP/editor_review.json" "$ISSUE_DATE"
             echo "OPERATOR_CORRECTION=true" >> "$GITHUB_ENV"
