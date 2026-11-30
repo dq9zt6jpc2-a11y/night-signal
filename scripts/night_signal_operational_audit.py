@@ -19,6 +19,7 @@ import subprocess
 import sys
 import time
 from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from typing import Any
 
@@ -304,24 +305,55 @@ def valid_owner_heartbeat(
     return value
 
 
+def verified_reader_receipt(row, issue):
+    """Require two content hashes, a matching root hash and a real zoned observation."""
+    if not isinstance(row, dict) or row.get("issue_date") != issue:
+        return False
+    files = row.get("verified_files_sha256")
+    if not isinstance(files, dict):
+        return False
+    root, dated = files.get("index.html"), files.get(f"{issue}/index.html")
+    if not all(isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v) for v in (root, dated)):
+        return False
+    if row.get("root_sha256") != root:
+        return False
+    try:
+        observed = datetime.fromisoformat(row["confirmed_at"])
+        day = datetime.strptime(issue, "%Y-%m-%d").date()
+        return observed.tzinfo is not None and observed.astimezone(ZoneInfo("Asia/Tokyo")).date() >= day
+    except (KeyError, ValueError, TypeError):
+        return False
+
+
+def complete_reader_receipt(row, issue):
+    return (verified_reader_receipt(row, issue) and row.get("edition_complete") is True
+            and type(row.get("pending_editorial_events")) is int and row["pending_editorial_events"] == 0)
+
+
+def ontime_reader_receipt(row, issue):
+    """Do not trust booleans alone: compare actual observation to the configured deadline."""
+    if not complete_reader_receipt(row, issue) or row.get("confirmed_complete_by_deadline") is not True or row.get("confirmed_by_deadline") is not True:
+        return False
+    from publication_timing import load_policy
+    policy = load_policy()
+    zone = ZoneInfo(policy.timezone)
+    day = datetime.strptime(issue, "%Y-%m-%d").date()
+    observed = datetime.fromisoformat(row["confirmed_at"])
+    return observed <= datetime.combine(day, policy.publication_deadline, zone)
+
+
 def release_status(current, feedback):
     """A later audit must never turn a missed deadline or provisional edition into success."""
-    if not isinstance(current, dict) or not current.get("root_sha256"):
+    issue = current.get("issue_date") if isinstance(current, dict) else None
+    if not isinstance(issue, str) or not verified_reader_receipt(current, issue):
         return {"edition_complete": False, "pending_editorial_events": None,
                 "confirmed_complete_by_deadline": False}
-    complete = current.get("edition_complete") is True
+    complete = complete_reader_receipt(current, issue)
     history = (feedback or {}).get("reader_verifications", [])
     if not isinstance(history, list):
         history = []
     candidates = [current, (feedback or {}).get("first_reader_verification"), *history]
-    # An old receipt without an explicit completeness flag is not evidence
-    # that the old edition was complete.
-    deadline_met = any(
-        isinstance(row, dict) and row.get("issue_date") == current.get("issue_date")
-        and row.get("edition_complete") is True
-        and row.get("confirmed_by_deadline") is True
-        for row in candidates
-    )
+    deadline_met = any(ontime_reader_receipt(row, issue) for row in candidates)
     return {"edition_complete": complete,
             "pending_editorial_events": current.get("pending_editorial_events"),
             "confirmed_complete_by_deadline": complete and deadline_met}
@@ -447,10 +479,19 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
 
 
 def self_test() -> None:
-    late = {"issue_date": "2099-01-01", "root_sha256": "abc", "edition_complete": True,
-            "pending_editorial_events": 0, "confirmed_by_deadline": False}
-    early = {**late, "confirmed_by_deadline": True}
+    late = {"issue_date": "2099-01-01", "root_sha256": "a"*64, "edition_complete": True,
+            "verified_files_sha256": {"index.html":"a"*64,"2099-01-01/index.html":"b"*64},
+            "pending_editorial_events": 0, "confirmed_by_deadline": False,
+            "confirmed_complete_by_deadline": False, "confirmed_at":"2099-01-01T19:01:00+09:00"}
+    early = {**late, "confirmed_by_deadline": True, "confirmed_complete_by_deadline": True,
+             "confirmed_at":"2099-01-01T18:59:00+09:00"}
     partial = {**early, "edition_complete": False, "pending_editorial_events": 4}
+    assert not ontime_reader_receipt({**early,"confirmed_at":late["confirmed_at"]}, "2099-01-01")
+    assert not ontime_reader_receipt({**early,"confirmed_at":"2099-01-01T18:59:00"}, "2099-01-01")
+    assert not ontime_reader_receipt({**early,"pending_editorial_events":1}, "2099-01-01")
+    assert not ontime_reader_receipt({**early,"root_sha256":"c"*64}, "2099-01-01")
+    assert not ontime_reader_receipt({**early,"verified_files_sha256":{"index.html":"a"*64}}, "2099-01-01")
+    assert not ontime_reader_receipt({**early,"confirmed_at":"2098-12-31T18:59:00+09:00"}, "2099-01-01")
     assert not release_status(late, {"first_reader_verification": partial})["confirmed_complete_by_deadline"]
     assert release_status(late, {"first_reader_verification": early})["confirmed_complete_by_deadline"]
     assert not release_status(partial, {"first_reader_verification": early})["edition_complete"]

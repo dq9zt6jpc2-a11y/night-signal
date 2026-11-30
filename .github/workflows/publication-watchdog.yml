@@ -68,6 +68,16 @@ jobs:
           path: ${{ runner.temp }}/originating-issue
         continue-on-error: true
 
+      - name: Retrieve the originating reviewed-publication date
+        if: ${{ github.event.workflow_run.name == 'Publish reviewed NIGHT SIGNAL' }}
+        uses: actions/download-artifact@v5
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+          name: reviewed-issue-date
+          path: ${{ runner.temp }}/originating-review
+        continue-on-error: true
+
       - name: Resolve issue date
         env:
           REQUESTED_ISSUE_DATE: ${{ inputs.issue_date || '' }}
@@ -82,23 +92,7 @@ jobs:
             fi
           fi
           if [[ "$GITHUB_EVENT_NAME" == "workflow_run" ]]; then
-            REVIEW_BRANCH="$(jq -r '.workflow_run.head_branch // ""' "$GITHUB_EVENT_PATH")"
-            RUN_TITLE="$(jq -r '.workflow_run.display_title // ""' "$GITHUB_EVENT_PATH")"
-            if [[ "$RUN_TITLE" =~ ^(Publish\ reviewed\ NIGHT\ SIGNAL|Publish\ NIGHT\ SIGNAL|Independent\ editor\ (watchdog\ probe|supplement|quality\ repair|trial))[[:space:]]+(20[0-9]{2}-[0-9]{2}-[0-9]{2}) ]]; then
-              ISSUE_DATE="${BASH_REMATCH[3]}"
-            fi
-            if [[ "$REVIEW_BRANCH" =~ ^night-signal-review-(20[0-9]{2}-[0-9]{2}-[0-9]{2})$ ]]; then
-              ISSUE_DATE="${BASH_REMATCH[1]}"
-            fi
-          fi
-          ORIGIN_DATE="$RUNNER_TEMP/originating-issue/collection-issue-date"
-          if [[ "${{ github.event.workflow_run.name }}" == "NIGHT SIGNAL Evidence Collection" && ! -f "$ORIGIN_DATE" ]]; then
-            echo "Collector issue date unavailable. A scheduled audit will reconcile the issue." >&2
-            exit 1
-          fi
-          if [[ -f "$ORIGIN_DATE" ]]; then
-            ISSUE_DATE="$(<"$ORIGIN_DATE")"
-            [[ "$ISSUE_DATE" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || exit 1
+            ISSUE_DATE="$(python3 scripts/publication_origin.py "$GITHUB_EVENT_PATH" "$RUNNER_TEMP")"
           fi
           echo "ISSUE_DATE=$ISSUE_DATE" >> "$GITHUB_ENV"
 
