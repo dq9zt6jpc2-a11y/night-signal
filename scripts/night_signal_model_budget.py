@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Conservative, thread-safe Workers AI accounting. Provider Free plan is the hard billing boundary."""
 import json
-import math
 import os
 import subprocess
 import sys
@@ -127,6 +126,9 @@ def prior_usage(repo, run_id, day, attempt, call=subprocess.check_output):
         identifier = str(run["databaseId"])
         if identifier == str(run_id) or str(run["updatedAt"])[:10] < day:
             continue
+        # Workflow concurrency prevents a queued/pending successor from spending.
+        if run["status"] in {"queued", "pending", "requested", "waiting"}:
+            continue
         if run["status"] != "completed":
             raise ResourceDeferred("another editor run is not complete")
         details = json.loads(gh(["run","view",identifier,"--repo",repo,"--json","jobs"]))
@@ -153,5 +155,8 @@ def prior_usage(repo, run_id, day, attempt, call=subprocess.check_output):
 
 if __name__ == "__main__":
     # Used by GitHub Actions, before the generator creates its trial directory.
-    result=prior_usage(os.environ["GITHUB_REPOSITORY"],os.environ["GITHUB_RUN_ID"],utc_day(),os.environ.get("GITHUB_RUN_ATTEMPT","1"))
-    print(json.dumps({"utc_day":utc_day(),"prior_micro_neurons":result}))
+    day=utc_day()
+    result=prior_usage(os.environ["GITHUB_REPOSITORY"],os.environ["GITHUB_RUN_ID"],day,os.environ.get("GITHUB_RUN_ATTEMPT","1"))
+    if utc_day()!=day:
+        raise ResourceDeferred("UTC day changed during accounting; retry after reset")
+    print(json.dumps({"utc_day":day,"prior_micro_neurons":result}))
