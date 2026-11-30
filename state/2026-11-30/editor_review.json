@@ -727,41 +727,8 @@
           },
           {
             "event_id": "g003",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "SpaceX、史上最大規模のIPOを実施し、約20%の株式を個人投資家に割り当て",
-                "summary_points": [
-                  {
-                    "text": "2020年初頭、パンデミックの自粛期間中に退屈し、刺激金で潤った新規個人投資家の殺到により、株式取引の取引量が急増した。SpaceXの記録的なIPOでは、2026年6月11日に実施され、NasdaqでSPCXのティッカーの下、1株あたり135ドルで5億5,560万株のA株が販売された。",
-                    "source_fact_ids": [
-                      "e002:f01",
-                      "e004:f06",
-                      "e004:f07"
-                    ],
-                    "evidence_ids": [
-                      "e002",
-                      "e004"
-                    ]
-                  },
-                  {
-                    "text": "SpaceXはIPOの約20%から25%の株式を個人投資家向けに確保した。",
-                    "source_fact_ids": [
-                      "e002:f04",
-                      "e004:f02"
-                    ],
-                    "evidence_ids": [
-                      "e002",
-                      "e004"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "decision_or_policy",
-                "priority_class": "top",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "no_material_update",
+            "items": []
           },
           {
             "event_id": "g005",
@@ -1005,47 +972,8 @@
         "events": [
           {
             "event_id": "g012",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "FALCON署名方式の量子耐性が完全に証明され、NIST標準化への道が開かれる",
-                "summary_points": [
-                  {
-                    "text": "FALCON署名方式は、NISTが2022年に量子耐性暗号標準として選定した3つの方式の1つである。",
-                    "source_fact_ids": [
-                      "e001:f05"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "米メリーランド大学の研究チームは、量子コンピュータ攻撃に対する完全なセキュリティ証明を提供し、FALCONの量子ランダムオラクルモデル（QROM）における耐性を確認した。",
-                    "source_fact_ids": [
-                      "e001:f08",
-                      "e001:f13"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "この証明は、FALCONの安全性をRISIS問題とNTRU学習問題という2つの数学的問題に結びつけるものであり、古典および量子攻撃に対する耐性を示している。",
-                    "source_fact_ids": [
-                      "e001:f09",
-                      "e001:f14"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "technical_or_product_shift",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "wrong_entity_or_category",
+            "items": []
           },
           {
             "event_id": "g008",
@@ -1237,9 +1165,8 @@
           },
           {
             "event_id": "g007",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"SpaceX、NVIDIAプロセッサーを排他的に使用するとの公約を維持\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "decision": "no_material_update",
+            "items": []
           }
         ]
       }
@@ -1539,9 +1466,8 @@
           },
           {
             "event_id": "g002",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"2027年4月から2年間、飲食料品の消費税率を8％から1％に引き下げる法案が国会で審議中\", \"reasons\": [\"summary_repetition\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "decision": "duplicate_previous_event",
+            "items": []
           }
         ]
       }
@@ -2001,15 +1927,13 @@
           },
           {
             "event_id": "g008",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"ASML、11月16日から20日に自社株買い445,000株を実行\", \"reasons\": [\"macro_subject_relevance\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "decision": "no_material_update",
+            "items": []
           },
           {
             "event_id": "g004",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"米国の関税検討が新興市場向け製造業の再配置を後押し\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "decision": "no_material_update",
+            "items": []
           }
         ]
       }
@@ -2274,9 +2198,8 @@
           },
           {
             "event_id": "g006",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g006\": [\"e004:f01\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+            "decision": "wrong_entity_or_category",
+            "items": []
           }
         ]
       }
@@ -2292,12 +2215,77 @@
           },
           {
             "event_id": "g007",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"北米太平洋岸で鳥インフルエンザの再発により鶏の屋外飼育が禁止\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "decision": "wrong_entity_or_category",
+            "items": []
           }
         ]
       }
     }
-  ]
+  ],
+  "operator_correction": {
+    "contract": "night-signal-operator-correction-v1",
+    "issue_date": "2026-11-30",
+    "base_review_blob": "0ba2a1041e3d773a15fa5b11b5b4d71852f4550f",
+    "provenance": "interactive-editorial-audit",
+    "changes": [
+      {
+        "request_id": "spacex-01-97ac2472046904e3",
+        "event_id": "g003",
+        "previous_decision": "publish",
+        "previous_title": "SpaceX、史上最大規模のIPOを実施し、約20%の株式を個人投資家に割り当て",
+        "decision": "no_material_update",
+        "reason": "Fortune e002:f04 is a retrospective; e004:f06 dates the offering to June 11, 2026. No new SpaceX allocation or IPO action is reported in the issue window."
+      },
+      {
+        "request_id": "spacex-02-12700e5f5cd42106",
+        "event_id": "g012",
+        "previous_decision": "publish",
+        "previous_title": "FALCON署名方式の量子耐性が完全に証明され、NIST標準化への道が開かれる",
+        "decision": "wrong_entity_or_category",
+        "reason": "The source concerns the FALCON cryptographic signature algorithm, not SpaceX launch vehicles."
+      },
+      {
+        "request_id": "spacex-02-12700e5f5cd42106",
+        "event_id": "g007",
+        "previous_decision": "pending_validation",
+        "decision": "no_material_update",
+        "reason": "e002:f12 explicitly describes the prior Nvidia pledge; the source's current event concerns Nvidia leadership, with no new SpaceX action. e002:f03–04 are advertising."
+      },
+      {
+        "request_id": "japan_economy-01-9800166aca292e1a",
+        "event_id": "g002",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "The November 29 issue already reports the same tax proposal and wage/CPI figures. Both source bodies lack the household calculation in their headlines; no supported new policy decision."
+      },
+      {
+        "request_id": "asia-01-d810430be16f29c7",
+        "event_id": "g008",
+        "previous_decision": "pending_validation",
+        "decision": "no_material_update",
+        "reason": "e004:f05 dates the ASML buyback disclosure to November 23; e004:f08–09 discuss November 25 and Thursday policy opposition, covered by the current issue's MATCH Act articles. No distinct current-window Asian policy event is supported."
+      },
+      {
+        "request_id": "asia-01-d810430be16f29c7",
+        "event_id": "g004",
+        "previous_decision": "pending_validation",
+        "decision": "no_material_update",
+        "reason": "Only e010:f01, a truncated general tariff/stock teaser, is present; it identifies no concrete dated new policy or manufacturing action."
+      },
+      {
+        "request_id": "north_america-01-0c88db78a0f36443",
+        "event_id": "g006",
+        "previous_decision": "pending_validation",
+        "decision": "wrong_entity_or_category",
+        "reason": "Fed up is an idiom; the title concerns Japanese highway rubbish bins, not the US Federal Reserve. The body is page shell/comments."
+      },
+      {
+        "request_id": "north_america-02-43cee4e429e207cf",
+        "event_id": "g007",
+        "previous_decision": "pending_validation",
+        "decision": "wrong_entity_or_category",
+        "reason": "Personal backyard chicken/gardening video; no supported macroeconomic development."
+      }
+    ]
+  }
 }

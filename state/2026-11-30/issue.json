@@ -808,64 +808,6 @@
       }
     },
     {
-      "watch_topic_id": "business_contracts",
-      "title": "SpaceX、史上最大規模のIPOを実施し、約20%の株式を個人投資家に割り当て",
-      "summary": "2020年初頭、パンデミックの自粛期間中に退屈し、刺激金で潤った新規個人投資家の殺到により、株式取引の取引量が急増した。 SpaceXの記録的なIPOでは、2026年6月11日に実施され、NasdaqでSPCXのティッカーの下、1株あたり135ドルで5億5,560万株のA株が販売された。 SpaceXはIPOの約20%から25%の株式を個人投資家向けに確保した。",
-      "section_id": "spacex",
-      "category": "SpaceX",
-      "source_published_date": "2026-11-30",
-      "topic_value_class": "decision_or_policy",
-      "priority_class": "top",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-e9dd38e2616d-2026-11-30.html",
-        "sources": [
-          {
-            "label": "fortune.com",
-            "url": "https://fortune.com/2026/11/29/rise-of-retail-investors-ipo-market-spacex-robinhood-wall-street-investment-banks/"
-          },
-          {
-            "label": "cryptobriefing.com",
-            "url": "https://cryptobriefing.com/spacex-ipo-retail-investor-allocation/"
-          }
-        ],
-        "summary": "2020年初頭、パンデミックの自粛期間中に退屈し、刺激金で潤った新規個人投資家の殺到により、株式取引の取引量が急増した。 SpaceXの記録的なIPOでは、2026年6月11日に実施され、NasdaqでSPCXのティッカーの下、1株あたり135ドルで5億5,560万株のA株が販売された。 SpaceXはIPOの約20%から25%の株式を個人投資家向けに確保した。",
-        "summary_basis": {
-          "confirmed_facts": [
-            "2020年初頭、パンデミックの自粛期間中に退屈し、刺激金で潤った新規個人投資家の殺到により、株式取引の取引量が急増した。",
-            "SpaceXの記録的なIPOでは、2026年6月11日に実施され、NasdaqでSPCXのティッカーの下、1株あたり135ドルで5億5,560万株のA株が販売された。",
-            "SpaceXはIPOの約20%から25%の株式を個人投資家向けに確保した。"
-          ],
-          "fact_sources": [
-            {
-              "fact": "2020年初頭、パンデミックの自粛期間中に退屈し、刺激金で潤った新規個人投資家の殺到により、株式取引の取引量が急増した。",
-              "source_urls": [
-                "https://fortune.com/2026/11/29/rise-of-retail-investors-ipo-market-spacex-robinhood-wall-street-investment-banks/",
-                "https://cryptobriefing.com/spacex-ipo-retail-investor-allocation/"
-              ]
-            },
-            {
-              "fact": "SpaceXの記録的なIPOでは、2026年6月11日に実施され、NasdaqでSPCXのティッカーの下、1株あたり135ドルで5億5,560万株のA株が販売された。",
-              "source_urls": [
-                "https://fortune.com/2026/11/29/rise-of-retail-investors-ipo-market-spacex-robinhood-wall-street-investment-banks/",
-                "https://cryptobriefing.com/spacex-ipo-retail-investor-allocation/"
-              ]
-            },
-            {
-              "fact": "SpaceXはIPOの約20%から25%の株式を個人投資家向けに確保した。",
-              "source_urls": [
-                "https://fortune.com/2026/11/29/rise-of-retail-investors-ipo-market-spacex-robinhood-wall-street-investment-banks/",
-                "https://cryptobriefing.com/spacex-ipo-retail-investor-allocation/"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-11-30"
-          ]
-        }
-      }
-    },
-    {
       "watch_topic_id": "dragon_iss",
       "title": "SpaceX、Falcon 9でCygnus NG-25を打ち上げ、ブースターB1096をLZ-40に着陸",
       "summary": "SpaceXは2026年11月29日午前10時47分（EST）にカナバナル宇宙軍基地のSLC-40からFalcon 9ロケットを打ち上げ、北ロッキー・グレムマンのCygnus NG-25貨物船をISSへ向けて打ち上げた。 打ち上げられたブースターB1096は9回目の飛行であり、約8分後にRTLS（ローンチ・アンド・リターン・トゥ・ランチ・サイト）方式でLZ-40に着陸した。 Cygnus NG-25は拡張型のCygnus XL圧力貨物モジュールを搭載し、約5,000 kgの貨物を運搬する。 SpaceXはX上でCygnus XLの分離に成功したことを確認した。 ISSへのドッキングは2026年12月1日午前2時35分（EST）に予定されている。 出典：@planet4589 — 2026年11月29日 主要な数値 詳細 値 発射時刻 10:47 a.m.",
@@ -1119,57 +1061,6 @@
               "fact": "貨物船は「S.S. Lovell」と命名され、宇宙ステーションのUnityモジュールの地球側ポートに接続され、2027年5月までドッキングする予定である。",
               "source_urls": [
                 "https://news.ssbcrack.com/spacex-falcon-9-launches-cygnus-xl-cargo-mission-to-iss/"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-11-30"
-          ]
-        }
-      }
-    },
-    {
-      "watch_topic_id": "dragon_iss",
-      "title": "FALCON署名方式の量子耐性が完全に証明され、NIST標準化への道が開かれる",
-      "summary": "FALCON署名方式は、NISTが2022年に量子耐性暗号標準として選定した3つの方式の1つである。 米メリーランド大学の研究チームは、量子コンピュータ攻撃に対する完全なセキュリティ証明を提供し、FALCONの量子ランダムオラクルモデル（QROM）における耐性を確認した。 この証明は、FALCONの安全性をRISIS問題とNTRU学習問題という2つの数学的問題に結びつけるものであり、古典および量子攻撃に対する耐性を示している。",
-      "section_id": "spacex",
-      "category": "SpaceX",
-      "source_published_date": "2026-11-30",
-      "topic_value_class": "technical_or_product_shift",
-      "priority_class": "standard",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-5d0c9dcb097b-2026-11-30.html",
-        "sources": [
-          {
-            "label": "quantumzeitgeist.com",
-            "url": "https://quantumzeitgeist.com/falcon-signature-scheme-proven-quantum-computer-resistance/"
-          }
-        ],
-        "summary": "FALCON署名方式は、NISTが2022年に量子耐性暗号標準として選定した3つの方式の1つである。 米メリーランド大学の研究チームは、量子コンピュータ攻撃に対する完全なセキュリティ証明を提供し、FALCONの量子ランダムオラクルモデル（QROM）における耐性を確認した。 この証明は、FALCONの安全性をRISIS問題とNTRU学習問題という2つの数学的問題に結びつけるものであり、古典および量子攻撃に対する耐性を示している。",
-        "summary_basis": {
-          "confirmed_facts": [
-            "FALCON署名方式は、NISTが2022年に量子耐性暗号標準として選定した3つの方式の1つである。",
-            "米メリーランド大学の研究チームは、量子コンピュータ攻撃に対する完全なセキュリティ証明を提供し、FALCONの量子ランダムオラクルモデル（QROM）における耐性を確認した。",
-            "この証明は、FALCONの安全性をRISIS問題とNTRU学習問題という2つの数学的問題に結びつけるものであり、古典および量子攻撃に対する耐性を示している。"
-          ],
-          "fact_sources": [
-            {
-              "fact": "FALCON署名方式は、NISTが2022年に量子耐性暗号標準として選定した3つの方式の1つである。",
-              "source_urls": [
-                "https://quantumzeitgeist.com/falcon-signature-scheme-proven-quantum-computer-resistance/"
-              ]
-            },
-            {
-              "fact": "米メリーランド大学の研究チームは、量子コンピュータ攻撃に対する完全なセキュリティ証明を提供し、FALCONの量子ランダムオラクルモデル（QROM）における耐性を確認した。",
-              "source_urls": [
-                "https://quantumzeitgeist.com/falcon-signature-scheme-proven-quantum-computer-resistance/"
-              ]
-            },
-            {
-              "fact": "この証明は、FALCONの安全性をRISIS問題とNTRU学習問題という2つの数学的問題に結びつけるものであり、古典および量子攻撃に対する耐性を示している。",
-              "source_urls": [
-                "https://quantumzeitgeist.com/falcon-signature-scheme-proven-quantum-computer-resistance/"
               ]
             }
           ],
@@ -2557,44 +2448,5 @@
     "collection_mode": "web_evidence_plus_review",
     "evidence_sha256": "7017e16db7027e61a780b28bb1f7ce74b4f274857757b33c7aaa18408126172d",
     "editor_contract_sha256": "d6c3ebf3edf97dd3dff4a22b78881bb748af6ce2d29e7417f703b37f53bce819"
-  },
-  "pending_editorial_events": [
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-02-12700e5f5cd42106",
-      "event_id": "g007",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"SpaceX、NVIDIAプロセッサーを排他的に使用するとの公約を維持\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "日本経済",
-      "request_id": "japan_economy-01-9800166aca292e1a",
-      "event_id": "g002",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"2027年4月から2年間、飲食料品の消費税率を8％から1％に引き下げる法案が国会で審議中\", \"reasons\": [\"summary_repetition\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "アジア経済",
-      "request_id": "asia-01-d810430be16f29c7",
-      "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"ASML、11月16日から20日に自社株買い445,000株を実行\", \"reasons\": [\"macro_subject_relevance\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "アジア経済",
-      "request_id": "asia-01-d810430be16f29c7",
-      "event_id": "g004",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"米国の関税検討が新興市場向け製造業の再配置を後押し\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "北米経済",
-      "request_id": "north_america-01-0c88db78a0f36443",
-      "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g006\": [\"e004:f01\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "北米経済",
-      "request_id": "north_america-02-43cee4e429e207cf",
-      "event_id": "g007",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"北米太平洋岸で鳥インフルエンザの再発により鶏の屋外飼育が禁止\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    }
-  ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 SpaceX 1件、日本経済 1件、アジア経済 2件、北米経済 2件。"
+  }
 }
