@@ -16,7 +16,7 @@ TREE = "a" * 40
 class RecoveryTest(unittest.TestCase):
     def run_case(self, *, published=False, complete=False, issue=TODAY,
                  committed=False, now="1800", releases=(), pages=(), editors=(),
-                 free=True, api_failure=False, failure="", source_id="", today=TODAY):
+                 free=True, api_failure=False, failure="", source_id="", today=TODAY, published_source=""):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
             binpath = path / "bin"
@@ -50,7 +50,7 @@ else: sys.exit(2)
             audit = path / "audit.json"
             out = path / "out.txt"
             log = path / "dispatch.jsonl"
-            audit.write_text(json.dumps({"issue_date": issue, "published": published, "edition_complete": complete, "headline_repair_run_id": failure, "headline_repair_editor_id": source_id}))
+            audit.write_text(json.dumps({"issue_date": issue, "published": published, "edition_complete": complete, "headline_repair_run_id": failure, "headline_repair_editor_id": source_id, "published_independent_run_id": published_source}))
             env = dict(os.environ, PATH=str(binpath)+os.pathsep+os.environ["PATH"],
                        MOCK_DATE=today, MOCK_YESTERDAY=TODAY if today == "2026-12-01" else "2026-11-29", MOCK_TIME=now, MOCK_TREE=TREE,
                        MOCK_DISPATCH=str(log), MOCK_API_FAILURE=str(api_failure).lower(),
@@ -156,6 +156,16 @@ else: sys.exit(2)
                                        failure="999", source_id="123"), ([], True))
         self.assertEqual(self.run_case(now="2321", editors=[{**repaired, "conclusion": "failure"}],
                                        failure="999", source_id="123"), ([], True))
+
+    def test_overnight_incomplete_edition_resumes_published_artifact(self):
+        repaired = {"displayTitle": "Independent editor quality repair " + TODAY,
+                    "databaseId": 456, "status": "completed", "conclusion": "success"}
+        calls, handled = self.run_case(published=True, committed=True, today="2026-12-01",
+                                       now="0037", editors=[repaired], published_source="456")
+        self.assertTrue(handled)
+        self.assertEqual(len(calls), 1)
+        self.assertIn("resume_run_id=456", calls[0])
+        self.assertIn("supplement=true", calls[0])
 
     def test_free_only_and_api_failure(self):
         self.assertEqual(self.run_case(editors=[self.probe()], free=False)[0], [])
