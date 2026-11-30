@@ -249,7 +249,7 @@ def main() -> int:
     if operations.get("reliability_report_retention_days") != 30:
         fail("operational reliability history must be retained for 30 days")
     watchdog_heartbeats = operations.get("publication_watchdog_heartbeats_jst")
-    if watchdog_heartbeats != ["13:30", "15:37", "16:17", "17:07", "18:07", "19:15", "20:07"]:
+    if watchdog_heartbeats != ["00:37", "02:37", "13:30", "15:37", "16:17", "17:07", "18:07", "19:15", "20:07"]:
         fail("publication watchdog policy drifted from the bounded recovery window")
     expected_watchdog_minutes = sorted(
         timing.minutes(timing.parse_clock(value)) for value in watchdog_heartbeats
