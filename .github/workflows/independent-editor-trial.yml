@@ -207,4 +207,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           ISSUE_DATE: ${{ inputs.issue_date }}
-        run: gh workflow run cloud-review-publish.yml --ref main -f "issue_date=$ISSUE_DATE" -f "independent_run_id=$GITHUB_RUN_ID"
+        run: |
+          args=()
+          if [[ "${{ inputs.quality_repair }}" == "true" ]]; then args+=(-f recovery_attempt=1); fi
+          gh workflow run cloud-review-publish.yml --ref main -f "issue_date=$ISSUE_DATE" -f "independent_run_id=$GITHUB_RUN_ID" "${args[@]}"
