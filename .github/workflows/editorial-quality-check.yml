@@ -55,3 +55,22 @@ jobs:
           PY
           python3 scripts/quality_gate.py --self-test
           python3 scripts/night_signal_state.py --self-test
+      - name: Verify source-constrained point repair and exact numeric grounding
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          import night_signal_independent_editor as e
+          import night_signal_core as c
+          event={"id":"g013","evidence":[{"id":"e001","title":"FCC approval","body":"[e001:f01] The commission authorized one million modules. [e001:f02] The decision covers SpaceX."}]}
+          points=[{"text":"1億個を承認","source_fact_ids":["e001:f01"],"evidence_ids":["e001"]},{"text":"対象はSpaceX。","source_fact_ids":["e001:f02"],"evidence_ids":["e001"]}]
+          response={"events":[{"items":[{"summary_points":points}]}]}
+          bad=[{"reasons":["unsupported_summary_point"],"unsupported_facts":["1億個を承認"]}]
+          def infer(prompt,payload):
+              assert "one million" in payload and "covers SpaceX" not in payload
+              return {"repairs":[{"index":0,"text":"100万個を承認"}]}
+          assert e.repair_rejected_points(event,response,bad,infer,lambda:True)
+          assert points[0]["text"]=="100万個を承認"
+          assert points[1]["text"]=="対象はSpaceX。"
+          assert points[0]["source_fact_ids"]==["e001:f01"]
+          assert not c.summary_claims_supported_by_source_facts("1億個を承認", [{"text":"The commission authorized 1 million modules."}])
+          assert c.summary_claims_supported_by_source_facts("100万個を承認", [{"text":"The commission authorized 1 million modules."}])
+          PY
