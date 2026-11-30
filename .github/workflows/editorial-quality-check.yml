@@ -151,3 +151,21 @@ jobs:
           assert calls==[["e001:f01","e001:f02"],["e001:f02"]], calls
           assert [p["source_fact_ids"] for p in result]==[["e001:f01"],["e001:f02"]]
           PY
+      - name: Reassess semantic validation failures without weakening publication gates
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          import night_signal_independent_editor as e
+          calls=[]
+          def draft(extra):
+              calls.append(extra)
+              if len(calls)==1:
+                  raise e.RecoverableReviewError("macro_subject_relevance")
+              return {"decision":"wrong_entity_or_category","items":[]}
+          result=e.bounded_editor_attempt(draft,lambda:True)
+          assert result["decision"]=="wrong_entity_or_category"
+          assert "reassess" in calls[1].lower()
+          assert "duplicate_previous_event" in calls[1]
+          assert "wrong_entity_or_category" in calls[1]
+          assert "Do not exclude a supported material new event" in calls[1]
+          assert "If publishing" in calls[1]
+          PY
