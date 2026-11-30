@@ -1,0 +1,66 @@
+{
+  "contract": "night-signal-operator-correction-v1",
+  "issue_date": "2026-11-30",
+  "base_review_blob": "0ba2a1041e3d773a15fa5b11b5b4d71852f4550f",
+  "provenance": "interactive-editorial-audit",
+  "changes": [
+    {
+      "request_id": "spacex-01-97ac2472046904e3",
+      "event_id": "g003",
+      "previous_decision": "publish",
+      "previous_title": "SpaceX、史上最大規模のIPOを実施し、約20%の株式を個人投資家に割り当て",
+      "decision": "no_material_update",
+      "reason": "Fortune e002:f04 is a retrospective; e004:f06 dates the offering to June 11, 2026. No new SpaceX allocation or IPO action is reported in the issue window."
+    },
+    {
+      "request_id": "spacex-02-12700e5f5cd42106",
+      "event_id": "g012",
+      "previous_decision": "publish",
+      "previous_title": "FALCON署名方式の量子耐性が完全に証明され、NIST標準化への道が開かれる",
+      "decision": "wrong_entity_or_category",
+      "reason": "The source concerns the FALCON cryptographic signature algorithm, not SpaceX launch vehicles."
+    },
+    {
+      "request_id": "spacex-02-12700e5f5cd42106",
+      "event_id": "g007",
+      "previous_decision": "pending_validation",
+      "decision": "no_material_update",
+      "reason": "e002:f12 explicitly describes the prior Nvidia pledge; the source's current event concerns Nvidia leadership, with no new SpaceX action. e002:f03–04 are advertising."
+    },
+    {
+      "request_id": "japan_economy-01-9800166aca292e1a",
+      "event_id": "g002",
+      "previous_decision": "pending_validation",
+      "decision": "duplicate_previous_event",
+      "reason": "The November 29 issue already reports the same tax proposal and wage/CPI figures. Both source bodies lack the household calculation in their headlines; no supported new policy decision."
+    },
+    {
+      "request_id": "asia-01-d810430be16f29c7",
+      "event_id": "g008",
+      "previous_decision": "pending_validation",
+      "decision": "no_material_update",
+      "reason": "e004:f05 dates the ASML buyback disclosure to November 23; e004:f08–09 discuss November 25 and Thursday policy opposition, covered by the current issue's MATCH Act articles. No distinct current-window Asian policy event is supported."
+    },
+    {
+      "request_id": "asia-01-d810430be16f29c7",
+      "event_id": "g004",
+      "previous_decision": "pending_validation",
+      "decision": "no_material_update",
+      "reason": "Only e010:f01, a truncated general tariff/stock teaser, is present; it identifies no concrete dated new policy or manufacturing action."
+    },
+    {
+      "request_id": "north_america-01-0c88db78a0f36443",
+      "event_id": "g006",
+      "previous_decision": "pending_validation",
+      "decision": "wrong_entity_or_category",
+      "reason": "Fed up is an idiom; the title concerns Japanese highway rubbish bins, not the US Federal Reserve. The body is page shell/comments."
+    },
+    {
+      "request_id": "north_america-02-43cee4e429e207cf",
+      "event_id": "g007",
+      "previous_decision": "pending_validation",
+      "decision": "wrong_entity_or_category",
+      "reason": "Personal backyard chicken/gardening video; no supported macroeconomic development."
+    }
+  ]
+}
