@@ -134,6 +134,10 @@ def reusable_artifact_id(
     return int(max(candidates, key=lambda item: str(item.get("created_at", "")))["id"])
 
 
+def should_proceed(duplicate_of, allow_serial_recheck):
+    return duplicate_of is None or allow_serial_recheck
+
+
 def write_outputs(
     path: Path | None,
     *,
@@ -172,6 +176,9 @@ def self_test() -> None:
             "updated_at": "2026-07-14T08:30:00Z",
         },
     ]
+    assert should_proceed(100, True), "serialized recovery must recheck after a failed or empty predecessor"
+    assert not should_proceed(100, False), "legacy duplicate behavior changed"
+    assert should_proceed(None, False)
     if duplicate_owner_run(101, runs) != 100:
         raise SystemExit("queued duplicate owner run was not detected")
     if duplicate_owner_run(100, runs) is not None:
@@ -222,6 +229,7 @@ def main() -> int:
         default=Path(os.environ["GITHUB_OUTPUT"]) if os.getenv("GITHUB_OUTPUT") else None,
     )
     parser.add_argument("--artifact-name", default="")
+    parser.add_argument("--allow-serial-recheck", action="store_true", help="Serialized owner must inspect the actual publication/Evidence checkpoint even after a predecessor overlap")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.self_test:
@@ -244,13 +252,13 @@ def main() -> int:
     )
     write_outputs(
         args.github_output,
-        proceed=duplicate_of is None,
+        proceed=should_proceed(duplicate_of, args.allow_serial_recheck),
         duplicate_of=duplicate_of,
         artifact_ready=artifact_id is not None,
         artifact_id=artifact_id,
     )
     if duplicate_of:
-        print(f"Queued duplicate of owner run {duplicate_of}; model work will be skipped.")
+        print(f"Overlapping owner run {duplicate_of}; " + ("serialized checkpoint recheck enabled." if args.allow_serial_recheck else "model work will be skipped."))
     if artifact_id:
         print(f"Evidence artifact candidate {artifact_id} found; content validation follows.")
     return 0

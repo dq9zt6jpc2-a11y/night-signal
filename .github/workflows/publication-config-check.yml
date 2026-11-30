@@ -8,6 +8,7 @@ on:
       - 'config/night_signal_operations.json'
       - 'scripts/publication_*.py'
       - 'scripts/night_signal_operational_audit.py'
+      - 'scripts/night_signal_run_guard.py'
       - 'scripts/night_signal_archive_gaps.py'
       - 'scripts/recover_release_checkpoint.sh'
       - 'scripts/test_release_checkpoint_recovery.py'
@@ -21,6 +22,7 @@ on:
       - 'config/night_signal_operations.json'
       - 'scripts/publication_*.py'
       - 'scripts/night_signal_operational_audit.py'
+      - 'scripts/night_signal_run_guard.py'
       - 'scripts/night_signal_archive_gaps.py'
       - 'scripts/recover_release_checkpoint.sh'
       - 'scripts/test_release_checkpoint_recovery.py'
@@ -40,6 +42,8 @@ jobs:
           bash -n scripts/recover_release_checkpoint.sh
           python3 scripts/night_signal_operational_audit.py --self-test
           python3 scripts/publication_origin.py --self-test
+          python3 scripts/publication_collection_trigger.py --self-test
+          python3 scripts/night_signal_run_guard.py --self-test
       - name: Test bounded checkpoint recovery without real dispatches
         run: python3 scripts/test_release_checkpoint_recovery.py
       - name: Observe currently deployed reader pages (advisory, no publication)
