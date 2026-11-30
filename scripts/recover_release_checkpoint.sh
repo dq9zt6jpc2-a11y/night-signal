@@ -66,6 +66,26 @@ if [[ "$published" != true && "$failure" =~ ^[0-9]+$ &&
     exit 0
   fi
 fi
+# An incomplete reader-visible edition still requires bounded completion.
+# Resume only the exact published independent artifact; never recollect.
+if [[ "$published" == true && "$complete" != true &&
+      "${FREE_AI_VERIFIED:-}" == true && "${AUTO_PUBLISH_ENABLED:-}" == true &&
+      -f "state/$issue_date/issue.json" ]]; then
+  editors="$(list_runs independent-editor-trial.yml)"
+  if jq -e 'length >= 100 or any(.[]; .status != "completed")' <<< "$editors" >/dev/null; then
+    mark_handled
+    exit 0
+  fi
+  title="Independent editor supplement $issue_date"
+  previous="$(jq -r --arg title "$title" '[.[] | select(.displayTitle == $title)] | length' <<< "$editors")"
+  source="$(jq -r '.published_independent_run_id // ""' "$audit")"
+  if [[ "$previous" == 0 && "$source" =~ ^[0-9]+$ ]] &&
+     jq -e --arg id "$source" 'any(.[]; (.databaseId|tostring) == $id and .conclusion == "success")' <<< "$editors" >/dev/null; then
+    mark_handled
+    gh workflow run independent-editor-trial.yml --ref main -f "issue_date=$issue_date" -f "resume_run_id=$source" -f supplement=true
+    exit 0
+  fi
+fi
 # Other recovery routes keep their existing same-day budgets.
 [[ "$same_day" == true ]] || exit 0
 # A committed site must be redeployed, not collected or reviewed again.

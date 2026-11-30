@@ -81,6 +81,59 @@ def expand_compact_review(raw, event):
     return {"events": [{"event_id": event["id"], "decision": raw.get("decision"), "items": items}]}
 
 
+def repair_point_payload(event, refs):
+    """Build a closed, ordered source-fact subset; never infer from other articles."""
+    facts = {}
+    for row in event["evidence"]:
+        for ref, sentence in re.findall(r"\[(e\d+:f\d+)\]\s*(.*?)(?=\[e\d+:f\d+\]|$)", row.get("body", ""), re.S):
+            if ref.partition(":")[0] == row["id"]:
+                facts[ref] = {"id": ref, "title": row["title"], "fact": sentence.strip()}
+    if not refs or any(ref not in facts for ref in refs):
+        raise RecoverableReviewError("repair source IDs unavailable")
+    return [facts[ref] for ref in refs]
+
+
+def repair_rejected_points(event, response, rejected, infer, reserve):
+    """Replace only unsupported points, preserve valid points and exact citations."""
+    items = response["events"][0]["items"]
+    if len(items) != 1 or len(rejected) != 1:
+        return False
+    problems = rejected[0]
+    if "unsupported_summary_point" not in problems.get("reasons", []):
+        return False
+    unsupported = set(problems.get("unsupported_facts", []))
+    points = items[0]["summary_points"]
+    indexes = [i for i, point in enumerate(points) if point["text"] in unsupported]
+    if not indexes or len(indexes) > 4:
+        return False
+    payload = []
+    for index in indexes:
+        point = points[index]
+        payload.append({"index": index, "facts": repair_point_payload(event, point["source_fact_ids"])})
+    if not reserve():
+        return False
+    result = infer(
+        'Return {"repairs":[{"index":0,"text":"..."}]} for every supplied index, exactly once. '
+        'Translate only the cited facts into concise Japanese; do not infer, add context or change figures. '
+        'Keep exact English proper names, dates, times and numeric units if translation is ambiguous. '
+        'Do not add dates or counts from the headline. Do not combine unrelated claims.',
+        json.dumps(payload, ensure_ascii=False),
+    )
+    repairs = result.get("repairs") if isinstance(result, dict) else None
+    if not isinstance(repairs, list) or len(repairs) != len(indexes):
+        return False
+    replacements = {}
+    for repair in repairs:
+        if (not isinstance(repair, dict) or type(repair.get("index")) is not int
+                or repair["index"] not in indexes or repair["index"] in replacements
+                or not isinstance(repair.get("text"), str) or not repair["text"].strip()):
+            return False
+        replacements[repair["index"]] = repair["text"]
+    for index, value in replacements.items():
+        points[index]["text"] = value
+    return True
+
+
 def repair_missing_facts(event, missing, infer, reserve):
     """Translate just the omitted evidence, keeping source IDs assigned by the validator."""
     facts = {}
@@ -90,9 +143,13 @@ def repair_missing_facts(event, missing, infer, reserve):
                 facts[ref] = {"title": row["title"], "source": row.get("source"), "fact": sentence.strip()}
     if set(facts) != set(missing) or not reserve():
         raise RecoverableReviewError("missing fact repair unavailable")
+    # Japanese facts can be reused verbatim when they already meet the public-copy gate.
+    if all(not editor.core.source_requires_japanese_translation(facts[ref]["fact"]) and
+           editor.core.reader_public_copy_ok(facts[ref]["fact"], kind="summary") for ref in missing):
+        return [{"text": facts[ref]["fact"], "source_fact_ids": [ref], "evidence_ids": [ref.partition(":")[0]]} for ref in missing]
     draft = infer('Return {"sentences":[...]} with exactly one faithful Japanese sentence per '
                   'source fact in order. Retain names, attribution, numbers and qualifications. '
-                  'Use the title only for context. Never invent a detail.',
+                  'Use the title only for context. Never invent a detail. Preserve English proper names and numeric units when uncertain. Output exactly one sentence for each input, even if the input is a short fragment.',
                   json.dumps([facts[ref] for ref in missing], ensure_ascii=False))
     sentences = draft.get("sentences") if isinstance(draft, dict) else None
     if (not isinstance(sentences, list) or len(sentences) != len(missing)
@@ -322,6 +379,9 @@ Return a compact JSON object: {"decision":"publish","items":[{"title":"日本語
 For each point, write the fact once followed by only the exact IDs for its supporting
 source sentences. Each required fact must be covered in the text. Preserve material
 numbers, conditions, actors and results. Do not output evidence IDs separately.
+Write each required source fact separately before optional details. Keep exact English proper names,
+figures and units when uncertain; never infer a missing date, convert million to 億, or add information
+from a different fact. Never use publisher navigation, advertisements, or generic older background.
 Use change exactly new_event, material_update, or new_analysis_of_existing_fact.
 Use priority exactly top, priority, or standard. An exclusion has an empty items array.
 Before choosing publish, compare the concrete decision, actor, scope and timing
@@ -586,7 +646,10 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                 rejected = details.get("rejected_items", [])
                 items = events[0].get("items", [])
                 missing = details.get("missing_source_fact_ids_by_event", {}).get(event_id, [])
-                if missing and not rejected and len(items) == 1 and len(missing) <= 4:
+                if rejected and repair_rejected_points(source_event, response, rejected, infer, reserve_segment):
+                    save_for_repair(response)
+                    validate(response)
+                elif missing and not rejected and len(items) == 1 and len(missing) <= 4:
                     save_for_repair(response)
                     extra_points = repair_missing_facts(source_event, missing, infer, reserve_segment)
                     items[0]["summary_points"].extend(extra_points)
