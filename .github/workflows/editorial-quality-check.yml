@@ -181,7 +181,12 @@ jobs:
           patch=json.loads(pathlib.Path(f"operator-corrections/{issue}/review_patch.json").read_text())
           with tempfile.TemporaryDirectory() as tmp:
               root=pathlib.Path(tmp)
-              shutil.copytree("state",root/"state")
+              fixture="7958ee5fcc84af5f4a040d80bdb1f792535f5b7e"
+              for path in subprocess.check_output(["git","ls-tree","-r","--name-only",fixture,"state"],text=True).splitlines():
+                  if (path.endswith("/issue.json") and path.split("/")[1] < issue) or path in [f"state/{issue}/{name}" for name in ("evidence.json","editor_packet.json","editor_review.json")]:
+                      dest=root/path
+                      dest.parent.mkdir(parents=True,exist_ok=True)
+                      dest.write_bytes(subprocess.check_output(["git","show",fixture+":"+path]))
               day=root/"state"/issue
               raw=(day/"editor_review.json").read_bytes()
               result=o.corrected_review(raw,patch,issue)
