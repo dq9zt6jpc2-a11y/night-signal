@@ -1,0 +1,108 @@
+# NIGHT SIGNAL｜修正別CI証拠台帳（2026-12-01 JST）
+
+GitHub Pulls APIおよびActions run一覧で、PR #1–100の最終headとmerge SHAに一致する編集品質・公開設定CIを照合した。件数=100、merged=100、合格CIを直接照合できたPR=49、同条件で未取得=51。未取得は過去に試験がなかったことの証明ではなく、マージだけを実運用合格と扱わない。PRタイトルは障害・対策の概要であり、100件の独立障害を意味しない。過去のCIだけで未来の障害ゼロは証明できない。
+
+今回の追加防御: 全scripts/config/workflowsに対して全18本の既存self-test/シミュレーションをPRおよびmain更新時に実行する。編集品質CIの実データ再現は別に維持する。実稼働SLAと重要ニュースの独立検証は別判定。CI未取得のPRは個別回帰と現在の全体試験を混同せず未証明のまま保持する。
+
+| PR | 対策概要 | マージSHA | 直接照合したCI |
+|---|---|---|---|
+| [#1](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/1) | Restore publication watchdog and retain material qualifiers | 43eb3be462b4 | 未取得 |
+| [#2](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/2) | Align publication deadline with the active editorial window | dff9cb965508 | 未取得 |
+| [#3](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/3) | Exclude unrelated National Codex Committee updates | 0e71206b873e | 未取得 |
+| [#4](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/4) | Validate final Evidence before reuse and handoff | 6d9c3e9dc8ee | 未取得 |
+| [#5](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/5) | Fix yen amount verification for Nov 15 review | d66d66d199ab | 未取得 |
+| [#6](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/6) | Surface exhausted editorial correction before publication deadline | 3e0aeb67b047 | 未取得 |
+| [#7](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/7) | Correct Flight 15 booster timing and watch topic | 887f9d97dcfb | 未取得 |
+| [#8](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/8) | Detect missing daily issues and unblock corrections | 5180960418e0 | 未取得 |
+| [#9](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/9) | Redeploy verified corrections to the current public issue | fbba1faa52ce | 未取得 |
+| [#10](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/10) | Normalize published title whitespace during audit | db2e77384397 | 未取得 |
+| [#11](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/11) | Check daily editor before recovery window | af61e80ecd95 | 未取得 |
+| [#12](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/12) | Improve source-grounded review and expose coverage gaps | 7de619f7cbf4 | 未取得 |
+| [#13](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/13) | Verify full Japanese counts against source facts | 1d9089284094 | 未取得 |
+| [#14](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/14) | Exclude post-article market widgets from required facts | eaa45daf69cd | 未取得 |
+| [#15](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/15) | Verify Indian numeric notation in Japanese summaries | 4894b945d8c2 | 未取得 |
+| [#16](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/16) | Keep verified music milestones in the editorial queue | 2df88fc4b142 | 未取得 |
+| [#17](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/17) | Merge duplicate streaming milestones across search topics | 29bf3dc396b6 | 未取得 |
+| [#18](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/18) | Keep confirmed stadium tour announcements eligible | fd2afbc02c55 | 未取得 |
+| [#19](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/19) | Keep unrelated Latin words out of investment filters | 655f3a961913 | 未取得 |
+| [#20](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/20) | Show which source channels were reachable | 201f6316e721 | 未取得 |
+| [#21](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/21) | Keep publication recovery bound to the reviewed issue date | b8bc77fb509a | 未取得 |
+| [#22](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/22) | Restore the official Lilas news source | f3ecb8cca93f | 未取得 |
+| [#23](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/23) | Preserve complete editorial rejections for recovery | 574d5ad8847c | 未取得 |
+| [#24](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/24) | Identify which summary points fail format checks | 9e62f446bcad | 未取得 |
+| [#25](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/25) | Retain verified events when fixing unsupported claims | 8db8605a1700 | 未取得 |
+| [#26](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/26) | Align the watchdog policy with its installed schedule | ffed59f19d5e | 未取得 |
+| [#27](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/27) | Check publication schedules before deployment | 0e1b91864c0e | [PR success 44759279423](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/44759279423) |
+| [#28](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/28) | Remove the stale Astemo appointment card | da20965e569f | 未取得 |
+| [#29](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/29) | Filter expired appointment plans before editorial review | f9b59ee93551 | 未取得 |
+| [#30](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/30) | Remove the republished HRC appointment | f44755a8e93c | 未取得 |
+| [#31](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/31) | Exclude related-link sections from article evidence | 4f3bb3fe5844 | 未取得 |
+| [#32](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/32) | Reject expired plans across editorial categories | 0752c82dd257 | 未取得 |
+| [#33](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/33) | Follow dated article links from official news indexes | ada3a1e5ced2 | 未取得 |
+| [#34](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/34) | Collect verified completed scores independently of news search | cd0a41d6c78b | 未取得 |
+| [#35](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/35) | Flag omitted official results in daily editorial checks | 9f0515410208 | 未取得 |
+| [#36](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/36) | Detect overdue NIGHT SIGNAL publication after collection | 742c4cac797f | [PR success 44927460645](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/44927460645) |
+| [#37](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/37) | Bind NIGHT SIGNAL deadline checks to the issue date | 42f6f84e946b | [PR success 44928974397](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/44928974397) |
+| [#38](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/38) | Keep NIGHT SIGNAL missed issues visible across days | d9b308235ef9 | [PR success 44929233195](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/44929233195) |
+| [#39](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/39) | Align NIGHT SIGNAL requirements with the 19:00 JST vision | c7319403c6ea | 未取得 |
+| [#40](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/40) | Define end-to-end acceptance for the personalized daily brief | 780cc8a5c72d | 未取得 |
+| [#41](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/41) | Prepare NIGHT SIGNAL for publication before 19:00 JST | d4792a51e531 | [PR success 44975210575](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/44975210575) |
+| [#42](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/42) | Recover missing collection earlier and verify published details | f1ffe80fed85 | [PR success 45012425019](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45012425019) |
+| [#43](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/43) | Record reader verification time and deployed version | 930590116f6f | [PR success 45012584509](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45012584509) |
+| [#44](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/44) | Verify missing handoffs before recovery | 8229598f575d | 未取得 |
+| [#45](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/45) | Recheck collection recovery and preserve handoff evidence | 5585ac543d96 | [PR success 45013323903](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45013323903) |
+| [#46](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/46) | Record verified article versions and distinguish archive retention | 11a4741c1b3a | [PR success 45030786916](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45030786916) |
+| [#47](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/47) | Retain verified handoff inputs for missed-issue recovery | 7f84fde586ee | [PR success 45030949640](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45030949640) |
+| [#48](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/48) | Preserve first reader verification beyond log retention | fb4d90119bd0 | 未取得 |
+| [#49](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/49) | Preserve exact summary diagnostics for targeted editorial recovery | 7b1a82fce7f5 | 未取得 |
+| [#50](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/50) | Require source-to-summary preflight for all editorial submissions | fe0fd785e490 | 未取得 |
+| [#51](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/51) | Preserve completed editorial parts for unattended continuation | bb60a9a5e20d | 未取得 |
+| [#52](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/52) | Recognize source-equivalent reporting periods in editorial validation | 313dc3b7bc54 | 未取得 |
+| [#53](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/53) | Add a non-publishing editorial preflight mode | fa2742a7e4b8 | [PR success 45041117668](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45041117668) |
+| [#54](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/54) | Trigger preflight from a draft and return versioned diagnostics | c009a2bb4e71 | [PR success 45041451504](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45041451504) |
+| [#55](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/55) | Hand a passing current draft to the existing release workflow | 7b56b4766a12 | [PR success 45041804078](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45041804078) |
+| [#56](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/56) | Continue safe automatic publication for validated late issues | 97767c4769bd | [PR success 45175200856](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45175200856) |
+| [#57](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/57) | Validate independent NIGHT SIGNAL editing in isolation | ac3f66d74fe1 | [PR success 45192074261](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45192074261) |
+| [#58](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/58) | Keep trial progress through independent model timeouts | 4b68af7a7519 | 未取得 |
+| [#59](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/59) | Bind reviewed Pages recovery to the intended run and content | c46945721556 | [PR success 45424888901](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45424888901) |
+| [#60](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/60) | Wait for the uploaded Pages artifact before deployment | f1c854374603 | [PR success 45425340612](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45425340612) |
+| [#61](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/61) | Deploy the verified Pages artifact by ID | da2043d5106f | [PR success 45426854135](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45426854135) |
+| [#62](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/62) | Keep reader verification for each corrected issue version | 7a0e0cab3f6d | 未取得 |
+| [#63](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/63) | Consult reader verification after archive rotation | 2e8804c3da89 | [PR success 45427542822](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45427542822) |
+| [#64](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/64) | Restore the previously working Pages adapter after API rejection | 9bc640a77155 | [PR success 45428138487](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45428138487) |
+| [#65](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/65) | Test direct Pages deployment with the checkout SHA | 21d9ce1adeda | [PR success 45428695437](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45428695437) |
+| [#66](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/66) | Use verified artifact IDs for reviewed Pages publication | 486b99e6e3c2 | [PR success 45428979687](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45428979687) |
+| [#67](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/67) | Recover independent editor on repeated content and retain historical inputs | 850d09f7edf7 | [PR success 45429588009](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45429588009) |
+| [#68](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/68) | Resume independent editor with version-matched checkpoints | 95711dff3e45 | [PR success 45430273933](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45430273933) |
+| [#69](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/69) | Resume an interrupted full independent edit once | 77d5d3cb8664 | [PR success 45430749411](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45430749411) |
+| [#70](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/70) | Record independent editor handoff feasibility in publication audits | 8e6027013aef | [PR success 45431674048](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45431674048) |
+| [#71](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/71) | Isolate slow or failed independent editorial candidates | b560c64292f1 | 未取得 |
+| [#72](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/72) | Move the recovery watchdog into the independent editor handoff window | 9b8ecdbcb119 | [PR success 45432248533](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45432248533) |
+| [#73](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/73) | Connect the watchdog to an opt-in editor probe | 26b1f3a0cd89 | [PR success 45432778815](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45432778815) |
+| [#74](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/74) | NIGHT SIGNALの独立編集容量と復旧の起動条件を修正 | 3e592688823e | [PR success 45631720582](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45631720582) |
+| [#75](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/75) | 主担当が起動しない場合の独立編集を前倒し | 731e28c8cb72 | [PR success 45633198360](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45633198360) |
+| [#76](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/76) | 独立編集の各保存結果に公開時と同じ根拠検査を適用 | 5778b8f470ac | 未取得 |
+| [#77](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/77) | 編集を見送った監視実行が公開を誤起動するのを防ぐ | 880353663555 | [PR success 45656438663](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/45656438663) |
+| [#78](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/78) | 本文未取得の候補を既存の根拠検査で確定し、編集枠を本文のある記事へ回す | e19ac9b57c02 | 未取得 |
+| [#79](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/79) | 通信障害後にも不足事実の訂正を行い、全体の再試行上限を維持 | 4d42f36ffc48 | 未取得 |
+| [#80](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/80) | 両編集担当が前日から停止している場合は資料確定時に予備編集を起動 | 42ebc9ee12a6 | 未取得 |
+| [#81](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/81) | 編集出力を短縮し、上限時は根拠選択と本文生成を分割 | 7c98562af81f | 未取得 |
+| [#82](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/82) | HTTP 429後の編集を、待機期限と残り時間を確認して一度だけ自動再開 | 0b1303df86ba | [PR success 46035209024](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46035209024) |
+| [#83](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/83) | 早い時間帯の収集失敗を完了通知から自動復旧 | 872a8a5f057e | [PR success 46138436242](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46138436242) |
+| [#84](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/84) | 検索障害で未確認のテーマだけ収集内で再試行する | 5ee439e06631 | 未取得 |
+| [#85](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/85) | NIGHT SIGNAL: fix stale OpenAI recaps and AI supply-chain coverage | 3c974e626252 | [PR success 46276101523](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46276101523)、[PR success 46276101476](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46276101476)、[main success 46276176696](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46276176696) |
+| [#86](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/86) | Fix F1 relevance and PU classification | f7513892b5be | [PR success 46276579988](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46276579988) |
+| [#87](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/87) | Require economic subject rather than incidental macro keywords | 46889c07c38d | [PR success 46276828407](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46276828407) |
+| [#88](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/88) | Prevent missed or falsely successful daily publication | 53d211e21d20 | [PR success 46277945863](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46277945863)、[main success 46277974942](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46277974942) |
+| [#89](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/89) | Regression-test bounded publication recovery and reader verification | f9c85ae54b67 | [PR success 46278191463](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46278191463)、[main success 46278237544](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46278237544) |
+| [#90](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/90) | Harden same-day collection, editor readiness and supplement recovery | d40a52046f01 | [PR success 46279416316](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46279416316)、[main success 46279443569](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46279443569) |
+| [#91](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/91) | Prioritize fresh material deltas and Vision-leading evidence | 15b8c3923634 | [PR success 46280711655](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46280711655) |
+| [#92](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/92) | Prevent Nov 30 headline-gate failures and recover sealed reviews after deadline | 327dd55ff12a | [PR success 46445907952](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46445907952)、[PR success 46445907971](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46445907971)、[main success 46446051259](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46446051259) |
+| [#93](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/93) | Repair unsupported claims from exact evidence and resume incomplete editions | 588ccb4271d5 | [PR success 46447952447](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46447952447)、[PR success 46447952315](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46447952315)、[main success 46448050747](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46448050747) |
+| [#94](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/94) | Measure complete on-time releases and replay real full-day evidence | c99e382698b1 | [PR success 46448866462](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46448866462)、[PR success 46448866469](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46448866469)、[main success 46449359908](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46449359908) |
+| [#95](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/95) | Audit all 94 historical fixes and close reproduced evidence-quality gaps | cd83b86d0212 | [PR success 46451155297](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46451155297)、[PR success 46451155303](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46451155303)、[main success 46451586414](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46451586414) |
+| [#96](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/96) | Allow bounded continuation only after verified editorial progress | 076811c86c6d | [PR success 46454953171](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46454953171)、[main success 46455022374](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46455022374) |
+| [#97](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/97) | Reassess rejected editorial decisions and block a reproduced Fed collision | adaf6bba2828 | [PR success 46461875252](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46461875252)、[PR success 46461875143](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46461875143)、[main success 46462170698](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46462170698) |
+| [#98](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/98) | Audit and correct November 30 pending candidates and two misclassified articles | 66cb83fa98c5 | [PR success 46463170106](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46463170106)、[PR success 46463170065](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46463170065)、[main success 46463511988](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46463511988) |
+| [#99](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/99) | Prevent midnight misattribution and false deadline success | 952cfac8ea8a | [PR success 46464583803](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46464583803)、[PR success 46464582804](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46464582804)、[main success 46465005479](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46465005479) |
+| [#100](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/100) | Prevent missed collection when scheduled runners fail or overlap | 689861a2cb16 | [PR success 46465598580](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46465598580)、[main success 46465755120](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46465755120) |

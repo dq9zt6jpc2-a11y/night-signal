@@ -416,7 +416,7 @@ def self_test() -> None:
         pass
     else:
         fail("stale issue date must never be publishable as latest")
-    recovery_now = datetime.fromisoformat("2099-01-02T22:30:00+09:00")
+    recovery_now = datetime.fromisoformat("2099-01-02T02:30:00+09:00")
     require_jst_current_issue("2099-01-01", now=recovery_now)
     try:
         require_jst_current_issue(
@@ -547,7 +547,7 @@ def self_test() -> None:
             "collector_contract_version": evidence_store.collector_contract_version(),
         },
         "2099-01-01",
-        now=datetime.fromisoformat("2099-01-02T23:30:00+09:00"),
+        now=datetime.fromisoformat("2099-01-02T02:30:00+09:00"),
     ):
         fail("final previous-day Evidence could not be reused for overnight recovery")
     if evidence_reusable(
