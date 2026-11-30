@@ -50,6 +50,24 @@ class ResourceTest(unittest.TestCase):
             self.assertEqual(len(result),160)
             self.assertEqual(len(set(seen)),160)
             self.assertEqual(sum(x["response"]["events"][0]["decision"]=="pending_validation" for x in result),32)
+    def test_batch_isolation_and_coverage(self):
+        def task(i,category="cat",prior=False):
+            event={"id":str(i),"previous_updates":[{}] if prior else [],"evidence":[{"id":"e001","title":"ordinary","evidence_depth":"body","body":"[e001:f01] evidence "+str(i),"required_fact_ids":["e001:f01"]}]}
+            return ("req"+str(i),event,json.dumps({"policy":{"rule":1},"payload":{"category":category,"events":[event]}}))
+        tasks=[task(i) for i in range(9)]+[task(9,prior=True)]
+        batches=e.plan_batches(tasks,list(range(len(tasks))),True)
+        self.assertEqual(sorted(i for b in batches for i in b),list(range(10)))
+        self.assertTrue(any(len(b)>1 for b in batches))
+        self.assertIn([9],batches)
+        def infer(prompt,payload):
+            data=json.loads(payload)
+            self.assertEqual(len(data["candidates"]),2)
+            self.assertIn("ONLY that candidate",prompt)
+            self.assertEqual(data["candidates"][0]["payload"]["events"][0]["id"],"1")
+            self.assertEqual(data["candidates"][1]["payload"]["events"][0]["id"],"2")
+            return {"results":{"0":{"decision":"no_material_update","items":[]},"2":{"decision":"wrong_entity_or_category","items":[]}}}
+        result=e.batch_drafts([tasks[1],tasks[2]],infer,"shared")
+        self.assertEqual(list(result),[0])
     def test_day_rollover(self):
         with tempfile.TemporaryDirectory() as tmp:
             d=["2026-12-01"]
