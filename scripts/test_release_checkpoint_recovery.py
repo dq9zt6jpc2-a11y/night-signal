@@ -179,7 +179,7 @@ else: sys.exit(2)
             self.assertEqual(len(calls), 1)
             self.assertIn("resume_run_id=" + source, calls[0])
             self.assertIn("supplement=true", calls[0])
-        for history, source in [([first, second], "456"),
+        for history, source in [([{**second, "conclusion": "failure"}, first], "456"),
                                 ([{**first, "conclusion": "failure"}], "456"),
                                 ([first, second, third], "999")]:
             calls, _ = self.run_case(published=True, committed=True, today="2026-12-01",
@@ -189,6 +189,28 @@ else: sys.exit(2)
         calls, _ = self.run_case(published=True, committed=True, now="1800",
                                  editors=[third, second, first], published_source="999")
         self.assertEqual(calls, [])
+
+    def test_overnight_lost_newest_supplement_handoff(self):
+        first = {"displayTitle": "Independent editor supplement " + TODAY,
+                 "databaseId": 456, "status": "completed", "conclusion": "success"}
+        second = {**first, "databaseId": 789}
+        third = {**first, "databaseId": 999}
+        for today, now in [(TODAY,"1800"),("2026-12-01","0037")]:
+            for history, newest in [([first, second],"789"),([first,third,second],"999")]:
+                args = dict(published=True, committed=True, today=today, now=now,
+                            editors=history, published_source="456")
+                calls, handled = self.run_case(**args)
+                self.assertTrue(handled)
+                self.assertEqual(len(calls), 1)
+                self.assertEqual(calls[0][2], "cloud-review-publish.yml")
+                self.assertIn("independent_run_id=" + newest, calls[0])
+                self.assertIn("recovery_attempt=1", calls[0])
+                recovered = {"displayTitle": "Publish reviewed NIGHT SIGNAL " + TODAY + " recovery independent " + newest,
+                             "status": "completed", "conclusion": "failure"}
+                self.assertEqual(self.run_case(**args,releases=[recovered]), ([],True))
+                self.assertEqual(self.run_case(**args,free=False)[0], [])
+        self.assertEqual(self.run_case(published=True, committed=True, today="2026-12-01",
+                         now="0500", editors=[first,second], published_source="456")[0], [])
 
     def test_free_only_and_api_failure(self):
         self.assertEqual(self.run_case(editors=[self.probe()], free=False)[0], [])

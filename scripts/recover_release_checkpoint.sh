@@ -84,11 +84,30 @@ if [[ "$published" == true && "$complete" != true &&
   # requires a strict reduction of pending events without losing accepted cards.
   # A failed or non-progressing supplement must not start another model run.
   latest="$(jq -r --arg title "$title" '[.[] | select(.displayTitle == $title)] | sort_by(.databaseId) | last | .databaseId // empty' <<< "$editors")"
+  # A completed newer supplement may have lost its publisher dispatch, even
+  # after midnight or after reaching the inference cap. Recover only the newest
+  # successful run, once; never dispatch another inference or an older artifact.
+  if [[ "$source" =~ ^[0-9]+$ && "$latest" =~ ^[0-9]+$ ]] &&
+     jq -en --arg latest "$latest" --arg source "$source" '($latest|tonumber) > ($source|tonumber)' >/dev/null &&
+     jq -e --arg id "$latest" 'any(.[]; (.databaseId|tostring) == $id and .conclusion == "success")' <<< "$editors" >/dev/null; then
+    mark_handled
+    recovery_title="Publish reviewed NIGHT SIGNAL $issue_date recovery independent $latest"
+    if ! jq -e --arg title "$recovery_title" 'any(.[]; .displayTitle == $title)' <<< "$publications" >/dev/null; then
+      gh workflow run cloud-review-publish.yml --ref main -f "issue_date=$issue_date" -f "independent_run_id=$latest" -f recovery_attempt=1
+    fi
+    exit 0
+  fi
   if [[ "$previous" -lt 3 && "$source" =~ ^[0-9]+$ &&
         ( "$previous" == 0 || "$source" == "$latest" ) ]] &&
      jq -e --arg id "$source" 'any(.[]; (.databaseId|tostring) == $id and .conclusion == "success")' <<< "$editors" >/dev/null; then
     mark_handled
     gh workflow run independent-editor-trial.yml --ref main -f "issue_date=$issue_date" -f "resume_run_id=$source" -f supplement=true
+    exit 0
+  fi
+  # When the source is known, the exact newest-run decision above is final.
+  # Legacy fallback below is only for a missing provenance receipt.
+  if [[ "$source" =~ ^[0-9]+$ ]]; then
+    mark_handled
     exit 0
   fi
 fi
