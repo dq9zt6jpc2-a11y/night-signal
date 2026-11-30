@@ -364,11 +364,22 @@ def batch_drafts(tasks, infer, instructions):
     """One shared prompt, isolated evidence and explicit request/event identity."""
     decoded = [json.loads(t[2]) for t in tasks]
     keys = [str(i) for i in range(len(tasks))]
-    payload = {"policy":decoded[0]["policy"],"candidates":[{"key":k,"payload":d["payload"]} for k,d in zip(keys,decoded)]}
-    result = infer(instructions + "\nIndependent batch: return {\\\"results\\\":{\\\"0\\\":{decision,items},\\\"1\\\":{decision,items}}}. Each key must be answered separately using ONLY that candidate's evidence and fact IDs. Do not combine events.",json.dumps(payload,ensure_ascii=False,separators=(",",":")))
+    payload = {"policy":decoded[0]["policy"],"candidates":[{"key":k,"request_id":task[0],"event_id":task[1]["id"],"payload":d["payload"]} for k,d,task in zip(keys,decoded,tasks)]}
+    schema = '{"results":{"0":{"request_id":"...","event_id":"...","decision":"...","items":[]}}}'
+    result = infer(instructions + "\nFor this independent batch only, replace the single-event envelope with " + schema +
+                   ". Echo each candidate key, request_id and event_id exactly. Answer every key separately using ONLY that candidate's evidence and fact IDs. Do not combine events.",
+                   json.dumps(payload,ensure_ascii=False,separators=(",",":")))
     if not isinstance(result,dict) or not isinstance(result.get("results"),dict):
         return {}
-    return {int(k):v for k,v in result["results"].items() if k in keys and isinstance(v,dict)}
+    drafts = {}
+    for k,v in result["results"].items():
+        if k not in keys or not isinstance(v,dict):
+            continue
+        task = tasks[int(k)]
+        if v.get("request_id") != task[0] or v.get("event_id") != task[1]["id"]:
+            continue
+        drafts[int(k)] = {name:value for name,value in v.items() if name not in {"request_id","event_id"}}
+    return drafts
 
 
 def review_all_candidates(tasks, review_one, trial, *, allow_pending=False, prefetch=None):
