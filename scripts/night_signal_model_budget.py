@@ -132,12 +132,19 @@ def prior_usage(repo, run_id, day, attempt, call=subprocess.check_output):
         if run["status"] != "completed":
             raise ResourceDeferred("another editor run is not complete")
         details = json.loads(gh(["run","view",identifier,"--repo",repo,"--json","jobs"]))
-        steps = [s for j in details.get("jobs",[]) for s in j.get("steps",[]) if s.get("name")=="Generate and validate the independent review"]
-        if not steps or all(s.get("conclusion")=="skipped" for s in steps):
-            # A run which never reached the inference step spent no model budget.
-            if not details.get("jobs"):
-                raise ResourceDeferred("prior run jobs unavailable")
+        jobs=details.get("jobs")
+        if not isinstance(jobs,list) or not jobs:
+            raise ResourceDeferred("prior run jobs unavailable")
+        steps = [s for j in jobs for s in j.get("steps",[]) if s.get("name")=="Generate and validate the independent review"]
+        if steps and all(s.get("conclusion")=="skipped" for s in steps):
             continue
+        if not steps:
+            # An absent step list is not proof of zero usage unless the actual
+            # trial job itself was skipped or never began.
+            trials=[j for j in jobs if j.get("name")=="trial"]
+            if trials and all(j.get("conclusion")=="skipped" for j in trials):
+                continue
+            raise ResourceDeferred("prior inference step unavailable: "+identifier)
         with tempfile.TemporaryDirectory() as directory:
             try:
                 gh(["run","download",identifier,"--repo",repo,"--name","independent-editor-usage","--dir",directory])
