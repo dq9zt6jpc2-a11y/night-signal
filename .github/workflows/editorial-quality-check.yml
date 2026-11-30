@@ -116,7 +116,7 @@ jobs:
               issue=path.split("/")[1]
               day=int(issue[-2:])
               if day==25: return None
-              return {"first_reader_verification":{"issue_date":issue,"edition_complete":day!=26,"pending_editorial_events":1 if day==26 else 0,"confirmed_complete_by_deadline":day!=27,"verified_files_sha256":{"index.html":"a",f"{issue}/index.html":"b"}}}
+              return {"first_reader_verification":{"issue_date":issue,"edition_complete":day!=26,"pending_editorial_events":1 if day==26 else 0,"confirmed_complete_by_deadline":day!=27,"confirmed_by_deadline":day!=27,"confirmed_at":f"{issue}T18:59:00+09:00" if day!=27 else f"{issue}T19:01:00+09:00","root_sha256":"a"*64,"verified_files_sha256":{"index.html":"a"*64,f"{issue}/index.html":"b"*64}}}
           rows=seven_day_release_status("fixture",date(2026,12,1),mock)
           assert len(rows)==7
           assert sum(row["passed"] for row in rows)==4

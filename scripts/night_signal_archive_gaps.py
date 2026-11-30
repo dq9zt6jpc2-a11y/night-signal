@@ -4,7 +4,7 @@
 import os
 from datetime import date, datetime, timedelta
 
-from night_signal_operational_audit import remote_json
+from night_signal_operational_audit import remote_json, verified_reader_receipt, ontime_reader_receipt
 
 from publication_timing import ROOT, load_policy
 from sync_site import ARCHIVED_PREVIOUS_ISSUES
@@ -44,12 +44,12 @@ def seven_day_release_status(repository, today, read_feedback=remote_json):
     for offset in range(7, 0, -1):
         issue = (today - timedelta(days=offset)).isoformat()
         record = read_feedback(repository, f"night-signal-feedback-{issue}", f"cloud-feedback/{issue}/status.json")
-        receipts = [] if not record else [record.get("first_reader_verification"), *record.get("reader_verifications", [])]
-        verified = [v for v in receipts if isinstance(v, dict) and v.get("issue_date") == issue and
-                    isinstance(v.get("verified_files_sha256"), dict) and v["verified_files_sha256"].get("index.html")
-                    and v["verified_files_sha256"].get(f"{issue}/index.html")]
-        passed = any(v.get("edition_complete") is True and v.get("pending_editorial_events") == 0 and
-                     v.get("confirmed_complete_by_deadline") is True for v in verified)
+        history = record.get("reader_verifications", []) if isinstance(record, dict) else []
+        if not isinstance(history, list):
+            history = []
+        receipts = [record.get("first_reader_verification"), *history] if isinstance(record, dict) else []
+        verified = [v for v in receipts if verified_reader_receipt(v, issue)]
+        passed = any(ontime_reader_receipt(v, issue) for v in verified)
         rows.append({"issue":issue, "passed":passed, "verified":bool(verified)})
     return rows
 
