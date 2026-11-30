@@ -7,6 +7,15 @@
 鮮度・関連性・重要ニュースの事後監査を運用上の完了条件とする。
 未知の障害や全世界のニュースの完全捕捉は証明できない。ソース不達と「更新なし」を区別する。
 
+## 2026-12-01 01時台の追跡監査（追記）
+
+- 11月30日号の訂正版: 読者側照合 01:36:44 JST、45記事、pending=0、旧IPO・FALCON暗号記事を除外。19:00のSLAは未達。[公開処理](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46463511977)、[Pages](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46463756772)。読者照合履歴は消さない。
+- #96: 最大3回の進展付き補完、実際に17→12→7→6。#97: 再判定とFed up誤分類対策。#98: 元のreview blobに束縛された8件の訂正、57候補リプレイと45件・pending=0を検証。
+- #99: 発行日引継ぎ・期限証跡の異常注入試験。[編集CI](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46464583803)、[main CI](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46465005479)。遅延公開を定刻合格にしないことを[本番監視](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46465005602)で実証。
+- #100: 重複待機後の再照合、収集起動の独立経路を追加。[PR CI](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46465598580)、[main CI](https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46465755120)。ChatGPT収集起動予備は毎日13:20 JSTに有効化済み、初回実行前。既存主編集・復旧・監査タスクは維持。
+- 11/28収集失敗ログ: OpenAI未確認watch topic（run 46107974175）。11/29の12:29実行は窓前待機（46220579323）、18:44のrunで封印引継ぎ（46248839779）。外部スケジューラ遅延に備えるが、GitHub/ChatGPT/無料推論サービスすべての停止やquotaを保証できない。
+- [修正別CI証拠台帳](night_signal_pr_verification.md): #1–100全マージ、最終head/merge SHAに直接対応する合格CIは49件、51件は該当証跡未取得。全現行self-testと障害シミュレーションを変更時CIに組み込み、今後の未検証変更を防ぐ。旧対策の個別再現が存在しないものはOPENのまま。7日連続定刻完全公開と重要情報監査は別途実測が必要。
+
 ## 最新の反証（11月30日号）
 
 - 12月1日00:10:35、36記事・17未完了。00:21:32、41記事・12未完了。
