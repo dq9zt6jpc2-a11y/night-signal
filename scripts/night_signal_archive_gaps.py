@@ -38,6 +38,21 @@ def verified_publication(repository, issue):
         return None
     return verification if isinstance(verification.get("confirmed_at"), str) else None
 
+def seven_day_release_status(repository, today, read_feedback=remote_json):
+    """Require actual reader evidence for each of the last seven elapsed SLAs."""
+    rows = []
+    for offset in range(7, 0, -1):
+        issue = (today - timedelta(days=offset)).isoformat()
+        record = read_feedback(repository, f"night-signal-feedback-{issue}", f"cloud-feedback/{issue}/status.json")
+        receipts = [] if not record else [record.get("first_reader_verification"), *record.get("reader_verifications", [])]
+        verified = [v for v in receipts if isinstance(v, dict) and v.get("issue_date") == issue and
+                    isinstance(v.get("verified_files_sha256"), dict) and v["verified_files_sha256"].get("index.html")
+                    and v["verified_files_sha256"].get(f"{issue}/index.html")]
+        passed = any(v.get("edition_complete") is True and v.get("pending_editorial_events") == 0 and
+                     v.get("confirmed_complete_by_deadline") is True for v in verified)
+        rows.append({"issue":issue, "passed":passed, "verified":bool(verified)})
+    return rows
+
 
 if __name__ == "__main__":
     today = datetime.now(ZoneInfo(load_policy().timezone)).date()
@@ -68,3 +83,11 @@ if __name__ == "__main__":
                 print(f"- {issue}: publication verified at {verification['confirmed_at']}")
             else:
                 print(f"- {issue}: publication history unknown")
+
+    print("### Seven-day complete, on-time reader release verification")
+    rolling = seven_day_release_status(repository, today)
+    for row in rolling:
+        status = "PASS" if row["passed"] else "FAIL (late, provisional or completeness unproven)" if row["verified"] else "UNVERIFIED"
+        print(f"- {row['issue']}: {status}")
+    print(f"Verified complete on-time releases: {sum(row['passed'] for row in rolling)}/7")
+    print("This metric does not prove that no important news was missed.")

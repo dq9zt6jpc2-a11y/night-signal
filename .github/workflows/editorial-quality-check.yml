@@ -10,6 +10,7 @@ on:
       - 'scripts/night_signal_evidence.py'
       - 'scripts/night_signal_state.py'
       - 'scripts/quality_gate.py'
+      - 'scripts/night_signal_archive_gaps.py'
       - 'config/night_signal_coverage.json'
       - 'config/night_signal_sources.json'
       - '.github/workflows/editorial-quality-check.yml'
@@ -23,6 +24,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - name: Validate source registry and core regression tests
         run: |
           PYTHONPATH=scripts python3 -c 'import night_signal_core as c; import night_signal_evidence as e; e.validate_source_configuration(c.load_object(c.COVERAGE_CONFIG), c.load_object(c.SOURCE_CONFIG)); c.self_test(); import night_signal_plus_editor as p; p.self_test()'
@@ -73,4 +76,49 @@ jobs:
           assert points[0]["source_fact_ids"]==["e001:f01"]
           assert not c.summary_claims_supported_by_source_facts("1億個を承認", [{"text":"The commission authorized 1 million modules."}])
           assert c.summary_claims_supported_by_source_facts("100万個を承認", [{"text":"The commission authorized 1 million modules."}])
+          PY
+      - name: Replay all 57 real November 30 candidates from immutable fixture
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          import tempfile, subprocess, pathlib, json
+          import night_signal_plus_editor as e
+          import night_signal_state as state
+          import quality_gate as gate
+          fixture = "68ace78fbe75a9f38203ac8e851f4191b05f1571"
+          issue = "2026-11-30"
+          with tempfile.TemporaryDirectory() as tmp:
+              root = pathlib.Path(tmp)
+              saved = subprocess.check_output(["git","ls-tree","-r","--name-only",fixture,"state"],text=True).splitlines()
+              for path in saved:
+                  if path.endswith("/issue.json") and path.split("/")[1] < issue or path in [
+                      f"state/{issue}/{name}" for name in ("evidence.json","editor_packet.json","editor_review.json")
+                  ]:
+                      dest = root / path
+                      dest.parent.mkdir(parents=True,exist_ok=True)
+                      dest.write_bytes(subprocess.check_output(["git","show",fixture+":"+path]))
+              day = root/"state"/issue
+              receipt = e.apply_review(issue,evidence_path=day/"evidence.json",review_path=day/"editor_review.json",state_root=root/"state")
+              assert receipt["candidate_events"] == 57, receipt
+              assert receipt["pending_events"] == 17, "Never hide fixture's unresolved events"
+              assert receipt["published_cards"] == 36
+              rendered = state.generate_issue(day/"issue.json", root, write_marker=False)
+              assert rendered["cards"] == 36
+              html = pathlib.Path(rendered["sample_html"]).read_text()
+              gate.validate_reader_facing_headlines("real replay",gate.heading_texts(html,("h1","h3")))
+              print("PASS: all 57 actual candidates accounted for, 36 cards rendered, 17 unresolved explicitly retained. This is not a complete-edition pass.")
+          PY
+      - name: Verify seven-day SLA does not count provisional, late or unknown releases
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          from datetime import date
+          from night_signal_archive_gaps import seven_day_release_status
+          def mock(repo,branch,path):
+              issue=path.split("/")[1]
+              day=int(issue[-2:])
+              if day==25: return None
+              return {"first_reader_verification":{"issue_date":issue,"edition_complete":day!=26,"pending_editorial_events":1 if day==26 else 0,"confirmed_complete_by_deadline":day!=27,"verified_files_sha256":{"index.html":"a",f"{issue}/index.html":"b"}}}
+          rows=seven_day_release_status("fixture",date(2026,12,1),mock)
+          assert len(rows)==7
+          assert sum(row["passed"] for row in rows)==4
+          assert not rows[1]["verified"]
           PY
