@@ -10,6 +10,13 @@ on:
     - cron: "07 09 * * *"
     - cron: "15 10 * * *"
     - cron: "07 11 * * *"
+    - cron: "37 15 * * *"
+    - cron: "37 17 * * *"
+  push:
+    branches: [main]
+    paths:
+      - scripts/recover_release_checkpoint.sh
+      - .github/workflows/publication-watchdog.yml
   workflow_run:
     workflows:
       - Publish reviewed NIGHT SIGNAL
@@ -69,10 +76,15 @@ jobs:
             --resolve-issue-date \
             --event-name "$GITHUB_EVENT_NAME" \
             --requested-issue-date "${REQUESTED_ISSUE_DATE:-}")"
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" || "$GITHUB_EVENT_NAME" == "push" ]]; then
+            if [[ "$(TZ=Asia/Tokyo date +%H)" < "05" ]]; then
+              ISSUE_DATE="$(TZ=Asia/Tokyo date -d yesterday +%F)"
+            fi
+          fi
           if [[ "$GITHUB_EVENT_NAME" == "workflow_run" ]]; then
             REVIEW_BRANCH="$(jq -r '.workflow_run.head_branch // ""' "$GITHUB_EVENT_PATH")"
             RUN_TITLE="$(jq -r '.workflow_run.display_title // ""' "$GITHUB_EVENT_PATH")"
-            if [[ "$RUN_TITLE" =~ ^(Publish\ reviewed\ NIGHT\ SIGNAL|Publish\ NIGHT\ SIGNAL|Independent\ editor\ (watchdog\ probe|supplement|trial))[[:space:]]+(20[0-9]{2}-[0-9]{2}-[0-9]{2}) ]]; then
+            if [[ "$RUN_TITLE" =~ ^(Publish\ reviewed\ NIGHT\ SIGNAL|Publish\ NIGHT\ SIGNAL|Independent\ editor\ (watchdog\ probe|supplement|quality\ repair|trial))[[:space:]]+(20[0-9]{2}-[0-9]{2}-[0-9]{2}) ]]; then
               ISSUE_DATE="${BASH_REMATCH[3]}"
             fi
             if [[ "$REVIEW_BRANCH" =~ ^night-signal-review-(20[0-9]{2}-[0-9]{2}-[0-9]{2})$ ]]; then
