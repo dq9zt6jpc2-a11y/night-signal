@@ -1565,16 +1565,16 @@ def editor_candidate_boundary(
 
 AI_CONTROL_TOPIC = "ai_compute_semiconductor_controls"
 AI_CONTROL_TITLE_RE = re.compile(
-    r"ASML|MATCH Act|EUV|DUV|HBM|GPU|semiconductor|AI chips?|advanced computing|super intelligence|AI半導体|計算資源|"
+    r"ASML|MATCH Act|MATCH\s*法|EUV|DUV|HBM|GPU|semiconductor|AI chips?|advanced computing|super intelligence|AI半導体|計算資源|"
     r"先端半導体|半導体製造装置|露光装置|半导体|光刻机", re.I
 )
 AI_CONTROL_CHANGE_RE = re.compile(
     r"export controls?|remote access|servicing|restric|licen[cs]|sanction|"
-    r"oppos|resist|\bban(?:s|ned|ning)?\b|prohibit|impos|\brules?\b|法案|規制|許可|保守|制裁|出口管制|限制",
+    r"MATCH\s*法|oppos|resist|\bban(?:s|ned|ning)?\b|prohibit|impos|\brules?\b|法案|規制|許可|保守|制裁|出口管制|限制",
     re.I,
 )
 AI_CONTROL_REGION_RE = re.compile(
-    r"中国|台湾|懸念国|\b(?:China|Chinese|Taiwan|PRC|Macau|Singapore|Malaysia|countries of concern|Country Group D:5)\b",
+    r"中国|台湾|懸念国|対日|日本|\b(?:China|Chinese|Taiwan|PRC|Macau|Singapore|Malaysia|countries of concern|Country Group D:5)\b",
     re.I,
 )
 
@@ -5874,7 +5874,18 @@ def normalize_result(
         ]
         rejection_checks = [
             ("invalid_summary_point", invalid_point_shape),
-            ("macro_subject_relevance", not macro_subject_relevant(str(category.get("label", "")), title, summary)),
+            ("macro_subject_relevance", not macro_subject_relevant(
+                str(category.get("label", "")), title, summary)
+                and not (
+                    category.get("label") == "アジア経済"
+                    and ai_control_material_title(title)
+                    and any(
+                        ai_control_material_title(record_public_title(record))
+                        and AI_CONTROL_REGION_RE.search(
+                            record_public_title(record) + " " + article_source_window(record)[:1600])
+                        for record in source_records
+                    )
+                )),
             ("f1_subject_or_importance", category.get("label") == "F1" and (not f1_subject_relevant(title, summary) or f1_minor_item(title, summary))),
             ("expired_plan_claim", any(expired_plan_claim(fact, issue_date) for fact in facts)),
             ("historical_announcement_as_new",
@@ -6247,6 +6258,8 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
 
 
 def self_test() -> None:
+    assert macro_subject_relevant("アジア経済", "オランダ首相がG20でトランプ大統領とMATCH法の対話を計画", "中国向け製造装置の規制")
+    assert not macro_subject_relevant("アジア経済", "ASML、自社株買いを継続", "欧州株が上昇")
     mixed = [
         "GPT-6.2 AstraとSolは11月17日に公開された。",
         "11月26日に利用量の計算ミスを修正した。",
