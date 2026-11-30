@@ -35,6 +35,15 @@ class ResourceTest(unittest.TestCase):
             self.assertEqual(b.used,cost(50,10))
             ticks[0]=101
             with self.assertRaises(ResourceDeferred): b.reserve("a","b",768)
+    def test_policy_matches_accounting(self):
+        from night_signal_model_budget import FREE_DAILY
+        cfg=json.loads((e.ROOT/"config/night_signal_ai.json").read_text())["resource_management"]
+        self.assertEqual(cfg["free_daily_neurons"]*1000000,FREE_DAILY)
+        self.assertEqual(cfg["local_daily_reserve_neurons"]*1000000,LOCAL_DAILY)
+        self.assertTrue(cfg["account_free_plan_required"])
+        self.assertIsNone(cfg["candidate_count_cap"])
+        self.assertIsNone(cfg["request_count_cap"])
+        self.assertIsNone(cfg["whole_issue_input_byte_cap"])
     def test_output_allocation(self):
         self.assertLess(output_limit('Return {"title":...}',"short"), output_limit("normal","[e001:f01] fact"))
         self.assertGreater(output_limit("normal","[e001:f01] fact "*30),output_limit("normal","[e001:f01] fact"))
@@ -65,7 +74,7 @@ class ResourceTest(unittest.TestCase):
             self.assertIn("ONLY that candidate",prompt)
             self.assertEqual(data["candidates"][0]["payload"]["events"][0]["id"],"1")
             self.assertEqual(data["candidates"][1]["payload"]["events"][0]["id"],"2")
-            return {"results":{"0":{"decision":"no_material_update","items":[]},"2":{"decision":"wrong_entity_or_category","items":[]}}}
+            return {"results":{"0":{"request_id":"req1","event_id":"1","decision":"no_material_update","items":[]},"1":{"request_id":"req2","event_id":"wrong","decision":"wrong_entity_or_category","items":[]},"2":{"decision":"wrong_entity_or_category","items":[]}}}
         result=e.batch_drafts([tasks[1],tasks[2]],infer,"shared")
         self.assertEqual(list(result),[0])
     def test_day_rollover(self):
