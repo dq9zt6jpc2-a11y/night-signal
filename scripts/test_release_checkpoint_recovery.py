@@ -185,6 +185,10 @@ else: sys.exit(2)
             calls, _ = self.run_case(published=True, committed=True, today="2026-12-01",
                                      now="0037", editors=history, published_source=source)
             self.assertEqual(calls, [])
+        # Same-day fallback must not redeploy an already published supplement.
+        calls, _ = self.run_case(published=True, committed=True, now="1800",
+                                 editors=[third, second, first], published_source="999")
+        self.assertEqual(calls, [])
 
     def test_free_only_and_api_failure(self):
         self.assertEqual(self.run_case(editors=[self.probe()], free=False)[0], [])
