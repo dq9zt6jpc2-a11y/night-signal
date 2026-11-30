@@ -439,6 +439,7 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
         and "headings are not reader-facing:" in str(failure.get("validator_log_tail", ""))
         else ""
     )
+    result["headline_repair_editor_id"] = str(failure.get("independent_run_id", "")) if result["headline_repair_run_id"] else ""
     result["last_owner_issue_dates"] = last_owner_dates
     result["last_owner_outcomes"] = last_owner_outcomes
     return result
