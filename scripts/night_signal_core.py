@@ -2483,6 +2483,39 @@ def record_evidence_depth(title: str, record: dict[str, Any]) -> str:
     return "none"
 
 
+EDITOR_SCOPE_POLICY_V2_FROM = "2026-12-01"
+
+def known_subject_mismatch_v2(category_label: str, title: str) -> bool:
+    """Unambiguous subject collisions found in published/queued real issues."""
+    if category_label == "SpaceX":
+        return bool(re.search(
+            r"(?:\bFalcon\b|ファルコン|FALCON).{0,60}(?:署名方式|暗号|量子耐性|"
+            r"signature scheme|digital signature|post.quantum|cryptograph)|"
+            r"(?:署名方式|暗号|量子耐性|signature scheme|cryptograph).{0,60}\bFalcon\b",
+            title, re.I))
+    if category_label in MACRO_CATEGORY_SCOPE_RE:
+        return bool(re.search(
+            r"Chicken and Garden Update|鶏の飼育日記|"
+            r"(?:日銀|日本銀行|BOJ).{0,50}(?:金融教育コンテスト|日銀グランプリ)",
+            title, re.I))
+    return False
+
+
+def historical_ipo_headline_v2(title: str, facts: list[str], issue_date: str) -> bool:
+    """An IPO retrospective must be titled by the new disclosure, not old listing."""
+    if not re.search(r"IPO.{0,30}(?:実施|上場|調達)|上場.{0,30}(?:実施|調達)|"
+                     r"\b(?:completes?|raises?|holds?)\b.{0,40}\bIPO\b", title, re.I):
+        return False
+    if re.search(r"判明|新たに公表|新資料|内訳|分析|検証|disclos|analysis|new filing", title, re.I):
+        return False
+    reference = date.fromisoformat(issue_date)
+    dates = set()
+    for fact in facts:
+        if re.search(r"IPO|上場|新規株式公開|the offering took place", fact, re.I):
+            dates.update(explicit_title_event_dates(fact, reference))
+    return bool(dates) and all((reference - d).days > 7 for d in dates)
+
+
 def publication_evidence_record(
     category: dict[str, Any],
     issue_date: str,
@@ -2502,6 +2535,7 @@ def publication_evidence_record(
     if (
         not title
         or not excerpt
+        or (issue_date >= EDITOR_SCOPE_POLICY_V2_FROM and known_subject_mismatch_v2(category_label, title))
         or not editor_candidate_boundary(
             category_label,
             title,
@@ -4363,6 +4397,37 @@ def article_search_queries(record: dict[str, Any], original_title: str) -> list[
     return list(dict.fromkeys(queries))
 
 
+# New discovery records carry a versioned clean body and the original source URL.
+# Historical sealed records are not rewritten.
+ARTICLE_BODY_POLICY_V2 = "clean-body-v2"
+ARTICLE_INLINE_AD_V2 = re.compile(
+    r"This Rare Signal Is Flashing Again|Total Conviction.{0,100}signal is flashing|"
+    r"\bContinue\s*»|\bConsider supporting the site through a donation\b|"
+    r"\bAdvertisement Crypto Briefing Pro\b|\bAdd your holdings to find\b",
+    re.I,
+)
+
+def clean_extracted_body_v2(body: str) -> str:
+    """Remove specific publisher boilerplate without truncating after inline ads."""
+    # Author introductions may precede real article prose, so only treat
+    # unmistakable comment/recommendation/donation tails as terminal.
+    tail = re.search(
+        r"■関連キーワード|今、あなたにオススメ|\[\s*Login to comment\s*\]|"
+        r"\bSort by\b.{0,50}\bOldest\b|A favor to ask while you're here|"
+        r"As the Lord Leads, Pray with Us|\b(?:Sponsored Content|Recommended for you|Reader Comments)\b",
+        body, re.I,
+    )
+    if tail:
+        body = body[:tail.start()]
+    # Avoid the sentence splitter's synthetic trailing Japanese periods for
+    # source text; preserve exact substrings and all material numeric units.
+    pieces = re.split(r"(?<=[。！？!?])\s*|(?<=\.)\s+(?=[A-Z0-9“\"'])", body)
+    kept = [part.strip() for part in pieces
+            if part.strip() and not ARTICLE_INLINE_AD_V2.search(part)
+            and not re.search(r"著者のコラム一覧|著者プロフィール|\b\d+ Comments\b.{0,60}©", part, re.I)]
+    return " ".join(kept)
+
+
 def article_record_from_candidate(
     category_label: str,
     record: dict[str, Any],
@@ -4418,11 +4483,12 @@ def article_record_from_candidate(
         ):
             continue
         body = compact_text(body, 8000)
+        body = clean_extracted_body_v2(body)
         body_record = {**record, "excerpt": body}
         combined = (
             body
             if record_has_material_body(original_title, body_record)
-            else compact_text(f"{description} {body}", 2400)
+            else compact_text(clean_extracted_body_v2(f"{description} {body}"), 2400)
         )
         candidate_record = {**record, "excerpt": combined}
         if (
@@ -4459,6 +4525,7 @@ def article_record_from_candidate(
             "publisher_url": publisher_url,
             "published_date": page_date.isoformat() if page_date else record.get("published_date"),
             "original_discovery_url": str(record.get("url", "")),
+            "article_body_policy": ARTICLE_BODY_POLICY_V2,
             "title": original_title,
             "excerpt": combined,
             "evidence": (
@@ -5874,6 +5941,8 @@ def normalize_result(
         ]
         rejection_checks = [
             ("invalid_summary_point", invalid_point_shape),
+            ("subject_collision_v2", issue_date >= EDITOR_SCOPE_POLICY_V2_FROM and known_subject_mismatch_v2(str(category.get("label", "")), title)),
+            ("historical_ipo_as_new", issue_date >= EDITOR_SCOPE_POLICY_V2_FROM and historical_ipo_headline_v2(title, [*facts, *(sentence for record in source_records for sentence in sentence_parts(article_source_window(record), limit=8000))], issue_date)),
             ("macro_subject_relevance", not macro_subject_relevant(
                 str(category.get("label", "")), title, summary)
                 and not (
@@ -6258,6 +6327,17 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
 
 
 def self_test() -> None:
+    assert known_subject_mismatch_v2("SpaceX", "FALCON署名方式の量子耐性が完全に証明され、NIST標準化への道が開かれる")
+    assert not known_subject_mismatch_v2("SpaceX", "Falcon 9が衛星を打ち上げ")
+    assert known_subject_mismatch_v2("北米経済", "Transport Evolved Chicken and Garden Update: These Birds Are Fed Up Of Getting Cooped Up!")
+    assert not known_subject_mismatch_v2("北米経済", "鳥インフルエンザで米国の鶏卵価格が上昇")
+    assert known_subject_mismatch_v2("日本経済", "日銀、学生向け金融教育コンテストの最優秀賞を発表")
+    assert not known_subject_mismatch_v2("日本経済", "日銀、政策金利引き上げを決定")
+    clean = clean_extracted_body_v2("SpaceX has pledged to use Nvidia processors. This Rare Signal Is Flashing Again. The company disclosed a contract. As the Lord Leads, Pray with Us… For wisdom for US officials.")
+    assert "pledged" in clean and "disclosed a contract" in clean and "Flashing" not in clean and "For wisdom" not in clean
+    assert "Login to comment" not in clean_extracted_body_v2("Article text. [Login to comment] This comment is not evidence.")
+    assert historical_ipo_headline_v2("SpaceX、史上最大規模のIPOを実施し、約20%の株式を個人投資家に割り当て", ["The offering took place on June 11, 2026."], "2026-12-01")
+    assert not historical_ipo_headline_v2("SpaceX、IPOの個人投資家への配分内訳が判明", ["The offering took place on June 11, 2026."], "2026-12-01")
     assert macro_subject_relevant("アジア経済", "オランダ首相がG20でトランプ大統領とMATCH法の対話を計画", "中国向け製造装置の規制")
     assert not macro_subject_relevant("アジア経済", "ASML、自社株買いを継続", "欧州株が上昇")
     mixed = [

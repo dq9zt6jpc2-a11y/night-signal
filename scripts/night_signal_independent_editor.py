@@ -135,29 +135,44 @@ def repair_rejected_points(event, response, rejected, infer, reserve):
 
 
 def repair_missing_facts(event, missing, infer, reserve):
-    """Translate just the omitted evidence, keeping source IDs assigned by the validator."""
-    facts = {}
-    for row in event["evidence"]:
-        for ref, sentence in re.findall(r"\[(e\d+:f\d+)\]\s*(.*?)(?=\[e\d+:f\d+\]|$)", row.get("body", ""), re.S):
-            if ref in missing and ref.partition(":")[0] == row["id"]:
-                facts[ref] = {"title": row["title"], "source": row.get("source"), "fact": sentence.strip()}
-    if set(facts) != set(missing) or not reserve():
-        raise RecoverableReviewError("missing fact repair unavailable")
-    # Japanese facts can be reused verbatim when they already meet the public-copy gate.
-    if all(not editor.core.source_requires_japanese_translation(facts[ref]["fact"]) and
-           editor.core.reader_public_copy_ok(facts[ref]["fact"], kind="summary") for ref in missing):
-        return [{"text": facts[ref]["fact"], "source_fact_ids": [ref], "evidence_ids": [ref.partition(":")[0]]} for ref in missing]
-    draft = infer('Return {"sentences":[...]} with exactly one faithful Japanese sentence per '
-                  'source fact in order. Retain names, attribution, numbers and qualifications. '
-                  'Use the title only for context. Never invent a detail. Preserve English proper names and numeric units when uncertain. Output exactly one sentence for each input, even if the input is a short fragment.',
-                  json.dumps([facts[ref] for ref in missing], ensure_ascii=False))
-    sentences = draft.get("sentences") if isinstance(draft, dict) else None
-    if (not isinstance(sentences, list) or len(sentences) != len(missing)
-            or any(not isinstance(t, str) or not t.strip() for t in sentences)):
-        raise RecoverableReviewError("incomplete missing fact repair")
-    return [{"text": sentence, "source_fact_ids": [ref], "evidence_ids": [ref.partition(":")[0]]}
-            for sentence, ref in zip(sentences, missing)]
+    """Translate each omitted fact with its exact ID; never trust output ordering."""
+    inventory = repair_point_payload(event, missing)
+    points = {}
+    pending = []
+    for fact in inventory:
+        if (not editor.core.source_requires_japanese_translation(fact["fact"])
+                and editor.core.reader_public_copy_ok(fact["fact"], kind="summary")):
+            points[fact["id"]] = fact["fact"]
+        else:
+            pending.append(fact)
 
+    def request(batch):
+        if not reserve():
+            raise RecoverableReviewError("missing fact repair budget exhausted")
+        draft = infer(
+            'Return {"facts":{"e001:f01":"日本語の事実"}}. Output every exact input id '
+            'once, and only those ids. Faithfully translate each cited source sentence; preserve '
+            'proper names, exact numbers, units and conditions. Do not add a date or a claim '
+            'from a different fact. Do not convert billion or million unless exact.',
+            json.dumps(batch, ensure_ascii=False),
+        )
+        result = draft.get("facts") if isinstance(draft, dict) else None
+        wanted = {row["id"] for row in batch}
+        if not isinstance(result, dict):
+            return {}
+        return {ref: value for ref, value in result.items()
+                if ref in wanted and isinstance(value, str) and value.strip()}
+
+    if pending:
+        points.update(request(pending))
+        # Only retry omitted IDs, never retranslate the valid ones.
+        for fact in pending:
+            if fact["id"] not in points:
+                points.update(request([fact]))
+    if set(points) != set(missing):
+        raise RecoverableReviewError("incomplete missing fact repair")
+    return [{"text": points[ref], "source_fact_ids": [ref],
+             "evidence_ids": [ref.partition(":")[0]]} for ref in missing]
 
 def staged_review(infer, message, event, reserve, feedback=""):
     """After truncation, select facts once, then write bounded groups of Japanese points."""
@@ -638,31 +653,40 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                 raise RecoverableReviewError("response must contain exactly one event")
             if events[0].get("event_id") != event_id:
                 raise RecoverableReviewError("response identified the wrong event")
-            try:
-                validate(response)
-            except RecoverableReviewError as exc:
-                # Repair a headline alone when the validator accepted its supporting points.
-                details = getattr(exc.__cause__, "details", {})
-                rejected = details.get("rejected_items", [])
-                items = events[0].get("items", [])
-                missing = details.get("missing_source_fact_ids_by_event", {}).get(event_id, [])
-                if rejected and repair_rejected_points(source_event, response, rejected, infer, reserve_segment):
-                    save_for_repair(response)
+            # A point correction may expose a second, independent title or
+            # completeness error. Repair each distinct defect once, then run
+            # the identical event validator again. Never accept partial repair.
+            repaired_kinds = set()
+            while True:
+                try:
                     validate(response)
-                elif missing and not rejected and len(items) == 1 and len(missing) <= 4:
-                    save_for_repair(response)
-                    extra_points = repair_missing_facts(source_event, missing, infer, reserve_segment)
-                    items[0]["summary_points"].extend(extra_points)
-                    validate(response)
-                else:
+                    break
+                except RecoverableReviewError as exc:
+                    details = getattr(exc.__cause__, "details", {})
+                    rejected = details.get("rejected_items", [])
+                    items = events[0].get("items", [])
+                    missing = details.get("missing_source_fact_ids_by_event", {}).get(event_id, [])
+                    if ("points" not in repaired_kinds and rejected and
+                            repair_rejected_points(source_event, response, rejected, infer, reserve_segment)):
+                        repaired_kinds.add("points")
+                        save_for_repair(response)
+                        continue
+                    if (missing and not rejected and len(items) == 1 and len(missing) <= 4
+                            and "missing" not in repaired_kinds):
+                        repaired_kinds.add("missing")
+                        save_for_repair(response)
+                        extra_points = repair_missing_facts(source_event, missing, infer, reserve_segment)
+                        items[0]["summary_points"].extend(extra_points)
+                        save_for_repair(response)
+                        continue
                     if (len(items) != 1 or len(rejected) != 1
-                            or not title_only_rejection(rejected[0])):
+                            or not title_only_rejection(rejected[0]) or "title" in repaired_kinds):
                         raise
+                    repaired_kinds.add("title")
                     save_for_repair(response)
                     points = items[0]["summary_points"]
                     cited = {ref for point in points for ref in point["evidence_ids"]}
                     titles = [row["title"] for row in source_event["evidence"] if row["id"] in cited]
-                    # Try the original Japanese headline first without spending an inference call.
                     for title in dict.fromkeys(titles):
                         if not re.search(r"[ぁ-んァ-ヶ一-龯]", title):
                             continue
@@ -676,18 +700,16 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                         if not reserve_segment():
                             raise
                         repair = infer(
-                            'Return {"title":"..."} only. Write a concise natural Japanese headline '
-                            'supported by the source headline and the verified points. Preserve the '
-                            'original spelling of named entities or an exact material numeric anchor. '
-                            'Use the actual new decision, action or result; avoid abstract editorial '
-                            'phrases such as 意味, 進捗, 読む, 確認する. Do not invent facts.',
+                            'Return {"title":"..."} only. Use the actual new decision or result. '
+                            'Every claim, numeric unit and proper name must be supported by the '
+                            'verified points. Do not introduce old events or abstract framing.',
                             json.dumps({"source_titles": titles, "points": [p["text"] for p in points]},
                                        ensure_ascii=False),
                         )
                         if not isinstance(repair, dict) or not isinstance(repair.get("title"), str):
                             raise RecoverableReviewError("headline repair returned no title")
                         items[0]["title"] = repair["title"]
-                        validate(response)
+                    save_for_repair(response)
             if repeats_previous_issue(events[0], source_event.get("previous_updates", [])):
                 used = sorted({
                     source_id
