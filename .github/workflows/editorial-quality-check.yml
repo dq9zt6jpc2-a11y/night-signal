@@ -10,6 +10,7 @@ on:
       - 'scripts/night_signal_evidence.py'
       - 'scripts/night_signal_state.py'
       - 'scripts/quality_gate.py'
+      - 'scripts/night_signal_archive_gaps.py'
       - 'config/night_signal_coverage.json'
       - 'config/night_signal_sources.json'
       - '.github/workflows/editorial-quality-check.yml'
@@ -105,4 +106,19 @@ jobs:
               html = pathlib.Path(rendered["sample_html"]).read_text()
               gate.validate_reader_facing_headlines("real replay",gate.heading_texts(html,("h1","h3")))
               print("PASS: all 57 actual candidates accounted for, 36 cards rendered, 17 unresolved explicitly retained. This is not a complete-edition pass.")
+          PY
+      - name: Verify seven-day SLA does not count provisional, late or unknown releases
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          from datetime import date
+          from night_signal_archive_gaps import seven_day_release_status
+          def mock(repo,branch,path):
+              issue=path.split("/")[1]
+              day=int(issue[-2:])
+              if day==25: return None
+              return {"first_reader_verification":{"issue_date":issue,"edition_complete":day!=26,"pending_editorial_events":1 if day==26 else 0,"confirmed_complete_by_deadline":day!=27,"verified_files_sha256":{"index.html":"a",f"{issue}/index.html":"b"}}}
+          rows=seven_day_release_status("fixture",date(2026,12,1),mock)
+          assert len(rows)==7
+          assert sum(row["passed"] for row in rows)==4
+          assert not rows[1]["verified"]
           PY
