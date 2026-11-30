@@ -64,50 +64,10 @@ DETAIL_POLICY_LEAK_TERMS = TITLE_POLICY_LEAK_TERMS + [
     "当日版が未生成",
 ]
 
-HEADLINE_ABSTRACT_LEAK_TERMS = [
-    "個人の文脈",
-    "安全の文脈",
-    "同じ地図",
-    "CPUの現場",
-    "投資枠とインフラ",
-    "ロスター更新",
-    "打ち上げ結果",
-    "製品”と“資本",
-    "扱い始める",
-    "温度感",
-    "前に出す",
-    "同じ線",
-    "現物",
-    "足回り",
-    "見る日",
-    "読む日",
-    "意味",
-    "更新導線",
-    "進捗",
-    "再確認",
-    "上書き",
-    "落とし込",
-    "固定する",
-    "確認する",
-    "読む",
-    "見る",
-]
-
-PUBLIC_ABSTRACT_FRAMING_TERMS = [
-    "説明軸",
-    "IR文脈",
-    "読み筋",
-    "読める状態",
-    "見せる材料",
-    "更新局面",
-    "並行管理",
-    "競争軸",
-    "発表局面",
-    "材料になっている",
-]
-
-HEADLINE_FORBIDDEN_CHARS = ["→", "“", "”"]
-GENERIC_HEADLINE_STARTS = ["何が", "なぜ", "どう見る", "読み方", "ポイント"]
+HEADLINE_ABSTRACT_LEAK_TERMS = state_contract.HEADLINE_ABSTRACT_LEAK_TERMS
+PUBLIC_ABSTRACT_FRAMING_TERMS = state_contract.PUBLIC_ABSTRACT_FRAMING_TERMS
+HEADLINE_FORBIDDEN_CHARS = state_contract.HEADLINE_FORBIDDEN_CHARS
+GENERIC_HEADLINE_STARTS = state_contract.GENERIC_HEADLINE_STARTS
 DETAIL_FORBIDDEN_SECTION_HEADINGS = [
     "チェック観点",
     "次の確認",
@@ -524,12 +484,7 @@ def validate_detail_daily_delta(issue_date: str, root_html: str, dated_html: str
 
 def headline_has_abstract_phrase(heading: str) -> bool:
     """Reject editorial framing without mistaking a concrete financial ratio."""
-    abstract_check = heading.replace("進捗率", "")
-    return any(
-        term in abstract_check
-        for term in HEADLINE_ABSTRACT_LEAK_TERMS
-        + PUBLIC_ABSTRACT_FRAMING_TERMS
-    )
+    return state_contract.headline_has_abstract_phrase(heading)
 
 
 def validate_reader_facing_headlines(context: str, headings: list[str]) -> None:
