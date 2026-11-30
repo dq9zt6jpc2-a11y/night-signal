@@ -317,14 +317,68 @@ def category_rounds(tasks):
     return [group[n] for n in range(max(map(len, ordered), default=0)) for group in ordered if n < len(group)]
 
 
-def review_all_candidates(tasks, review_one, trial, *, allow_pending=False):
+def simple_batch_candidate(task):
+    """Batch only simple independent single-source events; preserve every source fact."""
+    _, event, message = task
+    rows = event.get("evidence", [])
+    return (len(rows) == 1 and rows[0].get("evidence_depth") == "body"
+            and not event.get("previous_updates") and not rows[0].get("source_fact_overflow_count")
+            and 0 < len(rows[0].get("required_fact_ids", [])) <= 3
+            and len(re.findall(r"\[e\d+:f\d+\]", rows[0].get("body", ""))) <= 6
+            and len(message.encode("utf-8")) <= 12000
+            and not editor.core.ai_control_material_title(rows[0].get("title", "")))
+
+
+def plan_batches(tasks, order, enabled):
+    """Preserve round order and every candidate; batches are an optimization, not a quota."""
+    if not enabled:
+        return [[i] for i in order]
+    batches = []
+    # The first pass gives each category its initial turn before grouping the remaining simple events.
+    first_seen = set()
+    remaining = []
+    for i in order:
+        category = json.loads(tasks[i][2])["payload"]["category"]
+        if category not in first_seen:
+            first_seen.add(category)
+            batches.append([i])
+        else:
+            remaining.append(i)
+    open_batch = {}
+    for i in remaining:
+        task = tasks[i]
+        category = json.loads(task[2])["payload"]["category"]
+        group = open_batch.get(category)
+        if simple_batch_candidate(task) and group is not None and len(group) < 3:
+            if json.loads(tasks[group[0]][2])["policy"] == json.loads(task[2])["policy"]:
+                group.append(i)
+                continue
+        group = [i]
+        batches.append(group)
+        if simple_batch_candidate(task):
+            open_batch[category] = group
+    return batches
+
+
+def batch_drafts(tasks, infer, instructions):
+    """One shared prompt, isolated evidence and explicit request/event identity."""
+    decoded = [json.loads(t[2]) for t in tasks]
+    keys = [str(i) for i in range(len(tasks))]
+    payload = {"policy":decoded[0]["policy"],"candidates":[{"key":k,"payload":d["payload"]} for k,d in zip(keys,decoded)]}
+    result = infer(instructions + "\nIndependent batch: return {\\\"results\\\":{\\\"0\\\":{decision,items},\\\"1\\\":{decision,items}}}. Each key must be answered separately using ONLY that candidate's evidence and fact IDs. Do not combine events.",json.dumps(payload,ensure_ascii=False,separators=(",",":")))
+    if not isinstance(result,dict) or not isinstance(result.get("results"),dict):
+        return {}
+    return {int(k):v for k,v in result["results"].items() if k in keys and isinstance(v,dict)}
+
+
+def review_all_candidates(tasks, review_one, trial, *, allow_pending=False, prefetch=None):
     """Keep processing other candidates when a bounded candidate attempt fails."""
     results = {}
     failures = []
 
-    def attempt(task):
+    def attempt(task, raw=None):
         try:
-            return review_one(task), None
+            return (review_one(task, prefetched=raw) if raw is not None else review_one(task)), None
         except (RecoverableReviewError, ResourceDeferred, TimeoutError, json.JSONDecodeError) as exc:
             return None, {
                 "request_id": task[0],
@@ -332,15 +386,26 @@ def review_all_candidates(tasks, review_one, trial, *, allow_pending=False):
                 "reason": str(exc),
             }
 
+    def attempt_batch(indexes):
+        drafts = {}
+        if prefetch and len(indexes) > 1:
+            try:
+                drafts = prefetch([tasks[i] for i in indexes])
+            except (ResourceDeferred, RecoverableReviewError, TimeoutError, json.JSONDecodeError):
+                # Never suppress events because batching failed. Reuse any
+                # validated checkpoint or try each event using the same gate.
+                pass
+        return [(i, *attempt(tasks[i], drafts.get(pos))) for pos,i in enumerate(indexes)]
+
     with ThreadPoolExecutor(max_workers=3) as pool:
-        futures = {pool.submit(attempt, tasks[i]): i for i in category_rounds(tasks)}
+        futures = [pool.submit(attempt_batch, group) for group in plan_batches(tasks,category_rounds(tasks),prefetch is not None)]
         for future in as_completed(futures):
-            result, failure = future.result()
-            if failure is not None:
-                failures.append(failure)
-                editor.write_json_atomic(trial / "failed_candidates.json", failures)
-            else:
-                results[futures[future]] = result
+            for i,result,failure in future.result():
+                if failure is not None:
+                    failures.append(failure)
+                    editor.write_json_atomic(trial / "failed_candidates.json", failures)
+                else:
+                    results[i] = result
     if failures and not allow_pending:
         raise RecoverableReviewError(f"{len(failures)} candidates need another attempt; completed responses retained")
     results = [results[i] for i in sorted(results)]
@@ -535,7 +600,7 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                     if event.get("decision") != "pending_validation":
                         published_events[part["request_id"], event["event_id"]] = event
 
-    def review_one(task):
+    def review_one(task, prefetched=None):
         request_id, source_event, message = task
         event_id = source_event["id"]
         name = hashlib.sha256(f"{request_id}/{event_id}".encode()).hexdigest()
@@ -620,8 +685,11 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                                      "request_id": request_id, "response": response})
 
         def checked_response(extra):
-            nonlocal was_truncated, saved_draft
-            if saved_draft is not None:
+            nonlocal was_truncated, saved_draft, prefetched
+            if prefetched is not None:
+                raw, prefetched = prefetched, None
+                response = expand_compact_review(raw, source_event)
+            elif saved_draft is not None:
                 response, saved_draft = saved_draft, None
                 # The draft took the normal inference slot. Spend it on targeted repair.
                 release_slot()
@@ -742,7 +810,8 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
         }
 
     by_request = {req["request_id"]: [] for req in requests}
-    for entry in review_all_candidates(tasks, review_one, trial, allow_pending=resume is not None):
+    prefetch = (lambda group: batch_drafts(group, infer, instructions)) if resume is None else None
+    for entry in review_all_candidates(tasks, review_one, trial, allow_pending=resume is not None, prefetch=prefetch):
         by_request[entry["request_id"]].extend(entry["response"]["events"])
     responses = [
         {"request_id": request_id, "response": {"events": events}}
