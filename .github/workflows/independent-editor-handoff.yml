@@ -46,5 +46,7 @@ jobs:
             echo "No saved review from this probe; publication handoff skipped."
             exit 0
           fi
+          args=()
+          if [[ "$RUN_TITLE" == "Independent editor quality repair "* ]]; then args+=(-f recovery_attempt=1); fi
           gh workflow run cloud-review-publish.yml --ref main \
-            -f "issue_date=$ISSUE_DATE" -f "independent_run_id=$RUN_ID"
+            -f "issue_date=$ISSUE_DATE" -f "independent_run_id=$RUN_ID" "${args[@]}"
