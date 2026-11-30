@@ -447,6 +447,7 @@ jobs:
           python3 scripts/night_signal_cloud_feedback.py "$ISSUE_DATE" \
             --run-id "$GITHUB_RUN_ID" \
             --run-url "$RUN_URL" \
+            --independent-run-id "$INDEPENDENT_RUN_ID" \
             --workflow-status "$WORKFLOW_STATUS" \
             --recovery-attempt "$RECOVERY_ATTEMPT" \
             --log-directory "$RUNNER_TEMP" \

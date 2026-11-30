@@ -36,6 +36,12 @@ class OutputLimitError(RecoverableReviewError):
     """The provider did not finish. Its partial JSON must never be used."""
 
 
+def title_only_rejection(rejection):
+    """A title-only failure can be repaired without rewriting verified facts."""
+    reasons = rejection.get("reasons", [])
+    return bool(reasons) and set(reasons) <= {"unsupported_title", "title_copy"}
+
+
 def expand_compact_review(raw, event):
     if not isinstance(raw, dict) or not isinstance(raw.get("items"), list):
         raise RecoverableReviewError("return a decision and an items array")
@@ -503,6 +509,7 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
             print(f"Verified headline-only evidence for {request_id}/{event_id}", flush=True)
             return entry
 
+        cached_title_draft = None
         if resume is not None:
             try:
                 cached = json.loads((resume / "responses" / f"{name}.json").read_text(encoding="utf-8"))
@@ -517,8 +524,12 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                     validate(cached["response"])
                     if repeats_previous_issue(cached["response"]["events"][0], source_event.get("previous_updates", [])):
                         raise RecoverableReviewError("cached content repeats a previous issue")
-                except RecoverableReviewError:
-                    pass
+                except RecoverableReviewError as exc:
+                    details = getattr(exc.__cause__, "details", {})
+                    rejected = details.get("rejected_items", [])
+                    if (len(rejected) == 1 and title_only_rejection(rejected[0])
+                            and len(cached["response"]["events"][0].get("items", [])) == 1):
+                        cached_title_draft = cached["response"]
                 else:
                     editor.write_json_atomic(destination, cached)
                     release_slot()
@@ -531,8 +542,8 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
 
         # Store only narrowly repairable drafts, separately from accepted checkpoints.
         draft_path = trial / "repair_drafts" / f"{name}.json"
-        saved_draft = None
-        if resume is not None:
+        saved_draft = cached_title_draft
+        if resume is not None and saved_draft is None:
             try:
                 draft = json.loads((resume / "repair_drafts" / draft_path.name).read_text())
                 if checkpoint_matches(draft, checkpoint_id, request_id, event_id):
@@ -582,7 +593,7 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                     validate(response)
                 else:
                     if (len(items) != 1 or len(rejected) != 1
-                            or rejected[0].get("reasons") != ["unsupported_title"]):
+                            or not title_only_rejection(rejected[0])):
                         raise
                     save_for_repair(response)
                     points = items[0]["summary_points"]
@@ -604,7 +615,9 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                         repair = infer(
                             'Return {"title":"..."} only. Write a concise natural Japanese headline '
                             'supported by the source headline and the verified points. Preserve the '
-                            'original spelling of named entities or an exact material numeric anchor.',
+                            'original spelling of named entities or an exact material numeric anchor. '
+                            'Use the actual new decision, action or result; avoid abstract editorial '
+                            'phrases such as 意味, 進捗, 読む, 確認する. Do not invent facts.',
                             json.dumps({"source_titles": titles, "points": [p["text"] for p in points]},
                                        ensure_ascii=False),
                         )

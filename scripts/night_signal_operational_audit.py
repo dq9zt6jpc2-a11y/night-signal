@@ -430,6 +430,16 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
         }
     )
     result.update(release_status({}, None))
+    # Independent reviews have no Web-owner review branch. Preserve their
+    # actual publication failure rather than misclassifying them as no review.
+    failure = feedback or {}
+    result["headline_repair_run_id"] = (
+        str(failure.get("workflow_run_id", ""))
+        if failure.get("status") == "failed" and failure.get("failed_stage") == "gates"
+        and "headings are not reader-facing:" in str(failure.get("validator_log_tail", ""))
+        else ""
+    )
+    result["headline_repair_editor_id"] = str(failure.get("independent_run_id", "")) if result["headline_repair_run_id"] else ""
     result["last_owner_issue_dates"] = last_owner_dates
     result["last_owner_outcomes"] = last_owner_outcomes
     return result

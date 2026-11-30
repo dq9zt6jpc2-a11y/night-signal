@@ -353,6 +353,7 @@ def main() -> int:
     parser.add_argument("issue_date", nargs="?", default="")
     parser.add_argument("--run-id", default=os.getenv("GITHUB_RUN_ID", ""))
     parser.add_argument("--run-url", default="")
+    parser.add_argument("--independent-run-id", default="")
     parser.add_argument("--workflow-status", default="failure")
     parser.add_argument("--recovery-attempt", type=int, choices=(0, 1), default=0)
     parser.add_argument("--log-directory", type=Path, default=Path(tempfile.gettempdir()))
@@ -384,6 +385,10 @@ def main() -> int:
         log_directory=args.log_directory,
         receipt_path=args.receipt_path,
     )
+    if args.independent_run_id:
+        if not re.fullmatch(r"[0-9]+", args.independent_run_id):
+            fail("invalid independent run ID")
+        feedback["independent_run_id"] = args.independent_run_id
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(

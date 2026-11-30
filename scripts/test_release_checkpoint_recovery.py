@@ -16,13 +16,13 @@ TREE = "a" * 40
 class RecoveryTest(unittest.TestCase):
     def run_case(self, *, published=False, complete=False, issue=TODAY,
                  committed=False, now="1800", releases=(), pages=(), editors=(),
-                 free=True, api_failure=False):
+                 free=True, api_failure=False, failure="", source_id="", today=TODAY):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
             binpath = path / "bin"
             binpath.mkdir()
             fake = {
-                "date": '#!/bin/bash\ncase "$1" in +%F) echo "$MOCK_DATE";; +%H%M) echo "$MOCK_TIME";; *) exit 1;; esac\n',
+                "date": '#!/bin/bash\ncase "$1" in +%F) echo "$MOCK_DATE";; +%H%M) echo "$MOCK_TIME";; -d) echo "$MOCK_YESTERDAY";; *) exit 1;; esac\n',
                 "git": '#!/bin/bash\ncase "$1" in rev-parse) echo "$MOCK_TREE";; fetch) :;; *) exit 1;; esac\n',
                 "gh": '''#!/usr/bin/env python3
 import json, os, sys
@@ -50,9 +50,9 @@ else: sys.exit(2)
             audit = path / "audit.json"
             out = path / "out.txt"
             log = path / "dispatch.jsonl"
-            audit.write_text(json.dumps({"issue_date": issue, "published": published, "edition_complete": complete}))
+            audit.write_text(json.dumps({"issue_date": issue, "published": published, "edition_complete": complete, "headline_repair_run_id": failure, "headline_repair_editor_id": source_id}))
             env = dict(os.environ, PATH=str(binpath)+os.pathsep+os.environ["PATH"],
-                       MOCK_DATE=TODAY, MOCK_TIME=now, MOCK_TREE=TREE,
+                       MOCK_DATE=today, MOCK_YESTERDAY=TODAY if today == "2026-12-01" else "2026-11-29", MOCK_TIME=now, MOCK_TREE=TREE,
                        MOCK_DISPATCH=str(log), MOCK_API_FAILURE=str(api_failure).lower(),
                        FREE_AI_VERIFIED=str(free).lower(), AUTO_PUBLISH_ENABLED=str(free).lower())
             env.update({"MOCK_cloud-review-publish.yml": json.dumps(releases),
@@ -124,6 +124,38 @@ else: sys.exit(2)
         recovered = {"displayTitle": "Publish reviewed NIGHT SIGNAL " + TODAY + " recovery independent 456",
                      "status": "completed", "conclusion": "success"}
         self.assertEqual(self.run_case(published=True, editors=[supplement], releases=[recovered]), ([], True))
+
+    def test_nov30_abstract_headline_recovers_after_deadline(self):
+        failed = {"displayTitle": "Publish reviewed NIGHT SIGNAL " + TODAY + " recovery independent 123",
+                  "databaseId": 999, "status": "completed", "conclusion": "failure"}
+        calls, handled = self.run_case(now="2321", releases=[failed], editors=[self.probe()], failure="999")
+        self.assertTrue(handled)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][2], "independent-editor-trial.yml")
+        self.assertIn("resume_run_id=123", calls[0])
+        self.assertIn("quality_repair=true", calls[0])
+        calls, handled = self.run_case(today="2026-12-01", now="0037", releases=[failed],
+                                       editors=[self.probe()], failure="999")
+        self.assertTrue(handled)
+        self.assertIn("quality_repair=true", calls[0])
+        self.assertEqual(self.run_case(today="2026-12-01", now="0500", releases=[failed],
+                                       editors=[self.probe()], failure="999")[0], [])
+        self.assertEqual(self.run_case(now="2321", releases=[failed], editors=[self.probe()],
+                                       failure="999", free=False)[0], [])
+
+    def test_quality_repair_is_bounded_and_lost_handoff_is_reused(self):
+        repaired = {"displayTitle": "Independent editor quality repair " + TODAY,
+                    "databaseId": 456, "status": "completed", "conclusion": "success"}
+        calls, handled = self.run_case(now="2321", editors=[repaired], failure="999", source_id="123")
+        self.assertTrue(handled)
+        self.assertIn("independent_run_id=456", calls[0])
+        self.assertEqual(calls[0][2], "cloud-review-publish.yml")
+        used = {"displayTitle": "Publish reviewed NIGHT SIGNAL " + TODAY + " recovery independent 456",
+                "status": "completed", "conclusion": "failure"}
+        self.assertEqual(self.run_case(now="2321", editors=[repaired], releases=[used],
+                                       failure="999", source_id="123"), ([], True))
+        self.assertEqual(self.run_case(now="2321", editors=[{**repaired, "conclusion": "failure"}],
+                                       failure="999", source_id="123"), ([], True))
 
     def test_free_only_and_api_failure(self):
         self.assertEqual(self.run_case(editors=[self.probe()], free=False)[0], [])
