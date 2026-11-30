@@ -1,0 +1,28 @@
+{
+  "contract": "night-signal-cloud-feedback-v1",
+  "issue_date": "2026-11-30",
+  "recorded_at": "2026-11-30T04:35:36.225851+00:00",
+  "workflow_run_id": "46354152499",
+  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46354152499",
+  "recovery_attempt": 0,
+  "status": "failed",
+  "failed_stage": "gates",
+  "first_reader_verification": null,
+  "step_outcomes": {
+    "apply": "success",
+    "restore": "success",
+    "gates": "failure",
+    "base_guard": "skipped",
+    "commit": "skipped",
+    "push": "skipped",
+    "pages": "skipped",
+    "pages_retry": "skipped",
+    "pages_watch": "skipped",
+    "verify": "skipped"
+  },
+  "validator_log_tail": "+ /usr/bin/python3 scripts/night_signal_state.py --generate-issue /home/runner/work/night-signal/night-signal/state/2026-11-30/issue.json\n+ /usr/bin/python3 scripts/sync_site.py 2026-11-30\n+ /usr/bin/python3 scripts/current_issue_audit.py 2026-11-30\n+ /usr/bin/python3 scripts/coverage_audit.py 2026-11-30\n+ /usr/bin/python3 scripts/quality_gate.py 2026-11-30\nQUALITY GATE FAILED: root page headings are not reader-facing: OpenAI、未上場の巨大IPO候補としての意味強化 [abstract phrase]\nNIGHT SIGNAL PUBLISH FAILED: command failed: /usr/bin/python3 scripts/quality_gate.py 2026-11-30\n{\n  \"cards\": 31,\n  \"display_cards\": 31,\n  \"issue_date\": \"2026-11-30\",\n  \"marker_written\": true,\n  \"sample_html\": \"/home/runner/work/night-signal/night-signal/night-brief-web-sample-2026-11-30.html\"\n}\n/home/runner/work/night-signal/night-signal/site/2026-11-30/index.html\n/home/runner/work/night-signal/night-signal/site/index.html\n/home/runner/work/night-signal/night-signal/site/archive.html\nCURRENT ISSUE AUDIT PASSED: 2026-11-30\nCOVERAGE AUDIT PASSED: 2026-11-30, categories=10, cards=31, source_checks=130, discovery_checks=455, observed_urls=744\n",
+  "rejected_requests": [],
+  "summary_diagnostics": [],
+  "recall_risk_categories": [],
+  "recovery_contract": "reuse the same Evidence; change only named rejected request/event entries"
+}
