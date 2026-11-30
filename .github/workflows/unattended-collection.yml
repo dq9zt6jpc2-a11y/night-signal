@@ -47,7 +47,9 @@ jobs:
           [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
           before="$(jq -er .before "$GITHUB_EVENT_PATH")"
           git fetch origin "$before"
-          git diff --name-only "$before" "$GITHUB_SHA" > "$RUNNER_TEMP/trigger-changes"
+          git diff --no-renames --name-only "$before" "$GITHUB_SHA" > "$RUNNER_TEMP/trigger-changes"
+          git diff --no-renames --diff-filter=A --name-only "$before" "$GITHUB_SHA" > "$RUNNER_TEMP/trigger-added"
+          cmp "$RUNNER_TEMP/trigger-changes" "$RUNNER_TEMP/trigger-added"
           ISSUE_DATE="$(python3 scripts/publication_collection_trigger.py "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/trigger-changes")"
           echo "issue_date=$ISSUE_DATE" >> "$GITHUB_OUTPUT"
 
