@@ -34,6 +34,7 @@ if __name__ == "__main__":
         record={"contract":"night-signal-collection-wakeup-v1","source":"independent-scheduled-task","issue_date":"2026-12-01","checked_at":"2026-12-01T13:20:00+09:00"}
         now=datetime.fromisoformat("2026-12-01T13:21:00+09:00")
         assert validate(event,path,record,now)=="2026-12-01"
+        assert validate(event,path,record,datetime.fromisoformat("2026-12-01T13:46:00+09:00"))=="2026-12-01"  # caller permits checkpoint only
         for ev,ch,rec,t in [(event,path+["site/index.html"],record,now),
                            ({"ref":"refs/heads/other"},path,record,now),
                            (event,path,{**record,"checked_at":"2026-12-01T13:40:00+09:00"},now),
