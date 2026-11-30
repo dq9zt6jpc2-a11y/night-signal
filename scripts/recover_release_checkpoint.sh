@@ -79,7 +79,13 @@ if [[ "$published" == true && "$complete" != true &&
   title="Independent editor supplement $issue_date"
   previous="$(jq -r --arg title "$title" '[.[] | select(.displayTitle == $title)] | length' <<< "$editors")"
   source="$(jq -r '.published_independent_run_id // ""' "$audit")"
-  if [[ "$previous" == 0 && "$source" =~ ^[0-9]+$ ]] &&
+  # Allow at most three supplements, and only after the preceding supplement
+  # has actually advanced the reader-visible edition. The publication gate
+  # requires a strict reduction of pending events without losing accepted cards.
+  # A failed or non-progressing supplement must not start another model run.
+  latest="$(jq -r --arg title "$title" '[.[] | select(.displayTitle == $title)] | sort_by(.databaseId) | last | .databaseId // empty' <<< "$editors")"
+  if [[ "$previous" -lt 3 && "$source" =~ ^[0-9]+$ &&
+        ( "$previous" == 0 || "$source" == "$latest" ) ]] &&
      jq -e --arg id "$source" 'any(.[]; (.databaseId|tostring) == $id and .conclusion == "success")' <<< "$editors" >/dev/null; then
     mark_handled
     gh workflow run independent-editor-trial.yml --ref main -f "issue_date=$issue_date" -f "resume_run_id=$source" -f supplement=true
@@ -126,6 +132,12 @@ if [[ "$published" == true ]]; then
   # If its direct publish dispatch was lost, retry this exact review only once.
   supplemented="$(jq -r --arg title "$supplement" '[.[] | select(.displayTitle == $title and .conclusion == "success")] | first | .databaseId // empty' <<< "$editors")"
   if [[ "$supplemented" =~ ^[0-9]+$ ]]; then
+    # The currently published supplement is not a lost handoff. In
+    # particular, do not republish it when the continuation cap was reached.
+    if [[ "$supplemented" == "$(jq -r '.published_independent_run_id // ""' "$audit")" ]]; then
+      echo "Latest supplement is already reader-visible; no lost handoff."
+      exit 0
+    fi
     recovery_title="Publish reviewed NIGHT SIGNAL $issue_date recovery independent $supplemented"
     if jq -e --arg title "$recovery_title" 'any(.[]; .displayTitle == $title)' <<< "$publications" >/dev/null; then
       echo "This supplement already received its bounded publication recovery."
