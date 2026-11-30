@@ -8,6 +8,10 @@ on:
     - cron: "37 03 * * *"
     - cron: "17 04 * * *"
     - cron: "47 04 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "collection-triggers/*.json"
   workflow_dispatch:
     inputs:
       issue_date:
@@ -30,9 +34,22 @@ jobs:
     outputs:
       proceed: ${{ steps.guard.outputs.proceed }}
       duplicate_of: ${{ steps.guard.outputs.duplicate_of }}
+      trigger_issue_date: ${{ steps.trigger.outputs.issue_date }}
     steps:
       - name: Checkout owner guard
         uses: actions/checkout@v5
+
+      - name: Validate the independent collection wakeup before doing any work
+        id: trigger
+        if: github.event_name == 'push'
+        run: |
+          git fetch origin main
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          before="$(jq -er .before "$GITHUB_EVENT_PATH")"
+          git fetch origin "$before"
+          git diff --name-only "$before" "$GITHUB_SHA" > "$RUNNER_TEMP/trigger-changes"
+          ISSUE_DATE="$(python3 scripts/publication_collection_trigger.py "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/trigger-changes")"
+          echo "issue_date=$ISSUE_DATE" >> "$GITHUB_OUTPUT"
 
       - name: Guard against a queued duplicate collector
         id: guard
@@ -43,12 +60,13 @@ jobs:
             --repository "$GITHUB_REPOSITORY" \
             --workflow unattended-collection.yml \
             --run-id "$GITHUB_RUN_ID" \
+            --allow-serial-recheck \
             --github-output "$GITHUB_OUTPUT"
 
-      - name: Report duplicate collector skip
-        if: ${{ steps.guard.outputs.proceed != 'true' }}
+      - name: Report serialized predecessor
+        if: ${{ steps.guard.outputs.duplicate_of != '' }}
         run: |
-          echo "Skipped queued duplicate of collection run ${{ steps.guard.outputs.duplicate_of }}."
+          echo "Overlapping predecessor detected; recheck the live publication and validated Evidence instead of discarding a potential recovery."
 
   collect:
     needs: owner_guard
@@ -65,14 +83,14 @@ jobs:
           fetch-depth: 1
 
       - name: Sync delayed schedule to latest main
-        if: ${{ github.event_name == 'schedule' }}
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'push' }}
         run: |
           git fetch origin main
           git checkout --detach origin/main
 
       - name: Resolve issue date
         env:
-          REQUESTED_ISSUE_DATE: ${{ inputs.issue_date || '' }}
+          REQUESTED_ISSUE_DATE: ${{ needs.owner_guard.outputs.trigger_issue_date || inputs.issue_date || '' }}
         run: |
           ISSUE_DATE="$(python3 scripts/night_signal_publish.py --resolve-issue-date --event-name "$GITHUB_EVENT_NAME" --requested-issue-date "${REQUESTED_ISSUE_DATE:-}")"
           echo "ISSUE_DATE=$ISSUE_DATE" >> "$GITHUB_ENV"
@@ -96,6 +114,14 @@ jobs:
               echo "Retaining this runner for ${WAIT_SECONDS}s until the final collection window."
               sleep "$WAIT_SECONDS"
               ACTION="$(python3 scripts/publication_timing.py --decision --event-name "$GITHUB_EVENT_NAME")"
+            fi
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            # The independent wakeup is bounded to the full-collection window.
+            # If queued behind another run, restore existing Evidence only.
+            NOW_JST="$(TZ=Asia/Tokyo date +%H%M)"
+            if [[ "$ISSUE_DATE" != "$(TZ=Asia/Tokyo date +%F)" || "$NOW_JST" < "1315" || "$NOW_JST" > "1345" ]]; then
+              ACTION="checkpoint_only"
             fi
           fi
           echo "action=$ACTION" >> "$GITHUB_OUTPUT"
@@ -138,9 +164,9 @@ jobs:
           fi
 
       - name: Enforce publication deadline
-        if: ${{ steps.timing.outputs.action == 'missed' && steps.current_publication.outputs.published != 'true' && steps.validated_evidence.outputs.ready != 'true' }}
+        if: ${{ (steps.timing.outputs.action == 'missed' || steps.timing.outputs.action == 'checkpoint_only') && steps.current_publication.outputs.published != 'true' && steps.validated_evidence.outputs.ready != 'true' }}
         run: |
-          echo "The publication deadline passed before a valid final Evidence artifact was available." >&2
+          echo "The allowed collection window passed before a valid final Evidence artifact was available." >&2
           exit 1
 
       - name: Collect complete web Evidence and prepare the Plus review packet

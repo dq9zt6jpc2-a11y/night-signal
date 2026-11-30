@@ -222,6 +222,7 @@ def main() -> int:
         default=Path(os.environ["GITHUB_OUTPUT"]) if os.getenv("GITHUB_OUTPUT") else None,
     )
     parser.add_argument("--artifact-name", default="")
+    parser.add_argument("--allow-serial-recheck", action="store_true", help="Serialized owner must inspect the actual publication/Evidence checkpoint even after a predecessor overlap")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.self_test:
@@ -244,13 +245,13 @@ def main() -> int:
     )
     write_outputs(
         args.github_output,
-        proceed=duplicate_of is None,
+        proceed=duplicate_of is None or args.allow_serial_recheck,
         duplicate_of=duplicate_of,
         artifact_ready=artifact_id is not None,
         artifact_id=artifact_id,
     )
     if duplicate_of:
-        print(f"Queued duplicate of owner run {duplicate_of}; model work will be skipped.")
+        print(f"Overlapping owner run {duplicate_of}; " + ("serialized checkpoint recheck enabled." if args.allow_serial_recheck else "model work will be skipped."))
     if artifact_id:
         print(f"Evidence artifact candidate {artifact_id} found; content validation follows.")
     return 0
