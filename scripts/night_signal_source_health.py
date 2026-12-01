@@ -46,6 +46,8 @@ def collection_observation(entry: dict[str, Any]) -> dict[str, Any]:
     return {
         "unavailable_web_seeds": unavailable,
         "depth_query_results": depth_results,
+        "unresolved_material_body_urls": sorted({str(url) for check in entry.get("discovery_checks",[]) if isinstance(check,dict) for url in check.get("unresolved_body_urls",[])}),
+        "transport_limited_sources": [str(record.get("url","")) for record in entry.get("records",[]) if isinstance(record,dict) and record.get("body_transport_limit_reached")],
     }
 
 
@@ -68,6 +70,12 @@ def pre_editor_report(
         if category_gaps:
             causes.append("material_topic_without_resolved_body")
             actions.append("accessible_primary_or_specialist_corroboration")
+        if observation["unresolved_material_body_urls"]:
+            causes.append("material_candidate_body_unresolved")
+            actions.append("target_unresolved_original_urls")
+        if observation["transport_limited_sources"]:
+            causes.append("body_transport_limit_reached")
+            actions.append("alternate_full_body_source")
         if observation["unavailable_web_seeds"]:
             causes.append("web_seed_unavailable")
             actions.append("bounded_reader_and_source_search_fallback")

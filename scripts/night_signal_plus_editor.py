@@ -730,7 +730,7 @@ def category_review_audit(
         )
         unresolved_searches = sum(
             isinstance(check, dict)
-            and check.get("slot_state") == "searched_unresolved"
+            and (check.get("slot_state") == "searched_unresolved" or int(check.get("unresolved_body_candidate_count",0))>0)
             for check in discovery_checks
         )
         depth_queries = sum(
@@ -783,7 +783,14 @@ def category_review_audit(
             >= body_events_without_previous_updates
             and final_cards * 5 <= candidate_events
         )
+        unresolved_body_observations=sum(int(check.get("unresolved_body_candidate_count",0)) for check in discovery_checks if isinstance(check,dict))
+        unresolved_body_urls=sorted({str(url) for check in discovery_checks if isinstance(check,dict) for url in check.get("unresolved_body_urls",[])})
+        transport_limited_sources=sum(bool(record.get("body_transport_limit_reached")) for record in entry.get("records",[]) if isinstance(record,dict))
         coverage_limit_reasons = []
+        if unresolved_body_observations:
+            coverage_limit_reasons.append("unresolved_material_body_candidates")
+        if transport_limited_sources:
+            coverage_limit_reasons.append("body_transport_limit_reached")
         if unresolved_searches:
             coverage_limit_reasons.append("unresolved_searches")
         if body_claims_without_fact_text:
@@ -830,6 +837,9 @@ def category_review_audit(
                 "unresolved_searches": unresolved_searches,
                 "coverage_limit_reasons": coverage_limit_reasons,
                 "body_claims_without_fact_text": body_claims_without_fact_text,
+                "unresolved_body_observations": unresolved_body_observations,
+                "unresolved_body_urls": unresolved_body_urls,
+                "transport_limited_sources": transport_limited_sources,
                 "source_fact_overflow": source_fact_overflow,
                 "depth_recovery_queries": depth_queries,
                 "depth_recovery_resolved_candidates": depth_resolved,

@@ -2490,6 +2490,8 @@ def headline_supports_distinct_summary(title: str) -> bool:
 
 def record_evidence_depth(title: str, record: dict[str, Any]) -> str:
     """Describe the strongest source-backed text available to the editor."""
+    if record.get("article_body_policy") == "search-snippet-v1":
+        return "headline" if headline_supports_distinct_summary(title) else "none"
     if record_has_material_body(title, record):
         return "body"
     excerpt = str(record.get("excerpt") or record.get("evidence") or "")
@@ -3077,7 +3079,7 @@ def page_text(raw: bytes, content_type: str, *, full=False) -> tuple[str, str]:
     return title, compact_text(source, max(8000,len(source)) if full else 8000)
 
 
-def request_bytes(url: str, timeout: int = 15) -> tuple[bytes, str, str]:
+def request_bytes(url: str, timeout: int = 15, *, byte_limit=350_000) -> tuple[bytes, str, str]:
     request = urllib.request.Request(
         url,
         headers={
@@ -3094,9 +3096,9 @@ def request_bytes(url: str, timeout: int = 15) -> tuple[bytes, str, str]:
                 content_type = response.headers.get("Content-Type", "")
                 resolved_url = response.geturl()
                 try:
-                    raw = response.read(350_000)
+                    raw = response.read(byte_limit)
                 except http.client.IncompleteRead as exc:
-                    partial = bytes(exc.partial)[:350_000]
+                    partial = bytes(exc.partial)[:byte_limit]
                     if len(partial) > len(best_partial):
                         best_partial = partial
                         best_content_type = content_type
@@ -3767,8 +3769,9 @@ def depth_recovery_queries(
     category: dict[str, Any],
     issue_date: str,
     records: list[dict[str, Any]],
+    *, unresolved_topics=(),
 ) -> list[dict[str, Any]]:
-    """Build a small second search pass only for evidence-thin watch topics."""
+    """Build a second search pass for evidence-thin or partially unresolved topics."""
     topics = [
         topic
         for topic in category.get("watch_topics", [])
@@ -3804,7 +3807,7 @@ def depth_recovery_queries(
         for topic_id in record.get("watch_topic_ids", [])
         if str(topic_id)
     }
-    weak_topics = [topic for topic in topics if str(topic["id"]) not in body_topics]
+    weak_topics = [topic for topic in topics if str(topic["id"]) not in body_topics or str(topic["id"]) in unresolved_topics]
     if not weak_topics:
         return []
     weak_threshold = max(1, (len(topics) + 1) // 2)
@@ -3812,6 +3815,7 @@ def depth_recovery_queries(
         len(body_events) >= 2
         and len(weak_topics) < weak_threshold
         and not headline_topics
+        and not unresolved_topics
         and not any(t.get("id") == AI_CONTROL_TOPIC for t in weak_topics)
     ):
         return []
@@ -3833,6 +3837,7 @@ def depth_recovery_queries(
     prioritized = sorted(
         weak_topics,
         key=lambda topic: (
+            str(topic["id"]) not in unresolved_topics,
             str(topic["id"]) != AI_CONTROL_TOPIC,
             str(topic["id"]) not in headline_topics,
             str(topic["id"]),
@@ -4531,7 +4536,7 @@ def article_record_from_candidate(
     ]
     for source_candidate, attempt in attempts:
         try:
-            page_raw, content_type, resolved_url = request_bytes(attempt, timeout=12)
+            page_raw, content_type, resolved_url = request_bytes(attempt, timeout=12, byte_limit=2_000_000)
             page_title, body = page_text(page_raw, content_type, full=True)
         except (OSError, TimeoutError, urllib.error.URLError, ValueError):
             continue
@@ -4594,7 +4599,7 @@ def article_record_from_candidate(
             "published_date": page_date.isoformat() if page_date else record.get("published_date"),
             "original_discovery_url": str(record.get("url", "")),
             "article_body_policy": ARTICLE_BODY_POLICY_V2,
-            "body_transport_limit_reached": len(page_raw)>=350_000,
+            "body_transport_limit_reached": len(page_raw)>=2_000_000,
             "title": original_title,
             "excerpt": combined,
             "evidence": (
@@ -4743,7 +4748,7 @@ def enrichment_target_urls(
                 excerpt,
                 source_label=str(record.get("label", "")),
             )
-            and not record_has_material_body(title, record)
+            and (record.get("article_body_policy")=="search-snippet-v1" or not record_has_material_body(title, record))
         ):
             targets.add(url)
     return targets
@@ -5004,6 +5009,7 @@ def fetch_discovery_spec(
             "published_date": published_date,
             "title": title,
             "excerpt": description or title,
+            **({"article_body_policy":"search-snippet-v1"} if lossless_fact_policy(issue_date) else {}),
             "discovery_query_ids": [str(spec["query_id"])],
             "watch_topic_ids": list(spec["watch_topic_ids"]),
             "evidence": (
@@ -5128,9 +5134,8 @@ def merge_discovery_results(
                     ]
                 )
             )
-            if len(str(record.get("excerpt", ""))) > len(
-                str(current.get("excerpt", ""))
-            ):
+            if (current.get("article_body_policy") != ARTICLE_BODY_POLICY_V2 and
+                len(str(record.get("excerpt", ""))) > len(str(current.get("excerpt", "")))):
                 records_by_url[link] = {
                     **record,
                     "discovery_query_ids": query_ids,
@@ -5142,9 +5147,35 @@ def merge_discovery_results(
     return checks
 
 
+def body_resolution_index(records):
+    """Bind source-body resolution to both original discovery and resolved URLs."""
+    index={}
+    for record in records:
+        depth=record_evidence_depth(record_public_title(record),record)
+        if depth!="body" or record.get("body_transport_limit_reached"):
+            continue
+        if not editor_source_fact_inventory("e",record,LOSSLESS_FACTS_FROM):
+            continue
+        for key in ("url","original_discovery_url"):
+            url=str(record.get(key) or "")
+            if url:
+                index[url]=record
+    return index
+
+
+def refresh_enriched_records(records_by_url, records):
+    """Retain original query keys; never refetch a successfully acquired body."""
+    keys=list(records_by_url)
+    if len(keys)!=len(records):
+        raise ValueError("enrichment changed record cardinality")
+    for key,record in zip(keys,records):
+        records_by_url[key]=record
+
+
 def finalize_discovery_checks(
     checks: list[dict[str, Any]],
     records: list[dict[str, Any]],
+    *, issue_date: str = "",
 ) -> list[dict[str, Any]]:
     """Bind search counters to the strongest Evidence obtained after enrichment."""
     enriched_by_url: dict[str, dict[str, Any]] = {}
@@ -5153,10 +5184,16 @@ def finalize_discovery_checks(
         original_url = str(record.get("original_discovery_url") or "")
         if original_url:
             enriched_by_url[original_url] = record
+    body_index=body_resolution_index(records) if lossless_fact_policy(issue_date) else {}
     for check in checks:
         if check["slot_state"] == "search_unavailable":
             continue
         material_urls = check.pop("material_urls", [])
+        if lossless_fact_policy(issue_date):
+            unresolved=[url for url in dict.fromkeys(material_urls) if url not in body_index]
+            check["body_resolved_candidate_count"]=len(set(material_urls))-len(unresolved)
+            check["unresolved_body_candidate_count"]=len(unresolved)
+            check["unresolved_body_urls"]=unresolved
         resolved = sum(
             bool(
                 record
@@ -5214,7 +5251,13 @@ def fetch_news(category: dict[str, Any], issue_date: str) -> dict[str, Any]:
     records = enrich_discovered_records(
         category, issue_date, list(records_by_url.values())
     )
-    depth_specs = depth_recovery_queries(category, issue_date, records)
+    if lossless_fact_policy(issue_date):
+        refresh_enriched_records(records_by_url,records)
+        body_index=body_resolution_index(records)
+        unresolved_topics={str(topic) for check in checks if any(url not in body_index for url in check.get("material_urls",[])) for topic in check.get("watch_topic_ids",[])}
+        depth_specs=depth_recovery_queries(category,issue_date,records,unresolved_topics=unresolved_topics)
+    else:
+        depth_specs = depth_recovery_queries(category, issue_date, records)
     if depth_specs:
         checks.extend(
             merge_discovery_results(
@@ -5227,7 +5270,7 @@ def fetch_news(category: dict[str, Any], issue_date: str) -> dict[str, Any]:
         )
     return {
         "records": records,
-        "discovery_checks": finalize_discovery_checks(checks, records),
+        "discovery_checks": finalize_discovery_checks(checks, records,issue_date=issue_date),
     }
 
 
@@ -8446,7 +8489,7 @@ def self_test() -> None:
     decoded_headline = "OpenAIが米政府への5％株式譲渡案を協議"
     encoded_google_url = "https://news.google.com/rss/articles/decode-example?oc=5"
 
-    def fake_decode_request(url: str, timeout: int = 15) -> tuple[bytes, str, str]:
+    def fake_decode_request(url: str, timeout: int = 15, **kwargs) -> tuple[bytes, str, str]:
         if url.startswith("https://news.google.com/articles/decode-example"):
             page = (
                 '<c-wiz><div jscontroller="article" '
@@ -8532,7 +8575,7 @@ def self_test() -> None:
     reader_headline = "OpenAIが米政府への5％株式譲渡案を協議"
     reader_google_url = "https://news.google.com/rss/articles/example?oc=5"
 
-    def fake_reader_request(url: str, timeout: int = 15) -> tuple[bytes, str, str]:
+    def fake_reader_request(url: str, timeout: int = 15, **kwargs) -> tuple[bytes, str, str]:
         if "r.jina.ai" not in url:
             raise urllib.error.URLError("direct Google News fetch unavailable")
         body = (
