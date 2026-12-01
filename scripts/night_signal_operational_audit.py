@@ -300,7 +300,7 @@ def valid_owner_heartbeat(
         checked_at = datetime.fromisoformat(str(value["checked_at"]).replace("Z", "+00:00"))
     except ValueError:
         return None
-    if checked_at.tzinfo is None:
+    if checked_at.tzinfo is None or checked_at.astimezone(ZoneInfo("Asia/Tokyo")).date().isoformat()!=issue_date:
         return None
     return value
 
