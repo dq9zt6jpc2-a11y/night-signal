@@ -145,3 +145,11 @@ PR単位で全件の実運用再発防止を証明したものではない。過
 | [#92](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/92) | Prevent Nov 30 headline-gate failures and recover sealed reviews after deadline | merged | 327dd55ff12a |
 | [#93](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/93) | Repair unsupported claims from exact evidence and resume incomplete editions | merged | 588ccb4271d5 |
 | [#94](https://github.com/dq9zt6jpc2-a11y/night-signal/pull/94) | Measure complete on-time releases and replay real full-day evidence | merged | c99e382698b1 |
+
+## 2026-12-01実運用の自己検証（23時台）
+
+- 13:23予備起動 → 13:40:07収集完了 → 13:56:25初回読者確認 pending=33 → 14:04:29 pending=26 → 15:10:29 pending=25 → 17:01:39 pending=24。88候補、57記事、7除外。定刻閲覧可能だが完全版SLA未達。収集run 46575403216、初版46579055369、最終版46602934890、期限未達46637281432。
+- manifest: 130 source checks, 451 discovery checks, 926 observed URLs, 74 depth queries, 22 resolved depth candidates. 1818 source fact candidates, 830 overflow, 44 sources with overflow. Overflow is a limitation, not proof that all omitted facts are material. 北米検索15不達。SoftBank、YOASOBI、BREXの掲載ゼロは新規情報ゼロの証明ではない。
+- 独立照合: Dallas Fed 11/30 Texas manufacturing output index 4.4 (11pt decrease), https://www.dallasfed.org/research/surveys/tmos/2026/2611; data center business survey https://www.dallasfed.org/research/surveys/tbos/2026/2611q (15%+ involved, 40%+ positive expectations). Neither published in Dec1 issue. Add direct Dallas Fed source registry. SBG 11/23 press release names Rene Haas vice chair effective 12/1; do not call it a new decision today. China official PMI 49.4, production subindex 50.5, https://www.stats.gov.cn/sj/zxfb/202611/t20261130_1965955.html.
+- Concrete defects: CrowdStrike Falcon Cloud Security in SpaceX; Honda baseball; German CPI in Japan economy; OpenAI Health based only on TCL tablet promotional page; Gizmodo rankings in Mac memory article; headline manufacturing PMI confusion. Add date-gated subject/copy guards and source page cleaning. Do not suppress legitimate cross-company contracts or Japanese FX effects. Remaining source-fact overflow requires lossless representation and measured resource tradeoff, not claims of completeness.
+- #103 merged only after PR checks passed; 12/1 issue ran previous independent editor implementation, so no real token savings established. Need next new issue runtime ledger and quality comparison.

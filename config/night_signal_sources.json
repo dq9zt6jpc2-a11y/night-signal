@@ -17,6 +17,7 @@
       {"label": "OpenAI YouTube", "url": "https://www.youtube.com/@OpenAI", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "SoftBank": [
+      {"label":"SoftBank Group Japanese press releases","url":"https://group.softbank/news/press","source_role":"primary_or_official","channel":"web","source_class":"official","official_scope":"softbank_group","depth_topic_ids":["ai_infrastructure","corporate_ir_financing","power_battery"]},
       {"label": "SoftBank Group News", "url": "https://group.softbank/en/news", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "official_scope": "softbank_group", "depth_topic_ids": ["ai_infrastructure", "power_battery", "corporate_ir_financing"]},
       {"label": "SoftBank Group IR", "url": "https://group.softbank/en/ir", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "official_scope": "softbank_group", "depth_topic_ids": ["market_price_nav", "corporate_ir_financing"]},
       {"label": "SoftBank Corp News", "url": "https://www.softbank.jp/corp/news/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "official_scope": "domestic_operator", "depth_topic_ids": ["ai_infrastructure", "domestic_services"]},
@@ -122,6 +123,8 @@
       {"label": "Reserve Bank of India YouTube", "url": "https://www.youtube.com/channel/UCIfCOl43tunZVNYafeC4RQA", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "北米経済": [
+      {"label":"Dallas Fed latest releases","url":"https://www.dallasfed.org/recentadditions","source_role":"primary_or_official","channel":"web","source_class":"official_dataset","official_scope":"united_states","depth_topic_ids":["us_prices_jobs_fed","north_america_investment_policy"]},
+      {"label":"Dallas Fed Texas manufacturing survey","url":"https://www.dallasfed.org/research/surveys/tmos","source_role":"primary_or_official","channel":"web","source_class":"official_dataset","official_scope":"united_states","depth_topic_ids":["us_prices_jobs_fed"]},
       {"label": "Federal Reserve", "url": "https://www.federalreserve.gov/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "official_scope": "united_states", "depth_topic_ids": ["us_prices_jobs_fed", "us_markets_fund_flows_rates"]},
       {"label": "Bureau of Labor Statistics", "url": "https://www.bls.gov/", "source_role": "primary_or_official", "channel": "web", "source_class": "official_dataset", "official_scope": "united_states", "depth_topic_ids": ["us_prices_jobs_fed"]},
       {"label": "Bureau of Economic Analysis", "url": "https://www.bea.gov/", "source_role": "primary_or_official", "channel": "web", "source_class": "official_dataset", "official_scope": "united_states", "depth_topic_ids": ["us_prices_jobs_fed", "north_america_investment_policy"]},
