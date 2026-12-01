@@ -213,3 +213,36 @@ jobs:
           PY
       - name: Simulate resource limits, parallel reservations and unbounded event coverage
         run: PYTHONPATH=scripts python3 scripts/test_model_budget.py
+      - name: Replay December 1 verified editorial audit without changing sealed Evidence
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          import json, pathlib, tempfile, subprocess
+          import night_signal_operator_correction as o
+          import night_signal_plus_editor as e
+          issue="2026-12-01"
+          fixture="b18f20b928df268b0d24b4425280a1ca4d71fa55"
+          patch=json.loads(pathlib.Path(f"operator-corrections/{issue}/review_patch.json").read_text())
+          with tempfile.TemporaryDirectory() as tmp:
+              root=pathlib.Path(tmp)
+              for path in subprocess.check_output(["git","ls-tree","-r","--name-only",fixture,"state"],text=True).splitlines():
+                  if (path.endswith("/issue.json") and path.split("/")[1] < issue) or path in [f"state/{issue}/{name}" for name in ("evidence.json","editor_packet.json","editor_review.json")]:
+                      dest=root/path
+                      dest.parent.mkdir(parents=True,exist_ok=True)
+                      dest.write_bytes(subprocess.check_output(["git","show",fixture+":"+path]))
+              day=root/"state"/issue
+              raw=(day/"editor_review.json").read_bytes()
+              original=json.loads(raw)
+              corrected=o.corrected_review(raw,patch,issue)
+              before={(r["request_id"],x["event_id"]):x for r in original["responses"] for x in r["response"]["events"]}
+              after={(r["request_id"],x["event_id"]):x for r in corrected["responses"] for x in r["response"]["events"]}
+              changed={(x["request_id"],x["event_id"]) for x in patch["changes"]}
+              assert before.keys()==after.keys()
+              assert all(before[k]==after[k] for k in before.keys()-changed)
+              assert len(before)==88
+              (day/"corrected.json").write_text(json.dumps(corrected,ensure_ascii=False))
+              receipt=e.apply_review(issue,evidence_path=day/"evidence.json",review_path=day/"corrected.json",state_root=root/"state")
+              assert receipt["candidate_events"]==88,receipt
+              assert receipt["pending_events"]==19,receipt
+              assert receipt["published_cards"]==47,receipt
+              print("DECEMBER 1 AUDIT REPLAY PASSED",receipt["published_cards"],receipt["pending_events"])
+          PY

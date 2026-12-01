@@ -6,7 +6,8 @@ import sys
 from pathlib import Path
 
 ALLOWED = {"duplicate_previous_event", "duplicate_current_issue_event",
-           "background_or_navigation", "wrong_entity_or_category", "no_material_update"}
+           "background_or_navigation", "wrong_entity_or_category", "no_material_update",
+           "pending_validation", "publish"}
 
 def corrected_review(raw, patch, issue):
     if patch.get("contract") != "night-signal-operator-correction-v1" or patch.get("issue_date") != issue or patch.get("provenance") != "interactive-editorial-audit":
@@ -33,8 +34,22 @@ def corrected_review(raw, patch, issue):
         if old["decision"] == "publish" and [i.get("title") for i in old["items"]] != [row.get("previous_title")]:
             raise ValueError("published title does not match the reviewed target")
         seen.add(key)
-        old.clear()
-        old.update(event_id=key[1], decision=row["decision"], items=[])
+        if row["decision"] == "publish":
+            # A headline-only correction may not alter already accepted facts or IDs.
+            title = row.get("replacement_title")
+            if old["decision"] != "publish" or not isinstance(title,str) or not title.strip() or title==row["previous_title"]:
+                raise ValueError("invalid headline-only correction")
+            old["items"][0]["title"] = title
+        elif row["decision"] == "pending_validation":
+            # A published defect with real new evidence must stay visible in the
+            # pending ledger, not be falsely declared resolved.
+            if old["decision"] != "publish":
+                raise ValueError("only published defects can be returned to pending")
+            old.clear()
+            old.update(event_id=key[1],decision="pending_validation",items=[],reason=row["reason"])
+        else:
+            old.clear()
+            old.update(event_id=key[1], decision=row["decision"], items=[])
     review["operator_correction"] = patch
     return review
 
