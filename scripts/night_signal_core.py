@@ -982,8 +982,9 @@ class ArticleContainerParser(HTMLParser):
         re.I,
     )
 
-    def __init__(self) -> None:
+    def __init__(self, *, full=False) -> None:
         super().__init__()
+        self.full = full
         self.depth = 0
         self.hidden_depth = 0
         self.current: list[str] = []
@@ -1016,7 +1017,8 @@ class ArticleContainerParser(HTMLParser):
             self.hidden_depth -= 1
         self.depth -= 1
         if self.depth == 0:
-            text = compact_text(" ".join(self.current), 8000)
+            source = " ".join(self.current)
+            text = compact_text(source, max(8000,len(source)) if self.full else 8000)
             if text:
                 self.candidates.append(text)
             self.current = []
@@ -1054,7 +1056,7 @@ def html_fragment_text(value: str, limit: int = 1600) -> str:
     return compact_text(" ".join(parser.parts), limit)
 
 
-def structured_article_text(value: str) -> tuple[str, str] | None:
+def structured_article_text(value: str, *, full=False) -> tuple[str, str] | None:
     articles: list[dict[str, Any]] = []
 
     def visit(node: Any) -> None:
@@ -1093,17 +1095,8 @@ def structured_article_text(value: str) -> tuple[str, str] | None:
         ),
     )
     title = compact_text(str(article.get("headline") or article.get("name") or ""), 220)
-    body = compact_text(
-        " ".join(
-            str(part)
-            for part in (
-                article.get("description"),
-                article.get("articleBody"),
-            )
-            if part
-        ),
-        8000,
-    )
+    body_source = " ".join(str(part) for part in (article.get("description"),article.get("articleBody")) if part)
+    body = compact_text(body_source, max(8000,len(body_source)) if full else 8000)
     return (title, body) if title and len(body) >= 60 else None
 
 
@@ -1686,12 +1679,10 @@ ARTICLE_EMBEDDED_ENTITY_HISTORY_RE = re.compile(
 )
 
 
-def article_source_window(record: dict[str, Any]) -> str:
+def article_source_window(record: dict[str, Any], *, full=False) -> str:
     """Keep the article body while dropping deterministic page chrome."""
-    raw = reader_facing_text(
-        str(record.get("excerpt") or record.get("evidence") or ""),
-        12_000,
-    )
+    source = str(record.get("excerpt") or record.get("evidence") or "")
+    raw = reader_facing_text(source, max(12000,len(source)) if full else 12000)
     if not raw:
         return ""
     title = record_public_title(record)
@@ -1730,12 +1721,12 @@ def clean_article_sentence(value: str) -> str:
     return sentence.strip(" -–—|｜")
 
 
-def editor_article_facts(record: dict[str, Any]) -> list[str]:
+def editor_article_facts(record: dict[str, Any], *, full=False) -> list[str]:
     """Return the complete, article-specific confirmed-fact inventory."""
     title = record_public_title(record)
-    window = article_source_window(record)
+    window = article_source_window(record, full=full)
     facts: list[str] = []
-    for raw_sentence in sentence_parts(window, limit=12_000):
+    for raw_sentence in sentence_parts(window, limit=max(12000,len(window)) if full else 12000):
         sentence = clean_article_sentence(raw_sentence)
         visible_count = len(re.findall(r"\S", sentence))
         letter_count = len(
@@ -1771,7 +1762,7 @@ def editor_article_facts(record: dict[str, Any]) -> list[str]:
             (
                 index
                 for index, existing in enumerate(facts)
-                if state_contract.materially_same_fact(existing, sentence)
+                if (existing == sentence if full else state_contract.materially_same_fact(existing, sentence))
             ),
             None,
         )
@@ -1840,7 +1831,7 @@ def editor_source_fact_inventory(
     # Fact ids are part of the immutable review contract.  Keep the complete
     # inventory stable across validator upgrades and remove publisher chrome
     # only when selecting mandatory summary facts below.
-    facts = editor_article_facts(record)
+    facts = editor_article_facts(record, full=True) if lossless_fact_policy(issue_date) else editor_article_facts(record)
     if lossless_fact_policy(issue_date):
         # Remove explicit chrome only, never discard a fact for its position or rank.
         facts = [fact for fact in facts if not editor_source_fact_is_noise(fact)
@@ -3050,23 +3041,23 @@ def decode_http_text(raw: bytes, content_type: str) -> str:
         return raw.decode("utf-8", errors="replace")
 
 
-def page_text(raw: bytes, content_type: str) -> tuple[str, str]:
+def page_text(raw: bytes, content_type: str, *, full=False) -> tuple[str, str]:
     text = decode_http_text(raw, content_type)
     if "<html" not in text[:1000].lower() and "<!doctype" not in text[:1000].lower():
-        plain = compact_text(text, 8000)
+        plain = compact_text(text, max(8000,len(text)) if full else 8000)
         return plain[:180], plain
-    structured = structured_article_text(text)
+    structured = structured_article_text(text, full=full)
     if structured:
         title, body = structured
         if len(body) < 600:
-            parser = ArticleContainerParser()
+            parser = ArticleContainerParser(full=full)
             parser.feed(text)
             container_body = parser.text()
             if len(container_body) > len(body):
                 body = (
                     container_body
                     if len(body) < 120
-                    else compact_text(f"{body} {container_body}", 8000)
+                    else compact_text(f"{body} {container_body}", len(body)+len(container_body)+1 if full else 8000)
                 )
         return title, body
     title_match = re.search(
@@ -3077,7 +3068,13 @@ def page_text(raw: bytes, content_type: str) -> tuple[str, str]:
     title = compact_text(title_match.group(1), 180) if title_match else ""
     parser = VisibleTextParser()
     parser.feed(text)
-    return title, compact_text(" ".join(parser.parts), 8000)
+    source = " ".join(parser.parts)
+    if full:
+        article = ArticleContainerParser(full=True)
+        article.feed(text)
+        # Prefer article container to surrounding unrelated navigation.
+        source = article.text() or source
+    return title, compact_text(source, max(8000,len(source)) if full else 8000)
 
 
 def request_bytes(url: str, timeout: int = 15) -> tuple[bytes, str, str]:
@@ -3397,7 +3394,7 @@ def fetch_index_articles(source: dict[str, Any], issue_date: str) -> list[dict[s
         if fetched.get("verification_method") not in {"direct_fetch", "reader_fetch"}:
             continue
         record = {**fetched, "title": title, "published_date": day}
-        record["excerpt"] = article_source_window(record)
+        record["excerpt"] = article_source_window(record, full=True)
         if record_evidence_depth(title, record) == "body":
             records.append(record)
     return records
@@ -3465,7 +3462,7 @@ def fetch_source(source: dict[str, Any]) -> dict[str, Any]:
     for attempt in attempts:
         try:
             raw, content_type, resolved_url = request_bytes(attempt)
-            title, excerpt = page_text(raw, content_type)
+            title, excerpt = page_text(raw, content_type, full=bool(source.get("article_path_prefix")))
             if len(excerpt) < 80:
                 errors.append(f"{attempt}: usable text was too short")
                 continue
@@ -4535,7 +4532,7 @@ def article_record_from_candidate(
     for source_candidate, attempt in attempts:
         try:
             page_raw, content_type, resolved_url = request_bytes(attempt, timeout=12)
-            page_title, body = page_text(page_raw, content_type)
+            page_title, body = page_text(page_raw, content_type, full=True)
         except (OSError, TimeoutError, urllib.error.URLError, ValueError):
             continue
         reader_fetch = (
@@ -4554,13 +4551,12 @@ def article_record_from_candidate(
             record, effective_url
         ):
             continue
-        body = compact_text(body, 8000)
         body = clean_extracted_body_v2(body)
         body_record = {**record, "excerpt": body}
         combined = (
             body
             if record_has_material_body(original_title, body_record)
-            else compact_text(clean_extracted_body_v2(f"{description} {body}"), 2400)
+            else clean_extracted_body_v2(f"{description} {body}")
         )
         candidate_record = {**record, "excerpt": combined}
         if (
@@ -4598,6 +4594,7 @@ def article_record_from_candidate(
             "published_date": page_date.isoformat() if page_date else record.get("published_date"),
             "original_discovery_url": str(record.get("url", "")),
             "article_body_policy": ARTICLE_BODY_POLICY_V2,
+            "body_transport_limit_reached": len(page_raw)>=350_000,
             "title": original_title,
             "excerpt": combined,
             "evidence": (

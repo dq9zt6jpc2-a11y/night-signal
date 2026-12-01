@@ -103,6 +103,14 @@ class ResourceTest(unittest.TestCase):
         msg=json.dumps({"policy":{},"payload":{"events":[event]}})
         reduced=json.loads(e.select_large_event(infer,msg,event))
         self.assertEqual(reduced["payload"]["events"][0]["evidence"][0]["body"],row["body"])
+        with tempfile.TemporaryDirectory() as tmp:
+            cache=Path(tmp)
+            e.select_large_event(infer,msg,event,cache=cache)
+            def no_infer(*args): raise AssertionError("repeated accepted selection")
+            self.assertEqual(e.select_large_event(no_infer,msg,event,cache=cache),e.select_large_event(infer,msg,event))
+        raw=("OpenAI official deployment report. "+"Deployment scope and evidence. "*700+" Final material condition applies on 2027-03-01.").encode()
+        self.assertNotIn("Final material condition",c.page_text(raw,"text/plain")[1])
+        self.assertIn("Final material condition",c.page_text(raw,"text/plain",full=True)[1])
     def test_day_rollover(self):
         with tempfile.TemporaryDirectory() as tmp:
             d=["2026-12-01"]

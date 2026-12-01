@@ -38,6 +38,8 @@ def output_limit(instructions, payload):
     # Targeted repairs carry fact IDs without bracket markers.
     if not facts:
         facts = len(re.findall(r'e\d+:f\d+', payload))
+    if 'Return {"ids":[...]} only.' in instructions:
+        return min(MAX_OUTPUT,max(256,128+18*facts))
     return min(MAX_OUTPUT, max(768, 640 + 105 * facts + len(payload.encode("utf-8")) // 14))
 
 def atomic(path, data):

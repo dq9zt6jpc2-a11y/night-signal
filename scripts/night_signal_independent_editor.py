@@ -196,7 +196,7 @@ def split_fact_windows(event, byte_target=18000):
     return windows
 
 
-def select_large_event(infer,message,event):
+def select_large_event(infer,message,event, *, cache=None):
     """Review every window once; only selected facts travel to consolidation."""
     original=json.loads(message)
     selected=set()
@@ -207,10 +207,19 @@ def select_large_event(infer,message,event):
         if not ids:
             continue
         payload={**original,"payload":{**original["payload"],"events":[window]}}
-        result=infer('Return {"ids":[...]} only. Select every source fact material to a new decision, execution, result, number, condition, cause, counterevidence or essential context in this event. Compare previous_updates; do not select ads, navigation or mere old repeats. If unsure retain the fact. Never translate or summarize. Use only exact IDs in this window.',json.dumps(payload,ensure_ascii=False,separators=(",",":")))
+        key=hashlib.sha256(json.dumps(payload,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+        saved=cache / f"{key}.json" if cache is not None else None
+        result=None
+        if saved is not None and saved.is_file():
+            try: result=json.loads(saved.read_text())
+            except (OSError,ValueError): pass
+        if result is None:
+            result=infer('Return {"ids":[...]} only. Select every source fact material to a new decision, execution, result, number, condition, cause, counterevidence or essential context in this event. Compare previous_updates; do not select ads, navigation or mere old repeats. If unsure retain the fact. Never translate or summarize. Use only exact IDs in this window.',json.dumps(payload,ensure_ascii=False,separators=(",",":")))
         refs=result.get("ids") if isinstance(result,dict) else None
         if not isinstance(refs,list) or any(not isinstance(ref,str) or ref not in ids for ref in refs):
             raise RecoverableReviewError("invalid fact window selection")
+        if saved is not None:
+            editor.write_json_atomic(saved,result)
         selected.update(refs)
     selected.update(required)
     reduced={**event,"evidence":[]}
@@ -737,7 +746,19 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
         # Only exceptionally large events need an extra selection pass.
         # Normal events already carry the entire fact inventory in one call.
         if editor.core.lossless_fact_policy(issue_date) and len(message.encode("utf-8")) > 32000:
-            message = select_large_event(infer,message,source_event)
+            selection_cache=trial / "fact_selections"
+            if resume is not None:
+                import shutil
+                previous_cache=resume / "fact_selections"
+                if previous_cache.is_dir():
+                    # Exact input digest binds each selection to immutable facts.
+                    selection_cache.mkdir(parents=True,exist_ok=True)
+                    for file in previous_cache.glob("*.json"):
+                        dest=selection_cache / file.name
+                        if not dest.exists():
+                            try: shutil.copyfile(file,dest)
+                            except OSError: pass
+            message = select_large_event(infer,message,source_event,cache=selection_cache)
 
         was_truncated = (request_id, event_id) in split_on_resume
 
