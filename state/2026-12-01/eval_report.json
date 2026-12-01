@@ -1,6 +1,6 @@
 {
   "issue_date": "2026-12-01",
-  "evaluated_at_jst": "2026-12-01T17:00:45+09:00",
+  "evaluated_at_jst": "2026-12-01T23:37:23+09:00",
   "passed": true,
   "checks": {
     "all_categories_collected": true,
@@ -45,21 +45,21 @@
     "observed_urls": 926,
     "unavailable_urls": 35,
     "evidence_hosts": 380,
-    "published_updates": 57,
-    "confirmed_facts": 182,
-    "facts_with_sources": 182,
-    "summary_characters": 13092,
-    "one_fact_updates": 9,
-    "facts_per_update_milli": 3192,
-    "summary_chars_per_update_milli": 229684,
-    "one_fact_update_ratio_milli": 157,
+    "published_updates": 47,
+    "confirmed_facts": 148,
+    "facts_with_sources": 148,
+    "summary_characters": 10859,
+    "one_fact_updates": 8,
+    "facts_per_update_milli": 3148,
+    "summary_chars_per_update_milli": 231042,
+    "one_fact_update_ratio_milli": 170,
     "body_evidence_records": 747,
     "trusted_body_evidence_records": 138,
     "specialist_body_evidence_records": 24,
-    "multi_source_updates": 5,
-    "specialist_source_updates": 2,
+    "multi_source_updates": 4,
+    "specialist_source_updates": 1,
     "analysis_updates": 0,
-    "body_backed_cited_urls": 62,
+    "body_backed_cited_urls": 51,
     "non_body_cited_urls": 0,
     "local_horizon_queries": 8,
     "local_horizon_relevant_results": 39,
@@ -221,17 +221,14 @@
         }
       ],
       "unavailable_web_seeds": 0,
-      "published_updates": 15,
+      "published_updates": 12,
       "published_citation_hosts": [
-        "chiba-tv.com",
         "classmethod.jp",
-        "cloud.watch.impress.co.jp",
         "coinpaper.com",
         "diamond.jp",
         "digitaltoday.co.kr",
         "finance.biggo.jp",
         "gigazine.net",
-        "gizmodo.jp",
         "jpost.com",
         "mezha.net",
         "nikkei.com",
@@ -556,16 +553,14 @@
         }
       ],
       "unavailable_web_seeds": 1,
-      "published_updates": 4,
+      "published_updates": 3,
       "published_citation_hosts": [
-        "global.honda",
         "motor-fan.jp",
         "news.livedoor.com",
         "supercrosslive.com"
       ],
       "published_source_classes": [
-        "discovered_media",
-        "official"
+        "discovered_media"
       ],
       "causes": [
         "material_topic_without_trusted_body",
@@ -750,7 +745,7 @@
         }
       ],
       "unavailable_web_seeds": 1,
-      "published_updates": 20,
+      "published_updates": 17,
       "published_citation_hosts": [
         "businessinsider.jp",
         "digitaltoday.co.kr",
@@ -760,11 +755,8 @@
         "kucoin.com",
         "mezha.net",
         "natureworldnews.com",
-        "news.kalshi.com",
         "ocnjdaily.com",
         "rollingout.com",
-        "seekingalpha.com",
-        "tech.yahoo.com",
         "techtimes.com",
         "tradingview.com",
         "trak.in"
@@ -859,25 +851,23 @@
         }
       ],
       "unavailable_web_seeds": 1,
-      "published_updates": 4,
+      "published_updates": 2,
       "published_citation_hosts": [
         "finance.yahoo.co.jp",
-        "limo.media",
-        "news.yahoo.co.jp",
-        "tradingview.com",
-        "zai.diamond.jp"
+        "tradingview.com"
       ],
       "published_source_classes": [
-        "discovered_media",
-        "specialist_media"
+        "discovered_media"
       ],
       "causes": [
         "material_topic_without_trusted_body",
-        "web_seed_unavailable"
+        "web_seed_unavailable",
+        "published_without_specialist_corroboration"
       ],
       "actions": [
         "topic_targeted_specialist_depth_recovery",
-        "bounded_reader_and_source_search_fallback"
+        "bounded_reader_and_source_search_fallback",
+        "retain_specialist_corroboration_priority"
       ]
     },
     "YOASOBI / 幾田りら": {
@@ -1240,10 +1230,9 @@
         }
       ],
       "unavailable_web_seeds": 2,
-      "published_updates": 2,
+      "published_updates": 1,
       "published_citation_hosts": [
-        "nasdaq.com",
-        "wtvbam.com"
+        "nasdaq.com"
       ],
       "published_source_classes": [
         "discovered_media"
@@ -2778,7 +2767,7 @@
     "discovery_checks": -4,
     "material_candidates": 59,
     "resolved_candidates": 61,
-    "published_updates": 12,
+    "published_updates": 2,
     "unavailable_urls": 6,
     "review_requests": 4,
     "review_events": 31,
@@ -2790,19 +2779,19 @@
     "scoped_official_sources_observed": -1,
     "expanded_evidence_records": 10,
     "expanded_published_updates": 0,
-    "confirmed_facts": 31,
-    "summary_characters": 3236,
-    "one_fact_updates": 6,
-    "facts_per_update_milli": -163,
-    "summary_chars_per_update_milli": 10662,
-    "one_fact_update_ratio_milli": 91,
+    "confirmed_facts": -3,
+    "summary_characters": 1003,
+    "one_fact_updates": 5,
+    "facts_per_update_milli": -207,
+    "summary_chars_per_update_milli": 12020,
+    "one_fact_update_ratio_milli": 104,
     "body_evidence_records": 146,
     "trusted_body_evidence_records": 19,
     "specialist_body_evidence_records": -1,
-    "multi_source_updates": -2,
-    "specialist_source_updates": 1,
+    "multi_source_updates": -3,
+    "specialist_source_updates": 0,
     "analysis_updates": 0,
-    "body_backed_cited_urls": 10,
+    "body_backed_cited_urls": -1,
     "non_body_cited_urls": 0,
     "editor_coverage_gap_count": 0,
     "unattempted_editor_coverage_gap_count": 0,
@@ -2811,6 +2800,7 @@
     "depth_fallback_queries": -4
   },
   "improvement_signals": [
+    "summary_depth_regression",
     "multi_source_synthesis_gap",
     "recurring_source_depth_gap"
   ],
@@ -2897,6 +2887,10 @@
       {
         "category": "日本経済",
         "cause": "material_topic_without_trusted_body"
+      },
+      {
+        "category": "日本経済",
+        "cause": "published_without_specialist_corroboration"
       },
       {
         "category": "日本経済",
@@ -3006,6 +3000,11 @@
       },
       {
         "category": "日本経済",
+        "cause": "published_without_specialist_corroboration",
+        "days": 2
+      },
+      {
+        "category": "日本経済",
         "cause": "web_seed_unavailable",
         "days": 2
       }
@@ -3034,7 +3033,8 @@
       ],
       "日本経済": [
         "topic_targeted_specialist_depth_recovery",
-        "bounded_reader_and_source_search_fallback"
+        "bounded_reader_and_source_search_fallback",
+        "retain_specialist_corroboration_priority"
       ],
       "YOASOBI / 幾田りら": [
         "topic_targeted_specialist_depth_recovery",

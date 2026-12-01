@@ -4,9 +4,9 @@
   "evidence_sha256": "de35113452cf0a24d64a7bad306b5dfdb65e078c2fae5914531672c58a083be6",
   "requests": 17,
   "candidate_events": 88,
-  "published_cards": 57,
-  "pending_events": 24,
-  "excluded_events": 7,
+  "published_cards": 47,
+  "pending_events": 19,
+  "excluded_events": 22,
   "model_requests_from_repository": 0,
   "additional_paid_api_requests": 0,
   "category_audit": [
@@ -69,11 +69,14 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 3,
       "decisions": {
-        "publish": 15,
-        "pending_validation": 4,
-        "insufficient_evidence": 3
+        "publish": 12,
+        "wrong_entity_or_category": 1,
+        "pending_validation": 2,
+        "duplicate_previous_event": 3,
+        "insufficient_evidence": 3,
+        "background_or_navigation": 1
       },
-      "final_cards": 15,
+      "final_cards": 12,
       "source_checks": 12,
       "unavailable_sources": 1,
       "resolved_searches": 29,
@@ -83,7 +86,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 10,
-      "pending_validation": 4,
+      "pending_validation": 2,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -219,10 +222,12 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 0,
       "decisions": {
-        "publish": 4,
-        "pending_validation": 3
+        "wrong_entity_or_category": 1,
+        "publish": 3,
+        "pending_validation": 2,
+        "background_or_navigation": 1
       },
-      "final_cards": 4,
+      "final_cards": 3,
       "source_checks": 12,
       "unavailable_sources": 3,
       "resolved_searches": 18,
@@ -232,7 +237,7 @@
       "depth_recovery_targeted_queries": 12,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 12,
-      "pending_validation": 3,
+      "pending_validation": 2,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -276,7 +281,8 @@
       "headline_only_events": 0,
       "decisions": {
         "publish": 2,
-        "pending_validation": 2
+        "pending_validation": 1,
+        "background_or_navigation": 1
       },
       "final_cards": 2,
       "source_checks": 12,
@@ -288,7 +294,7 @@
       "depth_recovery_targeted_queries": 0,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 0,
-      "pending_validation": 2,
+      "pending_validation": 1,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -347,11 +353,14 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 2,
       "decisions": {
-        "publish": 20,
+        "duplicate_previous_event": 1,
+        "publish": 17,
         "pending_validation": 4,
+        "wrong_entity_or_category": 1,
+        "duplicate_current_issue_event": 1,
         "insufficient_evidence": 2
       },
-      "final_cards": 20,
+      "final_cards": 17,
       "source_checks": 14,
       "unavailable_sources": 3,
       "resolved_searches": 31,
@@ -404,11 +413,13 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 1,
       "decisions": {
-        "publish": 4,
+        "wrong_entity_or_category": 1,
+        "duplicate_previous_event": 1,
+        "publish": 2,
         "insufficient_evidence": 1,
         "pending_validation": 1
       },
-      "final_cards": 4,
+      "final_cards": 2,
       "source_checks": 11,
       "unavailable_sources": 3,
       "resolved_searches": 39,
@@ -541,7 +552,8 @@
       "headline_only_events": 0,
       "decisions": {
         "publish": 10,
-        "pending_validation": 6
+        "pending_validation": 5,
+        "duplicate_previous_event": 1
       },
       "final_cards": 10,
       "source_checks": 17,
@@ -553,7 +565,7 @@
       "depth_recovery_targeted_queries": 8,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 8,
-      "pending_validation": 6,
+      "pending_validation": 5,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -578,7 +590,7 @@
           "titles": [
             "ASML's December Reckoning: Congress, China Servicing and the Buyback That Won't Move the Needle"
           ],
-          "decision": "pending_validation",
+          "decision": "duplicate_previous_event",
           "body_source_count": 1,
           "primary_body_available": false,
           "primary_body_cited": false,
@@ -654,10 +666,11 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 0,
       "decisions": {
-        "publish": 2,
-        "pending_validation": 4
+        "publish": 1,
+        "pending_validation": 4,
+        "background_or_navigation": 1
       },
-      "final_cards": 2,
+      "final_cards": 1,
       "source_checks": 13,
       "unavailable_sources": 4,
       "resolved_searches": 7,

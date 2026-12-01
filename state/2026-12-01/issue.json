@@ -98,129 +98,6 @@
     },
     {
       "watch_topic_id": "enterprise_infrastructure",
-      "title": "OpenAI、米Android向けウェアラブル連携の健康機能「ChatGPT Health」を開始",
-      "summary": "米Androidユーザー向けにウェアラブルデータと連携した健康機能「ChatGPT Health」を開始。 』2027年1月より全国17都市で開催！ ＠Press 2026年12月01日 九州朝日放送、深夜枠「KBC∞(無限)ナイト」で2027年度に放送する番組の企画を全国から募集 ～個人・法人を問わず、ジャンル不問で応募受付～ ＠Press 2026年12月01日 【江南 PLAN;S CLINIC】2026年12月の診療体制に関するお知らせ。 冬季休暇の渡韓に向けて、スキンブースター・リフティング・ボディ施術の日本語相談体制を整備 ＠Press 2026年12月01日 大阪・梅田の地下街「ホワイティうめだ」で豪華ペア旅行・家電ギフトカードなどが当たる『クリスマス抽選会』を12月11日～25日に開催！",
-      "section_id": "openai",
-      "category": "OpenAI",
-      "source_published_date": "2026-11-30",
-      "topic_value_class": "operational_status_change",
-      "priority_class": "standard",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-fb5d6117f5a9-2026-12-01.html",
-        "sources": [
-          {
-            "label": "chiba-tv.com",
-            "url": "https://www.chiba-tv.com/plus/detail/amp/2026112272336"
-          }
-        ],
-        "summary": "米Androidユーザー向けにウェアラブルデータと連携した健康機能「ChatGPT Health」を開始。 』2027年1月より全国17都市で開催！ ＠Press 2026年12月01日 九州朝日放送、深夜枠「KBC∞(無限)ナイト」で2027年度に放送する番組の企画を全国から募集 ～個人・法人を問わず、ジャンル不問で応募受付～ ＠Press 2026年12月01日 【江南 PLAN;S CLINIC】2026年12月の診療体制に関するお知らせ。 冬季休暇の渡韓に向けて、スキンブースター・リフティング・ボディ施術の日本語相談体制を整備 ＠Press 2026年12月01日 大阪・梅田の地下街「ホワイティうめだ」で豪華ペア旅行・家電ギフトカードなどが当たる『クリスマス抽選会』を12月11日～25日に開催！",
-        "summary_basis": {
-          "confirmed_facts": [
-            "米Androidユーザー向けにウェアラブルデータと連携した健康機能「ChatGPT Health」を開始。",
-            "』2027年1月より全国17都市で開催！",
-            "＠Press 2026年12月01日 九州朝日放送、深夜枠「KBC∞(無限)ナイト」で2027年度に放送する番組の企画を全国から募集 ～個人・法人を問わず、ジャンル不問で応募受付～ ＠Press 2026年12月01日 【江南 PLAN;S CLINIC】2026年12月の診療体制に関するお知らせ。",
-            "冬季休暇の渡韓に向けて、スキンブースター・リフティング・ボディ施術の日本語相談体制を整備 ＠Press 2026年12月01日 大阪・梅田の地下街「ホワイティうめだ」で豪華ペア旅行・家電ギフトカードなどが当たる『クリスマス抽選会』を12月11日～25日に開催！"
-          ],
-          "fact_sources": [
-            {
-              "fact": "米Androidユーザー向けにウェアラブルデータと連携した健康機能「ChatGPT Health」を開始。",
-              "source_urls": [
-                "https://www.chiba-tv.com/plus/detail/amp/2026112272336"
-              ]
-            },
-            {
-              "fact": "』2027年1月より全国17都市で開催！",
-              "source_urls": [
-                "https://www.chiba-tv.com/plus/detail/amp/2026112272336"
-              ]
-            },
-            {
-              "fact": "＠Press 2026年12月01日 九州朝日放送、深夜枠「KBC∞(無限)ナイト」で2027年度に放送する番組の企画を全国から募集 ～個人・法人を問わず、ジャンル不問で応募受付～ ＠Press 2026年12月01日 【江南 PLAN;S CLINIC】2026年12月の診療体制に関するお知らせ。",
-              "source_urls": [
-                "https://www.chiba-tv.com/plus/detail/amp/2026112272336"
-              ]
-            },
-            {
-              "fact": "冬季休暇の渡韓に向けて、スキンブースター・リフティング・ボディ施術の日本語相談体制を整備 ＠Press 2026年12月01日 大阪・梅田の地下街「ホワイティうめだ」で豪華ペア旅行・家電ギフトカードなどが当たる『クリスマス抽選会』を12月11日～25日に開催！",
-              "source_urls": [
-                "https://www.chiba-tv.com/plus/detail/amp/2026112272336"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-11-30"
-          ]
-        }
-      }
-    },
-    {
-      "watch_topic_id": "product_release",
-      "title": "Mac版ChatGPT、メモリ使用量が約40％削減",
-      "summary": "Mac版ChatGPTの基準となるメモリ使用量が1,406 MBから838 MBに減少した。 OpenAIの開発者Charlie Marsh氏がXで、Mac版ChatGPTの基準となるメモリ使用量を約2週間で40％以上減らしたと報告した。 11月8日から24日までの各バージョンを比較したところ、バージョンが進むにつれてメモリ使用量が段階的に減っていくことが確認された。 東京都の約3倍、「地質遺産100選」に認定 Nov 29,2026 20:00 100,454 5 . 女子中学生が発明した「海底のゴミ箱」、マイクロプラの96%を生まれる前に食い止める Nov 24,2026 13:00 64,162 1 . 地球に「第2の月」が誕生 Nov 10,2026 21:15 380,840 2 . 深海生物「シェンロン」の体内から「ドラゴンボール」を発見 Nov 24,2026 15:00 196,886 3 . アプリから“火をつけられる”スマホが発売 Nov 9,2026 17:00 140,383 4 . 結果として、大満足でした Dec 1,2026 12:00 このモバイルバッテリー、AirPodsサイズでケーブル2本内蔵。",
-      "section_id": "openai",
-      "category": "OpenAI",
-      "source_published_date": "2026-11-30",
-      "topic_value_class": "operational_status_change",
-      "priority_class": "standard",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-e003e69ee8bc-2026-12-01.html",
-        "sources": [
-          {
-            "label": "gizmodo.jp",
-            "url": "https://www.gizmodo.jp/article/2611-mac-chatgpt-memory-reduction/"
-          }
-        ],
-        "summary": "Mac版ChatGPTの基準となるメモリ使用量が1,406 MBから838 MBに減少した。 OpenAIの開発者Charlie Marsh氏がXで、Mac版ChatGPTの基準となるメモリ使用量を約2週間で40％以上減らしたと報告した。 11月8日から24日までの各バージョンを比較したところ、バージョンが進むにつれてメモリ使用量が段階的に減っていくことが確認された。 東京都の約3倍、「地質遺産100選」に認定 Nov 29,2026 20:00 100,454 5 . 女子中学生が発明した「海底のゴミ箱」、マイクロプラの96%を生まれる前に食い止める Nov 24,2026 13:00 64,162 1 . 地球に「第2の月」が誕生 Nov 10,2026 21:15 380,840 2 . 深海生物「シェンロン」の体内から「ドラゴンボール」を発見 Nov 24,2026 15:00 196,886 3 . アプリから“火をつけられる”スマホが発売 Nov 9,2026 17:00 140,383 4 . 結果として、大満足でした Dec 1,2026 12:00 このモバイルバッテリー、AirPodsサイズでケーブル2本内蔵。",
-        "summary_basis": {
-          "confirmed_facts": [
-            "Mac版ChatGPTの基準となるメモリ使用量が1,406 MBから838 MBに減少した。",
-            "OpenAIの開発者Charlie Marsh氏がXで、Mac版ChatGPTの基準となるメモリ使用量を約2週間で40％以上減らしたと報告した。",
-            "11月8日から24日までの各バージョンを比較したところ、バージョンが進むにつれてメモリ使用量が段階的に減っていくことが確認された。",
-            "東京都の約3倍、「地質遺産100選」に認定 Nov 29,2026 20:00 100,454 5 . 女子中学生が発明した「海底のゴミ箱」、マイクロプラの96%を生まれる前に食い止める Nov 24,2026 13:00 64,162 1 . 地球に「第2の月」が誕生 Nov 10,2026 21:15 380,840 2 . 深海生物「シェンロン」の体内から「ドラゴンボール」を発見 Nov 24,2026 15:00 196,886 3 . アプリから“火をつけられる”スマホが発売 Nov 9,2026 17:00 140,383 4 .",
-            "結果として、大満足でした Dec 1,2026 12:00 このモバイルバッテリー、AirPodsサイズでケーブル2本内蔵。"
-          ],
-          "fact_sources": [
-            {
-              "fact": "Mac版ChatGPTの基準となるメモリ使用量が1,406 MBから838 MBに減少した。",
-              "source_urls": [
-                "https://www.gizmodo.jp/article/2611-mac-chatgpt-memory-reduction/"
-              ]
-            },
-            {
-              "fact": "OpenAIの開発者Charlie Marsh氏がXで、Mac版ChatGPTの基準となるメモリ使用量を約2週間で40％以上減らしたと報告した。",
-              "source_urls": [
-                "https://www.gizmodo.jp/article/2611-mac-chatgpt-memory-reduction/"
-              ]
-            },
-            {
-              "fact": "11月8日から24日までの各バージョンを比較したところ、バージョンが進むにつれてメモリ使用量が段階的に減っていくことが確認された。",
-              "source_urls": [
-                "https://www.gizmodo.jp/article/2611-mac-chatgpt-memory-reduction/"
-              ]
-            },
-            {
-              "fact": "東京都の約3倍、「地質遺産100選」に認定 Nov 29,2026 20:00 100,454 5 . 女子中学生が発明した「海底のゴミ箱」、マイクロプラの96%を生まれる前に食い止める Nov 24,2026 13:00 64,162 1 . 地球に「第2の月」が誕生 Nov 10,2026 21:15 380,840 2 . 深海生物「シェンロン」の体内から「ドラゴンボール」を発見 Nov 24,2026 15:00 196,886 3 . アプリから“火をつけられる”スマホが発売 Nov 9,2026 17:00 140,383 4 .",
-              "source_urls": [
-                "https://www.gizmodo.jp/article/2611-mac-chatgpt-memory-reduction/"
-              ]
-            },
-            {
-              "fact": "結果として、大満足でした Dec 1,2026 12:00 このモバイルバッテリー、AirPodsサイズでケーブル2本内蔵。",
-              "source_urls": [
-                "https://www.gizmodo.jp/article/2611-mac-chatgpt-memory-reduction/"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-11-30"
-          ]
-        }
-      }
-    },
-    {
-      "watch_topic_id": "enterprise_infrastructure",
       "title": "スレッドワーク、Chatwork向けAIプランを開始し、ChatGPT・ClaudeとMCPで会話を検索・要約",
       "summary": "スレッドワークは2026年12月1日、Chatwork向けChrome拡張機能「スレッドワーク」のAIプランを提供開始した。 AIプランでは、返信ボタンを押し忘れた発言について、AIが返信先のスレッドを推定し、候補として表示する。 AI連携（MCP）により、ClaudeやChatGPTなどからチャットの読み出し、要約や検索が可能となる。 AIプランは年払い1ヶ月あたり700円、月払い840円（1ユーザーあたり・税別）で提供される。 AI連携は2026年12月31日まではベーシックプランでも利用可能。",
       "section_id": "openai",
@@ -659,64 +536,6 @@
     },
     {
       "watch_topic_id": "ipo_financing",
-      "title": "OpenAIとシスコ、eBPF技術を活用したインフラ防御プロジェクト「Shirudo」を発表",
-      "summary": "OpenAIとシスコは、eBPF技術を活用し、カーネルのソースコードを変更せずにインフラの防御機能を組み込むプロジェクト「Shirudo」を発表した。 Shirudoは、AIエージェントが脆弱性を発見し、サービスを中断することなく一時的な防御策「Shield」を作成・適用できる仕組みを提供する。 両社は、最近確認された重大な脆弱性「Java4shell」やPHPの脆弱性に対し、Shirudoが悪用を検知・ブロックするコードを生成できることを検証した。 Shirudoは、エージェント型フレームワークを活用することで、脆弱性が特定されるとすぐに、AI時代においてますます高速化する攻撃に対抗する。",
-      "section_id": "openai",
-      "category": "OpenAI",
-      "source_published_date": "2026-11-30",
-      "topic_value_class": "technical_or_product_shift",
-      "priority_class": "standard",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-c145c90aa63e-2026-12-01.html",
-        "sources": [
-          {
-            "label": "cloud.watch.impress.co.jp",
-            "url": "https://cloud.watch.impress.co.jp/docs/news/2159921.html"
-          }
-        ],
-        "summary": "OpenAIとシスコは、eBPF技術を活用し、カーネルのソースコードを変更せずにインフラの防御機能を組み込むプロジェクト「Shirudo」を発表した。 Shirudoは、AIエージェントが脆弱性を発見し、サービスを中断することなく一時的な防御策「Shield」を作成・適用できる仕組みを提供する。 両社は、最近確認された重大な脆弱性「Java4shell」やPHPの脆弱性に対し、Shirudoが悪用を検知・ブロックするコードを生成できることを検証した。 Shirudoは、エージェント型フレームワークを活用することで、脆弱性が特定されるとすぐに、AI時代においてますます高速化する攻撃に対抗する。",
-        "summary_basis": {
-          "confirmed_facts": [
-            "OpenAIとシスコは、eBPF技術を活用し、カーネルのソースコードを変更せずにインフラの防御機能を組み込むプロジェクト「Shirudo」を発表した。",
-            "Shirudoは、AIエージェントが脆弱性を発見し、サービスを中断することなく一時的な防御策「Shield」を作成・適用できる仕組みを提供する。",
-            "両社は、最近確認された重大な脆弱性「Java4shell」やPHPの脆弱性に対し、Shirudoが悪用を検知・ブロックするコードを生成できることを検証した。",
-            "Shirudoは、エージェント型フレームワークを活用することで、脆弱性が特定されるとすぐに、AI時代においてますます高速化する攻撃に対抗する。"
-          ],
-          "fact_sources": [
-            {
-              "fact": "OpenAIとシスコは、eBPF技術を活用し、カーネルのソースコードを変更せずにインフラの防御機能を組み込むプロジェクト「Shirudo」を発表した。",
-              "source_urls": [
-                "https://cloud.watch.impress.co.jp/docs/news/2159921.html"
-              ]
-            },
-            {
-              "fact": "Shirudoは、AIエージェントが脆弱性を発見し、サービスを中断することなく一時的な防御策「Shield」を作成・適用できる仕組みを提供する。",
-              "source_urls": [
-                "https://cloud.watch.impress.co.jp/docs/news/2159921.html"
-              ]
-            },
-            {
-              "fact": "両社は、最近確認された重大な脆弱性「Java4shell」やPHPの脆弱性に対し、Shirudoが悪用を検知・ブロックするコードを生成できることを検証した。",
-              "source_urls": [
-                "https://cloud.watch.impress.co.jp/docs/news/2159921.html"
-              ]
-            },
-            {
-              "fact": "Shirudoは、エージェント型フレームワークを活用することで、脆弱性が特定されるとすぐに、AI時代においてますます高速化する攻撃に対抗する。",
-              "source_urls": [
-                "https://cloud.watch.impress.co.jp/docs/news/2159921.html"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-11-30"
-          ]
-        }
-      }
-    },
-    {
-      "watch_topic_id": "ipo_financing",
       "title": "OpenAI、サム・アルトマンCEOとグレッグ・ブロックマン社長が人類の未来をコントロールし続けるべきだという声明を発表",
       "summary": "OpenAIのサム・アルトマンCEOとグレッグ・ブロックマン社長が連名で「People must remain in control of the future(人類は未来をコントロールし続けるべきだ)」と題した声明を発表しました。",
       "section_id": "openai",
@@ -743,57 +562,6 @@
               "fact": "OpenAIのサム・アルトマンCEOとグレッグ・ブロックマン社長が連名で「People must remain in control of the future(人類は未来をコントロールし続けるべきだ)」と題した声明を発表しました。",
               "source_urls": [
                 "https://gigazine.net/news/20261201-openai-ai-control/"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-12-01"
-          ]
-        }
-      }
-    },
-    {
-      "watch_topic_id": "china_sales",
-      "title": "Honda鈴鹿硬式野球部の選手・コーチの勇退を発表",
-      "summary": "勇退選手として18歳の岩井 天斗 投手（享栄高 - 名城大）がHonda鈴鹿硬式野球部で2年間プレーしたことを明らかにした 勇退選手として3 田野 孔誠 外野手（聖光学院高 - 青山学院大）がHonda鈴鹿硬式野球部で4年間活動したことを明らかにした コーチとして88 藤原 逸平氏がHonda鈴鹿硬式野球部を退任したことを明らかにした",
-      "section_id": "honda",
-      "category": "Honda",
-      "source_published_date": "2026-12-01",
-      "topic_value_class": "event_result_or_outcome",
-      "priority_class": "standard",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-050ce697d325-2026-12-01.html",
-        "sources": [
-          {
-            "label": "global.honda",
-            "url": "https://global.honda/jp/sports/baseball-suzuka/result/result2026/retirement.html"
-          }
-        ],
-        "summary": "勇退選手として18歳の岩井 天斗 投手（享栄高 - 名城大）がHonda鈴鹿硬式野球部で2年間プレーしたことを明らかにした 勇退選手として3 田野 孔誠 外野手（聖光学院高 - 青山学院大）がHonda鈴鹿硬式野球部で4年間活動したことを明らかにした コーチとして88 藤原 逸平氏がHonda鈴鹿硬式野球部を退任したことを明らかにした",
-        "summary_basis": {
-          "confirmed_facts": [
-            "勇退選手として18歳の岩井 天斗 投手（享栄高 - 名城大）がHonda鈴鹿硬式野球部で2年間プレーしたことを明らかにした",
-            "勇退選手として3 田野 孔誠 外野手（聖光学院高 - 青山学院大）がHonda鈴鹿硬式野球部で4年間活動したことを明らかにした",
-            "コーチとして88 藤原 逸平氏がHonda鈴鹿硬式野球部を退任したことを明らかにした"
-          ],
-          "fact_sources": [
-            {
-              "fact": "勇退選手として18歳の岩井 天斗 投手（享栄高 - 名城大）がHonda鈴鹿硬式野球部で2年間プレーしたことを明らかにした",
-              "source_urls": [
-                "https://global.honda/jp/sports/baseball-suzuka/result/result2026/retirement.html"
-              ]
-            },
-            {
-              "fact": "勇退選手として3 田野 孔誠 外野手（聖光学院高 - 青山学院大）がHonda鈴鹿硬式野球部で4年間活動したことを明らかにした",
-              "source_urls": [
-                "https://global.honda/jp/sports/baseball-suzuka/result/result2026/retirement.html"
-              ]
-            },
-            {
-              "fact": "コーチとして88 藤原 逸平氏がHonda鈴鹿硬式野球部を退任したことを明らかにした",
-              "source_urls": [
-                "https://global.honda/jp/sports/baseball-suzuka/result/result2026/retirement.html"
               ]
             }
           ],
@@ -1042,64 +810,6 @@
           ],
           "source_dates": [
             "2026-11-29"
-          ]
-        }
-      }
-    },
-    {
-      "watch_topic_id": "dragon_iss",
-      "title": "SpaceX、Falcon 9でノースロップ・グラムマンのCygnus XL貨物船をISSへ打ち上げ",
-      "summary": "SpaceXのファルコン9ロケットが2026年11月29日、フロリダ州ケープカナベラル宇宙軍基地からノースロップ・グラムマンのCygnus XL貨物船を打ち上げた。 Cygnus XLは約5トン以上の貨物を搭載し、ISS向けの25回目の補給ミッションとして運航する。 ファルコン9の第1段は打ち上げから約7分半でLZ-40へ着陸した。 Cygnus XLはISSのUnityモジュールの地球側ポートに接続され、2027年5月までドッキングする。",
-      "section_id": "spacex",
-      "category": "SpaceX",
-      "source_published_date": "2026-11-30",
-      "topic_value_class": "event_result_or_outcome",
-      "priority_class": "standard",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-9643944cf463-2026-12-01.html",
-        "sources": [
-          {
-            "label": "tech.yahoo.com",
-            "url": "https://tech.yahoo.com/science/articles/spacex-falcon-9-rocket-launching-110000465.html"
-          }
-        ],
-        "summary": "SpaceXのファルコン9ロケットが2026年11月29日、フロリダ州ケープカナベラル宇宙軍基地からノースロップ・グラムマンのCygnus XL貨物船を打ち上げた。 Cygnus XLは約5トン以上の貨物を搭載し、ISS向けの25回目の補給ミッションとして運航する。 ファルコン9の第1段は打ち上げから約7分半でLZ-40へ着陸した。 Cygnus XLはISSのUnityモジュールの地球側ポートに接続され、2027年5月までドッキングする。",
-        "summary_basis": {
-          "confirmed_facts": [
-            "SpaceXのファルコン9ロケットが2026年11月29日、フロリダ州ケープカナベラル宇宙軍基地からノースロップ・グラムマンのCygnus XL貨物船を打ち上げた。",
-            "Cygnus XLは約5トン以上の貨物を搭載し、ISS向けの25回目の補給ミッションとして運航する。",
-            "ファルコン9の第1段は打ち上げから約7分半でLZ-40へ着陸した。",
-            "Cygnus XLはISSのUnityモジュールの地球側ポートに接続され、2027年5月までドッキングする。"
-          ],
-          "fact_sources": [
-            {
-              "fact": "SpaceXのファルコン9ロケットが2026年11月29日、フロリダ州ケープカナベラル宇宙軍基地からノースロップ・グラムマンのCygnus XL貨物船を打ち上げた。",
-              "source_urls": [
-                "https://tech.yahoo.com/science/articles/spacex-falcon-9-rocket-launching-110000465.html"
-              ]
-            },
-            {
-              "fact": "Cygnus XLは約5トン以上の貨物を搭載し、ISS向けの25回目の補給ミッションとして運航する。",
-              "source_urls": [
-                "https://tech.yahoo.com/science/articles/spacex-falcon-9-rocket-launching-110000465.html"
-              ]
-            },
-            {
-              "fact": "ファルコン9の第1段は打ち上げから約7分半でLZ-40へ着陸した。",
-              "source_urls": [
-                "https://tech.yahoo.com/science/articles/spacex-falcon-9-rocket-launching-110000465.html"
-              ]
-            },
-            {
-              "fact": "Cygnus XLはISSのUnityモジュールの地球側ポートに接続され、2027年5月までドッキングする。",
-              "source_urls": [
-                "https://tech.yahoo.com/science/articles/spacex-falcon-9-rocket-launching-110000465.html"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-11-30"
           ]
         }
       }
@@ -1383,57 +1093,6 @@
       }
     },
     {
-      "watch_topic_id": "ai_mna_compute",
-      "title": "テスラとスペースXの合併成立確率は83%に上昇",
-      "summary": "テスラとスペースXは、エルンスト・ムスク氏が率いる両社が株式交換による合併に向けて交渉を進めている。 Kalshiのイベント契約によると、2027年3月1日までの合併成立確率は11ポイント増の83%となっている。 Kalshiの市場は、合併の確率を2月までに76%と評価している。",
-      "section_id": "spacex",
-      "category": "SpaceX",
-      "source_published_date": "2026-12-01",
-      "topic_value_class": "decision_or_policy",
-      "priority_class": "standard",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-ba7334d46079-2026-12-01.html",
-        "sources": [
-          {
-            "label": "news.kalshi.com",
-            "url": "https://news.kalshi.com/p/tesla-spacex-merger-odds-traders-price-52-chance-of-deal-by-year-end"
-          }
-        ],
-        "summary": "テスラとスペースXは、エルンスト・ムスク氏が率いる両社が株式交換による合併に向けて交渉を進めている。 Kalshiのイベント契約によると、2027年3月1日までの合併成立確率は11ポイント増の83%となっている。 Kalshiの市場は、合併の確率を2月までに76%と評価している。",
-        "summary_basis": {
-          "confirmed_facts": [
-            "テスラとスペースXは、エルンスト・ムスク氏が率いる両社が株式交換による合併に向けて交渉を進めている。",
-            "Kalshiのイベント契約によると、2027年3月1日までの合併成立確率は11ポイント増の83%となっている。",
-            "Kalshiの市場は、合併の確率を2月までに76%と評価している。"
-          ],
-          "fact_sources": [
-            {
-              "fact": "テスラとスペースXは、エルンスト・ムスク氏が率いる両社が株式交換による合併に向けて交渉を進めている。",
-              "source_urls": [
-                "https://news.kalshi.com/p/tesla-spacex-merger-odds-traders-price-52-chance-of-deal-by-year-end"
-              ]
-            },
-            {
-              "fact": "Kalshiのイベント契約によると、2027年3月1日までの合併成立確率は11ポイント増の83%となっている。",
-              "source_urls": [
-                "https://news.kalshi.com/p/tesla-spacex-merger-odds-traders-price-52-chance-of-deal-by-year-end"
-              ]
-            },
-            {
-              "fact": "Kalshiの市場は、合併の確率を2月までに76%と評価している。",
-              "source_urls": [
-                "https://news.kalshi.com/p/tesla-spacex-merger-odds-traders-price-52-chance-of-deal-by-year-end"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-12-01"
-          ]
-        }
-      }
-    },
-    {
       "watch_topic_id": "business_contracts",
       "title": "Kyivstar、圏外でもKyiv Digitalアプリを利用可能にするStarlink Direct to Cellサービスを開始",
       "summary": "Kyivstarは、Starlink Direct to Cell技術を通じて、地上の携帯電話網が利用できない場合でも市からの通知を受け取れるサービスを開始した Kyivstarは2025年11月に、この技術の導入を開始した",
@@ -1582,57 +1241,6 @@
           ],
           "source_dates": [
             "2026-11-30"
-          ]
-        }
-      }
-    },
-    {
-      "watch_topic_id": "starship_status",
-      "title": "AWS re:InventでFalcon Cloud Securityのアップグレードを発表、クラウドセキュリティのARRが10億ドル超に",
-      "summary": "AWS re:InventでFalcon Cloud Security Platformのアップグレードに関する更新を提供した。 クラウドセキュリティのエンドユーザー・エンタイトルメント・レート（ARR）が前四半期に10億ドルを超えた。 株式は16.32ドル上昇し、233.52ドルで取引された。",
-      "section_id": "spacex",
-      "category": "SpaceX",
-      "source_published_date": "2026-12-01",
-      "topic_value_class": "decision_or_policy",
-      "priority_class": "standard",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-64a6fe68def8-2026-12-01.html",
-        "sources": [
-          {
-            "label": "seekingalpha.com",
-            "url": "https://seekingalpha.com/news/4677398-crowdstrike-climbs-8-amid-falcon-update"
-          }
-        ],
-        "summary": "AWS re:InventでFalcon Cloud Security Platformのアップグレードに関する更新を提供した。 クラウドセキュリティのエンドユーザー・エンタイトルメント・レート（ARR）が前四半期に10億ドルを超えた。 株式は16.32ドル上昇し、233.52ドルで取引された。",
-        "summary_basis": {
-          "confirmed_facts": [
-            "AWS re:InventでFalcon Cloud Security Platformのアップグレードに関する更新を提供した。",
-            "クラウドセキュリティのエンドユーザー・エンタイトルメント・レート（ARR）が前四半期に10億ドルを超えた。",
-            "株式は16.32ドル上昇し、233.52ドルで取引された。"
-          ],
-          "fact_sources": [
-            {
-              "fact": "AWS re:InventでFalcon Cloud Security Platformのアップグレードに関する更新を提供した。",
-              "source_urls": [
-                "https://seekingalpha.com/news/4677398-crowdstrike-climbs-8-amid-falcon-update"
-              ]
-            },
-            {
-              "fact": "クラウドセキュリティのエンドユーザー・エンタイトルメント・レート（ARR）が前四半期に10億ドルを超えた。",
-              "source_urls": [
-                "https://seekingalpha.com/news/4677398-crowdstrike-climbs-8-amid-falcon-update"
-              ]
-            },
-            {
-              "fact": "株式は16.32ドル上昇し、233.52ドルで取引された。",
-              "source_urls": [
-                "https://seekingalpha.com/news/4677398-crowdstrike-climbs-8-amid-falcon-update"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-12-01"
           ]
         }
       }
@@ -2125,117 +1733,6 @@
           ],
           "source_dates": [
             "2026-11-30"
-          ]
-        }
-      }
-    },
-    {
-      "watch_topic_id": "employment_consumption",
-      "title": "ドイツ11月CPI速報値は前年比2.6％、予想を下回る",
-      "summary": "ドイツ11月消費者物価指数（CPI）速報値は前年比2.6％で、前月比は0.5％減少した。",
-      "section_id": "japan_economy",
-      "category": "日本経済",
-      "source_published_date": "2026-11-30",
-      "topic_value_class": "event_result_or_outcome",
-      "priority_class": "standard",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-07c27d6f557b-2026-12-01.html",
-        "sources": [
-          {
-            "label": "zai.diamond.jp",
-            "url": "https://zai.diamond.jp/articles/-/499902"
-          }
-        ],
-        "summary": "ドイツ11月消費者物価指数（CPI）速報値は前年比2.6％で、前月比は0.5％減少した。",
-        "summary_basis": {
-          "confirmed_facts": [
-            "ドイツ11月消費者物価指数（CPI）速報値は前年比2.6％で、前月比は0.5％減少した。"
-          ],
-          "fact_sources": [
-            {
-              "fact": "ドイツ11月消費者物価指数（CPI）速報値は前年比2.6％で、前月比は0.5％減少した。",
-              "source_urls": [
-                "https://zai.diamond.jp/articles/-/499902"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-11-30"
-          ]
-        }
-      }
-    },
-    {
-      "watch_topic_id": "employment_consumption",
-      "title": "2027年4月から2年間、食料品の消費税率を8％から1％に引き下げる法案が国会で審議中",
-      "summary": "2027年4月から2年間、飲食料品の消費税率を8％から1％に引き下げる法案が国会で審議されている 2025年の平均給与は前年より1.9％増えた一方で、物価は3.2％、食料の物価は6.8％上がっている 2026年10月の消費者物価指数は前年同月比で2.3％上がっている 2人以上の世帯では、ガソリン代や車の購入費などの自動車等関係費に月平均2万8308円を使っている 日本銀行は2026年9月に政策金利を1.25％程度に引き上げ、10月の会合でも据え置いた",
-      "section_id": "japan_economy",
-      "category": "日本経済",
-      "source_published_date": "2026-11-29",
-      "topic_value_class": "decision_or_policy",
-      "priority_class": "standard",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-106d858d3aa9-2026-12-01.html",
-        "sources": [
-          {
-            "label": "news.yahoo.co.jp",
-            "url": "https://news.yahoo.co.jp/articles/78a24a5e5fa73ab1ec0f1cc6436349fd760b2ce7"
-          },
-          {
-            "label": "limo.media",
-            "url": "https://limo.media/articles/-/149022"
-          }
-        ],
-        "summary": "2027年4月から2年間、飲食料品の消費税率を8％から1％に引き下げる法案が国会で審議されている 2025年の平均給与は前年より1.9％増えた一方で、物価は3.2％、食料の物価は6.8％上がっている 2026年10月の消費者物価指数は前年同月比で2.3％上がっている 2人以上の世帯では、ガソリン代や車の購入費などの自動車等関係費に月平均2万8308円を使っている 日本銀行は2026年9月に政策金利を1.25％程度に引き上げ、10月の会合でも据え置いた",
-        "summary_basis": {
-          "confirmed_facts": [
-            "2027年4月から2年間、飲食料品の消費税率を8％から1％に引き下げる法案が国会で審議されている",
-            "2025年の平均給与は前年より1.9％増えた一方で、物価は3.2％、食料の物価は6.8％上がっている",
-            "2026年10月の消費者物価指数は前年同月比で2.3％上がっている",
-            "2人以上の世帯では、ガソリン代や車の購入費などの自動車等関係費に月平均2万8308円を使っている",
-            "日本銀行は2026年9月に政策金利を1.25％程度に引き上げ、10月の会合でも据え置いた"
-          ],
-          "fact_sources": [
-            {
-              "fact": "2027年4月から2年間、飲食料品の消費税率を8％から1％に引き下げる法案が国会で審議されている",
-              "source_urls": [
-                "https://news.yahoo.co.jp/articles/78a24a5e5fa73ab1ec0f1cc6436349fd760b2ce7",
-                "https://limo.media/articles/-/149022"
-              ]
-            },
-            {
-              "fact": "2025年の平均給与は前年より1.9％増えた一方で、物価は3.2％、食料の物価は6.8％上がっている",
-              "source_urls": [
-                "https://news.yahoo.co.jp/articles/78a24a5e5fa73ab1ec0f1cc6436349fd760b2ce7",
-                "https://limo.media/articles/-/149022"
-              ]
-            },
-            {
-              "fact": "2026年10月の消費者物価指数は前年同月比で2.3％上がっている",
-              "source_urls": [
-                "https://news.yahoo.co.jp/articles/78a24a5e5fa73ab1ec0f1cc6436349fd760b2ce7",
-                "https://limo.media/articles/-/149022"
-              ]
-            },
-            {
-              "fact": "2人以上の世帯では、ガソリン代や車の購入費などの自動車等関係費に月平均2万8308円を使っている",
-              "source_urls": [
-                "https://news.yahoo.co.jp/articles/78a24a5e5fa73ab1ec0f1cc6436349fd760b2ce7",
-                "https://limo.media/articles/-/149022"
-              ]
-            },
-            {
-              "fact": "日本銀行は2026年9月に政策金利を1.25％程度に引き上げ、10月の会合でも据え置いた",
-              "source_urls": [
-                "https://news.yahoo.co.jp/articles/78a24a5e5fa73ab1ec0f1cc6436349fd760b2ce7",
-                "https://limo.media/articles/-/149022"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-11-29"
           ]
         }
       }
@@ -2754,7 +2251,7 @@
     },
     {
       "watch_topic_id": "india_vietnam_markets_supply_chain",
-      "title": "中国製造業PMIが拡張圏へ回復、設備製造PMIは50.3",
+      "title": "中国製造業の生産指数が50.5に回復、設備製造PMIは50.3",
       "summary": "中国の製造業PMIは11月に49.4となり、生産指数は前月比0.7ポイント上昇して50.5となり拡張圏へ回復した。 財務省によると、中国は既に進行中のプロジェクトを優先し、投資プロジェクトを支援するため、未使用の配分枠として地方自治体の特別目的債に2,500億元（約372.7億米ドル）を割り当てた。 設備製造業のPMIは11月に50.3となり、拡張閾値を維持した。 中国は11月の製造業生産を支える要因として、温（ウェン）氏が主要プロジェクトの建設を挙げたため、投資プロジェクトの加速に向けた取り組みを強化した。",
       "section_id": "asia",
       "category": "アジア経済",
@@ -2763,7 +2260,7 @@
       "priority_class": "standard",
       "change_class": "new_event",
       "detail": {
-        "slug": "auto-3e5fabc7f0a9-2026-12-01.html",
+        "slug": "auto-8a2e10d601ed-2026-12-01.html",
         "sources": [
           {
             "label": "english.news.cn",
@@ -2966,50 +2463,6 @@
           ]
         }
       }
-    },
-    {
-      "watch_topic_id": "us_prices_jobs_fed",
-      "title": "連邦準備制度理事会、SVB破綻の独立レビューを委託",
-      "summary": "連邦準備制度理事会の監督担当副議長ミシェル・ブラウマンは、シリコンバレー銀行の破綻に関する独立レビューをスターリング・トラスト・サイエンスに委託した。 南カリフォルニアはサイクロン嵐による広範囲な洪水に備えている",
-      "section_id": "north_america",
-      "category": "北米経済",
-      "source_published_date": "2026-12-01",
-      "topic_value_class": "decision_or_policy",
-      "priority_class": "standard",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-c294d04db643-2026-12-01.html",
-        "sources": [
-          {
-            "label": "wtvbam.com",
-            "url": "https://wtvbam.com/2026/11/30/fed-hired-consultant-provides-deeper-look-into-silicon-valley-banks-failure/"
-          }
-        ],
-        "summary": "連邦準備制度理事会の監督担当副議長ミシェル・ブラウマンは、シリコンバレー銀行の破綻に関する独立レビューをスターリング・トラスト・サイエンスに委託した。 南カリフォルニアはサイクロン嵐による広範囲な洪水に備えている",
-        "summary_basis": {
-          "confirmed_facts": [
-            "連邦準備制度理事会の監督担当副議長ミシェル・ブラウマンは、シリコンバレー銀行の破綻に関する独立レビューをスターリング・トラスト・サイエンスに委託した。",
-            "南カリフォルニアはサイクロン嵐による広範囲な洪水に備えている"
-          ],
-          "fact_sources": [
-            {
-              "fact": "連邦準備制度理事会の監督担当副議長ミシェル・ブラウマンは、シリコンバレー銀行の破綻に関する独立レビューをスターリング・トラスト・サイエンスに委託した。",
-              "source_urls": [
-                "https://wtvbam.com/2026/11/30/fed-hired-consultant-provides-deeper-look-into-silicon-valley-banks-failure/"
-              ]
-            },
-            {
-              "fact": "南カリフォルニアはサイクロン嵐による広範囲な洪水に備えている",
-              "source_urls": [
-                "https://wtvbam.com/2026/11/30/fed-hired-consultant-provides-deeper-look-into-silicon-valley-banks-failure/"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-12-01"
-          ]
-        }
-      }
     }
   ],
   "coverage_manifest": {
@@ -3029,18 +2482,6 @@
     },
     {
       "category": "OpenAI",
-      "request_id": "openai-02-994b94cb2bba8062",
-      "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"シスコとOpenAI、eBPFを活用した自己防御型インフラプロジェクト「Shirudo」を開始\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f06\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-04-efd4b775de1c828a",
-      "event_id": "g017",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g017\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g017\", \"title\": \"OpenAI、Mac版ChatGPTのメモリ使用量を約40％削減\", \"reasons\": [\"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"2026年11月30日 午後4時13分 CST | 更新：6時間前 Googleに追加 Googleで好みのソースとして追加 これは最初のAIモデルではありませんでしたが、最初にバズり、AIを技術進歩の最前線に押し出しました。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "OpenAI",
       "request_id": "openai-05-9ab163deb5451880",
       "event_id": "g022",
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g022\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g022\", \"title\": \"OpenAIとAnthropicが投資家向けにAI規制の枠組みを求める\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
@@ -3050,12 +2491,6 @@
       "request_id": "honda-01-af764acc3d053060",
       "event_id": "g004",
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"ホンダ、新自動車政策の承認・施行まで現行価格を維持\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "Honda",
-      "request_id": "honda-01-af764acc3d053060",
-      "event_id": "g001",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"Hondaアトラス・カーズ・リミテッド、過去四半期の結果と同様であれば株価が30%上昇する可能性があると予測\", \"reasons\": [\"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "Honda",
@@ -3070,12 +2505,6 @@
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"メルセデス、ドライバーズランキング2位を確保、フェラーリがコンストラクターズ2位を確定\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
-      "category": "F1",
-      "request_id": "f1-01-b7025f2fb0562589",
-      "event_id": "g002",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"F1カタールGP 2026年、予選と決勝の結果が公式に発表される\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
       "category": "SpaceX",
       "request_id": "spacex-01-ee75483f97756a3a",
       "event_id": "g006",
@@ -3084,8 +2513,8 @@
     {
       "category": "SpaceX",
       "request_id": "spacex-02-812e0c469c4c4d6c",
-      "event_id": "g009",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"テスラとスペースX、株式交換を含む合併交渉を進めている可能性\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "event_id": "g008",
+      "reason": "83% is a prediction-market price for an agreement before March 1, not unconditional actual completion probability; summary also mistranslates Elon Musk. Re-review exact deadlines and attribution."
     },
     {
       "category": "SpaceX",
@@ -3132,14 +2561,14 @@
     {
       "category": "アジア経済",
       "request_id": "asia-03-b2c429405276c88f",
-      "event_id": "g016",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"ASML、11月16日から20日の間に44万5千株の自社株買いを実施\", \"reasons\": [\"macro_subject_relevance\", \"summary_repetition\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "アジア経済",
-      "request_id": "asia-03-b2c429405276c88f",
       "event_id": "g015",
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"米国、中国企業向けのAIチップ利用を禁止する新規制を発令\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "北米経済",
+      "request_id": "north_america-01-d778c71a9c6ecfd5",
+      "event_id": "g006",
+      "reason": "Genuine second independent review is new, but published headline describes historical commissioning and second point cites unrelated California flood headline. Retain as pending for a new grounded review, not as an exclusion."
     },
     {
       "category": "北米経済",
@@ -3156,15 +2585,9 @@
     {
       "category": "北米経済",
       "request_id": "north_america-01-d778c71a9c6ecfd5",
-      "event_id": "g001",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"S&P 500 ETFのVWAPがさらに下落する可能性\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e005:f01\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "北米経済",
-      "request_id": "north_america-01-d778c71a9c6ecfd5",
       "event_id": "g003",
       "reason": "each point needs Japanese text and exact source fact IDs"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 4件、Honda 3件、F1 2件、SpaceX 4件、日本経済 1件、アジア経済 6件、北米経済 4件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 2件、Honda 2件、F1 1件、SpaceX 4件、日本経済 1件、アジア経済 5件、北米経済 4件。"
 }

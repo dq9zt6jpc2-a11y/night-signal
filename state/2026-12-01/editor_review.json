@@ -90,55 +90,8 @@
           },
           {
             "event_id": "g002",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "OpenAI、米Android向けウェアラブル連携の健康機能「ChatGPT Health」を開始",
-                "summary_points": [
-                  {
-                    "text": "米Androidユーザー向けにウェアラブルデータと連携した健康機能「ChatGPT Health」を開始。",
-                    "source_fact_ids": [
-                      "e005:f02",
-                      "e005:f04"
-                    ],
-                    "evidence_ids": [
-                      "e005"
-                    ]
-                  },
-                  {
-                    "text": "』2027年1月より全国17都市で開催！",
-                    "source_fact_ids": [
-                      "e005:f02"
-                    ],
-                    "evidence_ids": [
-                      "e005"
-                    ]
-                  },
-                  {
-                    "text": "＠Press 2026年12月01日 九州朝日放送、深夜枠「KBC∞(無限)ナイト」で2027年度に放送する番組の企画を全国から募集 ～個人・法人を問わず、ジャンル不問で応募受付～ ＠Press 2026年12月01日 【江南 PLAN;S CLINIC】2026年12月の診療体制に関するお知らせ。",
-                    "source_fact_ids": [
-                      "e005:f04"
-                    ],
-                    "evidence_ids": [
-                      "e005"
-                    ]
-                  },
-                  {
-                    "text": "冬季休暇の渡韓に向けて、スキンブースター・リフティング・ボディ施術の日本語相談体制を整備 ＠Press 2026年12月01日 大阪・梅田の地下街「ホワイティうめだ」で豪華ペア旅行・家電ギフトカードなどが当たる『クリスマス抽選会』を12月11日～25日に開催！",
-                    "source_fact_ids": [
-                      "e005:f05"
-                    ],
-                    "evidence_ids": [
-                      "e005"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "operational_status_change",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "wrong_entity_or_category",
+            "items": []
           },
           {
             "event_id": "g001",
@@ -155,63 +108,8 @@
         "events": [
           {
             "event_id": "g006",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "Mac版ChatGPT、メモリ使用量が約40％削減",
-                "summary_points": [
-                  {
-                    "text": "Mac版ChatGPTの基準となるメモリ使用量が1,406 MBから838 MBに減少した。",
-                    "source_fact_ids": [
-                      "e002:f02"
-                    ],
-                    "evidence_ids": [
-                      "e002"
-                    ]
-                  },
-                  {
-                    "text": "OpenAIの開発者Charlie Marsh氏がXで、Mac版ChatGPTの基準となるメモリ使用量を約2週間で40％以上減らしたと報告した。",
-                    "source_fact_ids": [
-                      "e002:f03"
-                    ],
-                    "evidence_ids": [
-                      "e002"
-                    ]
-                  },
-                  {
-                    "text": "11月8日から24日までの各バージョンを比較したところ、バージョンが進むにつれてメモリ使用量が段階的に減っていくことが確認された。",
-                    "source_fact_ids": [
-                      "e002:f06"
-                    ],
-                    "evidence_ids": [
-                      "e002"
-                    ]
-                  },
-                  {
-                    "text": "東京都の約3倍、「地質遺産100選」に認定 Nov 29,2026 20:00 100,454 5 . 女子中学生が発明した「海底のゴミ箱」、マイクロプラの96%を生まれる前に食い止める Nov 24,2026 13:00 64,162 1 . 地球に「第2の月」が誕生 Nov 10,2026 21:15 380,840 2 . 深海生物「シェンロン」の体内から「ドラゴンボール」を発見 Nov 24,2026 15:00 196,886 3 . アプリから“火をつけられる”スマホが発売 Nov 9,2026 17:00 140,383 4 .",
-                    "source_fact_ids": [
-                      "e002:f10"
-                    ],
-                    "evidence_ids": [
-                      "e002"
-                    ]
-                  },
-                  {
-                    "text": "結果として、大満足でした Dec 1,2026 12:00 このモバイルバッテリー、AirPodsサイズでケーブル2本内蔵。",
-                    "source_fact_ids": [
-                      "e002:f13"
-                    ],
-                    "evidence_ids": [
-                      "e002"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "operational_status_change",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "duplicate_previous_event",
+            "items": []
           },
           {
             "event_id": "g007",
@@ -321,9 +219,8 @@
           },
           {
             "event_id": "g008",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"シスコとOpenAI、eBPFを活用した自己防御型インフラプロジェクト「Shirudo」を開始\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f06\"]}], \"unpublishable_items\": []}"
+            "decision": "duplicate_previous_event",
+            "items": []
           }
         ]
       }
@@ -614,58 +511,8 @@
           },
           {
             "event_id": "g020",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "OpenAIとシスコ、eBPF技術を活用したインフラ防御プロジェクト「Shirudo」を発表",
-                "summary_points": [
-                  {
-                    "text": "OpenAIとシスコは、eBPF技術を活用し、カーネルのソースコードを変更せずにインフラの防御機能を組み込むプロジェクト「Shirudo」を発表した。",
-                    "source_fact_ids": [
-                      "e005:f01",
-                      "e005:f02",
-                      "e005:f03",
-                      "e005:f06"
-                    ],
-                    "evidence_ids": [
-                      "e005"
-                    ]
-                  },
-                  {
-                    "text": "Shirudoは、AIエージェントが脆弱性を発見し、サービスを中断することなく一時的な防御策「Shield」を作成・適用できる仕組みを提供する。",
-                    "source_fact_ids": [
-                      "e005:f07",
-                      "e005:f08"
-                    ],
-                    "evidence_ids": [
-                      "e005"
-                    ]
-                  },
-                  {
-                    "text": "両社は、最近確認された重大な脆弱性「Java4shell」やPHPの脆弱性に対し、Shirudoが悪用を検知・ブロックするコードを生成できることを検証した。",
-                    "source_fact_ids": [
-                      "e005:f10"
-                    ],
-                    "evidence_ids": [
-                      "e005"
-                    ]
-                  },
-                  {
-                    "text": "Shirudoは、エージェント型フレームワークを活用することで、脆弱性が特定されるとすぐに、AI時代においてますます高速化する攻撃に対抗する。",
-                    "source_fact_ids": [
-                      "e005:f11"
-                    ],
-                    "evidence_ids": [
-                      "e005"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "technical_or_product_shift",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "duplicate_previous_event",
+            "items": []
           },
           {
             "event_id": "g021",
@@ -708,9 +555,8 @@
           },
           {
             "event_id": "g017",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g017\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g017\", \"title\": \"OpenAI、Mac版ChatGPTのメモリ使用量を約40％削減\", \"reasons\": [\"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"2026年11月30日 午後4時13分 CST | 更新：6時間前 Googleに追加 Googleで好みのソースとして追加 これは最初のAIモデルではありませんでしたが、最初にバズり、AIを技術進歩の最前線に押し出しました。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "decision": "background_or_navigation",
+            "items": []
           }
         ]
       }
@@ -734,45 +580,8 @@
         "events": [
           {
             "event_id": "g002",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "Honda鈴鹿硬式野球部の選手・コーチの勇退を発表",
-                "summary_points": [
-                  {
-                    "text": "勇退選手として18歳の岩井 天斗 投手（享栄高 - 名城大）がHonda鈴鹿硬式野球部で2年間プレーしたことを明らかにした",
-                    "source_fact_ids": [
-                      "e001:f02"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "勇退選手として3 田野 孔誠 外野手（聖光学院高 - 青山学院大）がHonda鈴鹿硬式野球部で4年間活動したことを明らかにした",
-                    "source_fact_ids": [
-                      "e001:f06"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "コーチとして88 藤原 逸平氏がHonda鈴鹿硬式野球部を退任したことを明らかにした",
-                    "source_fact_ids": [
-                      "e001:f08"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "event_result_or_outcome",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "wrong_entity_or_category",
+            "items": []
           },
           {
             "event_id": "g006",
@@ -905,9 +714,8 @@
           },
           {
             "event_id": "g001",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"Hondaアトラス・カーズ・リミテッド、過去四半期の結果と同様であれば株価が30%上昇する可能性があると予測\", \"reasons\": [\"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "decision": "background_or_navigation",
+            "items": []
           },
           {
             "event_id": "g005",
@@ -999,9 +807,8 @@
           },
           {
             "event_id": "g002",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"F1カタールGP 2026年、予選と決勝の結果が公式に発表される\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "decision": "background_or_navigation",
+            "items": []
           }
         ]
       }
@@ -1012,56 +819,8 @@
         "events": [
           {
             "event_id": "g002",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "SpaceX、Falcon 9でノースロップ・グラムマンのCygnus XL貨物船をISSへ打ち上げ",
-                "summary_points": [
-                  {
-                    "text": "SpaceXのファルコン9ロケットが2026年11月29日、フロリダ州ケープカナベラル宇宙軍基地からノースロップ・グラムマンのCygnus XL貨物船を打ち上げた。",
-                    "source_fact_ids": [
-                      "e007:f03"
-                    ],
-                    "evidence_ids": [
-                      "e007"
-                    ]
-                  },
-                  {
-                    "text": "Cygnus XLは約5トン以上の貨物を搭載し、ISS向けの25回目の補給ミッションとして運航する。",
-                    "source_fact_ids": [
-                      "e007:f02",
-                      "e007:f07"
-                    ],
-                    "evidence_ids": [
-                      "e007"
-                    ]
-                  },
-                  {
-                    "text": "ファルコン9の第1段は打ち上げから約7分半でLZ-40へ着陸した。",
-                    "source_fact_ids": [
-                      "e007:f04"
-                    ],
-                    "evidence_ids": [
-                      "e007"
-                    ]
-                  },
-                  {
-                    "text": "Cygnus XLはISSのUnityモジュールの地球側ポートに接続され、2027年5月までドッキングする。",
-                    "source_fact_ids": [
-                      "e007:f12",
-                      "e007:f14"
-                    ],
-                    "evidence_ids": [
-                      "e007"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "event_result_or_outcome",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "duplicate_previous_event",
+            "items": []
           },
           {
             "event_id": "g001",
@@ -1315,46 +1074,9 @@
           },
           {
             "event_id": "g008",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "テスラとスペースXの合併成立確率は83%に上昇",
-                "summary_points": [
-                  {
-                    "text": "テスラとスペースXは、エルンスト・ムスク氏が率いる両社が株式交換による合併に向けて交渉を進めている。",
-                    "source_fact_ids": [
-                      "e004:f03",
-                      "e004:f05"
-                    ],
-                    "evidence_ids": [
-                      "e004"
-                    ]
-                  },
-                  {
-                    "text": "Kalshiのイベント契約によると、2027年3月1日までの合併成立確率は11ポイント増の83%となっている。",
-                    "source_fact_ids": [
-                      "e004:f14"
-                    ],
-                    "evidence_ids": [
-                      "e004"
-                    ]
-                  },
-                  {
-                    "text": "Kalshiの市場は、合併の確率を2月までに76%と評価している。",
-                    "source_fact_ids": [
-                      "e004:f01"
-                    ],
-                    "evidence_ids": [
-                      "e004"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "decision_or_policy",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "83% is a prediction-market price for an agreement before March 1, not unconditional actual completion probability; summary also mistranslates Elon Musk. Re-review exact deadlines and attribution."
           },
           {
             "event_id": "g014",
@@ -1489,51 +1211,13 @@
           },
           {
             "event_id": "g012",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "AWS re:InventでFalcon Cloud Securityのアップグレードを発表、クラウドセキュリティのARRが10億ドル超に",
-                "summary_points": [
-                  {
-                    "text": "AWS re:InventでFalcon Cloud Security Platformのアップグレードに関する更新を提供した。",
-                    "source_fact_ids": [
-                      "e009:f02"
-                    ],
-                    "evidence_ids": [
-                      "e009"
-                    ]
-                  },
-                  {
-                    "text": "クラウドセキュリティのエンドユーザー・エンタイトルメント・レート（ARR）が前四半期に10億ドルを超えた。",
-                    "source_fact_ids": [
-                      "e009:f01"
-                    ],
-                    "evidence_ids": [
-                      "e009"
-                    ]
-                  },
-                  {
-                    "text": "株式は16.32ドル上昇し、233.52ドルで取引された。",
-                    "source_fact_ids": [
-                      "e009:f03"
-                    ],
-                    "evidence_ids": [
-                      "e009"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "decision_or_policy",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "wrong_entity_or_category",
+            "items": []
           },
           {
             "event_id": "g009",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"テスラとスペースX、株式交換を含む合併交渉を進めている可能性\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "decision": "duplicate_current_issue_event",
+            "items": []
           }
         ]
       }
@@ -2025,97 +1709,13 @@
         "events": [
           {
             "event_id": "g004",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "ドイツ11月CPI速報値は前年比2.6％、予想を下回る",
-                "summary_points": [
-                  {
-                    "text": "ドイツ11月消費者物価指数（CPI）速報値は前年比2.6％で、前月比は0.5％減少した。",
-                    "source_fact_ids": [
-                      "e002:f01"
-                    ],
-                    "evidence_ids": [
-                      "e002"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "event_result_or_outcome",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "wrong_entity_or_category",
+            "items": []
           },
           {
             "event_id": "g003",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "2027年4月から2年間、食料品の消費税率を8％から1％に引き下げる法案が国会で審議中",
-                "summary_points": [
-                  {
-                    "text": "2027年4月から2年間、飲食料品の消費税率を8％から1％に引き下げる法案が国会で審議されている",
-                    "source_fact_ids": [
-                      "e003:f03",
-                      "e004:f08"
-                    ],
-                    "evidence_ids": [
-                      "e003",
-                      "e004"
-                    ]
-                  },
-                  {
-                    "text": "2025年の平均給与は前年より1.9％増えた一方で、物価は3.2％、食料の物価は6.8％上がっている",
-                    "source_fact_ids": [
-                      "e003:f02",
-                      "e004:f07"
-                    ],
-                    "evidence_ids": [
-                      "e003",
-                      "e004"
-                    ]
-                  },
-                  {
-                    "text": "2026年10月の消費者物価指数は前年同月比で2.3％上がっている",
-                    "source_fact_ids": [
-                      "e003:f09",
-                      "e004:f12"
-                    ],
-                    "evidence_ids": [
-                      "e003",
-                      "e004"
-                    ]
-                  },
-                  {
-                    "text": "2人以上の世帯では、ガソリン代や車の購入費などの自動車等関係費に月平均2万8308円を使っている",
-                    "source_fact_ids": [
-                      "e003:f11",
-                      "e004:f13"
-                    ],
-                    "evidence_ids": [
-                      "e003",
-                      "e004"
-                    ]
-                  },
-                  {
-                    "text": "日本銀行は2026年9月に政策金利を1.25％程度に引き上げ、10月の会合でも据え置いた",
-                    "source_fact_ids": [
-                      "e003:f13",
-                      "e004:f15"
-                    ],
-                    "evidence_ids": [
-                      "e003",
-                      "e004"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "decision_or_policy",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "duplicate_previous_event",
+            "items": []
           },
           {
             "event_id": "g002",
@@ -2610,7 +2210,7 @@
             "decision": "publish",
             "items": [
               {
-                "title": "中国製造業PMIが拡張圏へ回復、設備製造PMIは50.3",
+                "title": "中国製造業の生産指数が50.5に回復、設備製造PMIは50.3",
                 "summary_points": [
                   {
                     "text": "中国の製造業PMIは11月に49.4となり、生産指数は前月比0.7ポイント上昇して50.5となり拡張圏へ回復した。",
@@ -2776,9 +2376,8 @@
           },
           {
             "event_id": "g016",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"ASML、11月16日から20日の間に44万5千株の自社株買いを実施\", \"reasons\": [\"macro_subject_relevance\", \"summary_repetition\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "decision": "duplicate_previous_event",
+            "items": []
           },
           {
             "event_id": "g015",
@@ -2848,37 +2447,9 @@
           },
           {
             "event_id": "g006",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "連邦準備制度理事会、SVB破綻の独立レビューを委託",
-                "summary_points": [
-                  {
-                    "text": "連邦準備制度理事会の監督担当副議長ミシェル・ブラウマンは、シリコンバレー銀行の破綻に関する独立レビューをスターリング・トラスト・サイエンスに委託した。",
-                    "source_fact_ids": [
-                      "e004:f01",
-                      "e004:f10"
-                    ],
-                    "evidence_ids": [
-                      "e004"
-                    ]
-                  },
-                  {
-                    "text": "南カリフォルニアはサイクロン嵐による広範囲な洪水に備えている",
-                    "source_fact_ids": [
-                      "e004:f11"
-                    ],
-                    "evidence_ids": [
-                      "e004"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "decision_or_policy",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Genuine second independent review is new, but published headline describes historical commissioning and second point cites unrelated California flood headline. Retain as pending for a new grounded review, not as an exclusion."
           },
           {
             "event_id": "g005",
@@ -2894,9 +2465,8 @@
           },
           {
             "event_id": "g001",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"S&P 500 ETFのVWAPがさらに下落する可能性\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e005:f01\"]}], \"unpublishable_items\": []}"
+            "decision": "background_or_navigation",
+            "items": []
           },
           {
             "event_id": "g003",
@@ -2907,5 +2477,151 @@
         ]
       }
     }
-  ]
+  ],
+  "operator_correction": {
+    "contract": "night-signal-operator-correction-v1",
+    "issue_date": "2026-12-01",
+    "base_review_blob": "490e477563a9c0e9f936a8befbaa5dc883620825",
+    "provenance": "interactive-editorial-audit",
+    "changes": [
+      {
+        "request_id": "openai-01-0f23788fc2fba05c",
+        "event_id": "g002",
+        "previous_decision": "publish",
+        "decision": "wrong_entity_or_category",
+        "reason": "The only source is a TCL tablet bargain article with unrelated promotional listings; it cannot establish an OpenAI Android Health release. The claimed release already appears in previous_updates.",
+        "previous_title": "OpenAI、米Android向けウェアラブル連携の健康機能「ChatGPT Health」を開始"
+      },
+      {
+        "request_id": "openai-02-994b94cb2bba8062",
+        "event_id": "g006",
+        "previous_decision": "publish",
+        "decision": "duplicate_previous_event",
+        "reason": "The three material facts (1406 to 838 MB, about 40%, Nov 8–24) are already in previous_updates. Other published points are unrelated Gizmodo ranking/advertising text.",
+        "previous_title": "Mac版ChatGPT、メモリ使用量が約40％削減"
+      },
+      {
+        "request_id": "honda-01-af764acc3d053060",
+        "event_id": "g002",
+        "previous_decision": "publish",
+        "decision": "wrong_entity_or_category",
+        "reason": "Company baseball player/staff departures, not monitored automotive business. Number 18 is a uniform number, not evidence of age.",
+        "previous_title": "Honda鈴鹿硬式野球部の選手・コーチの勇退を発表"
+      },
+      {
+        "request_id": "spacex-02-812e0c469c4c4d6c",
+        "event_id": "g012",
+        "previous_decision": "publish",
+        "decision": "wrong_entity_or_category",
+        "reason": "CrowdStrike Falcon Cloud Security, not SpaceX. ARR is annual recurring revenue, not end-user entitlement rate.",
+        "previous_title": "AWS re:InventでFalcon Cloud Securityのアップグレードを発表、クラウドセキュリティのARRが10億ドル超に"
+      },
+      {
+        "request_id": "japan_economy-01-0e2c49996828bb0b",
+        "event_id": "g004",
+        "previous_decision": "publish",
+        "decision": "wrong_entity_or_category",
+        "reason": "Source explicitly concerns German CPI; Japan time is merely a timestamp, not Japanese economic activity.",
+        "previous_title": "ドイツ11月CPI速報値は前年比2.6％、予想を下回る"
+      },
+      {
+        "request_id": "japan_economy-01-0e2c49996828bb0b",
+        "event_id": "g003",
+        "previous_decision": "publish",
+        "decision": "duplicate_previous_event",
+        "reason": "Every published point appears in prior issue. No new legislative action is documented; the household spending simulation is commentary rather than a new policy event.",
+        "previous_title": "2027年4月から2年間、食料品の消費税率を8％から1％に引き下げる法案が国会で審議中"
+      },
+      {
+        "request_id": "spacex-01-ee75483f97756a3a",
+        "event_id": "g002",
+        "previous_decision": "publish",
+        "decision": "duplicate_previous_event",
+        "reason": "Prior issue already reports the Nov 29 NG-25 launch, cargo weight, first-stage return, orbital deployment and berthing plan. Keep today's distinct cargo-research details in g007.",
+        "previous_title": "SpaceX、Falcon 9でノースロップ・グラムマンのCygnus XL貨物船をISSへ打ち上げ"
+      },
+      {
+        "request_id": "openai-04-efd4b775de1c828a",
+        "event_id": "g020",
+        "previous_decision": "publish",
+        "decision": "duplicate_previous_event",
+        "reason": "Previous_updates already reports the same Shirudo announcement, eBPF, interim Shields and Java/PHP validation; no distinct new action.",
+        "previous_title": "OpenAIとシスコ、eBPF技術を活用したインフラ防御プロジェクト「Shirudo」を発表"
+      },
+      {
+        "request_id": "openai-02-994b94cb2bba8062",
+        "event_id": "g008",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "Same Nov 30 Cisco/OpenAI Shirudo launch already reported in previous issue, not another deployment."
+      },
+      {
+        "request_id": "openai-04-efd4b775de1c828a",
+        "event_id": "g017",
+        "previous_decision": "pending_validation",
+        "decision": "background_or_navigation",
+        "reason": "Anniversary history of 2022 launch with unrelated page navigation; no new Mac memory update."
+      },
+      {
+        "request_id": "honda-01-af764acc3d053060",
+        "event_id": "g001",
+        "previous_decision": "pending_validation",
+        "decision": "background_or_navigation",
+        "reason": "Forum user comments and speculation, not verified new Honda results or official guidance."
+      },
+      {
+        "request_id": "f1-01-b7025f2fb0562589",
+        "event_id": "g002",
+        "previous_decision": "pending_validation",
+        "decision": "background_or_navigation",
+        "reason": "Both bodies contain only race archive navigation, no race result data."
+      },
+      {
+        "request_id": "north_america-01-d778c71a9c6ecfd5",
+        "event_id": "g001",
+        "previous_decision": "pending_validation",
+        "decision": "background_or_navigation",
+        "reason": "Only sign-in/comment UI and view count; no verified market fact."
+      },
+      {
+        "request_id": "spacex-02-812e0c469c4c4d6c",
+        "event_id": "g009",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_current_issue_event",
+        "reason": "Same WSJ all-stock merger report covered by retained g011; no independent deal confirmation."
+      },
+      {
+        "request_id": "asia-03-b2c429405276c88f",
+        "event_id": "g016",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "Nov 30 audit already adjudicated same ASML buyback article; November 16–20 buyback is old; MATCH Act opposition covered in today's retained g001/g014."
+      },
+      {
+        "request_id": "north_america-01-d778c71a9c6ecfd5",
+        "event_id": "g006",
+        "previous_decision": "publish",
+        "decision": "pending_validation",
+        "reason": "Genuine second independent review is new, but published headline describes historical commissioning and second point cites unrelated California flood headline. Retain as pending for a new grounded review, not as an exclusion.",
+        "previous_title": "連邦準備制度理事会、SVB破綻の独立レビューを委託"
+      },
+      {
+        "request_id": "spacex-02-812e0c469c4c4d6c",
+        "event_id": "g008",
+        "previous_decision": "publish",
+        "decision": "pending_validation",
+        "reason": "83% is a prediction-market price for an agreement before March 1, not unconditional actual completion probability; summary also mistranslates Elon Musk. Re-review exact deadlines and attribution.",
+        "previous_title": "テスラとスペースXの合併成立確率は83%に上昇"
+      },
+      {
+        "request_id": "asia-02-5c91e2d550fa525e",
+        "event_id": "g009",
+        "previous_decision": "publish",
+        "decision": "publish",
+        "reason": "Correct misleading headline: NBS headline PMI remains 49.4; production sub-index rose to 50.5; equipment manufacturing PMI 50.3. Preserve validated body, only title changes.",
+        "previous_title": "中国製造業PMIが拡張圏へ回復、設備製造PMIは50.3",
+        "replacement_title": "中国製造業の生産指数が50.5に回復、設備製造PMIは50.3"
+      }
+    ]
+  }
 }
