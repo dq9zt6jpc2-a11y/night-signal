@@ -16,7 +16,7 @@ TREE = "a" * 40
 class RecoveryTest(unittest.TestCase):
     def run_case(self, *, published=False, complete=False, issue=TODAY,
                  committed=False, now="1800", releases=(), pages=(), editors=(),
-                 free=True, api_failure=False, failure="", source_id="", today=TODAY, published_source=""):
+                 free=True, api_failure=False, failure="", source_id="", today=TODAY, published_source="", verified_publication="", operator_corrected=False):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
             binpath = path / "bin"
@@ -50,11 +50,11 @@ else: sys.exit(2)
             audit = path / "audit.json"
             out = path / "out.txt"
             log = path / "dispatch.jsonl"
-            audit.write_text(json.dumps({"issue_date": issue, "published": published, "edition_complete": complete, "headline_repair_run_id": failure, "headline_repair_editor_id": source_id, "published_independent_run_id": published_source}))
+            audit.write_text(json.dumps({"issue_date": issue, "published": published, "edition_complete": complete, "headline_repair_run_id": failure, "headline_repair_editor_id": source_id, "published_independent_run_id": published_source, "verified_publication_run_id":verified_publication,"operator_corrected":operator_corrected}))
             env = dict(os.environ, PATH=str(binpath)+os.pathsep+os.environ["PATH"],
                        MOCK_DATE=today, MOCK_YESTERDAY=TODAY if today == "2026-12-01" else "2026-11-29", MOCK_TIME=now, MOCK_TREE=TREE,
                        MOCK_DISPATCH=str(log), MOCK_API_FAILURE=str(api_failure).lower(),
-                       FREE_AI_VERIFIED=str(free).lower(), AUTO_PUBLISH_ENABLED=str(free).lower())
+                       FREE_AI_VERIFIED=str(free).lower(), AUTO_PUBLISH_ENABLED=str(free).lower(), CURRENT_VERIFIED_PUBLICATION_ID=verified_publication)
             env.update({"MOCK_cloud-review-publish.yml": json.dumps(releases),
                         "MOCK_pages.yml": json.dumps(pages),
                         "MOCK_independent-editor-trial.yml": json.dumps(editors)})
@@ -180,15 +180,16 @@ else: sys.exit(2)
             self.assertIn("resume_run_id=" + source, calls[0])
             self.assertIn("supplement=true", calls[0])
         for history, source in [([{**second, "conclusion": "failure"}, first], "456"),
-                                ([{**first, "conclusion": "failure"}], "456"),
-                                ([first, second, third], "999")]:
+                                ([{**first, "conclusion": "failure"}], "456")]:
             calls, _ = self.run_case(published=True, committed=True, today="2026-12-01",
                                      now="0037", editors=history, published_source=source)
             self.assertEqual(calls, [])
-        # Same-day fallback must not redeploy an already published supplement.
+        # A fourth progress-bearing supplement is not blocked by a count cap.
         calls, _ = self.run_case(published=True, committed=True, now="1800",
                                  editors=[third, second, first], published_source="999")
-        self.assertEqual(calls, [])
+        self.assertEqual(len(calls),1)
+        self.assertIn("resume_run_id=999",calls[0])
+        self.assertEqual(self.run_case(published=True,committed=True,now="2045",editors=[third,second,first],published_source="999")[0],[])
 
     def test_overnight_lost_newest_supplement_handoff(self):
         first = {"displayTitle": "Independent editor supplement " + TODAY,
@@ -211,6 +212,16 @@ else: sys.exit(2)
                 self.assertEqual(self.run_case(**args,free=False)[0], [])
         self.assertEqual(self.run_case(published=True, committed=True, today="2026-12-01",
                          now="0500", editors=[first,second], published_source="456")[0], [])
+
+    def test_verified_publisher_can_advance_without_scheduler_delay(self):
+        running={"databaseId":777,"status":"in_progress"}
+        args=dict(published=True,committed=True,now="1410",editors=[self.probe()],published_source="123",releases=[running])
+        self.assertEqual(self.run_case(**args)[0],[])
+        calls,_=self.run_case(**args,verified_publication="777")
+        self.assertEqual(len(calls),1)
+        self.assertIn("resume_run_id=123",calls[0])
+        self.assertEqual(self.run_case(**{**args,"releases":[running,{"databaseId":778,"status":"in_progress"}]},verified_publication="777")[0],[])
+        self.assertEqual(self.run_case(published=True,committed=True,editors=[self.probe()],operator_corrected=True)[0],[])
 
     def test_free_only_and_api_failure(self):
         self.assertEqual(self.run_case(editors=[self.probe()], free=False)[0], [])

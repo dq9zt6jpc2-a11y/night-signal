@@ -23,6 +23,13 @@ list_runs() {
 }
 publications="$(list_runs cloud-review-publish.yml)"
 pages="$(list_runs pages.yml)"
+# Only a verified publisher may ignore its own still-running workflow.
+# The scheduled watchdog always sees the unfiltered list and cannot race it.
+current_publication="${CURRENT_VERIFIED_PUBLICATION_ID:-}"
+if [[ "$current_publication" =~ ^[0-9]+$ && "$published" == true && "$complete" != true ]] &&
+   [[ "$(jq -r '.verified_publication_run_id // ""' "$audit")" == "$current_publication" ]]; then
+  publications="$(jq -c --arg id "$current_publication" '[.[] | select((.databaseId|tostring) != $id)]' <<< "$publications")"
+fi
 if jq -e 'length >= 100 or any(.[]; .status != "completed")' <<< "$publications" >/dev/null ||
    jq -e 'length >= 100 or any(.[]; .status != "completed")' <<< "$pages" >/dev/null; then
   mark_handled
@@ -79,10 +86,13 @@ if [[ "$published" == true && "$complete" != true &&
   title="Independent editor supplement $issue_date"
   previous="$(jq -r --arg title "$title" '[.[] | select(.displayTitle == $title)] | length' <<< "$editors")"
   source="$(jq -r '.published_independent_run_id // ""' "$audit")"
-  # Allow at most three supplements, and only after the preceding supplement
-  # has actually advanced the reader-visible edition. The publication gate
-  # requires a strict reduction of pending events without losing accepted cards.
-  # A failed or non-progressing supplement must not start another model run.
+  if [[ "$(jq -r '.operator_corrected // false' "$audit")" == true && ! "$source" =~ ^[0-9]+$ ]]; then
+    mark_handled
+    exit 0
+  fi
+  # Every further supplement requires actual reader-visible progress, not a
+  # fixed event/run quota. The trial separately enforces actual resource and
+  # time reservations. A failed or non-progressing run stops the chain.
   latest="$(jq -r --arg title "$title" '[.[] | select(.displayTitle == $title)] | sort_by(.databaseId) | last | .databaseId // empty' <<< "$editors")"
   # A completed newer supplement may have lost its publisher dispatch, even
   # after midnight or after reaching the inference cap. Recover only the newest
@@ -97,7 +107,7 @@ if [[ "$published" == true && "$complete" != true &&
     fi
     exit 0
   fi
-  if [[ "$previous" -lt 3 && "$source" =~ ^[0-9]+$ &&
+  if [[ ( "$same_day" != true || "$now" < "2045" ) && "$source" =~ ^[0-9]+$ &&
         ( "$previous" == 0 || "$source" == "$latest" ) ]] &&
      jq -e --arg id "$source" 'any(.[]; (.databaseId|tostring) == $id and .conclusion == "success")' <<< "$editors" >/dev/null; then
     mark_handled
