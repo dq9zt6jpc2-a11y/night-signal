@@ -452,17 +452,6 @@ jobs:
             python3 scripts/publication_audit.py "$ISSUE_DATE"
           } 2>&1 | tee "$RUNNER_TEMP/verify.log"
 
-      - name: Resolve remaining candidates once after confirming provisional publication
-        if: ${{ steps.verify.outcome == 'success' && env.INDEPENDENT_RUN_ID != '' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if jq -e '.pending_editorial_events | length > 0' "state/$ISSUE_DATE/issue.json" >/dev/null &&
-             [[ "$(gh run view "$INDEPENDENT_RUN_ID" --json displayTitle --jq .displayTitle)" == "Independent editor watchdog probe $ISSUE_DATE" ]]; then
-            gh workflow run independent-editor-trial.yml --ref main -f "issue_date=$ISSUE_DATE" \
-              -f "resume_run_id=$INDEPENDENT_RUN_ID" -f "supplement=true"
-          fi
-
       - name: Preserve reader-side verification evidence
         if: ${{ always() && steps.verify.outcome != 'skipped' }}
         uses: actions/upload-artifact@v7.0.1
@@ -473,6 +462,7 @@ jobs:
           retention-days: 90
 
       - name: Publish compact success or validator feedback for recovery
+        id: feedback
         if: ${{ always() && env.VALIDATION_ONLY != 'true' && env.ISSUE_DATE != '' }}
         continue-on-error: true
         env:
@@ -499,6 +489,25 @@ jobs:
             --step "pages_watch=${{ steps.first_pages_watch.outcome }}" \
             --step "verify=${{ steps.verify.outcome }}" \
             --publish
+
+      - name: Advance verified provisional edition without waiting for a scheduled heartbeat
+        if: ${{ steps.verify.outcome == 'success' && steps.feedback.outcome == 'success' && env.INDEPENDENT_RUN_ID != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FREE_AI_VERIFIED: ${{ vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED }}
+          AUTO_PUBLISH_ENABLED: ${{ vars.NIGHT_SIGNAL_EDITOR_AUTO_PUBLISH }}
+          CURRENT_VERIFIED_PUBLICATION_ID: ${{ github.run_id }}
+        run: |
+          if jq -e '.pending_editorial_events | length > 0' "state/$ISSUE_DATE/issue.json" >/dev/null; then
+            feedback="$(gh api "repos/$GITHUB_REPOSITORY/contents/cloud-feedback/$ISSUE_DATE/status.json?ref=night-signal-feedback-$ISSUE_DATE" --jq .content | base64 -d)"
+            # The recorded receipt, not the fact that Pages returned success,
+            # identifies the exact reader-visible input to the next editor.
+            [[ "$(jq -r '.independent_run_id // ""' <<< "$feedback")" == "$INDEPENDENT_RUN_ID" ]]
+            [[ "$(jq -r '.workflow_run_id // ""' <<< "$feedback")" == "$GITHUB_RUN_ID" ]]
+            jq -n --arg issue "$ISSUE_DATE" --arg source "$INDEPENDENT_RUN_ID" --arg run "$GITHUB_RUN_ID" \
+              '{issue_date:$issue,published:true,edition_complete:false,published_independent_run_id:$source,verified_publication_run_id:$run}' > "$RUNNER_TEMP/verified-continuation.json"
+            bash scripts/recover_release_checkpoint.sh "$RUNNER_TEMP/verified-continuation.json" "$GITHUB_OUTPUT"
+          fi
 
       - name: Preserve deterministic failure checkpoints
         if: ${{ always() }}

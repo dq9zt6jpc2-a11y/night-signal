@@ -640,7 +640,11 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                 raise RecoverableReviewError(json.dumps(exc.details, ensure_ascii=False)[:2400]) from exc
 
         evidence_rows = source_event.get("evidence", [])
-        if evidence_rows and all(row.get("evidence_depth") == "headline" for row in evidence_rows):
+        if evidence_rows and all(row.get("evidence_depth") == "headline" or not str(row.get("body","")).strip() for row in evidence_rows):
+            if any(row.get("evidence_depth") == "body" for row in evidence_rows):
+                raise ResourceDeferred("body text unavailable in sealed Evidence; source recovery required")
+            # Headline-only evidence has no citable fact IDs; preserve the
+            # existing insufficient-evidence decision rather than inventing facts.
             response = {"events": [{"event_id": event_id, "decision": "insufficient_evidence", "items": []}]}
             validate(response)
             entry = {"request_id": request_id, "response": response, "checkpoint_id": checkpoint_id}
@@ -822,13 +826,13 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
 
     by_request = {req["request_id"]: [] for req in requests}
     prefetch = (lambda group: batch_drafts(group, infer, instructions)) if resume is None else None
-    for entry in review_all_candidates(tasks, review_one, trial, allow_pending=resume is not None, prefetch=prefetch):
+    for entry in review_all_candidates(tasks, review_one, trial, allow_pending=True, prefetch=prefetch):
         by_request[entry["request_id"]].extend(entry["response"]["events"])
     responses = [
         {"request_id": request_id, "response": {"events": events}}
         for request_id, events in by_request.items()
     ]
-    review_path = trial / "candidate_review.json"
+    review_path = trial / "candidate_review.unvalidated.json"
     editor.write_json_atomic(review_path, {
         "contract": packet["contract"],
         "issue_date": issue_date,
@@ -836,9 +840,11 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
         "evaluation": {"provider": "cloudflare-workers-ai", "model": MODEL},
         "responses": responses,
     })
-    return editor.apply_review(
+    receipt = editor.apply_review(
         issue_date, evidence_path=evidence_path, review_path=review_path, state_root=state_root
     )
+    review_path.replace(trial / "candidate_review.json")
+    return receipt
 
 
 def retry_not_before(header, now, provider_message=""):
