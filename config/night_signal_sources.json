@@ -35,6 +35,7 @@
       {"label": "SoftBank Group YouTube", "url": "https://www.youtube.com/user/SoftBankCorp", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "Honda": [
+      {"label":"Honda Atlas Pakistan official","url":"https://www.honda.com.pk/","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["regional_production","official_product_demand"]},
       {"label": "Honda News", "url": "https://global.honda/en/newsroom/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["earnings_guidance", "china_sales", "hybrid_ev_strategy", "regional_production", "official_product_demand"]},
       {"label": "Honda IR", "url": "https://global.honda/en/investors/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["market_price_reaction", "earnings_guidance"]},
       {"label": "Honda Racing", "url": "https://honda.racing/", "source_role": "primary_or_official", "channel": "web", "source_class": "official"},
@@ -104,6 +105,7 @@
       {"label": "YOASOBI YouTube", "url": "https://www.youtube.com/channel/UCvpredjG93ifbCP1Y77JyFA", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "アジア経済": [
+      {"label":"China MOFCOM trade management notices","url":"https://www.mofcom.gov.cn/zcfb/dwmygl/index.html","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["china_macro_policy","ai_compute_semiconductor_controls"]},
       {"label":"China MOFCOM policy releases","url":"https://www.mofcom.gov.cn/zcfb/","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["china_macro_policy","ai_compute_semiconductor_controls"]},
       {"label":"USTR press releases","url":"https://ustr.gov/about/policy-offices/press-office/press-releases","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["china_macro_policy","india_vietnam_markets_supply_chain"]},
       {"label":"China NBS native-language releases","url":"https://www.stats.gov.cn/sj/zxfb/","source_role":"primary_or_official","channel":"web","source_class":"official_dataset","depth_topic_ids":["china_macro_policy"]},
@@ -126,6 +128,7 @@
       {"label": "Reserve Bank of India YouTube", "url": "https://www.youtube.com/channel/UCIfCOl43tunZVNYafeC4RQA", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "北米経済": [
+      {"label":"S&P DJI press release archive","url":"https://press.spglobal.com/index.php?category=784&l=50","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["us_markets_fund_flows_rates"]},
       {"label":"S&P DJI index announcements","url":"https://www.spglobal.com/spdji/en/index-announcements/","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["us_markets_fund_flows_rates"]},
       {"label":"Federal Reserve supervision and regulation","url":"https://www.federalreserve.gov/supervisionreg.htm","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["us_prices_jobs_fed"]},
       {"label":"Starling independent bank review","url":"https://insights.starlingtrust.com/special-feature.php?slug=2023-review","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["us_prices_jobs_fed"]},
