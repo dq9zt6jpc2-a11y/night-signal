@@ -2502,6 +2502,45 @@ def known_subject_mismatch_v2(category_label: str, title: str) -> bool:
     return False
 
 
+EDITOR_SCOPE_POLICY_V3_FROM = "2026-12-02"
+
+def known_subject_mismatch_v3(category_label: str, title: str, source_text: str = "") -> bool:
+    """Narrow subject collisions reproduced in the Dec 1 edition."""
+    if category_label == "SpaceX" and re.search(r"\bCrowdStrike\b|Falcon\s+Cloud\s+Security|クラウドストライク", title, re.I):
+        return not bool(re.search(r"SpaceX|スペース\s*X|Starlink|スターリンク", title, re.I))
+    if category_label == "Honda" and re.search(r"硬式野球部|野球部", title):
+        return bool(re.search(r"勇退|退任|選手|コーチ|試合|大会", title))
+    if category_label == "日本経済" and re.search(r"(?:ドイツ|独[・\s]|Germany|German).{0,40}(?:CPI|消費者物価|インフレ|inflation)", title, re.I):
+        return not bool(re.search(r"日本経済|日銀|日本銀行|日本企業|日本株|円相場|円高|円安|\bBOJ\b", title, re.I))
+    if category_label == "OpenAI" and re.search(r"ChatGPT\s*Health|ChatGPTヘルス", title, re.I) and source_text:
+        return not bool(re.search(r"ChatGPT\s*Health|ChatGPTヘルス", source_text, re.I))
+    return False
+
+
+def contaminated_reader_fact_v3(fact: str) -> bool:
+    """Reject explicit navigation or unrelated numbered story lists."""
+    if re.search(r"Comments\s+Leave a Reply|Advertisement\s+Advertisement|"
+                 r"Google優先ソースに追加|Googleに追加\s+Googleで好みのソース|"
+                 r"他にも興味を持つかもしれないニュース|Google検索でギズモードを\s*お気に入りに追加|"
+                 r"Keep reading\s*\*\s*\*\s*\*|\bRanking\s+1\s*\.", fact,re.I):
+        return True
+    ranked = re.findall(r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2},\s*20\d{2}\s+\d{1,2}:\d{2}\s+[\d,]+\s+\d+\s*\.", fact,re.I)
+    return len(ranked)>=2
+
+
+def pmi_headline_mismatch_v3(title: str, facts: list[str]) -> bool:
+    """Do not present a production sub-index as headline manufacturing PMI."""
+    if not re.search(r"中国.{0,12}製造業\s*PMI.{0,12}(?:拡張圏|拡大圏)", title,re.I):
+        return False
+    if re.search(r"生産指数|生産サブ指数|production index",title,re.I):
+        return False
+    for fact in facts:
+        match = re.search(r"製造業(?:購買担当者景気指数[（(])?\s*PMI[）)]?(?:は|が|：|:)\s*(?:\d{1,2}月に)?\s*(\d{2}(?:\.\d+)?)",fact,re.I)
+        if match and float(match.group(1))<50:
+            return True
+    return False
+
+
 def historical_ipo_headline_v2(title: str, facts: list[str], issue_date: str) -> bool:
     """An IPO retrospective must be titled by the new disclosure, not old listing."""
     if not re.search(r"IPO.{0,30}(?:実施|上場|調達)|上場.{0,30}(?:実施|調達)|"
@@ -2537,6 +2576,7 @@ def publication_evidence_record(
         not title
         or not excerpt
         or (issue_date >= EDITOR_SCOPE_POLICY_V2_FROM and known_subject_mismatch_v2(category_label, title))
+        or (issue_date >= EDITOR_SCOPE_POLICY_V3_FROM and known_subject_mismatch_v3(category_label, title))
         or not editor_candidate_boundary(
             category_label,
             title,
@@ -4415,7 +4455,9 @@ def clean_extracted_body_v2(body: str) -> str:
     tail = re.search(
         r"■関連キーワード|今、あなたにオススメ|\[\s*Login to comment\s*\]|"
         r"\bSort by\b.{0,50}\bOldest\b|A favor to ask while you're here|"
-        r"As the Lord Leads, Pray with Us|\b(?:Sponsored Content|Recommended for you|Reader Comments)\b",
+        r"As the Lord Leads, Pray with Us|\b(?:Sponsored Content|Recommended for you|Reader Comments)\b|"
+        r"Comments\s+Leave a Reply|他にも興味を持つかもしれないニュース：|"
+        r"Advertisement\s+Advertisement\s+Advertisement.{0,250}\bRanking\s+1\s*\.",
         body, re.I,
     )
     if tail:
@@ -5943,6 +5985,11 @@ def normalize_result(
         rejection_checks = [
             ("invalid_summary_point", invalid_point_shape),
             ("subject_collision_v2", issue_date >= EDITOR_SCOPE_POLICY_V2_FROM and known_subject_mismatch_v2(str(category.get("label", "")), title)),
+            ("subject_collision_v3", issue_date >= EDITOR_SCOPE_POLICY_V3_FROM and known_subject_mismatch_v3(
+                str(category.get("label", "")), title,
+                " ".join(record_public_title(record) + " " + article_source_window(record) for record in source_records))),
+            ("reader_fact_contamination_v3", issue_date >= EDITOR_SCOPE_POLICY_V3_FROM and any(contaminated_reader_fact_v3(fact) for fact in facts)),
+            ("pmi_headline_mismatch_v3", issue_date >= EDITOR_SCOPE_POLICY_V3_FROM and pmi_headline_mismatch_v3(title, facts)),
             ("historical_ipo_as_new", issue_date >= EDITOR_SCOPE_POLICY_V2_FROM and historical_ipo_headline_v2(title, [*facts, *(sentence for record in source_records for sentence in sentence_parts(article_source_window(record), limit=8000))], issue_date)),
             ("macro_subject_relevance", not macro_subject_relevant(
                 str(category.get("label", "")), title, summary)
@@ -6329,6 +6376,20 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
 
 def self_test() -> None:
     assert known_subject_mismatch_v2("SpaceX", "FALCON署名方式の量子耐性が完全に証明され、NIST標準化への道が開かれる")
+    assert known_subject_mismatch_v3("SpaceX","AWS re:InventでFalcon Cloud Securityのアップグレードを発表")
+    assert not known_subject_mismatch_v3("SpaceX","SpaceXとCrowdStrikeがセキュリティ契約を締結")
+    assert known_subject_mismatch_v3("Honda","Honda鈴鹿硬式野球部の選手・コーチの勇退を発表")
+    assert not known_subject_mismatch_v3("Honda","Honda、インド生産初のEVを発売")
+    assert known_subject_mismatch_v3("日本経済","ドイツ11月CPI速報値は前年比2.6％、予想を下回る")
+    assert not known_subject_mismatch_v3("日本経済","ドイツCPI減速を受け円相場が上昇")
+    assert known_subject_mismatch_v3("OpenAI","OpenAI、ChatGPT Healthを開始","TCL tablet bargain 恐竜ラボ")
+    assert not known_subject_mismatch_v3("OpenAI","OpenAI、ChatGPT Healthを開始","OpenAI launches ChatGPT Health")
+    assert contaminated_reader_fact_v3("Nov 29,2026 20:00 100,454 5 . Unrelated story Nov 24,2026 13:00 64,162 1 .")
+    assert not contaminated_reader_fact_v3("米国企業の売上高はNov 29,2026時点で増加した")
+    assert pmi_headline_mismatch_v3("中国製造業PMIが拡張圏へ回復、設備製造PMIは50.3",["中国の製造業PMIは11月に49.4となり、生産指数は50.5となった。"])
+    assert not pmi_headline_mismatch_v3("中国製造業の生産指数が拡張圏へ回復",["中国の製造業PMIは11月に49.4となり、生産指数は50.5となった。"])
+    assert not pmi_headline_mismatch_v3("中国製造業PMIが拡張圏へ回復",["中国製造業PMIは50.4となった。"])
+    assert "Unrelated headline" not in clean_extracted_body_v2("Revenue rose 10%. Comments Leave a Reply. Unrelated headline")
     assert not known_subject_mismatch_v2("SpaceX", "Falcon 9が衛星を打ち上げ")
     assert known_subject_mismatch_v2("北米経済", "Transport Evolved Chicken and Garden Update: These Birds Are Fed Up Of Getting Cooped Up!")
     assert not known_subject_mismatch_v2("北米経済", "鳥インフルエンザで米国の鶏卵価格が上昇")

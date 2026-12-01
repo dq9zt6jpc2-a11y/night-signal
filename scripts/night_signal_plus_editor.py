@@ -662,6 +662,8 @@ def category_review_audit(
         no_material_body_events_without_previous_updates = 0
         headline_only_events = 0
         candidate_events = 0
+        body_claims_without_fact_text = 0
+        source_fact_overflow = 0
         for request in category_requests:
             payload_events = request.get("payload", {}).get("events", [])
             payload_by_id = {
@@ -673,6 +675,11 @@ def category_review_audit(
                 if not isinstance(event, dict):
                     continue
                 candidate_events += 1
+                for item in event.get("evidence", []):
+                    if isinstance(item,dict):
+                        source_fact_overflow += int(item.get("source_fact_overflow_count",0))
+                        if item.get("evidence_depth")=="body" and not str(item.get("body","")).strip():
+                            body_claims_without_fact_text += 1
                 depths = {
                     str(item.get("evidence_depth", ""))
                     for item in event.get("evidence", [])
@@ -776,8 +783,18 @@ def category_review_audit(
             >= body_events_without_previous_updates
             and final_cards * 5 <= candidate_events
         )
+        coverage_limit_reasons = []
+        if unresolved_searches:
+            coverage_limit_reasons.append("unresolved_searches")
+        if body_claims_without_fact_text:
+            coverage_limit_reasons.append("body_claim_without_fact_text")
+        if source_fact_overflow:
+            coverage_limit_reasons.append("source_fact_inventory_overflow")
+        if unavailable_sources:
+            coverage_limit_reasons.append("source_unavailable")
         needs_follow_up = bool(
             recall_risk or strategic_follow_up or decisions.get("pending_validation", 0)
+            or (str(evidence.get("issue_date","")) >= core.EDITOR_SCOPE_POLICY_V3_FROM and coverage_limit_reasons)
             or (
                 low_count
                 and (
@@ -811,6 +828,9 @@ def category_review_audit(
                 "unavailable_sources": unavailable_sources,
                 "resolved_searches": resolved_searches,
                 "unresolved_searches": unresolved_searches,
+                "coverage_limit_reasons": coverage_limit_reasons,
+                "body_claims_without_fact_text": body_claims_without_fact_text,
+                "source_fact_overflow": source_fact_overflow,
                 "depth_recovery_queries": depth_queries,
                 "depth_recovery_resolved_candidates": depth_resolved,
                 "depth_recovery_targeted_queries": depth_targeted,
@@ -1006,6 +1026,7 @@ def apply_review(
         "additional_paid_api_requests": 0,
         "category_audit": category_audit,
         "strategic_follow_up_categories": [audit["category"] for audit in category_audit if audit["strategic_follow_up"]],
+        "coverage_limited_categories": [audit["category"] for audit in category_audit if audit["coverage_limit_reasons"]],
         "low_count_categories_needing_follow_up": [
             audit["category"]
             for audit in category_audit
