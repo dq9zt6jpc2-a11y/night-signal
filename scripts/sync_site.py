@@ -150,6 +150,7 @@ def write_archive_index() -> None:
         if previous_count
         else "この号から履歴保存を開始し、今後は過去3号まで確認できます。"
     )
+    correction_link = '<p><a href="corrections/index.html">過去号の訂正版</a></p>' if (SITE_ROOT / "corrections" / "index.html").is_file() else ""
     html = f"""<!doctype html>
 <html lang="ja">
 <head>
@@ -173,6 +174,7 @@ def write_archive_index() -> None:
   <ul>
 {links}
   </ul>
+  {correction_link}
 </main></body>
 </html>
 """

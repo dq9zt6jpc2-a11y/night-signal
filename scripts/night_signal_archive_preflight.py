@@ -39,7 +39,7 @@ def unchanged_articles(before, after):
             "previous_cards": len(cards(before)), "corrected_cards": len(cards(after))}
 
 
-def preflight(repo, commit, issue, patch, output):
+def preflight(repo, commit, issue, patch, output, *, render=False):
     repo, patch, output = repo.resolve(), patch.resolve(), output.resolve()
     if not re.fullmatch(r"[a-f0-9]{40}", commit) or not re.fullmatch(r"20\d{2}-\d{2}-\d{2}", issue):
         raise ValueError("require full trusted commit and exact issue date")
@@ -54,6 +54,8 @@ def preflight(repo, commit, issue, patch, output):
         run(repo,"git","worktree","add","--detach",str(work),commit)
         try:
             state = work/"state"/issue
+            if (work/".night-signal-issue-date").read_text().strip()!=issue:
+                raise ValueError("source commit is not an original published version of this issue")
             base = load(state/"issue.json")
             # The current strict operator-patch shape is applied to exact frozen
             # review bytes; the original full configuration and history remain.
@@ -67,6 +69,17 @@ def preflight(repo, commit, issue, patch, output):
             for name in ("issue.json","plus_review_receipt.json"):
                 shutil.copy2(state/name,output/name)
             shutil.copy2(review,output/"editor_review.json")
+            if render:
+                run(work,sys.executable,"scripts/night_signal_state.py","--generate-issue",str(state/"issue.json"))
+                run(work,sys.executable,"scripts/sync_site.py",issue)
+                run(work,sys.executable,"scripts/current_issue_audit.py",issue)
+                run(work,sys.executable,"scripts/coverage_audit.py",issue)
+                run(work,sys.executable,"scripts/quality_gate.py",issue)
+                run(work,sys.executable,"scripts/night_signal_eval.py",issue,
+                    "--output",str(state/"eval_report.json"))
+                shutil.copytree(work/"site"/issue,output/"site")
+                shutil.copy2(state/"eval_report.json",output/"eval_report.json")
+            result["archive_render_verified"] = render
             result.update({"issue_date":issue,"source_commit":commit,
                            "reader_publication_verified":False,"production_changed":False})
             (output/"preflight.json").write_text(json.dumps(result,indent=2)+"\n")
@@ -79,5 +92,6 @@ if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("repo",type=Path);p.add_argument("source_commit")
     p.add_argument("issue_date");p.add_argument("patch",type=Path);p.add_argument("output",type=Path)
+    p.add_argument("--render",action="store_true")
     a=p.parse_args()
-    preflight(a.repo,a.source_commit,a.issue_date,a.patch,a.output)
+    preflight(a.repo,a.source_commit,a.issue_date,a.patch,a.output,render=a.render)
