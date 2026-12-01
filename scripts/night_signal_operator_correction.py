@@ -35,11 +35,20 @@ def corrected_review(raw, patch, issue):
             raise ValueError("published title does not match the reviewed target")
         seen.add(key)
         if row["decision"] == "publish":
-            # A headline-only correction may not alter already accepted facts or IDs.
-            title = row.get("replacement_title")
-            if old["decision"] != "publish" or not isinstance(title,str) or not title.strip() or title==row["previous_title"]:
-                raise ValueError("invalid headline-only correction")
-            old["items"][0]["title"] = title
+            if old["decision"] == "pending_validation":
+                # Newly resolved pending items must still pass apply_review's
+                # original immutable evidence, citation and fact coverage gates.
+                items=row.get("replacement_items")
+                if not isinstance(items,list) or not items or any(not isinstance(item,dict) or not item.get("summary_points") for item in items):
+                    raise ValueError("pending correction requires explicit grounded items")
+                old.clear()
+                old.update(event_id=key[1],decision="publish",items=items)
+            else:
+                # A headline-only correction may not alter accepted facts or IDs.
+                title = row.get("replacement_title")
+                if old["decision"] != "publish" or not isinstance(title,str) or not title.strip() or title==row["previous_title"]:
+                    raise ValueError("invalid headline-only correction")
+                old["items"][0]["title"] = title
         elif row["decision"] == "pending_validation":
             # A published defect with real new evidence must stay visible in the
             # pending ledger, not be falsely declared resolved.

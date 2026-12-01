@@ -1,146 +1,188 @@
 {
   "contract": "night-signal-operator-correction-v1",
   "issue_date": "2026-12-01",
-  "base_review_blob": "490e477563a9c0e9f936a8befbaa5dc883620825",
+  "base_review_blob": "2ae7fe5d7b2fa9448cdb2270311260cf62389095",
   "provenance": "interactive-editorial-audit",
   "changes": [
     {
-      "request_id": "openai-01-0f23788fc2fba05c",
-      "event_id": "g002",
-      "previous_decision": "publish",
-      "decision": "wrong_entity_or_category",
-      "reason": "The only source is a TCL tablet bargain article with unrelated promotional listings; it cannot establish an OpenAI Android Health release. The claimed release already appears in previous_updates.",
-      "previous_title": "OpenAI、米Android向けウェアラブル連携の健康機能「ChatGPT Health」を開始"
-    },
-    {
-      "request_id": "openai-02-994b94cb2bba8062",
-      "event_id": "g006",
-      "previous_decision": "publish",
-      "decision": "duplicate_previous_event",
-      "reason": "The three material facts (1406 to 838 MB, about 40%, Nov 8–24) are already in previous_updates. Other published points are unrelated Gizmodo ranking/advertising text.",
-      "previous_title": "Mac版ChatGPT、メモリ使用量が約40％削減"
-    },
-    {
       "request_id": "honda-01-af764acc3d053060",
-      "event_id": "g002",
-      "previous_decision": "publish",
-      "decision": "wrong_entity_or_category",
-      "reason": "Company baseball player/staff departures, not monitored automotive business. Number 18 is a uniform number, not evidence of age.",
-      "previous_title": "Honda鈴鹿硬式野球部の選手・コーチの勇退を発表"
-    },
-    {
-      "request_id": "spacex-02-812e0c469c4c4d6c",
-      "event_id": "g012",
-      "previous_decision": "publish",
-      "decision": "wrong_entity_or_category",
-      "reason": "CrowdStrike Falcon Cloud Security, not SpaceX. ARR is annual recurring revenue, not end-user entitlement rate.",
-      "previous_title": "AWS re:InventでFalcon Cloud Securityのアップグレードを発表、クラウドセキュリティのARRが10億ドル超に"
-    },
-    {
-      "request_id": "japan_economy-01-0e2c49996828bb0b",
       "event_id": "g004",
-      "previous_decision": "publish",
-      "decision": "wrong_entity_or_category",
-      "reason": "Source explicitly concerns German CPI; Japan time is merely a timestamp, not Japanese economic activity.",
-      "previous_title": "ドイツ11月CPI速報値は前年比2.6％、予想を下回る"
-    },
-    {
-      "request_id": "japan_economy-01-0e2c49996828bb0b",
-      "event_id": "g003",
-      "previous_decision": "publish",
-      "decision": "duplicate_previous_event",
-      "reason": "Every published point appears in prior issue. No new legislative action is documented; the household spending simulation is commentary rather than a new policy event.",
-      "previous_title": "2027年4月から2年間、食料品の消費税率を8％から1％に引き下げる法案が国会で審議中"
-    },
-    {
-      "request_id": "spacex-01-ee75483f97756a3a",
-      "event_id": "g002",
-      "previous_decision": "publish",
-      "decision": "duplicate_previous_event",
-      "reason": "Prior issue already reports the Nov 29 NG-25 launch, cargo weight, first-stage return, orbital deployment and berthing plan. Keep today's distinct cargo-research details in g007.",
-      "previous_title": "SpaceX、Falcon 9でノースロップ・グラムマンのCygnus XL貨物船をISSへ打ち上げ"
-    },
-    {
-      "request_id": "openai-04-efd4b775de1c828a",
-      "event_id": "g020",
-      "previous_decision": "publish",
-      "decision": "duplicate_previous_event",
-      "reason": "Previous_updates already reports the same Shirudo announcement, eBPF, interim Shields and Java/PHP validation; no distinct new action.",
-      "previous_title": "OpenAIとシスコ、eBPF技術を活用したインフラ防御プロジェクト「Shirudo」を発表"
-    },
-    {
-      "request_id": "openai-02-994b94cb2bba8062",
-      "event_id": "g008",
-      "previous_decision": "pending_validation",
-      "decision": "duplicate_previous_event",
-      "reason": "Same Nov 30 Cisco/OpenAI Shirudo launch already reported in previous issue, not another deployment."
-    },
-    {
-      "request_id": "openai-04-efd4b775de1c828a",
-      "event_id": "g017",
-      "previous_decision": "pending_validation",
-      "decision": "background_or_navigation",
-      "reason": "Anniversary history of 2022 launch with unrelated page navigation; no new Mac memory update."
-    },
-    {
-      "request_id": "honda-01-af764acc3d053060",
-      "event_id": "g001",
-      "previous_decision": "pending_validation",
-      "decision": "background_or_navigation",
-      "reason": "Forum user comments and speculation, not verified new Honda results or official guidance."
-    },
-    {
-      "request_id": "f1-01-b7025f2fb0562589",
-      "event_id": "g002",
-      "previous_decision": "pending_validation",
-      "decision": "background_or_navigation",
-      "reason": "Both bodies contain only race archive navigation, no race result data."
-    },
-    {
-      "request_id": "north_america-01-d778c71a9c6ecfd5",
-      "event_id": "g001",
-      "previous_decision": "pending_validation",
-      "decision": "background_or_navigation",
-      "reason": "Only sign-in/comment UI and view count; no verified market fact."
-    },
-    {
-      "request_id": "spacex-02-812e0c469c4c4d6c",
-      "event_id": "g009",
-      "previous_decision": "pending_validation",
-      "decision": "duplicate_current_issue_event",
-      "reason": "Same WSJ all-stock merger report covered by retained g011; no independent deal confirmation."
-    },
-    {
-      "request_id": "asia-03-b2c429405276c88f",
-      "event_id": "g016",
-      "previous_decision": "pending_validation",
-      "decision": "duplicate_previous_event",
-      "reason": "Nov 30 audit already adjudicated same ASML buyback article; November 16–20 buyback is old; MATCH Act opposition covered in today's retained g001/g014."
-    },
-    {
-      "request_id": "north_america-01-d778c71a9c6ecfd5",
-      "event_id": "g006",
-      "previous_decision": "publish",
-      "decision": "pending_validation",
-      "reason": "Genuine second independent review is new, but published headline describes historical commissioning and second point cites unrelated California flood headline. Retain as pending for a new grounded review, not as an exclusion.",
-      "previous_title": "連邦準備制度理事会、SVB破綻の独立レビューを委託"
-    },
-    {
-      "request_id": "spacex-02-812e0c469c4c4d6c",
-      "event_id": "g008",
-      "previous_decision": "publish",
-      "decision": "pending_validation",
-      "reason": "83% is a prediction-market price for an agreement before March 1, not unconditional actual completion probability; summary also mistranslates Elon Musk. Re-review exact deadlines and attribution.",
-      "previous_title": "テスラとスペースXの合併成立確率は83%に上昇"
+      "decision": "publish",
+      "reason": "Honda Atlas price clarification on 2026-11-30 confirmed against independent Pakistan reporting (https://www.pakwheels.com/blog/honda-atlas-confirms-car-prices-unchanged/). Retain required policy timing and competitor comparison, not a claimed price cut.",
+      "replacement_items": [
+        {
+          "title": "Honda Atlas、パキスタンの車両価格を新自動車政策の承認・施行まで据え置き",
+          "summary_points": [
+            {
+              "text": "Honda Atlas Carsは11月30日、パキスタンで販売する車両の値下げを実施していないと表明した。",
+              "source_fact_ids": [
+                "e002:f01"
+              ],
+              "evidence_ids": [
+                "e002"
+              ]
+            },
+            {
+              "text": "政府が新自動車政策を正式承認・施行するまでは、現行価格を維持する方針を公式SNSで説明した。",
+              "source_fact_ids": [
+                "e002:f02"
+              ],
+              "evidence_ids": [
+                "e002"
+              ]
+            },
+            {
+              "text": "政府は11月7日に自動車産業政策2026–31年の詳細を発表したが、閣議承認と正式通知がまだ必要で、新税率には議会での法案成立も必要となる。",
+              "source_fact_ids": [
+                "e002:f07",
+                "e002:f10"
+              ],
+              "evidence_ids": [
+                "e002"
+              ]
+            },
+            {
+              "text": "競合のSazgarは11月27日、GWMのPHEV4車種を40万〜380万パキスタンルピー値下げした。",
+              "source_fact_ids": [
+                "e002:f03",
+                "e002:f04",
+                "e002:f06"
+              ],
+              "evidence_ids": [
+                "e002"
+              ]
+            },
+            {
+              "text": "Jetourも新政策に伴う値下げを発表しておらず、T1 PHEVは1,079万9,000ルピー、T2 PHEVは1,279万5,000ルピーの価格を維持している。",
+              "source_fact_ids": [
+                "e002:f11"
+              ],
+              "evidence_ids": [
+                "e002"
+              ]
+            }
+          ],
+          "information_complete": true,
+          "topic_value_class": "decision_or_policy",
+          "priority_class": "normal",
+          "change_class": "new_event"
+        }
+      ],
+      "previous_decision": "pending_validation"
     },
     {
       "request_id": "asia-02-5c91e2d550fa525e",
-      "event_id": "g009",
-      "previous_decision": "publish",
+      "event_id": "g012",
       "decision": "publish",
-      "reason": "Correct misleading headline: NBS headline PMI remains 49.4; production sub-index rose to 50.5; equipment manufacturing PMI 50.3. Preserve validated body, only title changes.",
-      "previous_title": "中国製造業PMIが拡張圏へ回復、設備製造PMIは50.3",
-      "replacement_title": "中国製造業の生産指数が50.5に回復、設備製造PMIは50.3"
+      "reason": "SANA official article dated 2026-11-30 independently verified https://sana.sy/en/economic/2363250/; actual talks and agreement to take practical steps, not executed investments.",
+      "replacement_items": [
+        {
+          "title": "中国とシリア、貿易・投資協力拡大に向け実務措置で合意",
+          "summary_points": [
+            {
+              "text": "11月30日、シリア経済・外国貿易相Ahmad Rawad Ramadan氏が中国の5省庁を代表する政府代表団と会談した。",
+              "source_fact_ids": [
+                "e005:f01",
+                "e005:f02"
+              ],
+              "evidence_ids": [
+                "e005"
+              ]
+            },
+            {
+              "text": "シリア投資庁によると、両国は民間部門の協力障害の解消、シリア人材の育成、共同経済協定の再活性化に向けて実務措置を取ることで合意した。",
+              "source_fact_ids": [
+                "e005:f04"
+              ],
+              "evidence_ids": [
+                "e005"
+              ]
+            },
+            {
+              "text": "Ramadan氏は交通・クリーンエネルギー・廃棄物再資源化を投資の優先分野とした。",
+              "source_fact_ids": [
+                "e005:f06"
+              ],
+              "evidence_ids": [
+                "e005"
+              ]
+            },
+            {
+              "text": "中国のShi Hongwei大使は通信、電気自動車、代替エネルギー、港湾・工業都市建設における中国の専門性を強調した。",
+              "source_fact_ids": [
+                "e005:f03",
+                "e005:f07"
+              ],
+              "evidence_ids": [
+                "e005"
+              ]
+            },
+            {
+              "text": "同大使によると、両国間の貿易額は2026年第1四半期に245%増加した。",
+              "source_fact_ids": [
+                "e005:f08"
+              ],
+              "evidence_ids": [
+                "e005"
+              ]
+            }
+          ],
+          "information_complete": true,
+          "topic_value_class": "decision_or_policy",
+          "priority_class": "normal",
+          "change_class": "new_event"
+        }
+      ],
+      "previous_decision": "pending_validation"
+    },
+    {
+      "request_id": "spacex-02-812e0c469c4c4d6c",
+      "event_id": "g008",
+      "decision": "publish",
+      "reason": "Kalshi contract criteria and historical price corroboration: https://kalshi.com/markets/kxcompanyactionmerger/e/kxcompanyactionmerger-27 and https://predictionticker.com/markets/when-will-tesla-and-spacex-merge-kxcompanyactionmerger-27/. Report historical market-implied likelihood of announcement, not deal completion or certainty.",
+      "replacement_items": [
+        {
+          "title": "Kalshiのテスラ・SpaceX合併合意予測、2027年3月1日前は83%",
+          "summary_points": [
+            {
+              "text": "Kalshiの予測市場では、テスラとSpaceXの合併合意の年末までの確率を52%、2027年2月1日前を76%と織り込んだ。",
+              "source_fact_ids": [
+                "e004:f01",
+                "e004:f02",
+                "e004:f12",
+                "e004:f13"
+              ],
+              "evidence_ids": [
+                "e004"
+              ]
+            },
+            {
+              "text": "2027年3月1日より前の合意を対象とする市場の数値は、11月30日の米東部時間正午時点で83%となり、前日から11ポイント上昇した。",
+              "source_fact_ids": [
+                "e004:f14",
+                "e004:f15"
+              ],
+              "evidence_ids": [
+                "e004"
+              ]
+            },
+            {
+              "text": "同記事の取引時点でテスラ株は4.6%上昇し406ドル超、SpaceX株は2%超上昇し約137ドルとなった。",
+              "source_fact_ids": [
+                "e004:f04"
+              ],
+              "evidence_ids": [
+                "e004"
+              ]
+            }
+          ],
+          "information_complete": true,
+          "topic_value_class": "market_or_financial_impact",
+          "priority_class": "normal",
+          "change_class": "new_event"
+        }
+      ],
+      "previous_decision": "pending_validation"
     }
   ]
 }
