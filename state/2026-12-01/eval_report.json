@@ -1,6 +1,6 @@
 {
   "issue_date": "2026-12-01",
-  "evaluated_at_jst": "2026-12-01T13:55:34+09:00",
+  "evaluated_at_jst": "2026-12-01T14:03:46+09:00",
   "passed": true,
   "checks": {
     "all_categories_collected": true,
@@ -45,21 +45,21 @@
     "observed_urls": 926,
     "unavailable_urls": 35,
     "evidence_hosts": 380,
-    "published_updates": 48,
-    "confirmed_facts": 157,
-    "facts_with_sources": 157,
-    "summary_characters": 11434,
-    "one_fact_updates": 7,
-    "facts_per_update_milli": 3270,
-    "summary_chars_per_update_milli": 238208,
-    "one_fact_update_ratio_milli": 145,
+    "published_updates": 55,
+    "confirmed_facts": 176,
+    "facts_with_sources": 176,
+    "summary_characters": 12715,
+    "one_fact_updates": 9,
+    "facts_per_update_milli": 3200,
+    "summary_chars_per_update_milli": 231181,
+    "one_fact_update_ratio_milli": 163,
     "body_evidence_records": 747,
     "trusted_body_evidence_records": 138,
     "specialist_body_evidence_records": 24,
     "multi_source_updates": 5,
-    "specialist_source_updates": 1,
+    "specialist_source_updates": 2,
     "analysis_updates": 0,
-    "body_backed_cited_urls": 53,
+    "body_backed_cited_urls": 60,
     "non_body_cited_urls": 0,
     "local_horizon_queries": 8,
     "local_horizon_relevant_results": 39,
@@ -221,15 +221,18 @@
         }
       ],
       "unavailable_web_seeds": 0,
-      "published_updates": 12,
+      "published_updates": 15,
       "published_citation_hosts": [
         "chiba-tv.com",
         "classmethod.jp",
         "cloud.watch.impress.co.jp",
+        "coinpaper.com",
+        "diamond.jp",
         "digitaltoday.co.kr",
         "finance.biggo.jp",
         "gigazine.net",
         "gizmodo.jp",
+        "jpost.com",
         "mezha.net",
         "nikkei.com",
         "prtimes.jp",
@@ -238,15 +241,14 @@
       ],
       "published_source_classes": [
         "discovered_media",
-        "major_media"
+        "major_media",
+        "specialist_media"
       ],
       "causes": [
-        "material_topic_without_trusted_body",
-        "published_without_specialist_corroboration"
+        "material_topic_without_trusted_body"
       ],
       "actions": [
-        "topic_targeted_specialist_depth_recovery",
-        "retain_specialist_corroboration_priority"
+        "topic_targeted_specialist_depth_recovery"
       ]
     },
     "SoftBank": {
@@ -855,11 +857,12 @@
         }
       ],
       "unavailable_web_seeds": 1,
-      "published_updates": 3,
+      "published_updates": 4,
       "published_citation_hosts": [
         "finance.yahoo.co.jp",
         "limo.media",
         "news.yahoo.co.jp",
+        "tradingview.com",
         "zai.diamond.jp"
       ],
       "published_source_classes": [
@@ -1113,16 +1116,19 @@
         }
       ],
       "unavailable_web_seeds": 4,
-      "published_updates": 7,
+      "published_updates": 10,
       "published_citation_hosts": [
         "access-online.net",
+        "english.news.cn",
         "eu.36kr.com",
         "indexbox.io",
         "news.kakaku.com",
         "news.meaww.com",
         "news.yahoo.co.jp",
         "nikkei.com",
-        "scmp.com"
+        "scmp.com",
+        "thediplomat.com",
+        "topics.smt.docomo.ne.jp"
       ],
       "published_source_classes": [
         "discovered_media",
@@ -2770,7 +2776,7 @@
     "discovery_checks": -4,
     "material_candidates": 59,
     "resolved_candidates": 61,
-    "published_updates": 3,
+    "published_updates": 10,
     "unavailable_urls": 6,
     "review_requests": 4,
     "review_events": 31,
@@ -2782,19 +2788,19 @@
     "scoped_official_sources_observed": -1,
     "expanded_evidence_records": 10,
     "expanded_published_updates": 0,
-    "confirmed_facts": 6,
-    "summary_characters": 1578,
-    "one_fact_updates": 4,
-    "facts_per_update_milli": -85,
-    "summary_chars_per_update_milli": 19186,
-    "one_fact_update_ratio_milli": 79,
+    "confirmed_facts": 25,
+    "summary_characters": 2859,
+    "one_fact_updates": 6,
+    "facts_per_update_milli": -155,
+    "summary_chars_per_update_milli": 12159,
+    "one_fact_update_ratio_milli": 97,
     "body_evidence_records": 146,
     "trusted_body_evidence_records": 19,
     "specialist_body_evidence_records": -1,
     "multi_source_updates": -2,
-    "specialist_source_updates": 0,
+    "specialist_source_updates": 1,
     "analysis_updates": 0,
-    "body_backed_cited_urls": 1,
+    "body_backed_cited_urls": 8,
     "non_body_cited_urls": 0,
     "editor_coverage_gap_count": 0,
     "unattempted_editor_coverage_gap_count": 0,
@@ -2833,10 +2839,6 @@
       {
         "category": "OpenAI",
         "cause": "material_topic_without_trusted_body"
-      },
-      {
-        "category": "OpenAI",
-        "cause": "published_without_specialist_corroboration"
       },
       {
         "category": "SoftBank",
@@ -2931,11 +2933,6 @@
         "days": 2
       },
       {
-        "category": "OpenAI",
-        "cause": "published_without_specialist_corroboration",
-        "days": 2
-      },
-      {
         "category": "SoftBank",
         "cause": "material_topic_without_trusted_body",
         "days": 2
@@ -3014,8 +3011,7 @@
     "recently_resolved_causes": [],
     "applied_or_recommended_actions": {
       "OpenAI": [
-        "topic_targeted_specialist_depth_recovery",
-        "retain_specialist_corroboration_priority"
+        "topic_targeted_specialist_depth_recovery"
       ],
       "SoftBank": [
         "topic_targeted_specialist_depth_recovery"

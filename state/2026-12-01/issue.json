@@ -54,6 +54,50 @@
     },
     {
       "watch_topic_id": "enterprise_infrastructure",
+      "title": "ChatGPT登場から4年でS&P 500が約80%上昇",
+      "summary": "ChatGPTのリリースから4年後の2026年11月30日時点で、S&P 500は約80%上昇した。 人工知能は、企業の収益、金融政策、およびより広範な経済成長もこの上昇に寄与したものの、この時期を定義する投資テーマの一つとなった。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-01",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_analysis_of_existing_fact",
+      "detail": {
+        "slug": "auto-f3f1340e3222-2026-12-01.html",
+        "sources": [
+          {
+            "label": "coinpaper.com",
+            "url": "https://coinpaper.com/39645/the-s-and-p-500-has-gained-84-since-chat-gpt-launched-can-the-ai-rally-continue"
+          }
+        ],
+        "summary": "ChatGPTのリリースから4年後の2026年11月30日時点で、S&P 500は約80%上昇した。 人工知能は、企業の収益、金融政策、およびより広範な経済成長もこの上昇に寄与したものの、この時期を定義する投資テーマの一つとなった。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ChatGPTのリリースから4年後の2026年11月30日時点で、S&P 500は約80%上昇した。",
+            "人工知能は、企業の収益、金融政策、およびより広範な経済成長もこの上昇に寄与したものの、この時期を定義する投資テーマの一つとなった。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ChatGPTのリリースから4年後の2026年11月30日時点で、S&P 500は約80%上昇した。",
+              "source_urls": [
+                "https://coinpaper.com/39645/the-s-and-p-500-has-gained-84-since-chat-gpt-launched-can-the-ai-rally-continue"
+              ]
+            },
+            {
+              "fact": "人工知能は、企業の収益、金融政策、およびより広範な経済成長もこの上昇に寄与したものの、この時期を定義する投資テーマの一つとなった。",
+              "source_urls": [
+                "https://coinpaper.com/39645/the-s-and-p-500-has-gained-84-since-chat-gpt-launched-can-the-ai-rally-continue"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-01"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "enterprise_infrastructure",
       "title": "OpenAI、米Android向けウェアラブル連携の健康機能「ChatGPT Health」を開始",
       "summary": "米Androidユーザー向けにウェアラブルデータと連携した健康機能「ChatGPT Health」を開始。 』2027年1月より全国17都市で開催！ ＠Press 2026年12月01日 九州朝日放送、深夜枠「KBC∞(無限)ナイト」で2027年度に放送する番組の企画を全国から募集 ～個人・法人を問わず、ジャンル不問で応募受付～ ＠Press 2026年12月01日 【江南 PLAN;S CLINIC】2026年12月の診療体制に関するお知らせ。 冬季休暇の渡韓に向けて、スキンブースター・リフティング・ボディ施術の日本語相談体制を整備 ＠Press 2026年12月01日 大阪・梅田の地下街「ホワイティうめだ」で豪華ペア旅行・家電ギフトカードなどが当たる『クリスマス抽選会』を12月11日～25日に開催！",
       "section_id": "openai",
@@ -293,6 +337,43 @@
     },
     {
       "watch_topic_id": "product_release",
+      "title": "OpenAI、Meta元幹部のUX革新の衝撃を語る特別対談を公開",
+      "summary": "OpenAIが元Meta幹部のNakazato Yuki氏をゲストに迎え、ChatGPTのUX革命がもたらした衝撃について語る特別対談を公開した。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-0df91d26d977-2026-12-01.html",
+        "sources": [
+          {
+            "label": "diamond.jp",
+            "url": "https://diamond.jp/articles/-/404308"
+          }
+        ],
+        "summary": "OpenAIが元Meta幹部のNakazato Yuki氏をゲストに迎え、ChatGPTのUX革命がもたらした衝撃について語る特別対談を公開した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIが元Meta幹部のNakazato Yuki氏をゲストに迎え、ChatGPTのUX革命がもたらした衝撃について語る特別対談を公開した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIが元Meta幹部のNakazato Yuki氏をゲストに迎え、ChatGPTのUX革命がもたらした衝撃について語る特別対談を公開した。",
+              "source_urls": [
+                "https://diamond.jp/articles/-/404308"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "product_release",
       "title": "クラスメソッド、Amazon Bedrock経由のOpenAIモデル利用を支援するパッケージを開始",
       "summary": "クラスメソッドは2026年11月30日、AWS環境上でOpenAIモデルをよりセキュアかつ手軽に展開するための「Amazon Bedrock パッケージ by Classmethod」を開始した。 ビジネス現場でのAI活用が本格化するにつれて、「すでに構築しているAWS環境のセキュリティポリシーやネットワーク境界の中で、より安全に運用したい」「既存のAWSアカウントや請求フローに統合して、よりシンプルかつスピーディーに社内展開したい」といった要望が寄せられるようになりました。 エンジニアによる技術発信文化にも力を入れており、オウンドメディア「DevelopersIO」では6万本を超える技術記事を公開。 業界・規模問わず 実績5,600社以上、 まずはお気軽にご相談ください 技術活用に役立つ 情報や サービス資料を 公開しています 資料請求 相談しやすい スペシャリストが お悩みに対応します お問い合わせ お電話でも お問い合わせできます （平日9:00〜18:00） 0120-991-668 0120-991-668 平日9:00〜18:00 お問い合わせ。",
       "section_id": "openai",
@@ -477,6 +558,57 @@
           ],
           "source_dates": [
             "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "enterprise_infrastructure",
+      "title": "ChatGPTのメッセージ用途構成、実用的ガイダンスが28.1%を占める",
+      "summary": "OpenAIの2026年10月公開データによると、9月のメッセージのうち実用的ガイダンスが28.1%を占め、執筆支援が21.4%、情報検索が20.2%であった。 4年前、OpenAIは実験的なAIチャットボットを公開し、何百万人もの人々の仕事、学習、テクノロジーとのやり取りの方法を変革した。 2025年7月時点で、消費者によるChatGPTの使用の70%以上が仕事に関連しておらず、人工知能が人々の個人的な生活にどれほど統合されたかが示されている。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-01",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_analysis_of_existing_fact",
+      "detail": {
+        "slug": "auto-3a340277c7a4-2026-12-01.html",
+        "sources": [
+          {
+            "label": "jpost.com",
+            "url": "https://www.jpost.com/history/article-916612"
+          }
+        ],
+        "summary": "OpenAIの2026年10月公開データによると、9月のメッセージのうち実用的ガイダンスが28.1%を占め、執筆支援が21.4%、情報検索が20.2%であった。 4年前、OpenAIは実験的なAIチャットボットを公開し、何百万人もの人々の仕事、学習、テクノロジーとのやり取りの方法を変革した。 2025年7月時点で、消費者によるChatGPTの使用の70%以上が仕事に関連しておらず、人工知能が人々の個人的な生活にどれほど統合されたかが示されている。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIの2026年10月公開データによると、9月のメッセージのうち実用的ガイダンスが28.1%を占め、執筆支援が21.4%、情報検索が20.2%であった。",
+            "4年前、OpenAIは実験的なAIチャットボットを公開し、何百万人もの人々の仕事、学習、テクノロジーとのやり取りの方法を変革した。",
+            "2025年7月時点で、消費者によるChatGPTの使用の70%以上が仕事に関連しておらず、人工知能が人々の個人的な生活にどれほど統合されたかが示されている。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIの2026年10月公開データによると、9月のメッセージのうち実用的ガイダンスが28.1%を占め、執筆支援が21.4%、情報検索が20.2%であった。",
+              "source_urls": [
+                "https://www.jpost.com/history/article-916612"
+              ]
+            },
+            {
+              "fact": "4年前、OpenAIは実験的なAIチャットボットを公開し、何百万人もの人々の仕事、学習、テクノロジーとのやり取りの方法を変革した。",
+              "source_urls": [
+                "https://www.jpost.com/history/article-916612"
+              ]
+            },
+            {
+              "fact": "2025年7月時点で、消費者によるChatGPTの使用の70%以上が仕事に関連しておらず、人工知能が人々の個人的な生活にどれほど統合されたかが示されている。",
+              "source_urls": [
+                "https://www.jpost.com/history/article-916612"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-01"
           ]
         }
       }
@@ -2044,6 +2176,43 @@
       }
     },
     {
+      "watch_topic_id": "investment_policy_markets",
+      "title": "日銀総裁が12月利上げを示唆し、JGB利回りが上昇",
+      "summary": "日銀総裁の上田慎一郎氏が来月の利上げを示唆した。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-188d6af32c61-2026-12-01.html",
+        "sources": [
+          {
+            "label": "tradingview.com",
+            "url": "https://www.tradingview.com/news/reuters.com,2026:newsml_L1N47B04N:0-jgb-yields-rise-after-boj-chief-signals-december-rate-hike/"
+          }
+        ],
+        "summary": "日銀総裁の上田慎一郎氏が来月の利上げを示唆した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "日銀総裁の上田慎一郎氏が来月の利上げを示唆した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "日銀総裁の上田慎一郎氏が来月の利上げを示唆した。",
+              "source_urls": [
+                "https://www.tradingview.com/news/reuters.com,2026:newsml_L1N47B04N:0-jgb-yields-rise-after-boj-chief-signals-december-rate-hike/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "india_vietnam_markets_supply_chain",
       "title": "インドGDP、7〜9月期7.9%増へ加速",
       "summary": "インドの2026年7〜9月期実質GDPは前年同期比7.9%増となり、4〜6月期の7.8%から成長率がわずかに加速した。 国際通貨基金（IMF）は10月、米ドルに換算したインドの名目GDPが27年に日本と英国を抜き、世界6位から4位に躍り出る見通しだと発表している。",
@@ -2082,6 +2251,71 @@
               "fact": "国際通貨基金（IMF）は10月、米ドルに換算したインドの名目GDPが27年に日本と英国を抜き、世界6位から4位に躍り出る見通しだと発表している。",
               "source_urls": [
                 "https://news.yahoo.co.jp/articles/01aa123874fc08c38f39ac92ba52e4a636fe3316"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "china_macro_policy",
+      "title": "中国製造業ＰＭＩ、11月は49.4に小幅上昇 50割れ続く",
+      "summary": "中国国家統計局が30日に発表した11月の製造業購買担当者景気指数（ＰＭＩ）は49.4で、前月の49.3から上昇したが、引き続き活動縮小を示した。 ＩＮＧの中華圏担当チームエコノミスト、リン・ソン氏は「ＰＭＩは10月からほとんど変わらず、中国経済の勢いが年末に向けて引き続き鈍いことを示している」と指摘。 中国物流購買連合会のアナリスト、張立群氏は「この傾向を反転させるのは容易ではない」と述べ、財政政策をより積極的にする必要があるとの見方を示した。 「２０２６年の成長率目標である４．５─５％は達成される可能性が高く、関心は２７年に移っている。 Merkmal 12/1(火) 11:51 5 ＡＩ開発減速へ原則案を提言＝次期モデルの訓練延期―アンソロピックＣＥＯ 時事通信 12/1(火) 9:59 6 「税金を投入するな」「アリバイ作りのパフォーマンスだ」南海フェリー撤退で両県が存続模索！",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-23c27ea44b10-2026-12-01.html",
+        "sources": [
+          {
+            "label": "topics.smt.docomo.ne.jp",
+            "url": "https://topics.smt.docomo.ne.jp/article/reuters/business/reuters-20261130034"
+          }
+        ],
+        "summary": "中国国家統計局が30日に発表した11月の製造業購買担当者景気指数（ＰＭＩ）は49.4で、前月の49.3から上昇したが、引き続き活動縮小を示した。 ＩＮＧの中華圏担当チームエコノミスト、リン・ソン氏は「ＰＭＩは10月からほとんど変わらず、中国経済の勢いが年末に向けて引き続き鈍いことを示している」と指摘。 中国物流購買連合会のアナリスト、張立群氏は「この傾向を反転させるのは容易ではない」と述べ、財政政策をより積極的にする必要があるとの見方を示した。 「２０２６年の成長率目標である４．５─５％は達成される可能性が高く、関心は２７年に移っている。 Merkmal 12/1(火) 11:51 5 ＡＩ開発減速へ原則案を提言＝次期モデルの訓練延期―アンソロピックＣＥＯ 時事通信 12/1(火) 9:59 6 「税金を投入するな」「アリバイ作りのパフォーマンスだ」南海フェリー撤退で両県が存続模索！",
+        "summary_basis": {
+          "confirmed_facts": [
+            "中国国家統計局が30日に発表した11月の製造業購買担当者景気指数（ＰＭＩ）は49.4で、前月の49.3から上昇したが、引き続き活動縮小を示した。",
+            "ＩＮＧの中華圏担当チームエコノミスト、リン・ソン氏は「ＰＭＩは10月からほとんど変わらず、中国経済の勢いが年末に向けて引き続き鈍いことを示している」と指摘。",
+            "中国物流購買連合会のアナリスト、張立群氏は「この傾向を反転させるのは容易ではない」と述べ、財政政策をより積極的にする必要があるとの見方を示した。",
+            "「２０２６年の成長率目標である４．５─５％は達成される可能性が高く、関心は２７年に移っている。",
+            "Merkmal 12/1(火) 11:51 5 ＡＩ開発減速へ原則案を提言＝次期モデルの訓練延期―アンソロピックＣＥＯ 時事通信 12/1(火) 9:59 6 「税金を投入するな」「アリバイ作りのパフォーマンスだ」南海フェリー撤退で両県が存続模索！"
+          ],
+          "fact_sources": [
+            {
+              "fact": "中国国家統計局が30日に発表した11月の製造業購買担当者景気指数（ＰＭＩ）は49.4で、前月の49.3から上昇したが、引き続き活動縮小を示した。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/reuters/business/reuters-20261130034"
+              ]
+            },
+            {
+              "fact": "ＩＮＧの中華圏担当チームエコノミスト、リン・ソン氏は「ＰＭＩは10月からほとんど変わらず、中国経済の勢いが年末に向けて引き続き鈍いことを示している」と指摘。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/reuters/business/reuters-20261130034"
+              ]
+            },
+            {
+              "fact": "中国物流購買連合会のアナリスト、張立群氏は「この傾向を反転させるのは容易ではない」と述べ、財政政策をより積極的にする必要があるとの見方を示した。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/reuters/business/reuters-20261130034"
+              ]
+            },
+            {
+              "fact": "「２０２６年の成長率目標である４．５─５％は達成される可能性が高く、関心は２７年に移っている。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/reuters/business/reuters-20261130034"
+              ]
+            },
+            {
+              "fact": "Merkmal 12/1(火) 11:51 5 ＡＩ開発減速へ原則案を提言＝次期モデルの訓練延期―アンソロピックＣＥＯ 時事通信 12/1(火) 9:59 6 「税金を投入するな」「アリバイ作りのパフォーマンスだ」南海フェリー撤退で両県が存続模索！",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/reuters/business/reuters-20261130034"
               ]
             }
           ],
@@ -2366,6 +2600,115 @@
       }
     },
     {
+      "watch_topic_id": "china_macro_policy",
+      "title": "中国、対外投資規制を新たに施行し、EUの産業戦略に影響を及ぼす可能性",
+      "summary": "中国の国家発展改革委員会（NDRC）は2026年12月1日、対外投資に関する新たな規制を施行した。 投資額が1億ドルに達するか、対象国との外交関係に関わる投資を行う場合、外資側が中国の国家利益や国家安全保障に脅威を及ぼす技術やデータの提供を要求した場合、投資家は直ちに報告しなければならない。 違反により、投資家は新たな対外投資を行うことが1年から3年間禁止される可能性がある。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-01",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-6d401cecbabd-2026-12-01.html",
+        "sources": [
+          {
+            "label": "thediplomat.com",
+            "url": "https://thediplomat.com/2026/12/chinas-new-outbound-investment-rules-put-europes-industrial-strategy-to-the-test/"
+          }
+        ],
+        "summary": "中国の国家発展改革委員会（NDRC）は2026年12月1日、対外投資に関する新たな規制を施行した。 投資額が1億ドルに達するか、対象国との外交関係に関わる投資を行う場合、外資側が中国の国家利益や国家安全保障に脅威を及ぼす技術やデータの提供を要求した場合、投資家は直ちに報告しなければならない。 違反により、投資家は新たな対外投資を行うことが1年から3年間禁止される可能性がある。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "中国の国家発展改革委員会（NDRC）は2026年12月1日、対外投資に関する新たな規制を施行した。",
+            "投資額が1億ドルに達するか、対象国との外交関係に関わる投資を行う場合、外資側が中国の国家利益や国家安全保障に脅威を及ぼす技術やデータの提供を要求した場合、投資家は直ちに報告しなければならない。",
+            "違反により、投資家は新たな対外投資を行うことが1年から3年間禁止される可能性がある。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "中国の国家発展改革委員会（NDRC）は2026年12月1日、対外投資に関する新たな規制を施行した。",
+              "source_urls": [
+                "https://thediplomat.com/2026/12/chinas-new-outbound-investment-rules-put-europes-industrial-strategy-to-the-test/"
+              ]
+            },
+            {
+              "fact": "投資額が1億ドルに達するか、対象国との外交関係に関わる投資を行う場合、外資側が中国の国家利益や国家安全保障に脅威を及ぼす技術やデータの提供を要求した場合、投資家は直ちに報告しなければならない。",
+              "source_urls": [
+                "https://thediplomat.com/2026/12/chinas-new-outbound-investment-rules-put-europes-industrial-strategy-to-the-test/"
+              ]
+            },
+            {
+              "fact": "違反により、投資家は新たな対外投資を行うことが1年から3年間禁止される可能性がある。",
+              "source_urls": [
+                "https://thediplomat.com/2026/12/chinas-new-outbound-investment-rules-put-europes-industrial-strategy-to-the-test/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-01"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "india_vietnam_markets_supply_chain",
+      "title": "中国製造業PMIが拡張圏へ回復、設備製造PMIは50.3",
+      "summary": "中国の製造業PMIは11月に49.4となり、生産指数は前月比0.7ポイント上昇して50.5となり拡張圏へ回復した。 財務省によると、中国は既に進行中のプロジェクトを優先し、投資プロジェクトを支援するため、未使用の配分枠として地方自治体の特別目的債に2,500億元（約372.7億米ドル）を割り当てた。 設備製造業のPMIは11月に50.3となり、拡張閾値を維持した。 中国は11月の製造業生産を支える要因として、温（ウェン）氏が主要プロジェクトの建設を挙げたため、投資プロジェクトの加速に向けた取り組みを強化した。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-3e5fabc7f0a9-2026-12-01.html",
+        "sources": [
+          {
+            "label": "english.news.cn",
+            "url": "https://english.news.cn/20261130/70d99c13158245a8b0f25fa66e21635e/c.html"
+          }
+        ],
+        "summary": "中国の製造業PMIは11月に49.4となり、生産指数は前月比0.7ポイント上昇して50.5となり拡張圏へ回復した。 財務省によると、中国は既に進行中のプロジェクトを優先し、投資プロジェクトを支援するため、未使用の配分枠として地方自治体の特別目的債に2,500億元（約372.7億米ドル）を割り当てた。 設備製造業のPMIは11月に50.3となり、拡張閾値を維持した。 中国は11月の製造業生産を支える要因として、温（ウェン）氏が主要プロジェクトの建設を挙げたため、投資プロジェクトの加速に向けた取り組みを強化した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "中国の製造業PMIは11月に49.4となり、生産指数は前月比0.7ポイント上昇して50.5となり拡張圏へ回復した。",
+            "財務省によると、中国は既に進行中のプロジェクトを優先し、投資プロジェクトを支援するため、未使用の配分枠として地方自治体の特別目的債に2,500億元（約372.7億米ドル）を割り当てた。",
+            "設備製造業のPMIは11月に50.3となり、拡張閾値を維持した。",
+            "中国は11月の製造業生産を支える要因として、温（ウェン）氏が主要プロジェクトの建設を挙げたため、投資プロジェクトの加速に向けた取り組みを強化した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "中国の製造業PMIは11月に49.4となり、生産指数は前月比0.7ポイント上昇して50.5となり拡張圏へ回復した。",
+              "source_urls": [
+                "https://english.news.cn/20261130/70d99c13158245a8b0f25fa66e21635e/c.html"
+              ]
+            },
+            {
+              "fact": "財務省によると、中国は既に進行中のプロジェクトを優先し、投資プロジェクトを支援するため、未使用の配分枠として地方自治体の特別目的債に2,500億元（約372.7億米ドル）を割り当てた。",
+              "source_urls": [
+                "https://english.news.cn/20261130/70d99c13158245a8b0f25fa66e21635e/c.html"
+              ]
+            },
+            {
+              "fact": "設備製造業のPMIは11月に50.3となり、拡張閾値を維持した。",
+              "source_urls": [
+                "https://english.news.cn/20261130/70d99c13158245a8b0f25fa66e21635e/c.html"
+              ]
+            },
+            {
+              "fact": "中国は11月の製造業生産を支える要因として、温（ウェン）氏が主要プロジェクトの建設を挙げたため、投資プロジェクトの加速に向けた取り組みを強化した。",
+              "source_urls": [
+                "https://english.news.cn/20261130/70d99c13158245a8b0f25fa66e21635e/c.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "india_vietnam_markets_supply_chain",
       "title": "クアンニン省が2026年GRDP成長率13.19％で全国首位、第4四半期も15.07％で首位維持",
       "summary": "クアンニン省は2026年のGRDP成長率13.19％で全国1位となり、主要工業拠点であるバクニン省（12.67％、2位）やハイフォン市（12.48％、3位）を上回った。 クアンニン省は2026年第4四半期のGRDP成長率15.07％で首位を維持し、2位はハノイ市（13.65％）、3位はダナン市（13.39％）であった。 クアンニン省は2026年1～11月に約2,200万人の観光客を訪れ、観光収入が前年同期比10.44％増加した。",
@@ -2579,12 +2922,6 @@
     {
       "category": "OpenAI",
       "request_id": "openai-01-0f23788fc2fba05c",
-      "event_id": "g004",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"ChatGPT登場から4年でS&P 500が約80%上昇\", \"reasons\": [\"summary_repetition\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-01-0f23788fc2fba05c",
       "event_id": "g001",
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"OpenAI、2027年の株式上場を目指す\", \"reasons\": [\"insufficient_facts\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
@@ -2596,21 +2933,9 @@
     },
     {
       "category": "OpenAI",
-      "request_id": "openai-03-27edf5e5a629421d",
-      "event_id": "g010",
-      "reason": "each point needs Japanese text and exact source fact IDs"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-04-efd4b775de1c828a",
-      "event_id": "g019",
-      "reason": "missing fact repair budget exhausted"
-    },
-    {
-      "category": "OpenAI",
       "request_id": "openai-04-efd4b775de1c828a",
       "event_id": "g017",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g017\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g017\", \"title\": \"Mac版ChatGPT、メモリ使用量を約40％削減\", \"reasons\": [\"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"Mac版ChatGPTの基準となるメモリ使用量が1,406 MBから838 MBに減少した。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f01\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g017\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g017\", \"title\": \"Mac版ChatGPT、メモリ使用量を約40％削減\", \"reasons\": [\"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"2026年11月30日午後4時13分 CST | 更新：6時間前 Googleに追加 Googleで好みのソースとして追加 これは最初のAIモデルではありませんでしたが、最初にバズり、AIを技術進歩の最前線に押し出しました。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "OpenAI",
@@ -2621,14 +2946,14 @@
     {
       "category": "Honda",
       "request_id": "honda-01-af764acc3d053060",
-      "event_id": "g001",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"投資家は過去四半期の結果と同様であれば株価が30%上昇する可能性があると予測\", \"reasons\": [\"summary_repetition\", \"category_identity\", \"insufficient_facts\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "event_id": "g004",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"ホンダ、新自動車政策承認まで車種の値下げなし\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "Honda",
       "request_id": "honda-01-af764acc3d053060",
-      "event_id": "g004",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"ホンダ、新自動車政策承認まで車種別値下げなし\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f11\", \"e002:f14\"]}], \"unpublishable_items\": []}"
+      "event_id": "g001",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"投資家は過去四半期の結果と同様であれば株価が30%上昇する可能性があると予測\", \"reasons\": [\"summary_repetition\", \"category_identity\", \"insufficient_facts\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "Honda",
@@ -2652,7 +2977,7 @@
       "category": "SpaceX",
       "request_id": "spacex-01-ee75483f97756a3a",
       "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"SpaceX、NVIDIAチップ向け44億ドルの債務調達とGoogleの計算リース意向を発表\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [\"連邦通信委員会は、その目的のために最大100万個の衛星を打ち上げる提案を条件付きで承認した。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e006:f14\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"SpaceX、NVIDIAチップ向け44億ドルの債務調達とGoogleの計算リース意向を発表\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [\"SpaceXは44億ドルの債務調達契約の下でNvidiaのチップをリースする計画です。\", \"一方、ApolloとGoldman SachsはNvidiaのチップや類似の機器について約44億ドルの債務調達で合意しました。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e006:f02\", \"e006:f15\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
@@ -2669,14 +2994,14 @@
     {
       "category": "SpaceX",
       "request_id": "spacex-03-b1fb7a57e4de6206",
-      "event_id": "g017",
-      "reason": "missing fact repair budget exhausted"
+      "event_id": "g015",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"テスラとスペースXが株式交換による合併交渉に接近\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-03-b1fb7a57e4de6206",
-      "event_id": "g015",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"テスラとスペースXが株式交換による合併交渉に接近\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "event_id": "g017",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g017\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g017\", \"title\": \"SpaceX、Falcon 9の27回目の飛行でUSSF-380ミッションを打ち上げ、ドローンシップでの着陸に成功\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f01\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
@@ -2688,37 +3013,13 @@
       "category": "日本経済",
       "request_id": "japan_economy-01-0e2c49996828bb0b",
       "event_id": "g001",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"マイナポータルで雇用保険の手続きがオンライン化\", \"reasons\": [\"category_identity\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f03\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "日本経済",
-      "request_id": "japan_economy-01-0e2c49996828bb0b",
-      "event_id": "g006",
-      "reason": "missing fact repair budget exhausted"
-    },
-    {
-      "category": "アジア経済",
-      "request_id": "asia-01-31b7726bd3e66870",
-      "event_id": "g002",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"中国製造業ＰＭＩ、11月は49.4に小幅上昇 50割れ続く\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"マイナポータルで雇用保険の手続きがオンライン化\", \"reasons\": [\"category_identity\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-02-5c91e2d550fa525e",
       "event_id": "g011",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"米国のトランプ政権は2026年12月1日、中国、インド、日本および欧州連合に対し新関税を発表した\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\", \"e001:f04\", \"e001:f10\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "アジア経済",
-      "request_id": "asia-02-5c91e2d550fa525e",
-      "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"中国の対外投資規制の施行と違反の結果\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "アジア経済",
-      "request_id": "asia-02-5c91e2d550fa525e",
-      "event_id": "g012",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"シリアと中国、貿易拡大と経済・投資関係強化のための高官会談を開催\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e005:f02\", \"e005:f04\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"米国トランプ政権は2026年12月1日、中国、インド、日本および欧州連合に対し新関税を発表した\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\", \"e001:f04\", \"e001:f10\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
@@ -2729,20 +3030,20 @@
     {
       "category": "アジア経済",
       "request_id": "asia-02-5c91e2d550fa525e",
-      "event_id": "g009",
-      "reason": "missing fact repair budget exhausted"
-    },
-    {
-      "category": "アジア経済",
-      "request_id": "asia-02-5c91e2d550fa525e",
       "event_id": "g010",
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"米国政府は、北京が発行した最近の布告を根拠に、中国で事業を行う企業に対するリスクの増大を警告している\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
+      "request_id": "asia-02-5c91e2d550fa525e",
+      "event_id": "g012",
+      "reason": "segmented review: incomplete segmented summary"
+    },
+    {
+      "category": "アジア経済",
       "request_id": "asia-03-b2c429405276c88f",
       "event_id": "g016",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"ASML、11月16日から20日の間に44万5千株の自社株買いを実施\", \"reasons\": [\"macro_subject_relevance\", \"summary_repetition\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"ASML、11月16日から20日の間に44万5千株の自社株買いを実施\", \"reasons\": [\"macro_subject_relevance\", \"summary_repetition\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
@@ -2760,7 +3061,7 @@
       "category": "北米経済",
       "request_id": "north_america-01-d778c71a9c6ecfd5",
       "event_id": "g002",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"米国株価とAI関連銘柄の反発、ドルと利回り上昇、金・銀・ビットコインは下落\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f09\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"米国株価とAI関連銘柄の反発、ドルと利回り上昇、金・銀・ビットコインは下落\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "北米経済",
@@ -2775,5 +3076,5 @@
       "reason": "each point needs Japanese text and exact source fact IDs"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 7件、Honda 3件、F1 2件、SpaceX 6件、日本経済 2件、アジア経済 9件、北米経済 4件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 4件、Honda 3件、F1 2件、SpaceX 6件、日本経済 1件、アジア経済 6件、北米経済 4件。"
 }
