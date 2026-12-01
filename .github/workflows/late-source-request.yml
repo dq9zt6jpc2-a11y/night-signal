@@ -1,0 +1,38 @@
+name: Request same-day late official source recovery
+on:
+  push:
+    branches: [main]
+    paths: ['operator-late-sources/**/request.json']
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: night-signal-late-source-request
+  cancel-in-progress: false
+jobs:
+  request:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Confirm explicit current request and dispatch the existing serialized editor
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FREE_AI: ${{ vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED }}
+          AUTO_PUBLISH: ${{ vars.NIGHT_SIGNAL_EDITOR_AUTO_PUBLISH }}
+        run: |
+          set -euo pipefail
+          [[ "$FREE_AI" == true && "$AUTO_PUBLISH" == true ]]
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          issue="$(TZ=Asia/Tokyo date +%F)"
+          [[ "$(cat .night-signal-issue-date)" == "$issue" ]]
+          [[ "$(TZ=Asia/Tokyo date +%H%M)" < "1830" ]]
+          path="operator-late-sources/$issue/request.json"
+          before="$(jq -er .before "$GITHUB_EVENT_PATH")"
+          git diff --name-only "$before" "$GITHUB_SHA" -- "$path" | grep -Fx "$path"
+          expected="$(sha256sum "state/$issue/evidence.json" | cut -d' ' -f1)"
+          jq -e --arg issue "$issue" --arg digest "$expected" '.issue_date == $issue and .base_evidence_sha256 == $digest and .contract == "night-signal-late-evidence-v1" and (.documents | length > 0)' "$path"
+          gh workflow run independent-editor-trial.yml --ref main -f "issue_date=$issue" -f late_sources=true
