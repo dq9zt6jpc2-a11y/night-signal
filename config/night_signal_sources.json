@@ -104,6 +104,7 @@
       {"label": "YOASOBI YouTube", "url": "https://www.youtube.com/channel/UCvpredjG93ifbCP1Y77JyFA", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "アジア経済": [
+      {"label":"China NBS native-language releases","url":"https://www.stats.gov.cn/sj/zxfb/","source_role":"primary_or_official","channel":"web","source_class":"official_dataset","depth_topic_ids":["china_macro_policy"]},
       {"label":"BIS News and Updates","url":"https://www.bis.gov/news-updates","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["ai_compute_semiconductor_controls"]},
       {"label":"BIS Federal Register Notices","url":"https://www.bis.gov/regulations/federal-register-notices","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["ai_compute_semiconductor_controls"]},
       {"label":"US Senate Foreign Relations Committee","url":"https://www.foreign.senate.gov/press","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["ai_compute_semiconductor_controls"]},
