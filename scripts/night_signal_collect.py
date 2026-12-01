@@ -43,7 +43,7 @@ def self_test() -> None:
     first={**records[0],"url":"https://example.com/body","original_discovery_url":"https://example.com/relay","article_body_policy":core.ARTICLE_BODY_POLICY_V2}
     limited={**records[1],"body_transport_limit_reached":True}
     checks=[{"slot_state":"searched_resolved","relevant_result_count":3,"material_candidate_count":3,"material_urls":[first["original_discovery_url"],snippet["url"],limited["url"]],"evidence_summary":"test"}]
-    with patch.object(core,"record_evidence_depth",side_effect=lambda title,rec:"headline" if rec.get("article_body_policy")=="search-snippet-v1" else "body"),patch.object(core,"editor_source_fact_inventory",return_value=[{"id":"e:f01","text":"fact"}]):
+    with patch.object(core,"record_has_material_body",return_value=True),patch.object(core,"editor_source_fact_inventory",return_value=[{"id":"e:f01","text":"fact"}]):
         final=core.finalize_discovery_checks(checks,[first,snippet,limited],issue_date=date)[0]
     assert final["body_resolved_candidate_count"]==1
     assert final["unresolved_body_candidate_count"]==2
@@ -52,6 +52,27 @@ def self_test() -> None:
     core.refresh_enriched_records(by_url,[first])
     core.merge_discovery_results(by_url,[(0,[{**snippet,"url":first["original_discovery_url"],"excerpt":"x"*10000}],{})])
     assert by_url[first["original_discovery_url"]]["article_body_policy"]==core.ARTICLE_BODY_POLICY_V2
+    assert core.sentence_parts("Kalshi prices a deal before Feb. 1 at 76%. Shares rose.",protect_month_dates=True)[0]=="Kalshi prices a deal before Feb. 1 at 76%."
+    assert core.sentence_parts("Kalshi prices a deal before Feb. 1 at 76%. Shares rose.")[0].endswith("Feb.")
+    with patch.object(core,"record_has_material_body",return_value=True),patch.object(core,"editor_source_fact_inventory",return_value=[]):
+        assert not core.actual_article_body(first)
+    # All remaining distinct events are eligible, but successful bodies are not
+    # re-searched. Cross-publisher search preserves distinct source URLs.
+    cat={"label":"CoverageTest","watch_topics":[{"id":"topic-0"}]}
+    items=[{**r,"watch_topic_ids":["topic-0"],"article_body_policy":"search-snippet-v1"} for r in records]
+    query_checks=[{"material_urls":[r["url"] for r in items]}]
+    with patch.object(core,"configured_official_depth_sources",return_value={"CoverageTest":{"topic-0":[{"url":"https://official.example/"}]}}),patch.object(core,"body_resolution_index",return_value={items[0]["url"]:items[0]}),patch.object(core,"event_probe_query",side_effect=lambda title:title):
+        queries=core.candidate_source_recovery_specs(cat,date,items,query_checks)
+    assert len(queries)==len(items)-1
+    assert all(q["allowed_hosts"]==["official.example"] and q["source_recovery_original_urls"] for q in queries)
+    assert items[0]["url"] not in {url for q in queries for url in q["source_recovery_original_urls"]}
+    # A source that has already failed the direct and indexed alternatives
+    # must not consume the same fetch budget again in the next pass.
+    attempted={**snippet,"body_recovery_attempted":True}
+    assert attempted["url"] not in core.enrichment_target_urls(category,"2099-01-01",[attempted])
+    with patch.object(core,"fetch_discovery_spec",side_effect=AssertionError("expired search was started")):
+        expired=core.execute_discovery_specs(cat,date,queries,start_deadline=0)
+    assert len(expired)==len(queries) and all(check["slot_state"]=="search_unavailable" for _,_,check in expired)
     print("NIGHT SIGNAL COLLECT SELF-TEST PASSED")
 
 
