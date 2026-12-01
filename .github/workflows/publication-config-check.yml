@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - name: Check the publication schedule against the operating policy
         run: python3 scripts/publication_schedule_audit.py
       - name: Check recovery syntax and deadline classification
@@ -41,6 +43,19 @@ jobs:
         run: PYTHONPATH=scripts python3 scripts/test_vision_guard.py
       - name: Test append-only official source revisions and reject unsafe carry-forward
         run: PYTHONPATH=scripts python3 scripts/test_late_source_revision.py
+      - name: Replay original November 29 issue and verify safe archive installation
+        timeout-minutes: 10
+        run: |
+          python3 -c 'import json; print(json.dumps(json.load(open("archive-recovery/fixtures/2026-11-29-initial-request.json"))["patch"],ensure_ascii=False))' > "$RUNNER_TEMP/archive-patch.json"
+          python3 scripts/night_signal_archive_preflight.py . 505fa96c67479912ad8586c7bb5db8a5fde4260e 2026-11-29 "$RUNNER_TEMP/archive-patch.json" "$RUNNER_TEMP/archive-replay" --render
+          python3 -c 'import json,os; r=json.load(open(os.environ["RUNNER_TEMP"]+"/archive-replay/preflight.json")); assert (r["previous_pending"],r["remaining_pending"],r["previous_cards"],r["corrected_cards"])==(11,8,32,32); assert r["archive_render_verified"] and not r["reader_publication_verified"]'
+          git diff --exit-code -- .night-signal-issue-date site/index.html "site/$(cat .night-signal-issue-date)"
+          if [[ ! -e archive-recovery/corrected/2026-11-29 ]] && cmp -s archive-corrections/2026-11-29/request.json archive-recovery/fixtures/2026-11-29-initial-request.json; then
+            python3 scripts/night_signal_archive_publish.py install . archive-corrections/2026-11-29/request.json "$RUNNER_TEMP/archive-install"
+            git diff --exit-code -- .night-signal-issue-date site/index.html "site/$(cat .night-signal-issue-date)"
+            git reset --hard HEAD
+            git clean -fd -- site/corrections archive-recovery/corrected
+          fi
       - name: Test bounded checkpoint recovery without real dispatches
         run: python3 scripts/test_release_checkpoint_recovery.py
       - name: Observe currently deployed reader pages (advisory, no publication)

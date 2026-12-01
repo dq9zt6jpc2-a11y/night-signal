@@ -1,0 +1,34 @@
+{
+  "contract": "night-signal-archive-correction-v1",
+  "issue_date": "2026-11-29",
+  "source_commit": "505fa96c67479912ad8586c7bb5db8a5fde4260e",
+  "patch": {
+    "contract": "night-signal-operator-correction-v1",
+    "issue_date": "2026-11-29",
+    "base_review_blob": "71214bd4a2db27bb1bd85f119a0877836ddc3075",
+    "provenance": "interactive-editorial-audit",
+    "changes": [
+      {
+        "request_id": "spacex-01-783670363f7b66cb",
+        "event_id": "g003",
+        "previous_decision": "pending_validation",
+        "decision": "wrong_entity_or_category",
+        "reason": "Record e005 explicitly concerns Falcon Finance cryptocurrency and not SpaceX Falcon launch vehicles."
+      },
+      {
+        "request_id": "north_america-01-29a3165152dde9f6",
+        "event_id": "g003",
+        "previous_decision": "pending_validation",
+        "decision": "wrong_entity_or_category",
+        "reason": "Record e003 concerns South Africa sovereign rating; no North American economic event in actual lead."
+      },
+      {
+        "request_id": "f1-01-82dab702e0a74828",
+        "event_id": "g001",
+        "previous_decision": "pending_validation",
+        "decision": "background_or_navigation",
+        "reason": "The event body contains video wrapper, related video metadata and viewer statistics, not a separate F1 result. Qatar qualifying is already covered by a published distinct race result in this same issue."
+      }
+    ]
+  }
+}
