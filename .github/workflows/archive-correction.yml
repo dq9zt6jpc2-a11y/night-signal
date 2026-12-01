@@ -68,8 +68,22 @@ jobs:
           done
           [[ "$run_id" =~ ^[0-9]+$ ]]
           gh run watch "$run_id" --exit-status
+          verified=false
           for attempt in $(seq 1 10); do
-            if python3 scripts/night_signal_archive_publish.py verify . "$ARCHIVE_ISSUE"; then exit 0; fi
+            if python3 scripts/night_signal_archive_publish.py verify . "$ARCHIVE_ISSUE" > "$RUNNER_TEMP/archive-verified.json"; then
+              cat "$RUNNER_TEMP/archive-verified.json"
+              verified=true
+              break
+            fi
             sleep 10
           done
-          exit 1
+          [[ "$verified" == true ]]
+          receipt="archive-recovery/corrected/$ARCHIVE_ISSUE/reader-verification.json"
+          digest="$(sha256sum "archive-recovery/corrected/$ARCHIVE_ISSUE/issue.json" | cut -d' ' -f1)"
+          checked="$(TZ=Asia/Tokyo date --iso-8601=seconds)"
+          jq --arg checked "$checked" --arg issue_sha "$digest" --arg tree "$tree" --arg run "$GITHUB_RUN_ID" --arg pages "$run_id" --arg latest "$LATEST_ISSUE" '. + {verified_at_jst:$checked,issue_sha256:$issue_sha,site_tree:$tree,workflow_run_id:$run,pages_run_id:$pages,latest_issue:$latest}' "$RUNNER_TEMP/archive-verified.json" > "$receipt"
+          git fetch origin main
+          [[ "$(git rev-parse origin/main)" == "$(git rev-parse HEAD)" ]]
+          git add -- "$receipt"
+          git commit -m "Record reader verification for $ARCHIVE_ISSUE correction"
+          git push origin HEAD:main
