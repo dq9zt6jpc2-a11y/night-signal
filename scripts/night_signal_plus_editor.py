@@ -132,7 +132,7 @@ def review_requests(
         )
         for chunk_index, chunk_records in enumerate(chunks, start=1):
             payload = editor.fit_model_payload(
-                core.category_prompt(category, issue_date, chunk_records)
+                core.category_prompt(category, issue_date, chunk_records), issue_date=issue_date
             )
             requests.append(
                 {
@@ -250,7 +250,7 @@ def bind_immutable_packet_requests(
                         current["_category_contract"],
                         str(packet.get("issue_date", "")),
                         reconstructed_records,
-                    )
+                    ), issue_date=str(packet.get("issue_date", ""))
                 ),
             }
             if request_boundary_signature(reconstructed) != boundary:

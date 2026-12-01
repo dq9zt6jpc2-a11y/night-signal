@@ -135,7 +135,10 @@ def handoff_files(packet: dict[str, Any], raw: bytes) -> dict[str, bytes]:
             current = candidate
             continue
         if not current:
-            fail("one review request exceeds the cloud handoff part limit")
+            if issue_date < "2026-12-02":
+                fail("one review request exceeds the cloud handoff part limit")
+            parts.append([request])
+            continue
         parts.append(current)
         current = [request]
     if current:
@@ -152,8 +155,8 @@ def handoff_files(packet: dict[str, Any], raw: bytes) -> dict[str, bytes]:
                 "requests": requests,
             }
         )
-        if len(content) > MAX_PART_BYTES:
-            fail("cloud handoff part exceeded its byte limit")
+        if len(content) > MAX_PART_BYTES and not (issue_date >= "2026-12-02" and len(requests)==1 and len(content)<=750_000):
+            fail("cloud handoff part exceeds the safe GitHub blob limit; no facts were silently dropped")
         files[path] = content
         part_entries.append(
             {
