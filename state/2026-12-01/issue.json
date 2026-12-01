@@ -1703,6 +1703,57 @@
       }
     },
     {
+      "watch_topic_id": "starship_status",
+      "title": "テスラ株、スペースXとの合併交渉報道で前場取引で約2%上昇",
+      "summary": "テスラ株は、テスラとスペースXが株式交換による合併交渉に接近しているとの報道を受けて、前場取引で約2%上昇した。 Counterpoint Researchのレポートによると、2026年第3四半期のグローバルなバッテリー電気自動車（BEV）の販売は前年比24%増加した。 BYD Autoは17%のシェアを占め、前年比29%増の約80万台を販売し、グローバルなBEV市場をリードした。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-11-30",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-a0da1fa9401d-2026-12-01.html",
+        "sources": [
+          {
+            "label": "kucoin.com",
+            "url": "https://www.kucoin.com/news/flash/tesla-stock-rises-on-potential-merger-with-spacex-amid-market-share-concerns"
+          }
+        ],
+        "summary": "テスラ株は、テスラとスペースXが株式交換による合併交渉に接近しているとの報道を受けて、前場取引で約2%上昇した。 Counterpoint Researchのレポートによると、2026年第3四半期のグローバルなバッテリー電気自動車（BEV）の販売は前年比24%増加した。 BYD Autoは17%のシェアを占め、前年比29%増の約80万台を販売し、グローバルなBEV市場をリードした。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "テスラ株は、テスラとスペースXが株式交換による合併交渉に接近しているとの報道を受けて、前場取引で約2%上昇した。",
+            "Counterpoint Researchのレポートによると、2026年第3四半期のグローバルなバッテリー電気自動車（BEV）の販売は前年比24%増加した。",
+            "BYD Autoは17%のシェアを占め、前年比29%増の約80万台を販売し、グローバルなBEV市場をリードした。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "テスラ株は、テスラとスペースXが株式交換による合併交渉に接近しているとの報道を受けて、前場取引で約2%上昇した。",
+              "source_urls": [
+                "https://www.kucoin.com/news/flash/tesla-stock-rises-on-potential-merger-with-spacex-amid-market-share-concerns"
+              ]
+            },
+            {
+              "fact": "Counterpoint Researchのレポートによると、2026年第3四半期のグローバルなバッテリー電気自動車（BEV）の販売は前年比24%増加した。",
+              "source_urls": [
+                "https://www.kucoin.com/news/flash/tesla-stock-rises-on-potential-merger-with-spacex-amid-market-share-concerns"
+              ]
+            },
+            {
+              "fact": "BYD Autoは17%のシェアを占め、前年比29%増の約80万台を販売し、グローバルなBEV市場をリードした。",
+              "source_urls": [
+                "https://www.kucoin.com/news/flash/tesla-stock-rises-on-potential-merger-with-spacex-amid-market-share-concerns"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-30"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "business_contracts",
       "title": "ドイツ、Starlink基地局放火容疑のポーランド人2人を引き渡し承認",
       "summary": "ドイツ当局は10月12日、放火の疑いがあるトルコ国籍の2人を拘束した。 ドイツのシュトゥットガルト地方裁判所は、ポーランド政府への引き渡しを承認した。 ポーランドの捜査当局は、2人がロシア情報機関の依頼を受けて行動したとみている。 安全審査の完了後、各社は周波数の申請が可能になる。 ルスラン・ステファンチューク議長がワルシャワでポーランド上院議長と会談し、ウクライナ支援や安全保障、ロシアの分断工作への対策を話し合いました。",
@@ -2929,13 +2980,13 @@
       "category": "OpenAI",
       "request_id": "openai-02-994b94cb2bba8062",
       "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"シスコとOpenAI、eBPFを活用した自己防御型インフラプロジェクト「Shirudo」を開始\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f06\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"シスコとOpenAI、eBPFを活用した自己防御型インフラプロジェクト「Shirudo」を開始\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f06\", \"e001:f16\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-04-efd4b775de1c828a",
       "event_id": "g017",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g017\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g017\", \"title\": \"Mac版ChatGPT、メモリ使用量を約40％削減\", \"reasons\": [\"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"2026年11月30日午後4時13分 CST | 更新：6時間前 Googleに追加 Googleで好みのソースとして追加 これは最初のAIモデルではありませんでしたが、最初にバズり、AIを技術進歩の最前線に押し出しました。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g017\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g017\", \"title\": \"Mac版ChatGPT、メモリ使用量を約40％削減\", \"reasons\": [\"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"2026年11月30日 午後4時13分 CST | 更新：6時間前 Googleに追加 Googleで好みのソースとして追加 これは最初のAIモデルではありませんでしたが、最初にバズり、AIを技術進歩の最前線に押し出しました。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "OpenAI",
@@ -2947,13 +2998,13 @@
       "category": "Honda",
       "request_id": "honda-01-af764acc3d053060",
       "event_id": "g004",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"ホンダ、新自動車政策承認まで車種の値下げなし\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"ホンダ、新自動車政策の承認・施行まで車種別値下げなし\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "Honda",
       "request_id": "honda-01-af764acc3d053060",
       "event_id": "g001",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"投資家は過去四半期の結果と同様であれば株価が30%上昇する可能性があると予測\", \"reasons\": [\"summary_repetition\", \"category_identity\", \"insufficient_facts\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"Hondaアトラス・カーズ・リミテッド、株価は過去四半期の結果と同様であれば30%上昇する可能性があると予測\", \"reasons\": [\"insufficient_facts\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "Honda",
@@ -2977,7 +3028,7 @@
       "category": "SpaceX",
       "request_id": "spacex-01-ee75483f97756a3a",
       "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"SpaceX、NVIDIAチップ向け44億ドルの債務調達とGoogleの計算リース意向を発表\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [\"SpaceXは44億ドルの債務調達契約の下でNvidiaのチップをリースする計画です。\", \"一方、ApolloとGoldman SachsはNvidiaのチップや類似の機器について約44億ドルの債務調達で合意しました。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e006:f02\", \"e006:f15\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"SpaceX、NVIDIAチップ向け44億ドルの債務調達とGoogleの計算リース意向を発表\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [\"連邦通信委員会は、その目的のために最大100万個の衛星を打ち上げる提案を条件付きで承認した。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e006:f14\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
@@ -2990,12 +3041,6 @@
       "request_id": "spacex-02-812e0c469c4c4d6c",
       "event_id": "g009",
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"テスラとスペースX、株式交換を含む合併交渉を進めている可能性\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-03-b1fb7a57e4de6206",
-      "event_id": "g015",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"テスラとスペースXが株式交換による合併交渉に接近\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
@@ -3018,14 +3063,14 @@
     {
       "category": "アジア経済",
       "request_id": "asia-02-5c91e2d550fa525e",
-      "event_id": "g011",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"米国トランプ政権は2026年12月1日、中国、インド、日本および欧州連合に対し新関税を発表した\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\", \"e001:f04\", \"e001:f10\"]}], \"unpublishable_items\": []}"
+      "event_id": "g012",
+      "reason": "segmented review: incomplete segmented summary"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-02-5c91e2d550fa525e",
-      "event_id": "g007",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"中国、歩行ロボットの輸出を許可制へ\", \"reasons\": [\"invalid_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "event_id": "g011",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"米国トランプ政権は2026年12月1日、中国、インド、日本および欧州連合に対し新関税を発表した\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\", \"e001:f04\", \"e001:f10\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
@@ -3036,14 +3081,14 @@
     {
       "category": "アジア経済",
       "request_id": "asia-02-5c91e2d550fa525e",
-      "event_id": "g012",
-      "reason": "segmented review: incomplete segmented summary"
+      "event_id": "g007",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"中国、歩行ロボットの輸出を許可制へ\", \"reasons\": [\"invalid_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-03-b2c429405276c88f",
       "event_id": "g016",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"ASML、11月16日から20日の間に44万5千株の自社株買いを実施\", \"reasons\": [\"macro_subject_relevance\", \"summary_repetition\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"ASML、11月16日から20日の間に44万5千株の自社株買いを実施\", \"reasons\": [\"macro_subject_relevance\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
@@ -3067,7 +3112,7 @@
       "category": "北米経済",
       "request_id": "north_america-01-d778c71a9c6ecfd5",
       "event_id": "g001",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"S&P 500 ETFのVWAPがさらに下落する可能性\", \"reasons\": [\"summary_repetition\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e005:f01\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"S&P 500 ETFのVWAPがさらに下落する可能性\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e005:f01\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "北米経済",
@@ -3076,5 +3121,5 @@
       "reason": "each point needs Japanese text and exact source fact IDs"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 4件、Honda 3件、F1 2件、SpaceX 6件、日本経済 1件、アジア経済 6件、北米経済 4件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 4件、Honda 3件、F1 2件、SpaceX 5件、日本経済 1件、アジア経済 6件、北米経済 4件。"
 }
