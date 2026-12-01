@@ -248,7 +248,7 @@ def flatten_event_response(
         )
         event_source_fact_ids.setdefault(event_id, set()).update(
             fact["id"]
-            for fact in core.editor_source_fact_inventory(evidence_id, record)
+            for fact in core.editor_source_fact_inventory(evidence_id, record, issue_date)
         )
     expected_event_ids = set(event_evidence_ids)
     seen_event_ids: list[str] = []
@@ -579,7 +579,7 @@ def event_group_has_new_information(
         )
         if (title_changes - prior_changes) or (title_numbers - prior_numbers):
             return True
-        for fact in record_material_sentences(record):
+        for fact in (core.editor_article_facts(record) if core.lossless_fact_policy(issue_date) else record_material_sentences(record)):
             if re.search(r"20\d{2}年.{0,30}(?:設立|創業|移行)", fact):
                 continue
             fact_dates = core.explicit_title_event_dates(fact, issue_day)
@@ -693,6 +693,7 @@ def bounded_candidate_groups(
     event_groups: list[list[dict[str, Any]]],
     *,
     max_events: int | None = None,
+    issue_date: str = "",
 ) -> list[list[dict[str, Any]]]:
     """Preserve watch-topic breadth and order every qualifying event."""
     ranked = sorted(
@@ -729,6 +730,8 @@ def bounded_candidate_groups(
             break
         if group not in selected:
             selected.append(group)
+    if core.lossless_fact_policy(issue_date):
+        return [list(group) for group in selected]
     return [bounded_event_records(group) for group in selected]
 
 
@@ -852,7 +855,7 @@ def publication_candidate_groups(
     )
     semantically_merged = semantically_merge_event_groups(category, event_groups,
         strict_actions=issue_date >= core.EDITOR_SCOPE_POLICY_V2_FROM)
-    bounded = bounded_candidate_groups(category, semantically_merged)
+    bounded = bounded_candidate_groups(category, semantically_merged, issue_date=issue_date)
     print(
         json.dumps(
             {
@@ -954,7 +957,15 @@ def representative_event_records(
     max_payload_bytes: int = 20_000,
     selection_limit: int = 12,
 ) -> list[dict[str, Any]]:
-    """Bound a duplicate-heavy event without shortening any selected source."""
+    """Deduplicate source copies, not source count or distinct facts."""
+    if core.lossless_fact_policy(issue_date):
+        # Keep source order/identity stable and preserve all distinct evidence.
+        selected = []
+        for record in records:
+            if any(core.exact_fact_subset(record, old, issue_date) for old in selected):
+                continue
+            selected.append(record)
+        return selected
     if len(records) == 1:
         if model_payload_bytes(category, issue_date, records) <= 30_000:
             return list(records)
@@ -1070,6 +1081,10 @@ def publication_record_chunks(
                 chunks.append(current)
                 current = []
             continue
+        if core.lossless_fact_policy(issue_date):
+            # An unusually rich event is one independent request. No truncation.
+            chunks.append(list(group))
+            continue
         raise ValueError("representative event payload still exceeds the chunk limit")
     if current:
         chunks.append(current)
@@ -1080,6 +1095,7 @@ def fit_model_payload(
     payload: dict[str, Any],
     *,
     max_bytes: int = 26_000,
+    issue_date: str = "",
 ) -> dict[str, Any]:
     size = len(
         json.dumps(
@@ -1088,7 +1104,7 @@ def fit_model_payload(
             separators=(",", ":"),
         ).encode("utf-8")
     )
-    if size > max_bytes:
+    if size > max_bytes and not core.lossless_fact_policy(issue_date):
         raise ValueError(
             f"model payload exceeds the lossless request limit: {size} > {max_bytes}"
         )

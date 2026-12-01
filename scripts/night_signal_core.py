@@ -1306,9 +1306,17 @@ def cluster_priority(
     return score, min(len(excerpt), 8000), compact_text(title or excerpt, 160)
 
 
+def exact_fact_subset(record, existing, issue_date):
+    """Discard a repeated source only if every retained body fact and title is identical."""
+    facts = {f["text"] for f in editor_source_fact_inventory("e", record, issue_date)}
+    other = {f["text"] for f in editor_source_fact_inventory("e", existing, issue_date)}
+    return bool(facts) and facts <= other and record_public_title(record) == record_public_title(existing)
+
+
 def select_clustered_evidence(
     category: dict[str, Any],
     records: list[dict[str, Any]],
+    issue_date: str = "",
 ) -> list[dict[str, Any]]:
     observed = [record for record in records if record.get("observed")]
     clustered: dict[str, list[dict[str, Any]]] = {}
@@ -1332,10 +1340,10 @@ def select_clustered_evidence(
             )
             source_class = effective_source_class(record)
             if any(
-                state_contract.materially_same_fact(
+                (exact_fact_subset(record, existing, issue_date) if lossless_fact_policy(issue_date) else state_contract.materially_same_fact(
                     editor_source_text(record, 2400),
                     editor_source_text(existing, 2400),
-                )
+                ))
                 for existing in selected
                 if (record_cluster_key(existing) or str(existing.get("url", "")))
                 == (record_cluster_key(record) or str(record.get("url", "")))
@@ -1779,8 +1787,13 @@ def editor_article_facts(record: dict[str, Any]) -> list[str]:
     return []
 
 
-MAX_EDITOR_SOURCE_FACTS = 16
-MAX_REQUIRED_SOURCE_FACTS_PER_EVENT = 3
+MAX_EDITOR_SOURCE_FACTS = 16  # legacy sealed editions only
+MAX_REQUIRED_SOURCE_FACTS_PER_EVENT = 3  # legacy baseline, not a new-edition cap
+LOSSLESS_FACTS_FROM = "2026-12-02"
+
+
+def lossless_fact_policy(issue_date: str) -> bool:
+    return bool(issue_date and issue_date >= LOSSLESS_FACTS_FROM)
 MATERIAL_QUALIFIER_RE = re.compile(
     r"条件|前提|ただし|限り|普通株|優先株|IPO価格|"
     r"subject to|contingent|provided that|only if|preferred stock|common stock",
@@ -1822,12 +1835,17 @@ def editor_required_source_fact_text(fact: str) -> str:
 def editor_source_fact_inventory(
     evidence_id: str,
     record: dict[str, Any],
+    issue_date: str = "",
 ) -> list[dict[str, str]]:
     # Fact ids are part of the immutable review contract.  Keep the complete
     # inventory stable across validator upgrades and remove publisher chrome
     # only when selecting mandatory summary facts below.
     facts = editor_article_facts(record)
-    if len(facts) > MAX_EDITOR_SOURCE_FACTS:
+    if lossless_fact_policy(issue_date):
+        # Remove explicit chrome only, never discard a fact for its position or rank.
+        facts = [fact for fact in facts if not editor_source_fact_is_noise(fact)
+                 and not contaminated_reader_fact_v3(fact)]
+    elif len(facts) > MAX_EDITOR_SOURCE_FACTS:
         title = record_public_title(record)
 
         def fact_rank(indexed: tuple[int, str]) -> tuple[int, int, int, int]:
@@ -1893,7 +1911,7 @@ def editor_required_source_facts(
         recap_source = bool(issue_date and historical_headline_with_mixed_updates(
             record_public_title(record), dated_event_context.get(event_id, []), issue_date
         ))
-        for fact in editor_source_fact_inventory(evidence_id, record):
+        for fact in editor_source_fact_inventory(evidence_id, record, issue_date):
             # Keep stable fact ids in the packet inventory, but never make a
             # publisher's related-story/navigation tail mandatory summary
             # content.  Once a tail marker appears, all later extracted
@@ -1973,6 +1991,17 @@ def editor_required_source_facts(
                 reverse=True,
             )[:MAX_REQUIRED_SOURCE_FACTS_PER_EVENT]
         }
+        if lossless_fact_policy(issue_date):
+            # The legacy leading facts are a floor, not a ceiling. Keep every
+            # distinct source-backed condition or result strongly tied to the
+            # event mandatory; other facts remain visible for editorial selection.
+            for index, fact in enumerate(event_facts):
+                text = fact["text"]
+                if state_contract.text_overlap(title,text)>=2 and (
+                    MATERIAL_QUALIFIER_RE.search(text) or
+                    (numeric_claims(text) and (PUBLICATION_EVENT_RE.search(text) or MATERIAL_SIGNAL_RE.search(text) or SPORTS_RESULT_RE.search(text)))
+                ):
+                    selected_indexes.add(index)
         required[event_id] = [
             fact for index, fact in enumerate(event_facts) if index in selected_indexes
         ]
@@ -2601,7 +2630,7 @@ def publication_evidence_records(
 ) -> list[dict[str, Any]]:
     selected: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
-    for record in select_clustered_evidence(category, records):
+    for record in select_clustered_evidence(category, records, issue_date):
         url = str(record.get("url", ""))
         if (
             url in seen_urls
@@ -5260,7 +5289,7 @@ def category_prompt(
                 else 0
             )
             fact_inventory = (
-                editor_source_fact_inventory(evidence_id, record)
+                editor_source_fact_inventory(evidence_id, record, issue_date)
                 if evidence_depth == "body"
                 else []
             )
@@ -5288,8 +5317,8 @@ def category_prompt(
                         for fact in fact_inventory
                         if fact["id"] in required_fact_ids
                     ],
-                    "article_fact_count": article_fact_count,
-                    "source_fact_overflow_count": max(
+                    "article_fact_count": len(fact_inventory) if lossless_fact_policy(issue_date) else article_fact_count,
+                    "source_fact_overflow_count": 0 if lossless_fact_policy(issue_date) else max(
                         0,
                         article_fact_count - len(fact_inventory),
                     ),
@@ -5687,7 +5716,7 @@ def normalize_result(
     source_facts_by_id = {
         fact["id"]: {**fact, "evidence_id": evidence_id}
         for evidence_id, record in evidence_entries
-        for fact in editor_source_fact_inventory(evidence_id, record)
+        for fact in editor_source_fact_inventory(evidence_id, record, issue_date)
     }
     expected_event_ids = {
         str(record.get("_editor_event_id") or evidence_id)
@@ -7835,10 +7864,9 @@ def self_test() -> None:
     prompt = category_prompt(category, "2099-01-03", [long_record])
     prompt_evidence = prompt["events"][0]["evidence"][0]
     if (
-        len(prompt_evidence["required_fact_ids"])
-        != MAX_REQUIRED_SOURCE_FACTS_PER_EVENT
-        or prompt_evidence["source_fact_overflow_count"]
-        != prompt_evidence["article_fact_count"] - MAX_EDITOR_SOURCE_FACTS
+        prompt_evidence["article_fact_count"] <= MAX_EDITOR_SOURCE_FACTS
+        or prompt_evidence["source_fact_overflow_count"] != 0
+        or len(re.findall(r"\[e\d+:f\d+\]", prompt_evidence["body"])) != prompt_evidence["article_fact_count"]
     ):
         fail("editor prompt did not expose its bounded long-source fact selection")
     tail_record = {

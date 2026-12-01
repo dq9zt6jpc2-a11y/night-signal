@@ -171,6 +171,59 @@ def repair_missing_facts(event, missing, infer, reserve):
     return [{"text": points[ref], "source_fact_ids": [ref],
              "evidence_ids": [ref.partition(":")[0]]} for ref in missing]
 
+def split_fact_windows(event, byte_target=18000):
+    """Losslessly split source facts at sentence boundaries, keeping source identity."""
+    windows=[]
+    for row in event["evidence"]:
+        facts=re.findall(r"\[(e\d+:f\d+)\]\s*(.*?)(?=\[e\d+:f\d+\]|$)", row.get("body",""), re.S)
+        if not facts:
+            windows.append({**event,"evidence":[row]})
+            continue
+        group=[]
+        size=0
+        for ref, sentence in facts:
+            text=f"[{ref}] {sentence.strip()}"
+            n=len(text.encode("utf-8"))+1
+            if group and size+n>byte_target:
+                ids={x[0] for x in group}
+                windows.append({**event,"evidence":[{**row,"body":" ".join(x[1] for x in group),"required_fact_ids":[v for v in row.get("required_fact_ids",[]) if v in ids]}]})
+                group,size=[],0
+            group.append((ref,text))
+            size+=n
+        if group:
+            ids={x[0] for x in group}
+            windows.append({**event,"evidence":[{**row,"body":" ".join(x[1] for x in group),"required_fact_ids":[v for v in row.get("required_fact_ids",[]) if v in ids]}]})
+    return windows
+
+
+def select_large_event(infer,message,event):
+    """Review every window once; only selected facts travel to consolidation."""
+    original=json.loads(message)
+    selected=set()
+    required={ref for row in event["evidence"] for ref in row.get("required_fact_ids",[])}
+    for window in split_fact_windows(event):
+        row=window["evidence"][0]
+        ids=set(re.findall(r"\[(e\d+:f\d+)\]",row.get("body","")))
+        if not ids:
+            continue
+        payload={**original,"payload":{**original["payload"],"events":[window]}}
+        result=infer('Return {"ids":[...]} only. Select every source fact material to a new decision, execution, result, number, condition, cause, counterevidence or essential context in this event. Compare previous_updates; do not select ads, navigation or mere old repeats. If unsure retain the fact. Never translate or summarize. Use only exact IDs in this window.',json.dumps(payload,ensure_ascii=False,separators=(",",":")))
+        refs=result.get("ids") if isinstance(result,dict) else None
+        if not isinstance(refs,list) or any(not isinstance(ref,str) or ref not in ids for ref in refs):
+            raise RecoverableReviewError("invalid fact window selection")
+        selected.update(refs)
+    selected.update(required)
+    reduced={**event,"evidence":[]}
+    for row in event["evidence"]:
+        facts=re.findall(r"\[(e\d+:f\d+)\]\s*(.*?)(?=\[e\d+:f\d+\]|$)",row.get("body",""),re.S)
+        reduced["evidence"].append({**row,"body":" ".join(f"[{ref}] {txt.strip()}" for ref,txt in facts if ref in selected)})
+    # A selection failure cannot be mistaken for absence of new evidence.
+    # Final validation uses the original full event and required fact IDs.
+    if not selected:
+        raise RecoverableReviewError("no material IDs from large-event windows; review required")
+    return json.dumps({**original,"payload":{**original["payload"],"events":[reduced]}},ensure_ascii=False,separators=(",",":"))
+
+
 def staged_review(infer, message, event, reserve, feedback=""):
     """After truncation, select facts once, then write bounded groups of Japanese points."""
     plan = infer(
@@ -681,6 +734,10 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                     return cached
         started = monotonic()
         print(f"Starting {request_id}/{event_id}", flush=True)
+        # Only exceptionally large events need an extra selection pass.
+        # Normal events already carry the entire fact inventory in one call.
+        if editor.core.lossless_fact_policy(issue_date) and len(message.encode("utf-8")) > 32000:
+            message = select_large_event(infer,message,source_event)
 
         was_truncated = (request_id, event_id) in split_on_resume
 

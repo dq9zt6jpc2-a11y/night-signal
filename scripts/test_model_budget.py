@@ -77,6 +77,32 @@ class ResourceTest(unittest.TestCase):
             return {"results":{"0":{"request_id":"req1","event_id":"1","decision":"no_material_update","items":[]},"1":{"request_id":"req2","event_id":"wrong","decision":"wrong_entity_or_category","items":[]},"2":{"decision":"wrong_entity_or_category","items":[]}}}
         result=e.batch_drafts([tasks[1],tasks[2]],infer,"shared")
         self.assertEqual(list(result),[0])
+    def test_full_inventory_and_source_breadth(self):
+        c=e.editor.core
+        event_date="2026-12-02"
+        record={"title":"OpenAI announces deployment conditions","excerpt":" ".join("OpenAI requires a distinct deployment condition number %d for enterprise region %d."%(n,n) for n in range(1,41))}
+        # Check the actual extracted inventory rather than assume all
+        # sentences survive semantic deduplication.
+        from unittest.mock import patch
+        facts=["OpenAI deployment region %d has a distinct condition."%n for n in range(40)]
+        with patch.object(c,"editor_article_facts",return_value=facts):
+            self.assertEqual(len(c.editor_source_fact_inventory("e001",record,event_date)),40)
+            self.assertEqual(len(c.editor_source_fact_inventory("e001",record,"2026-12-01")),16)
+        rows=[{**record,"title":"OpenAI deployment "+str(n),"url":"https://example.com/"+str(n)} for n in range(5)]
+        self.assertEqual(len(e.editor.editor.representative_event_records({},event_date,rows)),5)
+        row={"id":"e001","body":" ".join("[e001:f%02d] %s"%(n+1,fact) for n,fact in enumerate(facts)),"required_fact_ids":["e001:f40"]}
+        event={"id":"g001","evidence":[row],"previous_updates":[]}
+        windows=e.split_fact_windows(event,250)
+        ids=[ref for w in windows for ref in __import__("re").findall(r"\[(e\d+:f\d+)\]",w["evidence"][0]["body"])]
+        self.assertEqual(ids,["e001:f%02d"%(n+1) for n in range(40)])
+        self.assertEqual([ref for w in windows for ref in w["evidence"][0]["required_fact_ids"]],["e001:f40"])
+        def infer(prompt,payload):
+            obj=json.loads(payload)
+            body=obj["payload"]["events"][0]["evidence"][0]["body"]
+            return {"ids":__import__("re").findall(r"\[(e\d+:f\d+)\]",body)}
+        msg=json.dumps({"policy":{},"payload":{"events":[event]}})
+        reduced=json.loads(e.select_large_event(infer,msg,event))
+        self.assertEqual(reduced["payload"]["events"][0]["evidence"][0]["body"],row["body"])
     def test_day_rollover(self):
         with tempfile.TemporaryDirectory() as tmp:
             d=["2026-12-01"]
