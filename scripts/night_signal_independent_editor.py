@@ -515,7 +515,7 @@ def inference_policy(policy):
     }
 
 
-def run_review(packet_path: Path, evidence_path: Path, trial: Path, infer, *, sample: bool = False, history_commit: str = "", resume: Path | None = None) -> dict:
+def run_review(packet_path: Path, evidence_path: Path, trial: Path, infer, *, sample: bool = False, history_commit: str = "", resume: Path | None = None, revision_base: Path | None = None) -> dict:
     packet = editor.read_json(packet_path)
     digest = hashlib.sha256(evidence_path.read_bytes()).hexdigest()
     if packet.get("contract") != editor.PACKET_CONTRACT or packet.get("evidence_sha256") != digest:
@@ -673,6 +673,19 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                     if event.get("decision") != "pending_validation":
                         published_events[part["request_id"], event["event_id"]] = event
 
+    revision_events = {}
+    if revision_base is not None:
+        import night_signal_recovery_revision as revision
+        old_packet = editor.read_json(revision_base / "base_editor_packet.json")
+        old_review = editor.read_json(revision_base / "base_editor_review.json")
+        manifest = editor.read_json(revision_base / "revision.json")
+        if (revision.sha(revision_base / "base_editor_packet.json") != manifest["base_sha256"]["editor_packet.json"]
+                or revision.sha(revision_base / "base_editor_review.json") != manifest["base_sha256"]["editor_review.json"]
+                or revision.sha(packet_path) != manifest["revision_sha256"]["editor_packet.json"]
+                or digest != manifest["revision_sha256"]["evidence.json"]):
+            raise ValueError("revision source packet or accepted review changed")
+        revision_events = revision.exact_reusable_events(old_packet, old_review, packet)
+
     def review_one(task, prefetched=None):
         request_id, source_event, message = task
         event_id = source_event["id"]
@@ -700,6 +713,23 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                 editor.cards_from_response(response, request, issue_date, evidence_entries=entries)
             except editor.ReviewResponseValidationError as exc:
                 raise RecoverableReviewError(json.dumps(exc.details, ensure_ascii=False)[:2400]) from exc
+
+        # A new Evidence digest cannot authorize reusing an arbitrary old response.
+        # Carry only exact unchanged events, and run the same current validator.
+        existing = revision_events.get((request_id, event_id))
+        if existing is not None:
+            response = {"events": [existing]}
+            try:
+                validate(response)
+                if repeats_previous_issue(existing, source_event.get("previous_updates", [])):
+                    raise RecoverableReviewError("reused event repeats previous issue")
+            except RecoverableReviewError:
+                pass
+            else:
+                entry = {"request_id": request_id, "response": response, "checkpoint_id": checkpoint_id}
+                editor.write_json_atomic(destination, entry)
+                print(f"Reused unchanged revision event {request_id}/{event_id}", flush=True)
+                return entry
 
         evidence_rows = source_event.get("evidence", [])
         if evidence_rows and all(row.get("evidence_depth") == "headline" or not str(row.get("body","")).strip() for row in evidence_rows):
@@ -903,7 +933,7 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
         }
 
     by_request = {req["request_id"]: [] for req in requests}
-    prefetch = (lambda group: batch_drafts(group, infer, instructions)) if resume is None else None
+    prefetch = (lambda group: batch_drafts(group, infer, instructions)) if resume is None and revision_base is None else None
     for entry in review_all_candidates(tasks, review_one, trial, allow_pending=True, prefetch=prefetch):
         by_request[entry["request_id"]].extend(entry["response"]["events"])
     responses = [
@@ -1015,6 +1045,7 @@ def main() -> int:
     parser.add_argument("evidence", type=Path)
     parser.add_argument("trial_directory", type=Path)
     parser.add_argument("--resume", type=Path)
+    parser.add_argument("--revision-base", type=Path)
     parser.add_argument("--sample", action="store_true")
     parser.add_argument("--prior-usage", type=Path, required=True)
     parser.add_argument("--history-commit", default="")
@@ -1031,7 +1062,7 @@ def main() -> int:
     if prior.get("utc_day") != utc_day():
         parser.error("prior usage day changed; recheck account usage")
     budget = Budget(args.trial_directory / "model_usage.json", prior["prior_micro_neurons"], day=prior["utc_day"])
-    receipt = run_review(args.packet, args.evidence, args.trial_directory, cloudflare_inference(account, token, throttle_file=args.trial_directory / "provider_backoff.json", budget=budget), sample=args.sample, history_commit=args.history_commit, resume=args.resume)
+    receipt = run_review(args.packet, args.evidence, args.trial_directory, cloudflare_inference(account, token, throttle_file=args.trial_directory / "provider_backoff.json", budget=budget), sample=args.sample, history_commit=args.history_commit, resume=args.resume, revision_base=args.revision_base)
     print(json.dumps(receipt, ensure_ascii=False))
     return 0
 

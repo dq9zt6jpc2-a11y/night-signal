@@ -1,0 +1,1253 @@
+{
+  "contract": "night-signal-archive-recovery-backlog-v1",
+  "audited_on_jst": "2026-12-02",
+  "source_commit": "10a6a833e009b47e78c95efe57c782aa3c435ede",
+  "status": "open",
+  "pending_count": 60,
+  "dates": [
+    {
+      "date": "2026-11-28",
+      "review_blob": "5e062aebc4d177b7353f08eced7ca92ea9608218",
+      "packet_blob": "b7b9ff9f33dbd600a384d087b6e01b36bcdb0fda",
+      "evidence_blob": "1adee87e22ac42fafecf0ba2e4669ac53615dace",
+      "pending": [
+        {
+          "request": "openai-01-08450c49e1f679b9",
+          "event": "g004",
+          "category": "OpenAI",
+          "titles": [
+            {
+              "title": "Other Barks & Bites for Friday, November 27: EUIPO Announces Successful Illicit IPTV Enforcement Campaign; House Democrats Troubled by DOJ’s OpenAI Statement of Interest; and Austr",
+              "source": "ipwatchdog.com",
+              "date": "2026-11-28",
+              "depth": "body"
+            }
+          ],
+          "reason": "The read operation timed out"
+        },
+        {
+          "request": "openai-01-08450c49e1f679b9",
+          "event": "g006",
+          "category": "OpenAI",
+          "titles": [
+            {
+              "title": "Cisco, OpenAI Launch Shirudo for AI-Driven Cyber Defense",
+              "source": "channelinsider.com",
+              "date": "2026-11-26",
+              "depth": "body"
+            },
+            {
+              "title": "AI攻撃に対抗するマシン級のスピード！CiscoとOpenAIがオープンソースプロジェクト「Shirudo」を発表",
+              "source": "mashdigi.com",
+              "date": "2026-11-28",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g006\": [\"e003:f01\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "openai-01-08450c49e1f679b9",
+          "event": "g003",
+          "category": "OpenAI",
+          "titles": [
+            {
+              "title": "【過去最高スコア更新＆コストは3分の1未満！】OpenAIが最新AI「GPT-6.2 Astra」と日常業務向け「GPT-6.2 Sol」を公開",
+              "source": "dxmagazine.jp",
+              "date": "2026-11-28",
+              "depth": "body"
+            }
+          ],
+          "reason": "The read operation timed out"
+        },
+        {
+          "request": "openai-01-08450c49e1f679b9",
+          "event": "g002",
+          "category": "OpenAI",
+          "titles": [
+            {
+              "title": "FFTのlog Nの壁、指数を半分に？ OpenAIが1965年以来の計算量に挑む数学の理論を公開 (ビジネス＋IT)",
+              "source": "news.yahoo.co.jp",
+              "date": "2026-11-26",
+              "depth": "body"
+            },
+            {
+              "title": "FFTのlog Nの壁、指数を半分に？ OpenAIが1965年以来の計算量に挑む数学の理論を公開",
+              "source": "ビジネス+IT",
+              "date": "2026-11-26",
+              "depth": "headline"
+            }
+          ],
+          "reason": "each point needs Japanese text and exact source fact IDs"
+        },
+        {
+          "request": "openai-02-a63231eb3d5131fc",
+          "event": "g014",
+          "category": "OpenAI",
+          "titles": [
+            {
+              "title": "SoCal Digital Marketing Launches ChatGPT Ads Management Services to Help Businesses Reach Customers Through AI Advertising",
+              "source": "finance.yahoo.com",
+              "date": "2026-11-28",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"SoCal Digital Marketing、ChatGPT広告管理サービスを開始\", \"reasons\": [\"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "softbank-01-c41f921c42c48155",
+          "event": "g002",
+          "category": "SoftBank",
+          "titles": [
+            {
+              "title": "「シンプルスマホ8」を“ソフトバンク”で12月4日に発売",
+              "source": "softbank.jp",
+              "date": "2026-11-26",
+              "depth": "body"
+            }
+          ],
+          "reason": "The read operation timed out"
+        },
+        {
+          "request": "softbank-01-c41f921c42c48155",
+          "event": "g001",
+          "category": "SoftBank",
+          "titles": [
+            {
+              "title": "SoftBank CDS Tops 516bp as AI Investment Skepticism Lifts Credit Risk to 4-Year High",
+              "source": "finance.biggo.com",
+              "date": "2026-11-26",
+              "depth": "body"
+            }
+          ],
+          "reason": "The read operation timed out"
+        },
+        {
+          "request": "honda-01-a07bbf3a3025b6c1",
+          "event": "g005",
+          "category": "Honda",
+          "titles": [
+            {
+              "title": "Which Bike is Chase Sexton Racing in 2027? New Deal With Quad Lock Honda Announced",
+              "source": "racerxonline.com",
+              "date": "2026-11-28",
+              "depth": "body"
+            }
+          ],
+          "reason": "segmented review: incomplete segmented summary"
+        },
+        {
+          "request": "honda-01-a07bbf3a3025b6c1",
+          "event": "g002",
+          "category": "Honda",
+          "titles": [
+            {
+              "title": "ホンダ 10月世界生産1.3％減｜9ヶ月連続減、輸出52.4％増",
+              "source": "transcarweb.com",
+              "date": "2026-11-27",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g002\": [\"e004:f11\", \"e004:f13\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "honda-01-a07bbf3a3025b6c1",
+          "event": "g004",
+          "category": "Honda",
+          "titles": [
+            {
+              "title": "テストライダーから新たな役割へ！ ホンダHRCがステファン・ブラドルの2027年スポーティング・コーディネーター就任を発表",
+              "source": "news.webike.net",
+              "date": "2026-11-26",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g004\": [\"e005:f13\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "honda-02-2e3f4e4597defc24",
+          "event": "g006",
+          "category": "Honda",
+          "titles": [
+            {
+              "title": "F1 Today: Williams hit by FIA cost cap penalty as Alonso raises Honda concerns and Verstappen renews Russell feud",
+              "source": "grandepremio.com",
+              "date": "2026-11-26",
+              "depth": "body"
+            }
+          ],
+          "reason": "The read operation timed out"
+        },
+        {
+          "request": "honda-02-2e3f4e4597defc24",
+          "event": "g007",
+          "category": "Honda",
+          "titles": [
+            {
+              "title": "Joan Mir provides encouraging health update in Honda MotoGP return",
+              "source": "crash.net",
+              "date": "2026-11-27",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"ホンダ・MotoGPのジョアン・ミルが健康回復の好報を発表\", \"reasons\": [\"summary_repetition\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "f1-01-b833b2951a49db70",
+          "event": "g001",
+          "category": "F1",
+          "titles": [
+            {
+              "title": "Accepted breach agreement between Williams Grand Prix Engineering Limited and the FIA for breach of the FIA Formula 1 Financial Regulations for F1 Teams",
+              "source": "fia.com",
+              "date": "2026-11-26",
+              "depth": "body"
+            },
+            {
+              "title": "Accepted Breach agreement between Alpine Racing Limited and the FIA for procedural breach of the FIA Formula 1 Financial Regulations for F1 Teams",
+              "source": "Federation Internationale de l'Automobile",
+              "date": "2026-11-26",
+              "depth": "headline"
+            }
+          ],
+          "reason": "The read operation timed out"
+        },
+        {
+          "request": "f1-01-b833b2951a49db70",
+          "event": "g005",
+          "category": "F1",
+          "titles": [
+            {
+              "title": "マドリンク改修案の一部をドライバー協会とFIAが承認 F1スペインGP責任者が明かす（TopNews）",
+              "source": "news.yahoo.co.jp",
+              "date": "2026-11-27",
+              "depth": "body"
+            },
+            {
+              "title": "マドリンク改修案の一部をドライバー協会とFIAが承認 F1スペインGP責任者が明かす",
+              "source": "topnews.jp",
+              "date": "2026-11-27",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g005\": [\"e006:f01\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "spacex-01-1abcf29db4cd5926",
+          "event": "g001",
+          "category": "SpaceX",
+          "titles": [
+            {
+              "title": "ベトナム通信会社Viettel Telecomは、Starlink衛星インターネットサービスの提供を開始した。料金は月額159万ベトナムドンからとなっている。",
+              "source": "vietnam.vn",
+              "date": "2026-11-26",
+              "depth": "body"
+            },
+            {
+              "title": "Vietnam's Viettel Telecom launches Starlink satellite Internet service",
+              "source": "technode.global",
+              "date": "2026-11-27",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"ベトナムのViettel TelecomがStarlink衛星インターネットサービスを開始\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"月額1,590,000ベトナムドン（約60米ドル）から提供するパッケージを開始した\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "spacex-01-1abcf29db4cd5926",
+          "event": "g004",
+          "category": "SpaceX",
+          "titles": [
+            {
+              "title": "Amazon Leo launches 36 satellites but struggles to close gap with Starlink",
+              "source": "digitimes.com",
+              "date": "2026-11-26",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"Amazon、36機の衛星を打ち上げるがStarlinkとの競争に苦戦\", \"reasons\": [\"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e005:f01\"]}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "japan_economy-01-de245f9c15df35fd",
+          "event": "g001",
+          "category": "日本経済",
+          "titles": [
+            {
+              "title": "東京23区の消費者物価、11月2.9%上昇 電気･ガス補助終了で押し上げ",
+              "source": "nikkei.com",
+              "date": "2026-11-27",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"電気・ガス補助終了でエネルギー価格9.5%上昇、物価上昇率は3カ月連続で2%超\", \"reasons\": [\"invalid_summary_point\", \"category_identity\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f16\"]}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "japan_economy-01-de245f9c15df35fd",
+          "event": "g003",
+          "category": "日本経済",
+          "titles": [
+            {
+              "title": "日本株ADR27日、買い優勢 三菱UFJやみずほFGが上昇",
+              "source": "nikkei.com",
+              "date": "2026-11-28",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g003\": [\"e002:f07\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "japan_economy-01-de245f9c15df35fd",
+          "event": "g002",
+          "category": "日本経済",
+          "titles": [
+            {
+              "title": "日経平均、AI・半導体主導で1211円高 キオクシアが指数採用調整で急伸",
+              "source": "finance.biggo.jp",
+              "date": "2026-11-27",
+              "depth": "body"
+            }
+          ],
+          "reason": "The read operation timed out"
+        },
+        {
+          "request": "japan_economy-01-de245f9c15df35fd",
+          "event": "g004",
+          "category": "日本経済",
+          "titles": [
+            {
+              "title": "ＡＩメカテックが急反発、海外大手半導体関連メーカーから約６０億円の大口受注(ウエルスアドバイザー)",
+              "source": "finance.yahoo.co.jp",
+              "date": "2026-11-26",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g004\": [\"e005:f02\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "yoasobi_ikuta-01-32a6729fd84d95dd",
+          "event": "g001",
+          "category": "YOASOBI / 幾田りら",
+          "titles": [
+            {
+              "title": "幾田りらが聖地巡礼！公開20周年も色あせない青春ドラマ「ハイスクール・ミュージカル」を振り返る",
+              "source": "eiga.com",
+              "date": "2026-11-26",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g001\": [\"e001:f16\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "asia-01-bb8b1b4e00356e3f",
+          "event": "g004",
+          "category": "アジア経済",
+          "titles": [
+            {
+              "title": "Industrial Robot Adoption Strengthens China–ASEAN Agricultural Product Supply Chain Security",
+              "source": "bioengineer.org",
+              "date": "2026-11-26",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"中国の工業用ロボット普及が農産物サプライチェーンの安定性とセキュリティを強化\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "asia-01-bb8b1b4e00356e3f",
+          "event": "g002",
+          "category": "アジア経済",
+          "titles": [
+            {
+              "title": "China, Japan, South Korea and ASEAN Agree to Create Working Group on Cross-Border Digital Asset Regulation",
+              "source": "en.bloomingbit.io",
+              "date": "2026-11-27",
+              "depth": "body"
+            },
+            {
+              "title": "Japan, China, South Korea and ASEAN Agree to Create Working Group on Cross-Border Digital Payments; Stablecoin Rules Also on Agenda",
+              "source": "finance.biggo.com",
+              "date": "2026-11-26",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"日中韓とASEAN10カ国、AMROのデジタル決済プログラムの下にデジタル資産規制を議論するワーキンググループを設立\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"日中韓とASEAN10カ国は2026年11月26日、ASEAN+3マクロ経済研究オフィス（AMRO）のデジタル決済プログラムの下にデジタル資産規制を議論するワーキンググループを設立することで合意した\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f01\"]}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "north_america-01-4bf9a67c155b23e2",
+          "event": "g002",
+          "category": "北米経済",
+          "titles": [
+            {
+              "title": "Nasdaq 100 Analysis: Uncertainty Returns to NDX Following Tariff Announcements",
+              "source": "stonex.com",
+              "date": "2026-11-26",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g002\": [\"e001:f01\", \"e001:f10\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "north_america-01-4bf9a67c155b23e2",
+          "event": "g005",
+          "category": "北米経済",
+          "titles": [
+            {
+              "title": "Greer signals room for Canada in any change to U.S. auto and steel tariffs",
+              "source": "thehub.ca",
+              "date": "2026-11-26",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"米国の自動車・鉄鋼関税変更にカナダ含む可能性、グリーア氏示唆\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f05\"]}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "north_america-01-4bf9a67c155b23e2",
+          "event": "g004",
+          "category": "北米経済",
+          "titles": [
+            {
+              "title": "Amazon's decade in Mexico: US$9.4bn in investments",
+              "source": "bnamericas.com",
+              "date": "2026-11-27",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"Amazon、メキシコでの投資と雇用を拡大\", \"reasons\": [\"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"category_identity\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"2025年、Amazonはメキシコに40億ペソ（約20.3億ドル）を超える投資を行い、同国のGDPに34億ペソ（約17.2億ドル）以上の貢献を果たした\", \"AWSは2025年1月にメキシコのAWSデータセンター地域を開設し、同地域の建設と運用はメキシコのGDPに100億ドルを追加し、外部ビジネスに年間平均7,000人のフルタイム相当の雇用を創出すると発表した\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "north_america-01-4bf9a67c155b23e2",
+          "event": "g003",
+          "category": "北米経済",
+          "titles": [
+            {
+              "title": "Nasdaq tumbles 4% as Nvidia leads AI sell-off, inflation and tariffs weigh on investors",
+              "source": "finance.yahoo.com",
+              "date": "2026-11-26",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"NVIDIA株価、AIセラーの主導で8.3%下落\", \"reasons\": [\"invalid_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"category_identity\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "brex-01-b52a17ab6de13c54",
+          "event": "g003",
+          "category": "宇都宮ブレックス",
+          "titles": [
+            {
+              "title": "年末のふるさと納税は鹿沼市へ 新たな返礼品発表 宇都宮ブレックス選手ともコラボ",
+              "source": "topics.smt.docomo.ne.jp",
+              "date": "2026-11-26",
+              "depth": "body"
+            },
+            {
+              "title": "年末のふるさと納税は鹿沼市へ 新たな返礼品発表 宇都宮ブレックス選手ともコラボ",
+              "source": "topics.smt.docomo.ne.jp",
+              "date": "2026-11-26",
+              "depth": "body"
+            }
+          ],
+          "reason": "each point needs Japanese text and exact source fact IDs"
+        },
+        {
+          "request": "brex-01-b52a17ab6de13c54",
+          "event": "g001",
+          "category": "宇都宮ブレックス",
+          "titles": [
+            {
+              "title": "鹿沼市ふるさと納税 × 宇都宮ブレックス コラボ返礼品「鹿沼そば」を12月1日からふるさと納税で受付開始",
+              "source": "prtimes.jp",
+              "date": "2026-11-26",
+              "depth": "body"
+            },
+            {
+              "title": "鹿沼市ふるさと納税 × 宇都宮ブレックス コラボ返礼品「鹿沼そば」を12月1日からふるさと納税で受付開始",
+              "source": "news.livedoor.com",
+              "date": "2026-11-26",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g001\": [\"e002:f11\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "brex-01-b52a17ab6de13c54",
+          "event": "g002",
+          "category": "宇都宮ブレックス",
+          "titles": [
+            {
+              "title": "年末のふるさと納税は鹿沼市へ 新たな返礼品発表 宇都宮ブレックス選手ともコラボ（とちぎテレビ）",
+              "source": "news.yahoo.co.jp",
+              "date": "2026-11-27",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g002\": [\"e004:f01\", \"e004:f05\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+        }
+      ],
+      "original_review_commit": "2545c6028154f0f9cf0147d42332a7f0113e40cf"
+    },
+    {
+      "date": "2026-11-29",
+      "review_blob": "71214bd4a2db27bb1bd85f119a0877836ddc3075",
+      "packet_blob": "4e0b9d55bb287b483d62a9136ba8adfe98be18fd",
+      "evidence_blob": "ac44659bfc4290915e5fdaf699377ae34348320f",
+      "pending": [
+        {
+          "request": "openai-01-de394fb8683004bc",
+          "event": "g003",
+          "category": "OpenAI",
+          "titles": [
+            {
+              "title": "ChatGPT honeymoon is over: OpenAI’s GPT-6.2 update makes users hit usage limits up to 40% faster",
+              "source": "clarin.com",
+              "date": "2026-11-28",
+              "depth": "body"
+            }
+          ],
+          "reason": "segmented review: incomplete segmented summary"
+        },
+        {
+          "request": "openai-02-6e5f6e495be7cee6",
+          "event": "g007",
+          "category": "OpenAI",
+          "titles": [
+            {
+              "title": "Photon Launches ChatGPT Plugin for Clinicians to Write and Send Prescriptions",
+              "source": "medigatenews.com",
+              "date": "2026-11-29",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"Photon、ChatGPT向けの処方支援プラグインを開始\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"米国のPhoton社が11月16日、ChatGPT向けの処方支援プラグインを開始した\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "f1-01-82dab702e0a74828",
+          "event": "g001",
+          "category": "F1",
+          "titles": [
+            {
+              "title": "【ハイライト】F1™ 第22戦 カタール 予選｜2026【特別公開】",
+              "source": "t.co",
+              "date": "2026-11-29",
+              "depth": "body"
+            }
+          ],
+          "reason": "incomplete missing fact repair"
+        },
+        {
+          "request": "f1-01-82dab702e0a74828",
+          "event": "g005",
+          "category": "F1",
+          "titles": [
+            {
+              "title": "「ナンバー1条項はない」ルクレール、契約内容にも言及。憶測を否定しフェラーリへの誠意を語る／F1第21戦水曜会見",
+              "source": "news.yahoo.co.jp",
+              "date": "2026-11-27",
+              "depth": "body"
+            },
+            {
+              "title": "「ナンバー1条項はない」ルクレール、契約内容にも言及。憶測を否定しフェラーリへの誠意を語る／F1第21戦水曜会見",
+              "source": "as-web.jp",
+              "date": "2026-11-27",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"ルクレール、フェラーリとの契約にナンバー1条項はないと否定\", \"reasons\": [\"summary_repetition\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "f1-02-44c69654cd29dac6",
+          "event": "g008",
+          "category": "F1",
+          "titles": [
+            {
+              "title": "マドリンク改修案の一部をドライバー協会とFIAが承認 F1スペインGP責任者が明かす (TopNews)",
+              "source": "news.yahoo.co.jp",
+              "date": "2026-11-27",
+              "depth": "body"
+            },
+            {
+              "title": "マドリンク改修案の一部をドライバー協会とFIAが承認 F1スペインGP責任者が明かす（TopNews）",
+              "source": "news.yahoo.co.jp",
+              "date": "2026-11-27",
+              "depth": "body"
+            }
+          ],
+          "reason": "segmented review: incomplete segmented summary"
+        },
+        {
+          "request": "spacex-01-783670363f7b66cb",
+          "event": "g004",
+          "category": "SpaceX",
+          "titles": [
+            {
+              "title": "FCC Approves SpaceX’s Starmind Satellite Constellation for Data Centers",
+              "source": "presidentialprayerteam.org",
+              "date": "2026-11-28",
+              "depth": "body"
+            },
+            {
+              "title": "SpaceX Stocks Rise 1.3% as FCC Approves 1 Million Orbital Data Center Satellites",
+              "source": "Yahoo Finance",
+              "date": "2026-11-27",
+              "depth": "headline"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"米連邦通信委員会、SpaceXの軌道AIデータセンター計画「スターマインド」に100万基の衛星配備を承認\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"SpaceXは7年以内に運用可能な衛星1基を投入し、2035年11月までに10万基、2040年11月までに全コンステレーションを完成させる期限を設けた。\", \"SpaceXは高度550キロから約1,000キロの間の6つの軌道シェルにまたがる運用を提案し、高度600キロ超の衛星は寿命終了時に地球大気圏で燃え尽きることを求めた。\", \"各衛星は最大250キロワットの演算能力を持ち、210キロワットの太陽電池アレイで駆動し、処理結果はスターリンク網に中継される。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "spacex-01-783670363f7b66cb",
+          "event": "g003",
+          "category": "SpaceX",
+          "titles": [
+            {
+              "title": "トークンロック解除の中、Falcon Finance（FF）は3.24%下落",
+              "source": "coinmarketcap.com",
+              "date": "2026-11-29",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"Falcon Finance（FF）トークン、3.24%下落、約2億9000万トークンのロック解除が迫っている\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\", \"insufficient_facts\"], \"unsupported_facts\": [\"下落の主な要因は、約2億9000万FFトークンのロック解除です\", \"約2億9000万トークンのFFロック解除が迫っており、供給過剰が長期化しています\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "north_america-01-29a3165152dde9f6",
+          "event": "g002",
+          "category": "北米経済",
+          "titles": [
+            {
+              "title": "Anthropic Is Headed for the Nasdaq-100. Here's What That Means for QQQ Investors.",
+              "source": "theglobeandmail.com",
+              "date": "2026-11-29",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"Anthropic、Nasdaq-100指数に追加へ\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"QQQ投資家は、AmazonがAnthropicの14.7%、Alphabetが13.7%を所有しており、NvidiaとMicrosoftを含むグループが26億ドルの株式を私募で購入したため、Anthropicの保有割合が当初想定以上である可能性がある。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f10\", \"e001:f13\"]}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "north_america-01-29a3165152dde9f6",
+          "event": "g004",
+          "category": "北米経済",
+          "titles": [
+            {
+              "title": "Amazon's decade in Mexico: US$9.4bn in investments",
+              "source": "bnamericas.com",
+              "date": "2026-11-27",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"アマゾン、メキシコでの投資と雇用、AWS拠点開設、FDI動向\", \"reasons\": [\"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"category_identity\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"2025年、アマゾンはメキシコに40億ペソ（約20.3億ドル）を投資し、同国のGDPに34億ペソ（約17.2億ドル）の貢献を果たした\", \"「Hecho en México」イニシアチブは200万件を超える商品を取り扱い、販売は33%増加\", \"2025年7月～9月、FDIは前年比49.5%減の41億1,600万ドル\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f02\"]}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "north_america-01-29a3165152dde9f6",
+          "event": "g003",
+          "category": "北米経済",
+          "titles": [
+            {
+              "title": "Another S&P upgrade nudges SA towards investment grade",
+              "source": "news24.com",
+              "date": "2026-11-28",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"サザン・アフリカ、投資格付け回復の道に乗る\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f03\"]}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "north_america-01-29a3165152dde9f6",
+          "event": "g006",
+          "category": "北米経済",
+          "titles": [
+            {
+              "title": "Stocks are chasing a rare buy signal as markets brace for a potential Fed hike: Chart of the Day",
+              "source": "finance.yahoo.com",
+              "date": "2026-11-28",
+              "depth": "body"
+            }
+          ],
+          "reason": "each point needs Japanese text and exact source fact IDs"
+        }
+      ],
+      "original_review_commit": "505fa96c67479912ad8586c7bb5db8a5fde4260e"
+    },
+    {
+      "date": "2026-11-30",
+      "review_blob": "8262da6f82b7b71a673f5d248841372a9c2be282",
+      "packet_blob": "45bbb1a371a62cacb38d8171c5a7dd8df88d521c",
+      "evidence_blob": "669a8e06a95890fc625709fab13a8537c3258e46",
+      "pending": [],
+      "original_review_commit": "f8af3b860f1a7dcab79e2a1a5d4fe5c05a7101da"
+    },
+    {
+      "date": "2026-12-01",
+      "review_blob": "2ae7fe5d7b2fa9448cdb2270311260cf62389095",
+      "packet_blob": "ea8234ed30396a35d86374432416280d00de8820",
+      "evidence_blob": "21253b2f689519fd2aafaa6d940d8b000396163e",
+      "pending": [
+        {
+          "request": "openai-01-0f23788fc2fba05c",
+          "event": "g001",
+          "category": "OpenAI",
+          "titles": [
+            {
+              "title": "Four Years Since ChatGPT Launch: Here Are the 10 Best-Performing Tech Stocks",
+              "source": "tradingview.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "ChatGPT誕生から4年 利用者12億人突破と今後の課題",
+              "source": "dosyahaber.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"OpenAI、2027年の株式上場を目指す\", \"reasons\": [\"insufficient_facts\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "openai-05-9ab163deb5451880",
+          "event": "g022",
+          "category": "OpenAI",
+          "titles": [
+            {
+              "title": "Anthropic and OpenAI both want limits on AI — here's what that means for investors",
+              "source": "finance.yahoo.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g022\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g022\", \"title\": \"OpenAIとAnthropicが投資家向けにAI規制の枠組みを求める\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "honda-01-af764acc3d053060",
+          "event": "g004",
+          "category": "Honda",
+          "titles": [
+            {
+              "title": "Honda car prices unchanged until new auto policy is approved",
+              "source": "urdupoint.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"ホンダ、新自動車政策の承認・施行まで現行価格を維持\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "honda-01-af764acc3d053060",
+          "event": "g005",
+          "category": "Honda",
+          "titles": [
+            {
+              "title": "Honda ALPHA EV To Bring Multiple Charging Networks Into One App: Electric SUV Launch On December 2nd",
+              "source": "cartoq.com",
+              "date": "2026-11-29",
+              "depth": "body"
+            }
+          ],
+          "reason": "each point needs Japanese text and exact source fact IDs"
+        },
+        {
+          "request": "f1-01-b7025f2fb0562589",
+          "event": "g001",
+          "category": "F1",
+          "titles": [
+            {
+              "title": "Updated F1 championship standings after 2026 Qatar Grand Prix",
+              "source": "planetf1.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "Weekly F1 Recap: Mercedes dominate Qatar, 2027 grid set with Haas announcement, and more",
+              "source": "racingclothesline.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"メルセデス、ドライバーズランキング2位を確保、フェラーリがコンストラクターズ2位を確定\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "spacex-01-ee75483f97756a3a",
+          "event": "g006",
+          "category": "SpaceX",
+          "titles": [
+            {
+              "title": "Tesla SpaceX Merger Premium: 20% and 5 Hardware Pillars",
+              "source": "shattered.io",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "SPCX Stock Rises 5% Amid Elon Musk's Update on Google and SpaceX",
+              "source": "kucoin.com",
+              "date": "2026-11-29",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"SpaceX、Googleの計算リース意向と44億ドルのNVIDIAチップ向け債務調達を発表\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [\"SpaceXはNVIDIAチップ向けに約44億ドルの債務調達を計画している。\", \"連邦通信委員会は、SpaceXがその目的のために最大100万個の衛星を打ち上げる提案を条件付きで承認した。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e006:f02\", \"e006:f14\", \"e006:f15\"]}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "spacex-02-812e0c469c4c4d6c",
+          "event": "g008",
+          "category": "SpaceX",
+          "titles": [
+            {
+              "title": "Tesla-SpaceX merger odds: Traders price 52% chance of deal by year-end",
+              "source": "news.kalshi.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ],
+          "reason": "83% is a prediction-market price for an agreement before March 1, not unconditional actual completion probability; summary also mistranslates Elon Musk. Re-review exact deadlines and attribution."
+        },
+        {
+          "request": "spacex-03-b1fb7a57e4de6206",
+          "event": "g017",
+          "category": "SpaceX",
+          "titles": [
+            {
+              "title": "SpaceX Falcon 9 Launches Classified USSF-380 Mission From Vandenberg",
+              "source": "basenor.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "SpaceX launches Falcon 9 rocket | Videos",
+              "source": "2news.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g017\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g017\", \"title\": \"SpaceX、Falcon 9の27回目の飛行でUSSF-380ミッションを打ち上げ、ドローンシップでの着陸に成功\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f01\", \"e005:f01\"]}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "spacex-04-d51c5268ddfb8c67",
+          "event": "g025",
+          "category": "SpaceX",
+          "titles": [
+            {
+              "title": "Mexico Seeks US Talks Over SpaceX Launch Expansion",
+              "source": "mexicobusiness.news",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ],
+          "reason": "each point needs Japanese text and exact source fact IDs"
+        },
+        {
+          "request": "japan_economy-01-0e2c49996828bb0b",
+          "event": "g001",
+          "category": "日本経済",
+          "titles": [
+            {
+              "title": "令和９年１月４日からマイナポータルでできる雇用保険の手続きが増えます",
+              "source": "mhlw.go.jp",
+              "date": "2026-11-30",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"マイナポータルで雇用保険の手続きがオンライン化\", \"reasons\": [\"category_identity\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "asia-02-5c91e2d550fa525e",
+          "event": "g011",
+          "category": "アジア経済",
+          "titles": [
+            {
+              "title": "Trump Admin Announces New Tariffs on China, India, Japan and the European Union",
+              "source": "democracynow.org",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"米国トランプ政権は2026年12月1日、中国、インド、日本および欧州連合に対し新関税を発表した\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\", \"e001:f04\", \"e001:f10\"]}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "asia-02-5c91e2d550fa525e",
+          "event": "g012",
+          "category": "アジア経済",
+          "titles": [
+            {
+              "title": "Syria, China hold high-level talks to expand trade, boost economic and investment ties",
+              "source": "sana.sy",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ],
+          "reason": "segmented review: incomplete segmented summary"
+        },
+        {
+          "request": "asia-02-5c91e2d550fa525e",
+          "event": "g007",
+          "category": "アジア経済",
+          "titles": [
+            {
+              "title": "中国、歩行ロボの輸出規制",
+              "source": "minpo.jp",
+              "date": "2026-11-30",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"中国、歩行ロボットの輸出を許可制へ\", \"reasons\": [\"invalid_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "asia-02-5c91e2d550fa525e",
+          "event": "g010",
+          "category": "アジア経済",
+          "titles": [
+            {
+              "title": "US warns of ‘significant deterioration in China’s investment climate’",
+              "source": "aljazeera.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"米国政府は、北京が発行した最近の布告を根拠に、中国で事業を行う企業に対するリスクの増大を警告している\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "asia-03-b2c429405276c88f",
+          "event": "g015",
+          "category": "アジア経済",
+          "titles": [
+            {
+              "title": "US blocks China’s remote access to AI chips after Huang exit",
+              "source": "thesun.my",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"米国、中国企業向けのAIチップ利用を禁止する新規制を発令\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "north_america-01-d778c71a9c6ecfd5",
+          "event": "g006",
+          "category": "北米経済",
+          "titles": [
+            {
+              "title": "Fed-hired consultant provides deeper look into Silicon Valley Bank’s failure",
+              "source": "wtvbam.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ],
+          "reason": "Genuine second independent review is new, but published headline describes historical commissioning and second point cites unrelated California flood headline. Retain as pending for a new grounded review, not as an exclusion."
+        },
+        {
+          "request": "north_america-01-d778c71a9c6ecfd5",
+          "event": "g005",
+          "category": "北米経済",
+          "titles": [
+            {
+              "title": "S&P Dow Jones Indices And Msci Announce Revisions To Global Industry Classification Standard Structure In 2028",
+              "source": "tradingview.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"S&P Dow Jones IndicesとMSCIが2028年のGICS構造改定を発表\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\"]}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "north_america-01-d778c71a9c6ecfd5",
+          "event": "g002",
+          "category": "北米経済",
+          "titles": [
+            {
+              "title": "investingLive Americas FX news wrap 30 Nov: AI stocks lift Nasdaq as the dollar and yields rise",
+              "source": "investinglive.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ],
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"米国株価とAI関連銘柄の反発、ドルと利回り上昇、金・銀・ビットコインは下落\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f09\"]}], \"unpublishable_items\": []}"
+        },
+        {
+          "request": "north_america-01-d778c71a9c6ecfd5",
+          "event": "g003",
+          "category": "北米経済",
+          "titles": [
+            {
+              "title": "La Banque du Canada reconduit son cadre de politique monétaire jusqu’en 2031 et signale une inflation proche de 3 % jusqu’en 2027",
+              "source": "indexbox.io",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ],
+          "reason": "each point needs Japanese text and exact source fact IDs"
+        }
+      ],
+      "original_review_commit": "ff91082035cfc5dc62559c24d714fc7889b75b41"
+    }
+  ],
+  "historical_replay": {
+    "issue_date": "2026-11-29",
+    "source_commit": "505fa96c67479912ad8586c7bb5db8a5fde4260e",
+    "pending_before": 11,
+    "pending_after_local_dry_run": 8,
+    "cards_before": 32,
+    "cards_after": 32,
+    "all_cards_identical": true,
+    "reader_publication_verified": false
+  },
+  "older_review_audit": [
+    {
+      "d": "2026-11-22",
+      "ref": "a5af9b6c8d86e6643f89fd6363fd2e1c6e2f84cc",
+      "counts": {
+        "publish": 29,
+        "no_material_update": 12,
+        "duplicate_current_issue_event": 14,
+        "insufficient_evidence": 12,
+        "wrong_entity_or_category": 10,
+        "background_or_navigation": 3
+      }
+    },
+    {
+      "d": "2026-11-20",
+      "ref": "c22053d57826a20674911b8abc45160b04c2e1ae",
+      "counts": {
+        "publish": 43,
+        "no_material_update": 22,
+        "duplicate_current_issue_event": 15,
+        "wrong_entity_or_category": 10,
+        "insufficient_evidence": 12,
+        "background_or_navigation": 4,
+        "duplicate_previous_event": 3
+      }
+    },
+    {
+      "d": "2026-11-15",
+      "ref": "c988233f9cd534634f23cb41040dbb420b94b964",
+      "counts": {
+        "insufficient_evidence": 12,
+        "no_material_update": 19,
+        "publish": 29,
+        "duplicate_current_issue_event": 8,
+        "wrong_entity_or_category": 5,
+        "background_or_navigation": 2
+      }
+    },
+    {
+      "d": "2026-07-24",
+      "ref": "6f3fa3985eeb6bb50bfaa74a80d494b90fd86fe3",
+      "counts": {
+        "no_material_update": 51,
+        "duplicate_previous_event": 30,
+        "insufficient_evidence": 11,
+        "publish": 18,
+        "duplicate_current_issue_event": 1,
+        "wrong_entity_or_category": 3
+      }
+    },
+    {
+      "d": "2026-07-23",
+      "ref": "1ad6aeadce64a67eb26e5257cb551073c755a351",
+      "counts": {
+        "no_material_update": 47,
+        "duplicate_previous_event": 23,
+        "insufficient_evidence": 15,
+        "publish": 26,
+        "duplicate_current_issue_event": 6,
+        "wrong_entity_or_category": 7
+      }
+    },
+    {
+      "d": "2026-07-22",
+      "ref": "875fb421fa8747600dc63f477068c375d38bdc33",
+      "counts": {
+        "duplicate_current_issue_event": 28,
+        "publish": 38,
+        "no_material_update": 23,
+        "insufficient_evidence": 15,
+        "duplicate_previous_event": 12,
+        "wrong_entity_or_category": 13
+      }
+    },
+    {
+      "d": "2026-07-20",
+      "ref": "4b9c1eca2faf2063f4e04f3993c210d845efe66e",
+      "counts": {
+        "duplicate_previous_event": 15,
+        "publish": 19,
+        "insufficient_evidence": 9,
+        "wrong_entity_or_category": 6,
+        "no_material_update": 10,
+        "duplicate_current_issue_event": 2
+      }
+    },
+    {
+      "d": "2026-07-19",
+      "ref": "d7245a18dbab8ea9ff7f57508fa3f17c44a8a485",
+      "counts": {
+        "insufficient_evidence": 10,
+        "duplicate_previous_event": 15,
+        "publish": 24,
+        "no_material_update": 15,
+        "duplicate_current_issue_event": 5,
+        "wrong_entity_or_category": 3,
+        "background_or_navigation": 1
+      }
+    },
+    {
+      "d": "2026-07-18",
+      "ref": "25c8e16afb6b83920512da6ca23bef7bf0cee797",
+      "counts": {
+        "duplicate_previous_event": 21,
+        "duplicate_current_issue_event": 12,
+        "publish": 16,
+        "insufficient_evidence": 13,
+        "wrong_entity_or_category": 6,
+        "no_material_update": 13,
+        "background_or_navigation": 7
+      }
+    },
+    {
+      "d": "2026-07-17",
+      "ref": "d6d0aea5ad23a052caf625b4359f0c4413422e3c",
+      "counts": {
+        "duplicate_previous_event": 14,
+        "duplicate_current_issue_event": 15,
+        "publish": 19,
+        "background_or_navigation": 6,
+        "no_material_update": 17,
+        "wrong_entity_or_category": 8
+      }
+    },
+    {
+      "d": "2026-07-15",
+      "ref": "8426707f5bca234114e8422924d5141e333fbe39",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-07-14",
+      "ref": "cc265f5a02687cf26457bfd499bc8e56a7b7105a",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-07-13",
+      "ref": "35a2841a2b12767cc7b01c8b4c0bf64336e98c87",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-07-04",
+      "ref": "f4f12b555e463b55365b61d4442e2f3f3f95e953",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-07-03",
+      "ref": "c279bce64ca5683103531410abc9bd597a391712",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-07-02",
+      "ref": "59e6a5a7f48ccb8465b26678eec626e87d17c6bd",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-07-01",
+      "ref": "8da6c441a2e2c601071fa57ad2ad4e88eaaa672f",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-06-30",
+      "ref": "1fd7b745251b2a896b01821d134c3551cd6a22fe",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-06-29",
+      "ref": "d11a23048b9527e713daacc09d1d7c62a90b191d",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-06-27",
+      "ref": "0951ca7d442bcda7d3d430ed0810d9e0dfd03aca",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-06-26",
+      "ref": "3183b7170bf2a6840bab19be4653bd4ac660ba4f",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-06-24",
+      "ref": "bd7965f84a6fa5bb9a24dc4ed926b31b930615fc",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-06-23",
+      "ref": "820066601e7a56dc221c24f1d8d2cf862397cbc5",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-06-22",
+      "ref": "078d82a63fc7c76939daed932a6bb1d0d423361b",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-06-21",
+      "ref": "6bbacbba3fad29498e8838d2d844bdd969266ef9",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-06-20",
+      "ref": "e69e9af5cb447b9522a1330818744040bdd39b9f",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-06-19",
+      "ref": "b19ff3ee5f520805c28529f7f17f13f46375b103",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-06-14",
+      "ref": "7f33cae98d2057e3dea2a2bf1039455047d5ec1f",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-06-13",
+      "ref": "687d935a3a5bbf8fa00ca45e24a08ccdc1146df3",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-06-11",
+      "ref": "476d93264ba8087cf0d5026c987653dc3fb28eaf",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-05-31",
+      "ref": "3dfd83a0adc2e4464624419527312181d50d308c",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-05-27",
+      "ref": "71363302dfdec614dd67215f8b3201592033a0e2",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-05-26",
+      "ref": "ccb922912da56ae9879202cb9f2ed107a608f6be",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-05-25",
+      "ref": "134d250e83af6af6e3cc5ccdeddad97fbe2526b9",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-05-24",
+      "ref": "07a1814f1b0ef439174cbfacb8c0c51504c83c0e",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-05-23",
+      "ref": "dedac232c694a072077f4f83e0f18d6ecf7b8481",
+      "status": "review_unavailable"
+    },
+    {
+      "d": "2026-11-23",
+      "ref": "505fa96c67479912ad8586c7bb5db8a5fde4260e",
+      "counts": {
+        "pending_validation": 0
+      }
+    },
+    {
+      "d": "2026-11-24",
+      "ref": "505fa96c67479912ad8586c7bb5db8a5fde4260e",
+      "counts": {
+        "pending_validation": 0
+      }
+    }
+  ]
+}

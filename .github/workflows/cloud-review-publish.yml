@@ -136,6 +136,14 @@ jobs:
               --dir "$RUNNER_TEMP/independent-review"
             test -f "$RUNNER_TEMP/independent-review/candidate_review.json"
             cp "$RUNNER_TEMP/independent-review/candidate_review.json" "$RUNNER_TEMP/editor_review.json"
+            if [[ -f "$RUNNER_TEMP/independent-review/revision.json" ]]; then
+              [[ "$ISSUE_DATE" == "$(TZ=Asia/Tokyo date +%F)" && "$ISSUE_DATE" == "$(cat .night-signal-issue-date)" ]]
+              [[ "$(TZ=Asia/Tokyo date +%H%M)" < "1900" ]]
+              cp "state/$ISSUE_DATE/issue.json" "$RUNNER_TEMP/previous-edition.json"
+              python3 scripts/night_signal_recovery_revision.py install "$ISSUE_DATE" \
+                "state/$ISSUE_DATE" "$RUNNER_TEMP/independent-review"
+              echo "LATE_EVIDENCE_REVISION=true" >> "$GITHUB_ENV"
+            fi
             echo "INDEPENDENT_RUN_ID=$INDEPENDENT_RUN_ID" >> "$GITHUB_ENV"
             echo "CORRECTION_PATH=" >> "$GITHUB_ENV"
           elif [[ "$REVIEW_REF" != "night-signal-review-$ISSUE_DATE" ]]; then
@@ -188,7 +196,7 @@ jobs:
             echo "published=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if [[ "${OPERATOR_CORRECTION:-}" == "true" || -n "$CORRECTION_PATH" ]]; then
+          if [[ "${OPERATOR_CORRECTION:-}" == "true" || "${LATE_EVIDENCE_REVISION:-}" == "true" || -n "$CORRECTION_PATH" ]]; then
             echo "published=false" >> "$GITHUB_OUTPUT"
             echo "Correction overlay requires a same-day rebuild."
             exit 0
@@ -208,7 +216,7 @@ jobs:
 
       - name: Restore final Evidence without collection or model work
         id: restore
-        if: ${{ steps.already_public.outputs.published != 'true' }}
+        if: ${{ steps.already_public.outputs.published != 'true' && env.LATE_EVIDENCE_REVISION != 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -330,7 +338,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [[ -f "$RUNNER_TEMP/previous-edition.json" ]]; then
+          if [[ "${LATE_EVIDENCE_REVISION:-}" == "true" ]]; then
+            [[ "$(TZ=Asia/Tokyo date +%F)" == "$ISSUE_DATE" && "$(TZ=Asia/Tokyo date +%H%M)" < "1900" ]]
+            python3 scripts/night_signal_recovery_revision.py advances "$RUNNER_TEMP/previous-edition.json" "state/$ISSUE_DATE/issue.json"
+          elif [[ -f "$RUNNER_TEMP/previous-edition.json" ]]; then
             if ! python3 scripts/night_signal_edition_progress.py "$RUNNER_TEMP/previous-edition.json" "state/$ISSUE_DATE/issue.json"; then
               echo "Keeping the verified edition; no additive improvement."
               echo "proceed=false" >> "$GITHUB_OUTPUT"

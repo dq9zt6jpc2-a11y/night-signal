@@ -27,6 +27,10 @@ on:
       resume_run_id:
         description: Optional prior trial run ID with editorial checkpoints
         type: string
+      late_sources:
+        description: Safely re-edit same-day late official sources from an exact committed request
+        type: boolean
+        default: false
       history_commit:
         description: Optional trusted main commit containing the historical comparison issues
         type: string
@@ -46,7 +50,7 @@ jobs:
     outputs:
       resume: ${{ steps.resume.outputs.eligible }}
       retry_at: ${{ steps.resume.outputs.retry_at }}
-      ready: ${{ steps.generate.outcome == 'success' && steps.save.outcome == 'success' }}
+      ready: ${{ steps.generate.outcome == 'success' && steps.save.outcome == 'success' && (!inputs.late_sources || steps.bind_revision.outcome == 'success') }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -67,7 +71,29 @@ jobs:
           hour="$(TZ=Asia/Tokyo date +%H)"
           [[ "$ISSUE_DATE" == "$today" || ( "$ISSUE_DATE" == "$yesterday" && "$hour" < "06" ) ]]
           [[ ! -f .night-signal-issue-date || "$ISSUE_DATE" > "$(<.night-signal-issue-date)" || "$ISSUE_DATE" == "$(<.night-signal-issue-date)" ]]
+      - name: Stage a same-day append-only official source revision
+        if: inputs.late_sources
+        env:
+          ISSUE_DATE: ${{ inputs.issue_date }}
+          FREE_AI: ${{ vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED }}
+          AUTO_PUBLISH: ${{ vars.NIGHT_SIGNAL_EDITOR_AUTO_PUBLISH }}
+          SAMPLE: ${{ inputs.sample }}
+          WATCHDOG: ${{ inputs.watchdog_probe }}
+          REPAIR: ${{ inputs.quality_repair }}
+          SUPPLEMENT: ${{ inputs.supplement }}
+          RESUME: ${{ inputs.resume_run_id }}
+          HISTORY: ${{ inputs.history_commit }}
+        run: |
+          [[ "$GITHUB_REF_NAME" == "main" && "$FREE_AI" == true && "$AUTO_PUBLISH" == true ]]
+          [[ "$SAMPLE" == false && "$WATCHDOG" == false && "$REPAIR" == false && "$SUPPLEMENT" == false && -z "$RESUME" && -z "$HISTORY" ]]
+          [[ "$ISSUE_DATE" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]]
+          [[ "$ISSUE_DATE" == "$(TZ=Asia/Tokyo date +%F)" && "$ISSUE_DATE" == "$(cat .night-signal-issue-date)" ]]
+          [[ "$(TZ=Asia/Tokyo date +%H%M)" < "1830" ]]
+          python3 scripts/publication_audit.py "$ISSUE_DATE" --public-content-only
+          python3 scripts/night_signal_recovery_revision.py stage "$ISSUE_DATE" \
+            "operator-late-sources/$ISSUE_DATE/request.json" "state/$ISSUE_DATE" "$RUNNER_TEMP/late-revision"
       - name: Restore final Evidence without starting collection
+        if: ${{ !inputs.late_sources }}
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE_DATE: ${{ inputs.issue_date }}
@@ -111,6 +137,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           HISTORY_COMMIT: ${{ inputs.history_commit }}
           SAMPLE_ONLY: ${{ inputs.sample }}
+          LATE_SOURCES: ${{ inputs.late_sources }}
           NIGHT_SIGNAL_WORKERS_AI_TOKEN: ${{ secrets.NIGHT_SIGNAL_WORKERS_AI_TOKEN }}
           ISSUE_DATE: ${{ inputs.issue_date }}
         run: |
@@ -124,10 +151,27 @@ jobs:
             args+=(--resume "$RUNNER_TEMP/independent-editor-resume")
           fi
           if [[ "$SAMPLE_ONLY" == "true" ]]; then args+=(--sample); fi
+          source_dir="state/$ISSUE_DATE"
+          if [[ "$LATE_SOURCES" == "true" ]]; then
+            source_dir="$RUNNER_TEMP/late-revision/state/$ISSUE_DATE"
+            args+=(--revision-base "$RUNNER_TEMP/late-revision")
+          fi
           python3 scripts/night_signal_independent_editor.py \
-            "state/$ISSUE_DATE/editor_packet.json" \
-            "state/$ISSUE_DATE/evidence.json" \
+            "$source_dir/editor_packet.json" \
+            "$source_dir/evidence.json" \
             "$RUNNER_TEMP/independent-editor" --prior-usage "$RUNNER_TEMP/prior-model-usage.json" "${args[@]}"
+      - name: Bind the validated late review to the immutable revision artifact
+        id: bind_revision
+        if: ${{ inputs.late_sources && steps.generate.outcome == 'success' }}
+        env:
+          ISSUE_DATE: ${{ inputs.issue_date }}
+        run: |
+          revision="$RUNNER_TEMP/late-revision"
+          dest="$RUNNER_TEMP/independent-editor"
+          cp "$revision/revision.json" "$dest/revision.json"
+          cp "$revision/state/$ISSUE_DATE/evidence.json" "$dest/evidence.json"
+          cp "$revision/state/$ISSUE_DATE/editor_packet.json" "$dest/editor_packet.json"
+          jq -e '.pending_events == 0' "$dest/state/$ISSUE_DATE/plus_review_receipt.json"
       - name: Report measured resource use and checkpoint accounting
         if: always() && steps.generate.outcome != 'skipped' && steps.usage.outcome == 'success'
         env:
@@ -158,7 +202,7 @@ jobs:
         id: resume
         if: >-
           ${{ always() && github.ref == 'refs/heads/main' && !inputs.sample &&
-              !inputs.quality_repair && inputs.resume_run_id == '' && steps.generate.outcome == 'failure' &&
+              !inputs.quality_repair && !inputs.late_sources && inputs.resume_run_id == '' && steps.generate.outcome == 'failure' &&
               steps.save.outcome == 'success' }}
         run: |
           directory="$RUNNER_TEMP/independent-editor"
@@ -219,7 +263,7 @@ jobs:
 
   publish_review:
     needs: trial
-    if: ${{ needs.trial.outputs.ready == 'true' && !inputs.sample && (inputs.watchdog_probe || inputs.supplement || inputs.quality_repair) && github.ref == 'refs/heads/main' && vars.NIGHT_SIGNAL_EDITOR_AUTO_PUBLISH == 'true' }}
+    if: ${{ needs.trial.outputs.ready == 'true' && !inputs.sample && (inputs.watchdog_probe || inputs.supplement || inputs.quality_repair || inputs.late_sources) && github.ref == 'refs/heads/main' && vars.NIGHT_SIGNAL_EDITOR_AUTO_PUBLISH == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions:
