@@ -1726,7 +1726,7 @@ def editor_article_facts(record: dict[str, Any], *, full=False) -> list[str]:
     title = record_public_title(record)
     window = article_source_window(record, full=full)
     facts: list[str] = []
-    for raw_sentence in sentence_parts(window, limit=max(12000,len(window)) if full else 12000):
+    for raw_sentence in sentence_parts(window, limit=max(12000,len(window)) if full else 12000,protect_month_dates=full):
         sentence = clean_article_sentence(raw_sentence)
         visible_count = len(re.findall(r"\S", sentence))
         letter_count = len(
@@ -1835,7 +1835,8 @@ def editor_source_fact_inventory(
     if lossless_fact_policy(issue_date):
         # Remove explicit chrome only, never discard a fact for its position or rank.
         facts = [fact for fact in facts if not editor_source_fact_is_noise(fact)
-                 and not contaminated_reader_fact_v3(fact)]
+                 and not contaminated_reader_fact_v3(fact)
+                 and not re.search(r"^(?:Copyright\s*©?|All rights reserved\b|CUSIP Database provided by\b|SEC filings and other documents provided by\b|Select (?:market|reference) data provided by\b|Watch more\s+Single car crash\b|After a day of big AI news, here's what's real, what's rumor)",fact,re.I)]
     elif len(facts) > MAX_EDITOR_SOURCE_FACTS:
         title = record_public_title(record)
 
@@ -4502,6 +4503,14 @@ def clean_extracted_body_v2(body: str) -> str:
     return " ".join(kept)
 
 
+def actual_article_body(record):
+    """No snippet, empty inventory or transport-limited body counts as source completion."""
+    return (record.get("article_body_policy")!="search-snippet-v1"
+            and not record.get("body_transport_limit_reached")
+            and record_has_material_body(record_public_title(record),record)
+            and bool(editor_source_fact_inventory("e",record,LOSSLESS_FACTS_FROM)))
+
+
 def article_record_from_candidate(
     category_label: str,
     record: dict[str, Any],
@@ -4510,6 +4519,7 @@ def article_record_from_candidate(
     result_title: str,
     description: str,
 ) -> dict[str, Any] | None:
+    new_policy = record.get("article_body_policy") in {"search-snippet-v1",ARTICLE_BODY_POLICY_V2}
     candidate_host = urllib.parse.urlparse(candidate_url).netloc.lower()
     discovery_redirect = candidate_host == "news.google.com" or candidate_host.endswith(
         ".news.google.com"
@@ -4534,6 +4544,7 @@ def article_record_from_candidate(
         for source_candidate in source_candidates
         for attempt in (source_candidate, jina_url(source_candidate))
     ]
+    best_partial = None
     for source_candidate, attempt in attempts:
         try:
             page_raw, content_type, resolved_url = request_bytes(attempt, timeout=12, byte_limit=2_000_000)
@@ -4564,6 +4575,13 @@ def article_record_from_candidate(
             else clean_extracted_body_v2(f"{description} {body}")
         )
         candidate_record = {**record, "excerpt": combined}
+        if new_policy:
+            # Search descriptions are not original source text. Never let a
+            # snippet make an otherwise unusable downloaded page pass.
+            combined=body
+            candidate_record={**record,"excerpt":body,"article_body_policy":ARTICLE_BODY_POLICY_V2}
+            if not actual_article_body(candidate_record):
+                continue
         if (
             len(combined) < 80
             or state_contract.navigation_shell_text(combined)
@@ -4591,7 +4609,7 @@ def article_record_from_candidate(
         publisher_url = str(record.get("publisher_url", ""))
         if not reader_resolved_discovery and parsed.scheme in {"http", "https"} and parsed.netloc:
             publisher_url = f"{parsed.scheme}://{parsed.netloc}"
-        return {
+        recovered = {
             **record,
             "label": resolved_label or str(record.get("label", "")),
             "url": effective_url,
@@ -4608,7 +4626,11 @@ def article_record_from_candidate(
                 f"本文抽出: {combined[:700]}"
             ),
         }
-    return None
+        if new_policy and recovered["body_transport_limit_reached"]:
+            best_partial=recovered
+            continue
+        return recovered
+    return best_partial
 
 
 def enrich_discovered_record(
@@ -4627,12 +4649,15 @@ def enrich_discovered_record(
         original_title,
         str(record.get("excerpt", "")),
     )
-    if direct:
+    new_policy=record.get("article_body_policy") in {"search-snippet-v1",ARTICLE_BODY_POLICY_V2}
+    if direct and (not new_policy or actual_article_body(direct)):
         return direct
+    partial=direct
 
     def resolve_candidates(
         values: list[tuple[int, str, str, str]],
     ) -> dict[str, Any] | None:
+        best_partial=partial
         for _, candidate_url, result_title, description in values[:8]:
             parsed_candidate = urllib.parse.urlparse(candidate_url)
             snippet_record = {
@@ -4659,9 +4684,11 @@ def enrich_discovered_record(
                 result_title,
                 description,
             )
-            if resolved:
+            if resolved and (not new_policy or actual_article_body(resolved)):
                 return resolved
-            if (
+            if resolved and new_policy:
+                best_partial=resolved
+            if not new_policy and (
                 description
                 and category_identity_ok(
                     category_label,
@@ -4677,7 +4704,7 @@ def enrich_discovered_record(
                 and record_has_material_body(original_title, snippet_record)
             ):
                 return snippet_record
-        return None
+        return best_partial
 
     candidates: dict[str, tuple[int, str, str, str]] = {}
     for query in article_search_queries(record, original_title):
@@ -4720,7 +4747,10 @@ def enrich_discovered_record(
             current = candidates.get(candidate_url)
             if current is None or candidate[0] > current[0]:
                 candidates[candidate_url] = candidate
-    return resolve_candidates(sorted(candidates.values(), reverse=True)) or record
+    result=resolve_candidates(sorted(candidates.values(), reverse=True)) or record
+    # A second broad search may discover a new original URL, but the same
+    # failed source/body must not trigger identical HTTP work on every pass.
+    return {**result,"body_recovery_attempted":True} if new_policy else result
 
 
 def enrichment_target_urls(
@@ -4748,7 +4778,8 @@ def enrichment_target_urls(
                 excerpt,
                 source_label=str(record.get("label", "")),
             )
-            and (record.get("article_body_policy")=="search-snippet-v1" or not record_has_material_body(title, record))
+            and (not record.get("body_recovery_attempted") if lossless_fact_policy(issue_date) else True)
+            and ((not actual_article_body(record)) if lossless_fact_policy(issue_date) and record.get("article_body_policy") in {"search-snippet-v1",ARTICLE_BODY_POLICY_V2} else (record.get("article_body_policy")=="search-snippet-v1" or not record_has_material_body(title, record)))
         ):
             targets.add(url)
     return targets
@@ -4758,11 +4789,13 @@ def enrich_discovered_records(
     category: dict[str, Any],
     issue_date: str,
     records: list[dict[str, Any]],
+    *, start_deadline=None,
 ) -> list[dict[str, Any]]:
+    from time import monotonic
     targets = enrichment_target_urls(category, issue_date, records)
     return [
         enrich_discovered_record(category, record)
-        if str(record.get("url", "")) in targets
+        if str(record.get("url", "")) in targets and (start_deadline is None or monotonic()<start_deadline)
         else record
         for record in records
     ]
@@ -5067,15 +5100,21 @@ def execute_discovery_specs(
     category: dict[str, Any],
     issue_date: str,
     specs: list[dict[str, Any]],
+    *, start_deadline=None,
 ) -> list[tuple[int, list[dict[str, Any]], dict[str, Any]]]:
     """Fetch one bounded discovery pass while preserving configured order."""
     search_results: list[tuple[int, list[dict[str, Any]], dict[str, Any]]] = []
     if not specs:
         return search_results
+    from time import monotonic
+    def fetch(spec):
+        if start_deadline is not None and monotonic()>=start_deadline:
+            raise TimeoutError("source-recovery start budget exhausted; candidate remains unresolved")
+        return fetch_discovery_spec(category,issue_date,spec)
     workers = max(1, int(os.getenv("NIGHT_SIGNAL_SEARCH_CONCURRENCY", "8")))
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as executor:
         futures = {
-            executor.submit(fetch_discovery_spec, category, issue_date, spec): index
+            executor.submit(fetch, spec): index
             for index, spec in enumerate(specs)
         }
         for future in concurrent.futures.as_completed(futures):
@@ -5151,10 +5190,7 @@ def body_resolution_index(records):
     """Bind source-body resolution to both original discovery and resolved URLs."""
     index={}
     for record in records:
-        depth=record_evidence_depth(record_public_title(record),record)
-        if depth!="body" or record.get("body_transport_limit_reached"):
-            continue
-        if not editor_source_fact_inventory("e",record,LOSSLESS_FACTS_FROM):
+        if not actual_article_body(record):
             continue
         for key in ("url","original_discovery_url"):
             url=str(record.get(key) or "")
@@ -5235,6 +5271,45 @@ def discovery_gaps(specs, results):
     return retry
 
 
+def candidate_source_recovery_specs(category, issue_date, records, checks):
+    if not lossless_fact_policy(issue_date):
+        return []
+    covered=body_resolution_index(records)
+    wanted={str(url) for check in checks for url in check.get("material_urls",[]) if url not in covered}
+    profiles=configured_official_depth_sources().get(str(category.get("label","")),{})
+    by_title={}
+    for record in records:
+        urls={str(record.get("url","")),str(record.get("original_discovery_url",""))}
+        if not urls & wanted:
+            continue
+        title=record_public_title(record)
+        key=canonical_article_match_text(title)
+        if not key:
+            continue
+        by_title.setdefault(key,{"title":title,"topics":set(),"urls":set()})
+        by_title[key]["topics"].update(str(topic) for topic in record.get("watch_topic_ids",[]) if topic in profiles)
+        by_title[key]["urls"].update(urls & wanted)
+    specs=[]
+    for key,group in sorted(by_title.items()):
+        hosts=sorted({normalized_source_host(source.get("url")) for topic in group["topics"] for source in profiles.get(topic,[]) if normalized_source_host(source.get("url"))})
+        if not hosts:
+            # Horizon-only discovery still gets the registered official domains.
+            hosts=sorted({normalized_source_host(source.get("url")) for sources in profiles.values() for source in sources if normalized_source_host(source.get("url"))})
+        if not hosts:
+            continue
+        topic_ids=sorted(group["topics"])
+        topic=topic_ids[0] if topic_ids else ""
+        query=event_probe_query(group["title"])
+        if not query:
+            continue
+        digest=hashlib.sha256(key.encode()).hexdigest()[:20]
+        specs.append({"query_id":"source-recovery:"+digest,"purpose":"watch_topic" if topic else "horizon",
+            "watch_topic_ids":[topic] if topic else [],"query":"("+" OR ".join("site:"+host for host in hosts)+") ("+query+") when:3d",
+            "provider":"bing_rss","fallback_provider":"google_news_rss","channel":"web","allowed_hosts":hosts,
+            "source_recovery_original_urls":sorted(group["urls"])})
+    return specs
+
+
 def fetch_news(category: dict[str, Any], issue_date: str) -> dict[str, Any]:
     records_by_url: dict[str, dict[str, Any]] = {}
     specs = discovery_queries(category, issue_date)
@@ -5268,6 +5343,16 @@ def fetch_news(category: dict[str, Any], issue_date: str) -> dict[str, Any]:
         records = enrich_discovered_records(
             category, issue_date, list(records_by_url.values())
         )
+    if lossless_fact_policy(issue_date):
+        refresh_enriched_records(records_by_url,records)
+        recovery_specs=candidate_source_recovery_specs(category,issue_date,records,checks)
+        if recovery_specs:
+            # Bound only wall time, not event count. Every deferred source
+            # remains recorded as unresolved; don't silently erase it.
+            from time import monotonic
+            until=monotonic()+120
+            checks.extend(merge_discovery_results(records_by_url,execute_discovery_specs(category,issue_date,recovery_specs,start_deadline=until)))
+            records=enrich_discovered_records(category,issue_date,list(records_by_url.values()),start_deadline=until)
     return {
         "records": records,
         "discovery_checks": finalize_discovery_checks(checks, records,issue_date=issue_date),
@@ -5423,6 +5508,7 @@ def sentence_parts(
     *,
     limit: int = 2400,
     split_latin_sentences: bool = True,
+    protect_month_dates: bool = False,
 ) -> list[str]:
     parts: list[str] = []
     splitter = (
@@ -5430,11 +5516,12 @@ def sentence_parts(
         if split_latin_sentences
         else r"(?<=[。！？!?])"
     )
-    for part in re.split(
-        splitter,
-        reader_facing_text(value, limit),
-    ):
-        text = part.strip()
+    source = reader_facing_text(value, limit)
+    if protect_month_dates:
+        # Do not turn "Feb. 1" or "Nov. 30" into two different facts.
+        source = re.sub(r"\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.(?=\s+\d{1,2}\b)",lambda m:m[1]+"\ue000",source,flags=re.I)
+    for part in re.split(splitter,source):
+        text = part.replace("\ue000",".").strip()
         if text and not re.fullmatch(
             r"(?:ニュース|ファイナンス|MSN|web|オンライン)[。．.!！?？]*",
             text,

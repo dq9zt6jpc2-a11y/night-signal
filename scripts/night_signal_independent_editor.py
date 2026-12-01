@@ -383,7 +383,7 @@ def simple_batch_candidate(task):
     """Batch only simple independent single-source events; preserve every source fact."""
     _, event, message = task
     rows = event.get("evidence", [])
-    return (len(rows) == 1 and rows[0].get("evidence_depth") == "body"
+    return (len(rows) == 1 and bool(str(rows[0].get("body","")).strip()) and rows[0].get("evidence_depth") == "body"
             and not event.get("previous_updates") and not rows[0].get("source_fact_overflow_count")
             and 0 < len(rows[0].get("required_fact_ids", [])) <= 3
             and len(re.findall(r"\[e\d+:f\d+\]", rows[0].get("body", ""))) <= 6
@@ -703,8 +703,8 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
 
         evidence_rows = source_event.get("evidence", [])
         if evidence_rows and all(row.get("evidence_depth") == "headline" or not str(row.get("body","")).strip() for row in evidence_rows):
-            if any(row.get("evidence_depth") == "body" for row in evidence_rows):
-                raise ResourceDeferred("body text unavailable in sealed Evidence; source recovery required")
+            if editor.core.lossless_fact_policy(issue_date) or any(row.get("evidence_depth") == "body" for row in evidence_rows):
+                raise ResourceDeferred("source_recovery_required: no usable body in sealed Evidence; do not repeat inference")
             # Headline-only evidence has no citable fact IDs; preserve the
             # existing insufficient-evidence decision rather than inventing facts.
             response = {"events": [{"event_id": event_id, "decision": "insufficient_evidence", "items": []}]}

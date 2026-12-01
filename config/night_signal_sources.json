@@ -104,6 +104,8 @@
       {"label": "YOASOBI YouTube", "url": "https://www.youtube.com/channel/UCvpredjG93ifbCP1Y77JyFA", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "アジア経済": [
+      {"label":"China MOFCOM policy releases","url":"https://www.mofcom.gov.cn/zcfb/","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["china_macro_policy","ai_compute_semiconductor_controls"]},
+      {"label":"USTR press releases","url":"https://ustr.gov/about/policy-offices/press-office/press-releases","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["china_macro_policy","india_vietnam_markets_supply_chain"]},
       {"label":"China NBS native-language releases","url":"https://www.stats.gov.cn/sj/zxfb/","source_role":"primary_or_official","channel":"web","source_class":"official_dataset","depth_topic_ids":["china_macro_policy"]},
       {"label":"BIS News and Updates","url":"https://www.bis.gov/news-updates","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["ai_compute_semiconductor_controls"]},
       {"label":"BIS Federal Register Notices","url":"https://www.bis.gov/regulations/federal-register-notices","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["ai_compute_semiconductor_controls"]},
@@ -124,6 +126,9 @@
       {"label": "Reserve Bank of India YouTube", "url": "https://www.youtube.com/channel/UCIfCOl43tunZVNYafeC4RQA", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "北米経済": [
+      {"label":"S&P DJI index announcements","url":"https://www.spglobal.com/spdji/en/index-announcements/","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["us_markets_fund_flows_rates"]},
+      {"label":"Federal Reserve supervision and regulation","url":"https://www.federalreserve.gov/supervisionreg.htm","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["us_prices_jobs_fed"]},
+      {"label":"Starling independent bank review","url":"https://insights.starlingtrust.com/special-feature.php?slug=2023-review","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["us_prices_jobs_fed"]},
       {"label":"Dallas Fed latest releases","url":"https://www.dallasfed.org/recentadditions","source_role":"primary_or_official","channel":"web","source_class":"official_dataset","official_scope":"united_states","depth_topic_ids":["us_prices_jobs_fed","north_america_investment_policy"]},
       {"label":"Dallas Fed Texas manufacturing survey","url":"https://www.dallasfed.org/research/surveys/tmos","source_role":"primary_or_official","channel":"web","source_class":"official_dataset","official_scope":"united_states","depth_topic_ids":["us_prices_jobs_fed"]},
       {"label": "Federal Reserve", "url": "https://www.federalreserve.gov/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "official_scope": "united_states", "depth_topic_ids": ["us_prices_jobs_fed", "us_markets_fund_flows_rates"]},
