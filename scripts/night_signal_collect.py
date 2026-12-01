@@ -73,6 +73,25 @@ def self_test() -> None:
     with patch.object(core,"fetch_discovery_spec",side_effect=AssertionError("expired search was started")):
         expired=core.execute_discovery_specs(cat,date,queries,start_deadline=0)
     assert len(expired)==len(queries) and all(check["slot_state"]=="search_unavailable" for _,_,check in expired)
+    seed={**items[1],"publisher_url":"https://example.com"}
+    check=[{"material_urls":[seed["url"]]}]
+    with patch.object(core,"configured_official_depth_sources",return_value={}),patch.object(core,"body_resolution_index",return_value={}):
+        alt=core.candidate_source_recovery_specs(cat,date,[seed],check,alternate=True)
+    assert len(alt)==1 and alt[0]["provider"]=="google_news_rss"
+    assert alt[0]["source_recovery_excluded_hosts"]==["example.com"]
+    assert alt[0]["source_recovery_target_title"]==seed["title"]
+    equivalent={**seed,"url":"https://official.example/event","article_body_policy":core.ARTICLE_BODY_POLICY_V2}
+    with patch.object(core,"configured_official_depth_sources",return_value={}),patch.object(core,"body_resolution_index",return_value={equivalent["url"]:equivalent}):
+        assert core.candidate_source_recovery_specs(cat,date,[seed,equivalent],check,alternate=True)==[]
+    by_url={seed["url"]:{**seed,"body_recovery_attempted":True}}
+    core.merge_discovery_results(by_url,[(0,[{**seed,"excerpt":"long "*100}],{})])
+    assert by_url[seed["url"]]["body_recovery_attempted"] is True
+    assert core.record_evidence_depth("OpenAI announces new product for enterprise customers",{**seed,"body_transport_limit_reached":True})!="body"
+    with patch.object(core,"request_bytes",side_effect=AssertionError("expired source was fetched")):
+        assert core.article_record_from_candidate("CoverageTest",seed,seed["title"],seed["url"],seed["title"],"",start_deadline=0) is None
+    import http.client
+    with patch.object(core,"request_bytes",side_effect=http.client.IncompleteRead(b"partial",100)):
+        assert core.article_record_from_candidate("CoverageTest",seed,seed["title"],seed["url"],seed["title"],"")==None
     print("NIGHT SIGNAL COLLECT SELF-TEST PASSED")
 
 
