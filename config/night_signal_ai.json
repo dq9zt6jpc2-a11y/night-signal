@@ -36,5 +36,20 @@
     "automatic_production_promotion": false,
     "promotion_requires_representative_evidence_evaluation": true,
     "owner": "Future View weekly review"
+  },
+  "resource_management": {
+    "candidate_count_cap": null,
+    "request_count_cap": null,
+    "whole_issue_input_byte_cap": null,
+    "provider": "cloudflare-workers-ai",
+    "model": "@cf/zai-org/glm-4.7-flash",
+    "free_daily_neurons": 10000,
+    "local_daily_reserve_neurons": 9500,
+    "account_free_plan_required": true,
+    "prior_usage_required": true,
+    "unknown_usage": "retain conservative estimate or defer if missing run ledger",
+    "deadline_reserve_seconds": 100,
+    "output": "fact-inventory adaptive per-call cap; full evidence and existing validation retained",
+    "pricing_reference": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
   }
 }

@@ -390,3 +390,7 @@ final root/dated publication. A current remote heartbeat or review is required
 before saying the PC-independent editor is activated. `publication-watchdog.yml`
 may replay only deterministic post-review work once; it never substitutes an
 unreviewed issue, recollects Evidence, or calls a model.
+
+## Resource efficiency without editorial quotas
+
+All sealed events must be accounted for; never reject an edition for request count, event count or total input bytes. Use the immutable packet once, reuse already validated decisions and correct only rejected facts or headings. Do not spend output on commentary, duplicate evidence, repeated background or reprinting source data. A simple supported decision needs only concise facts and exact IDs, whereas a complex new development needs all material facts and supported analysis. Do not compress away facts or change the existing validation threshold. The included Work owner reads each part once and must not regenerate accepted content. If actual model usage is not exposed, do not invent measurements. The separate free inference route reserves per-call estimated resources and time, reconciles prior runs and reported usage, and treats unaccounted inference as unknown; the verified provider Free plan is the actual no-paid-overage boundary. Retain unfinished events explicitly when compute or time is unavailable; never convert them into exclusions for efficiency. No additional paid service.

@@ -97,6 +97,12 @@ jobs:
           if jq -e '.reason == "eligible_for_independent_editor" or .reason == "eligible_for_late_recovery"' <<< "$decision" >/dev/null; then
             echo "eligible=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Reconcile actual previous inference usage before reserving more
+        id: usage
+        if: vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED == 'true' && (!inputs.watchdog_probe || steps.probe_gate.outputs.eligible == 'true')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/night_signal_model_budget.py > "$RUNNER_TEMP/prior-model-usage.json"
       - name: Generate and validate the independent review
         id: generate
         timeout-minutes: 16
@@ -121,7 +127,14 @@ jobs:
           python3 scripts/night_signal_independent_editor.py \
             "state/$ISSUE_DATE/editor_packet.json" \
             "state/$ISSUE_DATE/evidence.json" \
-            "$RUNNER_TEMP/independent-editor" "${args[@]}"
+            "$RUNNER_TEMP/independent-editor" --prior-usage "$RUNNER_TEMP/prior-model-usage.json" "${args[@]}"
+      - uses: actions/upload-artifact@v7.0.1
+        if: always() && steps.generate.outcome != 'skipped' && steps.usage.outcome == 'success'
+        with:
+          name: independent-editor-usage
+          path: ${{ runner.temp }}/independent-editor/model_usage.json
+          if-no-files-found: error
+          retention-days: 3
       - name: Require a verified free account
         if: vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED != 'true'
         run: |
@@ -143,6 +156,10 @@ jobs:
               steps.save.outcome == 'success' }}
         run: |
           directory="$RUNNER_TEMP/independent-editor"
+          if [[ -f "$directory/model_usage.json" ]] && jq -e '.blocked_reason == "UTC quota reset during run" or (.prior_micro_neurons + .charged_upper_estimate_micro_neurons >= .local_limit_micro_neurons)' "$directory/model_usage.json" >/dev/null; then
+            echo "Resource reserve exhausted; retain checkpoints, do not repeat inference in this run."
+            exit 0
+          fi
           if [[ -f "$directory/provider_backoff.json" ]]; then
             retry_at="$(jq -er '.retry_at | select(type == "number" and . == floor)' "$directory/provider_backoff.json")"
             if (( retry_at > $(date +%s) + 60 )); then

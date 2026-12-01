@@ -7,6 +7,8 @@ on:
       - 'scripts/night_signal_editor.py'
       - 'scripts/night_signal_plus_editor.py'
       - 'scripts/night_signal_independent_editor.py'
+      - 'scripts/night_signal_model_budget.py'
+      - 'scripts/test_model_budget.py'
       - 'scripts/night_signal_evidence.py'
       - 'scripts/night_signal_state.py'
       - 'scripts/quality_gate.py'
@@ -209,3 +211,5 @@ jobs:
               assert "FALCON署名方式の量子耐性が完全に証明され" not in html
               g.validate_reader_facing_headlines("corrected replay",g.heading_texts(html,("h1","h3")))
           PY
+      - name: Simulate resource limits, parallel reservations and unbounded event coverage
+        run: PYTHONPATH=scripts python3 scripts/test_model_budget.py

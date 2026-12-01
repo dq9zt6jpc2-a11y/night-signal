@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+from unittest.mock import patch
+from night_signal_model_budget import Budget, ResourceDeferred, LOCAL_DAILY, cost, output_limit, prior_usage
+import night_signal_independent_editor as e
+
+class ResourceTest(unittest.TestCase):
+    def test_concurrent_and_missing_usage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"model_usage.json"
+            b=Budget(p,LOCAL_DAILY-cost(1000,1000))
+            def reserve():
+                try: return b.reserve("a"*500,"",1000)
+                except ResourceDeferred: return None
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                tickets=list(pool.map(lambda _:reserve(),range(4)))
+            self.assertEqual(sum(x is not None for x in tickets),1)
+            b.finish(next(x for x in tickets if x is not None))
+            j=json.loads(p.read_text())
+            self.assertEqual(j["estimated_calls"],1)
+            self.assertGreater(j["spent_micro_neurons"],0)
+            self.assertEqual(j["inflight_micro_neurons"],0)
+    def test_actual_usage_and_timeout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"model_usage.json"
+            ticks=[0]
+            b=Budget(p,clock=lambda:ticks[0],seconds=200)
+            t=b.reserve("short","data",768)
+            self.assertGreater(json.loads(p.read_text())["inflight_micro_neurons"],0)
+            b.finish(t,{"prompt_tokens":50,"completion_tokens":10})
+            self.assertEqual(b.used,cost(50,10))
+            ticks[0]=101
+            with self.assertRaises(ResourceDeferred): b.reserve("a","b",768)
+    def test_policy_matches_accounting(self):
+        from night_signal_model_budget import FREE_DAILY
+        cfg=json.loads((e.ROOT/"config/night_signal_ai.json").read_text())["resource_management"]
+        self.assertEqual(cfg["free_daily_neurons"]*1000000,FREE_DAILY)
+        self.assertEqual(cfg["local_daily_reserve_neurons"]*1000000,LOCAL_DAILY)
+        self.assertTrue(cfg["account_free_plan_required"])
+        self.assertIsNone(cfg["candidate_count_cap"])
+        self.assertIsNone(cfg["request_count_cap"])
+        self.assertIsNone(cfg["whole_issue_input_byte_cap"])
+    def test_output_allocation(self):
+        self.assertLess(output_limit('Return {"title":...}',"short"), output_limit("normal","[e001:f01] fact"))
+        self.assertGreater(output_limit("normal","[e001:f01] fact "*30),output_limit("normal","[e001:f01] fact"))
+    def test_over_96_no_candidate_drop(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tasks=[(f"r{i//2}",{"id":str(i),"evidence":[]},json.dumps({"payload":{"category":"cat"}})) for i in range(160)]
+            seen=[]
+            def review(task):
+                seen.append(task[1]["id"])
+                if int(task[1]["id"])%5==0: raise ResourceDeferred("simulated reserve")
+                return {"request_id":task[0],"response":{"events":[{"event_id":task[1]["id"],"decision":"no_material_update","items":[]}]}}
+            result=e.review_all_candidates(tasks,review,Path(tmp),allow_pending=True)
+            self.assertEqual(len(result),160)
+            self.assertEqual(len(set(seen)),160)
+            self.assertEqual(sum(x["response"]["events"][0]["decision"]=="pending_validation" for x in result),32)
+    def test_batch_isolation_and_coverage(self):
+        def task(i,category="cat",prior=False):
+            event={"id":str(i),"previous_updates":[{}] if prior else [],"evidence":[{"id":"e001","title":"ordinary","evidence_depth":"body","body":"[e001:f01] evidence "+str(i),"required_fact_ids":["e001:f01"]}]}
+            return ("req"+str(i),event,json.dumps({"policy":{"rule":1},"payload":{"category":category,"events":[event]}}))
+        tasks=[task(i) for i in range(9)]+[task(9,prior=True)]
+        batches=e.plan_batches(tasks,list(range(len(tasks))),True)
+        self.assertEqual(sorted(i for b in batches for i in b),list(range(10)))
+        self.assertTrue(any(len(b)>1 for b in batches))
+        self.assertIn([9],batches)
+        def infer(prompt,payload):
+            data=json.loads(payload)
+            self.assertEqual(len(data["candidates"]),2)
+            self.assertIn("ONLY that candidate",prompt)
+            self.assertEqual(data["candidates"][0]["payload"]["events"][0]["id"],"1")
+            self.assertEqual(data["candidates"][1]["payload"]["events"][0]["id"],"2")
+            return {"results":{"0":{"request_id":"req1","event_id":"1","decision":"no_material_update","items":[]},"1":{"request_id":"req2","event_id":"wrong","decision":"wrong_entity_or_category","items":[]},"2":{"decision":"wrong_entity_or_category","items":[]}}}
+        result=e.batch_drafts([tasks[1],tasks[2]],infer,"shared")
+        self.assertEqual(list(result),[0])
+    def test_day_rollover(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d=["2026-12-01"]
+            b=Budget(Path(tmp)/"model_usage.json",day_clock=lambda:d[0])
+            d[0]="2026-12-02"
+            with self.assertRaises(ResourceDeferred): b.reserve("a","b",768)
+    def test_budget_deferral_not_retried(self):
+        calls=[]
+        def call(extra):
+            calls.append(extra)
+            raise ResourceDeferred("no resource")
+        with self.assertRaises(ResourceDeferred): e.bounded_editor_attempt(call,lambda:True)
+        self.assertEqual(len(calls),1)
+    def test_prior_unknown_blocks(self):
+        def gh(args,text):
+            if args[1:3]==["run","list"]: return json.dumps([{"databaseId":1,"status":"completed","updatedAt":"2026-12-01T10:00:00Z"}])
+            if args[1:3]==["run","view"]: return json.dumps({"jobs":[{"steps":[{"name":"Generate and validate the independent review","conclusion":"failure"}]}]})
+            raise OSError("missing")
+        with self.assertRaises(ResourceDeferred): prior_usage("repo","2","2026-12-01","1",gh)
+        with self.assertRaises(ResourceDeferred): prior_usage("repo","2","2026-12-01","2",gh)
+if __name__=="__main__": unittest.main(verbosity=2)
