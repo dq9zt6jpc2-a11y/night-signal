@@ -25,6 +25,10 @@ publications="$(list_runs cloud-review-publish.yml)"
 pages="$(list_runs pages.yml)"
 # Only a verified publisher may ignore its own still-running workflow.
 # The scheduled watchdog always sees the unfiltered list and cannot race it.
+if jq -e 'length >= 100' <<< "$publications" >/dev/null; then
+  mark_handled
+  exit 0
+fi
 current_publication="${CURRENT_VERIFIED_PUBLICATION_ID:-}"
 if [[ "$current_publication" =~ ^[0-9]+$ && "$published" == true && "$complete" != true ]] &&
    [[ "$(jq -r '.verified_publication_run_id // ""' "$audit")" == "$current_publication" ]]; then
