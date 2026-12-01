@@ -503,7 +503,7 @@ jobs:
             # The recorded receipt, not the fact that Pages returned success,
             # identifies the exact reader-visible input to the next editor.
             [[ "$(jq -r '.independent_run_id // ""' <<< "$feedback")" == "$INDEPENDENT_RUN_ID" ]]
-            [[ "$(jq -r '.run_id // ""' <<< "$feedback")" == "$GITHUB_RUN_ID" ]]
+            [[ "$(jq -r '.workflow_run_id // ""' <<< "$feedback")" == "$GITHUB_RUN_ID" ]]
             jq -n --arg issue "$ISSUE_DATE" --arg source "$INDEPENDENT_RUN_ID" --arg run "$GITHUB_RUN_ID" \
               '{issue_date:$issue,published:true,edition_complete:false,published_independent_run_id:$source,verified_publication_run_id:$run}' > "$RUNNER_TEMP/verified-continuation.json"
             bash scripts/recover_release_checkpoint.sh "$RUNNER_TEMP/verified-continuation.json" "$GITHUB_OUTPUT"
