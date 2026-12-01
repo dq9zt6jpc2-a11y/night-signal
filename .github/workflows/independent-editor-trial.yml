@@ -128,6 +128,12 @@ jobs:
             "state/$ISSUE_DATE/editor_packet.json" \
             "state/$ISSUE_DATE/evidence.json" \
             "$RUNNER_TEMP/independent-editor" --prior-usage "$RUNNER_TEMP/prior-model-usage.json" "${args[@]}"
+      - name: Report measured resource use and checkpoint accounting
+        if: always() && steps.generate.outcome != 'skipped' && steps.usage.outcome == 'success'
+        env:
+          ISSUE_DATE: ${{ inputs.issue_date }}
+        run: |
+          python3 scripts/night_signal_efficiency_receipt.py "$RUNNER_TEMP/independent-editor" "$ISSUE_DATE" "$GITHUB_RUN_ID" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7.0.1
         if: always() && steps.generate.outcome != 'skipped' && steps.usage.outcome == 'success'
         with:

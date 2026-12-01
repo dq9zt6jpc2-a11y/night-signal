@@ -51,6 +51,17 @@ def assess(report, now, policy, owner_slots, trial_minutes, recovery_cutoff=time
     latest_single = deadline - timedelta(minutes=downstream + trial_minutes)
     latest_with_retry = latest_single - timedelta(minutes=trial_minutes)
 
+    active_owner=False
+    for role,outcome in current_outcomes.items():
+        if outcome!="started":
+            continue
+        try:
+            checked=datetime.fromisoformat(report.get("owner_heartbeat_checked_at",{}).get(role,""))
+            if checked.tzinfo is not None and timedelta(0)<=now-checked<timedelta(minutes=20):
+                active_owner=True
+        except (TypeError,ValueError):
+            pass
+
     if issue != now.date():
         reason = "different_issue_day"
     elif report.get("published") or report.get("review_ready") or report.get("correction_ready"):
@@ -59,6 +70,8 @@ def assess(report, now, policy, owner_slots, trial_minutes, recovery_cutoff=time
         reason = "final_evidence_missing"
     elif report.get("needs_editor_action") is not True:
         reason = "no_editor_action_requested"
+    elif active_owner:
+        reason = "active_owner_bounded_lease"
     elif now < ready_after:
         reason = "waiting_for_web_recovery_window"
     elif now > latest_single and now + timedelta(minutes=2 * trial_minutes + downstream) <= datetime.combine(issue, recovery_cutoff, zone):
