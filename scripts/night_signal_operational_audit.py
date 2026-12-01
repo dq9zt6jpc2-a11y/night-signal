@@ -424,6 +424,16 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
         feedback = remote_json(repository, f"night-signal-feedback-{issue_date}", f"cloud-feedback/{issue_date}/status.json")
         result.update(release_status(current_receipt, feedback))
         result["published_independent_run_id"] = str((feedback or {}).get("independent_run_id", ""))
+        # An interactive correction is not an independent editor checkpoint.
+        # Never reuse an old model artifact to undo a reader-verified correction.
+        review_path = ROOT / "state" / issue_date / "editor_review.json"
+        if review_path.is_file():
+            try:
+                result["operator_corrected"] = bool(json.loads(review_path.read_text()).get("operator_correction"))
+            except (OSError, ValueError):
+                result["operator_corrected"] = True
+        if result.get("operator_corrected"):
+            result["published_independent_run_id"] = ""
         result.update({"issue_date": issue_date, "repository": repository,
                        "publication_audit_tail": publication_output, "reader_receipt": current_receipt})
         return result
