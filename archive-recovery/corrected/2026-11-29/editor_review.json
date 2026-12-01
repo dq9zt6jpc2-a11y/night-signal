@@ -1,0 +1,1985 @@
+{
+  "contract": "codex-plus-editor-v2",
+  "issue_date": "2026-11-29",
+  "evidence_sha256": "b97c880588f51cc872011cdf63c3eec1fa05ef39cc8689577fc909726cc95325",
+  "evaluation": {
+    "provider": "cloudflare-workers-ai",
+    "model": "@cf/zai-org/glm-4.7-flash"
+  },
+  "responses": [
+    {
+      "request_id": "openai-01-de394fb8683004bc",
+      "response": {
+        "events": [
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、GPT-6.2 AstraとSolを公開、コスト削減と生産性向上を実現",
+                "summary_points": [
+                  {
+                    "text": "OpenAIが最新AI「GPT-6.2 Astra」と日常業務向け「GPT-6.2 Sol」を公開し、少ない出力トークンで高品質な結果を返す設計で長期かつ複雑なワークフローでの生産性向上とコスト削減を同時に実現する。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "GPT-6.2 AstraはAgents’ Last Examで過去最高スコアを記録し、GPT-6 Astra比でコストを3分の1未満に抑えつつ5.2ポイント向上した。",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "GPT-6.2 Astraは科学分野でもTerminal-Bench-Science 0.1とVals Science Indexで最高スコアを達成している。",
+                    "source_fact_ids": [
+                      "e001:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "API料金は、GPT-6.2 Astraが100万トークンあたり入力8ドルと出力40ドルで、入力はGPT-6 Astra比20%低減、キャッシュ済み入力は0.40ドルで60%低減される。",
+                    "source_fact_ids": [
+                      "e001:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "GPT-6.2 Solは据え置きで入力2ドル、出力10ドルとし、複数ステップのエージェント型タスクや明快な文章生成に対応する。",
+                    "source_fact_ids": [
+                      "e001:f06"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "提供はChatGPT WorkとCodex、OpenAI APIで順次有効化され、対象のPlus、Pro、Enterprise、Eduで利用可能である。",
+                    "source_fact_ids": [
+                      "e001:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "GPT-6.2 Astraは法律、営業、金融、会計の慣行に忠実なスライド、スプレッドシート、文書を生成し、Harvey LAB‑AA v1.1で最高水準を更新した。",
+                    "source_fact_ids": [
+                      "e001:f08"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "GPT-6.2 Astraはコーディングでは既存コードへの複雑な変更やテストに強みを示し、初期テスターから修正回数の減少が報告されている。",
+                    "source_fact_ids": [
+                      "e001:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "GPT-6.2 Astraは視覚的推論とコンピューター操作の向上により、CADやシミュレーションで部品レベルの設計検証やBlender連携の可視化、インタラクティブなウェブ体験や3Dデザインの即時生成にも対応する。",
+                    "source_fact_ids": [
+                      "e001:f10"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "GPT-6.2 Astraはサイバー分野では脆弱性発見と安全なコード生成、パッチ作成で性能とトークン効率を高め、Preparedness Frameworkのサイバー領域でCritical、生物・化学領域でHighのしきい値に到達している。",
+                    "source_fact_ids": [
+                      "e001:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "GPT-6.2 AstraとSolは11月17日に公開された。",
+                    "source_fact_ids": [
+                      "e005:f11"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIの技術責任者ティボ・ソティオー（Tibo Sottiaux）氏はX上で、GPT-6.2の公開期間中に利用量の課金誤りがあったことを認め、修正後はユーザーが利用枠の上限に達する速度が明らかに速まると述べた。",
+                    "source_fact_ids": [
+                      "e005:f02",
+                      "e005:f07",
+                      "e005:f08"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "修正後、ユーザーが同じ作業をGPT-6.2 Astraで行うと利用枠の上限に達する速度が40%速まり、Solでは25%速まった。",
+                    "source_fact_ids": [
+                      "e005:f03",
+                      "e005:f08"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIの最高経営責任者（CEO）サム・アルトマン氏はプライバシー推論モードを発表し、企業顧客がOpenAIに基盤データを開示することなく最先端モデルを呼び出せるようにした。",
+                    "source_fact_ids": [
+                      "e005:f01",
+                      "e005:f05"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIはプライバシー推論の価格と提供開始のスケジュールをまだ公表しておらず、企業収益への貢献も今後の決算で検証する必要がある。",
+                    "source_fact_ids": [
+                      "e005:f16"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "AIモデル評価機関Artificial Analysisのデータによると、Solの単一タスクあたりのコストはGPT-6 Astraの約15%で、Astraは総合知能指数でClaude Fable 5.2に次いで2位となっている。",
+                    "source_fact_ids": [
+                      "e005:f12"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "一部のテスト報告では、Astra 6.2とSol 6.2のいずれも出力トークンと推論トークンが明らかに減少しており、推論トークンの低下は統計的に有意で、モデルが深い思考に充てる計算資源が圧縮されたことを意味する。",
+                    "source_fact_ids": [
+                      "e005:f14"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、投資家に競合企業への出資を控えるよう要請",
+                "summary_points": [
+                  {
+                    "text": "2024年10月の66億ドルの資金調達ラウンドにおいて、OpenAIは参加投資家に対し、Anthropic、Elon MuskのxAI、Ilya SutskeverのSSI、Perplexity、Gleanの5社への出資を控えるよう要請した",
+                    "source_fact_ids": [
+                      "e003:f01",
+                      "e003:f03",
+                      "e003:f05"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIは競合企業への資金供給を制限することで、競争的な戦術をとっている",
+                    "source_fact_ids": [
+                      "e003:f02",
+                      "e003:f14"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g004",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、金融機関向け専門AI「ChatGPT for Financial Services」を開始",
+                "summary_points": [
+                  {
+                    "text": "OpenAI、金融機関向け専門AI「ChatGPT for Financial Services」を開始",
+                    "source_fact_ids": [
+                      "e004:f01"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "GPT-6 AstraモデルとPitchBook、Daloopa、LSEG Newsなどの機関コンテンツを統合",
+                    "source_fact_ids": [
+                      "e004:f03"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "株式リサーチャー、投資銀行家向けに研究ドラフト作成、金融モデリング、顧客向け成果物作成を自動化",
+                    "source_fact_ids": [
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "ピッチブック、金融モデル、研究レポートの作成にかかる手作業を削減",
+                    "source_fact_ids": [
+                      "e004:f08"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "OpenAI、Anthropicと競合しつつ、高収益のエンタープライズビジネスを拡大",
+                    "source_fact_ids": [
+                      "e004:f04"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g005",
+            "decision": "insufficient_evidence",
+            "items": []
+          },
+          {
+            "event_id": "g006",
+            "decision": "insufficient_evidence",
+            "items": []
+          },
+          {
+            "event_id": "g003",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "segmented review: incomplete segmented summary"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-02-6e5f6e495be7cee6",
+      "response": {
+        "events": [
+          {
+            "event_id": "g007",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"Photon、ChatGPT向けの処方支援プラグインを開始\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"米国のPhoton社が11月16日、ChatGPT向けの処方支援プラグインを開始した\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "honda-01-03fa18e4026e2a71",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ホンダ、FIA Road Safety Indexで世界初の5スターを獲得",
+                "summary_points": [
+                  {
+                    "text": "ホンダは、FIA Road Safety Indexの審査において、新たな評価項目への対応を含め17カ国への審査対象を拡大し、世界で初めて5スターを獲得しました。",
+                    "source_fact_ids": [
+                      "e001:f05",
+                      "e001:f07",
+                      "e001:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "審査対象国は日本、米国、英国、フランス、ドイツ、イタリア、スペイン、トルコ、中国、タイ、ベトナム、インドネシア、マレーシア、インド、パキスタン、フィリピン、ブラジルの計17カ国で、これらはホンダの二輪車・四輪車の世界販売台数の90％以上を占めます。",
+                    "source_fact_ids": [
+                      "e001:f10"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "ホンダは2050年を目標に全世界の交通事故死者ゼロを、2030年には交通事故死者半減をマイルストーンとして掲げています。",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "FIA Road Safety Indexは2022年に始まった評価制度で、定量・定性のエビデンスに基づき企業の交通安全に関する取り組みを評価します。",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "ホンダは自動車メーカーとして初めてFIA Road Safety Indexの審査を受け、2025年には当時の最高評価である3スターを獲得しました。",
+                    "source_fact_ids": [
+                      "e001:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "FIAは2025年に評価範囲を拡大し、計画、安全パフォーマンスのモニタリング、安全文化のマネジメントおよびサプライチェーンまたは製品・サービスのカバー範囲という3つの評価項目を新たに導入しました。",
+                    "source_fact_ids": [
+                      "e001:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "ホンダは安全への取り組みに「Plan（計画）」「Do（実行）」「Check（評価）」「Act（改善）」からなるPDCAサイクルを確立しており、これが高く評価されました。",
+                    "source_fact_ids": [
+                      "e001:f14"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "チェイス・セクストン、2027年クアッドロックホンダと契約",
+                "summary_points": [
+                  {
+                    "text": "チェイス・セクストンが2027年シーズンにクアッドロックホンダと契約し、ホンダマシンに復帰する",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f08",
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "クアッドロックホンダはケビン・ウィンドハムと共同オーナーのヤリーブ・コンスキが率いるチームとして、アマチュア選手育成プログラムの強化と250ccクラスの拡大を目指す",
+                    "source_fact_ids": [
+                      "e002:f05",
+                      "e002:f10",
+                      "e002:f13"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "セクストンは2023年のAMAスーパークロス450SXチャンピオンを含む2つの250SXタイトルをホンダで獲得しており、4年ぶりにホンダマシンに乗る",
+                    "source_fact_ids": [
+                      "e002:f11",
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-01-82dab702e0a74828",
+      "response": {
+        "events": [
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ホンダ、FIA道路安全指数で初の5スター評価を獲得",
+                "summary_points": [
+                  {
+                    "text": "ホンダは、FIA Road Safety Indexの評価において、新たな評価項目を含む審査対象を17カ国へ拡大した結果、初の5スターを獲得しました。",
+                    "source_fact_ids": [
+                      "e001:f05",
+                      "e001:f07",
+                      "e001:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g004",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "F1カタールGP、予選でラッセルがポールポジション獲得",
+                "summary_points": [
+                  {
+                    "text": "2026年F1第22戦カタールGPの予選が11月28日に実施され、ジョージ・ラッセル（メルセデス）が今季6回目のポールポジションを獲得した。",
+                    "source_fact_ids": [
+                      "e007:f01"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "各タイヤセットが走行できる最大周回数が27周に設定されている。",
+                    "source_fact_ids": [
+                      "e007:f05"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "ルクレールとガスリーは相次いでスピンを起こし、赤旗が2回旗揚げされた。ルクレールは開始10分、ターン7で360度のスピンを喫し、破損したフロアの修理のためにピットに戻った。",
+                    "source_fact_ids": [
+                      "e003:f12"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "アストンマーティン、フェルナンド・アロンソのQatar GP出場を確認",
+                "summary_points": [
+                  {
+                    "text": "フェルナンド・アロンソはQatar GPの金曜日のセッション2に参加可能。",
+                    "source_fact_ids": [
+                      "e004:f01",
+                      "e004:f05"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "アストンマーティンはアロンソが金曜日にパドックに戻る計画であると発表。",
+                    "source_fact_ids": [
+                      "e004:f04"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "アロンソは金曜日のセッション1を欠場する。",
+                    "source_fact_ids": [
+                      "e004:f06"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "ローカス・クレイグはアストンマーティンのレギュレーションに基づき追加走行機会を得る。",
+                    "source_fact_ids": [
+                      "e004:f07",
+                      "e004:f08"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g001",
+            "decision": "background_or_navigation",
+            "items": []
+          },
+          {
+            "event_id": "g005",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"ルクレール、フェラーリとの契約にナンバー1条項はないと否定\", \"reasons\": [\"summary_repetition\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-02-44c69654cd29dac6",
+      "response": {
+        "events": [
+          {
+            "event_id": "g006",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "FIA、Audiのピットレーン違反で罰金を科す",
+                "summary_points": [
+                  {
+                    "text": "FIAがAudi F1チームに対し、Nico Hulkenbergのピットレーン速度違反で500ユーロの罰金を科した",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e001:f05",
+                      "e001:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g011",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "マルク・マルケス、MotoGP引退を表明",
+                "summary_points": [
+                  {
+                    "text": "マルク・マルケスは今週末のバレンシアで開催されるシーズン最終戦を最後にMotoGPから引退することを金曜日に発表した",
+                    "source_fact_ids": [
+                      "e003:f01",
+                      "e003:f07"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "33歳のスペイン人ライダーが8度目のトップクラスMotoGPタイトルを獲得してからわずか1週間以内にマルケスの引退発表が行われた",
+                    "source_fact_ids": [
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "フェルナンド・アロンソはSNSで「君が走る姿を楽しんだことのうち、何が一番だったかは分からない」「日曜日に君がいないのは寂しい」とコメントし、マルケスのキャリアを称賛した",
+                    "source_fact_ids": [
+                      "e003:f08",
+                      "e003:f11"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g009",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "山越陽悠、2027年シーズンからファン・アメルスフォールト・レーシングを離脱",
+                "summary_points": [
+                  {
+                    "text": "山越陽悠は2027年シーズンからファン・アメルスフォールト・レーシングを離脱し、新たな環境でキャリアを歩む",
+                    "source_fact_ids": [
+                      "e004:f06",
+                      "e004:f03"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "山越陽悠は自身のInstagramでVARへの感謝を述べ、3年間の歩みに一区切りをつけることを明らかにした",
+                    "source_fact_ids": [
+                      "e004:f06",
+                      "e004:f15"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "山越陽悠はFIA F3で日本人ドライバーとして初となるポールポジションを獲得し、FIA F2デビューも果たした",
+                    "source_fact_ids": [
+                      "e004:f01",
+                      "e004:f02",
+                      "e004:f09"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g007",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "F1カタールGP 2026年、タイヤ使用ルールを27周に引き上げ",
+                "summary_points": [
+                  {
+                    "text": "F1カタールGP 2026年で、1セットのタイヤを連続使用できる上限が前年の25周から27周に引き上げられた。",
+                    "source_fact_ids": [
+                      "e005:f01",
+                      "e006:f01"
+                    ],
+                    "evidence_ids": [
+                      "e005",
+                      "e006"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "material_schedule_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g012",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "F1ウィリアムズ、予算超過で罰金と空力試験枠削減",
+                "summary_points": [
+                  {
+                    "text": "ウィリアムズ、2025年の予算上限を0.48％超過",
+                    "source_fact_ids": [
+                      "e009:f01"
+                    ],
+                    "evidence_ids": [
+                      "e009"
+                    ]
+                  },
+                  {
+                    "text": "罰金と12カ月間の空力試験1.5％削減",
+                    "source_fact_ids": [
+                      "e009:f02"
+                    ],
+                    "evidence_ids": [
+                      "e009"
+                    ]
+                  },
+                  {
+                    "text": "FIAは違反で利益を得た証拠はないと説明",
+                    "source_fact_ids": [
+                      "e009:f03"
+                    ],
+                    "evidence_ids": [
+                      "e009"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g010",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "マクラーレン、F1カタールGP予選で2列目確保、ノリス3番手",
+                "summary_points": [
+                  {
+                    "text": "マクラーレンのランド・ノリスは2026年F1カタールGPの予選で3番手を獲得した。",
+                    "source_fact_ids": [
+                      "e010:f01"
+                    ],
+                    "evidence_ids": [
+                      "e010"
+                    ]
+                  },
+                  {
+                    "text": "今週末はメルセデスが圧倒的な強さを見せており、他のチームはそのすぐ下の位置を狙う展開になっている。",
+                    "source_fact_ids": [
+                      "e010:f02"
+                    ],
+                    "evidence_ids": [
+                      "e010"
+                    ]
+                  },
+                  {
+                    "text": "FP3ではレッドブルの下に位置していたマクラーレンだが、予選ではメルセデスに次ぐチームとしてセカンドロウを独占した。",
+                    "source_fact_ids": [
+                      "e010:f03"
+                    ],
+                    "evidence_ids": [
+                      "e010"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g008",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "segmented review: incomplete segmented summary"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-01-783670363f7b66cb",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceX、Space Force向け通信衛星打ち上げを土曜夜に延期",
+                "summary_points": [
+                  {
+                    "text": "SpaceXは土曜夜の打ち上げを延期し、日曜夜の打ち上げを目指している。",
+                    "source_fact_ids": [
+                      "e001:f03",
+                      "e001:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXはSpace ForceのSpace Data Network（SDN）バックボーン向け衛星を打ち上げるUSSF-380ミッションをFalcon 9で実施する。",
+                    "source_fact_ids": [
+                      "e001:f12",
+                      "e001:f13"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXはSpace Force向け通信衛星の配備で約22億9000万ドルの契約を獲得している。",
+                    "source_fact_ids": [
+                      "e001:f12"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Space Forceのデータネットワークのために、ウィル・ロビンソン＝スミスが2026年11月28日午後2時5分に打ち上げを中止しました。",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ゼレンスキー大統領、Starlinkの運用正常化とStarshieldの制限再発を明らかにする",
+                "summary_points": [
+                  {
+                    "text": "ゼレンスキー大統領は11月27日、米国がキーウに「前向きなシグナル」を送ったと明らかにした",
+                    "source_fact_ids": [
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "ウクライナ政府の支配地域ではStarlinkの通信速度が正常化しており、迎撃ドローンの追跡が可能になっている",
+                    "source_fact_ids": [
+                      "e003:f01",
+                      "e003:f05"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "ロシアが一時占領している地域では制限が続いている",
+                    "source_fact_ids": [
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "ゼレンスキー大統領はStarlinkの運用をSpaceXが担う技術面の問題であり、政治的な決定の問題であると述べた",
+                    "source_fact_ids": [
+                      "e003:f06",
+                      "e003:f08"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "10月半ばに同様の問題が起きた後、ウクライナは再びStarshieldの運用制限に直面した",
+                    "source_fact_ids": [
+                      "e003:f09"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "安全審査の完了後、各社は周波数の申請が可能になる",
+                    "source_fact_ids": [
+                      "e003:f12"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g006",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "イラン軍がStarlinkを攻撃に使用、米軍基地へのドローン攻撃で米兵6人死亡",
+                "summary_points": [
+                  {
+                    "text": "イラン軍がSpaceXのStarlinkサービスを利用して米軍基地への攻撃を行ったと疑われる",
+                    "source_fact_ids": [
+                      "e004:f01"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "米国のクウェート・シャイバ港近くの軍事施設がドローン攻撃を受け、米兵6人が死亡した",
+                    "source_fact_ids": [
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXのイーロン・ムスクCEOは報道を受けて即座に利用規則を厳格化し、月額料金を60ドルから200ドルに引き上げた",
+                    "source_fact_ids": [
+                      "e004:f03"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g005",
+            "decision": "insufficient_evidence",
+            "items": []
+          },
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"米連邦通信委員会、SpaceXの軌道AIデータセンター計画「スターマインド」に100万基の衛星配備を承認\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"SpaceXは7年以内に運用可能な衛星1基を投入し、2035年11月までに10万基、2040年11月までに全コンステレーションを完成させる期限を設けた。\", \"SpaceXは高度550キロから約1,000キロの間の6つの軌道シェルにまたがる運用を提案し、高度600キロ超の衛星は寿命終了時に地球大気圏で燃え尽きることを求めた。\", \"各衛星は最大250キロワットの演算能力を持ち、210キロワットの太陽電池アレイで駆動し、処理結果はスターリンク網に中継される。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g003",
+            "decision": "wrong_entity_or_category",
+            "items": []
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "japan_economy-01-e8bb1009bcb002a6",
+      "response": {
+        "events": [
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "電気・ガス補助終了で物価上昇率3カ月連続2%超 東京23区CPI2.9%上昇",
+                "summary_points": [
+                  {
+                    "text": "電気・ガス代の政府補助は11月請求分からなくなっている",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "電気・ガス代の政府補助の終了を受け、エネルギー価格は9.5%上昇した",
+                    "source_fact_ids": [
+                      "e001:f06"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "生鮮食品は1.8%の上昇と前月の7.0%から伸びが縮小した",
+                    "source_fact_ids": [
+                      "e001:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "生鮮食品とエネルギーを除けば2.5%の上昇となった",
+                    "source_fact_ids": [
+                      "e001:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "NIKKEI Prime NIKKEI Tech Foresight 半導体の今と27年展望 読者限定LIVE、予習・復習に10本 NIKKEI FT the World AI投資ブームと19世紀鉄道狂時代、2つの物語から何を学ぶか 日経BizGate 多様性時代の上司力 大嶋裕美氏 IHI財務役員、「本質を見抜く力」を養ってくれた上司 日経HCラボ CHRO調査（下） 海外事業・DEI推進… 高度外国人材の採用拡大、企業の5割に 日経ウーマノミクス アンケート結果特集 ミドル転職、専門家に聞く初めの一歩 ～ウーマノミクス調査から NIKKEI Smart Work PICK UP スマートワーク経営研究会最新論文「人的資本経営の底上げと裾野拡大に向けて」を公開 フォローする 有料会員の方のみご利用になれます。",
+                    "source_fact_ids": [
+                      "e001:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g004",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "高配当株特集で介護士マン氏の配当生活のつくり方を紹介",
+                "summary_points": [
+                  {
+                    "text": "ダイヤモンド・ザイ2027年1月号の大特集は「資産を増やす！高配当株最強107銘柄」を掲載し、人気の高配当株の配当余力を診断するほか、配当で生活している個人投資家に聞いた「配当生活のつくり方」も掲載している。",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e002:f05"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "特集から、個人投資家の介護士マン氏の「配当生活のつくり方」を公開する。",
+                    "source_fact_ids": [
+                      "e002:f06"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "【個人投資家】比較的短い期間で資産を増やし、年間150万円を超える配当収入を得ている個人投資家2人にインタビュー！",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "日経平均株価、AI・半導体関連株の買いで1211円高と大幅続伸",
+                "summary_points": [
+                  {
+                    "text": "日経平均株価は前日比1211円95銭高の5万8711円11銭で大引け、3日ぶりに5万8000円台を回復した。",
+                    "source_fact_ids": [
+                      "e003:f02",
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "プライム市場の売買高概算は24億189万株、売買代金概算は7兆7872億円となった。",
+                    "source_fact_ids": [
+                      "e003:f03",
+                      "e003:f04"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "日経平均株価は前日比1211円高の5万8711円で取引を終え、上げ幅は2.1％に達した。",
+                    "source_fact_ids": [
+                      "e005:f01",
+                      "e005:f05"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "東証プライム市場の59％の銘柄が上昇した。",
+                    "source_fact_ids": [
+                      "e003:f11",
+                      "e005:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003",
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "キオクシアホールディングスはTOPIXの浮動株比率見直しに伴うパッシブ運用の買い期待から8.9％高となった。",
+                    "source_fact_ids": [
+                      "e003:f13",
+                      "e005:f03"
+                    ],
+                    "evidence_ids": [
+                      "e003",
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "2027年1月期第3四半期決算では純利益が前年同期比12.1倍の56億円となったものの、売上高の減少や通期業績予想の据え置きが嫌気された。",
+                    "source_fact_ids": [
+                      "e005:f12"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "日本人女性初、8000メートル峰14座を制覇",
+                "summary_points": [
+                  {
+                    "text": "日本人女性初、8000メートル峰14座を制覇した登山家・看護師の渡邊直子",
+                    "source_fact_ids": [
+                      "e004:f01",
+                      "e004:f06"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "渡邊直子は世界女性初のK2最多登頂など数々の記録を持つ",
+                    "source_fact_ids": [
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "渡邊直子は初心者を高所登山に連れていくことも楽しいと語る",
+                    "source_fact_ids": [
+                      "e004:f03"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g006",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "消費税減税の恩恵は年金世帯の食費節約に留まる",
+                "summary_points": [
+                  {
+                    "text": "消費税減税が2027年4月から始まれば、スーパーの飲食料品は8％から1％に引き下げられる",
+                    "source_fact_ids": [
+                      "e006:f06"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "5kg3000円の米は税込み3240円から3030円に、月5110円、年間約6万円節約になる",
+                    "source_fact_ids": [
+                      "e006:f07",
+                      "e006:f08",
+                      "e006:f09"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "65歳の夫婦2人暮らしの食費は月平均7万9000円弱で、減税後は月5110円節約される",
+                    "source_fact_ids": [
+                      "e006:f08",
+                      "e006:f09"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "高齢者の多くは貯蓄1000万円以下で、年金だけでは物価高に対応できない",
+                    "source_fact_ids": [
+                      "e006:f01",
+                      "e006:f04"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "金利上昇で得をする世代があり、2000万円の貯金があれば0.5％上がるだけで年間10万円の利息が増える",
+                    "source_fact_ids": [
+                      "e006:f12",
+                      "e006:f14"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "現役世代は住宅ローンの金利上昇で年間30万円の負担が増える",
+                    "source_fact_ids": [
+                      "e006:f15"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "食料品の消費税1％案、2027年4月から2年間の暫定税率引き下げ法案が審議中",
+                "summary_points": [
+                  {
+                    "text": "2027年4月から2年間、飲食料品の消費税率を8％から1％に引き下げる法案が国会で審議されている",
+                    "source_fact_ids": [
+                      "e007:f05",
+                      "e008:f03"
+                    ],
+                    "evidence_ids": [
+                      "e007",
+                      "e008"
+                    ]
+                  },
+                  {
+                    "text": "2025年の平均給与は前年より1.9％増えた一方で、物価は3.2％、食料の物価は6.8％上がっている",
+                    "source_fact_ids": [
+                      "e007:f04",
+                      "e008:f02"
+                    ],
+                    "evidence_ids": [
+                      "e007",
+                      "e008"
+                    ]
+                  },
+                  {
+                    "text": "給与の伸びを物価の伸びが上回っており、同じ暮らしを続けるだけで負担が増えている",
+                    "source_fact_ids": [
+                      "e007:f10",
+                      "e008:f08"
+                    ],
+                    "evidence_ids": [
+                      "e007",
+                      "e008"
+                    ]
+                  },
+                  {
+                    "text": "2026年10月の消費者物価指数は前年同月比で2.3％上がっている",
+                    "source_fact_ids": [
+                      "e007:f11",
+                      "e008:f09"
+                    ],
+                    "evidence_ids": [
+                      "e007",
+                      "e008"
+                    ]
+                  },
+                  {
+                    "text": "2人以上の世帯では、ガソリン代や車の購入費などの自動車等関係費に月平均2万8308円を使っている",
+                    "source_fact_ids": [
+                      "e007:f13",
+                      "e008:f11"
+                    ],
+                    "evidence_ids": [
+                      "e007",
+                      "e008"
+                    ]
+                  },
+                  {
+                    "text": "日本銀行は2026年9月に政策金利を1.25％程度に引き上げ、10月の会合でも据え置いた",
+                    "source_fact_ids": [
+                      "e007:f15",
+                      "e008:f13"
+                    ],
+                    "evidence_ids": [
+                      "e007",
+                      "e008"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "japan_economy-02-1af5e4a2df54d278",
+      "response": {
+        "events": [
+          {
+            "event_id": "g007",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "中国からの輸入額が30兆円を突破、重要鉱物の輸入は規制で激減",
+                "summary_points": [
+                  {
+                    "text": "中国からの輸入総額が2026年1〜10月で25兆6178億円と前年同期比17%増加した。",
+                    "source_fact_ids": [
+                      "e001:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "2026年の輸入総額は初めて30兆円を超えそうだ。",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "中国の輸出規制により重要鉱物の輸入が激減しており、国内の生産体制に逆風が吹いている。",
+                    "source_fact_ids": [
+                      "e001:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "NIKKEI Prime NIKKEI Tech Foresight 半導体の今と27年展望 読者限定LIVE、予習・復習に10本 NIKKEI FT the World AI投資ブームと19世紀鉄道狂時代、2つの物語から何を学ぶか 日経BizGate 多様性時代の上司力 大嶋裕美氏 IHI財務役員、「本質を見抜く力」を養ってくれた上司 日経HCラボ CHRO調査（下） 海外事業・DEI推進… 高度外国人材の採用拡大、企業の5割に 日経ウーマノミクス アンケート結果特集 ミドル転職、専門家に聞く初めの一歩 ～ウーマノミクス調査から NIKKEI Smart Work PICK UP スマートワーク経営研究会最新論文「人的資本経営の底上げと裾野拡大に向けて」を公開 フォローする 有料会員の方のみご利用になれます。",
+                    "source_fact_ids": [
+                      "e001:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g009",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "iDeCo拠出額の上限引き上げ、会社員は月6万2000円に",
+                "summary_points": [
+                  {
+                    "text": "厚生労働省は12月1日から個人型確定拠出年金（iDeCo）の拠出限度額を引き上げる。",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "会社員の場合に企業年金と合わせた上限は月6万2000円となる。",
+                    "source_fact_ids": [
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "現在は公務員や企業年金に入る会社員は企業年金と合わせて月5万5000円以内かつイデコで月2万円が上限だ。",
+                    "source_fact_ids": [
+                      "e002:f05"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "2027年1月引き落とし分から反映する。",
+                    "source_fact_ids": [
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g008",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ビッグマックで計算すると「1ドル＝78円」なのに、なぜ160円？円高に戻らない納得のワケ | ニュースな本",
+                "summary_points": [
+                  {
+                    "text": "ビッグマックの価格を比較して理論上のドル円レートを計算できる。",
+                    "source_fact_ids": [
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "スマートフォンなど同機種の価格が日本で10万円、米国で1000ドルなら、等価な為替レートは1ドル＝100円となる。",
+                    "source_fact_ids": [
+                      "e003:f10"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "実際のドル円相場が160円なら、絶対的購買力平価を60円（60％）も上回っており、時間をかけて100円に向かってドル安円高に進むはずである。",
+                    "source_fact_ids": [
+                      "e003:f11"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "yoasobi_ikuta-01-b75f6448a407cc2e",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "YOASOBI、新曲「KILLA」MV公開。原作小説『センパイを殺したいので女装する』を実写＆アニメーションで表現",
+                "summary_points": [
+                  {
+                    "text": "YOASOBIの新曲「KILLA」のMVが2026年11月28日に公開された",
+                    "source_fact_ids": [
+                      "e001:f08",
+                      "e002:f06"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "原作小説は「『はじめての』文芸部」の第一期部員である魔猫よあによる『センパイを殺したいので女装する』",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "原作小説は2026年10月16日に書籍として発売された",
+                    "source_fact_ids": [
+                      "e001:f03",
+                      "e002:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "楽曲は2026年11月11日に配信リリースされた",
+                    "source_fact_ids": [
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "MVはアニメ作家・しまぐち ニケと映像作家・Biviによる映像制作ユニット「擬態するメタ」が手掛けた",
+                    "source_fact_ids": [
+                      "e001:f08",
+                      "e002:f06"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "原作小説のヒロインである「センパイ」を描いたアニメーションがMVの公開に先駆けて楽曲のジャケット写真にも起用されていた",
+                    "source_fact_ids": [
+                      "e001:f09",
+                      "e002:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-01-f5aaef13f64d5c28",
+      "response": {
+        "events": [
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ASEANと中国が電力網協力で合意、フィリピンで署名完了",
+                "summary_points": [
+                  {
+                    "text": "ASEANと中国は2026年11月15日にフィリピンのマニラで署名を完了し、電力網に関する強化覚書（MoU）が発効した。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f05",
+                      "e001:f06"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "ASEANは11の加盟国が参加する電力網協定を承認し、国境を越えた電力取引を促進する。",
+                    "source_fact_ids": [
+                      "e001:f04",
+                      "e001:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "ASEANと中国は翌日、電力網の支援と共同計画・技術評価を行うエネルギー協力パートナーシップを設立した。",
+                    "source_fact_ids": [
+                      "e001:f11",
+                      "e001:f12",
+                      "e001:f13"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "シンガポールは2027年のASEAN議長国として、政治的合意から実現可能なプロジェクトへの移行を担う。",
+                    "source_fact_ids": [
+                      "e001:f09",
+                      "e001:f10"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "オーストラリアのアルバネージ首相も電力網イニシアチブを支持し、エネルギー安全保障パッケージを発表した。",
+                    "source_fact_ids": [
+                      "e001:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ASEAN+3、デジタル決済規制の調整を目的としたワーキンググループを設立",
+                "summary_points": [
+                  {
+                    "text": "ASEAN+3の財務・中央銀行次官らが京都で会合し、デジタル決済規制の調整を目的としたワーキンググループを設立することで合意した",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f02",
+                      "e004:f01",
+                      "e004:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "ASEAN+3マクロ経済研究オフィス（AMRO）がこのプログラムを監督する",
+                    "source_fact_ids": [
+                      "e002:f03",
+                      "e004:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "ワーキンググループは各国の決済インフラ間の技術的接続性を検討し、規制の調整を進める",
+                    "source_fact_ids": [
+                      "e002:f06",
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "加盟国は2027年5月のASEAN+3財務相・中央銀行総裁会議でこの合意を報告する",
+                    "source_fact_ids": [
+                      "e004:f08"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "中国、LNG運搬船の年間引き渡し隻数で過去最多を更新",
+                "summary_points": [
+                  {
+                    "text": "滬東中華造船がペトロナス向けの大型LNG運搬船を7カ月早く引き渡した",
+                    "source_fact_ids": [
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "同社は2026年に引き渡した12隻目の大型LNG運搬船で、中国のLNG運搬船の年間引き渡し隻数の最多記録を更新した",
+                    "source_fact_ids": [
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "LNG運搬船の受注残は57隻に上り、LNGタンク総容量は世界1位で、建造スケジュールは2030年以降まで埋まっている",
+                    "source_fact_ids": [
+                      "e003:f04"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "north_america-01-29a3165152dde9f6",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米国第3四半期GDPが4.3%に上方修正、FRBの12月利上げ確率99%に上昇",
+                "summary_points": [
+                  {
+                    "text": "米国商務省は第3四半期のGDP年率換算成長率を3.4%から4.3%へ上方修正した",
+                    "source_fact_ids": [
+                      "e004:f01",
+                      "e004:f07"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "10月のPCE価格指数が前年同月比3.8%上昇、コアPCEが同3.3%上昇し、FRBの2%目標を著しく上回っている",
+                    "source_fact_ids": [
+                      "e004:f02",
+                      "e004:f11"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "力強い成長と粘着性の高いインフレが併存する中、市場の利上げ懸念が金融緩和への転換期待に取って代わり、12月の25ベーシスポイント（bp）利上げ確率は99%に上昇した",
+                    "source_fact_ids": [
+                      "e004:f03",
+                      "e004:f10",
+                      "e004:f11"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g005",
+            "decision": "insufficient_evidence",
+            "items": []
+          },
+          {
+            "event_id": "g002",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"Anthropic、Nasdaq-100指数に追加へ\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"QQQ投資家は、AmazonがAnthropicの14.7%、Alphabetが13.7%を所有しており、NvidiaとMicrosoftを含むグループが26億ドルの株式を私募で購入したため、Anthropicの保有割合が当初想定以上である可能性がある。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f10\", \"e001:f13\"]}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"アマゾン、メキシコでの投資と雇用、AWS拠点開設、FDI動向\", \"reasons\": [\"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"category_identity\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"2025年、アマゾンはメキシコに40億ペソ（約20.3億ドル）を投資し、同国のGDPに34億ペソ（約17.2億ドル）の貢献を果たした\", \"「Hecho en México」イニシアチブは200万件を超える商品を取り扱い、販売は33%増加\", \"2025年7月～9月、FDIは前年比49.5%減の41億1,600万ドル\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f02\"]}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g003",
+            "decision": "wrong_entity_or_category",
+            "items": []
+          },
+          {
+            "event_id": "g006",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "each point needs Japanese text and exact source fact IDs"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "brex-01-1bcace4ea9f37f5a",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "宇都宮ブレックス選手が鹿沼市のふるさと納税返礼品とコラボ",
+                "summary_points": [
+                  {
+                    "text": "宇都宮ブレックスの鵤誠司選手が鹿沼市のふるさと納税返礼品とコラボレーションし、市は2026年4月にふるさと納税を推進する専門部署を新たに設けた",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02",
+                      "e001:f03",
+                      "e001:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "2027年5月に開催予定の鹿沼さつきマラソン大会へのエントリー権や鹿沼南高校の生徒たちが造り上げた日本酒の返礼品が発表された",
+                    "source_fact_ids": [
+                      "e001:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "各返礼品は12月上旬からポータルサイトで公開を予定している",
+                    "source_fact_ids": [
+                      "e001:f06"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "鹿沼市によりますと、昨年度のふるさと納税額はおよそ2億9千万円で、1万2千件ほどから寄せられました。",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "operator_correction": {
+    "contract": "night-signal-operator-correction-v1",
+    "issue_date": "2026-11-29",
+    "base_review_blob": "71214bd4a2db27bb1bd85f119a0877836ddc3075",
+    "provenance": "interactive-editorial-audit",
+    "changes": [
+      {
+        "request_id": "spacex-01-783670363f7b66cb",
+        "event_id": "g003",
+        "previous_decision": "pending_validation",
+        "decision": "wrong_entity_or_category",
+        "reason": "Record e005 explicitly concerns Falcon Finance cryptocurrency and not SpaceX Falcon launch vehicles."
+      },
+      {
+        "request_id": "north_america-01-29a3165152dde9f6",
+        "event_id": "g003",
+        "previous_decision": "pending_validation",
+        "decision": "wrong_entity_or_category",
+        "reason": "Record e003 concerns South Africa sovereign rating; no North American economic event in actual lead."
+      },
+      {
+        "request_id": "f1-01-82dab702e0a74828",
+        "event_id": "g001",
+        "previous_decision": "pending_validation",
+        "decision": "background_or_navigation",
+        "reason": "The event body contains video wrapper, related video metadata and viewer statistics, not a separate F1 result. Qatar qualifying is already covered by a published distinct race result in this same issue."
+      }
+    ]
+  }
+}
