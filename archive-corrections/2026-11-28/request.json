@@ -419,7 +419,7 @@
             "title": "中国の産業用ロボット導入とASEAN向け農産物供給網の安定性、研究で正の関連",
             "summary_points": [
               {
-                "text": "中国30省と東南アジア10カ国の農産物サプライチェーンを対象に、AI活用と供給網の安定性の関係が研究された",
+                "text": "中国三十省と東南アジア十カ国の農産物貿易を対象とした実証分析で、AIの普及・産業自動化と供給網の安全性との正の関係が報告された",
                 "source_fact_ids": [
                   "e001:f01"
                 ],
@@ -505,6 +505,58 @@
             ],
             "information_complete": true,
             "topic_value_class": "decision_or_policy",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
+      },
+      {
+        "request_id": "openai-01-08450c49e1f679b9",
+        "event_id": "g004",
+        "previous_decision": "pending_validation",
+        "decision": "no_material_update",
+        "reason": "元e002:f12–f14のOpenAI著作権訴訟についての米下院議員書簡は11/19の発表（書簡原文 https://pingree.house.gov/uploadedfiles/final_doj_letter.pdf 、議員公式発表 https://pingree.house.gov/news/documentsingle.aspx?DocumentID=6895 ）。11/27の週次ダイジェストにはこの書簡の新しい対応や裁判結果はなく、必須f06–f08は別のオーストラリアAI委員会とEU違法IPTV取り締まり。OpenAIの新規イベントとしては反復掲載しない。"
+      },
+      {
+        "request_id": "honda-01-a07bbf3a3025b6c1",
+        "event_id": "g005",
+        "previous_decision": "pending_validation",
+        "decision": "publish",
+        "reason": "11/27にRacer Xがチーム発表全文を同日転載、元e003:f07–f09は発表本文。後日のチーム自身の同一公表 https://quadlockhonda.com/chase-sexton-joins-quad-lock-honda-as-kevin-windham-and-yarrive-konsky-announce-major-new-partnership/ とシリーズ公式ニュース https://www.supercrosslive.com/news/ にも確認。後日ページの公開日は11/27と扱わず、当時の原packetの発表済み記録を根拠にする。",
+        "replacement_items": [
+          {
+            "title": "Chase Sextonが2027年Quad Lock Hondaに加入、新型CRF450Rで復帰",
+            "summary_points": [
+              {
+                "text": "Chase Sexton（チェイス・セクストン）は2027年のSuperMotocross参戦に向け新契約を結んだ",
+                "source_fact_ids": [
+                  "e003:f01"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              },
+              {
+                "text": "AMA選手権4度制覇のSextonがHondaに復帰し、Kevin WindhamとYarrive Konskyがチームの新たな提携を発表した",
+                "source_fact_ids": [
+                  "e003:f08"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              },
+              {
+                "text": "Sextonは新型CRF450Rに乗り、Quad Lock Hondaに加入する",
+                "source_fact_ids": [
+                  "e003:f09"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "operational_status_change",
             "priority_class": "standard",
             "change_class": "new_event"
           }
