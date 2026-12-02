@@ -79,6 +79,12 @@ jobs:
         run: |
           PYTHONPATH=scripts python3 scripts/test_archive_backlog_audit.py
           python3 scripts/night_signal_archive_backlog_audit.py .
+      - name: Verify legacy history from original Git snapshots
+        run: python3 scripts/night_signal_legacy_history_audit.py
+      - name: Test interrupted historical installation and Pages request reuse
+        run: |
+          PYTHONPATH=scripts python3 scripts/test_archive_install_checkpoint.py
+          python3 scripts/test_archive_deployment_reuse.py
       - name: Test bounded checkpoint recovery without real dispatches
         run: python3 scripts/test_release_checkpoint_recovery.py
       - name: Observe currently deployed reader pages (advisory, no publication)
