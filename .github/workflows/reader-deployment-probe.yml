@@ -1,0 +1,25 @@
+name: Probe exact December 2 Pages deployment (read only)
+on:
+  pull_request:
+    paths: ['.github/workflows/reader-deployment-probe.yml']
+permissions:
+  contents: read
+  pages: read
+  actions: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          ref: ee84fb6b069f5c3b14b6749558975970f15e3f0c
+          persist-credentials: false
+      - name: Query existing deployment without POST and check public reader
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          echo "Exact submitted deployment (not a new submission):"
+          gh api "repos/$GITHUB_REPOSITORY/pages/deployments/ee84fb6b069f5c3b14b6749558975970f15e3f0c" --jq '{id,status,created_at,updated_at}' || echo "Pages status unavailable"
+          python3 scripts/publication_audit.py 2026-12-02 --public-content-only --static-correction
