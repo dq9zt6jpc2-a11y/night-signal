@@ -1,6 +1,6 @@
 {
   "issue_date": "2026-12-02",
-  "evaluated_at_jst": "2026-12-02T17:16:08+09:00",
+  "evaluated_at_jst": "2026-12-02T17:33:34+09:00",
   "passed": true,
   "checks": {
     "all_categories_collected": true,
@@ -82,21 +82,21 @@
     "observed_urls": 1436,
     "unavailable_urls": 36,
     "evidence_hosts": 495,
-    "published_updates": 42,
-    "confirmed_facts": 160,
-    "facts_with_sources": 160,
-    "summary_characters": 12320,
+    "published_updates": 44,
+    "confirmed_facts": 188,
+    "facts_with_sources": 188,
+    "summary_characters": 13454,
     "one_fact_updates": 10,
-    "facts_per_update_milli": 3809,
-    "summary_chars_per_update_milli": 293333,
-    "one_fact_update_ratio_milli": 238,
+    "facts_per_update_milli": 4272,
+    "summary_chars_per_update_milli": 305772,
+    "one_fact_update_ratio_milli": 227,
     "body_evidence_records": 1022,
     "trusted_body_evidence_records": 172,
     "specialist_body_evidence_records": 29,
     "multi_source_updates": 9,
-    "specialist_source_updates": 0,
+    "specialist_source_updates": 1,
     "analysis_updates": 0,
-    "body_backed_cited_urls": 55,
+    "body_backed_cited_urls": 57,
     "non_body_cited_urls": 0,
     "local_horizon_queries": 8,
     "local_horizon_relevant_results": 50,
@@ -625,12 +625,13 @@
         }
       ],
       "unavailable_web_seeds": 2,
-      "published_updates": 4,
+      "published_updates": 5,
       "published_citation_hosts": [
         "avi-go.com",
         "bikewale.com",
         "hb-nippon.com",
-        "news.dellows.jp"
+        "news.dellows.jp",
+        "news.infoseek.co.jp"
       ],
       "published_source_classes": [
         "discovered_media"
@@ -742,21 +743,21 @@
         }
       ],
       "unavailable_web_seeds": 0,
-      "published_updates": 2,
+      "published_updates": 3,
       "published_citation_hosts": [
         "f1-gate.com",
+        "racefans.net",
         "stonewars.com"
       ],
       "published_source_classes": [
-        "discovered_media"
+        "discovered_media",
+        "specialist_media"
       ],
       "causes": [
-        "material_topic_without_trusted_body",
-        "published_without_specialist_corroboration"
+        "material_topic_without_trusted_body"
       ],
       "actions": [
-        "topic_targeted_specialist_depth_recovery",
-        "retain_specialist_corroboration_priority"
+        "topic_targeted_specialist_depth_recovery"
       ]
     },
     "SpaceX": {
@@ -4366,7 +4367,7 @@
     "discovery_checks": 246,
     "material_candidates": 408,
     "resolved_candidates": 188,
-    "published_updates": -5,
+    "published_updates": -3,
     "unavailable_urls": 1,
     "review_requests": 25,
     "review_events": 17,
@@ -4378,19 +4379,19 @@
     "scoped_official_sources_observed": 3,
     "expanded_evidence_records": 14,
     "expanded_published_updates": 0,
-    "confirmed_facts": 12,
-    "summary_characters": 1461,
+    "confirmed_facts": 40,
+    "summary_characters": 2595,
     "one_fact_updates": 2,
-    "facts_per_update_milli": 661,
-    "summary_chars_per_update_milli": 62291,
-    "one_fact_update_ratio_milli": 68,
+    "facts_per_update_milli": 1124,
+    "summary_chars_per_update_milli": 74730,
+    "one_fact_update_ratio_milli": 57,
     "body_evidence_records": 275,
     "trusted_body_evidence_records": 34,
     "specialist_body_evidence_records": 5,
     "multi_source_updates": 5,
-    "specialist_source_updates": -1,
+    "specialist_source_updates": 0,
     "analysis_updates": 0,
-    "body_backed_cited_urls": 4,
+    "body_backed_cited_urls": 6,
     "non_body_cited_urls": 0,
     "editor_coverage_gap_count": 0,
     "unattempted_editor_coverage_gap_count": 0,
@@ -4411,10 +4412,6 @@
       {
         "category": "F1",
         "cause": "material_topic_without_trusted_body"
-      },
-      {
-        "category": "F1",
-        "cause": "published_without_specialist_corroboration"
       },
       {
         "category": "Honda",
@@ -4532,11 +4529,6 @@
         "days": 3
       },
       {
-        "category": "F1",
-        "cause": "published_without_specialist_corroboration",
-        "days": 3
-      },
-      {
         "category": "Honda",
         "cause": "material_topic_without_trusted_body",
         "days": 3
@@ -4642,7 +4634,13 @@
         "days": 3
       }
     ],
-    "recently_resolved_causes": [],
+    "recently_resolved_causes": [
+      {
+        "category": "F1",
+        "cause": "published_without_specialist_corroboration",
+        "prior_days": 2
+      }
+    ],
     "applied_or_recommended_actions": {
       "OpenAI": [
         "topic_targeted_specialist_depth_recovery",
@@ -4659,8 +4657,7 @@
         "retain_specialist_corroboration_priority"
       ],
       "F1": [
-        "topic_targeted_specialist_depth_recovery",
-        "retain_specialist_corroboration_priority"
+        "topic_targeted_specialist_depth_recovery"
       ],
       "SpaceX": [
         "topic_targeted_specialist_depth_recovery",

@@ -15,7 +15,7 @@
             "event_id": "g001",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"OpenAI、200億ドル調達ラウンドの目標縮小とIPO延期を発表\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "The read operation timed out"
           }
         ]
       }
@@ -156,7 +156,7 @@
             "event_id": "g005",
             "decision": "pending_validation",
             "items": [],
-            "reason": "invalid fact window selection"
+            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -211,7 +211,7 @@
             "event_id": "g007",
             "decision": "pending_validation",
             "items": [],
-            "reason": "invalid fact window selection"
+            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -309,7 +309,7 @@
             "event_id": "g008",
             "decision": "pending_validation",
             "items": [],
-            "reason": "each point needs Japanese text and exact source fact IDs"
+            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -435,13 +435,13 @@
             "event_id": "g011",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: incomplete segmented summary"
+            "reason": "inference time reserve exhausted"
           },
           {
             "event_id": "g014",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"OpenAI、20億ドルの調達ラウンドで投資家の懸念に直面し、評価額と収益目標の引き下げを余儀なくされる\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f10\"]}], \"unpublishable_items\": []}"
+            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -483,13 +483,13 @@
             "event_id": "g018",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g018\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g018\", \"title\": \"OpenAI、アンソロピック上場後の資金調達目標を200億ドルに引き下げ IPOも27年前半へ延期\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "inference time reserve exhausted"
           },
           {
             "event_id": "g019",
             "decision": "pending_validation",
             "items": [],
-            "reason": "each point needs Japanese text and exact source fact IDs"
+            "reason": "inference time reserve exhausted"
           },
           {
             "event_id": "g016",
@@ -511,13 +511,13 @@
       "response": {
         "events": [
           {
-            "event_id": "g021",
+            "event_id": "g020",
             "decision": "pending_validation",
             "items": [],
             "reason": "inference time reserve exhausted"
           },
           {
-            "event_id": "g020",
+            "event_id": "g021",
             "decision": "pending_validation",
             "items": [],
             "reason": "inference time reserve exhausted"
@@ -713,6 +713,254 @@
       "response": {
         "events": [
           {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ホンダ、インド生産初の電動SUV『ALPHA』を12月2日に世界初公開",
+                "summary_points": [
+                  {
+                    "text": "ホンダは2026年12月2日にインドでホンダALPHAの世界初公開を行う。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "ホンダALPHAは、ホンダ・デザイン・センター・ジャパンでデザインされた。",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "HCILによると、ホンダのインド生産初の電動SUVで、同社の電動化における重要な節目に意味られている。",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "公開された外装スケッチでは、流れるようなプロポーションと力強いスタンスを組み合わせたSUVシルエットが描かれている。",
+                    "source_fact_ids": [
+                      "e001:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "HCILは、モダンで先進的な電動SUVとして個性とロードプレゼンスを備えたデザインと説明している。",
+                    "source_fact_ids": [
+                      "e001:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "内装スケッチでは、広さと開放感を備えたキャビンが示されている。",
+                    "source_fact_ids": [
+                      "e001:f06"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "すっきりとしたモダンなレイアウトで、スマートテクノロジーと日常の利便性が重視されている。",
+                    "source_fact_ids": [
+                      "e001:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "HCILは、顧客の変化するニーズやライフスタイルに合わせて開発されたとしている。",
+                    "source_fact_ids": [
+                      "e001:f08"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "モデルの詳細は、12月2日の世界初公開時に発表される。",
+                    "source_fact_ids": [
+                      "e001:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "HCILは1995年12月に設立され、本社はウッタル・プラデーシュ州グレーターノイダにある。",
+                    "source_fact_ids": [
+                      "e001:f10"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "製造拠点はラジャスタン州アルワル県タプカラに置かれている。",
+                    "source_fact_ids": [
+                      "e001:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "現在の製品ラインナップには、インドで生産されるホンダ『アメイズ』『シティ』『エレベイト』がある。",
+                    "source_fact_ids": [
+                      "e001:f12"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "日本から完成車輸入（CBU）で販売されるグローバルSUVのホンダ『ZR-V e:HEV』もラインナップされている。",
+                    "source_fact_ids": [
+                      "e001:f13"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "人気ブランドを取り扱うファッション通販サイトです。",
+                    "source_fact_ids": [
+                      "e001:f14"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "3,980円（税込）以上のお買い物で送料無料！",
+                    "source_fact_ids": [
+                      "e001:f15"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "PR 外部リンク 「デザインがスッキリ」レクサス『NX』改良モデル発売がSNSで話題に！",
+                    "source_fact_ids": [
+                      "e001:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "「光と香りの車内演出」にも注目 GTI誕生50周年の限定車、VW『ゴルフGTI 1976』発表 6速MT専用で1976台のみ生産 光岡、レトロな新型オープンカー『LA1』発売 限定200台・649万円から Facebook Twitter この記事にリアクションしよう！",
+                    "source_fact_ids": [
+                      "e001:f17"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "リアクション ありがとうございました！",
+                    "source_fact_ids": [
+                      "e001:f18"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "ミッションに参加して、 この記事にリアクションしよう！",
+                    "source_fact_ids": [
+                      "e001:f19"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "エラー 情報を取得できませんでした。",
+                    "source_fact_ids": [
+                      "e001:f20"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "この記事に関連するニュース ホンダの新型電動SUV『ALPHA』、表情見えた…ティザー写真公開",
+                    "source_fact_ids": [
+                      "e001:f21",
+                      "e001:f23",
+                      "e001:f24",
+                      "e001:f28",
+                      "e001:f32",
+                      "e001:f34",
+                      "e001:f35"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "「110円でこれがかなうってすごい！ 」ダイソーの“110円キャップ”が話題",
+                    "source_fact_ids": [
+                      "e001:f35"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "「トイレから戻ったら…」初デートで女性が幻滅した“38歳男性の発言”。",
+                    "source_fact_ids": [
+                      "e001:f36"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "発熱しないインフルエンザの特徴を医師が解説",
+                    "source_fact_ids": [
+                      "e001:f37"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "コーヒーの香りさえ“悪臭”になる意外な苦情も 日刊SPA！",
+                    "source_fact_ids": [
+                      "e001:f38",
+                      "e001:f39"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g005",
             "decision": "publish",
             "items": [
@@ -855,28 +1103,22 @@
             ]
           },
           {
-            "event_id": "g003",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"ホンダ、インド生産初の電動SUV『ALPHA』を12月2日に世界初公開\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"[e001:f35] 」ダイソーの“110円キャップ”が話題\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f23\"]}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g002",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: incomplete segmented summary"
-          },
-          {
-            "event_id": "g009",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"ホンダ、二輪累計生産台数5億台を達成しインド向け大型投資を強化\", \"reasons\": [\"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "The read operation timed out"
           },
           {
             "event_id": "g006",
             "decision": "pending_validation",
             "items": [],
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g009",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -886,16 +1128,16 @@
       "response": {
         "events": [
           {
-            "event_id": "g001",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "segmented review: plan omits required source facts: e001:f86, e004:f07"
-          },
-          {
             "event_id": "g002",
             "decision": "pending_validation",
             "items": [],
             "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"アストンマーティン、2027年IMSAのドライバー陣容を発表\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g001",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "segmented review: incomplete segmented summary"
           }
         ]
       }
@@ -904,6 +1146,48 @@
       "request_id": "f1-02-e020f50621f9ffcb",
       "response": {
         "events": [
+          {
+            "event_id": "g006",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ロスバーク、F1世界王者から5日後に引退を表明",
+                "summary_points": [
+                  {
+                    "text": "ロスバークはF1世界王者から5日後に引退を表明した",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "ロスバークは前年7月にメルセデスでの2年契約延長にサインしていた",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "メルセデスのドライバーは、世界選手権を制してから5日後に引退を発表した。",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
           {
             "event_id": "g003",
             "decision": "publish",
@@ -968,22 +1252,16 @@
             ]
           },
           {
-            "event_id": "g006",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"ロスバーク、F1世界王者から5日後に引退を表明\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\"]}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g005",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"FIA国際控訴裁判所、アウディの控訴を棄却\", \"reasons\": [\"f1_subject_or_importance\", \"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "The read operation timed out"
           },
           {
             "event_id": "g004",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"アントネッリが31秒差で圧勝、メルセデスが1-2フィニッシュ\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f07\", \"e003:f29\"]}], \"unpublishable_items\": []}"
+            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -1067,7 +1345,7 @@
             "event_id": "g002",
             "decision": "pending_validation",
             "items": [],
-            "reason": "The read operation timed out"
+            "reason": "segmented review: output exceeded the completion limit"
           }
         ]
       }
@@ -1080,7 +1358,7 @@
             "event_id": "g003",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"テスラ株主が承認するための約20%のプレミアムを求める、スペースXとテスラの合併交渉が進行中\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "The read operation timed out"
           }
         ]
       }
@@ -1603,7 +1881,7 @@
             "event_id": "g008",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: plan omits required source facts: e003:f01"
+            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -1808,7 +2086,7 @@
             "event_id": "g011",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"テスラ株主はスペースXの株式と交換し、より広範な事業を含む企業の一部を取得するオール株式の合併交渉が進んでいる\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -1821,19 +2099,19 @@
             "event_id": "g015",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"エア・ニュージーランド、全機にStarlinkによる無料機内Wi-Fiを展開、2027年から開始\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "inference time reserve exhausted"
           },
           {
             "event_id": "g016",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"SpaceX、Falcon 9の27回目の飛行で分類任務USSF-380を打ち上げ、第1段を着陸成功\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f01\", \"e002:f06\", \"e002:f15\"]}], \"unpublishable_items\": []}"
+            "reason": "inference time reserve exhausted"
           },
           {
             "event_id": "g014",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"テスラ株、スペースXとの合併交渉報道で前場で約2%上昇\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -1892,6 +2170,11 @@
       "request_id": "japan_economy-01-fc7c437bc570dc49",
       "response": {
         "events": [
+          {
+            "event_id": "g001",
+            "decision": "duplicate_previous_event",
+            "items": []
+          },
           {
             "event_id": "g003",
             "decision": "publish",
@@ -1996,12 +2279,6 @@
                 "change_class": "new_event"
               }
             ]
-          },
-          {
-            "event_id": "g001",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"日銀、学生向け金融教育コンテスト「第22回日銀グランプリ」の最優秀賞を発表\", \"reasons\": [\"subject_collision_v2\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -2242,7 +2519,7 @@
             "event_id": "g005",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"円が4カ月ぶり安値圏で推移、日米政府による円買い協調介入は7月末以来\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "inference time reserve exhausted"
           },
           {
             "event_id": "g006",
@@ -2350,7 +2627,7 @@
             "event_id": "g003",
             "decision": "pending_validation",
             "items": [],
-            "reason": "invalid fact window selection"
+            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -2574,7 +2851,7 @@
             "event_id": "g006",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"日産とメルセデスベンツのメキシコ合弁工場、ベトナムのビンファストが買収\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -2741,19 +3018,19 @@
             "event_id": "g014",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"EUが米MATCH法による同盟国へのAIチップ規制強化に反発\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"EU、米国のAIチップ輸出規制強化案に反発しASMLへの影響を懸念\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g009",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"中国、対外投資規制を強化し欧州の産業戦略と競合\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f13\", \"e001:f14\", \"e001:f36\", \"e001:f37\", \"e001:f38\", \"e001:f40\", \"e001:f41\", \"e001:f42\", \"e001:f43\"]}], \"unpublishable_items\": []}"
+            "reason": "inference time reserve exhausted"
           },
           {
             "event_id": "g012",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"中国の自動車生産が3カ月連続で前年同月を下回る、トヨタ・ホンダ・日産が大幅減産\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"国内生産は同5・8％減の73万981台。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e005:f08\"]}], \"unpublishable_items\": []}"
+            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -2792,7 +3069,7 @@
             "event_id": "g015",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"中国のAIモデル開発におけるNVIDIA Blackwellチップの使用実証\", \"reasons\": [\"macro_subject_relevance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f45\"]}], \"unpublishable_items\": []}"
+            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -2898,7 +3175,7 @@
             "event_id": "g002",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"ナスダックのCFO、投資家会議で講演予定\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "The read operation timed out"
           },
           {
             "event_id": "g004",
