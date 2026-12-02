@@ -40,6 +40,15 @@
             "title": "ソフトバンク、AI安心機能搭載のシンプルスマホ8を12月4日発売予定",
             "summary_points": [
               {
+                "text": "ソフトバンク株式会社の発表日は2026年11月26日",
+                "source_fact_ids": [
+                  "e001:f10"
+                ],
+                "evidence_ids": [
+                  "e001"
+                ]
+              },
+              {
                 "text": "発売に先立ち予約の受け付けを開始した",
                 "source_fact_ids": [
                   "e001:f01"
@@ -391,6 +400,13 @@
             "change_class": "new_event"
           }
         ]
+      },
+      {
+        "request_id": "yoasobi_ikuta-01-32a6729fd84d95dd",
+        "event_id": "g001",
+        "previous_decision": "pending_validation",
+        "decision": "no_material_update",
+        "reason": "原e001:f01はすでに配信中の番組の紹介、f02–f14は過去映画・ドラマの内容、f15–f16は広告・11/13の別作品関連記事。Disney公式 https://www.disneyplus.com/ja-jp/explore/articles/lilas-dreams-and-memories によれば番組は11/7、カバー曲は11/6に公開済みで、11/26の新曲、出演、配信開始や本人公式発信ではない。"
       }
     ]
   }
