@@ -2021,18 +2021,6 @@
   },
   "pending_editorial_events": [
     {
-      "category": "OpenAI",
-      "request_id": "openai-02-6e5f6e495be7cee6",
-      "event_id": "g007",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"Photon、ChatGPT向けの処方支援プラグインを開始\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"米国のPhoton社が11月16日、ChatGPT向けの処方支援プラグインを開始した\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "F1",
-      "request_id": "f1-01-82dab702e0a74828",
-      "event_id": "g005",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"ルクレール、フェラーリとの契約にナンバー1条項はないと否定\", \"reasons\": [\"summary_repetition\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
       "category": "F1",
       "request_id": "f1-02-44c69654cd29dac6",
       "event_id": "g008",
@@ -2041,21 +2029,9 @@
     {
       "category": "北米経済",
       "request_id": "north_america-01-29a3165152dde9f6",
-      "event_id": "g002",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"Anthropic、Nasdaq-100指数に追加へ\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"QQQ投資家は、AmazonがAnthropicの14.7%、Alphabetが13.7%を所有しており、NvidiaとMicrosoftを含むグループが26億ドルの株式を私募で購入したため、Anthropicの保有割合が当初想定以上である可能性がある。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f10\", \"e001:f13\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "北米経済",
-      "request_id": "north_america-01-29a3165152dde9f6",
-      "event_id": "g004",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"アマゾン、メキシコでの投資と雇用、AWS拠点開設、FDI動向\", \"reasons\": [\"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"category_identity\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"2025年、アマゾンはメキシコに40億ペソ（約20.3億ドル）を投資し、同国のGDPに34億ペソ（約17.2億ドル）の貢献を果たした\", \"「Hecho en México」イニシアチブは200万件を超える商品を取り扱い、販売は33%増加\", \"2025年7月～9月、FDIは前年比49.5%減の41億1,600万ドル\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f02\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "北米経済",
-      "request_id": "north_america-01-29a3165152dde9f6",
       "event_id": "g006",
       "reason": "each point needs Japanese text and exact source fact IDs"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 1件、F1 2件、北米経済 3件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 F1 1件、北米経済 1件。"
 }

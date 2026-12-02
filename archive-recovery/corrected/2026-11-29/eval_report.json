@@ -1,6 +1,6 @@
 {
   "issue_date": "2026-11-29",
-  "evaluated_at_jst": "2026-12-02T09:02:30+09:00",
+  "evaluated_at_jst": "2026-12-02T09:20:21+09:00",
   "passed": true,
   "checks": {
     "all_categories_collected": true,

@@ -343,9 +343,8 @@
         "events": [
           {
             "event_id": "g007",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"Photon、ChatGPT向けの処方支援プラグインを開始\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"米国のPhoton社が11月16日、ChatGPT向けの処方支援プラグインを開始した\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "decision": "no_material_update",
+            "items": []
           }
         ]
       }
@@ -618,9 +617,8 @@
           },
           {
             "event_id": "g005",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"ルクレール、フェラーリとの契約にナンバー1条項はないと否定\", \"reasons\": [\"summary_repetition\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "decision": "duplicate_previous_event",
+            "items": []
           }
         ]
       }
@@ -1904,15 +1902,13 @@
           },
           {
             "event_id": "g002",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"Anthropic、Nasdaq-100指数に追加へ\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"QQQ投資家は、AmazonがAnthropicの14.7%、Alphabetが13.7%を所有しており、NvidiaとMicrosoftを含むグループが26億ドルの株式を私募で購入したため、Anthropicの保有割合が当初想定以上である可能性がある。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f10\", \"e001:f13\"]}], \"unpublishable_items\": []}"
+            "decision": "no_material_update",
+            "items": []
           },
           {
             "event_id": "g004",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"アマゾン、メキシコでの投資と雇用、AWS拠点開設、FDI動向\", \"reasons\": [\"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"category_identity\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"2025年、アマゾンはメキシコに40億ペソ（約20.3億ドル）を投資し、同国のGDPに34億ペソ（約17.2億ドル）の貢献を果たした\", \"「Hecho en México」イニシアチブは200万件を超える商品を取り扱い、販売は33%増加\", \"2025年7月～9月、FDIは前年比49.5%減の41億1,600万ドル\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f02\"]}], \"unpublishable_items\": []}"
+            "decision": "duplicate_previous_event",
+            "items": []
           },
           {
             "event_id": "g003",
@@ -2070,6 +2066,34 @@
             "change_class": "new_event"
           }
         ]
+      },
+      {
+        "request_id": "openai-02-6e5f6e495be7cee6",
+        "event_id": "g007",
+        "previous_decision": "pending_validation",
+        "decision": "no_material_update",
+        "reason": "Photon自身の発表 https://blog.photon.health/prescribe-in-chatgpt/ とOpenAIの11/16発表 https://openai.com/index/more-ways-to-move-care-forward-with-chatgpt-for-healthcare/ を確認。原e001:f02–f04の11/16に開始した処方プラグインの説明は11/29の新規サービス開始ではない。11/23のCEOインタビューも同じ機能の説明で独立した機能拡張ではない。"
+      },
+      {
+        "request_id": "f1-01-82dab702e0a74828",
+        "event_id": "g005",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "11/28号の既報「ルクレール、フェラーリとの契約にナンバー1条項はないと否定」と同じFIA会見。原e005:f11–f15はこの発言そのもの。公式会見議事録 https://www.fia.com/news/f1-2026-qatar-grand-prix-thursday-press-conference-transcript で照合。別個の契約発表・変更はない。"
+      },
+      {
+        "request_id": "north_america-01-29a3165152dde9f6",
+        "event_id": "g002",
+        "previous_decision": "pending_validation",
+        "decision": "no_material_update",
+        "reason": "原e001:f09–f11はAnthropicのNASDAQ-100採用可能性の予測で確定発表ではなく、f04,f16は投資サービス広告、f12も既存株主情報。Nasdaq公式の条件付きFast Entry・12月定期見直し https://www.nasdaq.com/newsroom/nasdaq100-index-methodology-update-why-now および https://indexes.nasdaq.com/docs/Methodology_NDX.pdf と照合。11/29時点の実採用・資金流入確定として掲載しない。新規採用の公式発表時に別途監視。"
+      },
+      {
+        "request_id": "north_america-01-29a3165152dde9f6",
+        "event_id": "g004",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "11/28訂正版の読者公開を確認し、同一の11/26 Amazon Mexico 10年投資発表とFDI補足を掲載済み。元e002とAmazon公式 https://www.aboutamazon.mx/noticias/noticias-de-la-compania/una-decada-invirtiendo-en-mexico-asi-se-refleja-nuestra-inversion-en-el-crecimiento-del-pais の同じ発表で、11/29独立の新規発表はない。"
       }
     ]
   }
