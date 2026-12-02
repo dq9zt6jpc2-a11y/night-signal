@@ -143,6 +143,15 @@ jobs:
           EXPECTED_SITE_TREE: ${{ inputs.expected_site_tree }}
         run: bash scripts/deploy_verified_pages.sh
 
+      - name: Retain exact Pages service receipt (not reader proof)
+        if: ${{ always() && steps.direct_deployment.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: pages-service-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pages-deployment-receipt.json
+          if-no-files-found: warn
+          retention-days: 90
+
       - name: Audit published issue content
         env:
           REDEPLOY_PUBLISHED: ${{ inputs.redeploy_published }}

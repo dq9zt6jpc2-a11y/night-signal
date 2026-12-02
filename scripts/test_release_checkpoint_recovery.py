@@ -16,7 +16,7 @@ TREE = "a" * 40
 class RecoveryTest(unittest.TestCase):
     def run_case(self, *, published=False, complete=False, issue=TODAY,
                  committed=False, now="1800", releases=(), pages=(), editors=(),
-                 free=True, api_failure=False, failure="", source_id="", today=TODAY, published_source="", verified_publication="", operator_corrected=False):
+                 free=True, api_failure=False, failure="", source_id="", today=TODAY, published_source="", verified_publication="", operator_corrected=False, pages_status="deployment_failed"):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
             binpath = path / "bin"
@@ -30,6 +30,11 @@ a = sys.argv[1:]
 if a[:2] == ["run","list"]:
     if os.environ["MOCK_API_FAILURE"] == "true": sys.exit(1)
     print(os.environ["MOCK_" + a[a.index("--workflow")+1]])
+elif a[:2] == ["run","view"]:
+    print(json.dumps({"status":"completed","conclusion":"failure","headSha":"a"*40,"jobs":[{"steps":[{"name":"Deploy manually with the GitHub Pages action","conclusion":"skipped"},{"name":"Deploy to GitHub Pages","conclusion":"failure"}]}]}))
+elif a[:1] == ["api"]:
+    if os.environ["MOCK_PAGES_STATUS"] == "transport": sys.exit(1)
+    print(os.environ["MOCK_PAGES_STATUS"])
 elif a[:2] == ["workflow","run"]:
     with open(os.environ["MOCK_DISPATCH"],"a") as f: f.write(json.dumps(a)+"\\n")
 else: sys.exit(2)
@@ -53,7 +58,7 @@ else: sys.exit(2)
             audit.write_text(json.dumps({"issue_date": issue, "published": published, "edition_complete": complete, "headline_repair_run_id": failure, "headline_repair_editor_id": source_id, "published_independent_run_id": published_source, "verified_publication_run_id":verified_publication,"operator_corrected":operator_corrected}))
             env = dict(os.environ, PATH=str(binpath)+os.pathsep+os.environ["PATH"],
                        MOCK_DATE=today, MOCK_YESTERDAY=TODAY if today == "2026-12-01" else "2026-11-29", MOCK_TIME=now, MOCK_TREE=TREE,
-                       MOCK_DISPATCH=str(log), MOCK_API_FAILURE=str(api_failure).lower(),
+                       MOCK_DISPATCH=str(log), MOCK_API_FAILURE=str(api_failure).lower(), MOCK_PAGES_STATUS=pages_status, GITHUB_REPOSITORY="test/repo",
                        FREE_AI_VERIFIED=str(free).lower(), AUTO_PUBLISH_ENABLED=str(free).lower(), CURRENT_VERIFIED_PUBLICATION_ID=verified_publication)
             env.update({"MOCK_cloud-review-publish.yml": json.dumps(releases),
                         "MOCK_pages.yml": json.dumps(pages),
@@ -91,6 +96,13 @@ else: sys.exit(2)
         title = f"Publish NIGHT SIGNAL {TODAY} watchdog-{TODAY}-{TREE}"
         self.assertEqual(self.run_case(committed=True, pages=[{"displayTitle": title, "status": "completed"}]), ([], True))
         self.assertEqual(self.run_case(committed=True, now="2210"), ([], True))
+
+    def test_completed_actions_failure_does_not_mean_pages_failure(self):
+        prior={"databaseId":123,"status":"completed","conclusion":"failure","headSha":TREE,"displayTitle":"prior release"}
+        for status in ("deployment_queued","deployment_in_progress","succeed","transport","unknown"):
+            self.assertEqual(self.run_case(committed=True,pages=[prior],pages_status=status),([],True))
+        calls,handled=self.run_case(committed=True,pages=[prior],pages_status="deployment_failed")
+        self.assertTrue(handled);self.assertEqual(len(calls),1)
 
     def test_validated_review_reused(self):
         calls, handled = self.run_case(editors=[self.probe()])

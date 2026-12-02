@@ -119,6 +119,8 @@ jobs:
         run: |
           PYTHONPATH=scripts python3 scripts/test_archive_install_checkpoint.py
           python3 scripts/test_archive_deployment_reuse.py
+      - name: Test exact Pages service receipts without live API calls
+        run: PYTHONPATH=scripts python3 scripts/test_pages_service_receipt.py
       - name: Test bounded checkpoint recovery without real dispatches
         run: python3 scripts/test_release_checkpoint_recovery.py
       - name: Observe currently deployed reader pages (advisory, no publication)
