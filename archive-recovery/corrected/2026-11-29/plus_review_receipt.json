@@ -5,8 +5,8 @@
   "requests": 12,
   "candidate_events": 47,
   "published_cards": 33,
-  "pending_events": 2,
-  "excluded_events": 12,
+  "pending_events": 1,
+  "excluded_events": 13,
   "model_requests_from_repository": 0,
   "additional_paid_api_requests": 0,
   "category_audit": [
@@ -98,8 +98,7 @@
       "decisions": {
         "publish": 9,
         "background_or_navigation": 1,
-        "duplicate_previous_event": 1,
-        "pending_validation": 1
+        "duplicate_previous_event": 2
       },
       "final_cards": 9,
       "source_checks": 12,
@@ -111,11 +110,11 @@
       "depth_recovery_targeted_queries": 4,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 4,
-      "pending_validation": 1,
-      "low_count_status": "pending_validation",
+      "pending_validation": 0,
+      "low_count_status": "not_low_count",
       "recall_risk": false,
       "unreported_official_result_urls": [],
-      "needs_follow_up": true
+      "needs_follow_up": false
     },
     {
       "category": "SpaceX",
@@ -283,7 +282,6 @@
     }
   ],
   "low_count_categories_needing_follow_up": [
-    "F1",
     "YOASOBI / 幾田りら",
     "北米経済",
     "宇都宮ブレックス"

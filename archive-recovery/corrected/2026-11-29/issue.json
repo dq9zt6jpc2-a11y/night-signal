@@ -2021,17 +2021,11 @@
   },
   "pending_editorial_events": [
     {
-      "category": "F1",
-      "request_id": "f1-02-44c69654cd29dac6",
-      "event_id": "g008",
-      "reason": "segmented review: incomplete segmented summary"
-    },
-    {
       "category": "北米経済",
       "request_id": "north_america-01-29a3165152dde9f6",
       "event_id": "g006",
       "reason": "each point needs Japanese text and exact source fact IDs"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 F1 1件、北米経済 1件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 北米経済 1件。"
 }
