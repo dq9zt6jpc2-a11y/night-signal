@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
     paths: ['operator-late-sources/**/request.json']
+  workflow_run:
+    workflows: ['Publish reviewed NIGHT SIGNAL']
+    types: [completed]
 permissions:
   actions: write
   contents: read
@@ -11,28 +14,75 @@ concurrency:
   cancel-in-progress: false
 jobs:
   request:
+    if: github.event_name == 'push' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
         with:
           ref: main
           fetch-depth: 0
-      - name: Confirm explicit current request and dispatch the existing serialized editor
+          persist-credentials: false
+      - name: Pin sealed intent and dispatch at most once for this exact request
         env:
           GH_TOKEN: ${{ github.token }}
           FREE_AI: ${{ vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED }}
           AUTO_PUBLISH: ${{ vars.NIGHT_SIGNAL_EDITOR_AUTO_PUBLISH }}
         run: |
           set -euo pipefail
-          [[ "$FREE_AI" == true && "$AUTO_PUBLISH" == true ]]
-          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
           issue="$(TZ=Asia/Tokyo date +%F)"
-          [[ "$(cat .night-signal-issue-date)" == "$issue" ]]
-          [[ "$(TZ=Asia/Tokyo date +%H%M)" < "1830" ]]
           path="operator-late-sources/$issue/request.json"
-          before="$(jq -er .before "$GITHUB_EVENT_PATH")"
-          git diff --name-only "$before" "$GITHUB_SHA" -- "$path" | grep -Fx "$path"
+          [[ "$(TZ=Asia/Tokyo date +%H%M)" < "1830" ]] || exit 0
+          [[ -f "$path" ]] || exit 0
+          [[ "$FREE_AI" == true && "$AUTO_PUBLISH" == true ]]
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+            before="$(jq -er .before "$GITHUB_EVENT_PATH")"
+            git diff --name-only "$before" "$GITHUB_SHA" -- "$path" | grep -Fx "$path"
+          fi
+          jq -e --arg issue "$issue" '.issue_date==$issue and .contract=="night-signal-late-evidence-v1" and (.documents|type=="array" and length>0)' "$path"
+          deferred="$(jq -r '.defer_until_first_reader_verification // false' "$path")"
+          if [[ "$deferred" == true ]]; then
+            manifest="$(gh api "repos/$GITHUB_REPOSITORY/contents/cloud-evidence/$issue/manifest.json?ref=night-signal-evidence-$issue" --jq .content | base64 -d)"
+            evidence_sha="$(jq -er --arg issue "$issue" 'select(.issue_date==$issue and .contract=="codex-plus-editor-v2") | .evidence_sha256' <<< "$manifest")"
+            packet_sha="$(jq -er .packet_sha256 <<< "$manifest")"
+            [[ "$evidence_sha" =~ ^[0-9a-f]{64}$ && "$packet_sha" =~ ^[0-9a-f]{64}$ ]]
+            jq -e --arg e "$evidence_sha" --arg p "$packet_sha" '.defer_until_first_reader_verification==true and .base_evidence_sha256==$e and .base_sha256=={"evidence.json":$e,"editor_packet.json":$p}' "$path"
+            if [[ "$(cat .night-signal-issue-date)" != "$issue" ]]; then
+              echo "Deferred request is bound to the immutable final handoff; first reader verification has not occurred."
+              exit 0
+            fi
+          fi
+          [[ "$(cat .night-signal-issue-date)" == "$issue" ]]
           expected="$(sha256sum "state/$issue/evidence.json" | cut -d' ' -f1)"
-          jq -e --arg issue "$issue" --arg digest "$expected" '.issue_date == $issue and .base_evidence_sha256 == $digest and .contract == "night-signal-late-evidence-v1" and (.documents | length > 0)' "$path"
-          gh workflow run independent-editor-trial.yml --ref main -f "issue_date=$issue" -f late_sources=true
+          jq -e --arg digest "$expected" '.base_evidence_sha256==$digest' "$path"
+          if [[ "$deferred" == true ]]; then
+            [[ "$(sha256sum "state/$issue/editor_packet.json" | cut -d' ' -f1)" == "$packet_sha" ]]
+          else
+            jq -e '(.defer_until_first_reader_verification // false)==false and (.base_sha256|keys)==["editor_packet.json","editor_review.json","evidence.json","issue.json"]' "$path"
+          fi
+          python3 scripts/publication_audit.py "$issue" --public-content-only
+          [[ "$(TZ=Asia/Tokyo date +%H%M)" < "1830" ]] || exit 0
+          sha="$(git rev-parse "HEAD:$path")"
+          title="Independent editor late sources $issue $sha"
+          # The push event and verified initial publication event may both wake
+          # this dispatcher. Serial concurrency and an exact request ID avoid
+          # spending twice, even if the first attempt ultimately failed.
+          runs="$(gh run list --workflow independent-editor-trial.yml --branch main --event workflow_dispatch --limit 100 --json databaseId,displayTitle)"
+          count="$(jq -r --arg title "$title" '[.[] | select(.displayTitle==$title)] | length' <<< "$runs")"
+          [[ "$count" == 0 ]] || exit 0
+          if ! gh workflow run independent-editor-trial.yml --ref main -f "issue_date=$issue" -f late_sources=true -f "late_request_sha=$sha"; then
+            echo "Dispatch response uncertain; checking for exact run."
+          fi
+          for attempt in $(seq 1 24); do
+            runs="$(gh run list --workflow independent-editor-trial.yml --branch main --event workflow_dispatch --limit 100 --json databaseId,displayTitle)"
+            matches="$(jq -r --arg title "$title" '.[] | select(.displayTitle==$title) | .databaseId' <<< "$runs")"
+            if [[ "$matches" =~ ^[0-9]+$ ]]; then
+              echo "Observed late source trial $matches for request $sha"
+              exit 0
+            fi
+            [[ -z "$matches" ]] || exit 1
+            sleep 5
+          done
+          echo "Late source dispatch not observed; no retry without a newly reviewed request." >&2
+          exit 1
