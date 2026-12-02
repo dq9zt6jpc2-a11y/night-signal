@@ -561,8 +561,162 @@
             "change_class": "new_event"
           }
         ]
+      },
+      {
+        "request_id": "softbank-01-c41f921c42c48155",
+        "event_id": "g001",
+        "previous_decision": "pending_validation",
+        "decision": "publish",
+        "reason": "Bloomberg direct market measurement https://bloomberg.com/news/articles/2026-11-26/softbank-credit-risk-tops-500-basis-points-as-ai-worries-mount confirms the 516bp observation; Reuters later observation https://www.reuters.com/business/media-telecom/investors-see-rising-risk-softbank-default-pressure-grows-ai-bets-2026-11-26/ corroborates that credit spreads reached a four-year high, not the same time point. The original frozen source also attributes the LTV warning to S&P; no assertion of actual downgrade or default.",
+        "replacement_items": [
+          {
+            "title": "ソフトバンクG、5年物CDSが516bpと4年ぶり高水準に",
+            "summary_points": [
+              {
+                "text": "ブルームバーグが26日に集計したデータによると、ソフトバンクGの5年物CDS保証料率は516bpに上昇し、2022年10月以来の高水準となった。",
+                "source_fact_ids": [
+                  "e002:f01",
+                  "e002:f05",
+                  "e002:f07"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              },
+              {
+                "text": "ソフトバンクGがOpenAIへ646億ドルを投じるなか、AIインフラ投資の収益性や債務返済能力への市場の懸念が強まっている。",
+                "source_fact_ids": [
+                  "e002:f02",
+                  "e002:f06",
+                  "e002:f10"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              },
+              {
+                "text": "第3四半期の金融費用は前年同期の2.6倍、約29億ドルとなり、S&PはLTVが30%を超えて35%の格下げ検討基準に近づいていると指摘した。",
+                "source_fact_ids": [
+                  "e002:f03",
+                  "e002:f12",
+                  "e002:f13"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              },
+              {
+                "text": "一方、当日の株価は9.2%高の¥2,945だった。9月に発行したドル建て債券の利率は9.75%だった。",
+                "source_fact_ids": [
+                  "e002:f09",
+                  "e002:f11"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              },
+              {
+                "text": "大和証券のストラテジストはAI事業の収益化に時間がかかれば、債務借り換えが難しくなり投資家がより高いスプレッドを要求する可能性を指摘した。",
+                "source_fact_ids": [
+                  "e002:f04",
+                  "e002:f14",
+                  "e002:f15"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "market_or_financial_impact",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
+      },
+      {
+        "request_id": "japan_economy-01-de245f9c15df35fd",
+        "event_id": "g002",
+        "previous_decision": "pending_validation",
+        "decision": "publish",
+        "reason": "Nikkei official index summary https://indexes.nikkei.co.jp/nkave/archives/summary?dt=10292026&idx=nk225 and market operator Iwai Cosmo https://www.iwaicosmo.co.jp/investment/market/20261127.html corroborate closing price and magnitude. The frozen text is an actual large daily move, not a routine small-price report. Treat buyout and fund flow as market expectations only. DyDo's own performance page https://holdings.dydo.co.jp/individual/performance/ and its filed release https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261126/20261126586465.pdf identify the otherwise ambiguous f12 company and confirm the original company and result. The filed figure is 5,677 million yen (56.77 oku yen); preserve the frozen 56 oku-rounded amount and do not repeat the conflicting stock-change quotation.",
+        "replacement_items": [
+          {
+            "title": "日経平均、11月27日終値は5万8711円、1211円高",
+            "summary_points": [
+              {
+                "text": "27日の日経平均株価は前日比1211円高の5万8711円で引け、2.1%上昇した。東証プライムでは7割以上の銘柄が上昇した。",
+                "source_fact_ids": [
+                  "e003:f01",
+                  "e003:f02",
+                  "e003:f05"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              },
+              {
+                "text": "寄り付きは170円高の5万7669円、前場は672円高の5万8172円で終え、後場に上げ幅が一段と拡大した。",
+                "source_fact_ids": [
+                  "e003:f06",
+                  "e003:f07",
+                  "e003:f08"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              },
+              {
+                "text": "TOPIXは64ポイント高の3815、東証グロース250指数は27ポイント高の680となった。",
+                "source_fact_ids": [
+                  "e003:f13"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              },
+              {
+                "text": "キオクシアHDはTOPIXの浮動株比率見直しに伴う買い期待で8.9%高、日本たばこ産業はアルトリアによる英インペリアル・ブランズ買収観測を材料に4.5%高だった。",
+                "source_fact_ids": [
+                  "e003:f03",
+                  "e003:f10",
+                  "e003:f13"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              },
+              {
+                "text": "市場では12月の米エヌビディアのジェンスン・フアンCEOの議会証言による半導体輸出規制への影響や、11月30日の日銀植田総裁の講演が注目されていた。",
+                "source_fact_ids": [
+                  "e003:f04",
+                  "e003:f14",
+                  "e003:f15",
+                  "e003:f16"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              },
+              {
+                "text": "ダイドーグループHDの2027年1月期第3四半期決算では純利益が前年同期比12.1倍の56億円となったが、売上高の減少と通期業績予想の据え置きも報じられた。",
+                "source_fact_ids": [
+                  "e003:f12",
+                  "e003:f13"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "market_or_financial_impact",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
       }
     ]
   },
-  "expected_previous_issue_sha256": "a35dd398edd72bf903c5ece61462e250d6a47832257fe02dc122cc41c4634ff9"
+  "expected_previous_issue_sha256": "8bd62b5fb03f2c5bd6886c23600012b9fff7120789dd06b1747d06c05a2ae5b5"
 }
