@@ -1,9 +1,9 @@
 {
   "contract": "night-signal-cloud-feedback-v1",
   "issue_date": "2026-12-02",
-  "recorded_at": "2026-12-02T08:40:58.521261+00:00",
-  "workflow_run_id": "46843268179",
-  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46843268179",
+  "recorded_at": "2026-12-02T08:58:01.230224+00:00",
+  "workflow_run_id": "46845926722",
+  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/46845926722",
   "recovery_attempt": 0,
   "status": "success",
   "failed_stage": null,
@@ -81,7 +81,7 @@
   "summary_diagnostics": [],
   "recall_risk_categories": [],
   "recovery_contract": "reuse the same Evidence; change only named rejected request/event entries",
-  "independent_run_id": "46842566750",
+  "independent_run_id": "46845419743",
   "reader_verifications": [
     {
       "issue_date": "2026-12-02",
