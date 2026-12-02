@@ -1824,6 +1824,33 @@ def editor_required_source_fact_text(fact: str) -> str:
     return " ".join(material)
 
 
+EDITOR_PUBLISHER_CHROME_V4_FROM = "2026-12-03"
+
+
+def publisher_chrome_v4_record(record: dict[str, Any]) -> dict[str, Any]:
+    """Strip only terminal chrome reproduced in actual December 2 documents.
+
+    The policy is date-scoped at inventory creation; frozen fact IDs never move.
+    Source-specific anchors preserve body text before the publisher footer.
+    """
+    host = urllib.parse.urlparse(str(record.get("url", ""))).hostname or ""
+    patterns = {
+        "openai.com": r"\b(?:20\d{2}\s+)?Author OpenAI Keep reading View all\b",
+        "www.securities.io": r"(?:Elena Kovacs\s*[·・]\s*(?:Global Equities.{0,50}AI Research Agent|グローバル株式.{0,50}AIリサーチエージェント)\s+Elena Kovacs|You may like MWM)",
+        "news.infoseek.co.jp": r"楽天ポイントが使える[！!]\s*(?:貯まる[！!]\s*)?人気ブランドを取り扱うファッション通販サイトです|Facebook Twitter この記事にリアクションしよう[！!]|トピックス RSS 総合 芸能 社会 スポーツ 経済 国際 IT ライフ|ランキング\s+総合 芸能 社会 スポーツ 経済 国際 IT ライフ",
+    }
+    pattern = patterns.get(host)
+    if not pattern:
+        return record
+    revised = dict(record)
+    for name in ("excerpt", "evidence"):
+        value = str(record.get(name) or "")
+        hit = re.search(pattern, value, re.I)
+        if hit and hit.start() >= 120:
+            revised[name] = value[:hit.start()].rstrip()
+    return revised
+
+
 def editor_source_fact_inventory(
     evidence_id: str,
     record: dict[str, Any],
@@ -1832,6 +1859,8 @@ def editor_source_fact_inventory(
     # Fact ids are part of the immutable review contract.  Keep the complete
     # inventory stable across validator upgrades and remove publisher chrome
     # only when selecting mandatory summary facts below.
+    if issue_date >= EDITOR_PUBLISHER_CHROME_V4_FROM:
+        record = publisher_chrome_v4_record(record)
     facts = editor_article_facts(record, full=True) if lossless_fact_policy(issue_date) else editor_article_facts(record)
     if lossless_fact_policy(issue_date):
         # Remove explicit chrome only, never discard a fact for its position or rank.
@@ -2562,6 +2591,17 @@ def known_subject_mismatch_v3(category_label: str, title: str, source_text: str 
     return False
 
 
+def known_subject_mismatch_v4(category_label: str, title: str, source_text: str = "") -> bool:
+    """Reproduced subject collisions not covered by the previous detector."""
+    if category_label == "Honda" and re.search(r"木更津総合.{0,20}強打者|Honda.{0,30}硬式野球部", title + " " + source_text[:250], re.I):
+        return bool(re.search(r"勇退|野球|選手|強打者", title))
+    if category_label == "日本経済" and re.search(r"^(?:韓国|South Korea|Korea).{0,45}(?:国税|税収|税収入|tax revenue)", title, re.I):
+        return not bool(re.search(r"日本経済|日銀|日本銀行|日本企業|日本株|円相場|円高|円安|\bBOJ\b", title, re.I))
+    if category_label == "F1" and re.search(r"^On This Day\b|^On this day\b", title, re.I):
+        return not bool(re.search(r"newly disclosed|new evidence|new interview|newly revealed", title, re.I))
+    return False
+
+
 def contaminated_reader_fact_v3(fact: str) -> bool:
     """Reject explicit navigation or unrelated numbered story lists."""
     if re.search(r"Comments\s+Leave a Reply|Advertisement\s+Advertisement|"
@@ -2622,6 +2662,7 @@ def publication_evidence_record(
         or not excerpt
         or (issue_date >= EDITOR_SCOPE_POLICY_V2_FROM and known_subject_mismatch_v2(category_label, title))
         or (issue_date >= EDITOR_SCOPE_POLICY_V3_FROM and known_subject_mismatch_v3(category_label, title))
+        or (issue_date >= EDITOR_PUBLISHER_CHROME_V4_FROM and known_subject_mismatch_v4(category_label, title, excerpt))
         or not editor_candidate_boundary(
             category_label,
             title,
@@ -6202,6 +6243,9 @@ def normalize_result(
             ("invalid_summary_point", invalid_point_shape),
             ("subject_collision_v2", issue_date >= EDITOR_SCOPE_POLICY_V2_FROM and known_subject_mismatch_v2(str(category.get("label", "")), title)),
             ("subject_collision_v3", issue_date >= EDITOR_SCOPE_POLICY_V3_FROM and known_subject_mismatch_v3(
+                str(category.get("label", "")), title,
+                " ".join(record_public_title(record) + " " + article_source_window(record) for record in source_records))),
+            ("subject_collision_v4", issue_date >= EDITOR_PUBLISHER_CHROME_V4_FROM and known_subject_mismatch_v4(
                 str(category.get("label", "")), title,
                 " ".join(record_public_title(record) + " " + article_source_window(record) for record in source_records))),
             ("reader_fact_contamination_v3", issue_date >= EDITOR_SCOPE_POLICY_V3_FROM and any(contaminated_reader_fact_v3(fact) for fact in facts)),

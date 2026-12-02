@@ -57,6 +57,10 @@ jobs:
           python3 -c 'import json,os; p=os.environ["RUNNER_TEMP"]+"/frozen-dec02/state/2026-12-02/issue.json"; d=json.load(open(p)); assert len(d["cards"])==44 and len(d["pending_editorial_events"])==56'
           git worktree remove --force "$RUNNER_TEMP/frozen-dec02"
           git diff --exit-code -- .night-signal-issue-date state site
+      - name: Test exact Dec 2 article-footer regression without changing the sealed packet
+        run: |
+          PYTHONPATH=scripts python3 scripts/test_dec02_chrome_regression.py
+          PYTHONPATH=scripts python3 scripts/test_archive_source_capture.py
       - name: Test SB Energy discovery and subject collisions
         run: PYTHONPATH=scripts python3 scripts/test_sb_energy_regression.py
       - name: Test append-only official source revisions and reject unsafe carry-forward
