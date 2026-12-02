@@ -639,7 +639,7 @@
         "event_id": "g002",
         "previous_decision": "pending_validation",
         "decision": "publish",
-        "reason": "Nikkei official index summary https://indexes.nikkei.co.jp/nkave/archives/summary?dt=10292026&idx=nk225 and market operator Iwai Cosmo https://www.iwaicosmo.co.jp/investment/market/20261127.html corroborate closing price and magnitude. The frozen text is an actual large daily move, not a routine small-price report. Treat buyout and fund flow as market expectations only.",
+        "reason": "Nikkei official index summary https://indexes.nikkei.co.jp/nkave/archives/summary?dt=10292026&idx=nk225 and market operator Iwai Cosmo https://www.iwaicosmo.co.jp/investment/market/20261127.html corroborate closing price and magnitude. The frozen text is an actual large daily move, not a routine small-price report. Treat buyout and fund flow as market expectations only. DyDo's own performance page https://holdings.dydo.co.jp/individual/performance/ and its filed release https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261126/20261126586465.pdf identify the otherwise ambiguous f12 company and confirm the original company and result. The filed figure is 5,677 million yen (56.77 oku yen); preserve the frozen 56 oku-rounded amount and do not repeat the conflicting stock-change quotation.",
         "replacement_items": [
           {
             "title": "日経平均、11月27日終値は5万8711円、1211円高",
@@ -693,6 +693,16 @@
                   "e003:f14",
                   "e003:f15",
                   "e003:f16"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              },
+              {
+                "text": "ダイドーグループHDの2027年1月期第3四半期決算では純利益が前年同期比12.1倍の56億円となったが、売上高の減少と通期業績予想の据え置きも報じられた。",
+                "source_fact_ids": [
+                  "e003:f12",
+                  "e003:f13"
                 ],
                 "evidence_ids": [
                   "e003"
