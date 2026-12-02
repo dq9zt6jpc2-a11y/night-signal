@@ -451,7 +451,8 @@ def batch_drafts(tasks, infer, instructions):
     return drafts
 
 
-def review_all_candidates(tasks, review_one, trial, *, allow_pending=False, prefetch=None):
+def review_all_candidates(tasks, review_one, trial, *, allow_pending=False, prefetch=None,
+                          precheck=None, prefetch_eligible=None):
     """Keep processing other candidates when a bounded candidate attempt fails."""
     results = {}
     failures = []
@@ -477,8 +478,35 @@ def review_all_candidates(tasks, review_one, trial, *, allow_pending=False, pref
                 pass
         return [(i, *attempt(tasks[i], drafts.get(pos))) for pos,i in enumerate(indexes)]
 
+    # Resolve exact validated checkpoints and source-only deferrals before any
+    # model call. Never put a reused event into a speculative batch.
+    order = []
+    for i in category_rounds(tasks):
+        if precheck is not None:
+            try:
+                entry = precheck(tasks[i])
+            except (RecoverableReviewError, ResourceDeferred, TimeoutError, json.JSONDecodeError) as exc:
+                failures.append({"request_id": tasks[i][0], "event_id": tasks[i][1]["id"], "reason": str(exc)})
+                continue
+            if entry is not None:
+                results[i] = entry
+                continue
+        order.append(i)
+    if failures:
+        editor.write_json_atomic(trial / "failed_candidates.json", failures)
+    # Batch only candidates that still need a fresh draft. A repair or
+    # segmented continuation must not spend another speculative draft call.
+    groups = plan_batches(tasks, order, prefetch is not None)
+    if prefetch_eligible is not None:
+        split_groups = []
+        for group in groups:
+            eligible = [i for i in group if prefetch_eligible(tasks[i])]
+            if eligible:
+                split_groups.append(eligible)
+            split_groups.extend([i] for i in group if i not in eligible)
+        groups = split_groups
     with ThreadPoolExecutor(max_workers=3) as pool:
-        futures = [pool.submit(attempt_batch, group) for group in plan_batches(tasks,category_rounds(tasks),prefetch is not None)]
+        futures = [pool.submit(attempt_batch, group) for group in groups]
         for future in as_completed(futures):
             for i,result,failure in future.result():
                 if failure is not None:
@@ -703,7 +731,11 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
             raise ValueError("revision source packet or accepted review changed")
         revision_events = revision.exact_reusable_events(old_packet, old_review, packet)
 
-    def review_one(task, prefetched=None):
+    # Precheck is single-threaded and writes each result before scheduling.
+    # Values for unresolved candidates preserve any narrow repair draft.
+    prechecked = {}
+
+    def review_one(task, prefetched=None, *, reuse_only=False):
         request_id, source_event, message = task
         event_id = source_event["id"]
         name = hashlib.sha256(f"{request_id}/{event_id}".encode()).hexdigest()
@@ -731,63 +763,70 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
             except editor.ReviewResponseValidationError as exc:
                 raise RecoverableReviewError(json.dumps(exc.details, ensure_ascii=False)[:2400]) from exc
 
-        # A new Evidence digest cannot authorize reusing an arbitrary old response.
-        # Carry only exact unchanged events, and run the same current validator.
-        existing = revision_events.get((request_id, event_id))
-        if existing is not None:
-            response = {"events": [existing]}
-            try:
+        key = (request_id, event_id)
+        if not reuse_only and key in prechecked:
+            cached_title_draft = prechecked.pop(key)
+        else:
+            # A new Evidence digest cannot authorize reusing an arbitrary old response.
+            # Carry only exact unchanged events, and run the same current validator.
+            existing = revision_events.get((request_id, event_id))
+            if existing is not None:
+                response = {"events": [existing]}
+                try:
+                    validate(response)
+                    if repeats_previous_issue(existing, source_event.get("previous_updates", [])):
+                        raise RecoverableReviewError("reused event repeats previous issue")
+                except RecoverableReviewError:
+                    pass
+                else:
+                    entry = {"request_id": request_id, "response": response, "checkpoint_id": checkpoint_id}
+                    editor.write_json_atomic(destination, entry)
+                    print(f"Reused unchanged revision event {request_id}/{event_id}", flush=True)
+                    return entry
+
+            evidence_rows = source_event.get("evidence", [])
+            if evidence_rows and all(row.get("evidence_depth") == "headline" or not str(row.get("body","")).strip() for row in evidence_rows):
+                if editor.core.lossless_fact_policy(issue_date) or any(row.get("evidence_depth") == "body" for row in evidence_rows):
+                    raise ResourceDeferred("source_recovery_required: no usable body in sealed Evidence; do not repeat inference")
+                # Headline-only evidence has no citable fact IDs; preserve the
+                # existing insufficient-evidence decision rather than inventing facts.
+                response = {"events": [{"event_id": event_id, "decision": "insufficient_evidence", "items": []}]}
                 validate(response)
-                if repeats_previous_issue(existing, source_event.get("previous_updates", [])):
-                    raise RecoverableReviewError("reused event repeats previous issue")
-            except RecoverableReviewError:
-                pass
-            else:
                 entry = {"request_id": request_id, "response": response, "checkpoint_id": checkpoint_id}
                 editor.write_json_atomic(destination, entry)
-                print(f"Reused unchanged revision event {request_id}/{event_id}", flush=True)
+                release_slot()
+                print(f"Verified headline-only evidence for {request_id}/{event_id}", flush=True)
                 return entry
 
-        evidence_rows = source_event.get("evidence", [])
-        if evidence_rows and all(row.get("evidence_depth") == "headline" or not str(row.get("body","")).strip() for row in evidence_rows):
-            if editor.core.lossless_fact_policy(issue_date) or any(row.get("evidence_depth") == "body" for row in evidence_rows):
-                raise ResourceDeferred("source_recovery_required: no usable body in sealed Evidence; do not repeat inference")
-            # Headline-only evidence has no citable fact IDs; preserve the
-            # existing insufficient-evidence decision rather than inventing facts.
-            response = {"events": [{"event_id": event_id, "decision": "insufficient_evidence", "items": []}]}
-            validate(response)
-            entry = {"request_id": request_id, "response": response, "checkpoint_id": checkpoint_id}
-            editor.write_json_atomic(destination, entry)
-            release_slot()
-            print(f"Verified headline-only evidence for {request_id}/{event_id}", flush=True)
-            return entry
-
-        cached_title_draft = None
-        if resume is not None:
-            try:
-                cached = json.loads((resume / "responses" / f"{name}.json").read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                cached = {}
-            committed = published_events.get((request_id, event_id))
-            if committed is not None:
-                cached = {"request_id": request_id, "checkpoint_id": checkpoint_id,
-                          "response": {"events": [committed]}}
-            if checkpoint_matches(cached, checkpoint_id, request_id, event_id):
+            cached_title_draft = None
+            if resume is not None:
                 try:
-                    validate(cached["response"])
-                    if repeats_previous_issue(cached["response"]["events"][0], source_event.get("previous_updates", [])):
-                        raise RecoverableReviewError("cached content repeats a previous issue")
-                except RecoverableReviewError as exc:
-                    details = getattr(exc.__cause__, "details", {})
-                    rejected = details.get("rejected_items", [])
-                    if (len(rejected) == 1 and title_only_rejection(rejected[0])
-                            and len(cached["response"]["events"][0].get("items", [])) == 1):
-                        cached_title_draft = cached["response"]
-                else:
-                    editor.write_json_atomic(destination, cached)
-                    release_slot()
-                    print(f"Reused {request_id}/{event_id} from a validated checkpoint", flush=True)
-                    return cached
+                    cached = json.loads((resume / "responses" / f"{name}.json").read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    cached = {}
+                committed = published_events.get((request_id, event_id))
+                if committed is not None:
+                    cached = {"request_id": request_id, "checkpoint_id": checkpoint_id,
+                              "response": {"events": [committed]}}
+                if checkpoint_matches(cached, checkpoint_id, request_id, event_id):
+                    try:
+                        validate(cached["response"])
+                        if repeats_previous_issue(cached["response"]["events"][0], source_event.get("previous_updates", [])):
+                            raise RecoverableReviewError("cached content repeats a previous issue")
+                    except RecoverableReviewError as exc:
+                        details = getattr(exc.__cause__, "details", {})
+                        rejected = details.get("rejected_items", [])
+                        if (len(rejected) == 1 and title_only_rejection(rejected[0])
+                                and len(cached["response"]["events"][0].get("items", [])) == 1):
+                            cached_title_draft = cached["response"]
+                    else:
+                        editor.write_json_atomic(destination, cached)
+                        release_slot()
+                        print(f"Reused {request_id}/{event_id} from a validated checkpoint", flush=True)
+                        return cached
+        if reuse_only:
+            prechecked[key] = cached_title_draft
+            return None
         started = monotonic()
         print(f"Starting {request_id}/{event_id}", flush=True)
         # Only exceptionally large events need an extra selection pass.
@@ -950,8 +989,27 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
         }
 
     by_request = {req["request_id"]: [] for req in requests}
-    prefetch = (lambda group: batch_drafts(group, infer, instructions)) if resume is None and revision_base is None else None
-    for entry in review_all_candidates(tasks, review_one, trial, allow_pending=True, prefetch=prefetch):
+    prefetch = lambda group: batch_drafts(group, infer, instructions)
+    recovering = resume is not None or revision_base is not None
+
+    def eligible(task):
+        key = (task[0], task[1]["id"])
+        # A known transport/time/resource deferral is a fresh-draft candidate;
+        # validation, truncation and saved repair work use the individual route.
+        prior = prior_errors.get(key, "")
+        if prior and prior not in {"inference time reserve exhausted", "The read operation timed out"}:
+            return False
+        if key in split_on_resume or prechecked.get(key) is not None:
+            return False
+        if resume is not None:
+            name = hashlib.sha256(f"{key[0]}/{key[1]}".encode()).hexdigest()
+            if (resume / "repair_drafts" / f"{name}.json").exists():
+                return False
+        return True
+
+    for entry in review_all_candidates(tasks, review_one, trial, allow_pending=True, prefetch=prefetch,
+                                       precheck=(lambda task: review_one(task, reuse_only=True)) if recovering else None,
+                                       prefetch_eligible=eligible if recovering else None):
         by_request[entry["request_id"]].extend(entry["response"]["events"])
     responses = [
         {"request_id": request_id, "response": {"events": events}}
