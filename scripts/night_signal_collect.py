@@ -121,6 +121,20 @@ def self_test() -> None:
         assert core.RegisteredSourceSnapshots().request(source_url)[0] == body
         assert opened.call_count == 3
 
+    # Exercise the actual three independent consumers of a registered URL.
+    snapshots = core.RegisteredSourceSnapshots()
+    registered = {"url": source_url, "label": "Test Official", "category": "Test",
+                  "article_path_prefix": "/news/", "source_class": "official"}
+    with patch.object(core.urllib.request, "urlopen",
+                      side_effect=lambda req, **kw: response(req.full_url, body, len(body))) as opened, \
+         patch.object(core, "page_text", return_value=("Official index", body.decode())), \
+         patch.object(core, "dated_index_links", return_value=iter(())), \
+         patch.object(core, "parse_completed_score_cards", return_value=[]):
+        assert core.fetch_source(registered, snapshots=snapshots)["observed"]
+        assert core.fetch_index_articles(registered, date, snapshots=snapshots) == []
+        assert core.fetch_completed_results(registered, date, snapshots=snapshots) == []
+        assert opened.call_count == 1
+
     snapshots = core.RegisteredSourceSnapshots()
     partial = b"incomplete"
     with patch.object(core.urllib.request, "urlopen", side_effect=[
