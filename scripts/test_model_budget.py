@@ -67,7 +67,9 @@ class ResourceTest(unittest.TestCase):
         batches=e.plan_batches(tasks,list(range(len(tasks))),True)
         self.assertEqual(sorted(i for b in batches for i in b),list(range(10)))
         self.assertTrue(any(len(b)>1 for b in batches))
-        self.assertIn([9],batches)
+        # History belongs to the local event, even in a batch.
+        self.assertTrue(any(9 in b for b in batches))
+        self.assertTrue(tasks[9][1]["previous_updates"])
         def infer(prompt,payload):
             data=json.loads(payload)
             self.assertEqual(len(data["candidates"]),2)
@@ -111,6 +113,33 @@ class ResourceTest(unittest.TestCase):
         raw=("OpenAI official deployment report. "+"Deployment scope and evidence. "*700+" Final material condition applies on 2027-03-01.").encode()
         self.assertNotIn("Final material condition",c.page_text(raw,"text/plain")[1])
         self.assertIn("Final material condition",c.page_text(raw,"text/plain",full=True)[1])
+    def test_malformed_selector_preserves_uncertain_facts(self):
+        row={"id":"e001","body":"[e001:f01] One. [e001:f02] Two.", "required_fact_ids":["e001:f01"]}
+        evt={"id":"g001","evidence":[row],"previous_updates":[]}
+        msg=json.dumps({"policy":{},"payload":{"events":[evt]}})
+        with tempfile.TemporaryDirectory() as tmp:
+            cache=Path(tmp)
+            for invalid in ({"ids":["e999:f99"]},{"ids":"invalid"},{}):
+                actual=json.loads(e.select_large_event(lambda *_:invalid,msg,evt,cache=cache))
+                self.assertEqual(actual["payload"]["events"][0]["evidence"][0]["body"],row["body"])
+                self.assertEqual(list(cache.iterdir()),[])
+
+    def test_dec2_verified_policy_compaction(self):
+        import subprocess
+        packet=json.loads(subprocess.check_output(["git","show","59f60c59dded18559666d566c8a274ca53b5d353:state/2026-12-02/editor_packet.json"],cwd=e.ROOT))
+        policy=packet["policy"]
+        compact=e.inference_policy(policy)
+        self.assertEqual(compact["allowed_topic_value_classes"],policy["allowed_topic_value_classes"])
+        self.assertLess(len(json.dumps(compact)),len(json.dumps(policy)))
+        changed=dict(policy,review_every_event=False)
+        self.assertEqual(e.inference_policy(changed),changed)
+        # No event/record/fact or novelty context is removed by compact policy.
+        messages=[(req["request_id"],event,json.dumps({"policy":compact,"payload":{**req["payload"],"events":[event]}},ensure_ascii=False))
+                  for req in packet["requests"] for event in req["payload"]["events"]]
+        groups=e.plan_batches(messages,e.category_rounds(messages),True)
+        self.assertEqual(sorted(i for g in groups for i in g),list(range(105)))
+        for req,evt,msg in messages:
+            self.assertEqual(json.loads(msg)["payload"]["events"],[evt])
     def test_day_rollover(self):
         with tempfile.TemporaryDirectory() as tmp:
             d=["2026-12-01"]

@@ -81,6 +81,7 @@ jobs:
         run: |
           PYTHONPATH=scripts python3 scripts/test_archive_backlog_audit.py
           python3 scripts/night_signal_archive_backlog_audit.py .
+          python3 scripts/night_signal_archive_backlog_audit.py . --baseline archive-recovery/backlog-2026-12-02-edition.json
       - name: Verify legacy history from original Git snapshots
         run: python3 scripts/night_signal_legacy_history_audit.py
       - name: Test interrupted historical installation and Pages request reuse

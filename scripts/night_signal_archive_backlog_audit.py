@@ -110,8 +110,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("repo", type=Path, nargs="?", default=Path("."))
     p.add_argument("--require-complete", action="store_true")
+    p.add_argument("--baseline", type=Path, default=BASELINE)
     args = p.parse_args()
-    report = reconcile(args.repo)
+    report = reconcile(args.repo, args.baseline)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if args.require_complete and not report["all_audited_history_complete"]:
         raise SystemExit(1)
