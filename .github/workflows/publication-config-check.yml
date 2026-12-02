@@ -51,6 +51,10 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/frozen-dec02" "$base"
           python3 scripts/night_signal_frozen_operator_replay.py "$RUNNER_TEMP/frozen-dec02" 2026-12-02 archive-recovery/fixtures/2026-12-02-frozen-diagnostic.json
           python3 -c 'import json,os; p=os.environ["RUNNER_TEMP"]+"/frozen-dec02/state/2026-12-02/issue.json"; d=json.load(open(p)); assert len(d["cards"])==39 and len(d["pending_editorial_events"])==56'
+          git -C "$RUNNER_TEMP/frozen-dec02" reset --hard "$base"
+          jq '.automated_pending_recovery=true | .changes |= map(select(.previous_decision=="pending_validation"))' archive-recovery/fixtures/2026-12-02-frozen-diagnostic.json > "$RUNNER_TEMP/pending-dec02.json"
+          python3 scripts/night_signal_frozen_operator_replay.py "$RUNNER_TEMP/frozen-dec02" 2026-12-02 "$RUNNER_TEMP/pending-dec02.json"
+          python3 -c 'import json,os; p=os.environ["RUNNER_TEMP"]+"/frozen-dec02/state/2026-12-02/issue.json"; d=json.load(open(p)); assert len(d["cards"])==44 and len(d["pending_editorial_events"])==56'
           git worktree remove --force "$RUNNER_TEMP/frozen-dec02"
           git diff --exit-code -- .night-signal-issue-date state site
       - name: Test SB Energy discovery and subject collisions

@@ -12,4 +12,15 @@ for key in ("cards","pending_editorial_events","coverage_manifest"):
     try: verify_changes(base,flawed,patch)
     except ValueError: pass
     else: raise AssertionError("accepted unexpected change: "+key)
+auto=deepcopy(patch); auto["automated_pending_recovery"]=True
+try: verify_changes(base,result,auto)
+except ValueError: pass
+else: raise AssertionError("automated path altered an accepted card")
+auto["changes"]=auto["changes"][1:]
+safe=deepcopy(base);safe["pending_editorial_events"]=safe["pending_editorial_events"][1:]
+verify_changes(base,safe,auto)
+unsafe=deepcopy(safe);unsafe["cards"]=unsafe["cards"][:1]
+try: verify_changes(base,unsafe,auto)
+except ValueError: pass
+else: raise AssertionError("automated path lost an accepted card")
 print("Frozen operator replay integrity guard passed")
