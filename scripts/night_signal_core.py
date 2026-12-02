@@ -3144,7 +3144,7 @@ def page_text(raw: bytes, content_type: str, *, full=False) -> tuple[str, str]:
 
 
 def request_bytes(url: str, timeout: int = 15, *, byte_limit=350_000, allow_partial=True,
-                  _on_complete=None) -> tuple[bytes, str, str]:
+                  _on_complete=None, _on_attempt=None) -> tuple[bytes, str, str]:
     request = urllib.request.Request(
         url,
         headers={
@@ -3157,6 +3157,8 @@ def request_bytes(url: str, timeout: int = 15, *, byte_limit=350_000, allow_part
     best_resolved_url = url
     for attempt in range(2):
         with NETWORK_SEMAPHORE:
+            if _on_attempt is not None:
+                _on_attempt()
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 content_type = response.headers.get("Content-Type", "")
                 resolved_url = response.geturl()
@@ -3205,18 +3207,51 @@ class RegisteredSourceSnapshots:
         self._lock = threading.Lock()
         self._url_locks = {}
         self._responses = {}
+        self._counts = {
+            "consumer_requests": 0,
+            "snapshot_hits": 0,
+            "acquisition_calls": 0,
+            "urlopen_attempts": 0,
+            "reusable_acquisitions": 0,
+            "nonreusable_acquisitions": 0,
+            "failed_acquisitions": 0,
+        }
+
+    def _increment(self, key):
+        with self._lock:
+            self._counts[key] += 1
+
+    def metrics(self) -> dict[str, int]:
+        # Call after workers have joined for the complete accounting identity.
+        # urlopen attempts include explicit retries, not internal redirects.
+        # These counters cover registered URL consumers only, not all discovery.
+        with self._lock:
+            return {**self._counts, "distinct_requested_urls": len(self._url_locks)}
 
     def request(self, url: str, timeout: int = 15) -> tuple[bytes, str, str]:
         with self._lock:
+            self._counts["consumer_requests"] += 1
             lock = self._url_locks.setdefault(url, threading.Lock())
         with lock:
             if url in self._responses:
+                self._increment("snapshot_hits")
                 return self._responses[url]
 
             def remember(response):
                 self._responses[url] = response
 
-            return request_bytes(url, timeout=timeout, _on_complete=remember)
+            self._increment("acquisition_calls")
+            try:
+                result = request_bytes(
+                    url, timeout=timeout, _on_complete=remember,
+                    _on_attempt=lambda: self._increment("urlopen_attempts"),
+                )
+            except BaseException:
+                self._increment("failed_acquisitions")
+                raise
+            self._increment("reusable_acquisitions" if url in self._responses
+                            else "nonreusable_acquisitions")
+            return result
 
 
 def post_form_bytes(
@@ -6504,6 +6539,7 @@ def normalize_result(
 
 
 def collect_evidence(issue_date: str) -> dict[str, Any]:
+    collection_started = monotonic()
     source_config = load_object(SOURCE_CONFIG)
     sources = source_config.get("categories")
     if not isinstance(sources, dict):
@@ -6585,6 +6621,8 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
     return {
         "issue_date": issue_date,
         "checked_at_jst": checked_at,
+        "collection_elapsed_seconds": round(monotonic() - collection_started, 3),
+        "registered_source_snapshot_metrics": snapshots.metrics(),
         "categories": len(records_by_category),
         "source_checks": sum(
             len(entry["source_checks"])
