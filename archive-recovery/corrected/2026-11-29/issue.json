@@ -257,6 +257,64 @@
       }
     },
     {
+      "watch_topic_id": "product_release",
+      "title": "OpenAI、GPT-6.2の利用量計測ミスを修正し使用上限到達が速まる",
+      "summary": "OpenAIはGPT-6.2 AstraとSolの提供初期に本来より少なく利用枠を消費する計測の誤りがあったとして修正した。 前週と比べ同じ使い方ではAstraで40%、Solで25%速く上限に達するが、利用枠そのものを40%削減したことを意味しない 誤計測期間の利用に対する遡及請求は行わず、Go、Plus、Pro、Business加入者に1回分のリセットを追加する 12月からPlus、Pro、BusinessではChatGPTとCodexの利用枠が共通化される予定である",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-11-28",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-5f37a5d0d1c9-2026-11-29.html",
+        "sources": [
+          {
+            "label": "clarin.com",
+            "url": "https://www.clarin.com/us-news/chatgpt-honeymoon-is-over-openais-gpt-62-update-makes-users-hit-usage-limits-up-to-40-faster_0_T296HjeViK.html"
+          }
+        ],
+        "summary": "OpenAIはGPT-6.2 AstraとSolの提供初期に本来より少なく利用枠を消費する計測の誤りがあったとして修正した。 前週と比べ同じ使い方ではAstraで40%、Solで25%速く上限に達するが、利用枠そのものを40%削減したことを意味しない 誤計測期間の利用に対する遡及請求は行わず、Go、Plus、Pro、Business加入者に1回分のリセットを追加する 12月からPlus、Pro、BusinessではChatGPTとCodexの利用枠が共通化される予定である",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIはGPT-6.2 AstraとSolの提供初期に本来より少なく利用枠を消費する計測の誤りがあったとして修正した。",
+            "前週と比べ同じ使い方ではAstraで40%、Solで25%速く上限に達するが、利用枠そのものを40%削減したことを意味しない",
+            "誤計測期間の利用に対する遡及請求は行わず、Go、Plus、Pro、Business加入者に1回分のリセットを追加する",
+            "12月からPlus、Pro、BusinessではChatGPTとCodexの利用枠が共通化される予定である"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIはGPT-6.2 AstraとSolの提供初期に本来より少なく利用枠を消費する計測の誤りがあったとして修正した。",
+              "source_urls": [
+                "https://www.clarin.com/us-news/chatgpt-honeymoon-is-over-openais-gpt-62-update-makes-users-hit-usage-limits-up-to-40-faster_0_T296HjeViK.html"
+              ]
+            },
+            {
+              "fact": "前週と比べ同じ使い方ではAstraで40%、Solで25%速く上限に達するが、利用枠そのものを40%削減したことを意味しない",
+              "source_urls": [
+                "https://www.clarin.com/us-news/chatgpt-honeymoon-is-over-openais-gpt-62-update-makes-users-hit-usage-limits-up-to-40-faster_0_T296HjeViK.html"
+              ]
+            },
+            {
+              "fact": "誤計測期間の利用に対する遡及請求は行わず、Go、Plus、Pro、Business加入者に1回分のリセットを追加する",
+              "source_urls": [
+                "https://www.clarin.com/us-news/chatgpt-honeymoon-is-over-openais-gpt-62-update-makes-users-hit-usage-limits-up-to-40-faster_0_T296HjeViK.html"
+              ]
+            },
+            {
+              "fact": "12月からPlus、Pro、BusinessではChatGPTとCodexの利用枠が共通化される予定である",
+              "source_urls": [
+                "https://www.clarin.com/us-news/chatgpt-honeymoon-is-over-openais-gpt-62-update-makes-users-hit-usage-limits-up-to-40-faster_0_T296HjeViK.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-28"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "china_sales",
       "title": "ホンダ、FIA Road Safety Indexで世界初の5スターを獲得",
       "summary": "ホンダは、FIA Road Safety Indexの審査において、新たな評価項目への対応を含め17カ国への審査対象を拡大し、世界で初めて5スターを獲得しました。 審査対象国は日本、米国、英国、フランス、ドイツ、イタリア、スペイン、トルコ、中国、タイ、ベトナム、インドネシア、マレーシア、インド、パキスタン、フィリピン、ブラジルの計17カ国で、これらはホンダの二輪車・四輪車の世界販売台数の90％以上を占めます。 ホンダは2050年を目標に全世界の交通事故死者ゼロを、2030年には交通事故死者半減をマイルストーンとして掲げています。 FIA Road Safety Indexは2022年に始まった評価制度で、定量・定性のエビデンスに基づき企業の交通安全に関する取り組みを評価します。 ホンダは自動車メーカーとして初めてFIA Road Safety Indexの審査を受け、2025年には当時の最高評価である3スターを獲得しました。 FIAは2025年に評価範囲を拡大し、計画、安全パフォーマンスのモニタリング、安全文化のマネジメントおよびサプライチェーンまたは製品・サービスのカバー範囲という3つの評価項目を新たに導入しました。 ホンダは安全への取り組みに「Plan（計画）」「Do（実行）」「Check（評価）」「Act（改善）」からなるPDCAサイクルを確立しており、これが高く評価されました。",
@@ -1964,12 +2022,6 @@
   "pending_editorial_events": [
     {
       "category": "OpenAI",
-      "request_id": "openai-01-de394fb8683004bc",
-      "event_id": "g003",
-      "reason": "segmented review: incomplete segmented summary"
-    },
-    {
-      "category": "OpenAI",
       "request_id": "openai-02-6e5f6e495be7cee6",
       "event_id": "g007",
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"Photon、ChatGPT向けの処方支援プラグインを開始\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"米国のPhoton社が11月16日、ChatGPT向けの処方支援プラグインを開始した\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
@@ -1985,12 +2037,6 @@
       "request_id": "f1-02-44c69654cd29dac6",
       "event_id": "g008",
       "reason": "segmented review: incomplete segmented summary"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-01-783670363f7b66cb",
-      "event_id": "g004",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"米連邦通信委員会、SpaceXの軌道AIデータセンター計画「スターマインド」に100万基の衛星配備を承認\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"SpaceXは7年以内に運用可能な衛星1基を投入し、2035年11月までに10万基、2040年11月までに全コンステレーションを完成させる期限を設けた。\", \"SpaceXは高度550キロから約1,000キロの間の6つの軌道シェルにまたがる運用を提案し、高度600キロ超の衛星は寿命終了時に地球大気圏で燃え尽きることを求めた。\", \"各衛星は最大250キロワットの演算能力を持ち、210キロワットの太陽電池アレイで駆動し、処理結果はスターリンク網に中継される。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "北米経済",
@@ -2011,5 +2057,5 @@
       "reason": "each point needs Japanese text and exact source fact IDs"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 2件、F1 2件、SpaceX 1件、北米経済 3件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 1件、F1 2件、北米経済 3件。"
 }

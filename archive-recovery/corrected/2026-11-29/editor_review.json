@@ -292,9 +292,47 @@
           },
           {
             "event_id": "g003",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "segmented review: incomplete segmented summary"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、GPT-6.2の利用量計測ミスを修正し使用上限到達が速まる",
+                "summary_points": [
+                  {
+                    "text": "OpenAIはGPT-6.2 AstraとSolの提供初期に本来より少なく利用枠を消費する計測の誤りがあったとして修正した。前週と比べ同じ使い方ではAstraで40%、Solで25%速く上限に達するが、利用枠そのものを40%削減したことを意味しない",
+                    "source_fact_ids": [
+                      "e002:f03"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "誤計測期間の利用に対する遡及請求は行わず、Go、Plus、Pro、Business加入者に1回分のリセットを追加する",
+                    "source_fact_ids": [
+                      "e002:f03",
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "12月からPlus、Pro、BusinessではChatGPTとCodexの利用枠が共通化される予定である",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -1003,9 +1041,8 @@
           },
           {
             "event_id": "g004",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"米連邦通信委員会、SpaceXの軌道AIデータセンター計画「スターマインド」に100万基の衛星配備を承認\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"SpaceXは7年以内に運用可能な衛星1基を投入し、2035年11月までに10万基、2040年11月までに全コンステレーションを完成させる期限を設けた。\", \"SpaceXは高度550キロから約1,000キロの間の6つの軌道シェルにまたがる運用を提案し、高度600キロ超の衛星は寿命終了時に地球大気圏で燃え尽きることを求めた。\", \"各衛星は最大250キロワットの演算能力を持ち、210キロワットの太陽電池アレイで駆動し、処理結果はスターリンク網に中継される。\"], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "decision": "duplicate_previous_event",
+            "items": []
           },
           {
             "event_id": "g003",
@@ -1979,6 +2016,60 @@
         "previous_decision": "pending_validation",
         "decision": "background_or_navigation",
         "reason": "The event body contains video wrapper, related video metadata and viewer statistics, not a separate F1 result. Qatar qualifying is already covered by a published distinct race result in this same issue."
+      },
+      {
+        "request_id": "spacex-01-783670363f7b66cb",
+        "event_id": "g004",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "11月28日号でFCCによる最大100万基のStarmind条件付き承認を掲載済み。e002:f01–f06はその同じ承認と当局コメントで、新たな承認・配備・条件変更はない。e007は株価見出しだけで本文なし。"
+      },
+      {
+        "request_id": "openai-01-de394fb8683004bc",
+        "event_id": "g003",
+        "previous_decision": "pending_validation",
+        "decision": "publish",
+        "reason": "Original frozen e002:f01,f03,f04 support the metering correction and scope. Independently corroborated by OpenAI Support response https://community.openai.com/t/a-billing-correction-or-an-effective-40-price-increase-where-is-the-transparency/1421200/4 and OpenAI Help Center https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits; distinguishes faster allowance exhaustion from a percentage reduction in total quota.",
+        "replacement_items": [
+          {
+            "title": "OpenAI、GPT-6.2の利用量計測ミスを修正し使用上限到達が速まる",
+            "summary_points": [
+              {
+                "text": "OpenAIはGPT-6.2 AstraとSolの提供初期に本来より少なく利用枠を消費する計測の誤りがあったとして修正した。前週と比べ同じ使い方ではAstraで40%、Solで25%速く上限に達するが、利用枠そのものを40%削減したことを意味しない",
+                "source_fact_ids": [
+                  "e002:f03"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              },
+              {
+                "text": "誤計測期間の利用に対する遡及請求は行わず、Go、Plus、Pro、Business加入者に1回分のリセットを追加する",
+                "source_fact_ids": [
+                  "e002:f03",
+                  "e002:f04"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              },
+              {
+                "text": "12月からPlus、Pro、BusinessではChatGPTとCodexの利用枠が共通化される予定である",
+                "source_fact_ids": [
+                  "e002:f01",
+                  "e002:f04"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "operational_status_change",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
       }
     ]
   }
