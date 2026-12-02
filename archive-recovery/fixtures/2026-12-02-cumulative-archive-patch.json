@@ -98,6 +98,20 @@
       "previous_decision": "pending_validation",
       "decision": "duplicate_previous_event",
       "reason": "12/1号の同一2原典と原packet e003:f01・e004:f01–f02を照合。今号e004:f01、e008:f01–f02は同じJeffries発言と同じEU閣僚反対・仏報復選択肢。e004:f02は無関係な動画一覧で、新規規制決定はない。"
+    },
+    {
+      "request_id": "honda-02-9c46b09f40d15288",
+      "event_id": "g002",
+      "previous_decision": "pending_validation",
+      "decision": "no_material_update",
+      "reason": "e002:f01–f09とe003:f01–f09は独立販売店Vertuの内部昇進・経歴・CEO談話。Honda本体の経営人事、販売実績、生産、投資、商品・技術変更ではなく、英国事業への定量的影響も示されない。販売網の実質的拡大やメーカー判断がある別事象は除外しない。"
+    },
+    {
+      "request_id": "north_america-01-a40edae94ea21764",
+      "event_id": "g006",
+      "previous_decision": "pending_validation",
+      "decision": "no_material_update",
+      "reason": "e002:f01–f10、f68–f75はRoundhillの単一ETF DINKの商品仕様・手数料・分配方針・指数説明。f11–f67は商品リスク説明。市場全体の資金流入・流出、雇用、物価、政策・金利など北米経済の観測変化は示していない。資金フロー実績があるETF報道は別判断。"
     }
   ],
   "source_commit": "59f60c59dded18559666d566c8a274ca53b5d353",
