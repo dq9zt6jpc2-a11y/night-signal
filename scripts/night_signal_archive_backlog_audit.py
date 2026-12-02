@@ -49,7 +49,7 @@ def reconcile(root, baseline=BASELINE):
                 corrected = read(p)
                 pre = read(dest / "preflight.json")
                 receipt = read(dest / "reader-verification.json")
-                keys = event_keys(corrected["pending_editorial_events"], "request_id", "event_id")
+                keys = event_keys(corrected.get("pending_editorial_events", []), "request_id", "event_id")
                 if not keys < original:
                     raise ValueError("corrected pending identities not strict subset of original")
                 digest = hashlib.sha256(p.read_bytes()).hexdigest()

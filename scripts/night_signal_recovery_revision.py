@@ -87,7 +87,7 @@ class SamePublisherRedirect(urllib.request.HTTPRedirectHandler):
 def direct_source_bytes(category, url, registry, limit=2_000_000):
     opener = urllib.request.build_opener(SamePublisherRedirect(category, registry, url))
     req = urllib.request.Request(url, headers={"User-Agent": core.USER_AGENT,
-         "Accept": "text/html,application/xhtml+xml,text/plain,application/xml"})
+         "Accept": "text/html,application/xhtml+xml,text/plain,application/xml,application/pdf"})
     with core.NETWORK_SEMAPHORE:
         with opener.open(req, timeout=12) as response:
             resolved = response.geturl()

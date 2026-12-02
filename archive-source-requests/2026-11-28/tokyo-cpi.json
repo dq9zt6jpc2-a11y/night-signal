@@ -1,0 +1,23 @@
+{
+  "contract": "night-signal-archive-source-capture-v1",
+  "issue_date": "2026-11-28",
+  "source_commit": "2545c6028154f0f9cf0147d42332a7f0113e40cf",
+  "base_sha256": {
+    "evidence.json": "ccad9bf287dde47d743828fe16c7ca30378f4bf8ea365b3f86c22dd8961e3ccc",
+    "editor_packet.json": "dae9f3445c646789746a8a40935cf16cb39ab75c1127e64e9635831fd85eb751",
+    "editor_review.json": "cabef794da13aaad44334cde23903b308dbecc47cbd171a93cc274dc3e5ed1f8",
+    "issue.json": "311b3cb0872b212f703560e91f9cdbf1121c0c739ea6538bfa27a9e816fb765c"
+  },
+  "category": "日本経済",
+  "request_id": "japan_economy-01-de245f9c15df35fd",
+  "event_id": "g001",
+  "url": "https://www.stat.go.jp/info/mail/pdf/20261127_no1921.pdf",
+  "published_date": "2026-11-27",
+  "event_anchors": [
+    "東京都区部",
+    "103.9",
+    "2.9%"
+  ],
+  "section_start": "■消費者物価指数",
+  "section_end": "□労働力調査"
+}

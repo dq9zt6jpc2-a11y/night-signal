@@ -47,6 +47,41 @@ def correction_index(site):
         '</main></body></html>\n',encoding="utf-8")
 
 
+def preserve_same_day_corrections(repo, issue, staged):
+    """A cumulative archive patch must not resurrect a same-day correction.
+
+    Recover the last committed current-issue review even after rolling state
+    deletion. A separate reader receipt is still required for archive credit;
+    this is a conservative non-regression gate, not publication proof.
+    """
+    path = f"state/{issue}/issue.json"
+    commits = pre.run(repo, "git", "log", "--first-parent", "--diff-filter=AM",
+                      "--format=%H", "--", path).splitlines()
+    if not commits:
+        raise ValueError("cannot identify last committed issue snapshot")
+    commit = commits[0]
+    previous = json.loads(pre.run(repo, "git", "show", f"{commit}:{path}"))
+    old_review = json.loads(pre.run(repo, "git", "show", f"{commit}:state/{issue}/editor_review.json"))
+    incoming = pre.load(staged/"issue.json")
+    new_review = pre.load(staged/"editor_review.json")
+    if previous["issue_date"] != issue or incoming["issue_date"] != issue:
+        raise ValueError("historical continuity issue date mismatch")
+    if previous["coverage_manifest"]["evidence_sha256"] != incoming["coverage_manifest"]["evidence_sha256"]:
+        raise ValueError("historical correction cannot silently replace an accepted late-evidence revision")
+    def pending(obj):
+        return {(r["request_id"],r["event_id"]) for r in obj.get("pending_editorial_events",[])}
+    def cards(obj):
+        return {json.dumps(c,ensure_ascii=False,sort_keys=True) for c in obj["cards"]}
+    if not pending(incoming) <= pending(previous) or not cards(previous) <= cards(incoming):
+        raise ValueError("archive would regress the last accepted same-day edition")
+    def decisions(obj):
+        return {(r["request_id"],e["event_id"]):e for r in obj["responses"] for e in r["response"]["events"]}
+    wanted, actual = decisions(old_review), decisions(new_review)
+    for key, row in wanted.items():
+        if row["decision"] != "pending_validation" and (key not in actual or actual[key] != row):
+            raise ValueError("archive would undo a previously accepted or excluded same-day event")
+
+
 def install(repo, request_path, work):
     repo, request_path, work = repo.resolve(), request_path.resolve(), work.resolve()
     req = pre.load(request_path)
@@ -65,6 +100,7 @@ def install(repo, request_path, work):
     receipt=pre.load(staged/"preflight.json")
     if not receipt.get("archive_render_verified"):
         raise ValueError("archive render was not gated")
+    preserve_same_day_corrections(repo, issue, staged)
     dest=repo/"archive-recovery"/"corrected"/issue
     if dest.exists():
         if req.get("expected_previous_issue_sha256")!=sha(dest/"issue.json"):

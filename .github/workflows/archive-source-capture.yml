@@ -1,0 +1,35 @@
+name: Capture omitted historical primary source
+on:
+  pull_request:
+    paths: ['archive-source-requests/**/*.json']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Capture exact original event source; no publication
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if ! command -v pdftotext || ! dpkg -s poppler-data >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils poppler-data
+          fi
+          command -v pdftotext
+          mapfile -t requests < <(git diff --name-only "$BASE_SHA" HEAD -- archive-source-requests)
+          [[ "${#requests[@]}" == 1 ]]
+          [[ "${requests[0]}" =~ ^archive-source-requests/20[0-9]{2}-[0-9]{2}-[0-9]{2}/[a-z0-9-]+\.json$ ]]
+          python3 scripts/night_signal_archive_source_capture.py . "${requests[0]}" "$RUNNER_TEMP/primary-capture"
+          git diff --exit-code -- .night-signal-issue-date state site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-primary-capture
+          path: ${{ runner.temp }}/primary-capture/
+          retention-days: 30
