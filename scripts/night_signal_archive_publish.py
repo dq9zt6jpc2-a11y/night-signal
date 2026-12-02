@@ -107,6 +107,7 @@ def install(repo, request_path, work):
             raise ValueError("dated issue lacks correction notice anchor")
         page.write_text(page_text.replace("</main>",'<p><a href="correction.html">この号の訂正内訳</a></p>\n</main>',1),encoding="utf-8")
     dest.mkdir(parents=True,exist_ok=True)
+    (dest/"reader-verification.json").unlink(missing_ok=True)
     for name in ("issue.json","editor_review.json","plus_review_receipt.json","eval_report.json","preflight.json"):
         shutil.copy2(staged/name,dest/name)
     correction_index(site)
