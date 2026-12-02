@@ -407,7 +407,162 @@
         "previous_decision": "pending_validation",
         "decision": "no_material_update",
         "reason": "原e001:f01はすでに配信中の番組の紹介、f02–f14は過去映画・ドラマの内容、f15–f16は広告・11/13の別作品関連記事。Disney公式 https://www.disneyplus.com/ja-jp/explore/articles/lilas-dreams-and-memories によれば番組は11/7、カバー曲は11/6に公開済みで、11/26の新曲、出演、配信開始や本人公式発信ではない。"
+      },
+      {
+        "request_id": "asia-01-bb8b1b4e00356e3f",
+        "event_id": "g004",
+        "previous_decision": "pending_validation",
+        "decision": "publish",
+        "reason": "11/26の原論文 https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2026.1965873/full を確認。原e001:f01,f11,f13と論文の対象、ロボット台数、固定効果回帰の結果が一致。原報の標本数3900と原論文の実回帰3870の違いは記事に含めない。結果は研究による推定であって実証済み因果と断言しない。",
+        "replacement_items": [
+          {
+            "title": "中国の産業用ロボット導入とASEAN向け農産物供給網の安定性、研究で正の関連",
+            "summary_points": [
+              {
+                "text": "中国三十省と東南アジア十カ国の農産物貿易を対象とした実証分析で、AIの普及・産業自動化と供給網の安全性との正の関係が報告された",
+                "source_fact_ids": [
+                  "e001:f01"
+                ],
+                "evidence_ids": [
+                  "e001"
+                ]
+              },
+              {
+                "text": "中国の稼働中の産業用ロボットは2011年の74000台から2023年の1755000台へ増加した",
+                "source_fact_ids": [
+                  "e001:f11"
+                ],
+                "evidence_ids": [
+                  "e001"
+                ]
+              },
+              {
+                "text": "固定効果を含む回帰でAI活用の係数は0.0096、5%水準で統計的に有意だった",
+                "source_fact_ids": [
+                  "e001:f13"
+                ],
+                "evidence_ids": [
+                  "e001"
+                ]
+              },
+              {
+                "text": "研究は産業用ロボット導入度をAI活用の代理指標とし、農産物輸出の供給網安全性との正の関係を報告した",
+                "source_fact_ids": [
+                  "e001:f03"
+                ],
+                "evidence_ids": [
+                  "e001"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "operational_status_change",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
+      },
+      {
+        "request_id": "f1-01-b833b2951a49db70",
+        "event_id": "g005",
+        "previous_decision": "pending_validation",
+        "decision": "publish",
+        "reason": "MADRINGの11/23公式発表 https://www.madring.com/notas-prensa/madring-cambios-nuevas-entradas は追い抜きを促す改修を計画と明記。11/25にDAZN主催の会合に出席したASの現場報道 https://as.com/motor/formula_1/hay-cambios-ya-aprobados-en-madring-f202611-n/ で責任者García Abadの発言を照合。FIA自身による正式図面公表とは区別し、責任者説明として原e006:f01–f03とe007:f01–f02を報じる。11/29にも同一候補があるため先に11/28を訂正する。",
+        "replacement_items": [
+          {
+            "title": "スペインGPのマドリンク責任者、2027年改修案の一部はFIAとドライバー協会承認済みと説明",
+            "summary_points": [
+              {
+                "text": "主催者は初開催の追い抜き不足への批判を受け、2027年にコースレイアウトを変更する計画を発表していた",
+                "source_fact_ids": [
+                  "e006:f01",
+                  "e007:f01"
+                ],
+                "evidence_ids": [
+                  "e006",
+                  "e007"
+                ]
+              },
+              {
+                "text": "ガルシア・アバド責任者はDAZNのイベントで、ドライバー協会とFIAが既に承認した変更案があると説明した",
+                "source_fact_ids": [
+                  "e006:f02",
+                  "e006:f03"
+                ],
+                "evidence_ids": [
+                  "e006"
+                ]
+              },
+              {
+                "text": "責任者は1戦だけで判断せず、改修を慎重に検討すべきだと語った",
+                "source_fact_ids": [
+                  "e007:f02"
+                ],
+                "evidence_ids": [
+                  "e007"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "decision_or_policy",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
+      },
+      {
+        "request_id": "openai-01-08450c49e1f679b9",
+        "event_id": "g004",
+        "previous_decision": "pending_validation",
+        "decision": "no_material_update",
+        "reason": "元e002:f12–f14のOpenAI著作権訴訟についての米下院議員書簡は11/19の発表（書簡原文 https://pingree.house.gov/uploadedfiles/final_doj_letter.pdf 、議員公式発表 https://pingree.house.gov/news/documentsingle.aspx?DocumentID=6895 ）。11/27の週次ダイジェストにはこの書簡の新しい対応や裁判結果はなく、必須f06–f08は別のオーストラリアAI委員会とEU違法IPTV取り締まり。OpenAIの新規イベントとしては反復掲載しない。"
+      },
+      {
+        "request_id": "honda-01-a07bbf3a3025b6c1",
+        "event_id": "g005",
+        "previous_decision": "pending_validation",
+        "decision": "publish",
+        "reason": "11/27にRacer Xがチーム発表全文を同日転載、元e003:f07–f09は発表本文。後日のチーム自身の同一公表 https://quadlockhonda.com/chase-sexton-joins-quad-lock-honda-as-kevin-windham-and-yarrive-konsky-announce-major-new-partnership/ とシリーズ公式ニュース https://www.supercrosslive.com/news/ にも確認。後日ページの公開日は11/27と扱わず、当時の原packetの発表済み記録を根拠にする。",
+        "replacement_items": [
+          {
+            "title": "Chase Sextonが2027年Quad Lock Hondaに加入、新型CRF450Rで復帰",
+            "summary_points": [
+              {
+                "text": "Chase Sexton（チェイス・セクストン）は2027年のSuperMotocross参戦に向け新契約を結んだ",
+                "source_fact_ids": [
+                  "e003:f01"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              },
+              {
+                "text": "AMA選手権4度制覇のSextonがHondaに復帰し、Kevin WindhamとYarrive Konskyがチームの新たな提携を発表した",
+                "source_fact_ids": [
+                  "e003:f08"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              },
+              {
+                "text": "Sextonは新型CRF450Rに乗り、Quad Lock Hondaに加入する",
+                "source_fact_ids": [
+                  "e003:f09"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "operational_status_change",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
       }
     ]
-  }
+  },
+  "expected_previous_issue_sha256": "a35dd398edd72bf903c5ece61462e250d6a47832257fe02dc122cc41c4634ff9"
 }
