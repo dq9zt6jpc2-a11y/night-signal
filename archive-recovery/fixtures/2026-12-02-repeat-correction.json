@@ -1,0 +1,42 @@
+{
+  "contract": "night-signal-operator-correction-v1",
+  "issue_date": "2026-12-02",
+  "base_review_blob": "72195ccf70befaf92d83f88641da33b1c1de4357",
+  "provenance": "interactive-editorial-audit",
+  "changes": [
+    {
+      "request_id": "softbank-01-2bb2224791e77d59",
+      "event_id": "g002",
+      "previous_decision": "publish",
+      "decision": "wrong_entity_or_category",
+      "reason": "原e002:f02–f07、e003:f03–f04は福岡ソフトバンクホークスの内野手・契約更改。SBGの投資・AI・通信・電力等の企業事業変化ではない。",
+      "previous_title": "ソフトバンク・牧原大成が年俸2億8000万円で2年契約を結ぶ"
+    },
+    {
+      "request_id": "honda-02-9c46b09f40d15288",
+      "event_id": "g004",
+      "previous_decision": "publish",
+      "decision": "wrong_entity_or_category",
+      "reason": "e007:f01–f04はHonda硬式野球部の選手・スタッフの勇退。自動車等の事業戦略や生産の変化ではない。",
+      "previous_title": "ホンダ、木更津総合出身の強打者・野尻幸輝を勇退へ"
+    },
+    {
+      "request_id": "honda-02-9c46b09f40d15288",
+      "event_id": "g008",
+      "previous_decision": "publish",
+      "decision": "wrong_entity_or_category",
+      "reason": "e008:f01–f02は女性健康推進都市コンソーシアムの人事。個人の姓をHondaの企業発表と誤認した。",
+      "previous_title": "本田勝之助氏、女性健康推進都市コンソーシアムのボードメンバーに就任"
+    },
+    {
+      "request_id": "f1-02-e020f50621f9ffcb",
+      "event_id": "g006",
+      "previous_decision": "publish",
+      "decision": "background_or_navigation",
+      "reason": "On This Dayの回顧。e001:f01–f03は2016年の世界王者ロスバーグの引退時の事実、残りは関連記事リンク。2026年の新引退発表ではない。",
+      "previous_title": "ロスバーク、F1世界王者から5日後に引退を表明"
+    }
+  ],
+  "source_commit": "ee84fb6b069f5c3b14b6749558975970f15e3f0c",
+  "validator_commit": "59f60c59dded18559666d566c8a274ca53b5d353"
+}

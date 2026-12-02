@@ -66,7 +66,8 @@ def preserve_same_day_corrections(repo, issue, staged):
     new_review = pre.load(staged/"editor_review.json")
     if previous["issue_date"] != issue or incoming["issue_date"] != issue:
         raise ValueError("historical continuity issue date mismatch")
-    if previous["coverage_manifest"]["evidence_sha256"] != incoming["coverage_manifest"]["evidence_sha256"]:
+    if previous["coverage_manifest"]["evidence_sha256"] != incoming.get("archive_source_supplements",{}).get(
+            "base_evidence_sha256", incoming["coverage_manifest"]["evidence_sha256"]):
         raise ValueError("historical correction cannot silently replace an accepted late-evidence revision")
     def pending(obj):
         return {(r["request_id"],r["event_id"]) for r in obj.get("pending_editorial_events",[])}
@@ -96,7 +97,7 @@ def install(repo, request_path, work):
     patch=work/"patch.json"
     patch.write_text(json.dumps(req["patch"],ensure_ascii=False)+"\n",encoding="utf-8")
     staged=work/"preflight"
-    pre.preflight(repo,source_commit,issue,patch,staged,render=True)
+    pre.preflight(repo,source_commit,issue,patch,staged,render=True,supplements=req.get("supplements",[]))
     receipt=pre.load(staged/"preflight.json")
     if not receipt.get("archive_render_verified"):
         raise ValueError("archive render was not gated")
@@ -130,6 +131,10 @@ def install(repo, request_path, work):
     # editorial correction, not a retroactive claim of on-time completeness.
     changes = req["patch"]["changes"]
     rows = "".join("<li>"+html.escape(r["request_id"]+"/"+r["event_id"]+": "+r["decision"]+" — "+r["reason"])+"</li>" for r in changes)
+    if req.get("supplements"):
+        supplemental=pre.load(staged/"archive_source_supplement_receipt.json")
+        for row in supplemental["receipts"]:
+            rows += "<li>"+html.escape(row["request_id"]+"/"+row["event_id"]+": original source recovered later — "+row["source_url"]+"; acquired "+row["acquired_at_jst"])+"</li>"
     correction = ('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>NIGHT SIGNAL | {issue} 訂正内訳</title><main><h1>{issue} 訂正内訳</h1>'
         f'<p>未完了候補：{receipt["previous_pending"]}件 → {receipt["remaining_pending"]}件。記事数：{receipt["previous_cards"]}件 → {receipt["corrected_cards"]}件。</p>'
@@ -146,6 +151,9 @@ def install(repo, request_path, work):
     (dest/"reader-verification.json").unlink(missing_ok=True)
     for name in ("issue.json","editor_review.json","plus_review_receipt.json","eval_report.json","preflight.json"):
         shutil.copy2(staged/name,dest/name)
+    if req.get("supplements"):
+        for name in ("evidence.json","archive_source_supplement_receipt.json"):
+            shutil.copy2(staged/name,dest/name)
     correction_index(site)
     link_archive(site/"archive.html")
     for directory in [persistent,retained] if retained.exists() else [persistent]:

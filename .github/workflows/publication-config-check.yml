@@ -61,6 +61,13 @@ jobs:
         run: |
           PYTHONPATH=scripts python3 scripts/test_dec02_chrome_regression.py
           PYTHONPATH=scripts python3 scripts/test_archive_source_capture.py
+      - name: Replay a second correction using the original immutable packet validator
+        timeout-minutes: 6
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/dec02-second" ee84fb6b069f5c3b14b6749558975970f15e3f0c
+          python3 scripts/night_signal_frozen_operator_replay.py "$RUNNER_TEMP/dec02-second" 2026-12-02 archive-recovery/fixtures/2026-12-02-repeat-correction.json
+          python3 -c 'import json,os; p=os.environ["RUNNER_TEMP"]+"/dec02-second/state/2026-12-02/issue.json"; d=json.load(open(p)); assert len(d["cards"])==40 and len(d["pending_editorial_events"])==56'
+          git worktree remove --force "$RUNNER_TEMP/dec02-second"
       - name: Test SB Energy discovery and subject collisions
         run: PYTHONPATH=scripts python3 scripts/test_sb_energy_regression.py
       - name: Test append-only official source revisions and reject unsafe carry-forward
@@ -72,6 +79,11 @@ jobs:
           python3 scripts/night_signal_archive_preflight.py . 505fa96c67479912ad8586c7bb5db8a5fde4260e 2026-11-29 "$RUNNER_TEMP/archive-patch.json" "$RUNNER_TEMP/archive-replay" --render
           python3 -c 'import json,os; r=json.load(open(os.environ["RUNNER_TEMP"]+"/archive-replay/preflight.json")); assert (r["previous_pending"],r["remaining_pending"],r["previous_cards"],r["corrected_cards"])==(11,8,32,32); assert r["archive_render_verified"] and not r["reader_publication_verified"]'
           git diff --exit-code -- .night-signal-issue-date site/index.html "site/$(cat .night-signal-issue-date)"
+      - name: Replay captured original CPI in historical snapshot, preserve every accepted card
+        timeout-minutes: 10
+        run: |
+          python3 scripts/night_signal_archive_preflight.py . 2545c6028154f0f9cf0147d42332a7f0113e40cf 2026-11-28 archive-recovery/fixtures/2026-11-28-cpi-baseline-patch.json "$RUNNER_TEMP/archive-cpi" --render --supplement tokyo-cpi
+          PYTHONPATH=scripts python3 scripts/test_archive_supplement.py "$RUNNER_TEMP/archive-cpi"
       - name: Validate exact archive correction request in this PR
         if: github.event_name == 'pull_request'
         timeout-minutes: 10
