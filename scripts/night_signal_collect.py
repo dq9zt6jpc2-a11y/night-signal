@@ -120,6 +120,12 @@ def self_test() -> None:
         # New collection instance must not reuse yesterday's bytes.
         assert core.RegisteredSourceSnapshots().request(source_url)[0] == body
         assert opened.call_count == 3
+        assert snapshots.metrics() == {
+            "consumer_requests": 9, "snapshot_hits": 7,
+            "acquisition_calls": 2, "urlopen_attempts": 2,
+            "reusable_acquisitions": 2, "nonreusable_acquisitions": 0,
+            "failed_acquisitions": 0, "distinct_requested_urls": 2,
+        }
 
     # Exercise the actual three independent consumers of a registered URL.
     snapshots = core.RegisteredSourceSnapshots()
@@ -134,6 +140,8 @@ def self_test() -> None:
         assert core.fetch_index_articles(registered, date, snapshots=snapshots) == []
         assert core.fetch_completed_results(registered, date, snapshots=snapshots) == []
         assert opened.call_count == 1
+        assert snapshots.metrics()["snapshot_hits"] == 2
+        assert snapshots.metrics()["urlopen_attempts"] == 1
 
     snapshots = core.RegisteredSourceSnapshots()
     partial = b"incomplete"
@@ -145,6 +153,12 @@ def self_test() -> None:
         assert snapshots.request(source_url)[0] == body
         assert snapshots.request(source_url)[0] == body
         assert opened.call_count == 2
+        assert snapshots.metrics() == {
+            "consumer_requests": 3, "snapshot_hits": 1,
+            "acquisition_calls": 2, "urlopen_attempts": 2,
+            "reusable_acquisitions": 1, "nonreusable_acquisitions": 1,
+            "failed_acquisitions": 0, "distinct_requested_urls": 1,
+        }
 
     snapshots = core.RegisteredSourceSnapshots()
     with patch.object(core.urllib.request, "urlopen", side_effect=[
@@ -160,6 +174,12 @@ def self_test() -> None:
         assert snapshots.request(source_url)[0] == body
         assert snapshots.request(source_url)[0] == body
         assert opened.call_count == 2
+        assert snapshots.metrics() == {
+            "consumer_requests": 3, "snapshot_hits": 1,
+            "acquisition_calls": 2, "urlopen_attempts": 2,
+            "reusable_acquisitions": 1, "nonreusable_acquisitions": 0,
+            "failed_acquisitions": 1, "distinct_requested_urls": 1,
+        }
 
     print("NIGHT SIGNAL COLLECT SELF-TEST PASSED")
 
