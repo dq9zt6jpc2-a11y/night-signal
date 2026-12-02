@@ -41,6 +41,19 @@ class ReceiptTest(unittest.TestCase):
         self.assertFalse(r["all_audited_history_complete"])
         self.assertEqual(r["older_review_unavailable"],["2026-07-15"])
 
+    def test_fully_resolved_without_pending_field(self):
+        # The editor intentionally omits the field in a complete issue.
+        p=self.dest/"issue.json"
+        self.put(p,{"issue_date":self.day,"cards":[{}]})
+        self.put(self.dest/"preflight.json",{"issue_date":self.day,"source_commit":"abc",
+                 "previous_pending":2,"remaining_pending":0,"corrected_cards":1,"archive_render_verified":True})
+        self.receipt["issue_sha256"]=hashlib.sha256(p.read_bytes()).hexdigest()
+        self.put(self.dest/"reader-verification.json",self.receipt)
+        report=reconcile(self.root)
+        self.assertEqual(report["reader_verified_resolved"],2)
+        self.assertTrue(report["all_known_backlog_reader_verified"])
+        self.assertFalse(report["all_audited_history_complete"])
+
     def test_missing_receipt(self):
         (self.dest/"reader-verification.json").unlink()
         self.assertEqual(reconcile(self.root)["reader_verified_resolved"],0)

@@ -111,7 +111,8 @@ def capture(repo, request, output, now=None):
     full = norm(text)
     start, end = norm(request["section_start"]), norm(request["section_end"])
     if not start or not end or full.count(start)!=1 or full.count(end)!=1:
-        raise ValueError("section markers absent/ambiguous")
+        cjk = len(re.findall(r"[\u3400-\u9fff]", full))
+        raise ValueError(f"section markers absent/ambiguous: start={full.count(start)} end={full.count(end)} CJK={cjk}")
     first=full.index(start); last=full.index(end)
     if not first < last:
         raise ValueError("section bounds reversed")

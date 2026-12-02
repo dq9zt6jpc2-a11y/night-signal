@@ -18,9 +18,9 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
-          if ! command -v pdftotext; then
+          if ! command -v pdftotext || ! dpkg -s poppler-data >/dev/null 2>&1; then
             sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends poppler-utils
+            sudo apt-get install -y --no-install-recommends poppler-utils poppler-data
           fi
           command -v pdftotext
           mapfile -t requests < <(git diff --name-only "$BASE_SHA" HEAD -- archive-source-requests)

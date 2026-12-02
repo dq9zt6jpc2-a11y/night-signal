@@ -98,6 +98,7 @@ jobs:
       - name: Reconcile historical backlog with exact reader receipts
         run: |
           PYTHONPATH=scripts python3 scripts/test_archive_backlog_audit.py
+          PYTHONPATH=scripts python3 scripts/test_archive_same_day_continuity.py
           python3 scripts/night_signal_archive_backlog_audit.py .
           python3 scripts/night_signal_archive_backlog_audit.py . --baseline archive-recovery/backlog-2026-12-02-edition.json
       - name: Verify legacy history from original Git snapshots
