@@ -110,8 +110,15 @@
         "previous_decision": "pending_validation",
         "decision": "duplicate_previous_event",
         "reason": "11/28訂正版の読者公開を確認し、同一の11/26 Amazon Mexico 10年投資発表とFDI補足を掲載済み。元e002とAmazon公式 https://www.aboutamazon.mx/noticias/noticias-de-la-compania/una-decada-invirtiendo-en-mexico-asi-se-refleja-nuestra-inversion-en-el-crecimiento-del-pais の同じ発表で、11/29独立の新規発表はない。"
+      },
+      {
+        "request_id": "f1-02-44c69654cd29dac6",
+        "event_id": "g008",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "11/28訂正版でMADRING責任者のFIA・ドライバー協会による一部改修案承認の発言を実際に公開済みであることを確認。元e008:f01–f03は同じ発言で独立した新規承認ではない。11/23主催者発表 https://www.madring.com/notas-prensa/madring-cambios-nuevas-entradas および11/25 DAZN会合での責任者発言 https://as.com/motor/formula_1/hay-cambios-ya-aprobados-en-madring-f202611-n/ と照合。正式な改修図面等の新発表は別件として監視。"
       }
     ]
   },
-  "expected_previous_issue_sha256": "0f1330de704ecfde4d1636296e821f1066958ad3121745ac6e3ac0a46faae674"
+  "expected_previous_issue_sha256": "948658079ec12758081fba4179641ddc47c0d0d32b6f028c23044f031417bdf5"
 }
