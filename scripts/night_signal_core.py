@@ -3143,7 +3143,8 @@ def page_text(raw: bytes, content_type: str, *, full=False) -> tuple[str, str]:
     return title, compact_text(source, max(8000,len(source)) if full else 8000)
 
 
-def request_bytes(url: str, timeout: int = 15, *, byte_limit=350_000, allow_partial=True) -> tuple[bytes, str, str]:
+def request_bytes(url: str, timeout: int = 15, *, byte_limit=350_000, allow_partial=True,
+                  _on_complete=None) -> tuple[bytes, str, str]:
     request = urllib.request.Request(
         url,
         headers={
@@ -3179,10 +3180,43 @@ def request_bytes(url: str, timeout: int = 15, *, byte_limit=350_000, allow_part
                             best_resolved_url,
                         )
                     raise
-                return raw, content_type, resolved_url
+                result = (raw, content_type, resolved_url)
+                # An allowed partial response remains usable under the original
+                # caller's policy, but must never become a reusable snapshot.
+                if (_on_complete is not None and raw and
+                        (not str(declared).isdigit() or len(raw) >= min(int(declared), byte_limit))):
+                    _on_complete(result)
+                return result
     if best_partial and allow_partial:
         return best_partial, best_content_type, best_resolved_url
     raise http.client.IncompleteRead(b"", None)
+
+
+class RegisteredSourceSnapshots:
+    """Exact-URL raw GET reuse for one collection only.
+
+    Retain the bounded successful read, not a category-specific interpretation.
+    Per-URL locks coalesce simultaneous checks. Failed and partial responses
+    remain eligible for the other consumer's existing acquisition path.
+    This is not a cross-day cache or a substitute for larger article reads.
+    """
+
+    def __init__(self):
+        self._lock = threading.Lock()
+        self._url_locks = {}
+        self._responses = {}
+
+    def request(self, url: str, timeout: int = 15) -> tuple[bytes, str, str]:
+        with self._lock:
+            lock = self._url_locks.setdefault(url, threading.Lock())
+        with lock:
+            if url in self._responses:
+                return self._responses[url]
+
+            def remember(response):
+                self._responses[url] = response
+
+            return request_bytes(url, timeout=timeout, _on_complete=remember)
 
 
 def post_form_bytes(
@@ -3449,10 +3483,11 @@ def dated_index_links(raw: bytes, index_url: str, article_prefix: str, issue_dat
         yield url, day, compact_text(re.sub(r"<[^>]+>", "", heading.group(1)), 180)
 
 
-def fetch_index_articles(source: dict[str, Any], issue_date: str) -> list[dict[str, Any]]:
+def fetch_index_articles(source: dict[str, Any], issue_date: str, *, snapshots=None) -> list[dict[str, Any]]:
     index_url = str(source["url"])
     try:
-        raw, _, _ = request_bytes(index_url, timeout=12)
+        acquire = snapshots.request if snapshots is not None else request_bytes
+        raw, _, _ = acquire(index_url, timeout=12)
     except (OSError, TimeoutError, urllib.error.URLError, ValueError):
         return []
     records = []
@@ -3509,15 +3544,16 @@ def parse_completed_score_cards(
     return records
 
 
-def fetch_completed_results(source: dict[str, Any], issue_date: str) -> list[dict[str, Any]]:
+def fetch_completed_results(source: dict[str, Any], issue_date: str, *, snapshots=None) -> list[dict[str, Any]]:
     try:
-        raw, _, _ = request_bytes(str(source["url"]), timeout=12)
+        acquire = snapshots.request if snapshots is not None else request_bytes
+        raw, _, _ = acquire(str(source["url"]), timeout=12)
     except (OSError, TimeoutError, urllib.error.URLError, ValueError):
         return []
     return parse_completed_score_cards(raw, source, issue_date)
 
 
-def fetch_source(source: dict[str, Any]) -> dict[str, Any]:
+def fetch_source(source: dict[str, Any], *, snapshots=None) -> dict[str, Any]:
     url = str(source["url"])
     if source.get("channel") in {"sns_x", "youtube", "instagram", "facebook"}:
         try:
@@ -3530,7 +3566,8 @@ def fetch_source(source: dict[str, Any]) -> dict[str, Any]:
     errors: list[str] = []
     for attempt in attempts:
         try:
-            raw, content_type, resolved_url = request_bytes(attempt)
+            acquire = snapshots.request if snapshots is not None and attempt == url else request_bytes
+            raw, content_type, resolved_url = acquire(attempt)
             title, excerpt = page_text(raw, content_type, full=bool(source.get("article_path_prefix")))
             if len(excerpt) < 80:
                 errors.append(f"{attempt}: usable text was too short")
@@ -6489,19 +6526,23 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
         for source in category_sources
         if isinstance(source, dict)
     ]
+    snapshots = RegisteredSourceSnapshots()
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as executor:
         news_futures = [
             executor.submit(fetch_news, category, issue_date)
             for category in contracts
         ]
-        source_futures = [executor.submit(fetch_source, source) for source in flat_sources]
+        source_futures = [
+            executor.submit(fetch_source, source, snapshots=snapshots)
+            for source in flat_sources
+        ]
         index_futures = [
-            executor.submit(fetch_index_articles, source, issue_date)
+            executor.submit(fetch_index_articles, source, issue_date, snapshots=snapshots)
             for source in flat_sources
             if source.get("article_path_prefix") and source.get("source_class") == "official"
         ]
         result_futures = [
-            executor.submit(fetch_completed_results, source, issue_date)
+            executor.submit(fetch_completed_results, source, issue_date, snapshots=snapshots)
             for source in flat_sources
             if source.get("result_team") and source.get("result_detail_host")
             and source.get("source_class") == "official"
