@@ -92,6 +92,75 @@ def self_test() -> None:
     import http.client
     with patch.object(core,"request_bytes",side_effect=http.client.IncompleteRead(b"partial",100)):
         assert core.article_record_from_candidate("CoverageTest",seed,seed["title"],seed["url"],seed["title"],"")==None
+    # Registered-source checks and index/result extraction must share an
+    # exact raw snapshot without sharing category-specific interpretation.
+    from concurrent.futures import ThreadPoolExecutor
+    from unittest.mock import MagicMock
+    source_url = "https://official.example/index?edition=1"
+    other_url = "https://official.example/index?edition=2"
+    body = b"official snapshot " * 12
+
+    def response(url, raw, declared):
+        value = MagicMock()
+        value.__enter__.return_value = value
+        value.headers = {"Content-Type": "text/html", "Content-Length": str(declared)}
+        value.geturl.return_value = url
+        value.read.return_value = raw
+        return value
+
+    snapshots = core.RegisteredSourceSnapshots()
+    with patch.object(core.urllib.request, "urlopen",
+                      side_effect=lambda req, **kw: response(req.full_url, body, len(body))) as opened:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            results = list(pool.map(snapshots.request, [source_url] * 8))
+        assert opened.call_count == 1
+        assert all(r == (body, "text/html", source_url) for r in results)
+        assert snapshots.request(other_url)[2] == other_url
+        assert opened.call_count == 2
+        # New collection instance must not reuse yesterday's bytes.
+        assert core.RegisteredSourceSnapshots().request(source_url)[0] == body
+        assert opened.call_count == 3
+
+    # Exercise the actual three independent consumers of a registered URL.
+    snapshots = core.RegisteredSourceSnapshots()
+    registered = {"url": source_url, "label": "Test Official", "category": "Test",
+                  "article_path_prefix": "/news/", "source_class": "official"}
+    with patch.object(core.urllib.request, "urlopen",
+                      side_effect=lambda req, **kw: response(req.full_url, body, len(body))) as opened, \
+         patch.object(core, "page_text", return_value=("Official index", body.decode())), \
+         patch.object(core, "dated_index_links", return_value=iter(())), \
+         patch.object(core, "parse_completed_score_cards", return_value=[]):
+        assert core.fetch_source(registered, snapshots=snapshots)["observed"]
+        assert core.fetch_index_articles(registered, date, snapshots=snapshots) == []
+        assert core.fetch_completed_results(registered, date, snapshots=snapshots) == []
+        assert opened.call_count == 1
+
+    snapshots = core.RegisteredSourceSnapshots()
+    partial = b"incomplete"
+    with patch.object(core.urllib.request, "urlopen", side_effect=[
+        response(source_url, partial, 100),
+        response(source_url, body, len(body)),
+    ]) as opened:
+        assert snapshots.request(source_url)[0] == partial
+        assert snapshots.request(source_url)[0] == body
+        assert snapshots.request(source_url)[0] == body
+        assert opened.call_count == 2
+
+    snapshots = core.RegisteredSourceSnapshots()
+    with patch.object(core.urllib.request, "urlopen", side_effect=[
+        TimeoutError("transport failure"),
+        response(source_url, body, len(body)),
+    ]) as opened:
+        try:
+            snapshots.request(source_url)
+        except TimeoutError:
+            pass
+        else:
+            raise AssertionError("transport failure was incorrectly cached or swallowed")
+        assert snapshots.request(source_url)[0] == body
+        assert snapshots.request(source_url)[0] == body
+        assert opened.call_count == 2
+
     print("NIGHT SIGNAL COLLECT SELF-TEST PASSED")
 
 
