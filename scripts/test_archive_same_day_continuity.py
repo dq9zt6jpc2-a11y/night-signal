@@ -3,6 +3,7 @@
 import json
 import subprocess
 import tempfile
+import sys
 from pathlib import Path
 import night_signal_archive_publish as archive
 
@@ -42,6 +43,24 @@ with tempfile.TemporaryDirectory() as tmp:
             assert "undo" in str(e)
         else:
             raise AssertionError("frozen exclusion changed")
+        if len(sys.argv) == 2:
+            staged = Path(sys.argv[1])
+            patch=json.loads((root/"archive-recovery/fixtures/2026-12-02-cumulative-archive-patch.json").read_text())
+            archive.preserve_same_day_corrections(repo,issue,staged,patch)
+            try:
+                archive.preserve_same_day_corrections(repo,issue,staged)
+            except ValueError as e:
+                assert "regress" in str(e)
+            else:
+                raise AssertionError("unapproved published modifications passed")
+            wrong=json.loads(json.dumps(patch))
+            next(r for r in wrong["changes"] if r["previous_decision"]=="publish")["previous_title"]="wrong title"
+            try:
+                archive.preserve_same_day_corrections(repo,issue,staged,wrong)
+            except ValueError as e:
+                assert "manual correction" in str(e)
+            else:
+                raise AssertionError("wrong published title passed")
     finally:
         subprocess.run(["git","worktree","remove","--force",str(repo)],cwd=root,check=True)
 print("actual same-day correction preserved; original stale issue rejected")
