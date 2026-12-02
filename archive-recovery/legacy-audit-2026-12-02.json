@@ -1,0 +1,1153 @@
+{
+  "contract": "night-signal-legacy-history-audit-v1",
+  "audited_on_jst": "2026-12-02",
+  "scope": "26 sampled original commits with review_unavailable in backlog-2026-12-02; no global completeness claim",
+  "counts": {
+    "original_review_unavailable": 26,
+    "legacy_decisions_exact_candidate_title_match": 11,
+    "legacy_candidates_with_adopt_or_reject": 374,
+    "legacy_insufficient_evidence_rejections_requiring_materiality_audit": 58,
+    "legacy_issue_without_complete_candidate_ledger": 9,
+    "legacy_issue_state_missing": 6
+  },
+  "dates": [
+    {
+      "date": "2026-07-15",
+      "ref": "8426707f5bca234114e8422924d5141e333fbe39",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-07-15/evidence.json",
+        "state/2026-07-15/issue.json",
+        "state/2026-07-15/runtime_checkpoint.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "legacy_issue_without_candidate_decision_ledger",
+      "issue_manifest": {
+        "date": "2026-07-15",
+        "ref": "8426707f5bca234114e8422924d5141e333fbe39",
+        "cards": 40,
+        "coverage_keys": [
+          "contract_version",
+          "date",
+          "collection_completed_at_jst",
+          "collection_mode",
+          "evidence_sha256",
+          "editor_contract_sha256"
+        ],
+        "coverage_counts": {
+          "contract_version": "2026-07-11.02",
+          "date": "2026-07-15",
+          "collection_completed_at_jst": "2026-07-15T18:51:32+09:00",
+          "collection_mode": "github_models_unattended",
+          "evidence_sha256": "75b43802e5a42c9dc65d0ca051fba310957a253a5d3f6be6dd335d05745b36d0",
+          "editor_contract_sha256": "45a4cf815d0ac95a71c0023d576c56d6d39d8ab5345e9ab71aa49cafd32b5df1"
+        },
+        "coverage_pending": {}
+      }
+    },
+    {
+      "date": "2026-07-14",
+      "ref": "cc265f5a02687cf26457bfd499bc8e56a7b7105a",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-07-14/evidence.json",
+        "state/2026-07-14/issue.json",
+        "state/2026-07-14/runtime_checkpoint.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "legacy_issue_without_candidate_decision_ledger",
+      "issue_manifest": {
+        "date": "2026-07-14",
+        "ref": "cc265f5a02687cf26457bfd499bc8e56a7b7105a",
+        "cards": 20,
+        "coverage_keys": [
+          "contract_version",
+          "date",
+          "collection_completed_at_jst",
+          "collection_mode",
+          "evidence_sha256",
+          "editor_contract_sha256"
+        ],
+        "coverage_counts": {
+          "contract_version": "2026-07-11.02",
+          "date": "2026-07-14",
+          "collection_completed_at_jst": "2026-07-14T23:58:54+09:00",
+          "collection_mode": "github_models_unattended",
+          "evidence_sha256": "cf83ecf998dc1d4c479292b9fddbf5549b4e62da947d441a008e7b5514ca789d",
+          "editor_contract_sha256": "90ef7d51da5cbc39c3fee090fc670f0f44d81d33c775823d9b35805b97362d87"
+        },
+        "coverage_pending": {}
+      }
+    },
+    {
+      "date": "2026-07-13",
+      "ref": "35a2841a2b12767cc7b01c8b4c0bf64336e98c87",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-07-13/editor_checkpoint.json",
+        "state/2026-07-13/evidence.json",
+        "state/2026-07-13/issue.json",
+        "state/2026-07-13/runtime_checkpoint.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "legacy_issue_without_candidate_decision_ledger",
+      "issue_manifest": {
+        "date": "2026-07-13",
+        "ref": "35a2841a2b12767cc7b01c8b4c0bf64336e98c87",
+        "cards": 643,
+        "coverage_keys": [
+          "contract_version",
+          "date",
+          "collection_completed_at_jst",
+          "collection_mode",
+          "evidence_sha256",
+          "editor_contract_sha256"
+        ],
+        "coverage_counts": {
+          "contract_version": "2026-07-11.02",
+          "date": "2026-07-13",
+          "collection_completed_at_jst": "2026-07-13T21:33:45+09:00",
+          "collection_mode": "github_models_unattended",
+          "evidence_sha256": "1fe66ae5512ae68ea2b63640fc3e4382e0548f15584d54fbd761397a22e55e23",
+          "editor_contract_sha256": "bcbc831190d737c35db262dd86fb6aa0f667e2f09c775b38bd98c7b1715dba9b"
+        },
+        "coverage_pending": {}
+      }
+    },
+    {
+      "date": "2026-07-04",
+      "ref": "f4f12b555e463b55365b61d4442e2f3f3f95e953",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-07-04/evidence.json",
+        "state/2026-07-04/issue.json",
+        "state/2026-07-04/runtime_checkpoint.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "legacy_issue_without_candidate_decision_ledger",
+      "issue_manifest": {
+        "date": "2026-07-04",
+        "ref": "f4f12b555e463b55365b61d4442e2f3f3f95e953",
+        "cards": 4,
+        "coverage_keys": [
+          "contract_version",
+          "date",
+          "collection_completed_at_jst",
+          "collection_mode",
+          "evidence_sha256",
+          "editor_contract_sha256"
+        ],
+        "coverage_counts": {
+          "contract_version": "2026-07-04.01",
+          "date": "2026-07-04",
+          "collection_completed_at_jst": "2026-07-04T21:05:11+09:00",
+          "collection_mode": "github_models_unattended",
+          "evidence_sha256": "85711eae10fac17cf966e266dd9209d4b6ad57926748f49e0bc7b00d8f6a12f9",
+          "editor_contract_sha256": "08aec0da4aca3c68a11efb813998691d576f01074f26486c3ccd3d9829f9553b"
+        },
+        "coverage_pending": {}
+      }
+    },
+    {
+      "date": "2026-07-03",
+      "ref": "c279bce64ca5683103531410abc9bd597a391712",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-07-03/evidence.json",
+        "state/2026-07-03/issue.json",
+        "state/2026-07-03/runtime_checkpoint.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "legacy_issue_without_candidate_decision_ledger",
+      "issue_manifest": {
+        "date": "2026-07-03",
+        "ref": "c279bce64ca5683103531410abc9bd597a391712",
+        "cards": 3,
+        "coverage_keys": [
+          "contract_version",
+          "date",
+          "collection_completed_at_jst",
+          "collection_mode",
+          "evidence_sha256",
+          "editor_contract_sha256"
+        ],
+        "coverage_counts": {
+          "contract_version": "2026-06-30.01",
+          "date": "2026-07-03",
+          "collection_completed_at_jst": "2026-07-03T21:10:50+09:00",
+          "collection_mode": "github_models_unattended",
+          "evidence_sha256": "cc684b0a248eb26958358546de1daca6f6853405320bd9bdfdca4d8e92fe3d7e",
+          "editor_contract_sha256": "315d98ac64d973da885a4406e78d43e0dfe63a97852147cec95c227a0c546609"
+        },
+        "coverage_pending": {}
+      }
+    },
+    {
+      "date": "2026-07-02",
+      "ref": "59e6a5a7f48ccb8465b26678eec626e87d17c6bd",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-07-02/evidence.json",
+        "state/2026-07-02/issue.json",
+        "state/2026-07-02/runtime_checkpoint.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "legacy_issue_without_candidate_decision_ledger",
+      "issue_manifest": {
+        "date": "2026-07-02",
+        "ref": "59e6a5a7f48ccb8465b26678eec626e87d17c6bd",
+        "cards": 7,
+        "coverage_keys": [
+          "contract_version",
+          "date",
+          "collection_completed_at_jst",
+          "collection_mode",
+          "evidence_sha256",
+          "editor_contract_sha256"
+        ],
+        "coverage_counts": {
+          "contract_version": "2026-06-30.01",
+          "date": "2026-07-02",
+          "collection_completed_at_jst": "2026-07-02T20:26:50+09:00",
+          "collection_mode": "github_models_unattended",
+          "evidence_sha256": "3fe962bb9a4601b30c11de6b6798700fb1de550c51ebb3d3bd109d87888691e4",
+          "editor_contract_sha256": "4c9a7a19ad971f1f1b0689f6674c84792fb00b1d3aa84f05e25d971f95853a28"
+        },
+        "coverage_pending": {}
+      }
+    },
+    {
+      "date": "2026-07-01",
+      "ref": "8da6c441a2e2c601071fa57ad2ad4e88eaaa672f",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-07-01/evidence.json",
+        "state/2026-07-01/issue.json",
+        "state/2026-07-01/runtime_checkpoint.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "legacy_issue_without_candidate_decision_ledger",
+      "issue_manifest": {
+        "date": "2026-07-01",
+        "ref": "8da6c441a2e2c601071fa57ad2ad4e88eaaa672f",
+        "cards": 13,
+        "coverage_keys": [
+          "contract_version",
+          "date",
+          "collection_completed_at_jst",
+          "collection_mode",
+          "evidence_sha256"
+        ],
+        "coverage_counts": {
+          "contract_version": "2026-06-30.01",
+          "date": "2026-07-01",
+          "collection_completed_at_jst": "2026-07-01T21:35:52+09:00",
+          "collection_mode": "github_models_unattended",
+          "evidence_sha256": "bd56dd30c05bdd5f081ccccf215dff7aea715b38eb6191fa68b8edad293bf503"
+        },
+        "coverage_pending": {}
+      }
+    },
+    {
+      "date": "2026-06-30",
+      "ref": "1fd7b745251b2a896b01821d134c3551cd6a22fe",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-06-30/evidence.json",
+        "state/2026-06-30/issue.json",
+        "state/2026-06-30/runtime_checkpoint.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "legacy_issue_without_candidate_decision_ledger",
+      "issue_manifest": {
+        "date": "2026-06-30",
+        "ref": "1fd7b745251b2a896b01821d134c3551cd6a22fe",
+        "cards": 18,
+        "coverage_keys": [
+          "contract_version",
+          "date",
+          "collection_completed_at_jst",
+          "collection_mode",
+          "evidence_sha256"
+        ],
+        "coverage_counts": {
+          "contract_version": "2026-06-28.01",
+          "date": "2026-06-30",
+          "collection_completed_at_jst": "2026-06-30T20:28:58+09:00",
+          "collection_mode": "github_models_unattended",
+          "evidence_sha256": "3bcc80d70a025d5779c81c40eccdaa87d4df3426c1fa0ca17bb5c3e414957a97"
+        },
+        "coverage_pending": {}
+      }
+    },
+    {
+      "date": "2026-06-29",
+      "ref": "d11a23048b9527e713daacc09d1d7c62a90b191d",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-06-29/evidence.json",
+        "state/2026-06-29/issue.json",
+        "state/2026-06-29/runtime_checkpoint.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "legacy_issue_without_candidate_decision_ledger",
+      "issue_manifest": {
+        "date": "2026-06-29",
+        "ref": "d11a23048b9527e713daacc09d1d7c62a90b191d",
+        "cards": 27,
+        "coverage_keys": [
+          "contract_version",
+          "date",
+          "collection_completed_at_jst",
+          "collection_mode",
+          "evidence_sha256"
+        ],
+        "coverage_counts": {
+          "contract_version": "2026-06-28.01",
+          "date": "2026-06-29",
+          "collection_completed_at_jst": "2026-06-29T23:07:14+09:00",
+          "collection_mode": "github_models_unattended",
+          "evidence_sha256": "9bd91c913eb4e8ac8778e61f92754be63c33a1bad1b99952a99ebcaa893bc260"
+        },
+        "coverage_pending": {}
+      }
+    },
+    {
+      "date": "2026-06-27",
+      "ref": "0951ca7d442bcda7d3d430ed0810d9e0dfd03aca",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-06-27/candidates.jsonl",
+        "state/2026-06-27/cards.jsonl",
+        "state/2026-06-27/collection_plan.json",
+        "state/2026-06-27/coverage_manifest.json",
+        "state/2026-06-27/decisions.jsonl",
+        "state/2026-06-27/eval_report.json",
+        "state/2026-06-27/findings.jsonl",
+        "state/2026-06-27/issue.json",
+        "state/2026-06-27/observations.jsonl",
+        "state/2026-06-27/research_bundle.json",
+        "state/2026-06-27/runtime_checkpoint.json",
+        "state/2026-06-27/source_review.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "all_saved_candidates_adjudicated_under_legacy_contract",
+      "decision_audit": {
+        "state": "publication_ready",
+        "blockers": [],
+        "candidates": 16,
+        "decisions": 16,
+        "decision_types": {
+          "adopt": 6,
+          "reject": 10
+        },
+        "candidate_title_key": [
+          "category",
+          "change_class",
+          "counter_evidence_checked",
+          "material_facts",
+          "source_published_date",
+          "source_urls",
+          "summary",
+          "title",
+          "watch_topic_id"
+        ],
+        "candidate_ids_unique": true,
+        "decision_ids_unique": true,
+        "exact_title_multiset": true,
+        "candidate_titles_without_decision": [],
+        "rejection_reason_classes": {
+          "(adopt)": 6,
+          "no_material_change": 10
+        }
+      }
+    },
+    {
+      "date": "2026-06-26",
+      "ref": "3183b7170bf2a6840bab19be4653bd4ac660ba4f",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-06-26/candidates.jsonl",
+        "state/2026-06-26/cards.jsonl",
+        "state/2026-06-26/collection_plan.json",
+        "state/2026-06-26/coverage_manifest.json",
+        "state/2026-06-26/decisions.jsonl",
+        "state/2026-06-26/eval_report.json",
+        "state/2026-06-26/findings.jsonl",
+        "state/2026-06-26/issue.json",
+        "state/2026-06-26/observations.jsonl",
+        "state/2026-06-26/research_bundle.json",
+        "state/2026-06-26/runtime_checkpoint.json",
+        "state/2026-06-26/source_review.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "all_saved_candidates_adjudicated_under_legacy_contract",
+      "decision_audit": {
+        "state": "publication_ready",
+        "blockers": [],
+        "candidates": 24,
+        "decisions": 24,
+        "decision_types": {
+          "adopt": 17,
+          "reject": 7
+        },
+        "candidate_title_key": [
+          "category",
+          "change_class",
+          "counter_evidence_checked",
+          "material_facts",
+          "source_published_date",
+          "source_urls",
+          "summary",
+          "title",
+          "watch_topic_id"
+        ],
+        "candidate_ids_unique": true,
+        "decision_ids_unique": true,
+        "exact_title_multiset": true,
+        "candidate_titles_without_decision": [],
+        "rejection_reason_classes": {
+          "(adopt)": 17,
+          "no_material_change": 7
+        }
+      }
+    },
+    {
+      "date": "2026-06-24",
+      "ref": "bd7965f84a6fa5bb9a24dc4ed926b31b930615fc",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-06-24/candidates.jsonl",
+        "state/2026-06-24/cards.jsonl",
+        "state/2026-06-24/collection_plan.json",
+        "state/2026-06-24/coverage_manifest.json",
+        "state/2026-06-24/decisions.jsonl",
+        "state/2026-06-24/eval_report.json",
+        "state/2026-06-24/findings.jsonl",
+        "state/2026-06-24/issue.json",
+        "state/2026-06-24/observations.jsonl",
+        "state/2026-06-24/research_bundle.json",
+        "state/2026-06-24/runtime_checkpoint.json",
+        "state/2026-06-24/source_review.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "all_saved_candidates_adjudicated_under_legacy_contract",
+      "decision_audit": {
+        "state": "publication_ready",
+        "blockers": [],
+        "candidates": 23,
+        "decisions": 23,
+        "decision_types": {
+          "adopt": 7,
+          "reject": 16
+        },
+        "candidate_title_key": [
+          "category",
+          "change_class",
+          "counter_evidence_checked",
+          "material_facts",
+          "source_published_date",
+          "source_urls",
+          "summary",
+          "title",
+          "watch_topic_id"
+        ],
+        "candidate_ids_unique": true,
+        "decision_ids_unique": true,
+        "exact_title_multiset": true,
+        "candidate_titles_without_decision": [],
+        "rejection_reason_classes": {
+          "(adopt)": 7,
+          "no_material_change": 14,
+          "duplicate_covered": 2
+        }
+      }
+    },
+    {
+      "date": "2026-06-23",
+      "ref": "820066601e7a56dc221c24f1d8d2cf862397cbc5",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-06-23/candidates.jsonl",
+        "state/2026-06-23/cards.jsonl",
+        "state/2026-06-23/collection_plan.json",
+        "state/2026-06-23/coverage_manifest.json",
+        "state/2026-06-23/decisions.jsonl",
+        "state/2026-06-23/eval_report.json",
+        "state/2026-06-23/findings.jsonl",
+        "state/2026-06-23/issue.json",
+        "state/2026-06-23/observations.jsonl",
+        "state/2026-06-23/research_bundle.json",
+        "state/2026-06-23/runtime_checkpoint.json",
+        "state/2026-06-23/source_review.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "all_saved_candidates_adjudicated_under_legacy_contract",
+      "decision_audit": {
+        "state": "publication_ready",
+        "blockers": [],
+        "candidates": 12,
+        "decisions": 12,
+        "decision_types": {
+          "adopt": 3,
+          "reject": 9
+        },
+        "candidate_title_key": [
+          "category",
+          "change_class",
+          "counter_evidence_checked",
+          "material_facts",
+          "source_published_date",
+          "source_urls",
+          "summary",
+          "title",
+          "watch_topic_id"
+        ],
+        "candidate_ids_unique": true,
+        "decision_ids_unique": true,
+        "exact_title_multiset": true,
+        "candidate_titles_without_decision": [],
+        "rejection_reason_classes": {
+          "(adopt)": 3,
+          "insufficient_evidence": 9
+        }
+      },
+      "insufficient_evidence_rejections": [
+        {
+          "title": "ChatGPT と進める南極自転車横断トレーニング",
+          "reason": "詳細な技術的変化や影響が不明で記事化には至らないため。"
+        },
+        {
+          "title": "ソフトバンク、富士山頂で「SoftBank 5G」を提供 7月上旬には5G SA展開へ",
+          "reason": "重要な技術展開だが、確定した影響や詳細な数値が不足しているため記事化には至らず。"
+        },
+        {
+          "title": "FIAがラリー2車両へのWRCキット装着を承認",
+          "reason": "F1関連ではなくラリー競技の技術規定変更のため"
+        },
+        {
+          "title": "FIAが『WRC27』の新技術規定を承認",
+          "reason": "F1ではなくWRCラリーの技術規定変更のため"
+        },
+        {
+          "title": "SpaceX株が2026年6月23日に下落",
+          "reason": "株価下落の具体的な理由や影響が不明確で重要な変化と判断できないため。"
+        },
+        {
+          "title": "YOASOBI ASIA 10-CITY DOME & STADIUMツアー発表",
+          "reason": "記事化に必要な確定情報が不足している。"
+        },
+        {
+          "title": "YOASOBI「THE BOOK for,」インタビュー公開",
+          "reason": "記事化に必要な確定情報が不足している。"
+        },
+        {
+          "title": "児玉化学工業がインドで新会社開所式を実施",
+          "reason": "記事化に必要な確定情報が不足している。"
+        },
+        {
+          "title": "千葉ジェッツ所属スタッフに対するB.LEAGUEからの懲罰決定",
+          "reason": "宇都宮ブレックスのスタッフ契約変更情報ではないため"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-22",
+      "ref": "078d82a63fc7c76939daed932a6bb1d0d423361b",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-06-22/candidates.jsonl",
+        "state/2026-06-22/cards.jsonl",
+        "state/2026-06-22/collection_plan.json",
+        "state/2026-06-22/coverage_manifest.json",
+        "state/2026-06-22/decisions.jsonl",
+        "state/2026-06-22/eval_report.json",
+        "state/2026-06-22/findings.jsonl",
+        "state/2026-06-22/issue.json",
+        "state/2026-06-22/observations.jsonl",
+        "state/2026-06-22/research_bundle.json",
+        "state/2026-06-22/runtime_checkpoint.json",
+        "state/2026-06-22/source_review.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "all_saved_candidates_adjudicated_under_legacy_contract",
+      "decision_audit": {
+        "state": "publication_ready",
+        "blockers": [],
+        "candidates": 45,
+        "decisions": 45,
+        "decision_types": {
+          "adopt": 3,
+          "reject": 42
+        },
+        "candidate_title_key": [
+          "category",
+          "change_class",
+          "counter_evidence_checked",
+          "material_facts",
+          "source_published_date",
+          "source_urls",
+          "summary",
+          "title",
+          "watch_topic_id"
+        ],
+        "candidate_ids_unique": true,
+        "decision_ids_unique": true,
+        "exact_title_multiset": true,
+        "candidate_titles_without_decision": [],
+        "rejection_reason_classes": {
+          "(adopt)": 3,
+          "insufficient_evidence": 6,
+          "no_material_change": 36
+        }
+      },
+      "insufficient_evidence_rejections": [
+        {
+          "title": "サムスン電子、全社員にChatGPT全面導入へ",
+          "reason": "記事化に必要な確定情報が不足している。"
+        },
+        {
+          "title": "ChatGPTが日本で広告表示を開始",
+          "reason": "記事化に必要な確定情報が不足している。"
+        },
+        {
+          "title": "YOASOBI「THE BOOK for,」インタビュー公開",
+          "reason": "新規の公式発表や具体的な活動変更ではなく、背景説明記事のため。"
+        },
+        {
+          "title": "【指標発表予定】21:30 5月カナダCPI(トレーダーズ・ウェブ) - Yahoo!ファイナンス",
+          "reason": "インドやベトナムの経済指標ではなくカナダのCPI発表予定のため。"
+        },
+        {
+          "title": "フェラーリ・チャレンジ・北アメリカ 第4戦 ラグナ・セカ : トロフェオ ピレリ レース1",
+          "reason": "北米経済の主要経済指標や政策変更ではなく、スポーツイベントの開催情報のため。"
+        },
+        {
+          "title": "フェラーリ・チャレンジ・北アメリカ 第4戦 ラグナ・セカ : コッパ シェル レース1",
+          "reason": "北米経済の主要経済指標や政策変更ではなく、スポーツイベントの開催情報のため。"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-21",
+      "ref": "6bbacbba3fad29498e8838d2d844bdd969266ef9",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-06-21/candidates.jsonl",
+        "state/2026-06-21/cards.jsonl",
+        "state/2026-06-21/collection_plan.json",
+        "state/2026-06-21/coverage_manifest.json",
+        "state/2026-06-21/decisions.jsonl",
+        "state/2026-06-21/eval_report.json",
+        "state/2026-06-21/findings.jsonl",
+        "state/2026-06-21/issue.json",
+        "state/2026-06-21/observations.jsonl",
+        "state/2026-06-21/research_bundle.json",
+        "state/2026-06-21/runtime_checkpoint.json",
+        "state/2026-06-21/source_review.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "all_saved_candidates_adjudicated_under_legacy_contract",
+      "decision_audit": {
+        "state": "publication_ready",
+        "blockers": [],
+        "candidates": 44,
+        "decisions": 44,
+        "decision_types": {
+          "adopt": 2,
+          "reject": 42
+        },
+        "candidate_title_key": [
+          "category",
+          "change_class",
+          "counter_evidence_checked",
+          "material_facts",
+          "source_published_date",
+          "source_urls",
+          "summary",
+          "title",
+          "watch_topic_id"
+        ],
+        "candidate_ids_unique": true,
+        "decision_ids_unique": true,
+        "exact_title_multiset": true,
+        "candidate_titles_without_decision": [],
+        "rejection_reason_classes": {
+          "(adopt)": 2,
+          "insufficient_evidence": 8,
+          "no_material_change": 34
+        }
+      },
+      "insufficient_evidence_rejections": [
+        {
+          "title": "ロレアルとOpenAIがChatGPTで美容分野を革新",
+          "reason": "詳細な影響や導入規模の情報が不足しているため記事化には至らず。"
+        },
+        {
+          "title": "Repsol Hondaトライアルチームのボウ選手がカメリーノで2勝",
+          "reason": "競技結果は重要だが市場や製品戦略への影響が示されていない"
+        },
+        {
+          "title": "韓国個人投資家、SpaceXに約3,200億円を投資",
+          "reason": "記事化に必要な確定情報が不足している。"
+        },
+        {
+          "title": "日本経済の変身は2026年も進む 野村證券・森田京平",
+          "reason": "具体的な数値や政策変更の記載がなく、重要な新事実とは言えないため。"
+        },
+        {
+          "title": "YOASOBI・Ayaseとikuraのタトゥー変化に注目",
+          "reason": "外見の変化は話題だが、公式の新商品やツアー変更ではないため記事化には至らず。"
+        },
+        {
+          "title": "TK from 凛として時雨、初の北米ツアー完走",
+          "reason": "音楽ツアーは北米経済の直接的な変化ではないため記事化対象外"
+        },
+        {
+          "title": "レバンガ新アリーナを真駒内公園に 札幌・南区有志が要望書",
+          "reason": "宇都宮ブレックスの新アリーナ情報ではなく、札幌のレバンガ北海道関連の話題のため。"
+        },
+        {
+          "title": "「ピックルボール」で100人が汗 アークタウン宇都宮で体験会開催",
+          "reason": "宇都宮ブレックスのチーム運営や試合日程に関わる情報ではないため。"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-20",
+      "ref": "e69e9af5cb447b9522a1330818744040bdd39b9f",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-06-20/candidates.jsonl",
+        "state/2026-06-20/cards.jsonl",
+        "state/2026-06-20/collection_plan.json",
+        "state/2026-06-20/coverage_manifest.json",
+        "state/2026-06-20/decisions.jsonl",
+        "state/2026-06-20/eval_report.json",
+        "state/2026-06-20/findings.jsonl",
+        "state/2026-06-20/issue.json",
+        "state/2026-06-20/observations.jsonl",
+        "state/2026-06-20/research_bundle.json",
+        "state/2026-06-20/runtime_checkpoint.json",
+        "state/2026-06-20/source_review.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "all_saved_candidates_adjudicated_under_legacy_contract",
+      "decision_audit": {
+        "state": "publication_ready",
+        "blockers": [],
+        "candidates": 47,
+        "decisions": 47,
+        "decision_types": {
+          "adopt": 2,
+          "reject": 45
+        },
+        "candidate_title_key": [
+          "category",
+          "change_class",
+          "counter_evidence_checked",
+          "material_facts",
+          "source_published_date",
+          "source_urls",
+          "summary",
+          "title",
+          "watch_topic_id"
+        ],
+        "candidate_ids_unique": true,
+        "decision_ids_unique": true,
+        "exact_title_multiset": true,
+        "candidate_titles_without_decision": [],
+        "rejection_reason_classes": {
+          "(adopt)": 2,
+          "insufficient_evidence": 14,
+          "no_material_change": 31
+        }
+      },
+      "insufficient_evidence_rejections": [
+        {
+          "title": "ChatGPT内に広告表示、日本でOpenAIが展開 電通や博報堂が仲介",
+          "reason": "広告表示開始は重要だが、モデル投入の具体的変化と比べて単独では記事化に至らず。"
+        },
+        {
+          "title": "「OPPO Reno15 A」をワイモバイルで6月25日に発売",
+          "reason": "重要度が限定的で主要な技術変化や市場影響ではないため。"
+        },
+        {
+          "title": "Honda株価の動向に関する最新情報は未確認",
+          "reason": "株価の具体的な変動情報が提供されていないため。"
+        },
+        {
+          "title": "Hondaの中国販売に関する新たなデータは未確認",
+          "reason": "中国販売の具体的な数値や動向が示されていないため。"
+        },
+        {
+          "title": "Hondaの新製品予約・受注に関する最新情報は未確認",
+          "reason": "新製品の受注数や予約状況の具体的な情報がないため。"
+        },
+        {
+          "title": "Hondaの地域別生産・在庫に関する新情報は未確認",
+          "reason": "地域別の生産・在庫データが提供されていないため。"
+        },
+        {
+          "title": "YOASOBI「UNDEAD」MV再生回数1億回突破",
+          "reason": "再生回数の節目は重要だが、新作リリースやツアー変更ではないため記事化には至らない。"
+        },
+        {
+          "title": "幾田りらソロツアー密着映像公開",
+          "reason": "映像公開はファン向け情報であり、ツアー日程や内容の大幅変更ではないため記事化には至らない。"
+        },
+        {
+          "title": "YOASOBI・Ayaseのタトゥー変化に驚きの声",
+          "reason": "外見の変化は話題だが、音楽活動や商品リリースの直接的な変化ではないため記事化は見送る。"
+        },
+        {
+          "title": "インド全国コアCPI、5月は1.4％上昇 コメ類下落で4カ月連続1％台",
+          "reason": "記事化に必要な確定情報が不足している。"
+        },
+        {
+          "title": "近大附属豊岡高校の生徒がアメリカの高校生と英語で交流 国際交流イベント開催",
+          "reason": "経済・政策の重要な変化ではなく文化交流イベントのため"
+        },
+        {
+          "title": "TK from 凛として時雨、初の北米ツアー完走",
+          "reason": "経済や政策の変化ではなく音楽ツアーの完了報告のため"
+        },
+        {
+          "title": "BOYNEXTDOOR 北米ツアー公演予約案内",
+          "reason": "経済政策や投資に直接関係しない音楽イベントの案内のため"
+        },
+        {
+          "title": "フェラーリ・チャレンジ・北アメリカ 第4戦 ラグナ・セカ レース2",
+          "reason": "経済・政策の変化ではなくモータースポーツイベントのため"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-19",
+      "ref": "b19ff3ee5f520805c28529f7f17f13f46375b103",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-06-19/candidates.jsonl",
+        "state/2026-06-19/cards.jsonl",
+        "state/2026-06-19/collection_plan.json",
+        "state/2026-06-19/coverage_manifest.json",
+        "state/2026-06-19/decisions.jsonl",
+        "state/2026-06-19/eval_report.json",
+        "state/2026-06-19/findings.jsonl",
+        "state/2026-06-19/issue.json",
+        "state/2026-06-19/observations.jsonl",
+        "state/2026-06-19/research_bundle.json",
+        "state/2026-06-19/source_review.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "all_saved_candidates_adjudicated_under_legacy_contract",
+      "decision_audit": {
+        "state": "publication_ready",
+        "blockers": [],
+        "candidates": 23,
+        "decisions": 23,
+        "decision_types": {
+          "adopt": 7,
+          "reject": 16
+        },
+        "candidate_title_key": [
+          "category",
+          "change_class",
+          "counter_evidence_checked",
+          "material_facts",
+          "source_published_date",
+          "source_urls",
+          "summary",
+          "title",
+          "watch_topic_id"
+        ],
+        "candidate_ids_unique": true,
+        "decision_ids_unique": true,
+        "exact_title_multiset": true,
+        "candidate_titles_without_decision": [],
+        "rejection_reason_classes": {
+          "(adopt)": 7,
+          "insufficient_evidence": 16
+        }
+      },
+      "insufficient_evidence_rejections": [
+        {
+          "title": "OpenAIがChatGPT内に広告表示を日本で展開、電通や博報堂が仲介",
+          "reason": "広告展開は重要だが詳細な影響や数値が不足し記事化には至らず。"
+        },
+        {
+          "title": "ロレアルとOpenAIがビューティー領域で協業、ChatGPT上でバーチャルメイク体験を推進",
+          "reason": "協業発表は新規だが具体的成果や影響の詳細が不足しているため記事化見送り。"
+        },
+        {
+          "title": "ChatGPT広告の日本上陸で生成AI各社の哲学の違いが浮き彫りに",
+          "reason": "哲学の違いは興味深いが具体的な新機能や影響の証拠が不足。"
+        },
+        {
+          "title": "電通と博報堂がChatGPT広告の国内ローンチパートナーに、OpenAIと直接連携",
+          "reason": "パートナー発表は重要だが詳細な影響や数値が不足し記事化には至らず。"
+        },
+        {
+          "title": "ワイモバイル、OPPO Reno15 Aを6月25日に発売",
+          "reason": "製品発売の告知で市場影響の即時性や規模が限定的なため記事化には至らず。"
+        },
+        {
+          "title": "三菱自動車、軽乗用EV『eKクロス EV』を一部改良",
+          "reason": "三菱自動車の製品改良でありホンダの直接の変化ではないため。"
+        },
+        {
+          "title": "レッドブル、エンジン開発救済措置に不服",
+          "reason": "記事化に必要な確定情報が不足している。"
+        },
+        {
+          "title": "メルセデス、ADUOでのPU追加開発を高評価",
+          "reason": "記事化に必要な確定情報が不足している。"
+        },
+        {
+          "title": "幾田りらソロツアー映像公開、サプライズゲスト登場など語る",
+          "reason": "ライブ映像公開は重要だが大きなスケジュール変更や新商品発表ではないため。"
+        },
+        {
+          "title": "都区部コアCPI、1.6％上昇で前月から拡大の見込み",
+          "reason": "記事化に必要な確定情報が不足している。"
+        },
+        {
+          "title": "日本の5月コアコアCPIは1.8％に鈍化し高止まり局面へ",
+          "reason": "日本の物価動向はインドのCPIとは別の市場背景のため直接の重要変化ではない。"
+        },
+        {
+          "title": "7月までの米追加利下げを完全織り込み、CPIが雇用統計の影響を消す",
+          "reason": "米国の金融政策動向はインドのCPIとは直接関連しないため重要変化とは判断しない。"
+        },
+        {
+          "title": "「シンチャオ！ふなばし Vietnam Fes 2026」開催決定",
+          "reason": "国際交流イベント開催は経済指標の変化ではなく定例的な文化交流イベントのため。"
+        },
+        {
+          "title": "TK from 凛として時雨、初の北米ツアー完走",
+          "reason": "経済・政策の直接的な変化ではなく文化・イベントの完了報告のため"
+        },
+        {
+          "title": "フェラーリ・チャレンジ・北アメリカ 第4戦 ラグナ・セカ レース結果",
+          "reason": "経済政策や市場への直接影響がないスポーツイベント結果のため"
+        },
+        {
+          "title": "インフロニア B.LEAGUE U18 REGIONAL LEAGUE 2026中地区 開幕",
+          "reason": "宇都宮ブレックスの直接の試合結果や契約情報ではないため。"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-14",
+      "ref": "7f33cae98d2057e3dea2a2bf1039455047d5ec1f",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-06-14/candidates.jsonl",
+        "state/2026-06-14/cards.jsonl",
+        "state/2026-06-14/collection_plan.json",
+        "state/2026-06-14/coverage_manifest.json",
+        "state/2026-06-14/decisions.jsonl",
+        "state/2026-06-14/eval_report.json",
+        "state/2026-06-14/findings.jsonl",
+        "state/2026-06-14/issue.json",
+        "state/2026-06-14/observations.jsonl",
+        "state/2026-06-14/research_bundle.json",
+        "state/2026-06-14/runtime_checkpoint.json",
+        "state/2026-06-14/runtime_status.json",
+        "state/2026-06-14/source_review.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "all_saved_candidates_adjudicated_under_legacy_contract",
+      "decision_audit": {
+        "state": "publication_ready",
+        "blockers": [],
+        "candidates": 3,
+        "decisions": 3,
+        "decision_types": {
+          "reject": 1,
+          "adopt": 2
+        },
+        "candidate_title_key": [
+          "category",
+          "change_class",
+          "counter_evidence_checked",
+          "material_facts",
+          "source_published_date",
+          "source_urls",
+          "summary",
+          "title",
+          "watch_topic_id"
+        ],
+        "candidate_ids_unique": true,
+        "decision_ids_unique": true,
+        "exact_title_multiset": true,
+        "candidate_titles_without_decision": [],
+        "rejection_reason_classes": {
+          "lower_importance": 1,
+          "(adopt)": 2
+        }
+      }
+    },
+    {
+      "date": "2026-06-13",
+      "ref": "687d935a3a5bbf8fa00ca45e24a08ccdc1146df3",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-06-13/candidates.jsonl",
+        "state/2026-06-13/cards.jsonl",
+        "state/2026-06-13/collection_plan.json",
+        "state/2026-06-13/coverage_manifest.json",
+        "state/2026-06-13/decisions.jsonl",
+        "state/2026-06-13/eval_report.json",
+        "state/2026-06-13/findings.jsonl",
+        "state/2026-06-13/issue.json",
+        "state/2026-06-13/observations.jsonl",
+        "state/2026-06-13/research_bundle.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "all_saved_candidates_adjudicated_under_legacy_contract",
+      "decision_audit": {
+        "state": "publication_ready",
+        "blockers": [],
+        "candidates": 86,
+        "decisions": 86,
+        "decision_types": {
+          "adopt": 5,
+          "reject": 81
+        },
+        "candidate_title_key": [
+          "category",
+          "change_class",
+          "counter_evidence_checked",
+          "material_facts",
+          "source_published_date",
+          "source_urls",
+          "summary",
+          "title",
+          "watch_topic_id"
+        ],
+        "candidate_ids_unique": true,
+        "decision_ids_unique": true,
+        "exact_title_multiset": true,
+        "candidate_titles_without_decision": [],
+        "rejection_reason_classes": {
+          "(adopt)": 5,
+          "duplicate_covered": 10,
+          "insufficient_evidence": 5,
+          "no_material_change": 56,
+          "lower_importance": 10
+        }
+      },
+      "insufficient_evidence_rejections": [
+        {
+          "title": "ChatGPTとCodexを統合する製品再編の方向を報道",
+          "reason": "責任者インタビューとして製品方向は具体的だが、機能名、対象プラン、提供開始日を伴う公式リリースには至っていない。"
+        },
+        {
+          "title": "ArmとAIインフラ投資は直近3日間に追加条件なし",
+          "reason": "投資テーマの継続報道はあるが、直近3日間に公式の契約条件、金額、稼働時期を裏づける新資料がない。"
+        },
+        {
+          "title": "Starshipは直近3日間に新しい試験結果なし",
+          "reason": "次回試験に関する観測や予測はあるが、公式の実施日、許可、結果として確定した新情報がない。"
+        },
+        {
+          "title": "ベトナムの投資・輸出動向は既存の拡大基調を維持",
+          "reason": "投資案件の報道はあるが、金額、実行時期、政府承認を同時に確認できる直近の直接資料が不足している。"
+        },
+        {
+          "title": "米大統領、USMCAを更新しない意向を表明",
+          "reason": "重要な政治発言だが、協定離脱の正式通告、関税発効日、三カ国の最終合意は確定していない。"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-11",
+      "ref": "476d93264ba8087cf0d5026c987653dc3fb28eaf",
+      "tree_complete": true,
+      "state_files": [
+        "state/2026-06-11/collection_plan.json",
+        "state/2026-06-11/issue.json"
+      ],
+      "review_paths": [],
+      "legacy_status": "all_saved_candidates_adjudicated_under_legacy_contract",
+      "decision_audit": {
+        "state": "publication_ready",
+        "blockers": [],
+        "candidates": 51,
+        "decisions": 51,
+        "decision_types": {
+          "adopt": 6,
+          "reject": 45
+        },
+        "candidate_title_key": [
+          "category",
+          "watch_topic_id",
+          "title",
+          "source_published_date",
+          "source_urls",
+          "change_class",
+          "summary",
+          "material_facts",
+          "counter_evidence_checked"
+        ],
+        "candidate_ids_unique": true,
+        "decision_ids_unique": true,
+        "exact_title_multiset": true,
+        "candidate_titles_without_decision": [],
+        "rejection_reason_classes": {
+          "(adopt)": 6,
+          "no_material_change": 45
+        }
+      }
+    },
+    {
+      "date": "2026-05-31",
+      "ref": "3dfd83a0adc2e4464624419527312181d50d308c",
+      "tree_complete": true,
+      "state_files": [],
+      "review_paths": [],
+      "legacy_status": "issue_state_missing"
+    },
+    {
+      "date": "2026-05-27",
+      "ref": "71363302dfdec614dd67215f8b3201592033a0e2",
+      "tree_complete": true,
+      "state_files": [],
+      "review_paths": [],
+      "legacy_status": "issue_state_missing"
+    },
+    {
+      "date": "2026-05-26",
+      "ref": "ccb922912da56ae9879202cb9f2ed107a608f6be",
+      "tree_complete": true,
+      "state_files": [],
+      "review_paths": [],
+      "legacy_status": "issue_state_missing"
+    },
+    {
+      "date": "2026-05-25",
+      "ref": "134d250e83af6af6e3cc5ccdeddad97fbe2526b9",
+      "tree_complete": true,
+      "state_files": [],
+      "review_paths": [],
+      "legacy_status": "issue_state_missing"
+    },
+    {
+      "date": "2026-05-24",
+      "ref": "07a1814f1b0ef439174cbfacb8c0c51504c83c0e",
+      "tree_complete": true,
+      "state_files": [],
+      "review_paths": [],
+      "legacy_status": "issue_state_missing"
+    },
+    {
+      "date": "2026-05-23",
+      "ref": "dedac232c694a072077f4f83e0f18d6ecf7b8481",
+      "tree_complete": true,
+      "state_files": [],
+      "review_paths": [],
+      "legacy_status": "issue_state_missing"
+    }
+  ]
+}

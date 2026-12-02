@@ -23,7 +23,6 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
           hour="$(TZ=Asia/Tokyo date +%H%M)"
           [[ "$hour" > "0559" && "$hour" < "1200" ]]
           mapfile -t requests < <(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- archive-corrections)
@@ -31,6 +30,19 @@ jobs:
           [[ "${requests[0]}" =~ ^archive-corrections/(20[0-9]{2}-[0-9]{2}-[0-9]{2})/request\.json$ ]]
           issue="${BASH_REMATCH[1]}"
           latest="$(cat .night-signal-issue-date)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]]; then
+            # Only the exact durable installed commit from this same run may
+            # resume. Never replay an old request on a more recent main.
+            [[ "$GITHUB_RUN_ATTEMPT" -ge 2 ]]
+            python3 scripts/night_signal_archive_install_checkpoint.py verify . "$GITHUB_SHA" "$GITHUB_RUN_ID" "$issue"
+            git fetch origin main
+            [[ "$(git rev-parse origin/main)" == "$(git rev-parse HEAD)" ]]
+            echo "ARCHIVE_ISSUE=$issue" >> "$GITHUB_ENV"
+            echo "LATEST_ISSUE=$latest" >> "$GITHUB_ENV"
+            exit 0
+          fi
           # A transient reader transport error must not bypass the audit.
           # Complete the same audit successfully, at most three attempts,
           # before any local installation or remote mutation.
@@ -46,6 +58,8 @@ jobs:
           [[ "$(TZ=Asia/Tokyo date +%H%M)" < "1200" ]]
           python3 scripts/night_signal_archive_publish.py install . "${requests[0]}" "$RUNNER_TEMP/verified-archive"
           git add -- site archive-recovery/corrected
+          python3 scripts/night_signal_archive_install_checkpoint.py record . "$GITHUB_SHA" "$GITHUB_RUN_ID" "$issue"
+          git add -- "archive-recovery/corrected/$issue/installation.json"
           while IFS= read -r path; do
             case "$path" in
               site/archive.html|site/corrections/*|site/"$issue"/*|archive-recovery/corrected/"$issue"/*) ;;
@@ -53,8 +67,6 @@ jobs:
             esac
           done < <(git diff --cached --name-only)
           git diff --cached --exit-code -- ".night-signal-issue-date" "site/index.html" "site/$latest"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Publish verified historical correction for $issue"
           git fetch origin main
           [[ "$(git rev-parse origin/main)" == "$GITHUB_SHA" ]]
@@ -67,19 +79,45 @@ jobs:
         run: |
           set -euo pipefail
           tree="$(git rev-parse HEAD:site)"
-          request_id="archive-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          title="Publish NIGHT SIGNAL $LATEST_ISSUE $request_id"
-          if ! gh workflow run pages.yml --ref main -f "issue_date=$LATEST_ISSUE" -f redeploy_published=true -f test_direct_deployment=true -f "expected_site_tree=$tree" -f "request_id=$request_id"; then
-            echo "Uncertain dispatch; reconcile exact request."
-          fi
+          git fetch origin main
+          [[ "$(git rev-parse origin/main)" == "$(git rev-parse HEAD)" ]]
+          # Stable request keys across attempts: reuse a completed Pages run,
+          # reconcile an uncertain dispatch and allow at most one confirmed
+          # failed deployment retry. No new dispatch for reader-only errors.
+          lookup() {
+            local title="$1" rows
+            rows="$(gh run list --workflow pages.yml --branch main --event workflow_dispatch --limit 100 --json databaseId,displayTitle)" || return 1
+            jq -e --arg title "$title" '([.[] | select(.displayTitle == $title)] | length) <= 1 and (length < 100 or any(.[]; .displayTitle == $title))' <<< "$rows" >/dev/null || return 1
+            jq -r --arg title "$title" '.[] | select(.displayTitle == $title) | .databaseId' <<< "$rows"
+          }
           run_id=""
-          for attempt in $(seq 1 24); do
-            run_id="$(gh run list --workflow pages.yml --branch main --event workflow_dispatch --limit 30 --json databaseId,displayTitle | jq -r --arg title "$title" '.[] | select(.displayTitle == $title) | .databaseId')"
-            [[ -z "$run_id" ]] || break
-            sleep 5
+          for deploy_attempt in 1 2; do
+            [[ "$deploy_attempt" == 1 || "$GITHUB_RUN_ATTEMPT" -ge 2 ]] || exit 1
+            request_id="archive-${GITHUB_RUN_ID}-${deploy_attempt}"
+            title="Publish NIGHT SIGNAL $LATEST_ISSUE $request_id"
+            run_id="$(lookup "$title")"
+            if [[ -z "$run_id" ]]; then
+              git fetch origin main
+              [[ "$(git rev-parse origin/main)" == "$(git rev-parse HEAD)" ]]
+              if ! gh workflow run pages.yml --ref main -f "issue_date=$LATEST_ISSUE" -f redeploy_published=true -f test_direct_deployment=true -f "expected_site_tree=$tree" -f "request_id=$request_id"; then
+                echo "Uncertain dispatch; reconcile exact request."
+              fi
+              for attempt in $(seq 1 24); do
+                run_id="$(lookup "$title")"
+                [[ -z "$run_id" ]] || break
+                sleep 5
+              done
+            fi
+            [[ "$run_id" =~ ^[0-9]+$ ]]
+            gh run watch "$run_id" --exit-status || true
+            outcome="$(gh run view "$run_id" --json status,conclusion)"
+            [[ "$(jq -r .status <<< "$outcome")" == completed ]]
+            conclusion="$(jq -r .conclusion <<< "$outcome")"
+            if [[ "$conclusion" == success ]]; then break; fi
+            [[ "$conclusion" =~ ^(failure|cancelled|timed_out)$ ]]
+            [[ "$deploy_attempt" == 1 ]] || exit 1
           done
-          [[ "$run_id" =~ ^[0-9]+$ ]]
-          gh run watch "$run_id" --exit-status
+          [[ "$conclusion" == success ]]
           verified=false
           for attempt in $(seq 1 10); do
             if python3 scripts/night_signal_archive_publish.py verify . "$ARCHIVE_ISSUE" > "$RUNNER_TEMP/archive-verified.json"; then
