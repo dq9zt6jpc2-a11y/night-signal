@@ -234,8 +234,12 @@ jobs:
           fi
           {
             if [[ "${OPERATOR_CORRECTION:-}" == "true" ]]; then
-              python3 scripts/night_signal_plus_editor.py "$ISSUE_DATE" --apply-review "$RUNNER_TEMP/editor_review.json"
-              cp "$RUNNER_TEMP/editor_review.json" "state/$ISSUE_DATE/editor_review.json"
+              if jq -e 'has("source_commit")' "$RUNNER_TEMP/operator-patch.json" >/dev/null; then
+                python3 scripts/night_signal_frozen_operator_replay.py . "$ISSUE_DATE" "$RUNNER_TEMP/operator-patch.json"
+              else
+                python3 scripts/night_signal_plus_editor.py "$ISSUE_DATE" --apply-review "$RUNNER_TEMP/editor_review.json"
+                cp "$RUNNER_TEMP/editor_review.json" "state/$ISSUE_DATE/editor_review.json"
+              fi
             elif [[ -n "$INDEPENDENT_RUN_ID" ]]; then
               jq -e --arg issue "$ISSUE_DATE" '
                 .issue_date == $issue and .evaluation.provider == "cloudflare-workers-ai"

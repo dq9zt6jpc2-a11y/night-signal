@@ -68,3 +68,19 @@ in input payload bytes, not proof of token savings or production quality.
 No free-plan cap, deadline, coverage scope, or publication gate changes.
 December 2 cannot pass the 19:00 SLA after the fact. The seven-day proof
 must restart with the next genuinely complete on-time issue.
+
+A second failure was reproduced when applying the Dec 2 correction after
+#123: the current candidate filter changed the original sealed request/event
+boundaries and the validator stopped the correction. The exact publication
+commit replay accepted the proposed four pending exclusions and five explicit
+published defects (39 cards, 56 pending; the other 39 cards byte-identical).
+Current deterministic rendering/gates also passed on the isolated replay.
+The diagnostic fixture is not a publication request. One removed entry is a
+real Korean economic statistic misclassified as Japan; consider explicit
+reclassification rather than silently counting its underlying fact as false.
+The proposed frozen operator route requires byte-identical current review,
+packet, Evidence and issue to an ancestor publication commit, executes the
+original deterministic reviewer in an isolated Git worktree, checks all
+unaffected cards and exact pending IDs, and uses the current publisher and
+reader verification gates. It does not install old code, relax quality,
+advance the release marker, or establish actual live publication.
