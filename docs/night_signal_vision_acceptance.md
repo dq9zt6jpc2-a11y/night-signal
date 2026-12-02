@@ -37,3 +37,34 @@ newly discovered history separately, including source provenance.
 The separate [legacy history audit](../archive-recovery/legacy-audit-2026-12-02.json) resolves the format of 26 previously unavailable review snapshots: 11 legacy issues have 374 exact title-matched decisions (adopt/reject), including 58 historical insufficient-evidence rejections; nine have an issue without a complete candidate ledger, six lack the saved issue state. This does not prove the correctness of any old decision or absence of important omissions. The 58 are retrospective materiality-audit candidates, not additional known pending_validation events; compare them with already published history before any correction. The CI audit re-reads original Git objects. Do not reuse old published or rejected claims as primary source proof.
 
 For the token/method comparison, the pre-accounting/editor-cap policy at #102 (295fc6c6b9efd84250cd0c43bebb9aa0e0a2f411) and the new revision at #112 (10a6a833e009b47e78c95efe57c782aa3c435ede) are candidate code baselines. First prove both can consume the same immutable representative input and equivalent output quality. Instrument an older baseline only to record actual provider usage, not change its behavior. Later recovery/audit changes do not authorize separate production-model calls. If contracts are incompatible or actual usage is unavailable, report comparison unavailable, not a savings percentage.
+
+## December 2 incident — separate baseline and resource bottleneck
+
+The December 2 reader-visible provisional revision (publication commit
+`59f60c59dded18559666d566c8a274ca53b5d353`) has 105 reviewed candidate IDs,
+44 cards, one exclusion and 60 pending IDs. This is **not** the earlier
+60-candidate Nov 28–Dec 1 baseline. The additional immutable ledger is
+`archive-recovery/backlog-2026-12-02-edition.json`, with the original
+review/packet/Evidence blobs; reconcile it separately using
+`python3 scripts/night_signal_archive_backlog_audit.py . --baseline archive-recovery/backlog-2026-12-02-edition.json`.
+Do not declare the new ledger resolved because the issue has rolled off main.
+
+The Dec 2 failure inventory: 37 inference time reserve, nine unavailable
+bodies, five transport timeouts, four validator rejections, three invalid
+fact-window selections, two segmented-output failures. Run 46839884180
+reported 44 calls (31 measured, 13 estimates) and an upper accounting amount
+of 3,657.0638 neurons on top of 5,434.166; run 46842566750 used another
+407.2366 estimated neurons with no measured completion. Run 46845419743
+had no model calls because the prior total was 9,498.4664 against the 9,500
+local safety limit. The latter is not a measured actual provider bill.
+
+A recognized December policy revision now uses compact, semantically aligned
+instructions; the fixed packet still contains the identical 105 event objects
+and all previous updates and fact IDs. Bounded simple batches may include
+exact event-local novelty context; identities and validators remain isolated.
+A malformed fact-window selection retains the whole affected window for full
+editorial validation, without caching malformed output. This is a reduction
+in input payload bytes, not proof of token savings or production quality.
+No free-plan cap, deadline, coverage scope, or publication gate changes.
+December 2 cannot pass the 19:00 SLA after the fact. The seven-day proof
+must restart with the next genuinely complete on-time issue.

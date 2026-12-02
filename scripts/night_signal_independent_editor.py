@@ -217,7 +217,11 @@ def select_large_event(infer,message,event, *, cache=None):
             result=infer('Return {"ids":[...]} only. Select every source fact material to a new decision, execution, result, number, condition, cause, counterevidence or essential context in this event. Compare previous_updates; do not select ads, navigation or mere old repeats. If unsure retain the fact. Never translate or summarize. Use only exact IDs in this window.',json.dumps(payload,ensure_ascii=False,separators=(",",":")))
         refs=result.get("ids") if isinstance(result,dict) else None
         if not isinstance(refs,list) or any(not isinstance(ref,str) or ref not in ids for ref in refs):
-            raise RecoverableReviewError("invalid fact window selection")
+            # An invalid selector is not an editorial decision. Preserve the
+            # entire window for the final validator instead of abandoning the
+            # event or calling the selector again. Do not cache invalid output.
+            selected.update(ids)
+            continue
         if saved is not None:
             editor.write_json_atomic(saved,result)
         selected.update(refs)
@@ -384,10 +388,10 @@ def simple_batch_candidate(task):
     _, event, message = task
     rows = event.get("evidence", [])
     return (len(rows) == 1 and bool(str(rows[0].get("body","")).strip()) and rows[0].get("evidence_depth") == "body"
-            and not event.get("previous_updates") and not rows[0].get("source_fact_overflow_count")
+            and not rows[0].get("source_fact_overflow_count")
             and 0 < len(rows[0].get("required_fact_ids", [])) <= 3
-            and len(re.findall(r"\[e\d+:f\d+\]", rows[0].get("body", ""))) <= 6
-            and len(message.encode("utf-8")) <= 12000
+            and len(re.findall(r"\[e\d+:f\d+\]", rows[0].get("body", ""))) <= 10
+            and len(message.encode("utf-8")) <= 14000
             and not editor.core.ai_control_material_title(rows[0].get("title", "")))
 
 
@@ -412,7 +416,10 @@ def plan_batches(tasks, order, enabled):
         category = json.loads(task[2])["payload"]["category"]
         group = open_batch.get(category)
         if simple_batch_candidate(task) and group is not None and len(group) < 3:
-            if json.loads(tasks[group[0]][2])["policy"] == json.loads(task[2])["policy"]:
+            total_bytes = sum(len(tasks[j][2].encode("utf-8")) for j in (*group, i))
+            total_facts = sum(len(re.findall(r"\[e\d+:f\d+\]", tasks[j][2])) for j in (*group, i))
+            if (total_bytes <= 30000 and total_facts <= 18
+                    and json.loads(tasks[group[0]][2])["policy"] == json.loads(task[2])["policy"]):
                 group.append(i)
                 continue
         group = [i]
@@ -494,23 +501,33 @@ def inference_policy(policy):
     """Compact the reviewed policy revision only. Future revisions travel verbatim."""
     clauses = {k: v for k, v in policy.items() if k != "allowed_topic_value_classes"}
     digest = hashlib.sha256(json.dumps(clauses, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
-    if digest != "7eaa486abbecb69f9fe0e86eeb859c178ef235fbe7f6c0fdc3e58c029cfb18bc":
+    # Exact reviewed policy revisions only. The December 2 packet has a
+    # different digest from the original compact policy; the former fell
+    # back to the entire 4.8 KB policy on every single-event call.
+    if digest not in {"7eaa486abbecb69f9fe0e86eeb859c178ef235fbe7f6c0fdc3e58c029cfb18bc",
+                      "d28ae93bf1a94f138dd20ca8259bc2eb3dc73cd77ca9f95b0cb9c4c07574a515"}:
         return policy
     return {
         "allowed_topic_value_classes": policy["allowed_topic_value_classes"],
         "rules": (
-            "Review every event without a quota. Prioritize verified news including earnings and market moves. "
-            "Prefer primary and specialist bodies. Keep all distinct material facts across sources and enough "
-            "context for a self-contained Japanese account. Past articles, effective dates and related links "
-            "alone do not establish news. Use concrete new body facts even without an explicit event date. "
-            "For body evidence with no substantive change use no_material_update. For each assertion cite "
-            "only its supporting sentence IDs in the requested compact array. Retain original entity spelling "
-            "or exact numeric anchors, dates, units, time zones, comparisons, scope, reasons and conditions. "
-            "Distinguish plans, reports, approvals and outcomes. No invented arithmetic, causal links or records. "
-            "Remove navigation, quotes widgets and headline repetition. Check required facts and overflow "
-            "qualifiers against available text. Fix faulty clauses without discarding supported facts. "
+            "Review every event, category and topic without quota or padding. Prioritize verified news, including "
+            "earnings, material market moves and leading signals of capability, adoption, economics, supply, "
+            "regulation, investment, execution or competition. Job ads are signals, not proof of expansion; "
+            "distinguish first observation from new posting. Prefer primary and specialist bodies. Keep all "
+            "distinct material facts across sources and the context needed for a self-contained Japanese account. "
+            "Previous updates are novelty context only. Lead with the specific delta; separate actual event dates "
+            "and subjects from source dates, historical specs, related links and planned effective dates. Newly "
+            "disclosed material facts may qualify even without an explicit event date. "
+            "Headlines alone cannot be published; insufficient_evidence when body absent; body with no substantive "
+            "change uses no_material_update. Never use insufficient_evidence merely because a supported draft fails. "
+            "For each assertion cite only its supporting sentence IDs in the requested compact array; split "
+            "independent clauses. Retain original entity spelling or exact numeric anchors, currencies, dates, "
+            "units, time zones, comparisons, scope, reasons, conditions and results. Distinguish plans, reports, "
+            "approvals and outcomes. No invented arithmetic, causal links or market records. Remove navigation, "
+            "quote widgets and headline repetition. All required facts must appear in actual sentences; inspect "
+            "overflow qualifiers, never cite absent IDs. Fix faulty clauses without discarding supported facts. "
             "Optional analysis requires two independent body sources; distinguish inference, counterargument "
-            "and uncertainty without repeating the reporting."
+            "and uncertainty without repeating or delaying verified news."
         ),
     }
 

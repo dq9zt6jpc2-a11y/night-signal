@@ -1,0 +1,1309 @@
+{
+  "contract": "night-signal-archive-recovery-backlog-v1",
+  "audited_on_jst": "2026-12-02",
+  "source_commit": "59f60c59dded18559666d566c8a274ca53b5d353",
+  "status": "open",
+  "pending_count": 60,
+  "dates": [
+    {
+      "date": "2026-12-02",
+      "original_review_commit": "59f60c59dded18559666d566c8a274ca53b5d353",
+      "review_blob": "a605fd2ee07640d1c1f18c657507ac19e4ddfb8b",
+      "packet_blob": "d1c04ead87952f80ac1718862708801b57f4d5ee",
+      "evidence_blob": "37497781f529824f3d7ae1c586a3a12f0101b506",
+      "pending": [
+        {
+          "request": "openai-01-cc50d2cf5a610b65",
+          "event": "g001",
+          "category": "OpenAI",
+          "reason": "The read operation timed out",
+          "titles": [
+            {
+              "title": "OpenAI funding round faces investor doubts over $20 billion target",
+              "source": "yourstory.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            },
+            {
+              "title": "OpenAIの評価額、1.25兆ドルに引き下げ 200億ドル調達が難航、IPOは来年上半期に延期",
+              "source": "finance.biggo.jp",
+              "date": "2026-12-01",
+              "depth": "body"
+            },
+            {
+              "title": "OpenAI struggles to close $20 billion funding round as investor concerns grow",
+              "source": "americanbazaaronline.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "OpenAI Extends Funding Window, Delays IPO To First Half Of 2027",
+              "source": "tokenpost.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            },
+            {
+              "title": "OpenAI Valuation Slashed to $1.25 Trillion as $20 Billion Fundraising Stalls, IPO Delayed to First Half of Next Year",
+              "source": "finance.biggo.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            },
+            {
+              "title": "OpenAI's $20 Billion Round Stalls as Investors Question Valuation",
+              "source": "finance.biggo.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            },
+            {
+              "title": "OpenAI Struggles To Secure $20B In Funding As Investor Skepticism Grows: Report",
+              "source": "forbesmiddleeast.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "ChatGPT Creator OpenAI Struggling to Raise $20B Fundraise as AI Backlash Heats Up",
+              "source": "TipRanks",
+              "date": "2026-12-01",
+              "depth": "headline"
+            }
+          ]
+        },
+        {
+          "request": "openai-03-b90b76f2bc732ab4",
+          "event": "g004",
+          "category": "OpenAI",
+          "reason": "invalid fact window selection",
+          "titles": [
+            {
+              "title": "OpenAI and AWS expand partnership at re:Invent",
+              "source": "openai.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "AWS and OpenAI Expand Partnership With Up to $25 Million in Credits",
+              "source": "securities.io",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "OpenAI Expands AWS Cybersecurity Access with Credits and Engineering",
+              "source": "unite.ai",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "Amazon Web Services launches AWS Continuum, expands partnership with OpenAI to tackle increasing hacking",
+              "source": "timesofindia.indiatimes.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "Sam Altman makes AWS cameo as Amazon and OpenAI expand cybersecurity partnership",
+              "source": "geekwire.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "AWS raises the stakes in AI with Ergo, Trainium3SR and OpenAI partnership",
+              "source": "dqindia.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "OpenAI and AWS Expand Partnership to Strengthen Cybersecurity",
+              "source": "blockchain.news",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "OpenAIとAWS、Re:Inventで提携を拡大",
+              "source": "Moomoo",
+              "date": "2026-12-02",
+              "depth": "headline"
+            }
+          ]
+        },
+        {
+          "request": "openai-04-ecafe847c42f9e7f",
+          "event": "g005",
+          "category": "OpenAI",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "OpenAIがAWSとの提携を拡大し、Daybreak経由でアプリケーションの脆弱性を発見可能に",
+              "source": "ai.watch.impress.co.jp",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "AWSがAIエージェント基盤を6層で強化へ、OpenAI「GPT-6 Cyber」のBedrock提供も発表",
+              "source": "cloud.watch.impress.co.jp",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "AWSとOpenAI、最大2,500万ドル分のクレジットを含む提携を拡大",
+              "source": "securities.io",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "OpenAI、クレジットとエンジニアリング支援でAWSのサイバーセキュリティ利用を拡大",
+              "source": "unite.ai",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "OpenAIとAWSが提携を深化、BedrockでGPT-6サイバーモデル提供と2,500万ドルのクレジット",
+              "source": "finance.biggo.jp",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "OpenAI Launches GPT-6.2 Cyber With Up to $25 Million in AWS Credits",
+              "source": "tokenpost.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "openai-06-3693dbbe9b0af5d0",
+          "event": "g007",
+          "category": "OpenAI",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "ChatGPTのデビューから4周年！公開1500日に迫る世界的な革命のゆくえは？AIバブルはいつ？（神田敏晶）",
+              "source": "news.yahoo.co.jp",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "Four Years Since ChatGPT Launch: Here Are the 10 Best-Performing Tech Stocks",
+              "source": "tradingview.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "ChatGPT誕生から4年 利用者12億人突破と今後の課題",
+              "source": "dosyahaber.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "openai-07-0a3d3372f57a50c5",
+          "event": "g008",
+          "category": "OpenAI",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "OpenAIの最新モデル、英サイバー演習環境を6時間足らずで突破 緊急のセキュリティ警告を発出",
+              "source": "finance.biggo.jp",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "OpenAIのモデル、完了したすべての試行でAISIのネットワークシミュレーションを突破",
+              "source": "mezha.net",
+              "date": "2026-12-02",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "openai-08-5689f00636f97dc1",
+          "event": "g011",
+          "category": "OpenAI",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "The S&P 500 Has Gained 84% Since ChatGPT Launched — Can the AI Rally Continue?",
+              "source": "coinpaper.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "openai-08-5689f00636f97dc1",
+          "event": "g014",
+          "category": "OpenAI",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "OpenAI struggles to close $20 billion funding round as investors balk at its valuation and $13.5 billion loss",
+              "source": "the-decoder.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "openai-09-620bdf74b3d03ce6",
+          "event": "g018",
+          "category": "OpenAI",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "米OpenAI、アンソロピック上場後の資金調達に苦戦 FT報道",
+              "source": "nikkei.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "OpenAI、アンソロピック上場後に資金調達目標を引き下げ IPOも延期",
+              "source": "CoinDesk",
+              "date": "2026-12-01",
+              "depth": "headline"
+            }
+          ]
+        },
+        {
+          "request": "openai-09-620bdf74b3d03ce6",
+          "event": "g019",
+          "category": "OpenAI",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "スレッドワーク、Chatworkの返信先をAIが自動で推定し、ChatGPT・ClaudeからMCPでスレッドを検索・要約できる「AIプラン」を提供開始",
+              "source": "prtimes.jp",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "openai-09-620bdf74b3d03ce6",
+          "event": "g016",
+          "category": "OpenAI",
+          "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference",
+          "titles": [
+            {
+              "title": "OpenAIが3兆円規模の資金調達に苦戦、企業価値に投資家の懸念強まる",
+              "source": "Investing.com - FX | 株式市場 | ファイナンス | 金融ニュース",
+              "date": "2026-12-01",
+              "depth": "headline"
+            }
+          ]
+        },
+        {
+          "request": "openai-09-620bdf74b3d03ce6",
+          "event": "g017",
+          "category": "OpenAI",
+          "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference",
+          "titles": [
+            {
+              "title": "FT: OpenAI Asks $1.25T, 11% Under Anthropic; Investors Balk",
+              "source": "FourWeekMBA",
+              "date": "2026-12-01",
+              "depth": "headline"
+            }
+          ]
+        },
+        {
+          "request": "openai-10-43e61c3498909a4e",
+          "event": "g020",
+          "category": "OpenAI",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "シスコと OpenAI 、エージェンティック AI 時代のインフラを守る新プロジェクト「 Shirudo 」を開始",
+              "source": "news.infoseek.co.jp",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "シスコと OpenAI 、エージェンティック AI 時代のインフラを守る新プロジェクト「 Shirudo 」を開始 企業リリース",
+              "source": "日刊工業新聞",
+              "date": "2026-11-30",
+              "depth": "headline"
+            }
+          ]
+        },
+        {
+          "request": "openai-10-43e61c3498909a4e",
+          "event": "g021",
+          "category": "OpenAI",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "OpenAI、資金調達に逆風 調達目標と評価額を引き下げ",
+              "source": "digitaltoday.co.kr",
+              "date": "2026-12-02",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "openai-11-d1fd27f9f8f0136d",
+          "event": "g025",
+          "category": "OpenAI",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "69年解けなかった数学の謎をOpenAIが「解決」したと発表――専門家の評価は分かれる",
+              "source": "hashout.jp",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "openai-11-d1fd27f9f8f0136d",
+          "event": "g022",
+          "category": "OpenAI",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "ChatGPTより先に、Claudeが腕に来た――Apple Watch公式アプリ、音声だけで会話開始",
+              "source": "hashout.jp",
+              "date": "2026-12-02",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "openai-11-d1fd27f9f8f0136d",
+          "event": "g024",
+          "category": "OpenAI",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "OpenAI Appoints Karthik Sathuragiri as B2B Marketing Lead for India",
+              "source": "storyboard18.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "openai-11-d1fd27f9f8f0136d",
+          "event": "g023",
+          "category": "OpenAI",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "シスコとOpenAI 、エージェンティックAI時代のインフラ防御に向けた新プロジェクト「Shirudo」を発表",
+              "source": "cloud.watch.impress.co.jp",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "シスコとOpenAI、eBPF基盤のオープンソースプロジェクト「Shirudo」を開始",
+              "source": "CodeZine",
+              "date": "2026-12-01",
+              "depth": "headline"
+            }
+          ]
+        },
+        {
+          "request": "openai-12-2271c0036801ee4f",
+          "event": "g027",
+          "category": "OpenAI",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "Netomi Launches Agentic Digital Experience Studio with OpenAI",
+              "source": "finance.yahoo.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "openai-12-2271c0036801ee4f",
+          "event": "g026",
+          "category": "OpenAI",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "On this day: ChatGPT launches, changing the world of artificial intelligence forever",
+              "source": "jpost.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "openai-13-5216f1a733914bfe",
+          "event": "g029",
+          "category": "OpenAI",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "AAPL: Apple Alleges 481 Trade Secrets Stolen in OpenAI Hiring Lawsuit",
+              "source": "gurufocus.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "openai-13-5216f1a733914bfe",
+          "event": "g028",
+          "category": "OpenAI",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "ChatGPTがカード番号を隠蔽したままAIエージェントへ決済を委譲 — OpenAIがWallet機能を発表、毎回の購入確認で不正利用を抑制",
+              "source": "ai.freelance-job.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "openai-13-5216f1a733914bfe",
+          "event": "g030",
+          "category": "OpenAI",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "OpenAI and AWS expand Daybreak cyber access",
+              "source": "casrai.org",
+              "date": "2026-12-02",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "softbank-01-2bb2224791e77d59",
+          "event": "g001",
+          "category": "SoftBank",
+          "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference",
+          "titles": [
+            {
+              "title": "Arm Holdings stock rises nearly 4% as record revenue and AI investments announced",
+              "source": "Traders Union",
+              "date": "2026-12-02",
+              "depth": "headline"
+            }
+          ]
+        },
+        {
+          "request": "honda-01-cfcdffbad3f3ccc2",
+          "event": "g001",
+          "category": "Honda",
+          "reason": "invalid fact window selection",
+          "titles": [
+            {
+              "title": "ホンダ、米国製「インテグラ タイプS」を日本で発売―250台限定、899万8000円",
+              "source": "news.infoseek.co.jp",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "ホンダ、米国生産のアキュラ「インテグラ・タイプS」を日本で発売！ 左ハンドルの6速MT、250台限定で価格は899万8000円【新車ニュース】",
+              "source": "kurukura.jp",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "ホンダ、米国生産のアキュラ「インテグラ・タイプS」を日本で発売！ 左ハンドルの6速MT、250台限定で価格は899万8000円【新車ニュース】",
+              "source": "news.livedoor.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "ホンダ、米国生産のアキュラ「インテグラ・タイプS」を日本で発売！ 左ハンドルの6速MT、250台限定で価格は899万8000円【新車ニュース】",
+              "source": "kurukura.jp",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "ホンダ系サプライヤーの2026年4～9月期決算、7社が増収増益 北米好調も課題の中国は苦戦続く",
+              "source": "netdenjd.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "新車277万円！ ホンダ新型「ヴェゼル」がスゴイ！ 上質な本革ステアリング＆快適な「シートヒーター」標準装備！ パワフルな「1.5リッターエンジン×4WD」採用で走りもイイ！ 最上級より110万円安い“コスパ最強”の「最安モデル」に大注目 (2026年11月30日掲載)",
+              "source": "news.livedoor.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "約650万円！ ホンダ新型「“5ドア”スポーツカー」がスゴイ！ 315馬力「2Lターボ」×走りの6速MT搭載！ 精悍な“新デザイン”＆懐かしのエンジンカバー採用の「シビック タイプR」加国モデルとは (2026年11月30日掲載)",
+              "source": "news.livedoor.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "【画像】ホンダ、米国生産のアキュラ「インテグラ・タイプS」を日本で発売！ 左ハンドルの6速MT、250台限定で価格は899万8000円【新車ニュース】 1/4",
+              "source": "ライブドアニュース",
+              "date": "2026-11-30",
+              "depth": "headline"
+            },
+            {
+              "title": "ホンダ、米国生産のアキュラ「インテグラ・タイプS」を日本で発売！ 左ハンドルの6速MT、250台限定で価格は899万8000円",
+              "source": "Yahoo!ニュース",
+              "date": "2026-11-30",
+              "depth": "headline"
+            }
+          ]
+        },
+        {
+          "request": "honda-02-9c46b09f40d15288",
+          "event": "g002",
+          "category": "Honda",
+          "reason": "The read operation timed out",
+          "titles": [
+            {
+              "title": "Vertu appoints Chad Ridley as sales director for Honda Division",
+              "source": "motortradenews.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            },
+            {
+              "title": "Vertu appoints new sales director Honda division",
+              "source": "motortrader.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "honda-02-9c46b09f40d15288",
+          "event": "g006",
+          "category": "Honda",
+          "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference",
+          "titles": [
+            {
+              "title": "Honda Avancier Launched in Thailand at 1.889 Million Baht; Gets Next-Generation Hybrid Technology",
+              "source": "Autopunditz",
+              "date": "2026-12-01",
+              "depth": "headline"
+            }
+          ]
+        },
+        {
+          "request": "honda-02-9c46b09f40d15288",
+          "event": "g009",
+          "category": "Honda",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "ホンダの二輪世界販売が2,210万台に拡大！インドへの大型投資と今後の戦略とは",
+              "source": "motor-fan.jp",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "f1-01-9ee4db5e4377d119",
+          "event": "g002",
+          "category": "F1",
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"アストンマーティン、2027年IMSAのドライバー陣容を発表\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}",
+          "titles": [
+            {
+              "title": "Aston Martin face F1 driver dilemma as Lance Stroll raises injury fears",
+              "source": "gpfans.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            },
+            {
+              "title": "Aston Martin announces its driver lineups for IMSA 2027",
+              "source": "autohebdof1.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "f1-01-9ee4db5e4377d119",
+          "event": "g001",
+          "category": "F1",
+          "reason": "segmented review: incomplete segmented summary",
+          "titles": [
+            {
+              "title": "Aston Martin penalty follows unsafe pit release in Qatar",
+              "source": "karlobag.eu",
+              "date": "2026-12-01",
+              "depth": "body"
+            },
+            {
+              "title": "F1 Qatar Grand Prix 2026 results: FIA announce final classification after scrutineering checks",
+              "source": "gpfans.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "FIA announce 'significant' Aston Martin penalty for 'unsafe act' at Qatar GP",
+              "source": "gpfans.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "F1 star Alex Albon announces 'lifetime contract' after marrying golf star girlfriend",
+              "source": "gpfans.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "f1-02-e020f50621f9ffcb",
+          "event": "g005",
+          "category": "F1",
+          "reason": "The read operation timed out",
+          "titles": [
+            {
+              "title": "F1カタールGP 2026年《決勝》結果：順位/タイム/気候などの詳細データ",
+              "source": "formula1-data.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "f1-02-e020f50621f9ffcb",
+          "event": "g004",
+          "category": "F1",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "アントネッリが31秒差で圧勝、勝負を分けた“発泡スチロール片”。ホンダ勢は全滅 / F1カタールGP 2026《決勝》結果と詳報",
+              "source": "formula1-data.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "【正式結果】2026年F1第22戦カタールGP 決勝",
+              "source": "as-web.jp",
+              "date": "2026-11-30",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "spacex-01-27f58a2a602086a2",
+          "event": "g001",
+          "category": "SpaceX",
+          "reason": "invalid fact window selection",
+          "titles": [
+            {
+              "title": "Tesla SpaceX Merger Premium: 20% and 5 Hardware Pillars",
+              "source": "shattered.io",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "SpaceX-Tesla Merger: Tesla’s H-1B Workers Meet SpaceX’s Export Rules",
+              "source": "immigration-analytics.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            },
+            {
+              "title": "Tesla and SpaceX merger talks heat up: 5 things to know",
+              "source": "rollingout.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "SpaceXが数万基の5G基地局を低コストで展開へ、Qualcomm製チップ採用の狙い TrendForce | TECH+（テックプラス）",
+              "source": "news.mynavi.jp",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "spacex-02-4c1d3cfecb3f63a0",
+          "event": "g002",
+          "category": "SpaceX",
+          "reason": "segmented review: output exceeded the completion limit",
+          "titles": [
+            {
+              "title": "SpaceX Falcon 9 and Crew Dragon Roll to Pad Ahead of Crew-1 Launch",
+              "source": "nasa.gov",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "The SpaceX Falcon 9 rocket in vertical position on the launch pad",
+              "source": "nasa.gov",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "Launch Pad 39A Mods Underway by SpaceX",
+              "source": "nasa.gov",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "SpaceX Crew-2 astronauts check out their launch and entry suits",
+              "source": "nasa.gov",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "Launch plume of the SpaceX Falcon Heavy rocket seen from the station",
+              "source": "nasa.gov",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "Falcon 9 launches Cygnus cargo spacecraft to space station",
+              "source": "spacenews.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "SpaceX Launches Cygnus S.S. Jim Lovell With 11,000 Pounds of Science and Supplies for the Space Station",
+              "source": "natureworldnews.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            },
+            {
+              "title": "SpaceX Falcon 9 Launches Northrop Grumman Cargo Mission to Space Station : 테크/과학 : JKN",
+              "source": "news.jkn.co.kr",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "SpaceX Falcon 9 Launches 11,000 Pounds of Cargo to International Space Station",
+              "source": "rustourismnews.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            },
+            {
+              "title": "SpaceX Falcon 9 rocket successfully launches Cygnus XL cargo craft with supplies for the space station crew",
+              "source": "primetimer.com",
+              "date": "2026-11-30",
+              "depth": "headline"
+            },
+            {
+              "title": "SpaceX launches NASA’s Northrop Grumman CRS-25 from Cape Canaveral, Florida",
+              "source": "Florida Today",
+              "date": "2026-11-30",
+              "depth": "headline"
+            },
+            {
+              "title": "SpaceX launches Cygnus XL 'Jim Lovell' with 11,000 pounds of station cargo",
+              "source": "MLQ.ai",
+              "date": "2026-11-30",
+              "depth": "headline"
+            },
+            {
+              "title": "SpaceX Falcon 9 launches on NASA's Northrop Grumman CRS-25 mission",
+              "source": "Florida Today",
+              "date": "2026-11-30",
+              "depth": "headline"
+            }
+          ]
+        },
+        {
+          "request": "spacex-03-e7a7023a0aa1e96c",
+          "event": "g003",
+          "category": "SpaceX",
+          "reason": "The read operation timed out",
+          "titles": [
+            {
+              "title": "A $4 trillion SpaceX-Tesla merger looms—with choreography to sidestep Elon Musk’s influence",
+              "source": "fortune.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "spacex-05-0e8d48b525a4a26e",
+          "event": "g005",
+          "category": "SpaceX",
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"SpaceX Demo 2 Mission Launches into History\", \"reasons\": [\"title_copy\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}",
+          "titles": [
+            {
+              "title": "SpaceX Demo 2 Mission Launches into History",
+              "source": "nasa.gov",
+              "date": "2026-11-30",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "spacex-07-737d39fe9cf5e323",
+          "event": "g008",
+          "category": "SpaceX",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX",
+              "source": "nvidianews.nvidia.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "AIコードエディター「Cursor」が「Grok Build」に改名 マスク氏率いるSpaceXSI発表",
+              "source": "japan.cnet.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "SpaceX Retires Cursor Brand, Launches Grok Build With 3x Faster Agent Interface",
+              "source": "finance.biggo.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "spacex-09-6abf415080bb0158",
+          "event": "g011",
+          "category": "SpaceX",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "Tesla-SpaceX merger: What happens to shareholders' stock and voting power when Musk's companies unite",
+              "source": "businessinsider.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "spacex-10-69509d0d3e777f19",
+          "event": "g015",
+          "category": "SpaceX",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "Starlink Signs Air New Zealand for Free In-Flight Wi-Fi by 2028",
+              "source": "basenor.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "South Korea's Jin Air Launches Free Starlink Wi-Fi, a First for Korean Budget Carriers, With Full-Fleet Rollout by Late Next Year",
+              "source": "finance.biggo.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "spacex-10-69509d0d3e777f19",
+          "event": "g016",
+          "category": "SpaceX",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "SpaceX Falcon 9 Launches Classified USSF-380 Mission From Vandenberg",
+              "source": "basenor.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "SpaceX launches Falcon 9 rocket | Videos",
+              "source": "2news.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "spacex-10-69509d0d3e777f19",
+          "event": "g014",
+          "category": "SpaceX",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "Tesla Stock Rises on Potential Merger with SpaceX Amid Market Share Concerns",
+              "source": "kucoin.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "spacex-11-a4f4c844cb34f870",
+          "event": "g018",
+          "category": "SpaceX",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "Arizona AG Kris Mayes urges officials to delay SpaceX's $50 billion data center",
+              "source": "justthenews.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            },
+            {
+              "title": "Over 9,300 sign petition against SpaceX's 6 GW Cochise County data center",
+              "source": "MLQ.ai",
+              "date": "2026-12-01",
+              "depth": "headline"
+            }
+          ]
+        },
+        {
+          "request": "spacex-11-a4f4c844cb34f870",
+          "event": "g019",
+          "category": "SpaceX",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "German court approves extradition of 2 Turks over Starlink arson",
+              "source": "turkishminute.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "spacex-11-a4f4c844cb34f870",
+          "event": "g017",
+          "category": "SpaceX",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "SpaceX Begins Phasing Out Falcon 9 Starlink Launches in Favor of Starship",
+              "source": "news.ssbcrack.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            },
+            {
+              "title": "SpaceX just had its first month without a Falcon 9 Starlink launch in four years",
+              "source": "Teslarati",
+              "date": "2026-12-02",
+              "depth": "headline"
+            },
+            {
+              "title": "SpaceX skips Falcon 9 Starlink launches in November, a first since 2022",
+              "source": "MLQ.ai",
+              "date": "2026-12-02",
+              "depth": "headline"
+            },
+            {
+              "title": "SpaceX pauses Falcon 9 Starlink launches, hints at strategy shift",
+              "source": "NewsBytes",
+              "date": "2026-12-01",
+              "depth": "headline"
+            },
+            {
+              "title": "Falcon 9 Starship Transition: Up to 100 Launches Short",
+              "source": "shattered.io",
+              "date": "2026-11-30",
+              "depth": "headline"
+            }
+          ]
+        },
+        {
+          "request": "spacex-12-c6ff4f657faee3d0",
+          "event": "g020",
+          "category": "SpaceX",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "SpaceX eyes Louisiana launches as Texas neighbors warn of impacts",
+              "source": "nationofchange.org",
+              "date": "2026-11-30",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "spacex-12-c6ff4f657faee3d0",
+          "event": "g022",
+          "category": "SpaceX",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "Bloom Energy soars to top S&P leaderboard as investors cheer possible SpaceX deal",
+              "source": "tradingview.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "spacex-12-c6ff4f657faee3d0",
+          "event": "g021",
+          "category": "SpaceX",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "Musk’s Push to Acquire Starlink Mobile Spectrum Faces Opposition From Ukrainian-Americans",
+              "source": "tradingview.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "japan_economy-03-e651f9fbd65b32c2",
+          "event": "g005",
+          "category": "日本経済",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "【日本市況】円4カ月ぶり安値圏で介入警戒感、金利も急上昇－株続伸",
+              "source": "newsdig.tbs.co.jp",
+              "date": "2026-12-02",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "japan_economy-03-e651f9fbd65b32c2",
+          "event": "g006",
+          "category": "日本経済",
+          "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference",
+          "titles": [
+            {
+              "title": "〔外為・今日の材料〕ドル円、160円台でもみ合い＝米金利上昇と介入警戒で（2日）",
+              "source": "Yahoo!ファイナンス",
+              "date": "2026-12-02",
+              "depth": "headline"
+            },
+            {
+              "title": "ドル円1週間ボラティリティ急上昇、160円大台突破で介入警戒感",
+              "source": "みんかぶ FX/為替",
+              "date": "2026-12-02",
+              "depth": "headline"
+            }
+          ]
+        },
+        {
+          "request": "japan_economy-03-e651f9fbd65b32c2",
+          "event": "g008",
+          "category": "日本経済",
+          "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference",
+          "titles": [
+            {
+              "title": "三菱ＵＦＪ銀 ドル円 公表仲値 １６０．８２",
+              "source": "みんかぶ FX/為替",
+              "date": "2026-12-02",
+              "depth": "headline"
+            }
+          ]
+        },
+        {
+          "request": "asia-01-40ae1ea322fd6b38",
+          "event": "g001",
+          "category": "アジア経済",
+          "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference",
+          "titles": [
+            {
+              "title": "半導体の対中規制、次の焦点は「歩留まり」か 米MATCH法案の波紋：規制強化が中国の技術力を後押しするか（1/3 ページ）",
+              "source": "EE Times Japan",
+              "date": "2026-12-02",
+              "depth": "headline"
+            }
+          ]
+        },
+        {
+          "request": "asia-02-2a529b0e887ef8cf",
+          "event": "g003",
+          "category": "アジア経済",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "中国製造業ＰＭＩ、11月49.4に小幅上昇 活動縮小は続く | ロイター",
+              "source": "Reuters",
+              "date": "2026-11-30",
+              "depth": "headline"
+            },
+            {
+              "title": "中国の11月製造業PMI、49.4%に微上昇 総合産出指数は好不況の分かれ目に回帰",
+              "source": "finance.biggo.jp",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "アジア11月製造業PMIが軒並み上昇 AIデータセンター規制の影が2027年に迫る",
+              "source": "finance.biggo.jp",
+              "date": "2026-12-01",
+              "depth": "body"
+            },
+            {
+              "title": "中国11月の製造業PMIは49.4％に上昇 ハイテク製造業が引き続きけん引",
+              "source": "j.people.com.cn",
+              "date": "2026-12-01",
+              "depth": "body"
+            },
+            {
+              "title": "中国製造業ＰＭＩ、11月は49.4に小幅上昇 50割れ続く",
+              "source": "news.yahoo.co.jp",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "中国製造業ＰＭＩ、11月は49.4に小幅上昇 50割れ続く",
+              "source": "topics.smt.docomo.ne.jp",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "中国製造業PMI、11月は49.4 小幅上昇 (2026年11月30日掲載)",
+              "source": "news.livedoor.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "中国製造業PMIは49.4：生産は回復、受注は停滞、価格は下落",
+              "source": "ebc.com",
+              "date": "2026-11-30",
+              "depth": "body"
+            },
+            {
+              "title": "中国製造業ＰＭＩ、11月49.4に小幅上昇 活動縮小は続く",
+              "source": "Yahoo!ニュース",
+              "date": "2026-11-30",
+              "depth": "headline"
+            },
+            {
+              "title": "中国製造業ＰＭＩ、11月49.4に小幅上昇 活動縮小は続く",
+              "source": "ｄメニューニュース",
+              "date": "2026-11-30",
+              "depth": "headline"
+            }
+          ]
+        },
+        {
+          "request": "asia-03-3a600c460c64fc5e",
+          "event": "g006",
+          "category": "アジア経済",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "日産とメルセデスベンツのメキシコ合弁工場、ベトナム「ビンファスト」が買収…中南米向け車両生産へ",
+              "source": "response.jp",
+              "date": "2026-12-02",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "asia-04-44e9c74f21137a17",
+          "event": "g014",
+          "category": "アジア経済",
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"EU、米国のAIチップ輸出規制強化案に反発しASMLへの影響を懸念\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}",
+          "titles": [
+            {
+              "title": "“Blocking Export Controls”: Jeffries Takes Aim at Lutnick Over AI Chips to China",
+              "source": "news.meaww.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            },
+            {
+              "title": "EU Pushes Back on US MATCH Act Over ASML China Export Controls",
+              "source": "indexbox.io",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "asia-04-44e9c74f21137a17",
+          "event": "g009",
+          "category": "アジア経済",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "China’s New Outbound Investment Rules Put Europe’s Industrial Strategy to the Test",
+              "source": "thediplomat.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            },
+            {
+              "title": "China NDRC 10-Day Outbound Investment Rules 2026",
+              "source": "casrai.org",
+              "date": "2026-12-02",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "asia-04-44e9c74f21137a17",
+          "event": "g012",
+          "category": "アジア経済",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "中国低迷の底見えず、トヨタは26.5％減…乗用車8社・10月世界生産の中身",
+              "source": "newswitch.jp",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "asia-05-cac5712a389c94b2",
+          "event": "g015",
+          "category": "アジア経済",
+          "reason": "inference time reserve exhausted",
+          "titles": [
+            {
+              "title": "Smuggling, leasing and stockpiling: how China sneaks in banned AI chips",
+              "source": "theguardian.com",
+              "date": "2026-12-02",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "north_america-01-a40edae94ea21764",
+          "event": "g006",
+          "category": "北米経済",
+          "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"Roundhill InvestmentsがS&P 500® Defensive Income ETF（DINK）を開始\", \"reasons\": [\"title_copy\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}",
+          "titles": [
+            {
+              "title": "Roundhill Investments Launches S&P 500® Defensive Income ETF (DINK)",
+              "source": "finance.yahoo.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "north_america-01-a40edae94ea21764",
+          "event": "g002",
+          "category": "北米経済",
+          "reason": "The read operation timed out",
+          "titles": [
+            {
+              "title": "Nasdaq EVP & CFO Sarah Youngwood to Present at Upcoming Investor Conferences",
+              "source": "wboc.com",
+              "date": "2026-12-01",
+              "depth": "body"
+            }
+          ]
+        },
+        {
+          "request": "north_america-01-a40edae94ea21764",
+          "event": "g004",
+          "category": "北米経済",
+          "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference",
+          "titles": [
+            {
+              "title": "S&P500は3日続伸、米国債利回り上昇で上値は重く－円は160円台に下落",
+              "source": "Bloomberg.com",
+              "date": "2026-12-02",
+              "depth": "headline"
+            }
+          ]
+        },
+        {
+          "request": "north_america-01-a40edae94ea21764",
+          "event": "g005",
+          "category": "北米経済",
+          "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference",
+          "titles": [
+            {
+              "title": "​米株反発、雇用統計とFRB決定を乗り越えられるか",
+              "source": "Traders Union",
+              "date": "2026-12-01",
+              "depth": "headline"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "older_review_audit": []
+}
