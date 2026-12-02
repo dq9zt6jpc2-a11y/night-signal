@@ -1,7 +1,7 @@
 {
   "contract": "night-signal-cloud-owner-status-v1",
-  "issue_date": "2026-12-01",
+  "issue_date": "2026-12-02",
   "role": "primary",
-  "checked_at": "2026-12-01T16:02:31+09:00",
-  "outcome": "feedback_success"
+  "checked_at": "2026-12-02T15:59:24+09:00",
+  "outcome": "started"
 }
