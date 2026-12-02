@@ -461,6 +461,50 @@
       }
     },
     {
+      "watch_topic_id": "hybrid_ev_strategy",
+      "title": "Chase Sextonが2027年Quad Lock Hondaに加入、新型CRF450Rで復帰",
+      "summary": "Chase Sexton（チェイス・セクストン）は2027年のSuperMotocross参戦に向け新契約を結んだ AMA選手権4度制覇のSextonがHondaに復帰し、Kevin WindhamとYarrive Konskyがチームの新たな提携を発表した Sextonは新型CRF450Rに乗り、Quad Lock Hondaに加入する",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-11-28",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-557f257f83a3-2026-11-28.html",
+        "sources": [
+          {
+            "label": "racerxonline.com",
+            "url": "https://racerxonline.com/2026/11/27/chase-sexton-signs-new-deal-for-2027-supermotocross"
+          }
+        ],
+        "summary": "Chase Sexton（チェイス・セクストン）は2027年のSuperMotocross参戦に向け新契約を結んだ AMA選手権4度制覇のSextonがHondaに復帰し、Kevin WindhamとYarrive Konskyがチームの新たな提携を発表した Sextonは新型CRF450Rに乗り、Quad Lock Hondaに加入する",
+        "summary_basis": {
+          "confirmed_facts": [
+            "Chase Sexton（チェイス・セクストン）は2027年のSuperMotocross参戦に向け新契約を結んだ",
+            "AMA選手権4度制覇のSextonがHondaに復帰し、Kevin WindhamとYarrive Konskyがチームの新たな提携を発表した"
+          ],
+          "fact_sources": [
+            {
+              "fact": "Chase Sexton（チェイス・セクストン）は2027年のSuperMotocross参戦に向け新契約を結んだ",
+              "source_urls": [
+                "https://racerxonline.com/2026/11/27/chase-sexton-signs-new-deal-for-2027-supermotocross"
+              ]
+            },
+            {
+              "fact": "AMA選手権4度制覇のSextonがHondaに復帰し、Kevin WindhamとYarrive Konskyがチームの新たな提携を発表した",
+              "source_urls": [
+                "https://racerxonline.com/2026/11/27/chase-sexton-signs-new-deal-for-2027-supermotocross"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-28"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "regional_production",
       "title": "Honda、10月世界生産1.3%減、中国36.6%減も北米増・国内販売増",
       "summary": "10月の世界生産は298,619台で前年同月比1.3%減となり、9カ月連続減少。 9月の12.0%減に比べ減少幅は縮小した 北米の生産は約2万5,000台増えた一方、アジアはほぼ同規模の減少。 中国は37,568台で前年同月比36.6%減だった 国内販売は51,336台で前年同月比4.9%増と3カ月ぶりの増加。 登録車は10.3%増、届出車は2.8%減だった 日本からの輸出は14,258台で52.4%増、欧州向けは6,132台で76.3%増となり、増加分の半分超を占めた 9月発表の4〜9月累計と10月実績を合算すると4〜10月の日本からの輸出は63,173台で前年同期比3.7%減となる",
@@ -660,6 +704,62 @@
           ],
           "source_dates": [
             "2026-11-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "fia_regulation_development",
+      "title": "スペインGPのマドリンク責任者、2027年改修案の一部はFIAとドライバー協会承認済みと説明",
+      "summary": "主催者は初開催の追い抜き不足への批判を受け、2027年にコースレイアウトを変更する計画を発表していた ガルシア・アバド責任者はDAZNのイベントで、ドライバー協会とFIAが既に承認した変更案があると説明した 責任者は1戦だけで判断せず、改修を慎重に検討すべきだと語った",
+      "section_id": "f1",
+      "category": "F1",
+      "source_published_date": "2026-11-27",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-f69b5806efa5-2026-11-28.html",
+        "sources": [
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/6f4b078ff3dde1222a69733a2510df4790f3ce75"
+          },
+          {
+            "label": "topnews.jp",
+            "url": "https://topnews.jp/2026/11/27/news/f1/f1races/spain-grand-prix/264295.html"
+          }
+        ],
+        "summary": "主催者は初開催の追い抜き不足への批判を受け、2027年にコースレイアウトを変更する計画を発表していた ガルシア・アバド責任者はDAZNのイベントで、ドライバー協会とFIAが既に承認した変更案があると説明した 責任者は1戦だけで判断せず、改修を慎重に検討すべきだと語った",
+        "summary_basis": {
+          "confirmed_facts": [
+            "主催者は初開催の追い抜き不足への批判を受け、2027年にコースレイアウトを変更する計画を発表していた",
+            "ガルシア・アバド責任者はDAZNのイベントで、ドライバー協会とFIAが既に承認した変更案があると説明した",
+            "責任者は1戦だけで判断せず、改修を慎重に検討すべきだと語った"
+          ],
+          "fact_sources": [
+            {
+              "fact": "主催者は初開催の追い抜き不足への批判を受け、2027年にコースレイアウトを変更する計画を発表していた",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/6f4b078ff3dde1222a69733a2510df4790f3ce75",
+                "https://topnews.jp/2026/11/27/news/f1/f1races/spain-grand-prix/264295.html"
+              ]
+            },
+            {
+              "fact": "ガルシア・アバド責任者はDAZNのイベントで、ドライバー協会とFIAが既に承認した変更案があると説明した",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/6f4b078ff3dde1222a69733a2510df4790f3ce75"
+              ]
+            },
+            {
+              "fact": "責任者は1戦だけで判断せず、改修を慎重に検討すべきだと語った",
+              "source_urls": [
+                "https://topnews.jp/2026/11/27/news/f1/f1races/spain-grand-prix/264295.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-27"
           ]
         }
       }
@@ -1086,6 +1186,64 @@
     },
     {
       "watch_topic_id": "china_macro_policy",
+      "title": "中国の産業用ロボット導入とASEAN向け農産物供給網の安定性、研究で正の関連",
+      "summary": "中国三十省と東南アジア十カ国の農産物貿易を対象とした実証分析で、AIの普及・産業自動化と供給網の安全性との正の関係が報告された 中国の稼働中の産業用ロボットは2011年の74000台から2023年の1755000台へ増加した 固定効果を含む回帰でAI活用の係数は0.0096、5%水準で統計的に有意だった 研究は産業用ロボット導入度をAI活用の代理指標とし、農産物輸出の供給網安全性との正の関係を報告した",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-11-26",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-fa922194b9fe-2026-11-28.html",
+        "sources": [
+          {
+            "label": "bioengineer.org",
+            "url": "https://bioengineer.org/industrial-robot-adoption-strengthens-china-asean-agricultural-product-supply-chain-security/"
+          }
+        ],
+        "summary": "中国三十省と東南アジア十カ国の農産物貿易を対象とした実証分析で、AIの普及・産業自動化と供給網の安全性との正の関係が報告された 中国の稼働中の産業用ロボットは2011年の74000台から2023年の1755000台へ増加した 固定効果を含む回帰でAI活用の係数は0.0096、5%水準で統計的に有意だった 研究は産業用ロボット導入度をAI活用の代理指標とし、農産物輸出の供給網安全性との正の関係を報告した",
+        "summary_basis": {
+          "confirmed_facts": [
+            "中国三十省と東南アジア十カ国の農産物貿易を対象とした実証分析で、AIの普及・産業自動化と供給網の安全性との正の関係が報告された",
+            "中国の稼働中の産業用ロボットは2011年の74000台から2023年の1755000台へ増加した",
+            "固定効果を含む回帰でAI活用の係数は0.0096、5%水準で統計的に有意だった",
+            "研究は産業用ロボット導入度をAI活用の代理指標とし、農産物輸出の供給網安全性との正の関係を報告した"
+          ],
+          "fact_sources": [
+            {
+              "fact": "中国三十省と東南アジア十カ国の農産物貿易を対象とした実証分析で、AIの普及・産業自動化と供給網の安全性との正の関係が報告された",
+              "source_urls": [
+                "https://bioengineer.org/industrial-robot-adoption-strengthens-china-asean-agricultural-product-supply-chain-security/"
+              ]
+            },
+            {
+              "fact": "中国の稼働中の産業用ロボットは2011年の74000台から2023年の1755000台へ増加した",
+              "source_urls": [
+                "https://bioengineer.org/industrial-robot-adoption-strengthens-china-asean-agricultural-product-supply-chain-security/"
+              ]
+            },
+            {
+              "fact": "固定効果を含む回帰でAI活用の係数は0.0096、5%水準で統計的に有意だった",
+              "source_urls": [
+                "https://bioengineer.org/industrial-robot-adoption-strengthens-china-asean-agricultural-product-supply-chain-security/"
+              ]
+            },
+            {
+              "fact": "研究は産業用ロボット導入度をAI活用の代理指標とし、農産物輸出の供給網安全性との正の関係を報告した",
+              "source_urls": [
+                "https://bioengineer.org/industrial-robot-adoption-strengthens-china-asean-agricultural-product-supply-chain-security/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-26"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "china_macro_policy",
       "title": "ASEAN+3、越境デジタル決済の政策対話へAMRO作業部会の設置に合意",
       "summary": "11月25〜26日に京都で開かれたASEAN+3財務大臣・中央銀行総裁代理会議で、AMROの越境デジタル決済プログラムと専任作業部会の創設に合意した 個人・企業向け小口決済網と金融機関間の決済システムの接続、デジタル資産・ステーブルコイン規制の方向性を政策対話の対象とする 会議の成果は2027年5月に名古屋で開かれるASEAN+3財務大臣・中央銀行総裁会議に報告される予定である",
       "section_id": "asia",
@@ -1412,12 +1570,6 @@
     {
       "category": "OpenAI",
       "request_id": "openai-01-08450c49e1f679b9",
-      "event_id": "g004",
-      "reason": "The read operation timed out"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-01-08450c49e1f679b9",
       "event_id": "g002",
       "reason": "each point needs Japanese text and exact source fact IDs"
     },
@@ -1432,12 +1584,6 @@
       "request_id": "softbank-01-c41f921c42c48155",
       "event_id": "g001",
       "reason": "The read operation timed out"
-    },
-    {
-      "category": "Honda",
-      "request_id": "honda-01-a07bbf3a3025b6c1",
-      "event_id": "g005",
-      "reason": "segmented review: incomplete segmented summary"
     },
     {
       "category": "Honda",
@@ -1456,12 +1602,6 @@
       "request_id": "f1-01-b833b2951a49db70",
       "event_id": "g001",
       "reason": "The read operation timed out"
-    },
-    {
-      "category": "F1",
-      "request_id": "f1-01-b833b2951a49db70",
-      "event_id": "g005",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g005\": [\"e006:f01\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
@@ -1494,12 +1634,6 @@
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g004\": [\"e005:f02\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
     },
     {
-      "category": "アジア経済",
-      "request_id": "asia-01-bb8b1b4e00356e3f",
-      "event_id": "g004",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"中国の工業用ロボット普及が農産物サプライチェーンの安定性とセキュリティを強化\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
       "category": "北米経済",
       "request_id": "north_america-01-4bf9a67c155b23e2",
       "event_id": "g002",
@@ -1518,5 +1652,5 @@
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"NVIDIA株価、AIセラーの主導で8.3%下落\", \"reasons\": [\"invalid_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"category_identity\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 3件、SoftBank 1件、Honda 3件、F1 2件、SpaceX 1件、日本経済 4件、アジア経済 1件、北米経済 3件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 2件、SoftBank 1件、Honda 2件、F1 1件、SpaceX 1件、日本経済 4件、北米経済 3件。"
 }
