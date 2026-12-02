@@ -84,6 +84,20 @@
       "previous_decision": "pending_validation",
       "decision": "duplicate_previous_event",
       "reason": "e001:f01–f28は11/30号に掲載したShirudoの同じCisco/OpenAI技術プロジェクト、eBPF・シールド生成・既知脆弱性の検証・参加呼び掛け。日本語再発表と周辺リンクに新規運用・新機能の実証なし。"
+    },
+    {
+      "request_id": "spacex-10-69509d0d3e777f19",
+      "event_id": "g014",
+      "previous_decision": "pending_validation",
+      "decision": "duplicate_previous_event",
+      "reason": "12/1号の同一KuCoin URLと原packet e004:f01–f16を照合。今号e003:f01–f25の中心は11/30の同じ前場、同じ合併報道、同じCounterpoint 3Q集計、11/20・24のアナリスト評価。今号の新しい観測・決定はなく、前号の数値・背景の記述不足は別訂正対象とする。"
+    },
+    {
+      "request_id": "asia-04-44e9c74f21137a17",
+      "event_id": "g014",
+      "previous_decision": "pending_validation",
+      "decision": "duplicate_previous_event",
+      "reason": "12/1号の同一2原典と原packet e003:f01・e004:f01–f02を照合。今号e004:f01、e008:f01–f02は同じJeffries発言と同じEU閣僚反対・仏報復選択肢。e004:f02は無関係な動画一覧で、新規規制決定はない。"
     }
   ],
   "source_commit": "59f60c59dded18559666d566c8a274ca53b5d353",
