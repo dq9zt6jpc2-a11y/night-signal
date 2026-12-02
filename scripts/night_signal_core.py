@@ -2259,6 +2259,7 @@ def record_is_low_importance_routine(
     if (
         UNCONFIRMED_FUTURE_RE.search(title)
         and not CONFIRMED_FUTURE_OVERRIDE_RE.search(title)
+        and not material_infrastructure_negotiation(category, title, record)
     ):
         return True
     if ROUTINE_INVESTMENT_COMMENTARY_RE.search(text):
@@ -2316,7 +2317,7 @@ def record_is_low_importance_routine(
         category_label == "SoftBank"
         and record.get("source_class") == "discovered_media"
         and not re.search(
-            r"(SoftBank|ソフトバンク|SBG|孫正義|Masayoshi Son|"
+            r"(SoftBank|ソフトバンク|SBG|SB\s*Energy|SB\s*エナジー|孫正義|Masayoshi Son|"
             r"\bArm (?:Holdings|CEO|chips?|shares?|stock|earnings|processors?)\b)",
             title,
             re.I,
@@ -2343,6 +2344,21 @@ def record_is_low_importance_routine(
     return False
 
 
+def material_infrastructure_negotiation(category: dict[str, Any], title: str, record: dict[str, Any]) -> bool:
+    """Preserve reported active infrastructure talks without implying an agreement."""
+    if category.get("label") not in {"OpenAI", "SoftBank"}:
+        return False
+    body = reader_facing_text(record.get("excerpt") or "", 2400)
+    return bool(
+        re.search(r"OpenAI|オープンAI|SB\s*Energy|SB\s*エナジー", title, re.I)
+        and re.search(r"discuss(?:es|ing|ion)?|talks|negotiat|協議|交渉", title, re.I)
+        and re.search(r"data\s*cent(?:er|re)|chips?|semiconductor|データセンター|半導体|チップ", title, re.I)
+        and record_evidence_depth(title, record) == "body"
+        and re.search(r"OpenAI|オープンAI", body, re.I)
+        and re.search(r"SB\s*Energy|SB\s*エナジー", body, re.I)
+    )
+
+
 def record_title_has_material_change(
     category: dict[str, Any],
     title: str,
@@ -2361,7 +2377,8 @@ def record_title_has_material_change(
     ):
         return True
     return bool(
-        REALIZED_MATERIAL_CHANGE_RE.search(title)
+        material_infrastructure_negotiation(category, title, record)
+        or REALIZED_MATERIAL_CHANGE_RE.search(title)
         or ai_control_material_title(title)
         or MATERIAL_RESULT_TITLE_RE.search(title)
         or (re.search(r"オールスター|ALL[ -]STAR", title, re.I) and "選出" in title)
@@ -2534,6 +2551,10 @@ def known_subject_mismatch_v3(category_label: str, title: str, source_text: str 
         return not bool(re.search(r"SpaceX|スペース\s*X|Starlink|スターリンク", title, re.I))
     if category_label == "Honda" and re.search(r"硬式野球部|野球部", title):
         return bool(re.search(r"勇退|退任|選手|コーチ|試合|大会", title))
+    if category_label == "SoftBank" and re.search(r"年俸|打率|本塁打|契約更改|選手|ホークス", title):
+        return bool(re.search(r"野球|ホークス|年俸|打率|本塁打|契約更改", title))
+    if category_label == "Honda" and re.search(r"(?:ホンダ|Honda).{0,40}(?:勇退|野球選手|野球部)|本田[一-龯]{2,}(?:氏|さん)", title, re.I):
+        return not bool(re.search(r"本田技研|Honda\s*(?:Motor|Aircraft)|ホンダ(?:技研|自動車|航空)", title, re.I))
     if category_label == "日本経済" and re.search(r"(?:ドイツ|独[・\s]|Germany|German).{0,40}(?:CPI|消費者物価|インフレ|inflation)", title, re.I):
         return not bool(re.search(r"日本経済|日銀|日本銀行|日本企業|日本株|円相場|円高|円安|\bBOJ\b", title, re.I))
     if category_label == "OpenAI" and re.search(r"ChatGPT\s*Health|ChatGPTヘルス", title, re.I) and source_text:
