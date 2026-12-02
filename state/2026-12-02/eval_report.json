@@ -1,6 +1,6 @@
 {
   "issue_date": "2026-12-02",
-  "evaluated_at_jst": "2026-12-02T17:33:34+09:00",
+  "evaluated_at_jst": "2026-12-02T23:54:00+09:00",
   "passed": true,
   "checks": {
     "all_categories_collected": true,
@@ -132,7 +132,7 @@
         "safety_security_regulation"
       ],
       "body_records_by_source_class": {
-        "discovered_media": 45,
+        "discovered_media": 46,
         "major_media": 2,
         "official": 3,
         "specialist_media": 1
@@ -324,7 +324,7 @@
         "power_battery"
       ],
       "body_records_by_source_class": {
-        "discovered_media": 3
+        "discovered_media": 2
       },
       "configured_specialist_hosts": 16,
       "observed_specialist_body_host_count": 0,
@@ -479,7 +479,7 @@
         "regional_production"
       ],
       "body_records_by_source_class": {
-        "discovered_media": 15
+        "discovered_media": 13
       },
       "configured_specialist_hosts": 11,
       "observed_specialist_body_host_count": 0,

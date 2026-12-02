@@ -2841,20 +2841,8 @@
     },
     {
       "category": "OpenAI",
-      "request_id": "openai-11-d1fd27f9f8f0136d",
-      "event_id": "g023",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
       "request_id": "openai-12-2271c0036801ee4f",
       "event_id": "g027",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-12-2271c0036801ee4f",
-      "event_id": "g026",
       "reason": "inference time reserve exhausted"
     },
     {
@@ -2946,12 +2934,6 @@
       "request_id": "spacex-03-e7a7023a0aa1e96c",
       "event_id": "g003",
       "reason": "The read operation timed out"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-05-0e8d48b525a4a26e",
-      "event_id": "g005",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"SpaceX Demo 2 Mission Launches into History\", \"reasons\": [\"title_copy\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
@@ -3088,12 +3070,6 @@
     {
       "category": "北米経済",
       "request_id": "north_america-01-a40edae94ea21764",
-      "event_id": "g002",
-      "reason": "The read operation timed out"
-    },
-    {
-      "category": "北米経済",
-      "request_id": "north_america-01-a40edae94ea21764",
       "event_id": "g004",
       "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
     },
@@ -3104,5 +3080,5 @@
       "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 22件、SoftBank 1件、Honda 4件、F1 4件、SpaceX 15件、日本経済 3件、アジア経済 7件、北米経済 4件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 20件、SoftBank 1件、Honda 4件、F1 4件、SpaceX 14件、日本経済 3件、アジア経済 7件、北米経済 3件。"
 }

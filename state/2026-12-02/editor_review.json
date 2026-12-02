@@ -549,9 +549,8 @@
           },
           {
             "event_id": "g023",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "duplicate_previous_event",
+            "items": []
           }
         ]
       }
@@ -568,9 +567,8 @@
           },
           {
             "event_id": "g026",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "background_or_navigation",
+            "items": []
           }
         ]
       }
@@ -1680,9 +1678,8 @@
           },
           {
             "event_id": "g005",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"SpaceX Demo 2 Mission Launches into History\", \"reasons\": [\"title_copy\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "decision": "background_or_navigation",
+            "items": []
           }
         ]
       }
@@ -3173,9 +3170,8 @@
           },
           {
             "event_id": "g002",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "The read operation timed out"
+            "decision": "no_material_update",
+            "items": []
           },
           {
             "event_id": "g004",
@@ -3232,5 +3228,42 @@
         ]
       }
     }
-  ]
+  ],
+  "operator_correction": {
+    "contract": "night-signal-operator-correction-v1",
+    "issue_date": "2026-12-02",
+    "base_review_blob": "a605fd2ee07640d1c1f18c657507ac19e4ddfb8b",
+    "provenance": "interactive-editorial-audit",
+    "changes": [
+      {
+        "request_id": "openai-12-2271c0036801ee4f",
+        "event_id": "g026",
+        "previous_decision": "pending_validation",
+        "decision": "background_or_navigation",
+        "reason": "e002:f01–f03は2022年公開4周年回顧、2026年10月および2025年9月公表の既存調査。今号の新しい発表や計測ではない。"
+      },
+      {
+        "request_id": "spacex-05-0e8d48b525a4a26e",
+        "event_id": "g005",
+        "previous_decision": "pending_validation",
+        "decision": "background_or_navigation",
+        "reason": "NASA原典e001:f01–f03は2020年5月30日のDemo-2打上げとその歴史的テストの回顧画像。2026年の打上げではない。"
+      },
+      {
+        "request_id": "openai-11-d1fd27f9f8f0136d",
+        "event_id": "g023",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "原e004はCisco/OpenAI Shirudoの既発表、e004:f01–f11の発表・技術の主体と目的が前号既報に一致し新たな実稼働・機能変更は示されない。"
+      },
+      {
+        "request_id": "north_america-01-a40edae94ea21764",
+        "event_id": "g002",
+        "previous_decision": "pending_validation",
+        "decision": "no_material_update",
+        "reason": "e003:f01はNasdaq CFOが12月2日・8日に投資家会議で登壇する予定の通知、f02–f05は会社紹介と連絡先。新しい雇用・経済政策・金融指標・資金フローの変化を述べていない。"
+      }
+    ],
+    "source_commit": "59f60c59dded18559666d566c8a274ca53b5d353"
+  }
 }
