@@ -52,6 +52,23 @@ class RecoveryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             redirect.redirect_request(None,None,302,"",{}, "https://other.example/a")
 
+    def test_deferred_request_pins_sealed_input_and_binds_all_four(self):
+        hashes = {name: str(i+1)*64 for i,name in enumerate(r.NAMES)}
+        request = {"base_evidence_sha256": hashes["evidence.json"],
+                   "base_sha256": {name: hashes[name] for name in r.NAMES[:2]},
+                   "defer_until_first_reader_verification": True}
+        self.assertEqual(r.bind_request_hashes(request, hashes), hashes)
+        for field in ("evidence.json", "editor_packet.json"):
+            moved = dict(hashes); moved[field] = "f"*64
+            with self.assertRaises(ValueError): r.bind_request_hashes(request,moved)
+        for flag in (False,"true",1):
+            bad = dict(request, defer_until_first_reader_verification=flag)
+            with self.assertRaises(ValueError): r.bind_request_hashes(bad,hashes)
+        bad = dict(request, base_sha256=hashes)
+        with self.assertRaises(ValueError): r.bind_request_hashes(bad,hashes)
+        full = {"base_evidence_sha256":hashes["evidence.json"],"base_sha256":hashes}
+        self.assertEqual(r.bind_request_hashes(full,hashes),hashes)
+
     def test_advances(self):
         old={"issue_date":self.issue,"coverage_manifest":{"evidence_sha256":"a"*64},
              "cards":[{"title":"old"}],"pending_editorial_events":[{"event_id":"old-pending"}]}

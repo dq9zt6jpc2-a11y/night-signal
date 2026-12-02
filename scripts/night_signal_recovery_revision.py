@@ -207,15 +207,27 @@ def verify_base(base_dir, manifest, issue):
             raise ValueError("base moved: " + name)
 
 
+def bind_request_hashes(request, hashes):
+    """Deferred intent pins sealed inputs; bind the other two artifacts only
+    once the runtime independently verifies the first reader-visible issue."""
+    deferred = request.get("defer_until_first_reader_verification", False)
+    if not isinstance(deferred, bool):
+        raise ValueError("invalid deferred-recovery flag")
+    expected = ({name: hashes[name] for name in NAMES[:2]} if deferred else hashes)
+    if (request.get("base_evidence_sha256") != hashes["evidence.json"] or
+            request.get("base_sha256") != expected):
+        raise ValueError("request is stale or does not pin the required accepted base artifacts")
+    if set(hashes) != set(NAMES):
+        raise ValueError("four accepted base hashes are required at stage")
+    return dict(hashes)
+
+
 def stage(issue, request, base_dir, output, now=None):
     now = now or datetime.now(JST)
     base_dir, output = Path(base_dir), Path(output)
     if request.get("contract") != CONTRACT or request.get("issue_date") != issue:
         raise ValueError("wrong late source request contract/date")
-    hashes = {name: sha(base_dir / name) for name in NAMES}
-    if (request.get("base_evidence_sha256") != hashes["evidence.json"] or
-            request.get("base_sha256") != hashes):
-        raise ValueError("request is stale or does not pin every accepted base artifact")
+    hashes = bind_request_hashes(request, {name: sha(base_dir / name) for name in NAMES})
     base = read(base_dir / "evidence.json")
     packet = read(base_dir / "editor_packet.json")
     review = read(base_dir / "editor_review.json")

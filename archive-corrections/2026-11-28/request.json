@@ -1,0 +1,390 @@
+{
+  "contract": "night-signal-archive-correction-v1",
+  "issue_date": "2026-11-28",
+  "source_commit": "2545c6028154f0f9cf0147d42332a7f0113e40cf",
+  "patch": {
+    "contract": "night-signal-operator-correction-v1",
+    "issue_date": "2026-11-28",
+    "base_review_blob": "5e062aebc4d177b7353f08eced7ca92ea9608218",
+    "provenance": "interactive-editorial-audit",
+    "changes": [
+      {
+        "request_id": "openai-01-08450c49e1f679b9",
+        "event_id": "g006",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "11/24掲載済みの11/23発表と同一。OpenAI公式発表 https://openai.com/index/introducing-shirudo/ はeBPF、検証、再起動なしの保護を同じ発表に含み、新たな公開・機能変更は見当たらない。"
+      },
+      {
+        "request_id": "openai-01-08450c49e1f679b9",
+        "event_id": "g003",
+        "previous_decision": "pending_validation",
+        "decision": "background_or_navigation",
+        "reason": "原e005:f01–f06は11/27の関連記事一覧、宣伝、サイトナビゲーションが主体。モデルの公開自体は11/17公式更新 https://developers.openai.com/api/docs/changelog に由来し、この本文は新たな発表や性能測定を裏付けない。"
+      },
+      {
+        "request_id": "honda-01-a07bbf3a3025b6c1",
+        "event_id": "g004",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "11/22号で2027年HRCスポーティングコーディネーター任命を掲載済み。e005の同じ任命見出し、広告、読者コメントに独立した新規任命や発表はない。"
+      },
+      {
+        "request_id": "softbank-01-c41f921c42c48155",
+        "event_id": "g002",
+        "previous_decision": "pending_validation",
+        "decision": "publish",
+        "reason": "原e001は公式発表。https://www.softbank.jp/corp/news/press/sbkk/2026/20261126_01/ を確認。国内サービス監視トピックの新製品発表、AI機能に関する事実。",
+        "replacement_items": [
+          {
+            "title": "ソフトバンク、AI安心機能搭載のシンプルスマホ8を12月4日発売予定",
+            "summary_points": [
+              {
+                "text": "ソフトバンク株式会社は11月26日にシンプルスマホ8の予約受付を開始し、2026年12月4日に発売すると発表した",
+                "source_fact_ids": [
+                  "e001:f01",
+                  "e001:f07",
+                  "e001:f10",
+                  "e001:f04"
+                ],
+                "evidence_ids": [
+                  "e001"
+                ]
+              },
+              {
+                "text": "約6.1インチの画面と電話・メールの専用ボタンを搭載し、文書撮影時の影除去・台形補正やAIによる写真調整を備える",
+                "source_fact_ids": [
+                  "e001:f04",
+                  "e001:f05"
+                ],
+                "evidence_ids": [
+                  "e001"
+                ]
+              },
+              {
+                "text": "AIが通話内容から不審なやり取りを検知して注意を促すほか、不在時の録音を文字でも確認できる。設定が必要な機能がある",
+                "source_fact_ids": [
+                  "e001:f06",
+                  "e001:f07"
+                ],
+                "evidence_ids": [
+                  "e001"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "operational_status_change",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
+      },
+      {
+        "request_id": "honda-01-a07bbf3a3025b6c1",
+        "event_id": "g002",
+        "previous_decision": "pending_validation",
+        "decision": "publish",
+        "reason": "Honda 11/27公式月次 https://global.honda/jp/news/2026/c261127.html で世界298619、国内51336、中国37568、輸出14258等を確認。9月公式 https://global.honda/jp/news/2026/c261029.html と比較。",
+        "replacement_items": [
+          {
+            "title": "Honda、10月世界生産1.3%減、中国36.6%減も北米増・国内販売増",
+            "summary_points": [
+              {
+                "text": "10月の世界生産は298,619台で前年同月比1.3%減となり、9カ月連続減少。9月の12.0%減に比べ減少幅は縮小した",
+                "source_fact_ids": [
+                  "e004:f01",
+                  "e004:f04"
+                ],
+                "evidence_ids": [
+                  "e004"
+                ]
+              },
+              {
+                "text": "北米の生産は約2万5,000台増えた一方、アジアはほぼ同規模の減少。中国は37,568台で前年同月比36.6%減だった",
+                "source_fact_ids": [
+                  "e004:f02",
+                  "e004:f06"
+                ],
+                "evidence_ids": [
+                  "e004"
+                ]
+              },
+              {
+                "text": "国内販売は51,336台で前年同月比4.9%増と3カ月ぶりの増加。登録車は10.3%増、届出車は2.8%減だった",
+                "source_fact_ids": [
+                  "e004:f03",
+                  "e004:f08"
+                ],
+                "evidence_ids": [
+                  "e004"
+                ]
+              },
+              {
+                "text": "日本からの輸出は14,258台で52.4%増、欧州向けは6,132台で76.3%増となり、増加分の半分超を占めた",
+                "source_fact_ids": [
+                  "e004:f11",
+                  "e004:f12"
+                ],
+                "evidence_ids": [
+                  "e004"
+                ]
+              },
+              {
+                "text": "9月発表の4〜9月累計と10月実績を合算すると4〜10月の日本からの輸出は63,173台で前年同期比3.7%減となる",
+                "source_fact_ids": [
+                  "e004:f13"
+                ],
+                "evidence_ids": [
+                  "e004"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "operational_status_change",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
+      },
+      {
+        "request_id": "spacex-01-1abcf29db4cd5926",
+        "event_id": "g001",
+        "previous_decision": "pending_validation",
+        "decision": "publish",
+        "reason": "ベトナム政府報道 https://cms.baochinhphu.vn/viettel-chinh-thuc-cung-cap-internet-ve-tinh-starlink-tai-viet-nam-102261127180137934.htm および Viettel の免許開示 https://www.vietteltelecom.vn/tin-tuc/chi-tiet/cong-bo-noi-dung-giay-phep-cung-cap-dich-vu-vien-thong-co-ha-tang-mang-cua-tap-doan-cong-nghiep-vien-thong-quan-doi-viettel/15258784 と照合。速度は適切な条件下との事業者説明。",
+        "replacement_items": [
+          {
+            "title": "Viettel、ベトナムでStarlink衛星通信を正式提供開始",
+            "summary_points": [
+              {
+                "text": "Viettel Telecomは11月26日にベトナムでStarlink衛星インターネットを正式に開始した。低軌道衛星によって利用場所でケーブル敷設や基地局建設が不要な接続を提供する",
+                "source_fact_ids": [
+                  "e002:f01",
+                  "e002:f02"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              },
+              {
+                "text": "ViettelとStarlink Services Vietnamは2026年9月に商業協力契約を締結し、ハノイ当局は11月16日に全国の再販サービスを許可した",
+                "source_fact_ids": [
+                  "e004:f02",
+                  "e004:f03"
+                ],
+                "evidence_ids": [
+                  "e004"
+                ]
+              },
+              {
+                "text": "事業者によると適切な条件下で下り400Mbps超、遅延20〜50msとなる。遠隔地や災害時の地上通信の補完を想定する",
+                "source_fact_ids": [
+                  "e002:f03",
+                  "e004:f05",
+                  "e004:f09"
+                ],
+                "evidence_ids": [
+                  "e002",
+                  "e004"
+                ]
+              },
+              {
+                "text": "現地での保証と技術支援付きで純正機器930万ベトナムドンから、月額159万ベトナムドンから提供する",
+                "source_fact_ids": [
+                  "e002:f10"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "operational_status_change",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
+      },
+      {
+        "request_id": "asia-01-bb8b1b4e00356e3f",
+        "event_id": "g002",
+        "previous_decision": "pending_validation",
+        "decision": "publish",
+        "reason": "財務省の共同議長声明 https://www.mof.go.jp/english/policy/international_policy/convention/others/CochairsStatement.pdf の決済接続性、デジタル資産規制、AMRO専任作業部会、翌年名古屋会議を確認。規制合意の確定ではなく政策対話の枠組み。",
+        "replacement_items": [
+          {
+            "title": "ASEAN+3、越境デジタル決済の政策対話へAMRO作業部会の設置に合意",
+            "summary_points": [
+              {
+                "text": "11月25〜26日に京都で開かれたASEAN+3財務大臣・中央銀行総裁代理会議で、AMROの越境デジタル決済プログラムと専任作業部会の創設に合意した",
+                "source_fact_ids": [
+                  "e003:f01",
+                  "e004:f01",
+                  "e004:f02"
+                ],
+                "evidence_ids": [
+                  "e003",
+                  "e004"
+                ]
+              },
+              {
+                "text": "個人・企業向け小口決済網と金融機関間の決済システムの接続、デジタル資産・ステーブルコイン規制の方向性を政策対話の対象とする",
+                "source_fact_ids": [
+                  "e003:f02",
+                  "e003:f03",
+                  "e003:f07"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              },
+              {
+                "text": "会議の成果は2027年5月に名古屋で開かれるASEAN+3財務大臣・中央銀行総裁会議に報告される予定である",
+                "source_fact_ids": [
+                  "e003:f08"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "decision_or_policy",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
+      },
+      {
+        "request_id": "brex-01-b52a17ab6de13c54",
+        "event_id": "g001",
+        "previous_decision": "pending_validation",
+        "decision": "publish",
+        "reason": "企画事業者新朝プレスの発表 https://prtimes.jp/main/html/rd/p/000000017.000168307.html および鹿沼市 https://www.city.kanuma.tochigi.jp/0761/info-0000011686-0.html と照合。",
+        "replacement_items": [
+          {
+            "title": "鹿沼市と宇都宮ブレックス、鵤選手デザインの鹿沼そばをふるさと納税返礼品に",
+            "summary_points": [
+              {
+                "text": "鹿沼市と宇都宮ブレックスのコラボ返礼品は鹿沼そば大使の鵤誠司選手のオリジナルデザインを採用し、2026年12月1日から4つのふるさと納税サイトで受付を開始する予定である",
+                "source_fact_ids": [
+                  "e002:f01",
+                  "e002:f02",
+                  "e002:f04",
+                  "e005:f02"
+                ],
+                "evidence_ids": [
+                  "e002",
+                  "e005"
+                ]
+              },
+              {
+                "text": "乾麺400g、800g、つゆ付きなどがあり、寄附金額1万円からで限定60セットを提供する",
+                "source_fact_ids": [
+                  "e002:f04"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              },
+              {
+                "text": "両者は2010年のマザータウン協定以来、地域活性化で連携してきた。鹿沼在来そばは2023年7月にGI保護制度に登録されている",
+                "source_fact_ids": [
+                  "e002:f05",
+                  "e002:f06",
+                  "e002:f11"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "operational_status_change",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
+      },
+      {
+        "request_id": "brex-01-b52a17ab6de13c54",
+        "event_id": "g002",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_current_issue_event",
+        "reason": "g001掲載用記事と同じ鹿沼市・宇都宮ブレックスの鵤選手そば返礼品発表。市の昨年度寄附総額、マラソン参加権、日本酒は市の関連背景で別のブレックス事業ではない。一次資料 https://www.city.kanuma.tochigi.jp/0761/info-0000011686-0.html と照合。"
+      },
+      {
+        "request_id": "brex-01-b52a17ab6de13c54",
+        "event_id": "g003",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_current_issue_event",
+        "reason": "g001掲載用記事と同じ鹿沼市・宇都宮ブレックスの鵤選手そば返礼品発表。市の昨年度寄附総額、マラソン参加権、日本酒は市の関連背景で別のブレックス事業ではない。一次資料 https://www.city.kanuma.tochigi.jp/0761/info-0000011686-0.html と照合。"
+      },
+      {
+        "request_id": "north_america-01-4bf9a67c155b23e2",
+        "event_id": "g004",
+        "previous_decision": "pending_validation",
+        "decision": "publish",
+        "reason": "Original media evidence independently checked against Amazon Mexico 2026-11-26 official release https://www.aboutamazon.mx/noticias/noticias-de-la-compania/una-decada-invirtiendo-en-mexico-asi-se-refleja-nuestra-inversion-en-el-crecimiento-del-pais and Banco de México Nov 25 balance of payments https://www.banxico.org.mx/publicaciones-y-prensa/balanza-de-pagos/%7BFE2A999A-C9E0-98B0-F65D-01340BA453AC%7D.pdf . Prior year revised 8,152m vs 4,116m in Q3, not comparable to preliminary record claims; company-commissioned impact attributed.",
+        "replacement_items": [
+          {
+            "title": "Amazon、メキシコでの投資実績と雇用効果を公表",
+            "summary_points": [
+              {
+                "text": "Amazonはメキシコで日平均5,000万ペソ超を投資し、2025年だけで40bnペソ（bnは十億単位）超を投資したと発表した",
+                "source_fact_ids": [
+                  "e003:f01",
+                  "e003:f02"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              },
+              {
+                "text": "同社が依頼したKeystone Strategyの分析では、Amazonの事業によるGDPへの追加寄与は2025年に34bnペソ超、累計155bnペソ超と推計された",
+                "source_fact_ids": [
+                  "e003:f03"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              },
+              {
+                "text": "Amazonによると2025年に10万人超の雇用を支え、うち直接雇用は1万5000人超、建設・物流などの間接雇用は4万5000人超だった",
+                "source_fact_ids": [
+                  "e003:f04",
+                  "e003:f05"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              },
+              {
+                "text": "メキシコ産品の販売促進施策では20万点超が掲載され、開始時から商品数が150%増、初年度の売上は33%増となった",
+                "source_fact_ids": [
+                  "e003:f06"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              },
+              {
+                "text": "メキシコ中央銀行によると、7〜9月の対内直接投資はUS$4,116mn（mnは百万単位）で前年同期比49.5%減だった",
+                "source_fact_ids": [
+                  "e003:f13"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "operational_status_change",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
+      }
+    ]
+  }
+}

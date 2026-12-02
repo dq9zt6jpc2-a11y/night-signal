@@ -1,5 +1,5 @@
 name: NIGHT SIGNAL Independent Editor Trial
-run-name: ${{ inputs.quality_repair && format('Independent editor quality repair {0}', inputs.issue_date) || inputs.supplement && format('Independent editor supplement {0}', inputs.issue_date) || inputs.watchdog_probe && format('Independent editor watchdog probe {0}', inputs.issue_date) || format('Independent editor trial {0}', inputs.issue_date) }}
+run-name: ${{ inputs.late_sources && format('Independent editor late sources {0} {1}', inputs.issue_date, inputs.late_request_sha) || inputs.quality_repair && format('Independent editor quality repair {0}', inputs.issue_date) || inputs.supplement && format('Independent editor supplement {0}', inputs.issue_date) || inputs.watchdog_probe && format('Independent editor watchdog probe {0}', inputs.issue_date) || format('Independent editor trial {0}', inputs.issue_date) }}
 
 on:
   workflow_dispatch:
@@ -31,6 +31,9 @@ on:
         description: Safely re-edit same-day late official sources from an exact committed request
         type: boolean
         default: false
+      late_request_sha:
+        description: Exact committed late recovery request blob SHA for idempotent dispatch
+        type: string
       history_commit:
         description: Optional trusted main commit containing the historical comparison issues
         type: string
@@ -83,12 +86,15 @@ jobs:
           SUPPLEMENT: ${{ inputs.supplement }}
           RESUME: ${{ inputs.resume_run_id }}
           HISTORY: ${{ inputs.history_commit }}
+          LATE_REQUEST_SHA: ${{ inputs.late_request_sha }}
         run: |
           [[ "$GITHUB_REF_NAME" == "main" && "$FREE_AI" == true && "$AUTO_PUBLISH" == true ]]
           [[ "$SAMPLE" == false && "$WATCHDOG" == false && "$REPAIR" == false && "$SUPPLEMENT" == false && -z "$RESUME" && -z "$HISTORY" ]]
           [[ "$ISSUE_DATE" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]]
           [[ "$ISSUE_DATE" == "$(TZ=Asia/Tokyo date +%F)" && "$ISSUE_DATE" == "$(cat .night-signal-issue-date)" ]]
           [[ "$(TZ=Asia/Tokyo date +%H%M)" < "1830" ]]
+          [[ "$LATE_REQUEST_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$(git rev-parse "HEAD:operator-late-sources/$ISSUE_DATE/request.json")" == "$LATE_REQUEST_SHA" ]]
           python3 scripts/publication_audit.py "$ISSUE_DATE" --public-content-only
           python3 scripts/night_signal_recovery_revision.py stage "$ISSUE_DATE" \
             "operator-late-sources/$ISSUE_DATE/request.json" "state/$ISSUE_DATE" "$RUNNER_TEMP/late-revision"
