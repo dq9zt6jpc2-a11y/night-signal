@@ -79,6 +79,11 @@ jobs:
             before="$(jq -er .before "$GITHUB_EVENT_PATH")"
             git diff --name-only "$before" "$GITHUB_SHA" -- "$patch" | grep -Fx "$patch"
             git show "$GITHUB_SHA:$patch" > "$RUNNER_TEMP/operator-patch.json"
+            if jq -e '.automated_pending_recovery == true' "$RUNNER_TEMP/operator-patch.json" >/dev/null; then
+              # A scheduled fallback is not the after-hours manual correction route.
+              [[ "$ISSUE_DATE" == "$today" && "$(TZ=Asia/Tokyo date +%H%M)" < "1830" ]]
+              python3 scripts/publication_audit.py "$ISSUE_DATE" --public-content-only --static-correction
+            fi
             python3 scripts/night_signal_operator_correction.py "state/$ISSUE_DATE/editor_review.json" "$RUNNER_TEMP/operator-patch.json" "$RUNNER_TEMP/editor_review.json" "$ISSUE_DATE"
             echo "OPERATOR_CORRECTION=true" >> "$GITHUB_ENV"
             echo "CORRECTION_PATH=" >> "$GITHUB_ENV"

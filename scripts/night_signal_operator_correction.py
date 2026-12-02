@@ -20,6 +20,11 @@ def corrected_review(raw, patch, issue):
         raise ValueError("wrong base issue")
     entries = {(r["request_id"], e["event_id"]): e for r in review["responses"] for e in r["response"]["events"]}
     changes = patch.get("changes")
+    automated = patch.get("automated_pending_recovery", False)
+    if not isinstance(automated, bool):
+        raise ValueError("invalid automated recovery flag")
+    if automated and (not isinstance(patch.get("source_commit"), str) or not patch["source_commit"]):
+        raise ValueError("automated recovery requires a pinned source commit")
     if not isinstance(changes, list) or not changes:
         raise ValueError("empty correction")
     seen = set()
@@ -33,6 +38,8 @@ def corrected_review(raw, patch, issue):
             raise ValueError("invalid, stale or duplicate correction: " + repr(key))
         if old["decision"] == "publish" and [i.get("title") for i in old["items"]] != [row.get("previous_title")]:
             raise ValueError("published title does not match the reviewed target")
+        if automated and (row["previous_decision"] != "pending_validation" or row["decision"] == "pending_validation"):
+            raise ValueError("automated recovery is pending-only")
         seen.add(key)
         if row["decision"] == "publish":
             if old["decision"] == "pending_validation":

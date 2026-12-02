@@ -32,6 +32,15 @@ def verify_changes(before, after, patch):
         if any(c["title"] == row["previous_title"] for c in after["cards"]):
             raise ValueError("explicitly corrected published title still present")
     old, new = pending(before), pending(after)
+    automated = patch.get("automated_pending_recovery", False)
+    if not isinstance(automated, bool):
+        raise ValueError("invalid automated recovery flag")
+    if automated:
+        if any(r["previous_decision"] != "pending_validation" or
+               r["decision"] == "pending_validation" for r in patch["changes"]):
+            raise ValueError("automated recovery can only resolve originally pending candidates")
+        if not cards(before) <= cards(after) or not new < old:
+            raise ValueError("automated recovery must preserve every accepted card and strictly reduce pending")
     resolved = {(r["request_id"],r["event_id"]) for r in patch["changes"] if r["previous_decision"] == "pending_validation"}
     reopened = {(r["request_id"],r["event_id"]) for r in patch["changes"] if r["decision"] == "pending_validation"}
     if new != (old - resolved) | reopened:

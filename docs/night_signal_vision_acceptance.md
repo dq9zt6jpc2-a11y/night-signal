@@ -84,3 +84,30 @@ original deterministic reviewer in an isolated Git worktree, checks all
 unaffected cards and exact pending IDs, and uses the current publisher and
 reader verification gates. It does not install old code, relax quality,
 advance the release marker, or establish actual live publication.
+
+## Pending-only scheduled fallback when free inference is exhausted
+
+The independently scheduled editor may propose an explicit, citeable
+pending-only patch against a reader-verified provisional edition only when the
+regular editor cannot safely continue (bounded resource/transport failure, no
+active collection/editor/publisher or unsettled owner lease). It uses the
+included ChatGPT scheduled-task capability, not paid API calls. Continue using
+the ordinary editor when it is available. No extra quota, new collection,
+blind retry of rejected outputs, new source outside Evidence, or change to a
+previously accepted card is permitted.
+
+A patch has `automated_pending_recovery: true` and the full exact
+`source_commit` of the reader-visible publication; all changes must be from
+`pending_validation` to a validated publication or evidence-grounded
+exclusion. A missing body stays pending for source recovery. Do not infer an
+exclusion from the resource limit. The dedicated read-only PR preflight
+replays the exact snapshot and current render gates. Require the actual check
+success, current base/head, verified public issue, no overlapping owner or
+workflow, and JST time before 18:30 before merging a single patch. Production
+independently checks the live provisional edition and start window. No
+automatic merging after the cutoff. A partial patch remains provisional.
+Record actual reader verification and exact remaining IDs; no record is
+counted resolved by local replay or green CI alone. The legacy historical
+pending ledger still requires a persistent archive receipt. This is a
+countermeasure, not proof that the next day's scheduled fallback will run or
+all candidates will finish within the deadline.
