@@ -15,7 +15,8 @@ DOC=("総務省統計局\n統計メールニュース No.1921(2026.11.27)\n"
      "○総合指数は103.8と、１年前に比べ2.8%の上昇。\n"
      "○生鮮食品を除く総合指数は103.9と、１年前に比べ2.9%の上昇。\n"
      "○生鮮食品及びエネルギーを除く総合指数は103.6と、１年前に比べ2.5%の上昇。\n"
-     "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-z.html\n")
+     "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-z.html\n"
+     "□労働力調査、家計調査\n")
 NOW=datetime.fromisoformat("2026-12-02T23:00:00+09:00")
 
 class CaptureTests(unittest.TestCase):
