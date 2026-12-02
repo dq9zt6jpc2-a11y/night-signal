@@ -380,6 +380,78 @@
       }
     },
     {
+      "watch_topic_id": "ai_infrastructure",
+      "title": "ソフトバンクG、5年物CDSが516bpと4年ぶり高水準に",
+      "summary": "ブルームバーグが26日に集計したデータによると、ソフトバンクGの5年物CDS保証料率は516bpに上昇し、2022年10月以来の高水準となった。 ソフトバンクGがOpenAIへ646億ドルを投じるなか、AIインフラ投資の収益性や債務返済能力への市場の懸念が強まっている。 第3四半期の金融費用は前年同期の2.6倍、約29億ドルとなり、S&PはLTVが30%を超えて35%の格下げ検討基準に近づいていると指摘した。 一方、当日の株価は9.2%高の¥2,945だった。 9月に発行したドル建て債券の利率は9.75%だった。 大和証券のストラテジストはAI事業の収益化に時間がかかれば、債務借り換えが難しくなり投資家がより高いスプレッドを要求する可能性を指摘した。",
+      "section_id": "softbank",
+      "category": "SoftBank",
+      "source_published_date": "2026-11-26",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-aef0d3c32bd7-2026-11-28.html",
+        "sources": [
+          {
+            "label": "finance.biggo.com",
+            "url": "https://finance.biggo.com/news/4b2c65b0-0c0a-4c60-aef0-45abd3bbc2a0"
+          }
+        ],
+        "summary": "ブルームバーグが26日に集計したデータによると、ソフトバンクGの5年物CDS保証料率は516bpに上昇し、2022年10月以来の高水準となった。 ソフトバンクGがOpenAIへ646億ドルを投じるなか、AIインフラ投資の収益性や債務返済能力への市場の懸念が強まっている。 第3四半期の金融費用は前年同期の2.6倍、約29億ドルとなり、S&PはLTVが30%を超えて35%の格下げ検討基準に近づいていると指摘した。 一方、当日の株価は9.2%高の¥2,945だった。 9月に発行したドル建て債券の利率は9.75%だった。 大和証券のストラテジストはAI事業の収益化に時間がかかれば、債務借り換えが難しくなり投資家がより高いスプレッドを要求する可能性を指摘した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ブルームバーグが26日に集計したデータによると、ソフトバンクGの5年物CDS保証料率は516bpに上昇し、2022年10月以来の高水準となった。",
+            "ソフトバンクGがOpenAIへ646億ドルを投じるなか、AIインフラ投資の収益性や債務返済能力への市場の懸念が強まっている。",
+            "第3四半期の金融費用は前年同期の2.6倍、約29億ドルとなり、S&PはLTVが30%を超えて35%の格下げ検討基準に近づいていると指摘した。",
+            "一方、当日の株価は9.2%高の¥2,945だった。",
+            "9月に発行したドル建て債券の利率は9.75%だった。",
+            "大和証券のストラテジストはAI事業の収益化に時間がかかれば、債務借り換えが難しくなり投資家がより高いスプレッドを要求する可能性を指摘した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ブルームバーグが26日に集計したデータによると、ソフトバンクGの5年物CDS保証料率は516bpに上昇し、2022年10月以来の高水準となった。",
+              "source_urls": [
+                "https://finance.biggo.com/news/4b2c65b0-0c0a-4c60-aef0-45abd3bbc2a0"
+              ]
+            },
+            {
+              "fact": "ソフトバンクGがOpenAIへ646億ドルを投じるなか、AIインフラ投資の収益性や債務返済能力への市場の懸念が強まっている。",
+              "source_urls": [
+                "https://finance.biggo.com/news/4b2c65b0-0c0a-4c60-aef0-45abd3bbc2a0"
+              ]
+            },
+            {
+              "fact": "第3四半期の金融費用は前年同期の2.6倍、約29億ドルとなり、S&PはLTVが30%を超えて35%の格下げ検討基準に近づいていると指摘した。",
+              "source_urls": [
+                "https://finance.biggo.com/news/4b2c65b0-0c0a-4c60-aef0-45abd3bbc2a0"
+              ]
+            },
+            {
+              "fact": "一方、当日の株価は9.2%高の¥2,945だった。",
+              "source_urls": [
+                "https://finance.biggo.com/news/4b2c65b0-0c0a-4c60-aef0-45abd3bbc2a0"
+              ]
+            },
+            {
+              "fact": "9月に発行したドル建て債券の利率は9.75%だった。",
+              "source_urls": [
+                "https://finance.biggo.com/news/4b2c65b0-0c0a-4c60-aef0-45abd3bbc2a0"
+              ]
+            },
+            {
+              "fact": "大和証券のストラテジストはAI事業の収益化に時間がかかれば、債務借り換えが難しくなり投資家がより高いスプレッドを要求する可能性を指摘した。",
+              "source_urls": [
+                "https://finance.biggo.com/news/4b2c65b0-0c0a-4c60-aef0-45abd3bbc2a0"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-26"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "china_sales",
       "title": "Honda、FIA Road Safety Indexで世界初の5スターを獲得",
       "summary": "Hondaは、FIA Road Safety Indexの評価において、2025年に最高評価の3スターを獲得した後、新たな評価項目への対応を含め、17カ国への審査対象拡大を達成し、世界で初めて5スターを獲得しました。",
@@ -1083,6 +1155,85 @@
       }
     },
     {
+      "watch_topic_id": "investment_policy_markets",
+      "title": "日経平均、11月27日終値は5万8711円、1211円高",
+      "summary": "27日の日経平均株価は前日比1211円高の5万8711円で引け、2.1%上昇した。 東証プライムでは7割以上の銘柄が上昇した。 寄り付きは170円高の5万7669円、前場は672円高の5万8172円で終え、後場に上げ幅が一段と拡大した。 TOPIXは64ポイント高の3815、東証グロース250指数は27ポイント高の680となった。 キオクシアHDはTOPIXの浮動株比率見直しに伴う買い期待で8.9%高、日本たばこ産業はアルトリアによる英インペリアル・ブランズ買収観測を材料に4.5%高だった。 市場では12月の米エヌビディアのジェンスン・フアンCEOの議会証言による半導体輸出規制への影響や、11月30日の日銀植田総裁の講演が注目されていた。 ダイドーグループHDの2027年1月期第3四半期決算では純利益が前年同期比12.1倍の56億円となったが、売上高の減少と通期業績予想の据え置きも報じられた。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-11-27",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-cdf87db84c28-2026-11-28.html",
+        "sources": [
+          {
+            "label": "finance.biggo.jp",
+            "url": "https://finance.biggo.jp/news/2fe85d83-d415-4bb0-8931-05d100d36ee9"
+          }
+        ],
+        "summary": "27日の日経平均株価は前日比1211円高の5万8711円で引け、2.1%上昇した。 東証プライムでは7割以上の銘柄が上昇した。 寄り付きは170円高の5万7669円、前場は672円高の5万8172円で終え、後場に上げ幅が一段と拡大した。 TOPIXは64ポイント高の3815、東証グロース250指数は27ポイント高の680となった。 キオクシアHDはTOPIXの浮動株比率見直しに伴う買い期待で8.9%高、日本たばこ産業はアルトリアによる英インペリアル・ブランズ買収観測を材料に4.5%高だった。 市場では12月の米エヌビディアのジェンスン・フアンCEOの議会証言による半導体輸出規制への影響や、11月30日の日銀植田総裁の講演が注目されていた。 ダイドーグループHDの2027年1月期第3四半期決算では純利益が前年同期比12.1倍の56億円となったが、売上高の減少と通期業績予想の据え置きも報じられた。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "27日の日経平均株価は前日比1211円高の5万8711円で引け、2.1%上昇した。",
+            "東証プライムでは7割以上の銘柄が上昇した。",
+            "寄り付きは170円高の5万7669円、前場は672円高の5万8172円で終え、後場に上げ幅が一段と拡大した。",
+            "TOPIXは64ポイント高の3815、東証グロース250指数は27ポイント高の680となった。",
+            "キオクシアHDはTOPIXの浮動株比率見直しに伴う買い期待で8.9%高、日本たばこ産業はアルトリアによる英インペリアル・ブランズ買収観測を材料に4.5%高だった。",
+            "市場では12月の米エヌビディアのジェンスン・フアンCEOの議会証言による半導体輸出規制への影響や、11月30日の日銀植田総裁の講演が注目されていた。",
+            "ダイドーグループHDの2027年1月期第3四半期決算では純利益が前年同期比12.1倍の56億円となったが、売上高の減少と通期業績予想の据え置きも報じられた。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "27日の日経平均株価は前日比1211円高の5万8711円で引け、2.1%上昇した。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/2fe85d83-d415-4bb0-8931-05d100d36ee9"
+              ]
+            },
+            {
+              "fact": "東証プライムでは7割以上の銘柄が上昇した。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/2fe85d83-d415-4bb0-8931-05d100d36ee9"
+              ]
+            },
+            {
+              "fact": "寄り付きは170円高の5万7669円、前場は672円高の5万8172円で終え、後場に上げ幅が一段と拡大した。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/2fe85d83-d415-4bb0-8931-05d100d36ee9"
+              ]
+            },
+            {
+              "fact": "TOPIXは64ポイント高の3815、東証グロース250指数は27ポイント高の680となった。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/2fe85d83-d415-4bb0-8931-05d100d36ee9"
+              ]
+            },
+            {
+              "fact": "キオクシアHDはTOPIXの浮動株比率見直しに伴う買い期待で8.9%高、日本たばこ産業はアルトリアによる英インペリアル・ブランズ買収観測を材料に4.5%高だった。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/2fe85d83-d415-4bb0-8931-05d100d36ee9"
+              ]
+            },
+            {
+              "fact": "市場では12月の米エヌビディアのジェンスン・フアンCEOの議会証言による半導体輸出規制への影響や、11月30日の日銀植田総裁の講演が注目されていた。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/2fe85d83-d415-4bb0-8931-05d100d36ee9"
+              ]
+            },
+            {
+              "fact": "ダイドーグループHDの2027年1月期第3四半期決算では純利益が前年同期比12.1倍の56億円となったが、売上高の減少と通期業績予想の据え置きも報じられた。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/2fe85d83-d415-4bb0-8931-05d100d36ee9"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-27"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "vietnam_macro_investment",
       "title": "ASEANと中国が電力網協力パートナーシップを設立",
       "summary": "ASEANと中国は2026年11月27日、ASEAN電力網の支援を約束し、ASEAN-中国エネルギー協力パートナーシップを設立した。",
@@ -1580,12 +1731,6 @@
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"SoCal Digital Marketing、ChatGPT広告管理サービスを開始\", \"reasons\": [\"insufficient_facts\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
-      "category": "SoftBank",
-      "request_id": "softbank-01-c41f921c42c48155",
-      "event_id": "g001",
-      "reason": "The read operation timed out"
-    },
-    {
       "category": "Honda",
       "request_id": "honda-02-2e3f4e4597defc24",
       "event_id": "g006",
@@ -1624,12 +1769,6 @@
     {
       "category": "日本経済",
       "request_id": "japan_economy-01-de245f9c15df35fd",
-      "event_id": "g002",
-      "reason": "The read operation timed out"
-    },
-    {
-      "category": "日本経済",
-      "request_id": "japan_economy-01-de245f9c15df35fd",
       "event_id": "g004",
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g004\": [\"e005:f02\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
     },
@@ -1652,5 +1791,5 @@
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"NVIDIA株価、AIセラーの主導で8.3%下落\", \"reasons\": [\"invalid_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"category_identity\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 2件、SoftBank 1件、Honda 2件、F1 1件、SpaceX 1件、日本経済 4件、北米経済 3件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 2件、Honda 2件、F1 1件、SpaceX 1件、日本経済 3件、北米経済 3件。"
 }
