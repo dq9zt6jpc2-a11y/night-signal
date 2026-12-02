@@ -6,6 +6,7 @@ on:
 permissions:
   contents: write
   actions: write
+  pages: read
 concurrency:
   group: night-signal-archive-correction
   cancel-in-progress: false
@@ -84,6 +85,7 @@ jobs:
           # Stable request keys across attempts: reuse a completed Pages run,
           # reconcile an uncertain dispatch and allow at most one confirmed
           # failed deployment retry. No new dispatch for reader-only errors.
+          source scripts/pages_retry_gate.sh
           lookup() {
             local title="$1" rows
             rows="$(gh run list --workflow pages.yml --branch main --event workflow_dispatch --limit 100 --json databaseId,displayTitle)" || return 1
@@ -115,7 +117,14 @@ jobs:
             conclusion="$(jq -r .conclusion <<< "$outcome")"
             if [[ "$conclusion" == success ]]; then break; fi
             [[ "$conclusion" =~ ^(failure|cancelled|timed_out)$ ]]
-            [[ "$deploy_attempt" == 1 ]] || exit 1
+            route="$(pages_recovery_route "$run_id")" || exit 1
+            if [[ "$route" == reader ]]; then
+              # The earlier job stopped polling, but Pages itself succeeded.
+              # Do not POST again; proceed only to exact public reader proof.
+              conclusion=success
+              break
+            fi
+            [[ "$deploy_attempt" == 1 && "$route" == retry ]] || { echo "Pages is queued or ambiguous; refusing a second submission." >&2; exit 1; }
           done
           [[ "$conclusion" == success ]]
           verified=false

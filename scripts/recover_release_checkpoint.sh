@@ -144,6 +144,19 @@ if [[ "$published" != true && -f .night-signal-issue-date &&
     echo "The one committed-tree Pages recovery was already attempted."
     exit 0
   fi
+  # Even a completed Actions failure can leave an accepted deployment in flight.
+  # Refuse ambiguous/queued previous requests for this exact committed tree.
+  source "$(dirname "${BASH_SOURCE[0]}")/pages_retry_gate.sh"
+  while IFS=$'\t' read -r prior_run prior_sha; do
+    [[ -n "$prior_run" ]] || continue
+    [[ "$prior_run" =~ ^[0-9]+$ && "$prior_sha" =~ ^[a-f0-9]{40}$ ]] || exit 0
+    prior_tree="$(git rev-parse "$prior_sha:site")" || exit 0
+    [[ "$prior_tree" == "$tree" ]] || continue
+    if ! pages_retry_is_safe "$prior_run"; then
+      echo "Previous same-tree Pages request is not conclusively safe to retry."
+      exit 0
+    fi
+  done < <(jq -r '.[] | [.databaseId // "", .headSha // ""] | @tsv' <<< "$pages")
   gh workflow run pages.yml --ref main -f "issue_date=$issue_date" \
     -f deploy_edited_final_evidence=true -f "expected_site_tree=$tree" -f "request_id=$request_id"
   exit 0

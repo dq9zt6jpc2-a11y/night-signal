@@ -39,6 +39,7 @@ on:
 permissions:
   actions: write
   contents: write
+  pages: read
 
 concurrency:
   group: night-signal-reviewed-publication-${{ inputs.issue_date || github.ref_name }}
@@ -453,8 +454,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           FIRST_RUN_ID="${{ steps.pages.outputs.run_id }}"
-          STEP="$(gh run view "$FIRST_RUN_ID" --json jobs --jq '[.jobs[].steps[] | select(.name == "Deploy to GitHub Pages") | .conclusion] | if length == 1 then .[0] else "" end')"
-          if [[ "$STEP" != "skipped" ]]; then
+          source scripts/pages_retry_gate.sh
+          route="$(pages_recovery_route "$FIRST_RUN_ID")" || exit 1
+          if [[ "$route" == reader ]]; then
+            echo "Pages already succeeded; proceeding to reader verification without resubmitting."
+            exit 0
+          fi
+          if [[ "$route" != retry ]]; then
             echo "The first run may have submitted deployment. Refusing a second submission." >&2
             exit 1
           fi
