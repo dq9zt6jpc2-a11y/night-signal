@@ -43,6 +43,8 @@ jobs:
         run: PYTHONPATH=scripts python3 -c 'import night_signal_publish as p; p.self_tests("full")'
       - name: Test owner lease and measured usage receipt
         run: PYTHONPATH=scripts python3 scripts/test_vision_guard.py
+      - name: Test SB Energy discovery and subject collisions
+        run: PYTHONPATH=scripts python3 scripts/test_sb_energy_regression.py
       - name: Test append-only official source revisions and reject unsafe carry-forward
         run: PYTHONPATH=scripts python3 scripts/test_late_source_revision.py
       - name: Replay original November 29 issue and verify safe archive installation
