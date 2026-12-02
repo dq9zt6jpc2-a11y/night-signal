@@ -718,5 +718,8 @@
       }
     ]
   },
-  "expected_previous_issue_sha256": "8bd62b5fb03f2c5bd6886c23600012b9fff7120789dd06b1747d06c05a2ae5b5"
+  "expected_previous_issue_sha256": "5996482e13aa40b580903c81588cea6b3395860e3dd6002f4ab3dfd037bbbd8f",
+  "supplements": [
+    "tokyo-cpi"
+  ]
 }
