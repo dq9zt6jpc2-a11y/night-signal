@@ -75,6 +75,10 @@ jobs:
           git diff --cached --exit-code -- .night-signal-issue-date site/index.html "site/$(cat .night-signal-issue-date)"
           git reset --hard HEAD
           git clean -fd -- site/corrections archive-recovery/corrected
+      - name: Reconcile historical backlog with exact reader receipts
+        run: |
+          PYTHONPATH=scripts python3 scripts/test_archive_backlog_audit.py
+          python3 scripts/night_signal_archive_backlog_audit.py .
       - name: Test bounded checkpoint recovery without real dispatches
         run: python3 scripts/test_release_checkpoint_recovery.py
       - name: Observe currently deployed reader pages (advisory, no publication)
