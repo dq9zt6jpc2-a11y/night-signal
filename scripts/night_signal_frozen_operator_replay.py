@@ -65,11 +65,23 @@ def replay(root, issue, patch_path):
     for name in NAMES:
         if (state/name).read_bytes()!=git("show",f"{commit}:state/{issue}/{name}"):
             raise ValueError("frozen base changed: "+name)
+    # A later committed correction can have newer repository code than the
+    # immutable packet creator. Keep the currently accepted review as the
+    # patch base while using exact original validator/history when pinned.
+    validator=patch.get("validator_commit",commit)
+    if not re.fullmatch(r"[a-f0-9]{40}",validator):
+        raise ValueError("invalid frozen validator commit")
+    git("merge-base","--is-ancestor",validator,commit)
+    if git("show",f"{validator}:.night-signal-issue-date").decode().strip()!=issue:
+        raise ValueError("validator is not an original issue snapshot")
+    for name in ("editor_packet.json","evidence.json"):
+        if (state/name).read_bytes()!=git("show",f"{validator}:state/{issue}/{name}"):
+            raise ValueError("validator commit does not bind the same immutable packet")
     before=json.loads((state/"issue.json").read_bytes())
     review=corrected_review((state/"editor_review.json").read_bytes(),patch,issue)
     with tempfile.TemporaryDirectory(prefix="ns-operator-replay-") as directory:
         work=Path(directory)/"snapshot"
-        git("worktree","add","--detach",str(work),commit)
+        git("worktree","add","--detach",str(work),validator)
         try:
             target=Path(directory)/"review.json"
             target.write_text(json.dumps(review,ensure_ascii=False,indent=2)+"\n")
