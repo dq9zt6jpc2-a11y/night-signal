@@ -204,6 +204,19 @@ jobs:
           path: ${{ runner.temp }}/independent-editor
           if-no-files-found: ignore
           retention-days: 3
+      - name: Retain compact event-to-source diagnostics for incident review
+        if: always() && steps.generate.outcome != 'skipped'
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: independent-editor-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/independent-editor/event_source_diagnostics.json
+            ${{ runner.temp }}/independent-editor/event_failure_diagnostics.json
+            ${{ runner.temp }}/independent-editor/model_usage.json
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 6
+        continue-on-error: true
       - name: Identify an interrupted full trial with reusable work
         id: resume
         if: >-

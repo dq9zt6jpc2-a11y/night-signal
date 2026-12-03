@@ -216,6 +216,17 @@ jobs:
           retention-days: 14
           compression-level: 6
 
+      - name: Preserve exact source diagnostics for comparison with editor failures
+        if: ${{ always() && steps.packet.outcome != 'skipped' && env.ISSUE_DATE != '' }}
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: night-signal-source-diagnostics-${{ env.ISSUE_DATE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: state/${{ env.ISSUE_DATE }}/source_diagnostics.json
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 6
+        continue-on-error: true
+
       - name: Preserve pre-editor source diagnostics after a failed collection stage
         if: ${{ always() && steps.packet.outcome == 'failure' && env.ISSUE_DATE != '' }}
         uses: actions/upload-artifact@v7.0.1

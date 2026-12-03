@@ -41,6 +41,8 @@ jobs:
       - name: Run the complete existing offline verification profile and fault simulations
         timeout-minutes: 10
         run: PYTHONPATH=scripts python3 -c 'import night_signal_publish as p; p.self_tests("full")'
+      - name: Test incident diagnostics without source or model requests
+        run: python3 scripts/test_incident_diagnostics.py
       - name: Test owner lease and measured usage receipt
         run: PYTHONPATH=scripts python3 scripts/test_vision_guard.py
       - name: Test frozen operator replay integrity

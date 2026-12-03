@@ -27,6 +27,7 @@ from time import monotonic
 from typing import Any
 from zoneinfo import ZoneInfo
 
+import night_signal_diagnostics as diagnostics
 import night_signal_evidence as evidence_contract
 import night_signal_state as state_contract
 
@@ -4621,7 +4622,7 @@ def article_record_from_candidate(
     candidate_url: str,
     result_title: str,
     description: str,
-    *, start_deadline=None,
+    *, start_deadline=None, note=lambda *_: None,
 ) -> dict[str, Any] | None:
     new_policy = record.get("article_body_policy") in {"search-snippet-v1",ARTICLE_BODY_POLICY_V2}
     candidate_host = urllib.parse.urlparse(candidate_url).netloc.lower()
@@ -4629,6 +4630,7 @@ def article_record_from_candidate(
         ".news.google.com"
     )
     if not discovery_redirect and not candidate_matches_publisher(record, candidate_url):
+        note("candidate.publisher_mismatch")
         return None
     publisher_candidate = (
         google_news_publisher_url(candidate_url)
@@ -4650,13 +4652,19 @@ def article_record_from_candidate(
     ]
     best_partial = None
     for source_candidate, attempt in attempts:
+        route = "direct" if attempt == source_candidate else "reader"
+        def seen(reason):
+            note(f"{route}.{reason}")
         remaining=12 if start_deadline is None else min(12,start_deadline-monotonic())
         if remaining<1:
+            seen("deadline_before_attempt")
             break
+        seen("attempted")
         try:
             page_raw, content_type, resolved_url = request_bytes(attempt, timeout=remaining, byte_limit=2_000_000, allow_partial=not new_policy)
             page_title, body = page_text(page_raw, content_type, full=True)
-        except (OSError, TimeoutError, urllib.error.URLError, ValueError, http.client.IncompleteRead):
+        except (OSError, TimeoutError, urllib.error.URLError, ValueError, http.client.IncompleteRead) as exc:
+            seen(diagnostics.transport_reason(exc))
             continue
         reader_fetch = (
             urllib.parse.urlparse(resolved_url).netloc.lower() == "r.jina.ai"
@@ -4673,6 +4681,7 @@ def article_record_from_candidate(
         if not reader_resolved_discovery and not candidate_matches_publisher(
             record, effective_url
         ):
+            seen("publisher_mismatch")
             continue
         body = clean_extracted_body_v2(body)
         body_record = {**record, "excerpt": body}
@@ -4688,23 +4697,26 @@ def article_record_from_candidate(
             combined=body
             candidate_record={**record,"excerpt":body,"article_body_policy":ARTICLE_BODY_POLICY_V2,"body_transport_limit_reached":False}
             if not actual_article_body(candidate_record):
+                if not body:
+                    reason = "empty_extracted_body"
+                elif state_contract.navigation_shell_text(body):
+                    reason = "navigation_shell"
+                else:
+                    reason = "no_usable_body_facts"
+                seen(reason)
                 continue
-        if (
-            len(combined) < 80
-            or state_contract.navigation_shell_text(combined)
-            or not record_has_material_body(original_title, candidate_record)
-            or not category_identity_ok(category_label, original_title, combined)
-            or not article_result_matches(
-                original_title,
-                page_title or result_title,
-            )
-            or not document_matches_discovery(
-                record,
-                effective_url,
-                page_title or result_title,
-                combined,
-            )
-        ):
+        rejection = (
+            "short_body" if len(combined) < 80 else
+            "navigation_shell" if state_contract.navigation_shell_text(combined) else
+            "no_usable_body_facts" if not record_has_material_body(original_title, candidate_record) else
+            "entity_or_category_mismatch" if not category_identity_ok(category_label, original_title, combined) else
+            "headline_mismatch" if not article_result_matches(original_title, page_title or result_title) else
+            "document_date_or_period_mismatch" if not document_matches_discovery(
+                record, effective_url, page_title or result_title, combined,
+            ) else None
+        )
+        if rejection:
+            seen(rejection)
             continue
         parsed = urllib.parse.urlparse(effective_url)
         page_date = embedded_document_date(page_raw.decode("utf-8", errors="ignore"))
@@ -4735,7 +4747,9 @@ def article_record_from_candidate(
         }
         if new_policy and recovered["body_transport_limit_reached"]:
             best_partial=recovered
+            seen("body_byte_limit")
             continue
+        seen("accepted_body")
         return recovered
     return best_partial
 
@@ -4743,10 +4757,11 @@ def article_record_from_candidate(
 def enrich_discovered_record(
     category: dict[str, Any],
     record: dict[str, Any],
-    *, start_deadline=None,
+    *, start_deadline=None, note=lambda *_: None,
 ) -> dict[str, Any]:
     original_title = record_public_title(record)
     if not original_title:
+        note("candidate.no_title")
         return record
     category_label = str(category.get("label", ""))
     new_policy=record.get("article_body_policy") in {"search-snippet-v1",ARTICLE_BODY_POLICY_V2}
@@ -4758,7 +4773,7 @@ def enrich_discovered_record(
         original_title,
         str(record.get("url", "")),
         original_title,
-        str(record.get("excerpt", "")), start_deadline=start_deadline,
+        str(record.get("excerpt", "")), start_deadline=start_deadline, note=note,
     )
     if direct and (not new_policy or actual_article_body(direct)):
         return direct
@@ -4770,6 +4785,7 @@ def enrich_discovered_record(
         best_partial=partial
         for _, candidate_url, result_title, description in (values if new_policy else values[:8]):
             if start_deadline is not None and monotonic()+1>=start_deadline:
+                note("lookup.deadline_before_candidate")
                 break
             if new_policy and candidate_url==str(record.get("url","")):
                 continue
@@ -4796,7 +4812,7 @@ def enrich_discovered_record(
                 original_title,
                 candidate_url,
                 result_title,
-                description, start_deadline=start_deadline,
+                description, start_deadline=start_deadline, note=note,
             )
             if resolved and (not new_policy or actual_article_body(resolved)):
                 return resolved
@@ -4824,14 +4840,17 @@ def enrich_discovered_record(
     for query in article_search_queries(record, original_title):
         remaining=12 if start_deadline is None else min(12,start_deadline-monotonic())
         if remaining<1:
+            note("lookup.deadline_before_search")
             break
+        note("lookup.attempted")
         search_url = "https://www.bing.com/search?" + urllib.parse.urlencode(
             {"format": "rss", "q": query}
         )
         try:
             raw, _, _ = request_bytes(search_url, timeout=remaining)
             root = ET.fromstring(raw)
-        except (OSError, TimeoutError, urllib.error.URLError, ET.ParseError):
+        except (OSError, TimeoutError, urllib.error.URLError, ET.ParseError) as exc:
+            note(f"lookup.{diagnostics.transport_reason(exc)}")
             continue
         for item in root.findall(".//item"):
             result_title = compact_text(item.findtext("title") or "", 220)
@@ -4864,6 +4883,8 @@ def enrich_discovered_record(
             current = candidates.get(candidate_url)
             if current is None or candidate[0] > current[0]:
                 candidates[candidate_url] = candidate
+    if not candidates:
+        note("lookup.no_matching_publisher_candidate")
     result=resolve_candidates(sorted(candidates.values(), reverse=True)) or record
     # A second broad search may discover a new original URL, but the same
     # failed source/body must not trigger identical HTTP work on every pass.
@@ -4907,13 +4928,25 @@ def enrich_discovered_records(
     category: dict[str, Any],
     issue_date: str,
     records: list[dict[str, Any]],
-    *, start_deadline=None,
+    *, start_deadline=None, observations=None,
 ) -> list[dict[str, Any]]:
     targets = enrichment_target_urls(category, issue_date, records)
+    # Dict construction is serial; each worker updates only its URL counter.
+    if observations is not None:
+        for url in targets:
+            observations.setdefault(url, {})
     def acquire(record):
-        if str(record.get("url","")) not in targets or (start_deadline is not None and monotonic()+1>=start_deadline):
+        url = str(record.get("url", ""))
+        if url not in targets:
             return record
-        return enrich_discovered_record(category,record,start_deadline=start_deadline)
+        def note(code):
+            if observations is not None:
+                counts = observations[url]
+                counts[code] = counts.get(code, 0) + 1
+        if start_deadline is not None and monotonic()+1>=start_deadline:
+            note("candidate.deadline_before_enrichment")
+            return record
+        return enrich_discovered_record(category, record, start_deadline=start_deadline, note=note)
     if not lossless_fact_policy(issue_date):
         return [acquire(record) for record in records]
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
@@ -5474,6 +5507,7 @@ def candidate_source_recovery_specs(category, issue_date, records, checks, *, al
 
 def fetch_news(category: dict[str, Any], issue_date: str) -> dict[str, Any]:
     records_by_url: dict[str, dict[str, Any]] = {}
+    observations = {} if lossless_fact_policy(issue_date) else None
     specs = discovery_queries(category, issue_date)
     results = execute_discovery_specs(category, issue_date, specs)
     failed_indices = discovery_gaps(specs, results)
@@ -5486,7 +5520,7 @@ def fetch_news(category: dict[str, Any], issue_date: str) -> dict[str, Any]:
         results = [(index, *recovered.get(index, (records, check))) for index, records, check in results]
     checks = merge_discovery_results(records_by_url, results)
     records = enrich_discovered_records(
-        category, issue_date, list(records_by_url.values())
+        category, issue_date, list(records_by_url.values()), observations=observations
     )
     if lossless_fact_policy(issue_date):
         refresh_enriched_records(records_by_url,records)
@@ -5503,7 +5537,7 @@ def fetch_news(category: dict[str, Any], issue_date: str) -> dict[str, Any]:
             )
         )
         records = enrich_discovered_records(
-            category, issue_date, list(records_by_url.values())
+            category, issue_date, list(records_by_url.values()), observations=observations
         )
     if lossless_fact_policy(issue_date):
         refresh_enriched_records(records_by_url,records)
@@ -5518,11 +5552,52 @@ def fetch_news(category: dict[str, Any], issue_date: str) -> dict[str, Any]:
             recovery_specs=candidate_source_recovery_specs(category,issue_date,records,checks,alternate=alternate)
             if recovery_specs:
                 checks.extend(merge_discovery_results(records_by_url,execute_discovery_specs(category,issue_date,recovery_specs,start_deadline=until)))
-                records=enrich_discovered_records(category,issue_date,list(records_by_url.values()),start_deadline=until)
+                records=enrich_discovered_records(category,issue_date,list(records_by_url.values()),start_deadline=until,observations=observations)
                 refresh_enriched_records(records_by_url,records)
+    checks = finalize_discovery_checks(checks, records, issue_date=issue_date)
+    traces = source_observation_rows(records_by_url, records, checks, observations)
+    return {"records": records, "discovery_checks": checks, "source_observations": traces}
+
+
+def source_observation_rows(records_by_url, records, checks, observations):
+    if observations is None:
+        return {}
+    body_index = body_resolution_index(records)
+    followups = {}
+    for check in checks:
+        query_id = str(check.get("query_id", ""))
+        if query_id.startswith("source-recovery:"):
+            kind = "official"
+        elif query_id.startswith("alternate-source:"):
+            kind = "alternate"
+        else:
+            continue
+        # Empty results are distinct from an unavailable or unattempted search.
+        status = check.get("slot_state")
+        if status == "search_unavailable":
+            outcome = ("deadline_before_search" if str(check.get("evidence_summary", "")).endswith(
+                "source-recovery start budget exhausted; candidate remains unresolved") else "unavailable")
+        elif check.get("body_resolved_candidate_count"):
+            outcome = "related_result_with_usable_body"
+        elif check.get("relevant_result_count"):
+            outcome = "matching_result_without_confirmed_body"
+        else:
+            outcome = "no_matching_result"
+        for url in check.get("source_recovery_original_urls", []):
+            followups.setdefault(url, {})[kind] = outcome
+    urls = observations.keys() | followups.keys() | {
+        url for check in checks for url in check.get("unresolved_body_urls", [])
+    }
     return {
-        "records": records,
-        "discovery_checks": finalize_discovery_checks(checks, records,issue_date=issue_date),
+        diagnostics.source_key(url): {
+            "body_state": "usable" if url in body_index else "not_verified",
+            "observations": observations.get(url, {}),
+            "followup": {kind: followups.get(url, {}).get(kind, "not_recorded")
+                         for kind in ("official", "alternate")},
+            "resolved_source_key": diagnostics.source_key(str(records_by_url[url]["url"]))
+                if url in body_index and url in records_by_url else None,
+        }
+        for url in sorted(urls)
     }
 
 
@@ -6615,6 +6690,14 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
     state_dir.mkdir(parents=True, exist_ok=True)
     evidence_path = state_dir / "evidence.json"
     evidence_contract.write_bundle(evidence_path, bundle)
+    if lossless_fact_policy(issue_date):
+        traces = {
+            str(category["label"]): result.get("source_observations", {})
+            for category, result in zip(contracts, news_results)
+        }
+        diagnostics.write(state_dir / "source_diagnostics.json", diagnostics.collection_report(
+            issue_date, checked_at, evidence_contract.bundle_sha256(evidence_path), traces,
+        ))
     return {
         "issue_date": issue_date,
         "checked_at_jst": checked_at,
