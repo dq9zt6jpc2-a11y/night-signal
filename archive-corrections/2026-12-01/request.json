@@ -1,0 +1,194 @@
+{
+  "contract": "night-signal-archive-correction-v1",
+  "delivery": "next_archive_window",
+  "issue_date": "2026-12-01",
+  "source_commit": "ff91082035cfc5dc62559c24d714fc7889b75b41",
+  "patch": {
+    "contract": "night-signal-operator-correction-v1",
+    "issue_date": "2026-12-01",
+    "base_review_blob": "2ae7fe5d7b2fa9448cdb2270311260cf62389095",
+    "provenance": "interactive-editorial-audit",
+    "changes": [
+      {
+        "request_id": "honda-01-af764acc3d053060",
+        "event_id": "g004",
+        "decision": "publish",
+        "reason": "Honda Atlas price clarification on 2026-11-30 confirmed against independent Pakistan reporting (https://www.pakwheels.com/blog/honda-atlas-confirms-car-prices-unchanged/). Retain required policy timing and competitor comparison, not a claimed price cut.",
+        "replacement_items": [
+          {
+            "title": "Honda Atlas、パキスタンの車両価格を新自動車政策の承認・施行まで据え置き",
+            "summary_points": [
+              {
+                "text": "Honda Atlas Carsは11月30日、パキスタンで販売する車両の値下げを実施していないと表明した。",
+                "source_fact_ids": [
+                  "e002:f01"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              },
+              {
+                "text": "政府が新自動車政策を正式承認・施行するまでは、現行価格を維持する方針を公式SNSで説明した。",
+                "source_fact_ids": [
+                  "e002:f02"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              },
+              {
+                "text": "政府は11月7日に自動車産業政策2026–31年の詳細を発表したが、閣議承認と正式通知がまだ必要で、新税率には議会での法案成立も必要となる。",
+                "source_fact_ids": [
+                  "e002:f07",
+                  "e002:f10"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              },
+              {
+                "text": "競合のSazgarは11月27日、GWMのPHEV4車種を40万〜380万パキスタンルピー値下げした。",
+                "source_fact_ids": [
+                  "e002:f03",
+                  "e002:f04",
+                  "e002:f06"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              },
+              {
+                "text": "Jetourも新政策に伴う値下げを発表しておらず、T1 PHEVは1,079万9,000ルピー、T2 PHEVは1,279万5,000ルピーの価格を維持している。",
+                "source_fact_ids": [
+                  "e002:f11"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "decision_or_policy",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ],
+        "previous_decision": "pending_validation"
+      },
+      {
+        "request_id": "asia-02-5c91e2d550fa525e",
+        "event_id": "g012",
+        "decision": "publish",
+        "reason": "SANA official article dated 2026-11-30 independently verified https://sana.sy/en/economic/2363250/; actual talks and agreement to take practical steps, not executed investments.",
+        "replacement_items": [
+          {
+            "title": "シリアのRamadan経済相、中国代表団と貿易・投資協力拡大に向け実務措置で合意",
+            "summary_points": [
+              {
+                "text": "11月30日、シリア経済・外国貿易相Ahmad Rawad Ramadan氏が中国の5省庁を代表する政府代表団と会談した。",
+                "source_fact_ids": [
+                  "e005:f01",
+                  "e005:f02"
+                ],
+                "evidence_ids": [
+                  "e005"
+                ]
+              },
+              {
+                "text": "シリア投資庁によると、両国は民間部門の協力障害の解消、シリア人材の育成、共同経済協定の再活性化に向けて実務措置を取ることで合意した。",
+                "source_fact_ids": [
+                  "e005:f04"
+                ],
+                "evidence_ids": [
+                  "e005"
+                ]
+              },
+              {
+                "text": "Ramadan氏は交通・クリーンエネルギー・廃棄物再資源化を投資の優先分野とした。",
+                "source_fact_ids": [
+                  "e005:f06"
+                ],
+                "evidence_ids": [
+                  "e005"
+                ]
+              },
+              {
+                "text": "中国のShi Hongwei大使は通信、電気自動車、代替エネルギー、港湾・工業都市建設における中国の専門性を強調した。",
+                "source_fact_ids": [
+                  "e005:f03",
+                  "e005:f07"
+                ],
+                "evidence_ids": [
+                  "e005"
+                ]
+              },
+              {
+                "text": "中国のShi Hongwei大使は、今年第1四半期に両国間の貿易が245%増加したと述べ、貿易量の一層の拡大を目指すとした。",
+                "source_fact_ids": [
+                  "e005:f08"
+                ],
+                "evidence_ids": [
+                  "e005"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "decision_or_policy",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ],
+        "previous_decision": "pending_validation"
+      },
+      {
+        "request_id": "spacex-02-812e0c469c4c4d6c",
+        "event_id": "g008",
+        "decision": "publish",
+        "reason": "Kalshi contract criteria and historical price corroboration: https://kalshi.com/markets/kxcompanyactionmerger/e/kxcompanyactionmerger-27 and https://predictionticker.com/markets/when-will-tesla-and-spacex-merge-kxcompanyactionmerger-27/. Report historical market-implied likelihood of announcement, not deal completion or certainty.",
+        "replacement_items": [
+          {
+            "title": "Kalshiのテスラ・SpaceX合併合意予測、2027年3月1日前は83%",
+            "summary_points": [
+              {
+                "text": "Kalshiの予測市場では、テスラとSpaceXの合併合意の年末までの確率を52%、2027年2月1日前を76%と織り込んだ。",
+                "source_fact_ids": [
+                  "e004:f01",
+                  "e004:f02",
+                  "e004:f12",
+                  "e004:f13"
+                ],
+                "evidence_ids": [
+                  "e004"
+                ]
+              },
+              {
+                "text": "2027年3月1日より前の合意を対象とする市場の数値は、11月30日の米東部時間正午時点で83%となり、前日から11ポイント上昇した。",
+                "source_fact_ids": [
+                  "e004:f14",
+                  "e004:f15"
+                ],
+                "evidence_ids": [
+                  "e004"
+                ]
+              },
+              {
+                "text": "同記事の取引時点でテスラ株は4.6%上昇し406ドル超、SpaceX株は2%超上昇し約137ドルとなった。",
+                "source_fact_ids": [
+                  "e004:f04"
+                ],
+                "evidence_ids": [
+                  "e004"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "market_or_financial_impact",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ],
+        "previous_decision": "pending_validation"
+      }
+    ]
+  }
+}
