@@ -125,6 +125,8 @@ jobs:
         run: |
           PYTHONPATH=scripts python3 scripts/test_archive_install_checkpoint.py
           python3 scripts/test_archive_deployment_reuse.py
+      - name: Test release identity and safe Pages dispatch without live calls
+        run: PYTHONPATH=scripts python3 scripts/test_release_identity.py
       - name: Test exact Pages service receipts without live API calls
         run: PYTHONPATH=scripts python3 scripts/test_pages_service_receipt.py
       - name: Test bounded checkpoint recovery without real dispatches

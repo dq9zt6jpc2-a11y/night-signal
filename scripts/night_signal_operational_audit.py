@@ -141,6 +141,13 @@ def classify_state(
     }
     if publication_verified:
         return {**base, "stage": "published_verified", "reason": ""}
+    if (isinstance(feedback, dict) and feedback.get("status") == "success"
+            and feedback.get("release_verdict") == "not_reader_verified"):
+        return {
+            **base,
+            "stage": "publication_not_reader_verified",
+            "reason": "a workflow completed without reader proof; do not infer release or retry from a green run",
+        }
     if independent_quality_failure and not isinstance(review, dict):
         return {
             **base,
@@ -536,6 +543,13 @@ def self_test() -> None:
     )
     if missing["stage"] != "review_missing_owner_heartbeat_missing":
         fail("missing Web owner was not classified")
+    not_published = classify_state(
+        publication_verified=False, evidence_ready=True, review=None,
+        feedback={"status": "success", "release_verdict": "not_reader_verified"},
+        owner_heartbeats={},
+    )
+    if not_published["stage"] != "publication_not_reader_verified" or not_published["recoverable"]:
+        fail("green workflow without reader proof created a retry or completion")
     started = classify_state(
         publication_verified=False,
         evidence_ready=True,

@@ -42,7 +42,10 @@ permissions:
   pages: read
 
 concurrency:
-  group: night-signal-reviewed-publication-${{ inputs.issue_date || github.ref_name }}
+  # Every writer to main/site must share the same lock across trigger and date.
+  # Read-only validation may still run without waiting for Pages.
+  group: ${{ (inputs.validation_only || startsWith(github.ref_name, 'night-signal-preflight-')) && format('night-signal-validation-{0}', github.ref_name) || 'night-signal-release-writes' }}
+  queue: max
   cancel-in-progress: false
 
 jobs:
