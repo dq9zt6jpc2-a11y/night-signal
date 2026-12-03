@@ -221,7 +221,9 @@ jobs:
         uses: actions/upload-artifact@v7.0.1
         with:
           name: night-signal-source-diagnostics-${{ env.ISSUE_DATE }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: state/${{ env.ISSUE_DATE }}/source_diagnostics.json
+          path: |
+            state/${{ env.ISSUE_DATE }}/source_diagnostics.json
+            state/${{ env.ISSUE_DATE }}/collection_efficiency.json
           if-no-files-found: warn
           retention-days: 14
           compression-level: 6

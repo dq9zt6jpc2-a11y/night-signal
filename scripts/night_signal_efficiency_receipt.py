@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """One machine-readable, non-secret efficiency receipt per inference run."""
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -25,7 +26,21 @@ def receipt(root, issue, run_id):
         result["validated_review"]=True
     except (OSError,ValueError,KeyError,TypeError):
         result["validated_review"]=False
+    try:
+        measurement = json.loads((root / "review_measurement.json").read_text())
+        result.update({key: measurement[key] for key in (
+            "packet_sha256", "evidence_sha256", "review_elapsed_seconds", "mode")})
+        if result["validated_review"] and review.get("evidence_sha256") == result["evidence_sha256"]:
+            canonical = json.dumps(review["responses"], sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+            result["validated_decisions_sha256"] = hashlib.sha256(canonical.encode()).hexdigest()
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
     return result
 
 if __name__=="__main__":
-    print("NIGHT_SIGNAL_EFFICIENCY "+json.dumps(receipt(*sys.argv[1:]),ensure_ascii=False,separators=(",",":")))
+    args = sys.argv[1:]
+    result = receipt(*args[:3])
+    value = json.dumps(result, ensure_ascii=False, separators=(",", ":"))
+    if len(args) == 4:
+        Path(args[3]).write_text(value + "\n", encoding="utf-8")
+    print("NIGHT_SIGNAL_EFFICIENCY " + value)

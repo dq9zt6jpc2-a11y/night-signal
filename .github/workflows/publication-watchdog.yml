@@ -246,6 +246,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/dispatch_editor_watchdog_probe.sh "$RUNNER_TEMP/final-operational-audit.json"
 
+      - name: Record measured outcomes in the existing evening audit
+        if: ${{ always() && steps.final.outcome == 'success' && github.event_name == 'schedule' && github.event.schedule == '15 10 * * *' }}
+        timeout-minutes: 3
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          python3 scripts/night_signal_vision_measurement.py --audit "$RUNNER_TEMP/final-operational-audit.json" \
+            > "$RUNNER_TEMP/vision-measurement-operational-audit.json"
+          {
+            echo '### NIGHT SIGNAL production measurement'
+            echo 'See the operational audit artifact for Evidence-bound collection and review measurements and archive reconciliation.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Preserve the deterministic reliability report for 30 days
         if: ${{ always() }}
         uses: actions/upload-artifact@v7.0.1

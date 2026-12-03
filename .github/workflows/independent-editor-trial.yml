@@ -201,7 +201,7 @@ jobs:
         env:
           ISSUE_DATE: ${{ inputs.issue_date }}
         run: |
-          python3 scripts/night_signal_efficiency_receipt.py "$RUNNER_TEMP/independent-editor" "$ISSUE_DATE" "$GITHUB_RUN_ID" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 scripts/night_signal_efficiency_receipt.py "$RUNNER_TEMP/independent-editor" "$ISSUE_DATE" "$GITHUB_RUN_ID" "$RUNNER_TEMP/independent-editor/efficiency_receipt.json" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7.0.1
         if: always() && steps.generate.outcome != 'skipped' && steps.usage.outcome == 'success'
         with:
@@ -231,6 +231,7 @@ jobs:
             ${{ runner.temp }}/independent-editor/event_source_diagnostics.json
             ${{ runner.temp }}/independent-editor/event_failure_diagnostics.json
             ${{ runner.temp }}/independent-editor/model_usage.json
+            ${{ runner.temp }}/independent-editor/efficiency_receipt.json
           if-no-files-found: warn
           retention-days: 14
           compression-level: 6
