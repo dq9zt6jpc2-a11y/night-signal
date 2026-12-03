@@ -40,4 +40,13 @@ original = {"url": "https://www.bloomberg.com/jp/news/articles/example"}
 licensed = {"url": "https://newsdig.tbs.co.jp/articles/withbloomberg/3128199"}
 assert core.analysis_publisher_host(original) == core.analysis_publisher_host(licensed)
 assert core.analysis_publisher_host({"url": "https://newsdig.tbs.co.jp/articles/other"}) == "newsdig.tbs.co.jp"
+dated_title = "OpenAI and SoftBank Group Partner with SB Energy"
+dated_body = "March 19, 2026. Redwood City, CA, Jan. 9, 2026 – SB Energy announced a strategic partnership."
+dated_url = "https://sbenergy.com/openai-and-softbank-group-partner-with-sb-energy/"
+dated_record = {"title": dated_title, "excerpt": dated_body, "url": dated_url, "published_date": "2026-03-19"}
+assert core.sb_energy_release_dateline(dated_url, dated_body).isoformat() == "2026-01-09"
+assert not core.document_matches_discovery(dated_record, dated_url, dated_title, dated_body)
+assert not core.record_document_is_current(dated_record, "2026-03-19")
+assert core.document_matches_discovery({**dated_record, "published_date": "2026-01-09"},
+                                       dated_url, dated_title, dated_body)
 print('SB Energy and subject collision regressions passed')

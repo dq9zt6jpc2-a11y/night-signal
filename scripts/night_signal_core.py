@@ -4280,6 +4280,25 @@ def url_document_date(value: str) -> date | None:
         return None
 
 
+def sb_energy_release_dateline(url: str, body: str) -> date | None:
+    """An SB Energy release can retain its original dateline after CMS republication."""
+    if normalized_source_host(url) != "sbenergy.com":
+        return None
+    matches = re.findall(
+        r"\b((?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|"
+        r"Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?))\.?\s+(\d{1,2}),\s+(20\d{2})"
+        r"\s+[–—-]\s+(?:Today\s+)?SB Energy\b",
+        body[:1800], re.I,
+    )
+    if len(matches) != 1:
+        return None
+    month, day, year = matches[0]
+    try:
+        return datetime.strptime(f"{month[:3]} {day} {year}", "%b %d %Y").date()
+    except ValueError:
+        return None
+
+
 def document_matches_discovery(
     record: dict[str, Any],
     candidate_url: str,
@@ -4291,7 +4310,7 @@ def document_matches_discovery(
     except ValueError:
         return False
     candidate_text = f"{page_title} {body}"
-    document_date = embedded_document_date(candidate_text)
+    document_date = sb_energy_release_dateline(candidate_url, body) or embedded_document_date(candidate_text)
     url_date = url_document_date(candidate_url)
     if document_date and abs((discovery_date - document_date).days) > 7:
         return False
@@ -4576,7 +4595,9 @@ def record_document_is_current(record: dict[str, Any], issue_date: str) -> bool:
         )
     ):
         return False
-    document_date = embedded_document_date(text)
+    document_date = sb_energy_release_dateline(
+        str(record.get("url", "")), str(record.get("excerpt", ""))
+    ) or embedded_document_date(text)
     url_date = url_document_date(str(record.get("url", "")))
     if document_date and not 0 <= (issue_day - document_date).days <= 7:
         return False
@@ -4755,7 +4776,9 @@ def article_record_from_candidate(
             seen(rejection)
             continue
         parsed = urllib.parse.urlparse(effective_url)
-        page_date = embedded_document_date(page_raw.decode("utf-8", errors="ignore"))
+        page_date = sb_energy_release_dateline(effective_url, combined) or embedded_document_date(
+            page_raw.decode("utf-8", errors="ignore")
+        )
         resolved_label = (
             str(record.get("label", ""))
             if reader_resolved_discovery
