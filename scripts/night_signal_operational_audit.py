@@ -507,6 +507,15 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
         else ""
     )
     result["headline_repair_editor_id"] = str(failure.get("independent_run_id", "")) if result["headline_repair_run_id"] else ""
+    repairable_failure = (
+        result.get("independent_review_quality_failed")
+        and failure.get("submitted_review_sha256")
+        and failure.get("submitted_evidence_sha256")
+        and (result["headline_repair_run_id"]
+             or (failure.get("failed_stage") == "apply" and failure.get("rejected_requests")))
+    )
+    result["scoped_repair_run_id"] = str(failure.get("workflow_run_id", "")) if repairable_failure else ""
+    result["scoped_repair_editor_id"] = str(failure.get("independent_run_id", "")) if repairable_failure else ""
     result["last_owner_issue_dates"] = last_owner_dates
     result["last_owner_outcomes"] = last_owner_outcomes
     return result

@@ -18,6 +18,7 @@ from urllib.request import Request, urlopen
 
 import night_signal_diagnostics as diagnostics
 import night_signal_plus_editor as editor
+import night_signal_scoped_repair as scoped_repair
 from night_signal_model_budget import Budget, ResourceDeferred, output_limit, utc_day
 
 MODEL = "@cf/zai-org/glm-4.7-flash"
@@ -649,7 +650,7 @@ def inference_policy(policy):
     }
 
 
-def run_review(packet_path: Path, evidence_path: Path, trial: Path, infer, *, sample: bool = False, history_commit: str = "", resume: Path | None = None, revision_base: Path | None = None) -> dict:
+def run_review(packet_path: Path, evidence_path: Path, trial: Path, infer, *, sample: bool = False, history_commit: str = "", resume: Path | None = None, revision_base: Path | None = None, repair_manifest: Path | None = None) -> dict:
     packet = editor.read_json(packet_path)
     digest = hashlib.sha256(evidence_path.read_bytes()).hexdigest()
     if packet.get("contract") != editor.PACKET_CONTRACT or packet.get("evidence_sha256") != digest:
@@ -841,6 +842,21 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
             raise ValueError("revision source packet or accepted review changed")
         revision_events = revision.exact_reusable_events(old_packet, old_review, packet)
 
+    repair = None
+    original_review = None
+    original_events = {}
+    repair_targets = set()
+    if repair_manifest is not None:
+        if resume is None or sample or revision_base is not None:
+            raise ValueError("scoped repair requires the exact original trial")
+        repair = editor.read_json(repair_manifest)
+        original_review = resume / "candidate_review.json"
+        if (repair["packet_sha256"] != scoped_repair.sha(packet_path)
+                or repair["original_sha256"] != scoped_repair.sha(original_review)):
+            raise ValueError("repair packet or original review changed")
+        original_events = scoped_repair.events(editor.read_json(original_review))
+        repair_targets = {tuple(key) for key in repair["targets"]}
+
     # Precheck is single-threaded and writes each result before scheduling.
     # Values for unresolved candidates preserve any narrow repair draft.
     prechecked = {}
@@ -874,6 +890,26 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                 raise RecoverableReviewError(json.dumps(exc.details, ensure_ascii=False)[:2400]) from exc
 
         key = (request_id, event_id)
+        if repair is not None and key not in repair_targets:
+            return {"request_id": request_id, "response": {"events": [original_events[key]]}}
+        if repair is not None and reuse_only:
+            return None
+        if repair is not None and repair["stage"] == "gates":
+            from copy import deepcopy
+            event = deepcopy(original_events[key])
+            for item in event["items"]:
+                if not scoped_repair.headline_defect(item["title"]):
+                    continue
+                result = infer(
+                    'Return {"title":"..."} only. Write a concrete Japanese headline supported by these facts.',
+                    json.dumps({"points": item["summary_points"]}, ensure_ascii=False),
+                )
+                if not isinstance(result.get("title"), str):
+                    raise RecoverableReviewError("headline correction returned no title")
+                item["title"] = result["title"]
+            response = {"events": [event]}
+            validate(response)
+            return {"request_id": request_id, "response": response}
         if not reuse_only and key in prechecked:
             cached_title_draft = prechecked.pop(key)
         else:
@@ -909,7 +945,7 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                 return entry
 
             cached_title_draft = None
-            if resume is not None:
+            if resume is not None and repair is None:
                 try:
                     cached = json.loads((resume / "responses" / f"{name}.json").read_text(encoding="utf-8"))
                 except (OSError, ValueError):
@@ -969,6 +1005,10 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                     saved_draft = draft["response"]
             except (OSError, ValueError):
                 pass
+
+        if repair is not None:
+            from copy import deepcopy
+            saved_draft = {"events": [deepcopy(original_events[key])]}
 
         def save_for_repair(response):
             editor.write_json_atomic(draft_path, {"checkpoint_id": checkpoint_id,
@@ -1125,7 +1165,7 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
         prior = prior_errors.get(key, "")
         if prior and prior not in {"inference time reserve exhausted", "The read operation timed out"}:
             return False
-        if key in split_on_resume or prechecked.get(key) is not None:
+        if repair is not None or key in split_on_resume or prechecked.get(key) is not None:
             return False
         if resume is not None:
             name = hashlib.sha256(f"{key[0]}/{key[1]}".encode()).hexdigest()
@@ -1149,9 +1189,13 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
         "evaluation": {"provider": "cloudflare-workers-ai", "model": MODEL},
         "responses": responses,
     })
+    if repair is not None:
+        scoped_repair.verify_delta(repair, original_review, review_path)
     receipt = editor.apply_review(
         issue_date, evidence_path=evidence_path, review_path=review_path, state_root=state_root
     )
+    if repair is not None:
+        (trial / "scoped_repair.json").write_bytes(repair_manifest.read_bytes())
     review_path.replace(trial / "candidate_review.json")
     return receipt
 
@@ -1248,6 +1292,7 @@ def main() -> int:
     parser.add_argument("evidence", type=Path)
     parser.add_argument("trial_directory", type=Path)
     parser.add_argument("--resume", type=Path)
+    parser.add_argument("--repair-manifest", type=Path)
     parser.add_argument("--revision-base", type=Path)
     parser.add_argument("--sample", action="store_true")
     parser.add_argument("--prior-usage", type=Path, required=True)
@@ -1265,7 +1310,7 @@ def main() -> int:
     if prior.get("utc_day") != utc_day():
         parser.error("prior usage day changed; recheck account usage")
     budget = Budget(args.trial_directory / "model_usage.json", prior["prior_micro_neurons"], day=prior["utc_day"])
-    receipt = run_review(args.packet, args.evidence, args.trial_directory, cloudflare_inference(account, token, throttle_file=args.trial_directory / "provider_backoff.json", budget=budget), sample=args.sample, history_commit=args.history_commit, resume=args.resume, revision_base=args.revision_base)
+    receipt = run_review(args.packet, args.evidence, args.trial_directory, cloudflare_inference(account, token, throttle_file=args.trial_directory / "provider_backoff.json", budget=budget), sample=args.sample, history_commit=args.history_commit, resume=args.resume, revision_base=args.revision_base, repair_manifest=args.repair_manifest)
     print(json.dumps(receipt, ensure_ascii=False))
     return 0
 

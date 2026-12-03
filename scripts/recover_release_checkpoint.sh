@@ -40,9 +40,8 @@ if jq -e 'length >= 100 or any(.[]; .status != "completed")' <<< "$publications"
   echo "A release is already running or the run history is truncated."
   exit 0
 fi
-# A headline rejection needs editing, not another deterministic deployment.
-# The on-time budget is irrelevant to this bounded repair of saved evidence.
-failure="$(jq -r '.headline_repair_run_id // ""' "$audit")"
+# A localized quality rejection can use one repair of the bound review.
+failure="$(jq -r '.scoped_repair_run_id // ""' "$audit")"
 if [[ "$published" != true && "$failure" =~ ^[0-9]+$ &&
       "${FREE_AI_VERIFIED:-}" == true && "${AUTO_PUBLISH_ENABLED:-}" == true ]]; then
   editors="$(list_runs independent-editor-trial.yml)"
@@ -50,7 +49,13 @@ if [[ "$published" != true && "$failure" =~ ^[0-9]+$ &&
     mark_handled
     exit 0
   fi
-  repair_title="Independent editor quality repair $issue_date"
+  repair_title="Independent editor quality repair $issue_date $failure"
+  # One scoped editing run per issue, even if the later publisher fails again.
+  repair_prefix="Independent editor quality repair $issue_date "
+  if jq -e --arg prefix "$repair_prefix" --arg title "$repair_title"     'any(.[]; (.displayTitle | startswith($prefix)) and .displayTitle != $title)' <<< "$editors" >/dev/null; then
+    mark_handled
+    exit 0
+  fi
   if jq -e --arg title "$repair_title" 'any(.[]; .displayTitle == $title)' <<< "$editors" >/dev/null; then
     # If a valid repaired review was produced but the handoff was lost, reuse it.
     repaired="$(jq -r --arg title "$repair_title" '[.[] | select(.displayTitle == $title and .conclusion == "success")] | first | .databaseId // empty' <<< "$editors")"
@@ -63,22 +68,16 @@ if [[ "$published" != true && "$failure" =~ ^[0-9]+$ &&
     fi
     exit 0
   fi
-  source_id="$(jq -r '.headline_repair_editor_id // ""' "$audit")"
-  # Legacy receipts lack the source ID. The exact failed run title identifies it.
-  if [[ ! "$source_id" =~ ^[0-9]+$ ]]; then
-    title="$(jq -r --arg id "$failure" '[.[] | select((.databaseId|tostring) == $id and .conclusion == "failure")] | first | .displayTitle // empty' <<< "$publications")"
-    prefix="Publish reviewed NIGHT SIGNAL $issue_date recovery independent "
-    if [[ "$title" == "$prefix"* ]]; then source_id="${title#"$prefix"}"; fi
-  fi
+  source_id="$(jq -r '.scoped_repair_editor_id // ""' "$audit")"
   if [[ "$source_id" =~ ^[0-9]+$ ]] &&
      jq -e --arg id "$source_id" 'any(.[]; (.databaseId|tostring) == $id and .conclusion == "success")' <<< "$editors" >/dev/null; then
     mark_handled
-    gh workflow run independent-editor-trial.yml --ref main -f "issue_date=$issue_date" -f "resume_run_id=$source_id" -f quality_repair=true
+    gh workflow run independent-editor-trial.yml --ref main -f "issue_date=$issue_date" -f "resume_run_id=$source_id" -f quality_repair=true -f "repair_failure_run_id=$failure"
     exit 0
   fi
 fi
 # A known independent editorial failure must not fall through to replay of
-# the same probe. A supported, bounded headline repair is handled above.
+# the same probe. Supported scoped corrections are handled above.
 if [[ "$published" != true &&
       "$(jq -r '.independent_review_quality_failed // false' "$audit")" == true ]]; then
   mark_handled

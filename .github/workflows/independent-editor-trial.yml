@@ -1,5 +1,5 @@
 name: NIGHT SIGNAL Independent Editor Trial
-run-name: ${{ inputs.late_sources && format('Independent editor late sources {0} {1}', inputs.issue_date, inputs.late_request_sha) || inputs.quality_repair && format('Independent editor quality repair {0}', inputs.issue_date) || inputs.supplement && format('Independent editor supplement {0}', inputs.issue_date) || inputs.watchdog_probe && format('Independent editor watchdog probe {0}', inputs.issue_date) || format('Independent editor trial {0}', inputs.issue_date) }}
+run-name: ${{ inputs.late_sources && format('Independent editor late sources {0} {1}', inputs.issue_date, inputs.late_request_sha) || inputs.quality_repair && format('Independent editor quality repair {0} {1}', inputs.issue_date, inputs.repair_failure_run_id) || inputs.supplement && format('Independent editor supplement {0}', inputs.issue_date) || inputs.watchdog_probe && format('Independent editor watchdog probe {0}', inputs.issue_date) || format('Independent editor trial {0}', inputs.issue_date) }}
 
 on:
   workflow_dispatch:
@@ -24,6 +24,9 @@ on:
         description: Revalidate a saved full review and repair failed events only
         type: boolean
         default: false
+      repair_failure_run_id:
+        description: Exact failed release attempt authorizing a scoped repair
+        type: string
       resume_run_id:
         description: Optional prior trial run ID with editorial checkpoints
         type: string
@@ -64,11 +67,12 @@ jobs:
         env:
           ISSUE_DATE: ${{ inputs.issue_date }}
           RESUME_ID: ${{ inputs.resume_run_id }}
+          FAILURE_ID: ${{ inputs.repair_failure_run_id }}
           FREE_AI: ${{ vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED }}
           AUTO_PUBLISH: ${{ vars.NIGHT_SIGNAL_EDITOR_AUTO_PUBLISH }}
         run: |
           [[ "$GITHUB_REF_NAME" == "main" && "$FREE_AI" == true && "$AUTO_PUBLISH" == true ]]
-          [[ "$RESUME_ID" =~ ^[0-9]+$ && "$ISSUE_DATE" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]]
+          [[ "$FAILURE_ID" =~ ^[1-9][0-9]*$ && "$RESUME_ID" =~ ^[0-9]+$ && "$ISSUE_DATE" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]]
           today="$(TZ=Asia/Tokyo date +%F)"
           yesterday="$(TZ=Asia/Tokyo date -d yesterday +%F)"
           hour="$(TZ=Asia/Tokyo date +%H)"
@@ -115,6 +119,17 @@ jobs:
           [[ "$RESUME_RUN_ID" =~ ^[0-9]+$ ]]
           [[ "$(gh run view "$RESUME_RUN_ID" --json workflowName,status --jq '.workflowName + ":" + .status')" == "NIGHT SIGNAL Independent Editor Trial:completed" ]]
           gh run download "$RESUME_RUN_ID" --name independent-editor-trial --dir "$RUNNER_TEMP/independent-editor-resume"
+      - name: Bind the queued repair to the current failed release and original review
+        if: inputs.quality_repair
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_DATE: ${{ inputs.issue_date }}
+          FAILURE_ID: ${{ inputs.repair_failure_run_id }}
+          SOURCE_ID: ${{ inputs.resume_run_id }}
+        run: |
+          python3 scripts/night_signal_scoped_repair.py prepare "$ISSUE_DATE" "$FAILURE_ID" "$SOURCE_ID" \
+            "$RUNNER_TEMP/independent-editor-resume/candidate_review.json" \
+            "state/$ISSUE_DATE/editor_packet.json" "$RUNNER_TEMP/scoped-repair.json"
       - name: Recheck eligibility when the queued probe starts
         id: probe_gate
         if: inputs.watchdog_probe
@@ -155,6 +170,9 @@ jobs:
           fi
           if [[ -d "$RUNNER_TEMP/independent-editor-resume" ]]; then
             args+=(--resume "$RUNNER_TEMP/independent-editor-resume")
+          fi
+          if [[ -f "$RUNNER_TEMP/scoped-repair.json" ]]; then
+            args+=(--repair-manifest "$RUNNER_TEMP/scoped-repair.json")
           fi
           if [[ "$SAMPLE_ONLY" == "true" ]]; then args+=(--sample); fi
           source_dir="state/$ISSUE_DATE"
