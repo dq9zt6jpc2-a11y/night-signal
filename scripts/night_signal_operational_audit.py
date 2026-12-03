@@ -110,7 +110,14 @@ def classify_state(
         isinstance(review_handoff, dict)
         and review_handoff.get("execution_surface") == "chatgpt-web-scheduled-task"
     )
+    independent_quality_failure = (
+        isinstance(feedback, dict)
+        and feedback.get("status") == "failed"
+        and feedback.get("failed_stage") in EDITOR_CORRECTION_STAGES
+        and str(feedback.get("independent_run_id", "")).isdigit()
+    )
     base = {
+        "independent_review_quality_failed": independent_quality_failure,
         "published": publication_verified,
         "evidence_ready": evidence_ready,
         "review_ready": isinstance(review, dict),
@@ -134,6 +141,16 @@ def classify_state(
     }
     if publication_verified:
         return {**base, "stage": "published_verified", "reason": ""}
+    if independent_quality_failure and not isinstance(review, dict):
+        return {
+            **base,
+            "stage": "review_correction_required",
+            "reason": (
+                f"independent review failed at {feedback['failed_stage']}; "
+                "correct only the rejected events, do not rerun unchanged review"
+            ),
+            "needs_editor_action": True,
+        }
     if not evidence_ready and not isinstance(review, dict):
         return {
             **base,

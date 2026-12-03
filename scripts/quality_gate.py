@@ -351,7 +351,7 @@ def validate_public_summary_language(context: str, text: str, issue_date: str) -
         fail(f"{context} contains untranslated English public copy")
     if DOMAIN_RE.search(text):
         fail(f"{context} contains publisher/domain name")
-    if re.search(r"[。．.]{2,}|[！？!?]{2,}", text):
+    if state_contract.public_summary_has_repeated_punctuation(text):
         fail(f"{context} contains repeated punctuation")
     sentences = [part.strip() for part in re.split(r"(?<=[。！？!?])", text) if part.strip()]
     seen_sentences: set[str] = set()

@@ -16,7 +16,7 @@ TREE = "a" * 40
 class RecoveryTest(unittest.TestCase):
     def run_case(self, *, published=False, complete=False, issue=TODAY,
                  committed=False, now="1800", releases=(), pages=(), editors=(),
-                 free=True, api_failure=False, failure="", source_id="", today=TODAY, published_source="", verified_publication="", operator_corrected=False, pages_status="deployment_failed"):
+                 free=True, api_failure=False, failure="", source_id="", today=TODAY, published_source="", verified_publication="", operator_corrected=False, pages_status="deployment_failed", independent_quality_failed=False):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
             binpath = path / "bin"
@@ -55,7 +55,7 @@ else: sys.exit(2)
             audit = path / "audit.json"
             out = path / "out.txt"
             log = path / "dispatch.jsonl"
-            audit.write_text(json.dumps({"issue_date": issue, "published": published, "edition_complete": complete, "headline_repair_run_id": failure, "headline_repair_editor_id": source_id, "published_independent_run_id": published_source, "verified_publication_run_id":verified_publication,"operator_corrected":operator_corrected}))
+            audit.write_text(json.dumps({"issue_date": issue, "published": published, "edition_complete": complete, "headline_repair_run_id": failure, "headline_repair_editor_id": source_id, "published_independent_run_id": published_source, "verified_publication_run_id":verified_publication,"operator_corrected":operator_corrected,"independent_review_quality_failed":independent_quality_failed}))
             env = dict(os.environ, PATH=str(binpath)+os.pathsep+os.environ["PATH"],
                        MOCK_DATE=today, MOCK_YESTERDAY=TODAY if today == "2026-12-01" else "2026-11-29", MOCK_TIME=now, MOCK_TREE=TREE,
                        MOCK_DISPATCH=str(log), MOCK_API_FAILURE=str(api_failure).lower(), MOCK_PAGES_STATUS=pages_status, GITHUB_REPOSITORY="test/repo",
@@ -76,6 +76,14 @@ else: sys.exit(2)
     def probe(self):
         return {"displayTitle": "Independent editor watchdog probe " + TODAY,
                 "databaseId": 123, "status": "completed", "conclusion": "success"}
+
+    def test_dec03_known_independent_gate_failure_is_not_replayed(self):
+        failed = {"displayTitle": "Publish reviewed NIGHT SIGNAL " + TODAY,
+                  "databaseId": 456, "status": "completed", "conclusion": "failure"}
+        calls, handled = self.run_case(releases=[failed], editors=[self.probe()],
+                                       independent_quality_failed=True)
+        self.assertTrue(handled)
+        self.assertEqual(calls, [])
 
     def test_complete_and_old_issue_do_not_dispatch(self):
         self.assertEqual(self.run_case(published=True, complete=True)[0], [])
