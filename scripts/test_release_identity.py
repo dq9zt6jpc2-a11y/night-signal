@@ -68,6 +68,53 @@ else:
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(calls, [])
 
+    def run_pages_guard(self, result, prior_status="completed"):
+        with tempfile.TemporaryDirectory() as tmp:
+            bin_path = Path(tmp)
+            gh = bin_path / "gh"
+            gh.write_text("""#!/usr/bin/env python3
+import json, os, sys
+status = os.environ["PRIOR_STATUS"]
+mode = os.environ["PRIOR_RESULT"]
+head = "a" * 40
+if sys.argv[1:4] == ["api", "-X", "GET"]:
+    rows = [{"id": 21, "head_sha": head, "status": status, "run_attempt": 1},
+            {"id": 20, "head_sha": head, "status": "in_progress", "run_attempt": 1}]
+    print(json.dumps({"total_count": 101 if mode == "truncated" else len(rows), "workflow_runs": rows}))
+elif sys.argv[1:3] == ["run", "view"]:
+    steps = [{"name": "Deploy to GitHub Pages", "conclusion": "failure"},
+             {"name": "Deploy manually with the GitHub Pages action", "conclusion": "skipped"}]
+    print(json.dumps({"status": status, "conclusion": "success" if mode == "success" else "failure",
+                      "headSha": head, "jobs": [{"steps": steps}]}))
+elif sys.argv[1] == "api":
+    print(mode)
+else:
+    sys.exit(2)
+""")
+            git = bin_path / "git"
+            git.write_text("#!/usr/bin/env python3\nprint('b' * 40)\n")
+            for file in (git, gh):
+                file.chmod(0o755)
+            env = dict(os.environ, PATH=f"{bin_path}:{os.environ['PATH']}",
+                       ISSUE_DATE=DATE, EXPECTED_SITE_TREE="b" * 40,
+                       GITHUB_RUN_ID="20", GITHUB_RUN_ATTEMPT="1", GITHUB_REPOSITORY="test/site",
+                       PRIOR_RESULT=result, PRIOR_STATUS=prior_status)
+            return subprocess.run(["bash", str(ROOT / "scripts/prepare_pages_attempt.sh")],
+                                  env=env, text=True, capture_output=True, timeout=8)
+
+    def test_pages_consumer_checks_all_same_tree_entrants_regardless_of_dispatch_order(self):
+        for expected, result, status in (("verify", "success", "completed"),
+                                         ("verify", "succeed", "completed"),
+                                         ("deploy", "deployment_failed", "completed"),
+                                         ("deploy", "unknown", "queued")):
+            actual = self.run_pages_guard(result, status)
+            self.assertEqual((actual.returncode, actual.stdout.strip()), (0, expected), actual.stderr)
+        for result, status in (("deployment_queued", "completed"), ("truncated", "completed"),
+                               ("unknown", "completed"), ("unknown", "in_progress")):
+            actual = self.run_pages_guard(result, status)
+            self.assertNotEqual(actual.returncode, 0)
+            self.assertEqual(actual.stdout, "")
+
     def test_writers_share_lock_but_reader_validation_does_not(self):
         live = (ROOT / ".github/workflows/cloud-review-publish.yml").read_text()
         archive = (ROOT / ".github/workflows/archive-correction.yml").read_text()
@@ -76,6 +123,7 @@ else:
         self.assertIn("group: night-signal-release-writes", archive)
         self.assertIn("queue: max", live)
         self.assertIn("queue: max", archive)
+        self.assertIn("group: pages\n  queue: max", (ROOT / ".github/workflows/pages.yml").read_text())
 
 
 if __name__ == "__main__":
