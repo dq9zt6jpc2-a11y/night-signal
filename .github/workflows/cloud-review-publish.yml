@@ -153,6 +153,14 @@ jobs:
                 "state/$ISSUE_DATE" "$RUNNER_TEMP/independent-review"
               echo "LATE_EVIDENCE_REVISION=true" >> "$GITHUB_ENV"
             fi
+            title="$(jq -er .display_title <<< "$run")"
+            if [[ "$title" == "Independent editor quality repair "* ]]; then
+              [[ "$RECOVERY_ATTEMPT" == "1" && -f "$RUNNER_TEMP/independent-review/scoped_repair.json" &&
+                 ! -f "$RUNNER_TEMP/independent-review/revision.json" ]]
+              failed="$(jq -er '.failed_run_id | select(test("^[1-9][0-9]*$"))' "$RUNNER_TEMP/independent-review/scoped_repair.json")"
+              [[ "$title" == "Independent editor quality repair $ISSUE_DATE $failed" ]]
+              echo "SCOPED_REPAIR=true" >> "$GITHUB_ENV"
+            fi
             echo "INDEPENDENT_RUN_ID=$INDEPENDENT_RUN_ID" >> "$GITHUB_ENV"
             echo "CORRECTION_PATH=" >> "$GITHUB_ENV"
           elif [[ "$REVIEW_REF" != "night-signal-review-$ISSUE_DATE" ]]; then
@@ -231,6 +239,20 @@ jobs:
         run: |
           python3 scripts/night_signal_review_artifact.py \
             "$ISSUE_DATE" --restore-only
+
+      - name: Verify only the named rejected events changed in an independent correction
+        id: scoped_repair
+        if: ${{ steps.already_public.outputs.published != 'true' && env.SCOPED_REPAIR == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          manifest="$RUNNER_TEMP/independent-review/scoped_repair.json"
+          failed="$(jq -er '.failed_run_id | select(test("^[1-9][0-9]*$"))' "$manifest")"
+          source="$(jq -er '.source_run_id | select(test("^[1-9][0-9]*$"))' "$manifest")"
+          gh run download "$source" --name independent-editor-trial --dir "$RUNNER_TEMP/repair-original"
+          python3 scripts/night_signal_scoped_repair.py verify "$ISSUE_DATE" "$failed" "$source" \
+            "$RUNNER_TEMP/repair-original/candidate_review.json" "state/$ISSUE_DATE/editor_packet.json" \
+            "$manifest" "$RUNNER_TEMP/editor_review.json"
 
       - name: Validate cloud provenance and apply every reviewed event
         id: apply
@@ -492,7 +514,7 @@ jobs:
 
       - name: Publish compact success or validator feedback for recovery
         id: feedback
-        if: ${{ always() && env.VALIDATION_ONLY != 'true' && env.ISSUE_DATE != '' }}
+        if: ${{ always() && env.VALIDATION_ONLY != 'true' && env.ISSUE_DATE != '' && (env.SCOPED_REPAIR != 'true' || steps.scoped_repair.outcome == 'success') }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}

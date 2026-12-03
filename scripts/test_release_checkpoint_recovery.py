@@ -55,7 +55,7 @@ else: sys.exit(2)
             audit = path / "audit.json"
             out = path / "out.txt"
             log = path / "dispatch.jsonl"
-            audit.write_text(json.dumps({"issue_date": issue, "published": published, "edition_complete": complete, "headline_repair_run_id": failure, "headline_repair_editor_id": source_id, "published_independent_run_id": published_source, "verified_publication_run_id":verified_publication,"operator_corrected":operator_corrected,"independent_review_quality_failed":independent_quality_failed}))
+            audit.write_text(json.dumps({"issue_date": issue, "published": published, "edition_complete": complete, "scoped_repair_run_id": failure, "scoped_repair_editor_id": source_id, "published_independent_run_id": published_source, "verified_publication_run_id":verified_publication,"operator_corrected":operator_corrected,"independent_review_quality_failed":independent_quality_failed}))
             env = dict(os.environ, PATH=str(binpath)+os.pathsep+os.environ["PATH"],
                        MOCK_DATE=today, MOCK_YESTERDAY=TODAY if today == "2026-12-01" else "2026-11-29", MOCK_TIME=now, MOCK_TREE=TREE,
                        MOCK_DISPATCH=str(log), MOCK_API_FAILURE=str(api_failure).lower(), MOCK_PAGES_STATUS=pages_status, GITHUB_REPOSITORY="test/repo",
@@ -148,23 +148,23 @@ else: sys.exit(2)
     def test_nov30_abstract_headline_recovers_after_deadline(self):
         failed = {"displayTitle": "Publish reviewed NIGHT SIGNAL " + TODAY + " recovery independent 123",
                   "databaseId": 999, "status": "completed", "conclusion": "failure"}
-        calls, handled = self.run_case(now="2321", releases=[failed], editors=[self.probe()], failure="999")
+        calls, handled = self.run_case(now="2321", releases=[failed], editors=[self.probe()], failure="999", source_id="123")
         self.assertTrue(handled)
         self.assertEqual(len(calls), 1)
         self.assertEqual(calls[0][2], "independent-editor-trial.yml")
         self.assertIn("resume_run_id=123", calls[0])
         self.assertIn("quality_repair=true", calls[0])
         calls, handled = self.run_case(today="2026-12-01", now="0037", releases=[failed],
-                                       editors=[self.probe()], failure="999")
+                                       editors=[self.probe()], failure="999", source_id="123")
         self.assertTrue(handled)
         self.assertIn("quality_repair=true", calls[0])
         self.assertEqual(self.run_case(today="2026-12-01", now="0500", releases=[failed],
-                                       editors=[self.probe()], failure="999")[0], [])
+                                       editors=[self.probe()], failure="999", source_id="123")[0], [])
         self.assertEqual(self.run_case(now="2321", releases=[failed], editors=[self.probe()],
                                        failure="999", free=False)[0], [])
 
     def test_quality_repair_is_bounded_and_lost_handoff_is_reused(self):
-        repaired = {"displayTitle": "Independent editor quality repair " + TODAY,
+        repaired = {"displayTitle": "Independent editor quality repair " + TODAY + " 999",
                     "databaseId": 456, "status": "completed", "conclusion": "success"}
         calls, handled = self.run_case(now="2321", editors=[repaired], failure="999", source_id="123")
         self.assertTrue(handled)
@@ -178,7 +178,7 @@ else: sys.exit(2)
                                        failure="999", source_id="123"), ([], True))
 
     def test_overnight_incomplete_edition_resumes_published_artifact(self):
-        repaired = {"displayTitle": "Independent editor quality repair " + TODAY,
+        repaired = {"displayTitle": "Independent editor quality repair " + TODAY + " 999",
                     "databaseId": 456, "status": "completed", "conclusion": "success"}
         calls, handled = self.run_case(published=True, committed=True, today="2026-12-01",
                                        now="0037", editors=[repaired], published_source="456")
