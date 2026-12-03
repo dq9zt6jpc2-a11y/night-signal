@@ -5356,6 +5356,10 @@ def finalize_discovery_checks(
             check["body_resolved_candidate_count"]=len(set(material_urls))-len(unresolved)
             check["unresolved_body_candidate_count"]=len(unresolved)
             check["unresolved_body_urls"]=unresolved
+            check["body_resolution_state"] = (
+                "unresolved" if unresolved else
+                "resolved" if material_urls else "no_material_candidates"
+            )
         resolved = sum(
             bool(
                 record
@@ -5374,8 +5378,13 @@ def finalize_discovery_checks(
         else:
             check["slot_state"] = "searched_unresolved"
         check["evidence_summary"] += (
-            f" 編集可能な根拠を確保した重要更新候補は{resolved}件。"
+            f" 見出し以上の根拠を確認した重要更新候補は{resolved}件。"
         )
+        if lossless_fact_policy(issue_date):
+            check["evidence_summary"] += (
+                f" 本文取得済み{check['body_resolved_candidate_count']}件、"
+                f"本文未取得{check['unresolved_body_candidate_count']}件。"
+            )
     return checks
 
 
@@ -5401,7 +5410,20 @@ def candidate_source_recovery_specs(category, issue_date, records, checks, *, al
     if not lossless_fact_policy(issue_date):
         return []
     covered=body_resolution_index(records)
-    wanted={str(url) for check in checks for url in check.get("material_urls",[]) if url not in covered}
+    wanted = {str(url) for check in checks for url in check.get("material_urls", [])}
+    # Recovery results and redirects can introduce a qualifying lead without
+    # preserving the first RSS result's material_urls membership.
+    for record in records:
+        title = record_public_title(record)
+        if (record.get("observed") and record_evidence_depth(title, record) == "headline"
+                and publication_evidence_record(category, issue_date, record)
+                and discovery_record_is_relevant(category, issue_date, record)):
+            wanted.update(str(record[key]) for key in ("url", "original_discovery_url")
+                          if record.get(key))
+    phase = "alternate-source:" if alternate else "source-recovery:"
+    attempted = {str(url) for check in checks if str(check.get("query_id", "")).startswith(phase)
+                 for url in check.get("source_recovery_original_urls", [])}
+    wanted.difference_update(set(covered) | attempted)
     profiles=configured_official_depth_sources().get(str(category.get("label","")),{})
     by_title={}
     covered_titles={canonical_article_match_text(record_public_title(record)) for record in covered.values()}
@@ -5433,8 +5455,11 @@ def candidate_source_recovery_specs(category, issue_date, records, checks, *, al
         if not query:
             continue
         digest=hashlib.sha256(key.encode()).hexdigest()[:20]
+        query_id = phase + digest
+        if any(check.get("query_id") == query_id for check in checks):
+            continue
         locale={"hl":"ja","gl":"JP","ceid":"JP:ja"} if re.search(r"[\u3040-\u30ff\u3400-\u9fff]",group["title"]) else {"hl":"en","gl":"US","ceid":"US:en"}
-        spec={"query_id":("alternate-source:" if alternate else "source-recovery:")+digest,
+        spec={"query_id":query_id,
             "purpose":"watch_topic" if topic else "horizon","watch_topic_ids":[topic] if topic else [],
             "provider":"google_news_rss" if alternate else "bing_rss",
             "fallback_provider":"bing_rss" if alternate else "google_news_rss","channel":"web","locale":locale,
@@ -5485,7 +5510,11 @@ def fetch_news(category: dict[str, Any], issue_date: str) -> dict[str, Any]:
         # Preserve separate primary and independent-publisher recovery phases.
         # A related source is not a proof that the original URL was retrieved.
         started=monotonic()
-        for alternate,until in ((False,started+90),(True,started+180)):
+        # One finite tail pass for leads first seen in the alternate search.
+        # It can use unused time but never receives a new collection budget.
+        for alternate,until in ((False,started+90),(True,started+180),(False,started+180)):
+            if monotonic() >= until:
+                continue
             recovery_specs=candidate_source_recovery_specs(category,issue_date,records,checks,alternate=alternate)
             if recovery_specs:
                 checks.extend(merge_discovery_results(records_by_url,execute_discovery_specs(category,issue_date,recovery_specs,start_deadline=until)))
@@ -6009,8 +6038,8 @@ def normalize_result(
         if not isinstance(item, dict):
             continue
         title = compact_text(str(item.get("title", "")), 180)
-        point_values: list[
-            tuple[str, list[str], list[str], list[dict[str, str]]]
+        indexed_point_values: list[
+            tuple[int, str, list[str], list[str], list[dict[str, str]]]
         ] = []
         seen_point_texts: set[str] = set()
         invalid_point_shape = False
@@ -6071,17 +6100,18 @@ def normalize_result(
                     for evidence_id in point_ids
                     if evidence_id in records_by_id
                 ]
-                point_values.append(
-                    (normalized_text, point_ids, source_fact_ids, support_quotes)
+                indexed_point_values.append(
+                    (index, normalized_text, point_ids, source_fact_ids, support_quotes)
                 )
         unsupported_facts: list[str] = []
+        unsupported_point_indexes: set[int] = set()
         supported_point_values: list[
             tuple[str, list[str], list[str], list[dict[str, str]]]
         ] = []
         invalid_source_fact_ids: set[str] = set()
         uncovered_source_fact_ids: set[str] = set()
         covered_source_fact_ids: set[str] = set()
-        for text, point_ids, source_fact_ids, support_quotes in point_values:
+        for source_index, text, point_ids, source_fact_ids, support_quotes in indexed_point_values:
             if any(evidence_id not in records_by_id for evidence_id in point_ids):
                 supported_point_values.append(
                     (text, point_ids, source_fact_ids, support_quotes)
@@ -6130,6 +6160,7 @@ def normalize_result(
                 )
             else:
                 unsupported_facts.append(text)
+                unsupported_point_indexes.add(source_index - 1)
         uncovered_source_fact_ids -= covered_source_fact_ids
         point_values = supported_point_values
         if unsupported_facts:
@@ -6403,6 +6434,8 @@ def normalize_result(
                     "title": title,
                     "reasons": rejection_reasons,
                     "unsupported_facts": unsupported_facts,
+                    "unsupported_point_indexes": sorted(unsupported_point_indexes),
+                    "invalid_summary_points": invalid_summary_points,
                     "invalid_source_fact_ids": sorted(invalid_source_fact_ids),
                     "uncovered_source_fact_ids": sorted(uncovered_source_fact_ids),
                 }

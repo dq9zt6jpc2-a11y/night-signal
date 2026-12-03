@@ -9,6 +9,8 @@ on:
       - 'scripts/night_signal_independent_editor.py'
       - 'scripts/night_signal_model_budget.py'
       - 'scripts/test_model_budget.py'
+      - 'scripts/test_root_cause_contracts.py'
+      - 'scripts/publication_audit.py'
       - 'scripts/test_dec03_release_defects.py'
       - 'scripts/night_signal_evidence.py'
       - 'scripts/night_signal_state.py'
@@ -34,6 +36,8 @@ jobs:
           PYTHONPATH=scripts python3 -c 'import night_signal_core as c; import night_signal_evidence as e; e.validate_source_configuration(c.load_object(c.COVERAGE_CONFIG), c.load_object(c.SOURCE_CONFIG)); c.self_test(); import night_signal_plus_editor as p; p.self_test()'
       - name: Reproduce December 3 release blockers at the event boundary
         run: PYTHONPATH=scripts python3 scripts/test_dec03_release_defects.py
+      - name: Verify source, editor, and reader boundary contracts
+        run: PYTHONPATH=scripts python3 scripts/test_root_cause_contracts.py
       - name: Verify independent editor analysis transport and event isolation
         run: |
           PYTHONPATH=scripts python3 - <<'PY'

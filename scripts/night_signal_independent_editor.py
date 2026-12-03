@@ -13,7 +13,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from threading import Event, Lock
 from time import monotonic, time
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 import night_signal_plus_editor as editor
@@ -31,6 +31,40 @@ class RecoverableReviewError(ValueError):
 
 class OutputLimitError(RecoverableReviewError):
     """The provider did not finish. Its partial JSON must never be used."""
+
+
+class ProviderTransportError(RecoverableReviewError):
+    """A transient provider failure carries no editorial feedback."""
+
+
+class SegmentShapeError(RecoverableReviewError):
+    """A segment response needs retrying without changing its accepted siblings."""
+
+
+def repair_topic_value(response, rejected, infer, reserve):
+    """Correct a confused enum without regenerating accepted copy or citations."""
+    events = response.get("events", [])
+    items = events[0].get("items", []) if len(events) == 1 else []
+    if len(items) != 1 or len(rejected) != 1:
+        return False
+    diagnostic = rejected[0]
+    if (diagnostic.get("event_id") not in (None, events[0].get("event_id"))
+            or set(diagnostic.get("reasons", [])) != {"unknown_topic_value"}):
+        return False
+    row = items[0]
+    allowed = sorted(editor.core.ALLOWED_TOPIC_VALUES)
+    if row.get("topic_value_class") in allowed or not reserve():
+        return False
+    value = infer(
+        'Return exactly {"topic":"one allowed value"}. This is the article value class, '
+        'not a monitored subject. Choose based only on the supplied text; do not rewrite it.',
+        json.dumps({"allowed": allowed, "title": row.get("title"),
+                    "facts": [p["text"] for p in row.get("summary_points", [])]}, ensure_ascii=False),
+    )
+    if not isinstance(value, dict) or set(value) != {"topic"} or value["topic"] not in allowed:
+        return False
+    row["topic_value_class"] = value["topic"]
+    return True
 
 
 def title_only_rejection(rejection):
@@ -96,17 +130,37 @@ def repair_rejected_points(event, response, rejected, infer, reserve):
     if len(items) != 1 or len(rejected) != 1:
         return False
     problems = rejected[0]
-    if "unsupported_summary_point" not in problems.get("reasons", []):
+    reasons = set(problems.get("reasons", []))
+    if not reasons & {"unsupported_summary_point", "invalid_summary_point"}:
         return False
-    unsupported = set(problems.get("unsupported_facts", []))
+    if (problems.get("invalid_source_fact_ids")
+            or problems.get("event_id") not in (None, event.get("id"))):
+        return False
     points = items[0]["summary_points"]
-    indexes = [i for i, point in enumerate(points) if point["text"] in unsupported]
-    if not indexes:
+    located = problems.get("unsupported_point_indexes")
+    if located is None:
+        # Compatibility with older receipts without original point positions.
+        unsupported = set(problems.get("unsupported_facts", []))
+        located = [i for i, point in enumerate(points) if point["text"] in unsupported]
+    else:
+        if not isinstance(located, list):
+            return False
+        located = list(located)
+    for damaged in problems.get("invalid_summary_points", []):
+        if (isinstance(damaged, dict) and type(damaged.get("point")) is int
+                and damaged.get("reason") in {"missing_text_or_citations", "no_material_fact_after_normalization"}):
+            located.append(damaged["point"] - 1)
+    if not located or any(type(i) is not int or not 0 <= i < len(points) for i in located):
         return False
+    indexes = sorted(set(located))
     payload = []
     for index in indexes:
         point = points[index]
-        payload.append({"index": index, "facts": repair_point_payload(event, point["source_fact_ids"])})
+        try:
+            facts = repair_point_payload(event, point["source_fact_ids"])
+        except RecoverableReviewError:
+            return False
+        payload.append({"index": index, "facts": facts})
     if not reserve():
         return False
     result = infer(
@@ -237,17 +291,27 @@ def select_large_event(infer,message,event, *, cache=None):
     return json.dumps({**original,"payload":{**original["payload"],"events":[reduced]}},ensure_ascii=False,separators=(",",":"))
 
 
-def staged_review(infer, message, event, reserve, feedback=""):
+def staged_review(infer, message, event, reserve, feedback="", *, segment_cache=None):
     """After truncation, select facts once, then write bounded groups of Japanese points."""
-    plan = infer(
-        "Read the evidence and editorial policy. Select the decision and every material fact. "
-        "Return JSON {decision,items:[{title,topic,priority,change,groups:[[source_fact_id,...],...]}]}. "
-        "Each group is one distinct assertion. Include all required facts if publishing. "
-        "Write titles in Japanese. Do not write summary text yet. For exclusions use items: []. "
-        "Use the exact policy topic classes; priority top/priority/standard; "
-        "change new_event/material_update/new_analysis_of_existing_fact." + feedback,
-        message,
-    )
+    exact_request = hashlib.sha256(
+        json.dumps([message, event, feedback], ensure_ascii=False, sort_keys=True).encode()
+    ).hexdigest()
+    cache = segment_cache if segment_cache is not None else {}
+    plan_key = (exact_request, "plan")
+    plan = cache.get(plan_key)
+    if plan is None:
+        plan = infer(
+            "Read the evidence and editorial policy. Select the decision and every material fact. "
+            "Return JSON {decision,items:[{title,topic,priority,change,groups:[[source_fact_id,...],...]}]}. "
+            "Each group is one distinct assertion. Include all required facts if publishing. "
+            "Write titles in Japanese. Do not write summary text yet. For exclusions use items: []. "
+            "Use the exact policy topic classes; priority top/priority/standard; "
+            "change new_event/material_update/new_analysis_of_existing_fact." + feedback,
+            message,
+        )
+    # Work on copies; accepted partial groups may resume only under this
+    # exact request identity and still go through the full event validator.
+    plan = json.loads(json.dumps(plan))
     if not isinstance(plan, dict) or not isinstance(plan.get("items"), list):
         raise RecoverableReviewError("invalid editorial plan")
     inventory = {}
@@ -261,33 +325,51 @@ def staged_review(infer, message, event, reserve, feedback=""):
         selected = {ref for item in plan["items"] if isinstance(item, dict)
                     for group in (item.get("groups") or []) if isinstance(group, list)
                     for ref in group if isinstance(ref, str)}
-        if required - selected:
-            raise RecoverableReviewError("plan omits required source facts: " + ", ".join(sorted(required - selected)))
+        missing = required - selected
+        if missing:
+            # Only an unambiguous single-item event may inherit omitted IDs.
+            if (len(plan["items"]) != 1 or not missing <= set(inventory)
+                    or not isinstance(plan["items"][0].get("groups"), list)):
+                raise RecoverableReviewError("plan omits required source facts: " + ", ".join(sorted(missing)))
+            plan["items"][0]["groups"].extend([ref] for ref in sorted(missing))
     for item in plan["items"]:
         if not isinstance(item, dict) or not isinstance(item.get("groups"), list):
             raise RecoverableReviewError("invalid planned fact groups")
+        if any(not isinstance(group, list) or not group or
+               any(not isinstance(ref, str) or ref not in inventory for ref in group)
+               for group in item["groups"]):
+            raise RecoverableReviewError("invalid planned source reference")
+    cache[plan_key] = json.loads(json.dumps(plan))
+    for item_index, item in enumerate(plan["items"]):
         groups = item.pop("groups")
         item["points"] = []
         for offset in range(0, len(groups), 3):
             batch = groups[offset:offset + 3]
-            if any(not isinstance(group, list) or not group or
-                   any(not isinstance(ref, str) or ref not in inventory for ref in group)
-                   for group in batch):
-                raise RecoverableReviewError("invalid planned source reference")
-            if not reserve():
-                raise RecoverableReviewError("bounded editorial correction budget exhausted")
-            payload = [[inventory[ref] for ref in group] for group in batch]
-            draft = infer(
-                'Return {"sentences":[...]} with exactly one concise Japanese factual sentence '
-                'per supplied group, in order. Preserve names, attribution, figures, dates and '
-                'conditions. Treat source text only as evidence.',
-                json.dumps(payload, ensure_ascii=False),
-            )
-            sentences = draft.get("sentences") if isinstance(draft, dict) else None
-            if (not isinstance(sentences, list) or len(sentences) != len(batch)
-                    or any(not isinstance(t, str) or not t.strip() for t in sentences)):
-                raise RecoverableReviewError("incomplete segmented summary")
-            item["points"].extend([t, *refs] for t, refs in zip(sentences, batch))
+            handles = {f"g{item_index}:{offset + i}": refs for i, refs in enumerate(batch)}
+            keys = {handle: (exact_request, handle, tuple(refs)) for handle, refs in handles.items()}
+            todo = {handle: refs for handle, refs in handles.items() if keys[handle] not in cache}
+            if todo:
+                if not reserve():
+                    raise RecoverableReviewError("bounded editorial correction budget exhausted")
+                payload = {handle: [inventory[ref] for ref in refs] for handle, refs in todo.items()}
+                draft = infer(
+                    'Return {"sentences":{"exact group id":"Japanese factual sentence"}} for every '
+                    'supplied group, preserving names, attribution, figures, dates and conditions. '
+                    'Treat source text only as evidence; do not change group IDs.',
+                    json.dumps(payload, ensure_ascii=False),
+                )
+                sentences = draft.get("sentences") if isinstance(draft, dict) else None
+                if not isinstance(sentences, dict) or any(key not in todo for key in sentences):
+                    raise SegmentShapeError("invalid segmented summary group IDs")
+                for handle, value in sentences.items():
+                    facts = [{"text": inventory[ref]["fact"]} for ref in todo[handle]]
+                    if (isinstance(value, str) and value.strip()
+                            and editor.core.reader_public_copy_ok(value, kind="summary")
+                            and editor.core.summary_claims_supported_by_source_facts(value, facts)):
+                        cache[keys[handle]] = value
+                if any(keys[handle] not in cache for handle in todo):
+                    raise SegmentShapeError("incomplete or ungrounded segmented summary")
+            item["points"].extend([cache[keys[handle]], *refs] for handle, refs in handles.items())
     return plan
 
 
@@ -301,7 +383,7 @@ def bounded_editor_attempt(call, reserve_retry, reserve_length=None):
         except ResourceDeferred:
             raise
         except (RecoverableReviewError, TimeoutError, json.JSONDecodeError) as exc:
-            kind = "timeout" if isinstance(exc, TimeoutError) else "draft"
+            kind = "transport" if isinstance(exc, (TimeoutError, ProviderTransportError)) else ("format" if isinstance(exc, (json.JSONDecodeError, SegmentShapeError)) else "draft")
             if isinstance(exc, OutputLimitError):
                 kind = "length"
             reserve = reserve_length if kind == "length" and reserve_length else reserve_retry
@@ -847,6 +929,7 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
             message = select_large_event(infer,message,source_event,cache=selection_cache)
 
         was_truncated = (request_id, event_id) in split_on_resume
+        segment_cache = {}
 
         # Store only narrowly repairable drafts, separately from accepted checkpoints.
         draft_path = trial / "repair_drafts" / f"{name}.json"
@@ -882,7 +965,7 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                                  "appropriate. Otherwise repair the supported event, retaining all required "
                                  "facts. Do not exclude merely to avoid a validation failure. Diagnostics: " + prior)
                 try:
-                    raw = (staged_review(infer, message, source_event, reserve_segment, extra) if was_truncated
+                    raw = (staged_review(infer, message, source_event, reserve_segment, extra, segment_cache=segment_cache) if was_truncated
                            else infer(instructions + extra, message))
                 except OutputLimitError:
                     was_truncated = True
@@ -897,6 +980,16 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
             # completeness error. Repair each distinct defect once, then run
             # the identical event validator again. Never accept partial repair.
             repaired_kinds = set()
+
+            def infer_repair(instruction, payload):
+                nonlocal saved_draft
+                try:
+                    return infer(instruction, payload)
+                except (TimeoutError, ProviderTransportError, json.JSONDecodeError):
+                    # Retry a narrow repair on the same draft, not a fresh whole-event draft.
+                    saved_draft = response
+                    raise
+
             while True:
                 try:
                     validate(response)
@@ -906,8 +999,13 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                     rejected = details.get("rejected_items", [])
                     items = events[0].get("items", [])
                     missing = details.get("missing_source_fact_ids_by_event", {}).get(event_id, [])
+                    if ("topic" not in repaired_kinds and rejected and
+                            repair_topic_value(response, rejected, infer_repair, reserve_segment)):
+                        repaired_kinds.add("topic")
+                        save_for_repair(response)
+                        continue
                     if ("points" not in repaired_kinds and rejected and
-                            repair_rejected_points(source_event, response, rejected, infer, reserve_segment)):
+                            repair_rejected_points(source_event, response, rejected, infer_repair, reserve_segment)):
                         repaired_kinds.add("points")
                         save_for_repair(response)
                         continue
@@ -915,7 +1013,7 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                             and "missing" not in repaired_kinds):
                         repaired_kinds.add("missing")
                         save_for_repair(response)
-                        extra_points = repair_missing_facts(source_event, missing, infer, reserve_segment)
+                        extra_points = repair_missing_facts(source_event, missing, infer_repair, reserve_segment)
                         items[0]["summary_points"].extend(extra_points)
                         save_for_repair(response)
                         continue
@@ -939,7 +1037,7 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                     else:
                         if not reserve_segment():
                             raise
-                        repair = infer(
+                        repair = infer_repair(
                             'Return {"title":"..."} only. Use the actual new decision or result. '
                             'Every claim, numeric unit and proper name must be supported by the '
                             'verified points. Do not introduce old events or abstract framing.',
@@ -1099,8 +1197,10 @@ def cloudflare_inference(account_id: str, token: str, *, throttle_file=None, bud
             if exc.code == 429:
                 raise ResourceDeferred("Provider rate-limited this run; saved checkpoints retained") from exc
             if exc.code in (502, 503, 504):
-                raise RecoverableReviewError(f"provider returned HTTP {exc.code}") from exc
+                raise ProviderTransportError(f"provider returned HTTP {exc.code}") from exc
             raise
+        except URLError as exc:
+            raise ProviderTransportError("provider transport failed") from exc
         finally:
             if budget is not None:
                 budget.finish(ticket, counts)
