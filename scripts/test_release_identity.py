@@ -123,6 +123,7 @@ else:
         self.assertIn("group: night-signal-release-writes", archive)
         self.assertIn("queue: max", live)
         self.assertIn("queue: max", archive)
+        self.assertIn("group: pages\n  queue: max", (ROOT / ".github/workflows/pages.yml").read_text())
 
 
 if __name__ == "__main__":
