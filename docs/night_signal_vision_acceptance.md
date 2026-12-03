@@ -7,11 +7,11 @@ original Evidence. A green CI or merge is not an actual publication.
 | Question | Acceptance evidence | Remaining countermeasure / status |
 |---|---|---|
 | Did we resolve every known pending candidate? | The original candidate IDs and the reader receipt's exact corrected issue SHA, verified persistent pages, and strict subset of pending IDs. | Reconcile with `python3 scripts/night_signal_archive_backlog_audit.py .`. Unavailable historical reviews are explicitly unknown; the fixed Dec 2 baseline is not proof about all dates. |
-| Did source recovery actually work? | A sealed Evidence SHA, an independently fetched official article with original publication date and actual late acquisition time, unchanged original records, strict review/validator, matching root and dated reader pages. | Same-day route and deferred first-publication binding are CI tested (#113/#116). Require an actual accepted run. For older issues, use a separate isolated historical supplement with explicit source capture, new fact IDs and mapped target candidate; do not treat page chrome, paywall or missing body as proof of no news. This separate supplement is not yet implemented. |
+| Did source recovery actually work? | A sealed Evidence SHA, an independently fetched official article with original publication date and actual late acquisition time, unchanged original records, strict review/validator, matching root and dated reader pages. | Same-day route and deferred first-publication binding are CI tested (#113/#116). Require an actual accepted run. For older issues, use a separate isolated historical supplement with explicit source capture, new fact IDs and mapped target candidate; do not treat page chrome, paywall or missing body as proof of no news. The separate historical supplement is implemented and verified against the actual Tokyo CPI PDF; production archive publication and reader verification remain outstanding (#134). |
 | Did we cover all important changes across all watch topics? | Daily source/check and discovery results, multilingual and platform attempts, missing-source distinction, independent official/industry/local-language postaudit for each configured topic; unresolved important gaps fail completeness. | Read-only evening audit is scheduled; actual independent daily results are outstanding. A large card count does not demonstrate coverage. |
 | Is each article correct and useful? | Source-grounded facts and dates, category, novelty versus prior three issues, no redundant cards, no advertisement or unsupported text; independently spot-check risk-bearing claims against the official source. | Existing CI and gates are retained. Prior accepted articles may still be wrong; use a separate explicit audited correction path for a proven published defect rather than deleting an accepted card in the pending-only route. |
 | Can the system recover from service/transport errors without duplicate work? | Same inputs and successful checkpoints reused; bounded deterministic retry; no new model calls for deployment-only faults; exact reader receipt after recovery. | Historical publication has bounded pre-write reader retry. The exact installation checkpoint and stable Pages request IDs permit same-run recovery without recollection or model calls; a different main commit or ambiguous dispatch fails closed. Live fault recovery remains unproved. |
-| Does every issue publish fully by 19:00? | Seven consecutive dates with an actual dated first complete reader receipt by 19:00 JST, pending=0, matching root/date pages, no unresolved material post-audit gaps. | Observation window starts Dec 2. Earliest seven-day proof is Dec 8 after the 19:15 audit; failures reset streak. Late corrections do not alter historical SLA. |
+| Does every issue publish fully by 19:00? | Seven consecutive dates with an actual dated first complete reader receipt by 19:00 JST, pending=0, matching root/date pages, no unresolved material post-audit gaps. | Dec 2 failed. Earliest possible new seven-day proof is Dec 9 after the 19:15 audit, only if every issue Dec 3–9 actually qualifies; failures reset streak. Late corrections do not alter historical SLA. |
 | Are tokens actually reduced at equal quality? | Paired, same-input, same-evidence and same-quality old/new run records; actual prompt/completion tokens, model calls, elapsed time, validated events, rejected/pending, provider usage; no estimate as actual. | Baseline logs missing measured usage cannot establish a percentage. Conditional off-production paired benchmark when daily release is complete and included free capacity is available. No extra paid API and no production deadline interference. |
 | Is user intervention unnecessary? | Actual schedule heartbeat, source preparation, owner lease, review, deployment, reader audit; no external payment, manual approval or local PC. | Independently scheduled audit; distinguish configured, started, finished and reader verified. No guarantee of third-party availability or free inference quota. |
 
@@ -111,3 +111,40 @@ counted resolved by local replay or green CI alone. The legacy historical
 pending ledger still requires a persistent archive receipt. This is a
 countermeasure, not proof that the next day's scheduled fallback will run or
 all candidates will finish within the deadline.
+
+## December 3 00:18 JST verified incident handoff (not completion)
+
+The original Dec 2 reader version remained byte-for-byte identical to the
+original frozen site, across 47 files, at 00:18:14 JST, with 44 articles and
+60 unresolved candidate IDs. The exact first correction built at
+`ee84fb6b069f5c3b14b6749558975970f15e3f0c` has 56 pending/44 articles;
+GitHub Pages service read-only probe run 46908975271 at 00:17:07 JST
+reported `deployment_queued` and the reader's content did not match.
+Do not count the four resolved decisions as reader-visible or POST again
+while the request is queued or ambiguous.
+The clean reader observation is retained in
+`archive-recovery/audits/2026-12-02/2026-12-03-001814-reader.json`.
+
+PR #130 implemented date-scoped source-body cleanup and topic filters,
+using nine exact source documents (fact-candidate inventory 378→224;
+not proof of token or candidate-count savings). PR #133 merged as
+`c7b7aa3ef77e3484482a8bb930531c625612fb89`, with CI 46910816562 passed.
+It includes a captured and separately hashed official November 27 CPI
+PDF (actual source capture run 46909112722); isolated historical replay
+preserves all 30 previously accepted articles, adds one and moves
+12→11 pending. PR #134 is the archive request; PR #126 is the independently
+validated Dec 1 three-candidate correction (19→16 pending); neither is
+reader-verified. PR #132 repeated frozen correction preflight succeeded
+(40 articles, 53 pending); the cumulative archival replay is separately
+retained as a fixture and does not authorize a publication outside its
+window. The last accepted day-of-issue decisions and cards survive
+archive replay except for the four separately justified exact-title
+published errors; any other accepted change must fail closed.
+
+PR #135 addresses the service/runner distinction in all three retry routes:
+reuse a delayed service success for reader audit, never resubmit a queued
+or ambiguous request, and only retry after explicit terminal failure or
+proof that both deployment steps were skipped. Preserve a distinct service
+receipt; it is not reader or deadline proof. Validate and merge the code
+before counting it as installed. Do not lower any completeness, funding,
+time, evidence or no-overlap condition to make a run appear green.

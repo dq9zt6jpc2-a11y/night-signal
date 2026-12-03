@@ -40,9 +40,8 @@ if jq -e 'length >= 100 or any(.[]; .status != "completed")' <<< "$publications"
   echo "A release is already running or the run history is truncated."
   exit 0
 fi
-# A headline rejection needs editing, not another deterministic deployment.
-# The on-time budget is irrelevant to this bounded repair of saved evidence.
-failure="$(jq -r '.headline_repair_run_id // ""' "$audit")"
+# A localized quality rejection can use one repair of the bound review.
+failure="$(jq -r '.scoped_repair_run_id // ""' "$audit")"
 if [[ "$published" != true && "$failure" =~ ^[0-9]+$ &&
       "${FREE_AI_VERIFIED:-}" == true && "${AUTO_PUBLISH_ENABLED:-}" == true ]]; then
   editors="$(list_runs independent-editor-trial.yml)"
@@ -50,7 +49,13 @@ if [[ "$published" != true && "$failure" =~ ^[0-9]+$ &&
     mark_handled
     exit 0
   fi
-  repair_title="Independent editor quality repair $issue_date"
+  repair_title="Independent editor quality repair $issue_date $failure"
+  # One scoped editing run per issue, even if the later publisher fails again.
+  repair_prefix="Independent editor quality repair $issue_date "
+  if jq -e --arg prefix "$repair_prefix" --arg title "$repair_title"     'any(.[]; (.displayTitle | startswith($prefix)) and .displayTitle != $title)' <<< "$editors" >/dev/null; then
+    mark_handled
+    exit 0
+  fi
   if jq -e --arg title "$repair_title" 'any(.[]; .displayTitle == $title)' <<< "$editors" >/dev/null; then
     # If a valid repaired review was produced but the handoff was lost, reuse it.
     repaired="$(jq -r --arg title "$repair_title" '[.[] | select(.displayTitle == $title and .conclusion == "success")] | first | .databaseId // empty' <<< "$editors")"
@@ -63,19 +68,21 @@ if [[ "$published" != true && "$failure" =~ ^[0-9]+$ &&
     fi
     exit 0
   fi
-  source_id="$(jq -r '.headline_repair_editor_id // ""' "$audit")"
-  # Legacy receipts lack the source ID. The exact failed run title identifies it.
-  if [[ ! "$source_id" =~ ^[0-9]+$ ]]; then
-    title="$(jq -r --arg id "$failure" '[.[] | select((.databaseId|tostring) == $id and .conclusion == "failure")] | first | .displayTitle // empty' <<< "$publications")"
-    prefix="Publish reviewed NIGHT SIGNAL $issue_date recovery independent "
-    if [[ "$title" == "$prefix"* ]]; then source_id="${title#"$prefix"}"; fi
-  fi
+  source_id="$(jq -r '.scoped_repair_editor_id // ""' "$audit")"
   if [[ "$source_id" =~ ^[0-9]+$ ]] &&
      jq -e --arg id "$source_id" 'any(.[]; (.databaseId|tostring) == $id and .conclusion == "success")' <<< "$editors" >/dev/null; then
     mark_handled
-    gh workflow run independent-editor-trial.yml --ref main -f "issue_date=$issue_date" -f "resume_run_id=$source_id" -f quality_repair=true
+    gh workflow run independent-editor-trial.yml --ref main -f "issue_date=$issue_date" -f "resume_run_id=$source_id" -f quality_repair=true -f "repair_failure_run_id=$failure"
     exit 0
   fi
+fi
+# A known independent editorial failure must not fall through to replay of
+# the same probe. Supported scoped corrections are handled above.
+if [[ "$published" != true &&
+      "$(jq -r '.independent_review_quality_failed // false' "$audit")" == true ]]; then
+  mark_handled
+  echo "Independent review needs a scoped editorial correction; refusing unchanged replay."
+  exit 0
 fi
 # An incomplete reader-visible edition still requires bounded completion.
 # Resume only the exact published independent artifact; never recollect.
@@ -144,6 +151,19 @@ if [[ "$published" != true && -f .night-signal-issue-date &&
     echo "The one committed-tree Pages recovery was already attempted."
     exit 0
   fi
+  # Even a completed Actions failure can leave an accepted deployment in flight.
+  # Refuse ambiguous/queued previous requests for this exact committed tree.
+  source "$(dirname "${BASH_SOURCE[0]}")/pages_retry_gate.sh"
+  while IFS=$'\t' read -r prior_run prior_sha; do
+    [[ -n "$prior_run" ]] || continue
+    [[ "$prior_run" =~ ^[0-9]+$ && "$prior_sha" =~ ^[a-f0-9]{40}$ ]] || exit 0
+    prior_tree="$(git rev-parse "$prior_sha:site")" || exit 0
+    [[ "$prior_tree" == "$tree" ]] || continue
+    if ! pages_retry_is_safe "$prior_run"; then
+      echo "Previous same-tree Pages request is not conclusively safe to retry."
+      exit 0
+    fi
+  done < <(jq -r '.[] | [.databaseId // "", .headSha // ""] | @tsv' <<< "$pages")
   gh workflow run pages.yml --ref main -f "issue_date=$issue_date" \
     -f deploy_edited_final_evidence=true -f "expected_site_tree=$tree" -f "request_id=$request_id"
   exit 0

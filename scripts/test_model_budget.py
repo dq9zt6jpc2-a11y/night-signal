@@ -79,6 +79,36 @@ class ResourceTest(unittest.TestCase):
             return {"results":{"0":{"request_id":"req1","event_id":"1","decision":"no_material_update","items":[]},"1":{"request_id":"req2","event_id":"wrong","decision":"wrong_entity_or_category","items":[]},"2":{"decision":"wrong_entity_or_category","items":[]}}}
         result=e.batch_drafts([tasks[1],tasks[2]],infer,"shared")
         self.assertEqual(list(result),[0])
+    def test_resume_batches_only_unresolved_fresh_candidates(self):
+        tasks=[]
+        for i in range(12):
+            event={"id":str(i),"previous_updates":[],"evidence":[{"id":"e001","title":"ordinary","evidence_depth":"body","body":"[e001:f01] evidence","required_fact_ids":["e001:f01"]}]}
+            tasks.append(("r"+str(i),event,json.dumps({"policy":{},"payload":{"category":"cat","events":[event]}})))
+        batched=[]
+        reviewed=[]
+        def entry(task):
+            return {"request_id":task[0],"response":{"events":[{"event_id":task[1]["id"],"decision":"no_material_update","items":[]}]}}
+        def check(task):
+            i=int(task[1]["id"])
+            if i<4: return entry(task)
+            if i==4: raise ResourceDeferred("source_recovery_required")
+            return None
+        def prefetch(group):
+            batched.extend(int(t[1]["id"]) for t in group)
+            return {i:{"decision":"no_material_update","items":[]} for i in range(len(group))}
+        def review(task,prefetched=None):
+            i=int(task[1]["id"])
+            reviewed.append(i)
+            if i==5: self.assertIsNone(prefetched)
+            return entry(task)
+        with tempfile.TemporaryDirectory() as tmp:
+            rows=e.review_all_candidates(tasks,review,Path(tmp),allow_pending=True,prefetch=prefetch,precheck=check,prefetch_eligible=lambda task:task[1]["id"]!="5")
+        self.assertEqual(len(rows),12)
+        self.assertEqual(sorted(reviewed),list(range(5,12)))
+        self.assertTrue(batched)
+        self.assertTrue(set(batched)<=set(range(6,12)))
+        self.assertEqual(sum(x["response"]["events"][0]["decision"]=="pending_validation" for x in rows),1)
+
     def test_full_inventory_and_source_breadth(self):
         c=e.editor.core
         event_date="2026-12-02"

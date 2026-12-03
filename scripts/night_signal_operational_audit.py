@@ -110,7 +110,14 @@ def classify_state(
         isinstance(review_handoff, dict)
         and review_handoff.get("execution_surface") == "chatgpt-web-scheduled-task"
     )
+    independent_quality_failure = (
+        isinstance(feedback, dict)
+        and feedback.get("status") == "failed"
+        and feedback.get("failed_stage") in EDITOR_CORRECTION_STAGES
+        and str(feedback.get("independent_run_id", "")).isdigit()
+    )
     base = {
+        "independent_review_quality_failed": independent_quality_failure,
         "published": publication_verified,
         "evidence_ready": evidence_ready,
         "review_ready": isinstance(review, dict),
@@ -134,6 +141,23 @@ def classify_state(
     }
     if publication_verified:
         return {**base, "stage": "published_verified", "reason": ""}
+    if (isinstance(feedback, dict) and feedback.get("status") == "success"
+            and feedback.get("release_verdict") == "not_reader_verified"):
+        return {
+            **base,
+            "stage": "publication_not_reader_verified",
+            "reason": "a workflow completed without reader proof; do not infer release or retry from a green run",
+        }
+    if independent_quality_failure and not isinstance(review, dict):
+        return {
+            **base,
+            "stage": "review_correction_required",
+            "reason": (
+                f"independent review failed at {feedback['failed_stage']}; "
+                "correct only the rejected events, do not rerun unchanged review"
+            ),
+            "needs_editor_action": True,
+        }
     if not evidence_ready and not isinstance(review, dict):
         return {
             **base,
@@ -483,6 +507,15 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
         else ""
     )
     result["headline_repair_editor_id"] = str(failure.get("independent_run_id", "")) if result["headline_repair_run_id"] else ""
+    repairable_failure = (
+        result.get("independent_review_quality_failed")
+        and failure.get("submitted_review_sha256")
+        and failure.get("submitted_evidence_sha256")
+        and (result["headline_repair_run_id"]
+             or (failure.get("failed_stage") == "apply" and failure.get("rejected_requests")))
+    )
+    result["scoped_repair_run_id"] = str(failure.get("workflow_run_id", "")) if repairable_failure else ""
+    result["scoped_repair_editor_id"] = str(failure.get("independent_run_id", "")) if repairable_failure else ""
     result["last_owner_issue_dates"] = last_owner_dates
     result["last_owner_outcomes"] = last_owner_outcomes
     return result
@@ -519,6 +552,13 @@ def self_test() -> None:
     )
     if missing["stage"] != "review_missing_owner_heartbeat_missing":
         fail("missing Web owner was not classified")
+    not_published = classify_state(
+        publication_verified=False, evidence_ready=True, review=None,
+        feedback={"status": "success", "release_verdict": "not_reader_verified"},
+        owner_heartbeats={},
+    )
+    if not_published["stage"] != "publication_not_reader_verified" or not_published["recoverable"]:
+        fail("green workflow without reader proof created a retry or completion")
     started = classify_state(
         publication_verified=False,
         evidence_ready=True,
