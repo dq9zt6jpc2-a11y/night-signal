@@ -39,9 +39,13 @@ on:
 permissions:
   actions: write
   contents: write
+  pages: read
 
 concurrency:
-  group: night-signal-reviewed-publication-${{ inputs.issue_date || github.ref_name }}
+  # Every writer to main/site must share the same lock across trigger and date.
+  # Read-only validation may still run without waiting for Pages.
+  group: ${{ (inputs.validation_only || startsWith(github.ref_name, 'night-signal-preflight-')) && format('night-signal-validation-{0}', github.ref_name) || 'night-signal-release-writes' }}
+  queue: max
   cancel-in-progress: false
 
 jobs:
@@ -149,6 +153,14 @@ jobs:
                 "state/$ISSUE_DATE" "$RUNNER_TEMP/independent-review"
               echo "LATE_EVIDENCE_REVISION=true" >> "$GITHUB_ENV"
             fi
+            title="$(jq -er .display_title <<< "$run")"
+            if [[ "$title" == "Independent editor quality repair "* ]]; then
+              [[ "$RECOVERY_ATTEMPT" == "1" && -f "$RUNNER_TEMP/independent-review/scoped_repair.json" &&
+                 ! -f "$RUNNER_TEMP/independent-review/revision.json" ]]
+              failed="$(jq -er '.failed_run_id | select(test("^[1-9][0-9]*$"))' "$RUNNER_TEMP/independent-review/scoped_repair.json")"
+              [[ "$title" == "Independent editor quality repair $ISSUE_DATE $failed" ]]
+              echo "SCOPED_REPAIR=true" >> "$GITHUB_ENV"
+            fi
             echo "INDEPENDENT_RUN_ID=$INDEPENDENT_RUN_ID" >> "$GITHUB_ENV"
             echo "CORRECTION_PATH=" >> "$GITHUB_ENV"
           elif [[ "$REVIEW_REF" != "night-signal-review-$ISSUE_DATE" ]]; then
@@ -227,6 +239,20 @@ jobs:
         run: |
           python3 scripts/night_signal_review_artifact.py \
             "$ISSUE_DATE" --restore-only
+
+      - name: Verify only the named rejected events changed in an independent correction
+        id: scoped_repair
+        if: ${{ steps.already_public.outputs.published != 'true' && env.SCOPED_REPAIR == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          manifest="$RUNNER_TEMP/independent-review/scoped_repair.json"
+          failed="$(jq -er '.failed_run_id | select(test("^[1-9][0-9]*$"))' "$manifest")"
+          source="$(jq -er '.source_run_id | select(test("^[1-9][0-9]*$"))' "$manifest")"
+          gh run download "$source" --name independent-editor-trial --dir "$RUNNER_TEMP/repair-original"
+          python3 scripts/night_signal_scoped_repair.py verify "$ISSUE_DATE" "$failed" "$source" \
+            "$RUNNER_TEMP/repair-original/candidate_review.json" "state/$ISSUE_DATE/editor_packet.json" \
+            "$manifest" "$RUNNER_TEMP/editor_review.json"
 
       - name: Validate cloud provenance and apply every reviewed event
         id: apply
@@ -453,8 +479,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           FIRST_RUN_ID="${{ steps.pages.outputs.run_id }}"
-          STEP="$(gh run view "$FIRST_RUN_ID" --json jobs --jq '[.jobs[].steps[] | select(.name == "Deploy to GitHub Pages") | .conclusion] | if length == 1 then .[0] else "" end')"
-          if [[ "$STEP" != "skipped" ]]; then
+          source scripts/pages_retry_gate.sh
+          route="$(pages_recovery_route "$FIRST_RUN_ID")" || exit 1
+          if [[ "$route" == reader ]]; then
+            echo "Pages already succeeded; proceeding to reader verification without resubmitting."
+            exit 0
+          fi
+          if [[ "$route" != retry ]]; then
             echo "The first run may have submitted deployment. Refusing a second submission." >&2
             exit 1
           fi
@@ -483,7 +514,7 @@ jobs:
 
       - name: Publish compact success or validator feedback for recovery
         id: feedback
-        if: ${{ always() && env.VALIDATION_ONLY != 'true' && env.ISSUE_DATE != '' }}
+        if: ${{ always() && env.VALIDATION_ONLY != 'true' && env.ISSUE_DATE != '' && (env.SCOPED_REPAIR != 'true' || steps.scoped_repair.outcome == 'success') }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}

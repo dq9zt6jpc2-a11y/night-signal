@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import json
 import os
 import re
@@ -146,6 +147,14 @@ def build_feedback(
         None,
     )
     log_tail = read_tail(log_directory / f"{failed_stage}.log") if failed_stage else ""
+    reader = (reader_verification(log_directory / "verify.log", issue_date)
+              if step_outcomes.get("verify") == "success" else None)
+    if reader:
+        release_verdict = ("reader_verified_complete" if reader.get("edition_complete") is True
+                           and type(reader.get("pending_editorial_events")) is int
+                           and reader["pending_editorial_events"] == 0 else "reader_verified_incomplete")
+    else:
+        release_verdict = "unverified_failure" if workflow_status != "success" else "not_reader_verified"
     return {
         "contract": FEEDBACK_CONTRACT,
         "issue_date": issue_date,
@@ -153,12 +162,11 @@ def build_feedback(
         "workflow_run_id": run_id,
         "workflow_run_url": run_url,
         "recovery_attempt": recovery_attempt,
+        # Legacy execution result is separate from a reader-attested release.
         "status": "success" if workflow_status == "success" else "failed",
+        "release_verdict": release_verdict,
         "failed_stage": failed_stage,
-        "first_reader_verification": (
-            reader_verification(log_directory / "verify.log", issue_date)
-            if step_outcomes.get("verify") == "success" else None
-        ),
+        "first_reader_verification": reader,
         "step_outcomes": step_outcomes,
         "validator_log_tail": log_tail,
         "rejected_requests": (
@@ -219,6 +227,41 @@ def retain_reader_verifications(payload: dict[str, Any], previous: dict[str, Any
         payload["reader_verifications"] = versions
 
 
+def bind_independent_review(feedback, candidate_path):
+    """Bind failure and success to the exact independent artifact, when present."""
+    try:
+        raw = candidate_path.read_bytes()
+        review = json.loads(raw)
+    except (OSError, ValueError, UnicodeError):
+        return
+    if not isinstance(review, dict) or review.get("issue_date") != feedback["issue_date"]:
+        return
+    digest = review.get("evidence_sha256")
+    if isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest):
+        feedback["submitted_evidence_sha256"] = digest
+        feedback["submitted_review_sha256"] = hashlib.sha256(raw).hexdigest()
+
+
+def retain_release_attempts(payload, previous):
+    """Keep attempt identity/diagnosis separate from the changing latest pointer."""
+    def record(x):
+        fields = ("workflow_run_id", "workflow_run_attempt", "independent_run_id",
+                  "submitted_review_sha256", "submitted_evidence_sha256",
+                  "release_verdict", "status", "failed_stage", "recorded_at")
+        return {field: x[field] for field in fields if field in x}
+    snapshots = previous.get("release_attempts", [])
+    candidates = ([*snapshots] if isinstance(snapshots, list) else []) + [record(previous), record(payload)]
+    indexed = {}
+    for entry in candidates:
+        if not isinstance(entry, dict):
+            continue
+        run_id, attempt = str(entry.get("workflow_run_id", "")), str(entry.get("workflow_run_attempt", 1))
+        if re.fullmatch(r"[0-9]+", run_id) and re.fullmatch(r"[0-9]+", attempt):
+            indexed.setdefault((int(run_id), int(attempt)), record(entry))
+    if indexed:
+        payload["release_attempts"] = [indexed[key] for key in sorted(indexed)]
+
+
 def publish_feedback(
     issue_date: str, feedback: dict[str, Any], preflight_sha: str = ""
 ) -> dict[str, Any]:
@@ -268,6 +311,7 @@ def publish_feedback(
         elif "HTTP 404" not in existing.stderr:
             fail("could not read prior cloud feedback")
         retain_reader_verifications(payload, previous)
+        retain_release_attempts(payload, previous)
         encoded = base64.b64encode(
             (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
         ).decode("ascii")
@@ -323,6 +367,19 @@ def self_test() -> None:
             log_directory=directory,
             receipt_path=receipt_path,
         )
+        unpublished = build_feedback(
+            "2099-01-02", run_id="124", run_url="", workflow_status="success",
+            recovery_attempt=0, step_outcomes={"verify": "skipped"}, log_directory=directory)
+        if unpublished["release_verdict"] != "not_reader_verified":
+            fail("green workflow without reader proof was classified as verified")
+        candidate = directory / "editor_review.json"
+        candidate.write_text(json.dumps({"issue_date": "2099-01-02", "evidence_sha256": "a" * 64}))
+        bind_independent_review(feedback, candidate)
+        if feedback.get("submitted_review_sha256") != hashlib.sha256(candidate.read_bytes()).hexdigest():
+            fail("independent review failed exact byte binding")
+        retain_release_attempts(unpublished, feedback)
+        if [x["workflow_run_id"] for x in unpublished["release_attempts"]] != ["123", "124"]:
+            fail("release history was lost when the latest run changed")
         if feedback["failed_stage"] != "apply":
             fail("failed stage was not preserved")
         if feedback["recovery_attempt"] != 1:
@@ -389,6 +446,10 @@ def main() -> int:
         if not re.fullmatch(r"[0-9]+", args.independent_run_id):
             fail("invalid independent run ID")
         feedback["independent_run_id"] = args.independent_run_id
+        bind_independent_review(feedback, args.log_directory / "editor_review.json")
+    attempt = os.getenv("GITHUB_RUN_ATTEMPT", "1")
+    if re.fullmatch(r"[0-9]+", attempt):
+        feedback["workflow_run_attempt"] = int(attempt)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(

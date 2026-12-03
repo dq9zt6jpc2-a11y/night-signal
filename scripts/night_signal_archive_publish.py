@@ -47,7 +47,7 @@ def correction_index(site):
         '</main></body></html>\n',encoding="utf-8")
 
 
-def preserve_same_day_corrections(repo, issue, staged):
+def preserve_same_day_corrections(repo, issue, staged, patch=None):
     """A cumulative archive patch must not resurrect a same-day correction.
 
     Recover the last committed current-issue review even after rolling state
@@ -73,13 +73,31 @@ def preserve_same_day_corrections(repo, issue, staged):
         return {(r["request_id"],r["event_id"]) for r in obj.get("pending_editorial_events",[])}
     def cards(obj):
         return {json.dumps(c,ensure_ascii=False,sort_keys=True) for c in obj["cards"]}
-    if not pending(incoming) <= pending(previous) or not cards(previous) <= cards(incoming):
-        raise ValueError("archive would regress the last accepted same-day edition")
     def decisions(obj):
         return {(r["request_id"],e["event_id"]):e for r in obj["responses"] for e in r["response"]["events"]}
     wanted, actual = decisions(old_review), decisions(new_review)
+    # The exact original preflight has already proved every explicit
+    # published-title removal and the unchanged sealed Evidence. Permit
+    # these manual exceptions against a later accepted same-day version
+    # only when the same event is still published and the exact title exists.
+    explicit = {}
+    if patch and patch.get("manual_published_defect_replay") is True:
+        for r in patch["changes"]:
+            key = (r["request_id"],r["event_id"])
+            if r.get("previous_decision") != "publish" or wanted.get(key,{}).get("decision") != "publish":
+                continue
+            title = r.get("previous_title")
+            if (r.get("decision") not in ("wrong_entity_or_category","background_or_navigation","duplicate_previous_event","duplicate_current_issue_event","no_material_update") or
+                sum(c["title"] == title for c in previous["cards"]) != 1 or
+                any(c["title"] == title for c in incoming["cards"]) or
+                actual.get(key,{}).get("decision") != r["decision"]):
+                raise ValueError("archive manual correction does not bind the accepted published title and event")
+            explicit[key] = title
+    protected = dict(previous,cards=[c for c in previous["cards"] if c["title"] not in explicit.values()])
+    if not pending(incoming) <= pending(previous) or not cards(protected) <= cards(incoming):
+        raise ValueError("archive would regress the last accepted same-day edition")
     for key, row in wanted.items():
-        if row["decision"] != "pending_validation" and (key not in actual or actual[key] != row):
+        if key not in explicit and row["decision"] != "pending_validation" and (key not in actual or actual[key] != row):
             raise ValueError("archive would undo a previously accepted or excluded same-day event")
 
 
@@ -101,7 +119,7 @@ def install(repo, request_path, work):
     receipt=pre.load(staged/"preflight.json")
     if not receipt.get("archive_render_verified"):
         raise ValueError("archive render was not gated")
-    preserve_same_day_corrections(repo, issue, staged)
+    preserve_same_day_corrections(repo, issue, staged, req["patch"])
     dest=repo/"archive-recovery"/"corrected"/issue
     if dest.exists():
         if req.get("expected_previous_issue_sha256")!=sha(dest/"issue.json"):

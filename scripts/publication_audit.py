@@ -180,6 +180,88 @@ def ensure_public_url(issue_date: str) -> dict[str, str]:
     return files
 
 
+def reconciled_pending(issue_date, issue, review, receipt, packet):
+    """Prove the pending inventory; absence is never evidence of completeness."""
+    from night_signal_editor import EVENT_DECISIONS
+
+    if not all(isinstance(x, dict) and x.get("issue_date") == issue_date
+               for x in (issue, review, receipt, packet)):
+        return None
+    manifest = issue.get("coverage_manifest")
+    digest = manifest.get("evidence_sha256") if isinstance(manifest, dict) else None
+    if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+        return None
+    if any(x.get("contract") != "codex-plus-editor-v2" or x.get("evidence_sha256") != digest
+           for x in (review, receipt, packet)):
+        return None
+    responses, cards = review.get("responses"), issue.get("cards")
+    if not isinstance(responses, list) or not responses or not isinstance(cards, list):
+        return None
+    all_keys, expected, seen_requests = set(), set(), set()
+    for row in responses:
+        if not isinstance(row, dict):
+            return None
+        request, response = row.get("request_id"), row.get("response")
+        events = response.get("events") if isinstance(response, dict) else None
+        if (not isinstance(request, str) or not request or request in seen_requests
+                or not isinstance(events, list) or not events):
+            return None
+        seen_requests.add(request)
+        for event in events:
+            if not isinstance(event, dict):
+                return None
+            identifier, decision = event.get("event_id"), event.get("decision")
+            if (not isinstance(identifier, str) or not identifier
+                    or not isinstance(decision, str)
+                    or decision not in EVENT_DECISIONS | {"pending_validation"}):
+                return None
+            key = request, identifier
+            if key in all_keys:
+                return None
+            all_keys.add(key)
+            if decision == "pending_validation":
+                expected.add(key)
+    inventory = packet.get("requests")
+    if not isinstance(inventory, list) or not inventory:
+        return None
+    planned, packet_requests = set(), set()
+    for row in inventory:
+        if not isinstance(row, dict):
+            return None
+        request, payload = row.get("request_id"), row.get("payload")
+        events = payload.get("events") if isinstance(payload, dict) else None
+        if (not isinstance(request, str) or not request or request in packet_requests
+                or not isinstance(events, list) or not events):
+            return None
+        packet_requests.add(request)
+        for row_event in events:
+            identifier = row_event.get("id") if isinstance(row_event, dict) else None
+            key = request, identifier
+            if not isinstance(identifier, str) or not identifier or key in planned:
+                return None
+            planned.add(key)
+    if planned != all_keys:
+        return None
+    for name, known in (("candidate_events", len(all_keys)), ("published_cards", len(cards)),
+                        ("pending_events", len(expected))):
+        if type(receipt.get(name)) is not int or receipt[name] != known:
+            return None
+    # Historical completed issues omitted this field. Accept omission only
+    # if the independent records prove that the expected set really is empty.
+    rows = issue.get("pending_editorial_events", [])
+    if not isinstance(rows, list):
+        return None
+    listed = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            return None
+        key = row.get("request_id"), row.get("event_id")
+        if not all(isinstance(k, str) and k for k in key) or key in listed:
+            return None
+        listed.add(key)
+    return len(expected) if listed == expected else None
+
+
 def main() -> int:
     issue_date = issue_date_from_args()
     if PUBLIC_DATE_ONLY_FLAG in sys.argv[1:]:
@@ -210,8 +292,17 @@ def main() -> int:
         timing.load_policy().publication_deadline,
         tzinfo=zone,
     )
-    issue = json.loads(read_local(ROOT / "state" / issue_date / "issue.json"))
-    pending = len(issue.get("pending_editorial_events", []))
+    state_dir = ROOT / "state" / issue_date
+    issue = json.loads(read_local(state_dir / "issue.json"))
+    try:
+        review = json.loads((state_dir / "editor_review.json").read_text())
+        receipt = json.loads((state_dir / "plus_review_receipt.json").read_text())
+        packet = json.loads((state_dir / "editor_packet.json").read_text())
+    except (OSError, ValueError):
+        review, receipt, packet = None, None, None
+    pending = reconciled_pending(issue_date, issue, review, receipt, packet)
+    if pending is None and not (public_content_only() and STATIC_CORRECTION_FLAG in sys.argv[1:]):
+        fail("cannot reconcile the issue pending inventory with its validated review receipt")
     print(json.dumps({
         "issue_date": issue_date,
         "pending_editorial_events": pending,
