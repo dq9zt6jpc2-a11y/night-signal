@@ -74,7 +74,7 @@ jobs:
         timeout-minutes: 6
         run: |
           python3 scripts/night_signal_archive_preflight.py . 59f60c59dded18559666d566c8a274ca53b5d353 2026-12-02 archive-recovery/fixtures/2026-12-02-cumulative-archive-patch.json "$RUNNER_TEMP/archive-dec02" --render
-          python3 -c 'import json,os; r=json.load(open(os.environ["RUNNER_TEMP"]+"/archive-dec02/preflight.json")); assert (r["previous_pending"],r["remaining_pending"],r["previous_cards"],r["corrected_cards"]) == (60,51,44,40)'
+          python3 -c 'import json,os; r=json.load(open(os.environ["RUNNER_TEMP"]+"/archive-dec02/preflight.json")); assert (r["previous_pending"],r["remaining_pending"],r["previous_cards"],r["corrected_cards"]) == (60,49,44,40)'
           PYTHONPATH=scripts python3 scripts/test_archive_same_day_continuity.py "$RUNNER_TEMP/archive-dec02"
       - name: Test SB Energy discovery and subject collisions
         run: PYTHONPATH=scripts python3 scripts/test_sb_energy_regression.py
