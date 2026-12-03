@@ -1,5 +1,6 @@
 {
   "contract": "night-signal-archive-correction-v1",
+  "delivery": "next_archive_window",
   "issue_date": "2026-11-28",
   "source_commit": "2545c6028154f0f9cf0147d42332a7f0113e40cf",
   "patch": {
@@ -718,5 +719,8 @@
       }
     ]
   },
-  "expected_previous_issue_sha256": "8bd62b5fb03f2c5bd6886c23600012b9fff7120789dd06b1747d06c05a2ae5b5"
+  "expected_previous_issue_sha256": "5996482e13aa40b580903c81588cea6b3395860e3dd6002f4ab3dfd037bbbd8f",
+  "supplements": [
+    "tokyo-cpi"
+  ]
 }
