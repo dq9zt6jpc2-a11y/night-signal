@@ -3781,6 +3781,7 @@ def discovery_queries(category: dict[str, Any], issue_date: str) -> list[dict[st
         ),
         "SoftBank": (
             ("ai_infrastructure", '(SoftBank OR "SB Energy" OR Stargate OR Arm OR Graphcore OR Ampere) (permit OR interconnection OR commissioning OR hiring OR 受電 OR 採用 OR 量産)'),
+            ("ai_infrastructure", '("SB Energy" OR SBエナジー OR "SB エナジー") (OpenAI OR Stargate) (chips OR ASIC OR lease OR financing OR deployment OR 半導体 OR 協議 OR 資金調達)'),
         ),
         "Honda": (
             ("regional_production", '(Honda OR ホンダ OR 本田) (factory OR production OR hiring OR 工場 OR 生産 OR 採用) (investment OR capacity OR expansion OR 投資 OR 能力 OR 拡張)'),
@@ -5910,6 +5911,15 @@ ANALYSIS_INFERENCE_RE = re.compile(
 )
 
 
+def analysis_publisher_host(record: dict[str, Any]) -> str:
+    # Bloomberg's licensed TBS copy is the same reporting as the original.
+    article = urllib.parse.urlsplit(str(record.get("url") or ""))
+    if (normalized_source_host(record.get("url")) == "newsdig.tbs.co.jp"
+            and article.path.startswith("/articles/withbloomberg/")):
+        return "bloomberg.com"
+    return normalized_source_host(record.get("publisher_url") or record.get("url"))
+
+
 def normalize_analysis_block(
     raw: Any,
     records_by_id: dict[str, dict[str, Any]],
@@ -5932,11 +5942,7 @@ def normalize_analysis_block(
     )
     unknown_ids = [value for value in evidence_ids if value not in records_by_id]
     records = [records_by_id[value] for value in evidence_ids if value in records_by_id]
-    hosts = {
-        normalized_source_host(record.get("publisher_url") or record.get("url"))
-        for record in records
-        if normalized_source_host(record.get("publisher_url") or record.get("url"))
-    }
+    hosts = {host for record in records if (host := analysis_publisher_host(record))}
     reasons: list[str] = []
     if not inference or not counterargument or not uncertainty:
         reasons.append("analysis_layers_incomplete")

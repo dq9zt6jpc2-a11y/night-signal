@@ -30,4 +30,14 @@ assert core.known_subject_mismatch_v3('Honda', 'ホンダ、木更津総合出�
 assert core.known_subject_mismatch_v3('Honda', '本田勝之助氏、女性健康推進都市コンソーシアムのボードメンバーに就任')
 assert not core.known_subject_mismatch_v3('SoftBank', 'ソフトバンクグループ、AI半導体投資を発表')
 assert not core.known_subject_mismatch_v3('Honda', 'ホンダ、新型EVを発表')
+softbank = core.configured_category_contracts()["SoftBank"]
+queries = core.discovery_queries(softbank, "2026-12-04")
+energy_queries = [q for q in queries if 'SB エナジー' in q["query"] and "ASIC" in q["query"]]
+assert {q["locale"]["id"] for q in energy_queries} == {"ja-JP", "en-US"}
+assert any(core.normalized_source_host(row["url"]) == "sbenergy.com"
+           for row in core.configured_official_depth_sources()["SoftBank"]["ai_infrastructure"])
+original = {"url": "https://www.bloomberg.com/jp/news/articles/example"}
+licensed = {"url": "https://newsdig.tbs.co.jp/articles/withbloomberg/3128199"}
+assert core.analysis_publisher_host(original) == core.analysis_publisher_host(licensed)
+assert core.analysis_publisher_host({"url": "https://newsdig.tbs.co.jp/articles/other"}) == "newsdig.tbs.co.jp"
 print('SB Energy and subject collision regressions passed')
