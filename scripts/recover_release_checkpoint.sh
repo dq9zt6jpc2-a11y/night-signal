@@ -77,6 +77,14 @@ if [[ "$published" != true && "$failure" =~ ^[0-9]+$ &&
     exit 0
   fi
 fi
+# A known independent editorial failure must not fall through to replay of
+# the same probe. A supported, bounded headline repair is handled above.
+if [[ "$published" != true &&
+      "$(jq -r '.independent_review_quality_failed // false' "$audit")" == true ]]; then
+  mark_handled
+  echo "Independent review needs a scoped editorial correction; refusing unchanged replay."
+  exit 0
+fi
 # An incomplete reader-visible edition still requires bounded completion.
 # Resume only the exact published independent artifact; never recollect.
 if [[ "$published" == true && "$complete" != true &&

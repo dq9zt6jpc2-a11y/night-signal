@@ -509,6 +509,11 @@ def public_copy_violations(text: str, *, kind: str) -> list[str]:
     return violations
 
 
+def public_summary_has_repeated_punctuation(text: str) -> bool:
+    """Apply the same reader-copy punctuation rule before and after rendering."""
+    return bool(re.search(r"[。．.]{2,}|[！？!?]{2,}", text))
+
+
 def public_render_copy_violations(text: str, *, kind: str) -> list[str]:
     stripped = text.strip()
     violations = public_copy_violations(stripped, kind=kind)

@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import tempfile
 from pathlib import Path
 from typing import Any
@@ -466,6 +467,33 @@ def prepare_packet(
     }
 
 
+# Keep frozen pre-incident review replay behavior unchanged.
+EARLY_READER_GATES_FROM = "2026-12-04"
+# Ignore only standalone rhetorical labels, not numbers, negation or names.
+NONFACTUAL_REISSUE_PREFIX = re.compile(r"(?<!\S)(?:新リリースには|今回の発表では|発表によると)[、,:：]?")
+
+
+def sealed_reader_defect(card: dict[str, Any], previous_updates: list[dict[str, Any]]) -> str:
+    """Return an event-local reason for correction, never silently exclude."""
+    detail = card.get("detail", {})
+    basis = detail.get("summary_basis", {})
+    summary = str(card.get("summary", ""))
+    for text in (summary, detail.get("summary", ""), *basis.get("confirmed_facts", [])):
+        if state.public_summary_has_repeated_punctuation(str(text)):
+            return "repeated_public_summary_punctuation"
+    title = state.copy_signature(str(card.get("title", "")))
+    signature = " ".join(NONFACTUAL_REISSUE_PREFIX.sub("", summary).split())
+    if title and signature and any(
+        title == state.copy_signature(str(previous.get("title", "")))
+        and signature == " ".join(
+            NONFACTUAL_REISSUE_PREFIX.sub("", str(previous.get("summary", ""))).split()
+        )
+        for previous in previous_updates if isinstance(previous, dict)
+    ):
+        return "unchanged_previous_issue_copy"
+    return ""
+
+
 def cards_from_response(
     raw: dict[str, Any],
     request: dict[str, Any],
@@ -489,7 +517,13 @@ def cards_from_response(
         require_source_fact_coverage=True, evidence_entries=evidence_entries,
     )
     failures: list[str] = []
+    rejected = list(normalized["rejected_items"])
     cards: list[dict[str, Any]] = []
+    prior_by_id = {
+        str(event["id"]): event.get("previous_updates", [])
+        for event in request.get("payload", {}).get("events", [])
+        if isinstance(event, dict) and "id" in event
+    }
     for item in normalized["items"]:
         try:
             card = editor.item_card(
@@ -505,13 +539,20 @@ def cards_from_response(
             card["_review_event_id"] = (
                 f"{request['request_id']}:{item.get('event_id', '')}"
             )
+            if issue_date >= EARLY_READER_GATES_FROM:
+                event_id = str(item.get("event_id", ""))
+                defect = sealed_reader_defect(card, prior_by_id.get(event_id, []))
+                if defect:
+                    rejected.append({"event_id": event_id, "title": card["title"],
+                                     "reasons": [defect]})
+                    continue
             cards.append(card)
         except editor.UnpublishableItem as exc:
             failures.append(str(exc))
     if (
         not response_accepted
         or not normalized["coverage_complete"]
-        or normalized["rejected_items"]
+        or rejected
         or failures
     ):
         raise ReviewResponseValidationError(
@@ -523,7 +564,7 @@ def cards_from_response(
                 "missing_source_fact_ids_by_event": normalized[
                     "missing_source_fact_ids_by_event"
                 ],
-                "rejected_items": normalized["rejected_items"],
+                "rejected_items": rejected,
                 "unpublishable_items": failures,
             },
         )
