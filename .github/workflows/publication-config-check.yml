@@ -106,6 +106,19 @@ jobs:
           [[ "${#requests[@]}" == 1 ]]
           [[ "${requests[0]}" =~ ^archive-corrections/(20[0-9]{2}-[0-9]{2}-[0-9]{2})/request\.json$ ]]
           issue="${BASH_REMATCH[1]}"
+          latest="$(cat .night-signal-issue-date)"
+          if [[ "$issue" == "$latest" ]] && jq -e '.delivery == "next_archive_window"' "${requests[0]}" >/dev/null; then
+            # A reviewed request may queue while its issue is still latest.
+            # Prove historical rendering and continuity; the installer still
+            # requires an actually newer reader-verified issue at execution.
+            source_commit="$(jq -er '.source_commit' "${requests[0]}")"
+            jq -e '.patch' "${requests[0]}" > "$RUNNER_TEMP/queued-archive-patch.json"
+            python3 scripts/night_signal_archive_preflight.py . "$source_commit" "$issue" \
+              "$RUNNER_TEMP/queued-archive-patch.json" "$RUNNER_TEMP/queued-archive" --render
+            PYTHONPATH=scripts python3 -c 'import sys; from pathlib import Path; import night_signal_archive_publish as a; a.preserve_same_day_corrections(Path("."), sys.argv[1], Path(sys.argv[2]), a.pre.load(Path(sys.argv[3])))' \
+              "$issue" "$RUNNER_TEMP/queued-archive" "$RUNNER_TEMP/queued-archive-patch.json"
+            exit 0
+          fi
           python3 scripts/night_signal_archive_publish.py install . "${requests[0]}" "$RUNNER_TEMP/archive-install"
           git add -- site archive-recovery/corrected
           while IFS= read -r path; do
@@ -117,6 +130,8 @@ jobs:
           git diff --cached --exit-code -- .night-signal-issue-date site/index.html "site/$(cat .night-signal-issue-date)"
           git reset --hard HEAD
           git clean -fd -- site/corrections archive-recovery/corrected
+      - name: Verify queued archive request date, base and checkpoint rules
+        run: python3 scripts/test_archive_queue.py
       - name: Reconcile historical backlog with exact reader receipts
         run: |
           PYTHONPATH=scripts python3 scripts/test_archive_backlog_audit.py

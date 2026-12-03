@@ -1,5 +1,7 @@
 name: Publish verified historical NIGHT SIGNAL correction
 on:
+  schedule:
+    - cron: "37 21 * * *" # 06:37 JST, inside the existing archive window
   push:
     branches: [main]
     paths: ['archive-corrections/**/request.json']
@@ -26,19 +28,40 @@ jobs:
         run: |
           set -euo pipefail
           hour="$(TZ=Asia/Tokyo date +%H%M)"
-          [[ "$hour" > "0559" && "$hour" < "1200" ]]
-          mapfile -t requests < <(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- archive-corrections)
-          [[ "${#requests[@]}" == 1 ]]
-          [[ "${requests[0]}" =~ ^archive-corrections/(20[0-9]{2}-[0-9]{2}-[0-9]{2})/request\.json$ ]]
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            # The serialized job reads the latest reviewed request at startup.
+            # A delayed timer outside the archive window performs no writes.
+            if [[ "$hour" < "0600" || "$hour" > "1159" ]]; then exit 0; fi
+            if [[ "$GITHUB_RUN_ATTEMPT" -gt 1 ]]; then
+              prior="$(python3 scripts/night_signal_archive_queue.py . --resume-run "$GITHUB_RUN_ID")"
+              IFS=$'\t' read -r request base <<< "$prior"
+            else
+              request="$(python3 scripts/night_signal_archive_queue.py .)"
+              base="$(git rev-parse HEAD)"
+            fi
+            if [[ -z "$request" ]]; then
+              echo "No eligible queued archive correction."
+              exit 0
+            fi
+          else
+            base="$GITHUB_SHA"
+            mapfile -t requests < <(git diff --name-only "$BEFORE" "$base" -- archive-corrections)
+            [[ "${#requests[@]}" == 1 ]]
+            request="${requests[0]}"
+            if git show "$base:$request" | jq -e '.delivery == "next_archive_window"' >/dev/null; then
+              echo "Reviewed archive request queued for the morning window."
+              exit 0
+            fi
+            [[ "$hour" > "0559" && "$hour" < "1200" ]]
+          fi
+          [[ "$request" =~ ^archive-corrections/(20[0-9]{2}-[0-9]{2}-[0-9]{2})/request\.json$ ]]
           issue="${BASH_REMATCH[1]}"
           latest="$(cat .night-signal-issue-date)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]]; then
-            # Only the exact durable installed commit from this same run may
-            # resume. Never replay an old request on a more recent main.
+          if [[ "$(git rev-parse HEAD)" != "$base" ]]; then
             [[ "$GITHUB_RUN_ATTEMPT" -ge 2 ]]
-            python3 scripts/night_signal_archive_install_checkpoint.py verify . "$GITHUB_SHA" "$GITHUB_RUN_ID" "$issue"
+            python3 scripts/night_signal_archive_install_checkpoint.py verify . "$base" "$GITHUB_RUN_ID" "$issue"
             git fetch origin main
             [[ "$(git rev-parse origin/main)" == "$(git rev-parse HEAD)" ]]
             echo "ARCHIVE_ISSUE=$issue" >> "$GITHUB_ENV"
@@ -56,11 +79,15 @@ jobs:
             fi
             [[ "$attempt" == 3 ]] || sleep 8
           done
+          if [[ "$verified_latest" != true && "$GITHUB_EVENT_NAME" == schedule ]]; then
+            echo "Reader baseline verification failed; request remains queued."
+            exit 0
+          fi
           [[ "$verified_latest" == true ]]
           [[ "$(TZ=Asia/Tokyo date +%H%M)" < "1200" ]]
-          python3 scripts/night_signal_archive_publish.py install . "${requests[0]}" "$RUNNER_TEMP/verified-archive"
+          python3 scripts/night_signal_archive_publish.py install . "$request" "$RUNNER_TEMP/verified-archive"
           git add -- site archive-recovery/corrected
-          python3 scripts/night_signal_archive_install_checkpoint.py record . "$GITHUB_SHA" "$GITHUB_RUN_ID" "$issue"
+          python3 scripts/night_signal_archive_install_checkpoint.py record . "$base" "$GITHUB_RUN_ID" "$issue"
           git add -- "archive-recovery/corrected/$issue/installation.json"
           while IFS= read -r path; do
             case "$path" in
@@ -71,11 +98,12 @@ jobs:
           git diff --cached --exit-code -- ".night-signal-issue-date" "site/index.html" "site/$latest"
           git commit -m "Publish verified historical correction for $issue"
           git fetch origin main
-          [[ "$(git rev-parse origin/main)" == "$GITHUB_SHA" ]]
+          [[ "$(git rev-parse origin/main)" == "$base" ]]
           git push origin HEAD:main
           echo "ARCHIVE_ISSUE=$issue" >> "$GITHUB_ENV"
           echo "LATEST_ISSUE=$latest" >> "$GITHUB_ENV"
       - name: Deploy only the reviewed site tree and verify reader pages
+        if: env.ARCHIVE_ISSUE != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
