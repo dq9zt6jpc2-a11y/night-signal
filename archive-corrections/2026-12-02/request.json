@@ -1,0 +1,125 @@
+{
+  "contract": "night-signal-archive-correction-v1",
+  "issue_date": "2026-12-02",
+  "source_commit": "59f60c59dded18559666d566c8a274ca53b5d353",
+  "delivery": "next_archive_window",
+  "patch": {
+    "contract": "night-signal-operator-correction-v1",
+    "issue_date": "2026-12-02",
+    "base_review_blob": "a605fd2ee07640d1c1f18c657507ac19e4ddfb8b",
+    "provenance": "interactive-editorial-audit",
+    "changes": [
+      {
+        "request_id": "openai-12-2271c0036801ee4f",
+        "event_id": "g026",
+        "previous_decision": "pending_validation",
+        "decision": "background_or_navigation",
+        "reason": "e002:f01–f03は2022年公開4周年回顧、2026年10月および2025年9月公表の既存調査。今号の新しい発表や計測ではない。"
+      },
+      {
+        "request_id": "spacex-05-0e8d48b525a4a26e",
+        "event_id": "g005",
+        "previous_decision": "pending_validation",
+        "decision": "background_or_navigation",
+        "reason": "NASA原典e001:f01–f03は2020年5月30日のDemo-2打上げとその歴史的テストの回顧画像。2026年の打上げではない。"
+      },
+      {
+        "request_id": "openai-11-d1fd27f9f8f0136d",
+        "event_id": "g023",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "原e004はCisco/OpenAI Shirudoの既発表、e004:f01–f11の発表・技術の主体と目的が前号既報に一致し新たな実稼働・機能変更は示されない。"
+      },
+      {
+        "request_id": "north_america-01-a40edae94ea21764",
+        "event_id": "g002",
+        "previous_decision": "pending_validation",
+        "decision": "no_material_update",
+        "reason": "e003:f01はNasdaq CFOが12月2日・8日に投資家会議で登壇する予定の通知、f02–f05は会社紹介と連絡先。新しい雇用・経済政策・金融指標・資金フローの変化を述べていない。"
+      },
+      {
+        "request_id": "softbank-01-2bb2224791e77d59",
+        "event_id": "g002",
+        "previous_decision": "publish",
+        "decision": "wrong_entity_or_category",
+        "reason": "原e002:f02–f07、e003:f03–f04は福岡ソフトバンクホークスの内野手・契約更改。SBGの投資・AI・通信・電力等の企業事業変化ではない。",
+        "previous_title": "ソフトバンク・牧原大成が年俸2億8000万円で2年契約を結ぶ"
+      },
+      {
+        "request_id": "honda-02-9c46b09f40d15288",
+        "event_id": "g004",
+        "previous_decision": "publish",
+        "decision": "wrong_entity_or_category",
+        "reason": "e007:f01–f04はHonda硬式野球部の選手・スタッフの勇退。自動車等の事業戦略や生産の変化ではない。",
+        "previous_title": "ホンダ、木更津総合出身の強打者・野尻幸輝を勇退へ"
+      },
+      {
+        "request_id": "honda-02-9c46b09f40d15288",
+        "event_id": "g008",
+        "previous_decision": "publish",
+        "decision": "wrong_entity_or_category",
+        "reason": "e008:f01–f02は女性健康推進都市コンソーシアムの人事。個人の姓をHondaの企業発表と誤認した。",
+        "previous_title": "本田勝之助氏、女性健康推進都市コンソーシアムのボードメンバーに就任"
+      },
+      {
+        "request_id": "f1-02-e020f50621f9ffcb",
+        "event_id": "g006",
+        "previous_decision": "publish",
+        "decision": "background_or_navigation",
+        "reason": "On This Dayの回顧。e001:f01–f03は2016年の世界王者ロスバーグの引退時の事実、残りは関連記事リンク。2026年の新引退発表ではない。",
+        "previous_title": "ロスバーク、F1世界王者から5日後に引退を表明"
+      },
+      {
+        "request_id": "openai-08-5689f00636f97dc1",
+        "event_id": "g011",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "同一Coinpaper URLは12/1号掲載済み。e002:f01–f05は11/30時点の約80%上昇、f09–f11は11/17・11/24既発表の値。新たな12/2時点の観測ではない。前号の補足事実の網羅性は別監査で扱う。"
+      },
+      {
+        "request_id": "openai-09-620bdf74b3d03ce6",
+        "event_id": "g019",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "e002:f01–f03の12/1提供開始は同じPR TIMES原典で12/1号既報。f04以降は同一リリースの仕様・価格・情報取扱い。12/2の新リリースや仕様変更はない。前号の情報取扱い条件の記述不足は別訂正対象。"
+      },
+      {
+        "request_id": "openai-10-43e61c3498909a4e",
+        "event_id": "g020",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "e001:f01–f28は11/30号に掲載したShirudoの同じCisco/OpenAI技術プロジェクト、eBPF・シールド生成・既知脆弱性の検証・参加呼び掛け。日本語再発表と周辺リンクに新規運用・新機能の実証なし。"
+      },
+      {
+        "request_id": "spacex-10-69509d0d3e777f19",
+        "event_id": "g014",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "12/1号の同一KuCoin URLと原packet e004:f01–f16を照合。今号e003:f01–f25の中心は11/30の同じ前場、同じ合併報道、同じCounterpoint 3Q集計、11/20・24のアナリスト評価。今号の新しい観測・決定はなく、前号の数値・背景の記述不足は別訂正対象とする。"
+      },
+      {
+        "request_id": "asia-04-44e9c74f21137a17",
+        "event_id": "g014",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "12/1号の同一2原典と原packet e003:f01・e004:f01–f02を照合。今号e004:f01、e008:f01–f02は同じJeffries発言と同じEU閣僚反対・仏報復選択肢。e004:f02は無関係な動画一覧で、新規規制決定はない。"
+      },
+      {
+        "request_id": "honda-02-9c46b09f40d15288",
+        "event_id": "g002",
+        "previous_decision": "pending_validation",
+        "decision": "no_material_update",
+        "reason": "e002:f01–f09とe003:f01–f09は独立販売店Vertuの内部昇進・経歴・CEO談話。Honda本体の経営人事、販売実績、生産、投資、商品・技術変更ではなく、英国事業への定量的影響も示されない。販売網の実質的拡大やメーカー判断がある別事象は除外しない。"
+      },
+      {
+        "request_id": "north_america-01-a40edae94ea21764",
+        "event_id": "g006",
+        "previous_decision": "pending_validation",
+        "decision": "no_material_update",
+        "reason": "e002:f01–f10、f68–f75はRoundhillの単一ETF DINKの商品仕様・手数料・分配方針・指数説明。f11–f67は商品リスク説明。市場全体の資金流入・流出、雇用、物価、政策・金利など北米経済の観測変化は示していない。資金フロー実績があるETF報道は別判断。"
+      }
+    ],
+    "source_commit": "59f60c59dded18559666d566c8a274ca53b5d353",
+    "manual_published_defect_replay": true
+  }
+}
