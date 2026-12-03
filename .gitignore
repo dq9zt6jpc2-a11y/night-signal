@@ -12,3 +12,6 @@ state/*/editor_checkpoint.json
 **/支払い用カード.json
 **/支払い用カード.json
 **/履歴.json
+
+# Operational sidecar: GitHub Actions artifact only.
+state/*/source_diagnostics.json

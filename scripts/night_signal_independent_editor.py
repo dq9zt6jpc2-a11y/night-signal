@@ -16,6 +16,7 @@ from time import monotonic, time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+import night_signal_diagnostics as diagnostics
 import night_signal_plus_editor as editor
 from night_signal_model_budget import Budget, ResourceDeferred, output_limit, utc_day
 
@@ -539,6 +540,12 @@ def review_all_candidates(tasks, review_one, trial, *, allow_pending=False, pref
     results = {}
     failures = []
 
+    def write_failures():
+        editor.write_json_atomic(trial / "failed_candidates.json", failures)
+        diagnostics.write(trial / "event_failure_diagnostics.json", [
+            diagnostics.editor_failure(row) for row in failures
+        ])
+
     def attempt(task, raw=None):
         try:
             return (review_one(task, prefetched=raw) if raw is not None else review_one(task)), None
@@ -546,7 +553,7 @@ def review_all_candidates(tasks, review_one, trial, *, allow_pending=False, pref
             return None, {
                 "request_id": task[0],
                 "event_id": task[1]["id"],
-                "reason": str(exc),
+                "reason": str(exc), "error_class": type(exc).__name__,
             }
 
     def attempt_batch(indexes):
@@ -568,14 +575,14 @@ def review_all_candidates(tasks, review_one, trial, *, allow_pending=False, pref
             try:
                 entry = precheck(tasks[i])
             except (RecoverableReviewError, ResourceDeferred, TimeoutError, json.JSONDecodeError) as exc:
-                failures.append({"request_id": tasks[i][0], "event_id": tasks[i][1]["id"], "reason": str(exc)})
+                failures.append({"request_id": tasks[i][0], "event_id": tasks[i][1]["id"], "reason": str(exc), "error_class": type(exc).__name__})
                 continue
             if entry is not None:
                 results[i] = entry
                 continue
         order.append(i)
     if failures:
-        editor.write_json_atomic(trial / "failed_candidates.json", failures)
+        write_failures()
     # Batch only candidates that still need a fresh draft. A repair or
     # segmented continuation must not spend another speculative draft call.
     groups = plan_batches(tasks, order, prefetch is not None)
@@ -593,7 +600,7 @@ def review_all_candidates(tasks, review_one, trial, *, allow_pending=False, pref
             for i,result,failure in future.result():
                 if failure is not None:
                     failures.append(failure)
-                    editor.write_json_atomic(trial / "failed_candidates.json", failures)
+                    write_failures()
                 else:
                     results[i] = result
     if failures and not allow_pending:
@@ -743,6 +750,27 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
         for eid, record in editor.core.editor_evidence_records(request["_category_contract"], issue_date, request["_records"]):
             key = (request["request_id"], record["_editor_event_id"])
             validation_inputs.setdefault(key, (request, []))[1].append((eid, record))
+    # Join the source and editor artifacts by exact Evidence bytes and URL
+    # fingerprints; never infer a match from a headline or a model decision.
+    event_sources = {}
+    for request_id, event, _ in tasks:
+        entry = validation_inputs.get((request_id, event["id"]))
+        record_by_id = dict(entry[1]) if entry else {}
+        sources = []
+        for item in event["evidence"]:
+            record = record_by_id.get(item["id"], {})
+            urls = sorted({url for key in ("url", "original_discovery_url")
+                           if isinstance(url := record.get(key), str) and url})
+            sources.append({
+                "evidence_id": item["id"], "evidence_depth": item["evidence_depth"],
+                "source_keys": sorted(diagnostics.source_key(url) for url in urls),
+            })
+        event_sources.setdefault(request_id, {})[event["id"]] = sources
+    diagnostics.write(trial / "event_source_diagnostics.json", {
+        "schema": "night-signal-event-source-diagnostic-v1", "issue_date": issue_date,
+        "evidence_sha256": digest, "packet_sha256": hashlib.sha256(packet_path.read_bytes()).hexdigest(),
+        "sample": sample, "events": event_sources,
+    })
     (issue_dir / "editor_packet.json").write_bytes(packet_path.read_bytes())
     # The transport reserves actual compute and wall time for every call.
     # Per-event retries are still bounded by distinct defect types, not a
