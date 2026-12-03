@@ -45,6 +45,8 @@ jobs:
         run: python3 scripts/test_scoped_repair.py
       - name: Test incident diagnostics without source or model requests
         run: python3 scripts/test_incident_diagnostics.py
+      - name: Check matched production measurement rules without inference
+        run: python3 scripts/test_vision_measurement.py
       - name: Test owner lease and measured usage receipt
         run: PYTHONPATH=scripts python3 scripts/test_vision_guard.py
       - name: Test frozen operator replay integrity

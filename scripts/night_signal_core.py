@@ -6726,6 +6726,12 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
     state_dir.mkdir(parents=True, exist_ok=True)
     evidence_path = state_dir / "evidence.json"
     evidence_contract.write_bundle(evidence_path, bundle)
+    efficiency = {
+        "issue_date": issue_date,
+        "checked_at_jst": checked_at,
+        "collection_elapsed_seconds": round(monotonic() - collection_started, 3),
+        "registered_source_snapshot_metrics": snapshots.metrics(),
+    }
     if lossless_fact_policy(issue_date):
         traces = {
             str(category["label"]): result.get("source_observations", {})
@@ -6734,11 +6740,11 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
         diagnostics.write(state_dir / "source_diagnostics.json", diagnostics.collection_report(
             issue_date, checked_at, evidence_contract.bundle_sha256(evidence_path), traces,
         ))
+        diagnostics.write(state_dir / "collection_efficiency.json", {
+            **efficiency, "evidence_sha256": evidence_contract.bundle_sha256(evidence_path),
+        })
     return {
-        "issue_date": issue_date,
-        "checked_at_jst": checked_at,
-        "collection_elapsed_seconds": round(monotonic() - collection_started, 3),
-        "registered_source_snapshot_metrics": snapshots.metrics(),
+        **efficiency,
         "categories": len(records_by_category),
         "source_checks": sum(
             len(entry["source_checks"])

@@ -13,3 +13,26 @@ Record the candidate IDs and the reached boundary, not only the last error strin
 | Pages, concurrency and deadlines | Earlier Actions timeout left an accepted Pages deployment queued; not the Dec 3 pre-Pages failure. Multiple publisher trigger surfaces use different concurrency keys. | Keep service-status fail-closed. Test canonical release serialization and cross-entry deployment identity, stale refs and interrupted handoffs; no second send on unknown/queued Pages state. Do not treat an Actions success, incomplete edition, or late receipt as on-time completion. |
 
 For acceptance, require an independent replay for each implemented boundary and reader-visible evidence on subsequent releases. A complete day needs a same-issue, on-time reader receipt and no unresolved material gap. Seven consecutive independently qualified days are needed for the delivery goal. An isolated replay of Dec 3 does not change its deadline outcome or prove the old backlog resolved.
+
+
+## Production observations in the existing evening audit
+
+The 19:15 JST publication watchdog now retains the exact daily reader audit,
+the collection counters and independently produced editor counters where the
+Evidence digest matches, and the two historical backlog ledgers. A missing
+or expired artifact is unknown. Registered-source reuse measures only
+registered-source requests. Other discovery attempts and reader delivery
+are observed separately.
+
+To compare two fully measured full editor runs, use
+`python3 scripts/night_signal_vision_measurement.py --compare old.json new.json`.
+The receipts must match the issue, Evidence, packet and all validated
+editorial decisions, with zero pending events. A different decision set, an
+estimate, a missing measurement or a partial continuation cannot support a
+savings claim. The watchdog only reads existing artifacts. It makes no
+additional source requests or model calls for this measurement.
+
+The audit records reader completeness and the seven-day delivery result
+through the existing reader receipts. The independent audit of material
+omissions remains a separate observation and is explicitly marked as such.
+Pending candidate closure still requires actual historical reader evidence.

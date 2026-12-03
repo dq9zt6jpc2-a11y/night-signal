@@ -1310,7 +1310,25 @@ def main() -> int:
     if prior.get("utc_day") != utc_day():
         parser.error("prior usage day changed; recheck account usage")
     budget = Budget(args.trial_directory / "model_usage.json", prior["prior_micro_neurons"], day=prior["utc_day"])
-    receipt = run_review(args.packet, args.evidence, args.trial_directory, cloudflare_inference(account, token, throttle_file=args.trial_directory / "provider_backoff.json", budget=budget), sample=args.sample, history_commit=args.history_commit, resume=args.resume, revision_base=args.revision_base, repair_manifest=args.repair_manifest)
+    measurement = {
+        "packet_sha256": hashlib.sha256(args.packet.read_bytes()).hexdigest(),
+        "evidence_sha256": hashlib.sha256(args.evidence.read_bytes()).hexdigest(),
+        "mode": ("sample" if args.sample else "continuation" if args.resume or args.revision_base else "full"),
+    }
+    started = monotonic()
+    try:
+        infer = cloudflare_inference(
+            account, token, throttle_file=args.trial_directory / "provider_backoff.json", budget=budget,
+        )
+        receipt = run_review(
+            args.packet, args.evidence, args.trial_directory, infer,
+            sample=args.sample, history_commit=args.history_commit, resume=args.resume,
+            revision_base=args.revision_base, repair_manifest=args.repair_manifest,
+        )
+    finally:
+        diagnostics.write(args.trial_directory / "review_measurement.json", {
+            **measurement, "review_elapsed_seconds": round(monotonic() - started, 3),
+        })
     print(json.dumps(receipt, ensure_ascii=False))
     return 0
 
