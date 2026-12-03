@@ -17,6 +17,7 @@
       {"label": "OpenAI YouTube", "url": "https://www.youtube.com/@OpenAI", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "SoftBank": [
+      {"label": "SB Energy US press releases", "url": "https://sbenergy.com/category/press-release/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "official_scope": "sb_energy_us", "depth_topic_ids": ["ai_infrastructure", "power_battery", "corporate_ir_financing"]},
       {"label":"SoftBank Group Japanese press releases","url":"https://group.softbank/news/press","source_role":"primary_or_official","channel":"web","source_class":"official","official_scope":"softbank_group","depth_topic_ids":["ai_infrastructure","corporate_ir_financing","power_battery"]},
       {"label": "SoftBank Group News", "url": "https://group.softbank/en/news", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "official_scope": "softbank_group", "depth_topic_ids": ["ai_infrastructure", "power_battery", "corporate_ir_financing"]},
       {"label": "SoftBank Group IR", "url": "https://group.softbank/en/ir", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "official_scope": "softbank_group", "depth_topic_ids": ["market_price_nav", "corporate_ir_financing"]},

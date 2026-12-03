@@ -3781,6 +3781,7 @@ def discovery_queries(category: dict[str, Any], issue_date: str) -> list[dict[st
         ),
         "SoftBank": (
             ("ai_infrastructure", '(SoftBank OR "SB Energy" OR Stargate OR Arm OR Graphcore OR Ampere) (permit OR interconnection OR commissioning OR hiring OR 受電 OR 採用 OR 量産)'),
+            ("ai_infrastructure", '("SB Energy" OR SBエナジー OR "SB エナジー") (OpenAI OR Stargate) (chips OR ASIC OR lease OR financing OR deployment OR 半導体 OR 協議 OR 資金調達)'),
         ),
         "Honda": (
             ("regional_production", '(Honda OR ホンダ OR 本田) (factory OR production OR hiring OR 工場 OR 生産 OR 採用) (investment OR capacity OR expansion OR 投資 OR 能力 OR 拡張)'),
@@ -4279,6 +4280,25 @@ def url_document_date(value: str) -> date | None:
         return None
 
 
+def sb_energy_release_dateline(url: str, body: str) -> date | None:
+    """An SB Energy release can retain its original dateline after CMS republication."""
+    if normalized_source_host(url) != "sbenergy.com":
+        return None
+    matches = re.findall(
+        r"\b((?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|"
+        r"Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?))\.?\s+(\d{1,2}),\s+(20\d{2})"
+        r"\s+[–—-]\s+(?:Today\s+)?SB Energy\b",
+        body[:1800], re.I,
+    )
+    if len(matches) != 1:
+        return None
+    month, day, year = matches[0]
+    try:
+        return datetime.strptime(f"{month[:3]} {day} {year}", "%b %d %Y").date()
+    except ValueError:
+        return None
+
+
 def document_matches_discovery(
     record: dict[str, Any],
     candidate_url: str,
@@ -4290,7 +4310,7 @@ def document_matches_discovery(
     except ValueError:
         return False
     candidate_text = f"{page_title} {body}"
-    document_date = embedded_document_date(candidate_text)
+    document_date = sb_energy_release_dateline(candidate_url, body) or embedded_document_date(candidate_text)
     url_date = url_document_date(candidate_url)
     if document_date and abs((discovery_date - document_date).days) > 7:
         return False
@@ -4575,7 +4595,9 @@ def record_document_is_current(record: dict[str, Any], issue_date: str) -> bool:
         )
     ):
         return False
-    document_date = embedded_document_date(text)
+    document_date = sb_energy_release_dateline(
+        str(record.get("url", "")), str(record.get("excerpt", ""))
+    ) or embedded_document_date(text)
     url_date = url_document_date(str(record.get("url", "")))
     if document_date and not 0 <= (issue_day - document_date).days <= 7:
         return False
@@ -4754,7 +4776,9 @@ def article_record_from_candidate(
             seen(rejection)
             continue
         parsed = urllib.parse.urlparse(effective_url)
-        page_date = embedded_document_date(page_raw.decode("utf-8", errors="ignore"))
+        page_date = sb_energy_release_dateline(effective_url, combined) or embedded_document_date(
+            page_raw.decode("utf-8", errors="ignore")
+        )
         resolved_label = (
             str(record.get("label", ""))
             if reader_resolved_discovery
@@ -5910,6 +5934,15 @@ ANALYSIS_INFERENCE_RE = re.compile(
 )
 
 
+def analysis_publisher_host(record: dict[str, Any]) -> str:
+    # Bloomberg's licensed TBS copy is the same reporting as the original.
+    article = urllib.parse.urlsplit(str(record.get("url") or ""))
+    if (normalized_source_host(record.get("url")) == "newsdig.tbs.co.jp"
+            and article.path.startswith("/articles/withbloomberg/")):
+        return "bloomberg.com"
+    return normalized_source_host(record.get("publisher_url") or record.get("url"))
+
+
 def normalize_analysis_block(
     raw: Any,
     records_by_id: dict[str, dict[str, Any]],
@@ -5932,11 +5965,7 @@ def normalize_analysis_block(
     )
     unknown_ids = [value for value in evidence_ids if value not in records_by_id]
     records = [records_by_id[value] for value in evidence_ids if value in records_by_id]
-    hosts = {
-        normalized_source_host(record.get("publisher_url") or record.get("url"))
-        for record in records
-        if normalized_source_host(record.get("publisher_url") or record.get("url"))
-    }
+    hosts = {host for record in records if (host := analysis_publisher_host(record))}
     reasons: list[str] = []
     if not inference or not counterargument or not uncertainty:
         reasons.append("analysis_layers_incomplete")
