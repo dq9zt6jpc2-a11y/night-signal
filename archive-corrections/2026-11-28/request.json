@@ -1,5 +1,6 @@
 {
   "contract": "night-signal-archive-correction-v1",
+  "delivery": "next_archive_window",
   "issue_date": "2026-11-28",
   "source_commit": "2545c6028154f0f9cf0147d42332a7f0113e40cf",
   "patch": {
