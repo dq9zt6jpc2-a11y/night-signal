@@ -7,6 +7,8 @@ from urllib.error import HTTPError, URLError
 
 import night_signal_core as core
 import night_signal_diagnostics as diag
+import night_signal_independent_editor as worker
+from night_signal_model_budget import ResourceDeferred
 
 
 class IncidentDiagnostics(unittest.TestCase):
@@ -65,6 +67,38 @@ class IncidentDiagnostics(unittest.TestCase):
         for wrong in ({"issue_date": "2099-01-02"}, {"evidence_sha256": "c"*64}):
             with self.assertRaises(ValueError):
                 diag.join(report, {**editor, **wrong})
+
+    def test_old_and_typed_deferrals_are_kept_distinct(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            trial = Path(tmp)
+            cases = [
+                ("source_recovery_required: no usable body in sealed Evidence; do not repeat inference",
+                 "source_body_missing"),
+                ("local free-resource reserve exhausted", "local_free_resource_reserve"),
+                ("inference time reserve exhausted", "inference_time_reserve"),
+                ("UTC quota reset during run", "quota_day_changed"),
+                ("Provider rate-limited this run; saved checkpoints retained", "provider_rate_limited"),
+            ]
+            tasks = [("request", {"id": str(i), "evidence": []}, '{"payload":{"category":"OpenAI"}}')
+                     for i in range(len(cases))]
+            calls = []
+            def precheck(task):
+                index = int(task[1]["id"])
+                if index == 0:
+                    raise ResourceDeferred(cases[index][0], reason_code=cases[index][1])
+            def run_one(task):
+                index = int(task[1]["id"])
+                calls.append(index)
+                # Replay the old, untyped representation too.
+                raise ResourceDeferred(cases[index][0])
+            result = worker.review_all_candidates(tasks, run_one, trial, allow_pending=True, precheck=precheck)
+            self.assertEqual(sorted(calls), [1, 2, 3, 4])
+            self.assertEqual(len(result), len(cases))
+            failures = json.loads((trial / "event_failure_diagnostics.json").read_text())
+            found = {row["event_id"]: row["class"] for row in failures}
+            self.assertEqual(found, {str(i): code for i, (_, code) in enumerate(cases)})
+            self.assertEqual({row["response"]["events"][0]["decision"] for row in result},
+                             {"pending_validation"})
 
     def test_editor_codes_and_artifact_failure_are_bounded(self):
         row = {"request_id": "r", "event_id": "g", "error_class": "RecoverableReviewError",

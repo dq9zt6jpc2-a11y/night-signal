@@ -59,6 +59,23 @@ def collection_report(issue_date, checked_at, evidence_sha, categories):
     }
 
 
+DEFERRAL_REASONS = {
+    "source_recovery_required: no usable body in sealed Evidence; do not repeat inference": "source_body_missing",
+    "UTC quota reset during run": "quota_day_changed",
+    "inference time reserve exhausted": "inference_time_reserve",
+    "local free-resource reserve exhausted": "local_free_resource_reserve",
+    "Provider rate-limited this run; saved checkpoints retained": "provider_rate_limited",
+    "The read operation timed out": "timeout",
+}
+
+
+def editor_failure_row(task, exc):
+    return {
+        "request_id": task[0], "event_id": task[1]["id"], "reason": str(exc),
+        "error_class": type(exc).__name__, "reason_code": getattr(exc, "reason_code", ""),
+    }
+
+
 def editor_failure(row):
     """Retain codes, not excerpts, provider messages, or model output."""
     text = row["reason"]
@@ -68,6 +85,11 @@ def editor_failure(row):
         "JSONDecodeError": "invalid_model_json",
         "RecoverableReviewError": "review_error_unclassified",
     }.get(row.get("error_class"), "unclassified")
+    if group == "resource_or_provider_deferred":
+        # Only allow stable codes. The exact legacy-message mapping is usable
+        # for existing immutable artifacts, never free-form provider text.
+        code = row.get("reason_code")
+        group = code if code in DEFERRAL_REASONS.values() else DEFERRAL_REASONS.get(text, group)
     codes = set()
     if group == "review_error_unclassified":
         if text.startswith("segmented review: "):
