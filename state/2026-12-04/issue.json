@@ -2833,6 +2833,78 @@
       }
     },
     {
+      "watch_topic_id": "dragon_iss",
+      "title": "テスラ株主は2026年12月3日の年次総会で、ロビン・デンホルム氏の取締役会議長再選を投票する",
+      "summary": "テスラ株主は2026年12月3日の年次総会で、ロビン・デンホルム氏の取締役会議長再選を投票する。 デンホルム氏はテスラとスペースXの合併交渉を担当する3人の取締役の1人である。 今回の総会は昨年より小さく、3つの項目のみが投票される。 テスラはデンホルム氏の任期を2029年まで延長する。 短い投票用紙として、テスラが10月に提出した代理権申請書を報じたときにカバーしたように、これは昨年の会議よりもはるかに小規模な会議です。 テスラは、デンホルムが会長に就任した2018年11月の約600億ドルから、1.5兆ドル以上に市場価値が上昇したと述べており、株主への総リターンは約1,581%です。 Spec9によるトップコメント 5人がいいね このマージャー全体は馬鹿げている。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-02",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-84968f464540-2026-12-04.html",
+        "sources": [
+          {
+            "label": "electrek.co",
+            "url": "https://electrek.co/2026/12/02/tesla-tsla-annual-meeting-denholm-iss-glass-lewis-spacex-merger/"
+          }
+        ],
+        "summary": "テスラ株主は2026年12月3日の年次総会で、ロビン・デンホルム氏の取締役会議長再選を投票する。 デンホルム氏はテスラとスペースXの合併交渉を担当する3人の取締役の1人である。 今回の総会は昨年より小さく、3つの項目のみが投票される。 テスラはデンホルム氏の任期を2029年まで延長する。 短い投票用紙として、テスラが10月に提出した代理権申請書を報じたときにカバーしたように、これは昨年の会議よりもはるかに小規模な会議です。 テスラは、デンホルムが会長に就任した2018年11月の約600億ドルから、1.5兆ドル以上に市場価値が上昇したと述べており、株主への総リターンは約1,581%です。 Spec9によるトップコメント 5人がいいね このマージャー全体は馬鹿げている。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "デンホルム氏はテスラとスペースXの合併交渉を担当する3人の取締役の1人である。",
+            "今回の総会は昨年より小さく、3つの項目のみが投票される。",
+            "テスラはデンホルム氏の任期を2029年まで延長する。",
+            "短い投票用紙として、テスラが10月に提出した代理権申請書を報じたときにカバーしたように、これは昨年の会議よりもはるかに小規模な会議です。",
+            "テスラは、デンホルムが会長に就任した2018年11月の約600億ドルから、1.5兆ドル以上に市場価値が上昇したと述べており、株主への総リターンは約1,581%です。",
+            "Spec9によるトップコメント 5人がいいね このマージャー全体は馬鹿げている。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "デンホルム氏はテスラとスペースXの合併交渉を担当する3人の取締役の1人である。",
+              "source_urls": [
+                "https://electrek.co/2026/12/02/tesla-tsla-annual-meeting-denholm-iss-glass-lewis-spacex-merger/"
+              ]
+            },
+            {
+              "fact": "今回の総会は昨年より小さく、3つの項目のみが投票される。",
+              "source_urls": [
+                "https://electrek.co/2026/12/02/tesla-tsla-annual-meeting-denholm-iss-glass-lewis-spacex-merger/"
+              ]
+            },
+            {
+              "fact": "テスラはデンホルム氏の任期を2029年まで延長する。",
+              "source_urls": [
+                "https://electrek.co/2026/12/02/tesla-tsla-annual-meeting-denholm-iss-glass-lewis-spacex-merger/"
+              ]
+            },
+            {
+              "fact": "短い投票用紙として、テスラが10月に提出した代理権申請書を報じたときにカバーしたように、これは昨年の会議よりもはるかに小規模な会議です。",
+              "source_urls": [
+                "https://electrek.co/2026/12/02/tesla-tsla-annual-meeting-denholm-iss-glass-lewis-spacex-merger/"
+              ]
+            },
+            {
+              "fact": "テスラは、デンホルムが会長に就任した2018年11月の約600億ドルから、1.5兆ドル以上に市場価値が上昇したと述べており、株主への総リターンは約1,581%です。",
+              "source_urls": [
+                "https://electrek.co/2026/12/02/tesla-tsla-annual-meeting-denholm-iss-glass-lewis-spacex-merger/"
+              ]
+            },
+            {
+              "fact": "Spec9によるトップコメント 5人がいいね このマージャー全体は馬鹿げている。",
+              "source_urls": [
+                "https://electrek.co/2026/12/02/tesla-tsla-annual-meeting-denholm-iss-glass-lewis-spacex-merger/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-02"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "business_contracts",
       "title": "KDDI、ドローン向け通信にStarlinkの衛星直接通信対応を来春提供開始",
       "summary": "KDDIは2027年春からパートナー企業や自治体向けにドローン向け通信の衛星直接通信対応を先行提供する 建設業界や自治体と山岳遭難者の捜索や被災状況の確認、山間部のインフラ巡視などの実証を進める KDDIは2027年内に大容量のデータを通信できる次世代衛星への対応を目指す",
@@ -5838,13 +5910,13 @@
       "category": "OpenAI",
       "request_id": "openai-01-0d149ef696271049",
       "event_id": "g001",
-      "reason": "segmented review: incomplete or ungrounded segmented summary"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-07-701dfe5120384810",
       "event_id": "g014",
-      "reason": "repair source IDs unavailable"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
@@ -5964,25 +6036,25 @@
       "category": "SoftBank",
       "request_id": "softbank-02-e554fed0ec544ab1",
       "event_id": "g009",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"ソフトバンク、秋広優人ら9選手が自由契約に\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 3, \"text\": \"【内野手】 中村 晃 秋広 優人\", \"reason\": \"no_material_fact_after_normalization\"}, {\"point\": 4, \"text\": \"【外野手】 緒方 理貢\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "SoftBank",
-      "request_id": "softbank-03-da1f80b5e3519522",
-      "event_id": "g015",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"ソフトバンク大津亮介、倍増の年俸1億3600万円で契約更改\", \"reasons\": [\"subject_collision_v3\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SoftBank",
       "request_id": "softbank-03-da1f80b5e3519522",
       "event_id": "g016",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"ソフトバンクホークス、マツモトハルが契約更改を保留、オツユウリョウスケが倍額の年俸で契約\", \"reasons\": [\"subject_collision_v3\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "SoftBank",
+      "request_id": "softbank-03-da1f80b5e3519522",
+      "event_id": "g015",
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SoftBank",
       "request_id": "softbank-04-afb2f4409865ad12",
       "event_id": "g019",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g019\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g019\", \"title\": \"ソフトバンク・今宮健太、年俸7000万円減の1億3000万円プラス出来高で契約更改\", \"reasons\": [\"subject_collision_v3\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f08\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "Honda",
@@ -6000,13 +6072,13 @@
       "category": "Honda",
       "request_id": "honda-03-90c8503734de1da9",
       "event_id": "g009",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"LGエナジーソリューション、ホンダ向けプリズマティック電池の量産設備調達を開始\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"昨年12月、同社は溶接機36億ウォンと電解液充填機17.8億ウォンの合計53.8億ウォンの契約を締結した。\"], \"unsupported_point_indexes\": [7], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f35\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
       "request_id": "f1-01-cd81eb539b195d3a",
       "event_id": "g001",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"ホンダ、アブダビGPで2027年向けソフトウェアアップデートを前倒しで投入へ\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
@@ -6018,25 +6090,19 @@
       "category": "F1",
       "request_id": "f1-02-40b3426e15e525d5",
       "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"フォーミュラ1、マイアミGPの運営主体に投資ファンド「Otro Capital」が参画\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"Ross Sports & Entertainment, Stephen Rossのグループでレースを主催し、12月2日に運営の終了を発表した。\", \"Alpineからグランプリへ：Otro Capitalはすでに2023年のF1世界選手権に投資しており、Renaultが発表した通り、Alpine Racing Ltdの24%を2億ユーロで買収するグループを率いた。\"], \"unsupported_point_indexes\": [0, 1], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-02-6ab9061e110d2156",
-      "event_id": "g002",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"テスラ株主総会でロビン・デンホルム氏の取締役会議長再選を決定\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\", \"e001:f02\", \"e001:f05\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-05-02c1c7f60dbee1ef",
       "event_id": "g007",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"テスラ、スペースXとの合併交渉を進めるが合意未達\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-06-a3dda199f5c8d83d",
       "event_id": "g011",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"テスラとスペースX、クリスマスまで合併交渉を進める\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
@@ -6048,13 +6114,13 @@
       "category": "SpaceX",
       "request_id": "spacex-07-a5d022aa02afe673",
       "event_id": "g012",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"テスラ株主は、合併により会社の半分近くを手放す可能性がある\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\"], \"unsupported_facts\": [\"テスラ株主の売り圧力は、Muskの合併に関するコメント以降、11年ぶりに最も低くなっている\"], \"unsupported_point_indexes\": [3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f16\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-09-513e5436da9c7733",
       "event_id": "g017",
-      "reason": "segmented review: output exceeded the completion limit"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
@@ -6084,7 +6150,7 @@
       "category": "アジア経済",
       "request_id": "asia-01-4d45510b91b436c2",
       "event_id": "g001",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"中国、エヌビディアのRTXプロ5500をAI学習に活用、1000万個超の注文\", \"reasons\": [\"macro_subject_relevance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
@@ -6102,31 +6168,31 @@
       "category": "アジア経済",
       "request_id": "asia-03-b4da40a9e5307cf7",
       "event_id": "g009",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"アンダマン・ニコバル諸島、ASEANとの海運・文化・観光拠点化へ\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-03-b4da40a9e5307cf7",
       "event_id": "g010",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"中国民間企業が商業宇宙ステーションを打ち上げ、軌道上製造を試みる\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-03-b4da40a9e5307cf7",
       "event_id": "g011",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"中国のウェアラブル機器市場規模が2021年から2025年にかけて拡大\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-04-6e0f60f128f0be85",
       "event_id": "g014",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"中国のAIモデル開発、NvidiaのBlackwellチップ使用の証拠とDeepSeekの事前購入\", \"reasons\": [\"macro_subject_relevance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f45\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-05-90f874711209633f",
       "event_id": "g016",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"米国のAIチップ輸出規制強化で中国のAI投資と生産が制約される\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f16\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "北米経済",
@@ -6144,14 +6210,14 @@
       "category": "北米経済",
       "request_id": "north_america-03-290cc8b83d571843",
       "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"三井住友信託銀行とナスダックが提携し、日本上場企業のグローバル投資家向けIR支援を強化\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f08\", \"e003:f09\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "北米経済",
       "request_id": "north_america-04-72481e982c088b55",
       "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"米連邦準備制度理事会（FRB）12月9日の会合で利上げが確実視される\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"残りの10%は、0.5%の利上げを予想している。\"], \"unsupported_point_indexes\": [2], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f05\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 21件、SoftBank 4件、Honda 3件、F1 3件、SpaceX 9件、日本経済 1件、アジア経済 8件、北米経済 4件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 21件、SoftBank 4件、Honda 3件、F1 3件、SpaceX 8件、日本経済 1件、アジア経済 8件、北米経済 4件。"
 }

@@ -4,8 +4,8 @@
   "evidence_sha256": "f1caeb242d3a3b802e918726ee9cb9c77b27faff73821dbb9e088f3e84158d6b",
   "requests": 48,
   "candidate_events": 142,
-  "published_cards": 83,
-  "pending_events": 53,
+  "published_cards": 84,
+  "pending_events": 52,
   "excluded_events": 6,
   "model_requests_from_repository": 0,
   "additional_paid_api_requests": 0,
@@ -456,10 +456,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 2,
       "decisions": {
-        "publish": 17,
-        "pending_validation": 9
+        "publish": 18,
+        "pending_validation": 8
       },
-      "final_cards": 17,
+      "final_cards": 18,
       "source_checks": 14,
       "unavailable_sources": 1,
       "resolved_searches": 37,
@@ -505,7 +505,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 9,
+      "pending_validation": 8,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
