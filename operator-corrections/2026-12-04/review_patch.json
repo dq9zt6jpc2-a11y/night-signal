@@ -1,0 +1,17 @@
+{
+  "contract": "night-signal-operator-correction-v1",
+  "issue_date": "2026-12-04",
+  "provenance": "interactive-editorial-audit",
+  "source_commit": "d531eeb8b17300da7ed3d74582dbd0c7b0920fef",
+  "base_review_blob": "198ec00f1776ccfd70220353eb698fa7c636dbfe",
+  "automated_pending_recovery": true,
+  "changes": [
+    {
+      "request_id": "honda-03-90c8503734de1da9",
+      "event_id": "g008",
+      "previous_decision": "pending_validation",
+      "decision": "wrong_entity_or_category",
+      "reason": "凍結された見出しと配信本文双方が、一日警察署長を務めた芸能人の本田紗来さんについて報じる記事と特定できる。本田技研工業の更新ではない。照合記事: https://news.mixi.jp/view_news.pl?id=9011030&media_id=54"
+    }
+  ]
+}
