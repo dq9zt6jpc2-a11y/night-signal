@@ -87,8 +87,19 @@ def preserve_same_day_corrections(repo, issue, staged, patch=None):
             if r.get("previous_decision") != "publish" or wanted.get(key,{}).get("decision") != "publish":
                 continue
             title = r.get("previous_title")
+            title_count = sum(c["title"] == title for c in previous["cards"])
+            pinned_static = r.get("prior_static_exclusion_commit")
+            # A prior static render correction can remove a known bad card
+            # without advancing its editorial ledger. Reconcile that already-
+            # absent card only against the pinned last accepted issue snapshot
+            # and the exact original review title already tested by preflight.
+            static_already_removed = (
+                pinned_static == commit and title_count == 0
+                and [item.get("title") for item in wanted[key].get("items", [])] == [title]
+            )
+            exact_current_removal = title_count == 1 and pinned_static is None
             if (r.get("decision") not in ("wrong_entity_or_category","background_or_navigation","duplicate_previous_event","duplicate_current_issue_event","no_material_update") or
-                sum(c["title"] == title for c in previous["cards"]) != 1 or
+                not (exact_current_removal or static_already_removed) or
                 any(c["title"] == title for c in incoming["cards"]) or
                 actual.get(key,{}).get("decision") != r["decision"]):
                 raise ValueError("archive manual correction does not bind the accepted published title and event")

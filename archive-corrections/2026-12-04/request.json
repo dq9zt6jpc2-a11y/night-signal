@@ -1,0 +1,124 @@
+{
+  "contract": "night-signal-archive-correction-v1",
+  "delivery": "next_archive_window",
+  "issue_date": "2026-12-04",
+  "source_commit": "d531eeb8b17300da7ed3d74582dbd0c7b0920fef",
+  "patch": {
+    "contract": "night-signal-operator-correction-v1",
+    "issue_date": "2026-12-04",
+    "provenance": "interactive-editorial-audit",
+    "base_review_blob": "198ec00f1776ccfd70220353eb698fa7c636dbfe",
+    "source_commit": "d531eeb8b17300da7ed3d74582dbd0c7b0920fef",
+    "manual_published_defect_replay": true,
+    "changes": [
+      {
+        "request_id": "softbank-01-8bec869122eb83a0",
+        "event_id": "g003",
+        "previous_decision": "publish",
+        "previous_title": "ソフトバンク、巨人FAのウィットリー獲得へ、スチュワートとの再契約も合意間近",
+        "decision": "wrong_entity_or_category",
+        "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+      },
+      {
+        "request_id": "softbank-02-e554fed0ec544ab1",
+        "event_id": "g008",
+        "previous_decision": "publish",
+        "previous_title": "ソフトバンク、メキシコのU15代表左腕・ホセ・パチェコ（15歳）と育成契約",
+        "decision": "wrong_entity_or_category",
+        "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+      },
+      {
+        "request_id": "softbank-02-e554fed0ec544ab1",
+        "event_id": "g006",
+        "previous_decision": "publish",
+        "previous_title": "ソフトバンク、巨人FAのフォレスト・ウィットリー獲得へ",
+        "decision": "wrong_entity_or_category",
+        "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+      },
+      {
+        "request_id": "softbank-02-e554fed0ec544ab1",
+        "event_id": "g009",
+        "previous_decision": "pending_validation",
+        "decision": "wrong_entity_or_category",
+        "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+      },
+      {
+        "request_id": "softbank-03-da1f80b5e3519522",
+        "event_id": "g013",
+        "previous_decision": "publish",
+        "previous_title": "ソフトバンク、森下暢仁獲得へ4年総額20億円超の大型契約を想定",
+        "decision": "wrong_entity_or_category",
+        "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+      },
+      {
+        "request_id": "softbank-03-da1f80b5e3519522",
+        "event_id": "g012",
+        "previous_decision": "publish",
+        "previous_title": "ソフトバンク、複数選手の自由契約公示へ",
+        "decision": "wrong_entity_or_category",
+        "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+      },
+      {
+        "request_id": "softbank-03-da1f80b5e3519522",
+        "event_id": "g016",
+        "previous_decision": "pending_validation",
+        "decision": "wrong_entity_or_category",
+        "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+      },
+      {
+        "request_id": "softbank-03-da1f80b5e3519522",
+        "event_id": "g015",
+        "previous_decision": "pending_validation",
+        "decision": "wrong_entity_or_category",
+        "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+      },
+      {
+        "request_id": "softbank-04-afb2f4409865ad12",
+        "event_id": "g017",
+        "previous_decision": "publish",
+        "previous_title": "ソフトバンク、田上奏大の現役引退を発表",
+        "decision": "wrong_entity_or_category",
+        "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+      },
+      {
+        "request_id": "softbank-04-afb2f4409865ad12",
+        "event_id": "g019",
+        "previous_decision": "pending_validation",
+        "decision": "wrong_entity_or_category",
+        "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+      },
+      {
+        "request_id": "softbank-01-8bec869122eb83a0",
+        "event_id": "g001",
+        "previous_decision": "publish",
+        "decision": "no_material_update",
+        "reason": "回顧記事に基づく既存の出資情報で、新しい追加出資を示す原典がない。現行公開版で実施済みの除外を維持する。",
+        "previous_title": "ソフトバンクG、OpenAIへの追加出資で累計646億ドルへ",
+        "prior_static_exclusion_commit": "7f1719704ae3c794484cd04d9a2a471f1b3e803f"
+      },
+      {
+        "request_id": "spacex-10-8ca7edb9d4ee9dc1",
+        "event_id": "g021",
+        "previous_decision": "publish",
+        "decision": "wrong_entity_or_category",
+        "reason": "原典の主体は大学のソフトボールで、SpaceXの事業・宇宙技術の変化ではない。",
+        "previous_title": "バディー大学ソフトボール、2027年シーズン開幕戦を2月12-14日にフリーマン・パープル＆ホワイト・クラシックで開催"
+      },
+      {
+        "request_id": "spacex-10-8ca7edb9d4ee9dc1",
+        "event_id": "g025",
+        "previous_decision": "publish",
+        "decision": "wrong_entity_or_category",
+        "reason": "原典のFalconは音楽会場であり、SpaceXのロケット等ではない。",
+        "previous_title": "マールボロ音楽会場「The Falcon」が無期限の休止を発表"
+      },
+      {
+        "request_id": "honda-03-90c8503734de1da9",
+        "event_id": "g008",
+        "previous_decision": "pending_validation",
+        "decision": "wrong_entity_or_category",
+        "reason": "原典の本田は芸能人の本田紗来であり、本田技研工業の更新ではない。"
+      }
+    ]
+  }
+}

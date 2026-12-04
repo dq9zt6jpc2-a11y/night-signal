@@ -98,6 +98,8 @@ jobs:
         run: |
           python3 scripts/night_signal_archive_preflight.py . 2545c6028154f0f9cf0147d42332a7f0113e40cf 2026-11-28 archive-recovery/fixtures/2026-11-28-cpi-baseline-patch.json "$RUNNER_TEMP/archive-cpi" --render --supplement tokyo-cpi
           PYTHONPATH=scripts python3 scripts/test_archive_supplement.py "$RUNNER_TEMP/archive-cpi"
+      - name: Reconcile an exact prior static exclusion without undoing accepted articles
+        run: PYTHONPATH=scripts python3 scripts/test_archive_static_exclusion.py
       - name: Validate exact archive correction request in this PR
         if: github.event_name == 'pull_request'
         timeout-minutes: 10
