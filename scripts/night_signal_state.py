@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+import night_signal_business_scope as business_scope
 import night_signal_evidence as evidence_store
 from render_detail import FORBIDDEN_TEXT as DETAIL_FORBIDDEN_TEXT
 from render_detail import render as render_detail_html
@@ -1038,6 +1039,13 @@ def validate_public_card_copy(raw: dict[str, Any], detail: dict[str, Any], *, is
     )
     basis = detail.get("summary_basis")
     facts = basis.get("confirmed_facts", []) if isinstance(basis, dict) else []
+    if raw.get("category") == "SoftBank" and issue_date >= business_scope.ACTIVATION_DATE:
+        if business_scope.source_reason(title, summary):
+            fail(f"cards[{card_index}] contains out-of-scope club news ({business_scope.SPORT})")
+        for point in [*facts, *re.split(r"(?<=[。！？])", summary),
+                      *re.split(r"(?<=[。！？])", detail_summary)]:
+            if business_scope.unrelated_point(title, point):
+                fail(f"cards[{card_index}] contains an out-of-scope club point ({business_scope.POINT})")
     if not summary_covers_material_facts(f"{title}。 {summary}", facts):
         fail(f"cards[{card_index}].summary dropped a distinct confirmed fact")
     if not summary_covers_material_facts(f"{title}。 {detail_summary}", facts):

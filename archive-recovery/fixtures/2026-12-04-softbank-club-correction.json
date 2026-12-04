@@ -1,0 +1,86 @@
+{
+  "contract": "night-signal-operator-correction-v1",
+  "issue_date": "2026-12-04",
+  "provenance": "interactive-editorial-audit",
+  "base_review_blob": "198ec00f1776ccfd70220353eb698fa7c636dbfe",
+  "source_commit": "7f1719704ae3c794484cd04d9a2a471f1b3e803f",
+  "manual_published_defect_replay": true,
+  "changes": [
+    {
+      "request_id": "softbank-01-8bec869122eb83a0",
+      "event_id": "g003",
+      "previous_decision": "publish",
+      "previous_title": "ソフトバンク、巨人FAのウィットリー獲得へ、スチュワートとの再契約も合意間近",
+      "decision": "wrong_entity_or_category",
+      "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+    },
+    {
+      "request_id": "softbank-02-e554fed0ec544ab1",
+      "event_id": "g008",
+      "previous_decision": "publish",
+      "previous_title": "ソフトバンク、メキシコのU15代表左腕・ホセ・パチェコ（15歳）と育成契約",
+      "decision": "wrong_entity_or_category",
+      "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+    },
+    {
+      "request_id": "softbank-02-e554fed0ec544ab1",
+      "event_id": "g006",
+      "previous_decision": "publish",
+      "previous_title": "ソフトバンク、巨人FAのフォレスト・ウィットリー獲得へ",
+      "decision": "wrong_entity_or_category",
+      "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+    },
+    {
+      "request_id": "softbank-02-e554fed0ec544ab1",
+      "event_id": "g009",
+      "previous_decision": "pending_validation",
+      "decision": "wrong_entity_or_category",
+      "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+    },
+    {
+      "request_id": "softbank-03-da1f80b5e3519522",
+      "event_id": "g013",
+      "previous_decision": "publish",
+      "previous_title": "ソフトバンク、森下暢仁獲得へ4年総額20億円超の大型契約を想定",
+      "decision": "wrong_entity_or_category",
+      "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+    },
+    {
+      "request_id": "softbank-03-da1f80b5e3519522",
+      "event_id": "g012",
+      "previous_decision": "publish",
+      "previous_title": "ソフトバンク、複数選手の自由契約公示へ",
+      "decision": "wrong_entity_or_category",
+      "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+    },
+    {
+      "request_id": "softbank-03-da1f80b5e3519522",
+      "event_id": "g016",
+      "previous_decision": "pending_validation",
+      "decision": "wrong_entity_or_category",
+      "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+    },
+    {
+      "request_id": "softbank-03-da1f80b5e3519522",
+      "event_id": "g015",
+      "previous_decision": "pending_validation",
+      "decision": "wrong_entity_or_category",
+      "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+    },
+    {
+      "request_id": "softbank-04-afb2f4409865ad12",
+      "event_id": "g017",
+      "previous_decision": "publish",
+      "previous_title": "ソフトバンク、田上奏大の現役引退を発表",
+      "decision": "wrong_entity_or_category",
+      "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+    },
+    {
+      "request_id": "softbank-04-afb2f4409865ad12",
+      "event_id": "g019",
+      "previous_decision": "pending_validation",
+      "decision": "wrong_entity_or_category",
+      "reason": "ソースの主体は福岡ソフトバンクホークスの選手・球団運営であり、ソフトバンクグループの資本政策・技術・事業に関する新しい事象を示さない。"
+    }
+  ]
+}
