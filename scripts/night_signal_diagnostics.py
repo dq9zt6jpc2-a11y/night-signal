@@ -91,7 +91,7 @@ def editor_failure(row):
 
 VALIDATION_CODES = frozenset({
     "invalid_summary_point", "subject_collision_v2", "subject_collision_v3",
-    "subject_collision_v4", "reader_fact_contamination_v3", "pmi_headline_mismatch_v3",
+    "subject_collision_v4", "softbank_hawks_sports", "softbank_hawks_unrelated_point", "softbank_parent_operator_mismatch", "reader_fact_contamination_v3", "pmi_headline_mismatch_v3",
     "historical_ipo_as_new", "macro_subject_relevance", "f1_subject_or_importance",
     "expired_plan_claim", "historical_announcement_as_new", "unsupported_summary_point",
     "invalid_source_fact_id", "missing_evidence_id", "unknown_evidence_id",
