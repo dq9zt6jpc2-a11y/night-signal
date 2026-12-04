@@ -1,9 +1,9 @@
 {
   "contract": "night-signal-cloud-feedback-v1",
   "issue_date": "2026-12-04",
-  "recorded_at": "2026-12-04T05:47:33.344848+00:00",
-  "workflow_run_id": "47276156782",
-  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/47276156782",
+  "recorded_at": "2026-12-04T11:35:28.706195+00:00",
+  "workflow_run_id": "47326047619",
+  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/47326047619",
   "recovery_attempt": 0,
   "status": "success",
   "release_verdict": "not_reader_verified",
@@ -115,9 +115,9 @@
   "summary_diagnostics": [],
   "recall_risk_categories": [],
   "recovery_contract": "reuse the same Evidence; change only named rejected request/event entries",
-  "independent_run_id": "47275400975",
+  "independent_run_id": "47325363371",
   "submitted_evidence_sha256": "f1caeb242d3a3b802e918726ee9cb9c77b27faff73821dbb9e088f3e84158d6b",
-  "submitted_review_sha256": "07884260ff6428f92cbb6d448f8ac8ab9461ad154c2282c27909af7d4f985cf3",
+  "submitted_review_sha256": "32596acc0368fc62fcfa54362f9ccb671493229fb637af356e1ddae3ea008412",
   "workflow_run_attempt": 1,
   "reader_verifications": [
     {
@@ -463,6 +463,17 @@
       "status": "success",
       "failed_stage": null,
       "recorded_at": "2026-12-04T05:47:33.344848+00:00"
+    },
+    {
+      "workflow_run_id": "47326047619",
+      "workflow_run_attempt": 1,
+      "independent_run_id": "47325363371",
+      "submitted_review_sha256": "32596acc0368fc62fcfa54362f9ccb671493229fb637af356e1ddae3ea008412",
+      "submitted_evidence_sha256": "f1caeb242d3a3b802e918726ee9cb9c77b27faff73821dbb9e088f3e84158d6b",
+      "release_verdict": "not_reader_verified",
+      "status": "success",
+      "failed_stage": null,
+      "recorded_at": "2026-12-04T11:35:28.706195+00:00"
     }
   ]
 }
