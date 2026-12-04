@@ -4442,6 +4442,19 @@ def dated_prior_action(fact: str, issue_date: str) -> bool:
     return True
 
 
+def retrospective_sources_only(records: list[dict]) -> bool:
+    """A new explainer's publication date does not date the events it cites."""
+    retrospective = re.compile(
+        r"の軌跡を整理|(?:投資|買収|資金調達)全史|"
+        r"構造を整理[。．]\s*.{0,180}を例に[、,]|"
+        r"\b(?:retrospective|a look back|a history of)\b", re.I
+    )
+    return bool(records) and all(
+        retrospective.search(record_public_title(record) + " " + str(record.get("excerpt", "")))
+        for record in records
+    )
+
+
 def historical_headline_with_mixed_updates(title: str, facts: list[str], issue_date: str, *, source_facts: list[str] | None = None) -> bool:
     """Do not let a different current announcement validate an old named release."""
     if explicitly_historical_announcement(title, "。".join(facts), issue_date):
@@ -6478,6 +6491,7 @@ def normalize_result(
                      fact for record in source_records
                      for fact in sentence_parts(article_source_window(record), limit=8000)
                  ])),
+            ("retrospective_without_current_evidence", retrospective_sources_only(source_records)),
             ("unsupported_summary_point", bool(unsupported_facts)),
             (
                 "invalid_source_fact_id",

@@ -1412,50 +1412,6 @@
     },
     {
       "watch_topic_id": "ai_infrastructure",
-      "title": "ソフトバンクG、OpenAIへの追加出資で累計646億ドルへ",
-      "summary": "ソフトバンクGがOpenAIに対し300億ドルの追加出資を行い、累計646億ドルの投資となり、持分は約13%見込みとなる グローバルなAIスタートアップへの巨額マイノリティ投資の構造を整理している",
-      "section_id": "softbank",
-      "category": "SoftBank",
-      "source_published_date": "2026-12-04",
-      "topic_value_class": "cultural_or_audience_signal",
-      "priority_class": "standard",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-ff01cb66b26e-2026-12-04.html",
-        "sources": [
-          {
-            "label": "ma.raxus.inc",
-            "url": "https://ma.raxus.inc/business-review/vc-global-ai-megafunds-softbank-openai-structure"
-          }
-        ],
-        "summary": "ソフトバンクGがOpenAIに対し300億ドルの追加出資を行い、累計646億ドルの投資となり、持分は約13%見込みとなる グローバルなAIスタートアップへの巨額マイノリティ投資の構造を整理している",
-        "summary_basis": {
-          "confirmed_facts": [
-            "ソフトバンクGがOpenAIに対し300億ドルの追加出資を行い、累計646億ドルの投資となり、持分は約13%見込みとなる",
-            "グローバルなAIスタートアップへの巨額マイノリティ投資の構造を整理している"
-          ],
-          "fact_sources": [
-            {
-              "fact": "ソフトバンクGがOpenAIに対し300億ドルの追加出資を行い、累計646億ドルの投資となり、持分は約13%見込みとなる",
-              "source_urls": [
-                "https://ma.raxus.inc/business-review/vc-global-ai-megafunds-softbank-openai-structure"
-              ]
-            },
-            {
-              "fact": "グローバルなAIスタートアップへの巨額マイノリティ投資の構造を整理している",
-              "source_urls": [
-                "https://ma.raxus.inc/business-review/vc-global-ai-megafunds-softbank-openai-structure"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-12-04"
-          ]
-        }
-      }
-    },
-    {
-      "watch_topic_id": "ai_infrastructure",
       "title": "ソフトバンクG株がAI関連株高の追い風で前日比13.72%高の3877円まで上昇",
       "summary": "ソフトバンクグループ株が前日比468円（13.72%）高の3877円まで買われる場面があった。 3日の米株式市場でAI開発のアンソロピック株が上場来高値を付けた。",
       "section_id": "softbank",
