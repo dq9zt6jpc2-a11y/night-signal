@@ -1296,27 +1296,72 @@
           },
           {
             "event_id": "g022",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、200億ドルの資金調達ラウンドで苦戦中",
+                "summary_points": [
+                  {
+                    "text": "OpenAIは200億ドルの資金調達ラウンドで苦戦中。",
+                    "source_fact_ids": [
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "目標額は当初の300億ドルから今年9月に下方修正されている。",
+                    "source_fact_ids": [
+                      "e002:f05"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Financial Timesの報道によれば、OpenAIは200億ドルの資金調達ラウンドで苦戦中。",
+                    "source_fact_ids": [
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "昨年3月には、プライベートテック企業では過去最高となる 400億ドルの資金調達に成功 しています。",
+                    "source_fact_ids": [
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g021",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g025",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g024",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -1326,40 +1371,40 @@
       "response": {
         "events": [
           {
+            "event_id": "g031",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
             "event_id": "g029",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g030",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g028",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g027",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g026",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g031",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -1372,13 +1417,13 @@
             "event_id": "g033",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g032",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -1388,34 +1433,34 @@
       "response": {
         "events": [
           {
+            "event_id": "g038",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
             "event_id": "g035",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g037",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g036",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g034",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g038",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -1428,19 +1473,19 @@
             "event_id": "g039",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g040",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g041",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -1826,6 +1871,11 @@
       "response": {
         "events": [
           {
+            "event_id": "g011",
+            "decision": "wrong_entity_or_category",
+            "items": []
+          },
+          {
             "event_id": "g013",
             "decision": "publish",
             "items": [
@@ -1906,22 +1956,16 @@
             ]
           },
           {
-            "event_id": "g016",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"ソフトバンクホークス、マツモトハルが契約更改を保留、オツユウリョウスケが倍額の年俸で契約\", \"reasons\": [\"subject_collision_v3\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-          },
-          {
-            "event_id": "g011",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"ソフトバンク・松本晴、契約保留のまま年俸大幅アップを希望\", \"reasons\": [\"subject_collision_v3\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g015",
             "decision": "pending_validation",
             "items": [],
             "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"ソフトバンク大津亮介、倍増の年俸1億3600万円で契約更改\", \"reasons\": [\"subject_collision_v3\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g016",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"ソフトバンクホークス、マツモトハルが契約更改を保留、オツユウリョウスケが倍額の年俸で契約\", \"reasons\": [\"subject_collision_v3\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -2012,7 +2056,7 @@
             "event_id": "g019",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g019\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g019\", \"title\": \"ソフトバンク・今宮健太、年俸7000万円減の1億3000万円プラス出来高で契約更改\", \"reasons\": [\"subject_collision_v3\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g019\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g019\", \"title\": \"ソフトバンク・今宮健太、年俸7000万円減の1億3000万円プラス出来高で契約更改\", \"reasons\": [\"subject_collision_v3\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f08\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -2021,6 +2065,113 @@
       "request_id": "honda-01-cb5d40282b60eed5",
       "response": {
         "events": [
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ホンダ、マレーシアで2027年型シビックを発売 S+シフト技術とBOSEサウンドシステムを搭載",
+                "summary_points": [
+                  {
+                    "text": "マレーシアで2027年型シビックが2026年12月3日に発売され、同国初の現地組立（CKD）モデルとなり、Prelude由来のS+シフト技術が搭載された。",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "1.5L RSは149,900マレーシア・リンギット、2.0L e:HEV RSは167,900マレーシア・リンギット（いずれも保険抜きのオンロード価格）で、価格は据え置かれた。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e002:f02",
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "1.5L RSはブラッジング・レッド・パールが新色で、2.0L e:HEV RSにはPrelude由来のS+シフト技術とBOSE12スピーカーサウンドシステムが追加された。",
+                    "source_fact_ids": [
+                      "e001:f14",
+                      "e002:f03",
+                      "e002:f08"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "シビックは8年無制限走行の車両保証を提供し、e:HEV RSにはさらに10年無制限走行のハイブリッドバッテリー保証が付与される。",
+                    "source_fact_ids": [
+                      "e001:f18",
+                      "e002:f10",
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "2026年式ホンダシビックは、2025年モデルのマイナーチェンジで導入されたスタイリングを踏襲している。",
+                    "source_fact_ids": [
+                      "e001:f12"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Honda Sensing ADASスイート（低速追従、先行車発進通知、アダプティブクルーズ、衝突予警、衝突軽減ブレーキ、車線維持、逸脱防止、逸脱警告、オートハイビーム、Honda Lane Watchカメラ）が搭載される。4色展開。",
+                    "source_fact_ids": [
+                      "e001:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "オンライン世界初披露から2週間以内に、新3列SUV「Honda Avancier」がタイで発売され、同モデルが世界で初めて導入された市場となった。",
+                    "source_fact_ids": [
+                      "e004:f01"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "世界初披露やAuto Guangzhou 2026で見られたように、AvancierはHondaの既存モデルよりクリーンでシンプルな外観。",
+                    "source_fact_ids": [
+                      "e004:f06"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "タイでの発売は、Hondaの新ハイブリッドシステムの詳細を初めて完全に明らかにしたものでもある。",
+                    "source_fact_ids": [
+                      "e004:f15"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
           {
             "event_id": "g001",
             "decision": "publish",
@@ -2102,12 +2253,6 @@
                 "change_class": "new_event"
               }
             ]
-          },
-          {
-            "event_id": "g002",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"ホンダ、マレーシアで2027年型シビックを発売 S+シフト技術とBOSEサウンドシステムを搭載\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"S+シフト、ブラインドスポットモニター、150,000RMから。\"], \"unsupported_point_indexes\": [4], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -2120,7 +2265,7 @@
             "event_id": "g003",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: output exceeded the completion limit"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -2248,6 +2393,48 @@
             ]
           },
           {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ホンダHRC、ステファン・ブラドルを2027年スポーティング・コーディネーターに就任",
+                "summary_points": [
+                  {
+                    "text": "ホンダHRCがステファン・ブラドルの2027年スポーティング・コーディネーター就任を発表",
+                    "source_fact_ids": [
+                      "e004:f01"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "【MotoGP】中須賀克行の2位表彰台も！",
+                    "source_fact_ids": [
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "最終戦バレンシアGP直前に過去6つの名勝負を振り返る。",
+                    "source_fact_ids": [
+                      "e004:f03"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g004",
             "decision": "publish",
             "items": [
@@ -2281,22 +2468,16 @@
             ]
           },
           {
-            "event_id": "g009",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"LGエナジーソリューション、ホンダ向けプリズマティック電池の量産設備調達を開始\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"設備調達は2026年12月2日付の業界筋の情報に基づく。\", \"ホンダは2025年3月に3つの電気自動車（BEV）モデルの開発を停止した。\", \"設備調達は2026年末まで継続する。\"], \"unsupported_point_indexes\": [3, 6, 8], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f23\"]}], \"unpublishable_items\": []}"
-          },
-          {
-            "event_id": "g005",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"ホンダHRC、ステファン・ブラドルを2027年スポーティング・コーディネーターに就任\", \"reasons\": [\"summary_repetition\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g008",
             "decision": "pending_validation",
             "items": [],
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g009",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"LGエナジーソリューション、ホンダ向けプリズマティック電池の量産設備調達を開始\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"昨年12月、同社は溶接機36億ウォンと電解液充填機17.8億ウォンの合計53.8億ウォンの契約を締結した。\"], \"unsupported_point_indexes\": [7], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f35\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -2733,16 +2914,16 @@
             ]
           },
           {
-            "event_id": "g008",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"フォーミュラ1、マイアミGPの運営主体に投資ファンド「Otro Capital」が参画\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"Ross Sports & Entertainment、Stephen Rossが主催するレースを組織するグループは、12月2日に運営の終了を発表した。\", \"Alpineからグランプリへ：Otro Capitalはすでに2023年のF1世界選手権に投資しており、Renaultが発表した通り、Alpine Racing Ltdの24%を2億ユーロで買収するグループを率いた。\"], \"unsupported_point_indexes\": [0, 1], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g009",
             "decision": "pending_validation",
             "items": [],
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g008",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"フォーミュラ1、マイアミGPの運営主体に投資ファンド「Otro Capital」が参画\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"Ross Sports & Entertainment, Stephen Rossのグループでレースを主催し、12月2日に運営の終了を発表した。\", \"Alpineからグランプリへ：Otro Capitalはすでに2023年のF1世界選手権に投資しており、Renaultが発表した通り、Alpine Racing Ltdの24%を2億ユーロで買収するグループを率いた。\"], \"unsupported_point_indexes\": [0, 1], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -2893,7 +3074,7 @@
             "event_id": "g002",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"テスラ株主総会でロビン・デンホルム氏の再選を投票\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"テスラ株主総会でロビン・デンホルム氏の取締役会議長再選を決定\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\", \"e001:f02\", \"e001:f05\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -3389,7 +3570,7 @@
             "event_id": "g007",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"テスラ、スペースXとの合併交渉を進めるが合意未達\", \"reasons\": [\"invalid_summary_point\", \"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 8, \"text\": \"テスラ株はマスク氏が交渉の可能性を確認して以来、ほぼ14%上昇した。\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e005:f13\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"テスラ、スペースXとの合併交渉を進めるが合意未達\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -3583,16 +3764,16 @@
             ]
           },
           {
-            "event_id": "g012",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"テスラ株主は、合併により会社の半分近くを手放す可能性がある\", \"reasons\": [\"unsupported_title\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g015",
             "decision": "pending_validation",
             "items": [],
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g012",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"テスラ株主は、合併により会社の半分近くを手放す可能性がある\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\"], \"unsupported_facts\": [\"テスラ株主の売り圧力は、Muskの合併に関するコメント以降、11年ぶりに最も低くなっている\"], \"unsupported_point_indexes\": [3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f16\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -3849,7 +4030,7 @@
             "event_id": "g017",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "segmented review: output exceeded the completion limit"
           }
         ]
       }
@@ -3859,28 +4040,268 @@
       "response": {
         "events": [
           {
+            "event_id": "g024",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "フロリダ州スペースコーストからのスペースX打ち上げがInstagramやTikTokで人気",
+                "summary_points": [
+                  {
+                    "text": "フロリダ州スペースコーストからのスペースXのファルコン9ロケット打ち上げは、天候や雲の状況に応じて、ジャクソンビルビーチから西パームビーチまで広範囲に見える可能性がある",
+                    "source_fact_ids": [
+                      "e001:f13"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "打ち上げを目撃する人々は、その瞬間を記録するためにスマートフォンやカメラを取り出すことがあり、その映像はInstagramやTikTokで人気を博している",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e001:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "2026年12月4日金曜日：スペースX MDA Space-MDA CHORUS。フロリダ州スペースコーストからのロケット打ち上げは、天候、雲量、軌道に応じて、ジャクソンビルビーチから北に、ウェストパームビーチから南に見えることがある。",
+                    "source_fact_ids": [
+                      "e001:f13"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g021",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "バディー大学ソフトボール、2027年シーズン開幕戦を2月12-14日にフリーマン・パープル＆ホワイト・クラシックで開催",
+                "summary_points": [
+                  {
+                    "text": "バディー大学ソフトボールは2027年シーズンを2月12-14日にサウスカロライナ州グリーンビルのフリーマン・パープル＆ホワイト・クラシックで開幕する",
+                    "source_fact_ids": [
+                      "e002:f06"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "バディー大学は2027年シーズンに14人のレギュラー選手と8人の新人選手を擁する",
+                    "source_fact_ids": [
+                      "e002:f03"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "バディー大学は2027年シーズンに56試合のレギュラーシーズンを予定しており、ホーム18試合、アウェイ23試合、中立地15試合を含む",
+                    "source_fact_ids": [
+                      "e002:f19"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "BGSUソフトボールは2027年のスケジュールを発表し、ヘッドコーチのMichelle Gardnerの3シーズン目に入り、2026年の20勝29敗という成績（2022年以来の最高勝利数）を基に成績を上げようとしている。",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Gardnerの最初の2シーズンでBGSUは毎シーズン成績を向上させ、彼女の到着前の6勝38敗のシーズンに続き、2025年は16勝36敗となった。",
+                    "source_fact_ids": [
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "最後のトーナメントは3月12日から13日までケンタッキー州Highland Heightsで開催されるNKU Invitationalで、BGSUはNorthern KentuckyとLoyola Chicagoの各チームと2試合ずつ対戦する。",
+                    "source_fact_ids": [
+                      "e002:f13"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g025",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "マールボロ音楽会場「The Falcon」が無期限の休止を発表",
+                "summary_points": [
+                  {
+                    "text": "マールボロ音楽会場「The Falcon」は、12月のスケジュールを終了した後、再開の具体的な予定はない無期限の休止に入る。",
+                    "source_fact_ids": [
+                      "e003:f01",
+                      "e003:f02",
+                      "e003:f03",
+                      "e003:f04",
+                      "e003:f05",
+                      "e003:f06",
+                      "e003:f07",
+                      "e003:f08",
+                      "e003:f09",
+                      "e003:f10",
+                      "e003:f11",
+                      "e003:f12",
+                      "e003:f13",
+                      "e003:f14",
+                      "e003:f15",
+                      "e003:f16",
+                      "e003:f17",
+                      "e003:f18",
+                      "e003:f19",
+                      "e003:f20"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g023",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g020",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ロシア、Starlink対抗ネットワーク「Rassvet」の衛星を追加打ち上げ",
+                "summary_points": [
+                  {
+                    "text": "ロシアは、Starlink対抗ネットワーク「Rassvet」の衛星を追加打ち上げた",
+                    "source_fact_ids": [
+                      "e004:f03",
+                      "e005:f03",
+                      "e006:f03"
+                    ],
+                    "evidence_ids": [
+                      "e004",
+                      "e005",
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "ロシアは、ソユーズ-2.1bロケットでPlesetsk宇宙基地から衛星を打ち上げた",
+                    "source_fact_ids": [
+                      "e004:f03",
+                      "e005:f03",
+                      "e006:f03"
+                    ],
+                    "evidence_ids": [
+                      "e004",
+                      "e005",
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "ロシアは、Rassvetネットワークのためにこれまでに少なくとも30基の衛星を軌道に投入した",
+                    "source_fact_ids": [
+                      "e004:f04",
+                      "e005:f07"
+                    ],
+                    "evidence_ids": [
+                      "e004",
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "ロシアは、2035年までに924基の衛星を軌道に投入する計画を示している",
+                    "source_fact_ids": [
+                      "e004:f08",
+                      "e005:f08"
+                    ],
+                    "evidence_ids": [
+                      "e004",
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "ロシアは、Rassvetシステムを軍事目的で使用している可能性がある",
+                    "source_fact_ids": [
+                      "e005:f09",
+                      "e005:f10"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "対照的に、ムスク氏のスターリンク・ネットワークの軍用バージョンは、戦争を通じてウクライナ軍によってドローン作戦や戦場通信に広く利用されており、1万個を超えるアクティブな衛星で構成される星座を誇っている。",
+                    "source_fact_ids": [
+                      "e004:f05"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "ロシアはエロン・ムスク氏のスターリンクと競合可能なブロードバンド・インターネット・ネットワークを構築するための試みとして、別の16個の衛星を打ち上げたと、ロシアのメディアが報じている。",
+                    "source_fact_ids": [
+                      "e005:f02"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "ミリタルニーが報じたところによると、ソユーズ2.1bプラットフォームを使用したこれまでの2回の打ち上げも、同じ宇宙基地から3月と7月に行われ、それぞれ16個のラスヴェト-3衛星を搭載していた。",
+                    "source_fact_ids": [
+                      "e005:f05"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "別途、ロシアの衛星会社Bureau 1440は、ラスヴェト・コングロマリットの第3バッチの打ち上げを確認し、すべての宇宙船が同社の管理下にあると述べた。",
+                    "source_fact_ids": [
+                      "e006:f04"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g022",
@@ -3889,10 +4310,10 @@
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
           },
           {
-            "event_id": "g024",
+            "event_id": "g020",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -3905,7 +4326,7 @@
             "event_id": "g026",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -4593,9 +5014,54 @@
           },
           {
             "event_id": "g002",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"香港、中国企業の海外投資先として世界第2位に\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "香港、中国企業の海外投資先として世界第2位に",
+                "summary_points": [
+                  {
+                    "text": "香港は中国企業の海外投資先として世界第2位に上昇し、シンガポールが1位を維持した。",
+                    "source_fact_ids": [
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "中国の対外直接投資は急拡大から選択的かつ戦略的に成長する段階に入り、2027年まで成長が続く見通し。",
+                    "source_fact_ids": [
+                      "e003:f05"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "中東（UAE、サウジアラビア）は中国投資の重要な目的地であり、スイスがアジア外のトップ。",
+                    "source_fact_ids": [
+                      "e003:f13"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "中国の対外直接投資純流出額は昨年2135億8000万ドルで前年比11.1％増。",
+                    "source_fact_ids": [
+                      "e003:f26"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g001",
@@ -4877,16 +5343,16 @@
             "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"アンダマン・ニコバル諸島、ASEANとの海運・文化・観光拠点化へ\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
-            "event_id": "g011",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"中国のウェアラブル機器市場規模が2021年から25年にかけて拡大\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g010",
             "decision": "pending_validation",
             "items": [],
             "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"中国民間企業が商業宇宙ステーションを打ち上げ、軌道上製造を試みる\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g011",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"中国のウェアラブル機器市場規模が2021年から2025年にかけて拡大\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -5019,7 +5485,7 @@
             "event_id": "g014",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"中国のAIモデル開発、NvidiaのBlackwellチップ使用の証拠とDeepSeekの事前購入\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"中国のAIモデル開発、NvidiaのBlackwellチップ使用の証拠とDeepSeekの事前購入\", \"reasons\": [\"macro_subject_relevance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f45\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -5074,7 +5540,7 @@
             "event_id": "g016",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"米国のAIチップ輸出規制強化で中国のAI投資と生産が制約される\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"米国のAIチップ輸出規制強化で中国のAI投資と生産が制約される\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f16\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -5465,12 +5931,6 @@
             ]
           },
           {
-            "event_id": "g006",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"三井住友信託銀行とナスダックが提携し、日本上場企業のグローバル投資家向けIR支援を強化\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f08\", \"e003:f09\"]}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g007",
             "decision": "pending_validation",
             "items": [],
@@ -5481,6 +5941,12 @@
             "decision": "pending_validation",
             "items": [],
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g006",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"三井住友信託銀行とナスダックが提携し、日本上場企業のグローバル投資家向けIR支援を強化\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f08\", \"e003:f09\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -5551,7 +6017,7 @@
             "event_id": "g008",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g008\": [\"e001:f12\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"米連邦準備制度理事会（FRB）12月9日の会合で利上げが確実視される\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"残りの10%は、0.5%の利上げを予想している。\"], \"unsupported_point_indexes\": [2], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f05\"]}], \"unpublishable_items\": []}"
           }
         ]
       }

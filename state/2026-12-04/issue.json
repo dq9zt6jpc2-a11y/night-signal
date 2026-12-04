@@ -1265,6 +1265,50 @@
       }
     },
     {
+      "watch_topic_id": "ipo_financing",
+      "title": "OpenAI、200億ドルの資金調達ラウンドで苦戦中",
+      "summary": "OpenAIは200億ドルの資金調達ラウンドで苦戦中。 目標額は当初の300億ドルから今年9月に下方修正されている。 昨年3月には、プライベートテック企業では過去最高となる 400億ドルの資金調達に成功 しています。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-03",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-968088ad4438-2026-12-04.html",
+        "sources": [
+          {
+            "label": "gizmodo.jp",
+            "url": "https://www.gizmodo.jp/article/2612-openai-funding-struggle-ai-investment/"
+          }
+        ],
+        "summary": "OpenAIは200億ドルの資金調達ラウンドで苦戦中。 目標額は当初の300億ドルから今年9月に下方修正されている。 昨年3月には、プライベートテック企業では過去最高となる 400億ドルの資金調達に成功 しています。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "目標額は当初の300億ドルから今年9月に下方修正されている。",
+            "昨年3月には、プライベートテック企業では過去最高となる 400億ドルの資金調達に成功 しています。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "目標額は当初の300億ドルから今年9月に下方修正されている。",
+              "source_urls": [
+                "https://www.gizmodo.jp/article/2612-openai-funding-struggle-ai-investment/"
+              ]
+            },
+            {
+              "fact": "昨年3月には、プライベートテック企業では過去最高となる 400億ドルの資金調達に成功 しています。",
+              "source_urls": [
+                "https://www.gizmodo.jp/article/2612-openai-funding-struggle-ai-investment/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-03"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "domestic_services",
       "title": "OpenAI、SBエナジーとハラペーニョASICのデータセンター設置で協議",
       "summary": "OpenAIは、SBエナジーと協議を進め、カスタム半導体（ASIC）「ハラペーニョ」のデータセンターへの設置を検討している。 SBエナジーは、テキサス州で電力容量1.2ギガワット規模のデータセンター開発を進めている。 SBエナジーは、開発資金の確保に向け、金融機関と数十億ドルの借り入れ交渉を行っている。",
@@ -1875,6 +1919,117 @@
       }
     },
     {
+      "watch_topic_id": "hybrid_ev_strategy",
+      "title": "ホンダ、マレーシアで2027年型シビックを発売 S+シフト技術とBOSEサウンドシステムを搭載",
+      "summary": "マレーシアで2027年型シビックが2026年12月3日に発売され、同国初の現地組立（CKD）モデルとなり、Prelude由来のS+シフト技術が搭載された。 1.5L RSは149,900マレーシア・リンギット、2.0L e:HEV RSは167,900マレーシア・リンギット（いずれも保険抜きのオンロード価格）で、価格は据え置かれた。 1.5L RSはブラッジング・レッド・パールが新色で、2.0L e:HEV RSにはPrelude由来のS+シフト技術とBOSE12スピーカーサウンドシステムが追加された。 シビックは8年無制限走行の車両保証を提供し、e:HEV RSにはさらに10年無制限走行のハイブリッドバッテリー保証が付与される。 2026年式ホンダシビックは、2025年モデルのマイナーチェンジで導入されたスタイリングを踏襲している。 Honda Sensing ADASスイート（低速追従、先行車発進通知、アダプティブクルーズ、衝突予警、衝突軽減ブレーキ、車線維持、逸脱防止、逸脱警告、オートハイビーム、Honda Lane Watchカメラ）が搭載される。 オンライン世界初披露から2週間以内に、新3列SUV「Honda Avancier」がタイで発売され、同モデルが世界で初めて導入された市場となった。 世界初披露やAuto Guangzhou 2026で見られたように、AvancierはHondaの既存モデルよりクリーンでシンプルな外観。 タイでの発売は、Hondaの新ハイブリッドシステムの詳細を初めて完全に明らかにしたものでもある。",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-12-03",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-12166c31e5c2-2026-12-04.html",
+        "sources": [
+          {
+            "label": "dsf.my",
+            "url": "https://www.dsf.my/2026/12/honda-civic-updated-in-malaysia-with-zero-price-increase/"
+          },
+          {
+            "label": "autobuzz.my",
+            "url": "https://autobuzz.my/2026/12/03/new-2026-honda-civic-launched-in-malaysia-s-shift-blind-spot-monitor-from-rm150k/"
+          },
+          {
+            "label": "pokde.net",
+            "url": "https://pokde.net/wheels/hybrid/honda-civic-facelift-s-plus-shift"
+          },
+          {
+            "label": "autobuzz.my",
+            "url": "https://autobuzz.my/2026/12/02/honda-avancier-launches-first-in-thailand-debuting-next-gen-honda-hybrid-system-globally/"
+          }
+        ],
+        "summary": "マレーシアで2027年型シビックが2026年12月3日に発売され、同国初の現地組立（CKD）モデルとなり、Prelude由来のS+シフト技術が搭載された。 1.5L RSは149,900マレーシア・リンギット、2.0L e:HEV RSは167,900マレーシア・リンギット（いずれも保険抜きのオンロード価格）で、価格は据え置かれた。 1.5L RSはブラッジング・レッド・パールが新色で、2.0L e:HEV RSにはPrelude由来のS+シフト技術とBOSE12スピーカーサウンドシステムが追加された。 シビックは8年無制限走行の車両保証を提供し、e:HEV RSにはさらに10年無制限走行のハイブリッドバッテリー保証が付与される。 2026年式ホンダシビックは、2025年モデルのマイナーチェンジで導入されたスタイリングを踏襲している。 Honda Sensing ADASスイート（低速追従、先行車発進通知、アダプティブクルーズ、衝突予警、衝突軽減ブレーキ、車線維持、逸脱防止、逸脱警告、オートハイビーム、Honda Lane Watchカメラ）が搭載される。 オンライン世界初披露から2週間以内に、新3列SUV「Honda Avancier」がタイで発売され、同モデルが世界で初めて導入された市場となった。 世界初披露やAuto Guangzhou 2026で見られたように、AvancierはHondaの既存モデルよりクリーンでシンプルな外観。 タイでの発売は、Hondaの新ハイブリッドシステムの詳細を初めて完全に明らかにしたものでもある。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "マレーシアで2027年型シビックが2026年12月3日に発売され、同国初の現地組立（CKD）モデルとなり、Prelude由来のS+シフト技術が搭載された。",
+            "1.5L RSは149,900マレーシア・リンギット、2.0L e:HEV RSは167,900マレーシア・リンギット（いずれも保険抜きのオンロード価格）で、価格は据え置かれた。",
+            "1.5L RSはブラッジング・レッド・パールが新色で、2.0L e:HEV RSにはPrelude由来のS+シフト技術とBOSE12スピーカーサウンドシステムが追加された。",
+            "シビックは8年無制限走行の車両保証を提供し、e:HEV RSにはさらに10年無制限走行のハイブリッドバッテリー保証が付与される。",
+            "2026年式ホンダシビックは、2025年モデルのマイナーチェンジで導入されたスタイリングを踏襲している。",
+            "Honda Sensing ADASスイート（低速追従、先行車発進通知、アダプティブクルーズ、衝突予警、衝突軽減ブレーキ、車線維持、逸脱防止、逸脱警告、オートハイビーム、Honda Lane Watchカメラ）が搭載される。",
+            "オンライン世界初披露から2週間以内に、新3列SUV「Honda Avancier」がタイで発売され、同モデルが世界で初めて導入された市場となった。",
+            "世界初披露やAuto Guangzhou 2026で見られたように、AvancierはHondaの既存モデルよりクリーンでシンプルな外観。",
+            "タイでの発売は、Hondaの新ハイブリッドシステムの詳細を初めて完全に明らかにしたものでもある。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "マレーシアで2027年型シビックが2026年12月3日に発売され、同国初の現地組立（CKD）モデルとなり、Prelude由来のS+シフト技術が搭載された。",
+              "source_urls": [
+                "https://www.dsf.my/2026/12/honda-civic-updated-in-malaysia-with-zero-price-increase/"
+              ]
+            },
+            {
+              "fact": "1.5L RSは149,900マレーシア・リンギット、2.0L e:HEV RSは167,900マレーシア・リンギット（いずれも保険抜きのオンロード価格）で、価格は据え置かれた。",
+              "source_urls": [
+                "https://autobuzz.my/2026/12/03/new-2026-honda-civic-launched-in-malaysia-s-shift-blind-spot-monitor-from-rm150k/",
+                "https://www.dsf.my/2026/12/honda-civic-updated-in-malaysia-with-zero-price-increase/",
+                "https://pokde.net/wheels/hybrid/honda-civic-facelift-s-plus-shift"
+              ]
+            },
+            {
+              "fact": "1.5L RSはブラッジング・レッド・パールが新色で、2.0L e:HEV RSにはPrelude由来のS+シフト技術とBOSE12スピーカーサウンドシステムが追加された。",
+              "source_urls": [
+                "https://autobuzz.my/2026/12/03/new-2026-honda-civic-launched-in-malaysia-s-shift-blind-spot-monitor-from-rm150k/",
+                "https://www.dsf.my/2026/12/honda-civic-updated-in-malaysia-with-zero-price-increase/"
+              ]
+            },
+            {
+              "fact": "シビックは8年無制限走行の車両保証を提供し、e:HEV RSにはさらに10年無制限走行のハイブリッドバッテリー保証が付与される。",
+              "source_urls": [
+                "https://autobuzz.my/2026/12/03/new-2026-honda-civic-launched-in-malaysia-s-shift-blind-spot-monitor-from-rm150k/",
+                "https://www.dsf.my/2026/12/honda-civic-updated-in-malaysia-with-zero-price-increase/",
+                "https://pokde.net/wheels/hybrid/honda-civic-facelift-s-plus-shift"
+              ]
+            },
+            {
+              "fact": "2026年式ホンダシビックは、2025年モデルのマイナーチェンジで導入されたスタイリングを踏襲している。",
+              "source_urls": [
+                "https://autobuzz.my/2026/12/03/new-2026-honda-civic-launched-in-malaysia-s-shift-blind-spot-monitor-from-rm150k/"
+              ]
+            },
+            {
+              "fact": "Honda Sensing ADASスイート（低速追従、先行車発進通知、アダプティブクルーズ、衝突予警、衝突軽減ブレーキ、車線維持、逸脱防止、逸脱警告、オートハイビーム、Honda Lane Watchカメラ）が搭載される。",
+              "source_urls": [
+                "https://autobuzz.my/2026/12/03/new-2026-honda-civic-launched-in-malaysia-s-shift-blind-spot-monitor-from-rm150k/"
+              ]
+            },
+            {
+              "fact": "オンライン世界初披露から2週間以内に、新3列SUV「Honda Avancier」がタイで発売され、同モデルが世界で初めて導入された市場となった。",
+              "source_urls": [
+                "https://autobuzz.my/2026/12/02/honda-avancier-launches-first-in-thailand-debuting-next-gen-honda-hybrid-system-globally/"
+              ]
+            },
+            {
+              "fact": "世界初披露やAuto Guangzhou 2026で見られたように、AvancierはHondaの既存モデルよりクリーンでシンプルな外観。",
+              "source_urls": [
+                "https://autobuzz.my/2026/12/02/honda-avancier-launches-first-in-thailand-debuting-next-gen-honda-hybrid-system-globally/"
+              ]
+            },
+            {
+              "fact": "タイでの発売は、Hondaの新ハイブリッドシステムの詳細を初めて完全に明らかにしたものでもある。",
+              "source_urls": [
+                "https://autobuzz.my/2026/12/02/honda-avancier-launches-first-in-thailand-debuting-next-gen-honda-hybrid-system-globally/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-02",
+            "2026-12-03"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "earnings_guidance",
       "title": "ホンダ、北米HV専用工場をオハイオ州に新設 24万台/年、29年稼働予定",
       "summary": "ホンダは米国・オハイオ州に四輪車の生産工場を新設し、年間24万台の生産能力を予定。 新工場ではハイブリッド車（HV）の大型SUVの生産を主眼に置く。 ホンダはEV販売目標を撤回し、カナダEV計画を無期限延期した上で、EV関連減損損失を計上したものの攻勢に出る。 北米市場ではHV需要が高まっており、HVを投じた企業が業績好調となっている。 EV生産を加味した設計に 自動車大手7社の2026年9月中間連結決算が出そろった。 トヨタの訪米販売台数も約154万台と前年同期比1・8％の増加で、値引きの原資となる「販売奨励金」を抑えて販売できている。 ホンダを主要納入先とする部品サプライヤーの2026年4～9月期の連結業績は、開示を延期したテイ・エス テックを除く7社すべてが増収増益となった。",
@@ -2083,6 +2238,57 @@
           ],
           "source_dates": [
             "2026-12-02"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "market_price_reaction",
+      "title": "ホンダHRC、ステファン・ブラドルを2027年スポーティング・コーディネーターに就任",
+      "summary": "ホンダHRCがステファン・ブラドルの2027年スポーティング・コーディネーター就任を発表 【MotoGP】中須賀克行の2位表彰台も！ 最終戦バレンシアGP直前に過去6つの名勝負を振り返る。",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-12-04",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-351759b25c31-2026-12-04.html",
+        "sources": [
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/e4eab39989a6551b38c7288288111c37565f3af2"
+          }
+        ],
+        "summary": "ホンダHRCがステファン・ブラドルの2027年スポーティング・コーディネーター就任を発表 【MotoGP】中須賀克行の2位表彰台も！ 最終戦バレンシアGP直前に過去6つの名勝負を振り返る。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ホンダHRCがステファン・ブラドルの2027年スポーティング・コーディネーター就任を発表",
+            "【MotoGP】中須賀克行の2位表彰台も！",
+            "最終戦バレンシアGP直前に過去6つの名勝負を振り返る。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ホンダHRCがステファン・ブラドルの2027年スポーティング・コーディネーター就任を発表",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/e4eab39989a6551b38c7288288111c37565f3af2"
+              ]
+            },
+            {
+              "fact": "【MotoGP】中須賀克行の2位表彰台も！",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/e4eab39989a6551b38c7288288111c37565f3af2"
+              ]
+            },
+            {
+              "fact": "最終戦バレンシアGP直前に過去6つの名勝負を振り返る。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/e4eab39989a6551b38c7288288111c37565f3af2"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-04"
           ]
         }
       }
@@ -3596,6 +3802,271 @@
       }
     },
     {
+      "watch_topic_id": "dragon_iss",
+      "title": "フロリダ州スペースコーストからのスペースX打ち上げがInstagramやTikTokで人気",
+      "summary": "フロリダ州スペースコーストからのスペースXのファルコン9ロケット打ち上げは、天候や雲の状況に応じて、ジャクソンビルビーチから西パームビーチまで広範囲に見える可能性がある 打ち上げを目撃する人々は、その瞬間を記録するためにスマートフォンやカメラを取り出すことがあり、その映像はInstagramやTikTokで人気を博している 2026年12月4日金曜日：スペースX MDA Space-MDA CHORUS。 フロリダ州スペースコーストからのロケット打ち上げは、天候、雲量、軌道に応じて、ジャクソンビルビーチから北に、ウェストパームビーチから南に見えることがある。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-03",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-36bc0c480b23-2026-12-04.html",
+        "sources": [
+          {
+            "label": "floridatoday.com",
+            "url": "https://www.floridatoday.com/story/tech/science/space/2026/12/03/spacex-rocket-launch-nasa-kennedy-florida-canaveral-what-time-photos/93055128007/"
+          }
+        ],
+        "summary": "フロリダ州スペースコーストからのスペースXのファルコン9ロケット打ち上げは、天候や雲の状況に応じて、ジャクソンビルビーチから西パームビーチまで広範囲に見える可能性がある 打ち上げを目撃する人々は、その瞬間を記録するためにスマートフォンやカメラを取り出すことがあり、その映像はInstagramやTikTokで人気を博している 2026年12月4日金曜日：スペースX MDA Space-MDA CHORUS。 フロリダ州スペースコーストからのロケット打ち上げは、天候、雲量、軌道に応じて、ジャクソンビルビーチから北に、ウェストパームビーチから南に見えることがある。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "フロリダ州スペースコーストからのスペースXのファルコン9ロケット打ち上げは、天候や雲の状況に応じて、ジャクソンビルビーチから西パームビーチまで広範囲に見える可能性がある",
+            "打ち上げを目撃する人々は、その瞬間を記録するためにスマートフォンやカメラを取り出すことがあり、その映像はInstagramやTikTokで人気を博している",
+            "2026年12月4日金曜日：スペースX MDA Space-MDA CHORUS。",
+            "フロリダ州スペースコーストからのロケット打ち上げは、天候、雲量、軌道に応じて、ジャクソンビルビーチから北に、ウェストパームビーチから南に見えることがある。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "フロリダ州スペースコーストからのスペースXのファルコン9ロケット打ち上げは、天候や雲の状況に応じて、ジャクソンビルビーチから西パームビーチまで広範囲に見える可能性がある",
+              "source_urls": [
+                "https://www.floridatoday.com/story/tech/science/space/2026/12/03/spacex-rocket-launch-nasa-kennedy-florida-canaveral-what-time-photos/93055128007/"
+              ]
+            },
+            {
+              "fact": "打ち上げを目撃する人々は、その瞬間を記録するためにスマートフォンやカメラを取り出すことがあり、その映像はInstagramやTikTokで人気を博している",
+              "source_urls": [
+                "https://www.floridatoday.com/story/tech/science/space/2026/12/03/spacex-rocket-launch-nasa-kennedy-florida-canaveral-what-time-photos/93055128007/"
+              ]
+            },
+            {
+              "fact": "2026年12月4日金曜日：スペースX MDA Space-MDA CHORUS。",
+              "source_urls": [
+                "https://www.floridatoday.com/story/tech/science/space/2026/12/03/spacex-rocket-launch-nasa-kennedy-florida-canaveral-what-time-photos/93055128007/"
+              ]
+            },
+            {
+              "fact": "フロリダ州スペースコーストからのロケット打ち上げは、天候、雲量、軌道に応じて、ジャクソンビルビーチから北に、ウェストパームビーチから南に見えることがある。",
+              "source_urls": [
+                "https://www.floridatoday.com/story/tech/science/space/2026/12/03/spacex-rocket-launch-nasa-kennedy-florida-canaveral-what-time-photos/93055128007/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-03"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "starship_status",
+      "title": "バディー大学ソフトボール、2027年シーズン開幕戦を2月12-14日にフリーマン・パープル＆ホワイト・クラシックで開催",
+      "summary": "バディー大学ソフトボールは2027年シーズンを2月12-14日にサウスカロライナ州グリーンビルのフリーマン・パープル＆ホワイト・クラシックで開幕する バディー大学は2027年シーズンに14人のレギュラー選手と8人の新人選手を擁する バディー大学は2027年シーズンに56試合のレギュラーシーズンを予定しており、ホーム18試合、アウェイ23試合、中立地15試合を含む BGSUソフトボールは2027年のスケジュールを発表し、ヘッドコーチのMichelle Gardnerの3シーズン目に入り、2026年の20勝29敗という成績（2022年以来の最高勝利数）を基に成績を上げようとしている。 Gardnerの最初の2シーズンでBGSUは毎シーズン成績を向上させ、彼女の到着前の6勝38敗のシーズンに続き、2025年は16勝36敗となった。 最後のトーナメントは3月12日から13日までケンタッキー州Highland Heightsで開催されるNKU Invitationalで、BGSUはNorthern KentuckyとLoyola Chicagoの各チームと2試合ずつ対戦する。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-03",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-e6b7063923bf-2026-12-04.html",
+        "sources": [
+          {
+            "label": "bgfalconmedia.com",
+            "url": "https://bgfalconmedia.com/184819/sports/bgsu-softball-announces-2027-schedule/"
+          }
+        ],
+        "summary": "バディー大学ソフトボールは2027年シーズンを2月12-14日にサウスカロライナ州グリーンビルのフリーマン・パープル＆ホワイト・クラシックで開幕する バディー大学は2027年シーズンに14人のレギュラー選手と8人の新人選手を擁する バディー大学は2027年シーズンに56試合のレギュラーシーズンを予定しており、ホーム18試合、アウェイ23試合、中立地15試合を含む BGSUソフトボールは2027年のスケジュールを発表し、ヘッドコーチのMichelle Gardnerの3シーズン目に入り、2026年の20勝29敗という成績（2022年以来の最高勝利数）を基に成績を上げようとしている。 Gardnerの最初の2シーズンでBGSUは毎シーズン成績を向上させ、彼女の到着前の6勝38敗のシーズンに続き、2025年は16勝36敗となった。 最後のトーナメントは3月12日から13日までケンタッキー州Highland Heightsで開催されるNKU Invitationalで、BGSUはNorthern KentuckyとLoyola Chicagoの各チームと2試合ずつ対戦する。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "バディー大学ソフトボールは2027年シーズンを2月12-14日にサウスカロライナ州グリーンビルのフリーマン・パープル＆ホワイト・クラシックで開幕する",
+            "バディー大学は2027年シーズンに14人のレギュラー選手と8人の新人選手を擁する",
+            "バディー大学は2027年シーズンに56試合のレギュラーシーズンを予定しており、ホーム18試合、アウェイ23試合、中立地15試合を含む",
+            "BGSUソフトボールは2027年のスケジュールを発表し、ヘッドコーチのMichelle Gardnerの3シーズン目に入り、2026年の20勝29敗という成績（2022年以来の最高勝利数）を基に成績を上げようとしている。",
+            "Gardnerの最初の2シーズンでBGSUは毎シーズン成績を向上させ、彼女の到着前の6勝38敗のシーズンに続き、2025年は16勝36敗となった。",
+            "最後のトーナメントは3月12日から13日までケンタッキー州Highland Heightsで開催されるNKU Invitationalで、BGSUはNorthern KentuckyとLoyola Chicagoの各チームと2試合ずつ対戦する。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "バディー大学ソフトボールは2027年シーズンを2月12-14日にサウスカロライナ州グリーンビルのフリーマン・パープル＆ホワイト・クラシックで開幕する",
+              "source_urls": [
+                "https://bgfalconmedia.com/184819/sports/bgsu-softball-announces-2027-schedule/"
+              ]
+            },
+            {
+              "fact": "バディー大学は2027年シーズンに14人のレギュラー選手と8人の新人選手を擁する",
+              "source_urls": [
+                "https://bgfalconmedia.com/184819/sports/bgsu-softball-announces-2027-schedule/"
+              ]
+            },
+            {
+              "fact": "バディー大学は2027年シーズンに56試合のレギュラーシーズンを予定しており、ホーム18試合、アウェイ23試合、中立地15試合を含む",
+              "source_urls": [
+                "https://bgfalconmedia.com/184819/sports/bgsu-softball-announces-2027-schedule/"
+              ]
+            },
+            {
+              "fact": "BGSUソフトボールは2027年のスケジュールを発表し、ヘッドコーチのMichelle Gardnerの3シーズン目に入り、2026年の20勝29敗という成績（2022年以来の最高勝利数）を基に成績を上げようとしている。",
+              "source_urls": [
+                "https://bgfalconmedia.com/184819/sports/bgsu-softball-announces-2027-schedule/"
+              ]
+            },
+            {
+              "fact": "Gardnerの最初の2シーズンでBGSUは毎シーズン成績を向上させ、彼女の到着前の6勝38敗のシーズンに続き、2025年は16勝36敗となった。",
+              "source_urls": [
+                "https://bgfalconmedia.com/184819/sports/bgsu-softball-announces-2027-schedule/"
+              ]
+            },
+            {
+              "fact": "最後のトーナメントは3月12日から13日までケンタッキー州Highland Heightsで開催されるNKU Invitationalで、BGSUはNorthern KentuckyとLoyola Chicagoの各チームと2試合ずつ対戦する。",
+              "source_urls": [
+                "https://bgfalconmedia.com/184819/sports/bgsu-softball-announces-2027-schedule/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-03"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "starship_status",
+      "title": "マールボロ音楽会場「The Falcon」が無期限の休止を発表",
+      "summary": "マールボロ音楽会場「The Falcon」は、12月のスケジュールを終了した後、再開の具体的な予定はない無期限の休止に入る。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-03",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-c46fcb05e2bd-2026-12-04.html",
+        "sources": [
+          {
+            "label": "nysmusic.com",
+            "url": "https://nysmusic.com/2026/12/02/marlboro-music-venue-the-falcon-announces-indefinite-hiatus/"
+          }
+        ],
+        "summary": "マールボロ音楽会場「The Falcon」は、12月のスケジュールを終了した後、再開の具体的な予定はない無期限の休止に入る。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "マールボロ音楽会場「The Falcon」は、12月のスケジュールを終了した後、再開の具体的な予定はない無期限の休止に入る。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "マールボロ音楽会場「The Falcon」は、12月のスケジュールを終了した後、再開の具体的な予定はない無期限の休止に入る。",
+              "source_urls": [
+                "https://nysmusic.com/2026/12/02/marlboro-music-venue-the-falcon-announces-indefinite-hiatus/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-03"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "business_contracts",
+      "title": "ロシア、Starlink対抗ネットワーク「Rassvet」の衛星を追加打ち上げ",
+      "summary": "ロシアは、Starlink対抗ネットワーク「Rassvet」の衛星を追加打ち上げた ロシアは、ソユーズ-2.1bロケットでPlesetsk宇宙基地から衛星を打ち上げた ロシアは、Rassvetネットワークのためにこれまでに少なくとも30基の衛星を軌道に投入した ロシアは、2035年までに924基の衛星を軌道に投入する計画を示している ロシアは、Rassvetシステムを軍事目的で使用している可能性がある 対照的に、ムスク氏のスターリンク・ネットワークの軍用バージョンは、戦争を通じてウクライナ軍によってドローン作戦や戦場通信に広く利用されており、1万個を超えるアクティブな衛星で構成される星座を誇っている。 ロシアはエロン・ムスク氏のスターリンクと競合可能なブロードバンド・インターネット・ネットワークを構築するための試みとして、別の16個の衛星を打ち上げたと、ロシアのメディアが報じている。 ミリタルニーが報じたところによると、ソユーズ2.1bプラットフォームを使用したこれまでの2回の打ち上げも、同じ宇宙基地から3月と7月に行われ、それぞれ16個のラスヴェト-3衛星を搭載していた。 別途、ロシアの衛星会社Bureau 1440は、ラスヴェト・コングロマリットの第3バッチの打ち上げを確認し、すべての宇宙船が同社の管理下にあると述べた。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-03",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-079ba21faa21-2026-12-04.html",
+        "sources": [
+          {
+            "label": "independent.co.uk",
+            "url": "https://www.independent.co.uk/space/russia-rassvet-satellite-launch-starlink-b3096052.html"
+          },
+          {
+            "label": "tvpworld.com",
+            "url": "https://tvpworld.com/96847219/russia-16-more-rassvet-satellites-launched-to-rival-starlink"
+          },
+          {
+            "label": "anews.com.tr",
+            "url": "https://www.anews.com.tr/world/2026/12/03/russia-launches-new-satellites-for-starlink-alternative"
+          }
+        ],
+        "summary": "ロシアは、Starlink対抗ネットワーク「Rassvet」の衛星を追加打ち上げた ロシアは、ソユーズ-2.1bロケットでPlesetsk宇宙基地から衛星を打ち上げた ロシアは、Rassvetネットワークのためにこれまでに少なくとも30基の衛星を軌道に投入した ロシアは、2035年までに924基の衛星を軌道に投入する計画を示している ロシアは、Rassvetシステムを軍事目的で使用している可能性がある 対照的に、ムスク氏のスターリンク・ネットワークの軍用バージョンは、戦争を通じてウクライナ軍によってドローン作戦や戦場通信に広く利用されており、1万個を超えるアクティブな衛星で構成される星座を誇っている。 ロシアはエロン・ムスク氏のスターリンクと競合可能なブロードバンド・インターネット・ネットワークを構築するための試みとして、別の16個の衛星を打ち上げたと、ロシアのメディアが報じている。 ミリタルニーが報じたところによると、ソユーズ2.1bプラットフォームを使用したこれまでの2回の打ち上げも、同じ宇宙基地から3月と7月に行われ、それぞれ16個のラスヴェト-3衛星を搭載していた。 別途、ロシアの衛星会社Bureau 1440は、ラスヴェト・コングロマリットの第3バッチの打ち上げを確認し、すべての宇宙船が同社の管理下にあると述べた。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ロシアは、ソユーズ-2.1bロケットでPlesetsk宇宙基地から衛星を打ち上げた",
+            "ロシアは、Rassvetネットワークのためにこれまでに少なくとも30基の衛星を軌道に投入した",
+            "ロシアは、2035年までに924基の衛星を軌道に投入する計画を示している",
+            "ロシアは、Rassvetシステムを軍事目的で使用している可能性がある",
+            "対照的に、ムスク氏のスターリンク・ネットワークの軍用バージョンは、戦争を通じてウクライナ軍によってドローン作戦や戦場通信に広く利用されており、1万個を超えるアクティブな衛星で構成される星座を誇っている。",
+            "ロシアはエロン・ムスク氏のスターリンクと競合可能なブロードバンド・インターネット・ネットワークを構築するための試みとして、別の16個の衛星を打ち上げたと、ロシアのメディアが報じている。",
+            "ミリタルニーが報じたところによると、ソユーズ2.1bプラットフォームを使用したこれまでの2回の打ち上げも、同じ宇宙基地から3月と7月に行われ、それぞれ16個のラスヴェト-3衛星を搭載していた。",
+            "別途、ロシアの衛星会社Bureau 1440は、ラスヴェト・コングロマリットの第3バッチの打ち上げを確認し、すべての宇宙船が同社の管理下にあると述べた。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ロシアは、ソユーズ-2.1bロケットでPlesetsk宇宙基地から衛星を打ち上げた",
+              "source_urls": [
+                "https://www.independent.co.uk/space/russia-rassvet-satellite-launch-starlink-b3096052.html",
+                "https://tvpworld.com/96847219/russia-16-more-rassvet-satellites-launched-to-rival-starlink",
+                "https://www.anews.com.tr/world/2026/12/03/russia-launches-new-satellites-for-starlink-alternative"
+              ]
+            },
+            {
+              "fact": "ロシアは、Rassvetネットワークのためにこれまでに少なくとも30基の衛星を軌道に投入した",
+              "source_urls": [
+                "https://www.independent.co.uk/space/russia-rassvet-satellite-launch-starlink-b3096052.html",
+                "https://tvpworld.com/96847219/russia-16-more-rassvet-satellites-launched-to-rival-starlink"
+              ]
+            },
+            {
+              "fact": "ロシアは、2035年までに924基の衛星を軌道に投入する計画を示している",
+              "source_urls": [
+                "https://www.independent.co.uk/space/russia-rassvet-satellite-launch-starlink-b3096052.html",
+                "https://tvpworld.com/96847219/russia-16-more-rassvet-satellites-launched-to-rival-starlink"
+              ]
+            },
+            {
+              "fact": "ロシアは、Rassvetシステムを軍事目的で使用している可能性がある",
+              "source_urls": [
+                "https://tvpworld.com/96847219/russia-16-more-rassvet-satellites-launched-to-rival-starlink"
+              ]
+            },
+            {
+              "fact": "対照的に、ムスク氏のスターリンク・ネットワークの軍用バージョンは、戦争を通じてウクライナ軍によってドローン作戦や戦場通信に広く利用されており、1万個を超えるアクティブな衛星で構成される星座を誇っている。",
+              "source_urls": [
+                "https://www.independent.co.uk/space/russia-rassvet-satellite-launch-starlink-b3096052.html"
+              ]
+            },
+            {
+              "fact": "ロシアはエロン・ムスク氏のスターリンクと競合可能なブロードバンド・インターネット・ネットワークを構築するための試みとして、別の16個の衛星を打ち上げたと、ロシアのメディアが報じている。",
+              "source_urls": [
+                "https://tvpworld.com/96847219/russia-16-more-rassvet-satellites-launched-to-rival-starlink"
+              ]
+            },
+            {
+              "fact": "ミリタルニーが報じたところによると、ソユーズ2.1bプラットフォームを使用したこれまでの2回の打ち上げも、同じ宇宙基地から3月と7月に行われ、それぞれ16個のラスヴェト-3衛星を搭載していた。",
+              "source_urls": [
+                "https://tvpworld.com/96847219/russia-16-more-rassvet-satellites-launched-to-rival-starlink"
+              ]
+            },
+            {
+              "fact": "別途、ロシアの衛星会社Bureau 1440は、ラスヴェト・コングロマリットの第3バッチの打ち上げを確認し、すべての宇宙船が同社の管理下にあると述べた。",
+              "source_urls": [
+                "https://www.anews.com.tr/world/2026/12/03/russia-launches-new-satellites-for-starlink-alternative"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-03"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "investment_policy_markets",
       "title": "日経平均、2週間ぶり6万1000円台回復、前場1.66%高",
       "summary": "日経平均は前営業日比1.66%（1001円67銭）高の6万1357円52銭となり、6万1000円台を回復して約2週間ぶりの高値圏で推移した。 前日の米国株式市場でハイテク株が買われた流れを引き継ぎ、東京市場でもAI・半導体関連株が相場を押し上げた。 前日の米市場ではフィラデルフィア半導体株指数（SOX指数）が4%超高となり、AI・半導体株の支援材料となった。 個別では、アドバンテスト、東京エレクトロンが5%超高、キオクシアホールディングスが7%超高。 TOPIXは0.81%高の3936.70ポイントで午前の取引を終了。 東証プライム市場の売買代金は3兆9715億3000万円。",
@@ -4268,6 +4739,64 @@
               "fact": "一方で雇用は4月以来初めて減少し、競争やマクロ経済への懸念を背景に景況感は4カ月ぶりの低水準に低下しました。",
               "source_urls": [
                 "https://www.indexbox.io/ja/blog/china-services-growth-accelerates-in-november-employment-slips/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-03"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "vietnam_macro_investment",
+      "title": "香港、中国企業の海外投資先として世界第2位に",
+      "summary": "香港は中国企業の海外投資先として世界第2位に上昇し、シンガポールが1位を維持した。 中国の対外直接投資は急拡大から選択的かつ戦略的に成長する段階に入り、2027年まで成長が続く見通し。 中東（UAE、サウジアラビア）は中国投資の重要な目的地であり、スイスがアジア外のトップ。 中国の対外直接投資純流出額は昨年2135億8000万ドルで前年比11.1％増。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-03",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-7746de2e6436-2026-12-04.html",
+        "sources": [
+          {
+            "label": "scmp.com",
+            "url": "https://www.scmp.com/business/china-business/article/3376686/hong-kong-rises-no-2-destination-globally-mainland-chinese-investment-report"
+          }
+        ],
+        "summary": "香港は中国企業の海外投資先として世界第2位に上昇し、シンガポールが1位を維持した。 中国の対外直接投資は急拡大から選択的かつ戦略的に成長する段階に入り、2027年まで成長が続く見通し。 中東（UAE、サウジアラビア）は中国投資の重要な目的地であり、スイスがアジア外のトップ。 中国の対外直接投資純流出額は昨年2135億8000万ドルで前年比11.1％増。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "香港は中国企業の海外投資先として世界第2位に上昇し、シンガポールが1位を維持した。",
+            "中国の対外直接投資は急拡大から選択的かつ戦略的に成長する段階に入り、2027年まで成長が続く見通し。",
+            "中東（UAE、サウジアラビア）は中国投資の重要な目的地であり、スイスがアジア外のトップ。",
+            "中国の対外直接投資純流出額は昨年2135億8000万ドルで前年比11.1％増。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "香港は中国企業の海外投資先として世界第2位に上昇し、シンガポールが1位を維持した。",
+              "source_urls": [
+                "https://www.scmp.com/business/china-business/article/3376686/hong-kong-rises-no-2-destination-globally-mainland-chinese-investment-report"
+              ]
+            },
+            {
+              "fact": "中国の対外直接投資は急拡大から選択的かつ戦略的に成長する段階に入り、2027年まで成長が続く見通し。",
+              "source_urls": [
+                "https://www.scmp.com/business/china-business/article/3376686/hong-kong-rises-no-2-destination-globally-mainland-chinese-investment-report"
+              ]
+            },
+            {
+              "fact": "中東（UAE、サウジアラビア）は中国投資の重要な目的地であり、スイスがアジア外のトップ。",
+              "source_urls": [
+                "https://www.scmp.com/business/china-business/article/3376686/hong-kong-rises-no-2-destination-globally-mainland-chinese-investment-report"
+              ]
+            },
+            {
+              "fact": "中国の対外直接投資純流出額は昨年2135億8000万ドルで前年比11.1％増。",
+              "source_urls": [
+                "https://www.scmp.com/business/china-business/article/3376686/hong-kong-rises-no-2-destination-globally-mainland-chinese-investment-report"
               ]
             }
           ],
@@ -5320,56 +5849,20 @@
     {
       "category": "OpenAI",
       "request_id": "openai-10-1c298ab08617d212",
-      "event_id": "g022",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-10-1c298ab08617d212",
       "event_id": "g021",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-10-1c298ab08617d212",
       "event_id": "g025",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-10-1c298ab08617d212",
       "event_id": "g024",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-11-c88cffb8fa81d0c6",
-      "event_id": "g029",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-11-c88cffb8fa81d0c6",
-      "event_id": "g030",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-11-c88cffb8fa81d0c6",
-      "event_id": "g028",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-11-c88cffb8fa81d0c6",
-      "event_id": "g027",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-11-c88cffb8fa81d0c6",
-      "event_id": "g026",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
@@ -5379,39 +5872,45 @@
     },
     {
       "category": "OpenAI",
+      "request_id": "openai-11-c88cffb8fa81d0c6",
+      "event_id": "g029",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-11-c88cffb8fa81d0c6",
+      "event_id": "g030",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-11-c88cffb8fa81d0c6",
+      "event_id": "g028",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-11-c88cffb8fa81d0c6",
+      "event_id": "g027",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-11-c88cffb8fa81d0c6",
+      "event_id": "g026",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
       "request_id": "openai-12-ab112862ba350ef2",
       "event_id": "g033",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-12-ab112862ba350ef2",
       "event_id": "g032",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-13-414850c0239da2b0",
-      "event_id": "g035",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-13-414850c0239da2b0",
-      "event_id": "g037",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-13-414850c0239da2b0",
-      "event_id": "g036",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-13-414850c0239da2b0",
-      "event_id": "g034",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
@@ -5421,21 +5920,45 @@
     },
     {
       "category": "OpenAI",
+      "request_id": "openai-13-414850c0239da2b0",
+      "event_id": "g035",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-13-414850c0239da2b0",
+      "event_id": "g037",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-13-414850c0239da2b0",
+      "event_id": "g036",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-13-414850c0239da2b0",
+      "event_id": "g034",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
       "request_id": "openai-14-027b0eb2adab1a2b",
       "event_id": "g039",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-14-027b0eb2adab1a2b",
       "event_id": "g040",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-14-027b0eb2adab1a2b",
       "event_id": "g041",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SoftBank",
@@ -5446,56 +5969,38 @@
     {
       "category": "SoftBank",
       "request_id": "softbank-03-da1f80b5e3519522",
-      "event_id": "g016",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"ソフトバンクホークス、マツモトハルが契約更改を保留、オツユウリョウスケが倍額の年俸で契約\", \"reasons\": [\"subject_collision_v3\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "SoftBank",
-      "request_id": "softbank-03-da1f80b5e3519522",
-      "event_id": "g011",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"ソフトバンク・松本晴、契約保留のまま年俸大幅アップを希望\", \"reasons\": [\"subject_collision_v3\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "SoftBank",
-      "request_id": "softbank-03-da1f80b5e3519522",
       "event_id": "g015",
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"ソフトバンク大津亮介、倍増の年俸1億3600万円で契約更改\", \"reasons\": [\"subject_collision_v3\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "SoftBank",
-      "request_id": "softbank-04-afb2f4409865ad12",
-      "event_id": "g019",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g019\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g019\", \"title\": \"ソフトバンク・今宮健太、年俸7000万円減の1億3000万円プラス出来高で契約更改\", \"reasons\": [\"subject_collision_v3\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "request_id": "softbank-03-da1f80b5e3519522",
+      "event_id": "g016",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"ソフトバンクホークス、マツモトハルが契約更改を保留、オツユウリョウスケが倍額の年俸で契約\", \"reasons\": [\"subject_collision_v3\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
-      "category": "Honda",
-      "request_id": "honda-01-cb5d40282b60eed5",
-      "event_id": "g002",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"ホンダ、マレーシアで2027年型シビックを発売 S+シフト技術とBOSEサウンドシステムを搭載\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"S+シフト、ブラインドスポットモニター、150,000RMから。\"], \"unsupported_point_indexes\": [4], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "category": "SoftBank",
+      "request_id": "softbank-04-afb2f4409865ad12",
+      "event_id": "g019",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g019\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g019\", \"title\": \"ソフトバンク・今宮健太、年俸7000万円減の1億3000万円プラス出来高で契約更改\", \"reasons\": [\"subject_collision_v3\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f08\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "Honda",
       "request_id": "honda-02-03cf6f4dbee8caa1",
       "event_id": "g003",
-      "reason": "segmented review: output exceeded the completion limit"
-    },
-    {
-      "category": "Honda",
-      "request_id": "honda-03-90c8503734de1da9",
-      "event_id": "g009",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"LGエナジーソリューション、ホンダ向けプリズマティック電池の量産設備調達を開始\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"設備調達は2026年12月2日付の業界筋の情報に基づく。\", \"ホンダは2025年3月に3つの電気自動車（BEV）モデルの開発を停止した。\", \"設備調達は2026年末まで継続する。\"], \"unsupported_point_indexes\": [3, 6, 8], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f23\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "Honda",
-      "request_id": "honda-03-90c8503734de1da9",
-      "event_id": "g005",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"ホンダHRC、ステファン・ブラドルを2027年スポーティング・コーディネーターに就任\", \"reasons\": [\"summary_repetition\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "Honda",
       "request_id": "honda-03-90c8503734de1da9",
       "event_id": "g008",
       "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "Honda",
+      "request_id": "honda-03-90c8503734de1da9",
+      "event_id": "g009",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"LGエナジーソリューション、ホンダ向けプリズマティック電池の量産設備調達を開始\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"昨年12月、同社は溶接機36億ウォンと電解液充填機17.8億ウォンの合計53.8億ウォンの契約を締結した。\"], \"unsupported_point_indexes\": [7], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f35\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "F1",
@@ -5506,26 +6011,26 @@
     {
       "category": "F1",
       "request_id": "f1-02-40b3426e15e525d5",
-      "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"フォーミュラ1、マイアミGPの運営主体に投資ファンド「Otro Capital」が参画\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"Ross Sports & Entertainment、Stephen Rossが主催するレースを組織するグループは、12月2日に運営の終了を発表した。\", \"Alpineからグランプリへ：Otro Capitalはすでに2023年のF1世界選手権に投資しており、Renaultが発表した通り、Alpine Racing Ltdの24%を2億ユーロで買収するグループを率いた。\"], \"unsupported_point_indexes\": [0, 1], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "event_id": "g009",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
     },
     {
       "category": "F1",
       "request_id": "f1-02-40b3426e15e525d5",
-      "event_id": "g009",
-      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+      "event_id": "g008",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"フォーミュラ1、マイアミGPの運営主体に投資ファンド「Otro Capital」が参画\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"Ross Sports & Entertainment, Stephen Rossのグループでレースを主催し、12月2日に運営の終了を発表した。\", \"Alpineからグランプリへ：Otro Capitalはすでに2023年のF1世界選手権に投資しており、Renaultが発表した通り、Alpine Racing Ltdの24%を2億ユーロで買収するグループを率いた。\"], \"unsupported_point_indexes\": [0, 1], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-02-6ab9061e110d2156",
       "event_id": "g002",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"テスラ株主総会でロビン・デンホルム氏の再選を投票\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"テスラ株主総会でロビン・デンホルム氏の取締役会議長再選を決定\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\", \"e001:f02\", \"e001:f05\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-05-02c1c7f60dbee1ef",
       "event_id": "g007",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"テスラ、スペースXとの合併交渉を進めるが合意未達\", \"reasons\": [\"invalid_summary_point\", \"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 8, \"text\": \"テスラ株はマスク氏が交渉の可能性を確認して以来、ほぼ14%上昇した。\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e005:f13\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"テスラ、スペースXとの合併交渉を進めるが合意未達\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
@@ -5536,44 +6041,20 @@
     {
       "category": "SpaceX",
       "request_id": "spacex-07-a5d022aa02afe673",
-      "event_id": "g012",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"テスラ株主は、合併により会社の半分近くを手放す可能性がある\", \"reasons\": [\"unsupported_title\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-07-a5d022aa02afe673",
       "event_id": "g015",
       "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
     },
     {
       "category": "SpaceX",
+      "request_id": "spacex-07-a5d022aa02afe673",
+      "event_id": "g012",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"テスラ株主は、合併により会社の半分近くを手放す可能性がある\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\"], \"unsupported_facts\": [\"テスラ株主の売り圧力は、Muskの合併に関するコメント以降、11年ぶりに最も低くなっている\"], \"unsupported_point_indexes\": [3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f16\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "SpaceX",
       "request_id": "spacex-09-513e5436da9c7733",
       "event_id": "g017",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-10-8ca7edb9d4ee9dc1",
-      "event_id": "g021",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-10-8ca7edb9d4ee9dc1",
-      "event_id": "g025",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-10-8ca7edb9d4ee9dc1",
-      "event_id": "g023",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-10-8ca7edb9d4ee9dc1",
-      "event_id": "g020",
-      "reason": "inference time reserve exhausted"
+      "reason": "segmented review: output exceeded the completion limit"
     },
     {
       "category": "SpaceX",
@@ -5584,26 +6065,20 @@
     {
       "category": "SpaceX",
       "request_id": "spacex-10-8ca7edb9d4ee9dc1",
-      "event_id": "g024",
-      "reason": "inference time reserve exhausted"
+      "event_id": "g020",
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-11-42f13e0f518a17a6",
       "event_id": "g026",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "日本経済",
       "request_id": "japan_economy-01-badd3fa8e7481f44",
       "event_id": "g006",
       "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-    },
-    {
-      "category": "アジア経済",
-      "request_id": "asia-01-4d45510b91b436c2",
-      "event_id": "g002",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"香港、中国企業の海外投資先として世界第2位に\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
@@ -5632,32 +6107,26 @@
     {
       "category": "アジア経済",
       "request_id": "asia-03-b4da40a9e5307cf7",
-      "event_id": "g011",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"中国のウェアラブル機器市場規模が2021年から25年にかけて拡大\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "アジア経済",
-      "request_id": "asia-03-b4da40a9e5307cf7",
       "event_id": "g010",
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"中国民間企業が商業宇宙ステーションを打ち上げ、軌道上製造を試みる\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
+      "request_id": "asia-03-b4da40a9e5307cf7",
+      "event_id": "g011",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"中国のウェアラブル機器市場規模が2021年から2025年にかけて拡大\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "アジア経済",
       "request_id": "asia-04-6e0f60f128f0be85",
       "event_id": "g014",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"中国のAIモデル開発、NvidiaのBlackwellチップ使用の証拠とDeepSeekの事前購入\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"中国のAIモデル開発、NvidiaのBlackwellチップ使用の証拠とDeepSeekの事前購入\", \"reasons\": [\"macro_subject_relevance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f45\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-05-90f874711209633f",
       "event_id": "g016",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"米国のAIチップ輸出規制強化で中国のAI投資と生産が制約される\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "北米経済",
-      "request_id": "north_america-03-290cc8b83d571843",
-      "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"三井住友信託銀行とナスダックが提携し、日本上場企業のグローバル投資家向けIR支援を強化\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f08\", \"e003:f09\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"米国のAIチップ輸出規制強化で中国のAI投資と生産が制約される\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f16\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "北米経済",
@@ -5673,10 +6142,16 @@
     },
     {
       "category": "北米経済",
+      "request_id": "north_america-03-290cc8b83d571843",
+      "event_id": "g006",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"三井住友信託銀行とナスダックが提携し、日本上場企業のグローバル投資家向けIR支援を強化\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f08\", \"e003:f09\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "北米経済",
       "request_id": "north_america-04-72481e982c088b55",
       "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g008\": [\"e001:f12\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"米連邦準備制度理事会（FRB）12月9日の会合で利上げが確実視される\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"残りの10%は、0.5%の利上げを予想している。\"], \"unsupported_point_indexes\": [2], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f05\"]}], \"unpublishable_items\": []}"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 22件、SoftBank 5件、Honda 5件、F1 3件、SpaceX 13件、日本経済 1件、アジア経済 9件、北米経済 4件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 21件、SoftBank 4件、Honda 3件、F1 3件、SpaceX 9件、日本経済 1件、アジア経済 8件、北米経済 4件。"
 }
