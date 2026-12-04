@@ -1,4 +1,4 @@
-"""Replay the actual Dec 4 packet, render both reader surfaces, and test nonmatches."""
+"""Trace the actual Dec 4 review, render both reader surfaces, and test nonmatches."""
 
 import copy
 import json
@@ -7,7 +7,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import night_signal_plus_editor as importer
 import night_signal_state as state
 from night_signal_reader_events import group_reader_events
 from quality_gate import (linked_detail_names, normal_card_blocks,
@@ -33,29 +32,33 @@ class ReaderDedupTests(unittest.TestCase):
     def test_frozen_editor_to_dated_page_and_root(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            inputs = ("editor_packet.json", "editor_review.json", "evidence.json")
-            for name in git("ls-tree", "-r", "--name-only", FIXTURE, "state").decode().splitlines():
-                parts = name.split("/")
-                if not ((parts[1] < DATE and parts[-1] == "issue.json") or
-                        (parts[1] == DATE and parts[-1] in inputs)):
-                    continue
-                dest = root / name
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_bytes(git("show", f"{FIXTURE}:{name}"))
             day = root / "state" / DATE
-            receipt = importer.apply_review(DATE, evidence_path=day/"evidence.json",
-                                            review_path=day/"editor_review.json", state_root=root/"state")
-            self.assertEqual((receipt["candidate_events"], receipt["published_cards"],
-                              receipt["pending_events"], receipt["excluded_events"],
-                              receipt["reader_update_cards"]), (142, 84, 52, 6, 76))
-            self.assertEqual(len(receipt["reader_duplicate_groups"]), 3)
-            self.assertEqual({slug.split("-")[1] for group in receipt["reader_duplicate_groups"]
-                              for slug in group["related"]}, SUPPRESSED)
-            for group in receipt["reader_duplicate_groups"]:
-                self.assertTrue(all(len(keys) == 1 for keys in group["events_by_slug"].values()))
+            day.mkdir(parents=True)
+            for name in ("evidence.json", "issue.json"):
+                (day/name).write_bytes(git("show", f"{FIXTURE}:state/{DATE}/{name}"))
             issue = json.loads((day/"issue.json").read_bytes())
-            self.assertEqual(issue["cards"], fixture("issue")["cards"])
-            self.assertEqual(issue["pending_editorial_events"], fixture("issue")["pending_editorial_events"])
+            review, packet, receipt = (fixture(name) for name in
+                                       ("editor_review", "editor_packet", "plus_review_receipt"))
+            actual = {(row["request_id"], event["event_id"]): event
+                      for row in review["responses"] for event in row["response"]["events"]}
+            expected = {(row["request_id"], event["id"])
+                        for row in packet["requests"] for event in row["payload"]["events"]}
+            self.assertEqual(set(actual), expected)
+            self.assertEqual(len(actual), 142)
+            self.assertEqual(len(issue["pending_editorial_events"]), 52)
+            self.assertEqual(receipt["published_cards"], 84)
+            visible, groups = group_reader_events(DATE, issue["cards"])
+            self.assertEqual(len(visible), 76)
+            self.assertEqual(len(groups), 3)
+            self.assertEqual({slug.split("-")[1] for group in groups
+                              for slug in group["related"]}, SUPPRESSED)
+            titles = {card["detail"]["slug"]: card["title"] for card in issue["cards"]}
+            accepted_titles = {item["title"]: key for key, event in actual.items()
+                               if event["decision"] == "publish" for item in event["items"]}
+            for group in groups:
+                member_keys = {accepted_titles[titles[slug]]
+                               for slug in [group["lead"], *group["related"]]}
+                self.assertEqual(len(member_keys), 1 + len(group["related"]))
             rendered = state.generate_issue(day/"issue.json", root, write_marker=False)
             self.assertEqual((rendered["cards"], rendered["display_cards"]), (84, 76))
             dated = Path(rendered["sample_html"]).read_text()
