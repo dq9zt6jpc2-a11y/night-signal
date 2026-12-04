@@ -10,6 +10,8 @@ on:
       - 'scripts/night_signal_model_budget.py'
       - 'scripts/test_model_budget.py'
       - 'scripts/test_root_cause_contracts.py'
+      - 'scripts/night_signal_claim_boundaries.py'
+      - 'scripts/test_reader_claim_boundaries.py'
       - 'scripts/publication_audit.py'
       - 'scripts/test_dec03_release_defects.py'
       - 'scripts/night_signal_evidence.py'
@@ -38,6 +40,8 @@ jobs:
         run: PYTHONPATH=scripts python3 scripts/test_dec03_release_defects.py
       - name: Verify source, editor, and reader boundary contracts
         run: PYTHONPATH=scripts python3 scripts/test_root_cause_contracts.py
+      - name: Replay the December 4 issue scope, attribution and entity regressions
+        run: PYTHONPATH=scripts python3 scripts/test_reader_claim_boundaries.py
       - name: Verify independent editor analysis transport and event isolation
         run: |
           PYTHONPATH=scripts python3 - <<'PY'

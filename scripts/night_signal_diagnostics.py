@@ -76,6 +76,8 @@ def editor_failure(row):
             details = json.loads(text)
         except ValueError:
             details = None
+        if isinstance(details, dict):
+            details = details.get("rejected_items")
         if isinstance(details, list):
             codes = {code for item in details if isinstance(item, dict)
                      for code in (item.get("reasons") or []) if isinstance(code, str)
@@ -85,8 +87,24 @@ def editor_failure(row):
         elif text in {"Workers AI did not finish the response ('length')",
                        "output exceeded the completion limit"}:
             group = "output_limit"
-    return {"request_id": row["request_id"], "event_id": row["event_id"],
-            "class": group, "validation_codes": sorted(codes)}
+    result = {"request_id": row["request_id"], "event_id": row["event_id"],
+              "class": group, "validation_codes": sorted(codes)}
+    if group == "review_validation":
+        safe_codes = {"reported_directive_roles", "reported_directive_scope",
+                      "reported_directive_attribution"}
+        points = []
+        for item in details:
+            if not isinstance(item, dict):
+                continue
+            for point in item.get("directive_point_diagnostics", []):
+                if isinstance(point, dict) and type(point.get("point_index")) is int:
+                    observed = sorted({code for code in point.get("codes", [])
+                                       if isinstance(code, str) and code in safe_codes})
+                    if observed:
+                        points.append({"point_index": point["point_index"], "codes": observed})
+        if points:
+            result["directive_points"] = points
+    return result
 
 
 VALIDATION_CODES = frozenset({
@@ -97,6 +115,7 @@ VALIDATION_CODES = frozenset({
     "invalid_source_fact_id", "missing_evidence_id", "unknown_evidence_id",
     "insufficient_body_evidence", "unknown_topic", "unknown_topic_value",
     "missing_event_id", "unknown_event_id", "missing_required_facts",
+    "cited_subject_out_of_scope", "reported_directive_claim_mismatch",
 })
 
 

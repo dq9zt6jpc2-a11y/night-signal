@@ -27,6 +27,7 @@ from time import monotonic
 from typing import Any
 from zoneinfo import ZoneInfo
 
+import night_signal_claim_boundaries as claim_boundaries
 import night_signal_diagnostics as diagnostics
 import night_signal_evidence as evidence_contract
 import night_signal_state as state_contract
@@ -6244,6 +6245,8 @@ def normalize_result(
                 )
         unsupported_facts: list[str] = []
         unsupported_point_indexes: set[int] = set()
+        directive_point_diagnostics: list[dict] = []
+        exact_cited_source_facts: list[str] = []
         supported_point_values: list[
             tuple[str, list[str], list[str], list[dict[str, str]]]
         ] = []
@@ -6274,6 +6277,15 @@ def normalize_result(
                 if source_fact_id in source_facts_by_id
                 and source_facts_by_id[source_fact_id]["evidence_id"] in point_ids
             ]
+            if issue_date >= claim_boundaries.ACTIVATION_DATE:
+                cited_texts = [entry["text"] for entry in cited_source_facts]
+                exact_cited_source_facts.extend(cited_texts)
+                issues = claim_boundaries.directive_defects(text, cited_texts)
+                if issues:
+                    directive_point_diagnostics.append({"point_index": source_index - 1, "codes": issues})
+                    unsupported_facts.append(text)
+                    unsupported_point_indexes.add(source_index - 1)
+                    continue
             claims_supported = summary_claims_supported_by_source_facts(
                 text, cited_source_facts
             )
@@ -6447,6 +6459,13 @@ def normalize_result(
             for fact, (_, point_ids, _, _) in zip(facts, point_values)
         ]
         rejection_checks = [
+            ("cited_subject_out_of_scope", issue_date >= claim_boundaries.ACTIVATION_DATE
+             and claim_boundaries.scoped_entity_collision(
+                 str(category.get("label", "")), title, point_texts,
+                 [*(record_public_title(record) for record in source_records), *exact_cited_source_facts],
+             )),
+            ("reported_directive_claim_mismatch",
+             bool(directive_point_diagnostics)),
             ("invalid_summary_point", invalid_point_shape),
             ("subject_collision_v2", issue_date >= EDITOR_SCOPE_POLICY_V2_FROM and known_subject_mismatch_v2(str(category.get("label", "")), title)),
             ("subject_collision_v3", issue_date >= EDITOR_SCOPE_POLICY_V3_FROM and known_subject_mismatch_v3(
@@ -6517,8 +6536,9 @@ def normalize_result(
             ("summary_copy", not reader_public_copy_ok(summary, kind="summary")),
             (
                 "unsupported_title",
-                bool(source_records)
-                and not fact_supported_by_records(title, source_records),
+                (bool(source_records) and not fact_supported_by_records(title, source_records))
+                or (issue_date >= claim_boundaries.ACTIVATION_DATE
+                    and claim_boundaries.directive_title_overbroad(title, exact_cited_source_facts)),
             ),
             (
                 "summary_repetition",
@@ -6574,6 +6594,7 @@ def normalize_result(
                     "reasons": rejection_reasons,
                     "unsupported_facts": unsupported_facts,
                     "unsupported_point_indexes": sorted(unsupported_point_indexes),
+                    **({"directive_point_diagnostics": directive_point_diagnostics} if directive_point_diagnostics else {}),
                     "invalid_summary_points": invalid_summary_points,
                     "invalid_source_fact_ids": sorted(invalid_source_fact_ids),
                     "uncovered_source_fact_ids": sorted(uncovered_source_fact_ids),

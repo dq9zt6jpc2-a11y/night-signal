@@ -169,7 +169,8 @@ def repair_rejected_points(event, response, rejected, infer, reserve):
         'Return {"repairs":[{"index":0,"text":"..."}]} for every supplied index, exactly once. '
         'Translate only the cited facts into concise Japanese; do not infer, add context or change figures. '
         'Keep exact English proper names, dates, times and numeric units if translation is ambiguous. '
-        'Do not add dates or counts from the headline. Do not combine unrelated claims.',
+        'Do not add dates or counts from the headline. Do not combine unrelated claims. '
+        'Keep the named actor, instruction recipient, limited scope and original reporting attribution.',
         json.dumps(payload, ensure_ascii=False),
     )
     repairs = result.get("repairs") if isinstance(result, dict) else None
@@ -887,7 +888,17 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
             try:
                 editor.cards_from_response(response, request, issue_date, evidence_entries=entries)
             except editor.ReviewResponseValidationError as exc:
-                raise RecoverableReviewError(json.dumps(exc.details, ensure_ascii=False)[:2400]) from exc
+                # Preserve structured failure codes across checkpointing even if
+                # explanatory prose would exceed the saved error budget.
+                rows = exc.details.get("rejected_items", [])
+                compact = [{"event_id": row.get("event_id"), "reasons": row.get("reasons", []),
+                            **({"directive_point_diagnostics": row["directive_point_diagnostics"]}
+                               if row.get("directive_point_diagnostics") else {})}
+                           for row in rows]
+                new_codes = {"cited_subject_out_of_scope", "reported_directive_claim_mismatch"}
+                save_trimmed = any(new_codes.intersection(row["reasons"]) for row in compact)
+                saved = json.dumps(compact if save_trimmed else exc.details, ensure_ascii=False)
+                raise RecoverableReviewError(saved[:2400]) from exc
 
         key = (request_id, event_id)
         if repair is not None and key not in repair_targets:
