@@ -59,6 +59,23 @@ def collection_report(issue_date, checked_at, evidence_sha, categories):
     }
 
 
+DEFERRAL_REASONS = {
+    "source_recovery_required: no usable body in sealed Evidence; do not repeat inference": "source_body_missing",
+    "UTC quota reset during run": "quota_day_changed",
+    "inference time reserve exhausted": "inference_time_reserve",
+    "local free-resource reserve exhausted": "local_free_resource_reserve",
+    "Provider rate-limited this run; saved checkpoints retained": "provider_rate_limited",
+    "The read operation timed out": "timeout",
+}
+
+
+def editor_failure_row(task, exc):
+    return {
+        "request_id": task[0], "event_id": task[1]["id"], "reason": str(exc),
+        "error_class": type(exc).__name__, "reason_code": getattr(exc, "reason_code", ""),
+    }
+
+
 def editor_failure(row):
     """Retain codes, not excerpts, provider messages, or model output."""
     text = row["reason"]
@@ -68,6 +85,11 @@ def editor_failure(row):
         "JSONDecodeError": "invalid_model_json",
         "RecoverableReviewError": "review_error_unclassified",
     }.get(row.get("error_class"), "unclassified")
+    if group == "resource_or_provider_deferred":
+        # Only allow stable codes. The exact legacy-message mapping is usable
+        # for existing immutable artifacts, never free-form provider text.
+        code = row.get("reason_code")
+        group = code if code in DEFERRAL_REASONS.values() else DEFERRAL_REASONS.get(text, group)
     codes = set()
     if group == "review_error_unclassified":
         if text.startswith("segmented review: "):
@@ -76,6 +98,8 @@ def editor_failure(row):
             details = json.loads(text)
         except ValueError:
             details = None
+        if isinstance(details, dict):
+            details = details.get("rejected_items")
         if isinstance(details, list):
             codes = {code for item in details if isinstance(item, dict)
                      for code in (item.get("reasons") or []) if isinstance(code, str)
@@ -85,18 +109,35 @@ def editor_failure(row):
         elif text in {"Workers AI did not finish the response ('length')",
                        "output exceeded the completion limit"}:
             group = "output_limit"
-    return {"request_id": row["request_id"], "event_id": row["event_id"],
-            "class": group, "validation_codes": sorted(codes)}
+    result = {"request_id": row["request_id"], "event_id": row["event_id"],
+              "class": group, "validation_codes": sorted(codes)}
+    if group == "review_validation":
+        safe_codes = {"reported_directive_roles", "reported_directive_scope",
+                      "reported_directive_attribution"}
+        points = []
+        for item in details:
+            if not isinstance(item, dict):
+                continue
+            for point in item.get("directive_point_diagnostics", []):
+                if isinstance(point, dict) and type(point.get("point_index")) is int:
+                    observed = sorted({code for code in point.get("codes", [])
+                                       if isinstance(code, str) and code in safe_codes})
+                    if observed:
+                        points.append({"point_index": point["point_index"], "codes": observed})
+        if points:
+            result["directive_points"] = points
+    return result
 
 
 VALIDATION_CODES = frozenset({
     "invalid_summary_point", "subject_collision_v2", "subject_collision_v3",
-    "subject_collision_v4", "reader_fact_contamination_v3", "pmi_headline_mismatch_v3",
+    "subject_collision_v4", "softbank_hawks_sports", "softbank_hawks_unrelated_point", "softbank_parent_operator_mismatch", "reader_fact_contamination_v3", "pmi_headline_mismatch_v3",
     "historical_ipo_as_new", "macro_subject_relevance", "f1_subject_or_importance",
     "expired_plan_claim", "historical_announcement_as_new", "unsupported_summary_point",
     "invalid_source_fact_id", "missing_evidence_id", "unknown_evidence_id",
     "insufficient_body_evidence", "unknown_topic", "unknown_topic_value",
     "missing_event_id", "unknown_event_id", "missing_required_facts",
+    "cited_subject_out_of_scope", "reported_directive_claim_mismatch",
 })
 
 

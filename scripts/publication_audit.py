@@ -301,10 +301,11 @@ def main() -> int:
     except (OSError, ValueError):
         review, receipt, packet = None, None, None
     pending = reconciled_pending(issue_date, issue, review, receipt, packet)
-    if pending is None and not (public_content_only() and STATIC_CORRECTION_FLAG in sys.argv[1:]):
-        fail("cannot reconcile the issue pending inventory with its validated review receipt")
+    from night_signal_edition_chain import report as edition_chain_report
+    edition_chain = edition_chain_report(state_dir, issue_date, verified_files=verified_files)
     print(json.dumps({
         "issue_date": issue_date,
+        "edition_chain": edition_chain,
         "pending_editorial_events": pending,
         "edition_complete": pending == 0,
         "confirmed_complete_by_deadline": pending == 0 and confirmed_at <= deadline,
@@ -314,6 +315,8 @@ def main() -> int:
         "root_sha256": verified_files["index.html"],
         "verified_files_sha256": verified_files,
     }))
+    if pending is None and not (public_content_only() and STATIC_CORRECTION_FLAG in sys.argv[1:]):
+        fail("cannot reconcile the issue pending inventory with its validated review receipt")
     print(f"PUBLICATION AUDIT PASSED: {issue_date}")
     return 0
 

@@ -27,6 +27,8 @@ from time import monotonic
 from typing import Any
 from zoneinfo import ZoneInfo
 
+import night_signal_claim_boundaries as claim_boundaries
+import night_signal_business_scope as business_scope
 import night_signal_diagnostics as diagnostics
 import night_signal_evidence as evidence_contract
 import night_signal_state as state_contract
@@ -2658,11 +2660,13 @@ def publication_evidence_record(
     title = record_public_title(record)
     excerpt = reader_facing_text(record.get("excerpt") or record.get("evidence") or "", 2400)
     category_label = str(category.get("label", ""))
+    active_business_scope = category_label == "SoftBank" and issue_date >= business_scope.ACTIVATION_DATE
     if (
         not title
         or not excerpt
+        or (active_business_scope and business_scope.source_reason(title, editor_source_text(record, 2200)))
         or (issue_date >= EDITOR_SCOPE_POLICY_V2_FROM and known_subject_mismatch_v2(category_label, title))
-        or (issue_date >= EDITOR_SCOPE_POLICY_V3_FROM and known_subject_mismatch_v3(category_label, title))
+        or (not active_business_scope and issue_date >= EDITOR_SCOPE_POLICY_V3_FROM and known_subject_mismatch_v3(category_label, title))
         or (issue_date >= EDITOR_PUBLISHER_CHROME_V4_FROM and known_subject_mismatch_v4(category_label, title, excerpt))
         or not editor_candidate_boundary(
             category_label,
@@ -2688,6 +2692,12 @@ def publication_evidence_records(
 ) -> list[dict[str, Any]]:
     selected: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
+    if category.get("label") == "SoftBank" and issue_date >= business_scope.ACTIVATION_DATE:
+        records = [
+            record for record in records if not business_scope.source_reason(
+                record_public_title(record), editor_source_text(record, 2200)
+            )
+        ]
     for record in select_clustered_evidence(category, records, issue_date):
         url = str(record.get("url", ""))
         if (
@@ -3687,7 +3697,8 @@ def configured_discovery_locales() -> tuple[list[dict[str, Any]], dict[str, list
 
 def discovery_queries(category: dict[str, Any], issue_date: str) -> list[dict[str, Any]]:
     """Build bounded searches that prove each watch topic was actually queried."""
-    identities = discovery_identity_queries(category)
+    active_business_scope = category.get("label") == "SoftBank" and issue_date >= business_scope.ACTIVATION_DATE
+    identities = business_scope.query_identities() if active_business_scope else discovery_identity_queries(category)
     default_locales, local_horizon = configured_discovery_locales()
     queries: list[dict[str, Any]] = []
     configured_topic_terms: set[str] = set()
@@ -3703,9 +3714,13 @@ def discovery_queries(category: dict[str, Any], issue_date: str) -> list[dict[st
             )
         )
         configured_topic_terms.update(term.lower() for term in terms)
+        if active_business_scope and topic_id == "market_price_nav":
+            # The identity alone must not satisfy the market predicate.
+            terms = [term for term in terms if term.lower() not in {"9984", "softbank group", "sbg"}]
         for index in range(0, len(terms), 20):
             group = terms[index : index + 20]
-            for identity_index, identity in enumerate(identities, start=1):
+            topic_identities = business_scope.query_identities(topic_id) if active_business_scope else identities
+            for identity_index, identity in enumerate(topic_identities, start=1):
                 for locale in default_locales:
                     locale_id = str(locale.get("id") or "default")
                     queries.append(
@@ -3798,6 +3813,8 @@ def discovery_queries(category: dict[str, Any], issue_date: str) -> list[dict[st
     for topic_id, query in vision_queries.get(category.get("label"), ()):
         if topic_id not in configured_ids:
             continue
+        if active_business_scope:
+            query = query.replace("(SoftBank OR ", "(\"SoftBank Group\" OR ソフトバンクグループ OR ")
         for locale in default_locales:
             queries.append({
                 "query_id": f"topic:{topic_id}:vision-leading:{locale.get('id', 'default')}:{len(queries)}",
@@ -4023,7 +4040,11 @@ def depth_recovery_queries(
             )
         )
         topic_specs: list[dict[str, Any]] = []
-        identity = identities[topic_index % len(identities)]
+        scope_identities = (business_scope.query_identities(topic_id)
+                            if category.get("label") == "SoftBank" and issue_date >= business_scope.ACTIVATION_DATE
+                            else identities)
+        # Official/financial source checks must use the parent ticker/entity first.
+        identity = scope_identities[0] if scope_identities is not identities else identities[topic_index % len(identities)]
 
         def targeted_spec(kind: str, host: str) -> dict[str, Any]:
             return {
@@ -5035,6 +5056,8 @@ def discovery_record_is_relevant(
     return bool(
         valid_date(record.get("published_date"), issue_date)
         and record_document_is_current(record, issue_date)
+        and not (category.get("label") == "SoftBank" and issue_date >= business_scope.ACTIVATION_DATE
+                 and business_scope.source_reason(title, excerpt))
         and editor_candidate_boundary(
             str(category.get("label", "")),
             title,
@@ -5225,6 +5248,8 @@ def fetch_discovery_spec(
         }
 
     result_count = 0
+    scoped_out = set()
+    active_business_scope = category.get("label") == "SoftBank" and issue_date >= business_scope.ACTIVATION_DATE
     relevant_urls: set[str] = set()
     material_urls: set[str] = set()
     records: list[dict[str, Any]] = []
@@ -5288,6 +5313,9 @@ def fetch_discovery_spec(
         target_title=spec.get("source_recovery_target_title")
         if target_title and not article_result_matches(target_title,title):
             continue
+        if active_business_scope and business_scope.source_reason(title, description):
+            scoped_out.add(link)
+            continue
         if not discovery_record_is_relevant(category, issue_date, record):
             continue
         relevant_urls.add(link)
@@ -5319,6 +5347,7 @@ def fetch_discovery_spec(
         "material_candidate_count": len(material_urls),
         "resolved_candidate_count": 0,
         "material_urls": sorted(material_urls),
+        **({"subject_scope_excluded_count": len(scoped_out)} if active_business_scope else {}),
         "evidence_summary": (
             f"{result_count}件を確認し、対象期間・カテゴリに合う結果は"
             f"{len(relevant_urls)}件、重要更新候補は{len(material_urls)}件だった。"
@@ -6257,6 +6286,8 @@ def normalize_result(
                 )
         unsupported_facts: list[str] = []
         unsupported_point_indexes: set[int] = set()
+        directive_point_diagnostics: list[dict] = []
+        exact_cited_source_facts: list[str] = []
         supported_point_values: list[
             tuple[str, list[str], list[str], list[dict[str, str]]]
         ] = []
@@ -6287,6 +6318,15 @@ def normalize_result(
                 if source_fact_id in source_facts_by_id
                 and source_facts_by_id[source_fact_id]["evidence_id"] in point_ids
             ]
+            if issue_date >= claim_boundaries.ACTIVATION_DATE:
+                cited_texts = [entry["text"] for entry in cited_source_facts]
+                exact_cited_source_facts.extend(cited_texts)
+                issues = claim_boundaries.directive_defects(text, cited_texts)
+                if issues:
+                    directive_point_diagnostics.append({"point_index": source_index - 1, "codes": issues})
+                    unsupported_facts.append(text)
+                    unsupported_point_indexes.add(source_index - 1)
+                    continue
             claims_supported = summary_claims_supported_by_source_facts(
                 text, cited_source_facts
             )
@@ -6459,10 +6499,31 @@ def normalize_result(
             }
             for fact, (_, point_ids, _, _) in zip(facts, point_values)
         ]
+        category_label = str(category.get("label", ""))
+        active_business_scope = category_label == "SoftBank" and issue_date >= business_scope.ACTIVATION_DATE
+        softbank_points = [
+            index - 1 for index, point, ids, _, _ in indexed_point_values
+            if active_business_scope and business_scope.unrelated_point(
+                title, point, [record_public_title(records_by_id[key]) for key in ids if key in records_by_id]
+            )
+        ]
+        if active_business_scope and business_scope.preferred_topic(title) in valid_topics:
+            topic = business_scope.preferred_topic(title)
         rejection_checks = [
+            ("softbank_parent_operator_mismatch", active_business_scope and business_scope.corporate_entity_mismatch(
+                title, [record_public_title(record) for record in source_records])),
+            (business_scope.SPORT, active_business_scope and bool(business_scope.source_reason(title, " ".join(facts)))),
+            (business_scope.POINT, bool(softbank_points)),
+            ("cited_subject_out_of_scope", not active_business_scope and issue_date >= claim_boundaries.ACTIVATION_DATE
+             and claim_boundaries.scoped_entity_collision(
+                 str(category.get("label", "")), title, point_texts,
+                 [*(record_public_title(record) for record in source_records), *exact_cited_source_facts],
+             )),
+            ("reported_directive_claim_mismatch",
+             bool(directive_point_diagnostics)),
             ("invalid_summary_point", invalid_point_shape),
             ("subject_collision_v2", issue_date >= EDITOR_SCOPE_POLICY_V2_FROM and known_subject_mismatch_v2(str(category.get("label", "")), title)),
-            ("subject_collision_v3", issue_date >= EDITOR_SCOPE_POLICY_V3_FROM and known_subject_mismatch_v3(
+            ("subject_collision_v3", not active_business_scope and issue_date >= EDITOR_SCOPE_POLICY_V3_FROM and known_subject_mismatch_v3(
                 str(category.get("label", "")), title,
                 " ".join(record_public_title(record) + " " + article_source_window(record) for record in source_records))),
             ("subject_collision_v4", issue_date >= EDITOR_PUBLISHER_CHROME_V4_FROM and known_subject_mismatch_v4(
@@ -6531,8 +6592,9 @@ def normalize_result(
             ("summary_copy", not reader_public_copy_ok(summary, kind="summary")),
             (
                 "unsupported_title",
-                bool(source_records)
-                and not fact_supported_by_records(title, source_records),
+                (bool(source_records) and not fact_supported_by_records(title, source_records))
+                or (issue_date >= claim_boundaries.ACTIVATION_DATE
+                    and claim_boundaries.directive_title_overbroad(title, exact_cited_source_facts)),
             ),
             (
                 "summary_repetition",
@@ -6587,7 +6649,8 @@ def normalize_result(
                     "title": title,
                     "reasons": rejection_reasons,
                     "unsupported_facts": unsupported_facts,
-                    "unsupported_point_indexes": sorted(unsupported_point_indexes),
+                    "unsupported_point_indexes": sorted(set(unsupported_point_indexes) | set(softbank_points)),
+                    **({"directive_point_diagnostics": directive_point_diagnostics} if directive_point_diagnostics else {}),
                     "invalid_summary_points": invalid_summary_points,
                     "invalid_source_fact_ids": sorted(invalid_source_fact_ids),
                     "uncovered_source_fact_ids": sorted(uncovered_source_fact_ids),

@@ -459,7 +459,8 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
         if result.get("operator_corrected"):
             result["published_independent_run_id"] = ""
         result.update({"issue_date": issue_date, "repository": repository,
-                       "publication_audit_tail": publication_output, "reader_receipt": current_receipt})
+                       "publication_audit_tail": publication_output, "reader_receipt": current_receipt,
+                       "edition_chain": current_receipt.get("edition_chain")})
         return result
     evidence = remote_json(
         repository,
@@ -497,6 +498,9 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
         }
     )
     result.update(release_status({}, None))
+    from night_signal_edition_chain import report as edition_chain_report
+    result["edition_chain"] = (current_receipt.get("edition_chain")
+                               or edition_chain_report(ROOT / "state" / issue_date, issue_date))
     # Independent reviews have no Web-owner review branch. Preserve their
     # actual publication failure rather than misclassifying them as no review.
     failure = feedback or {}
