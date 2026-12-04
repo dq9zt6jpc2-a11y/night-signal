@@ -14,6 +14,8 @@ on:
       - 'scripts/test_dec03_release_defects.py'
       - 'scripts/night_signal_evidence.py'
       - 'scripts/night_signal_state.py'
+      - 'scripts/night_signal_reader_events.py'
+      - 'scripts/test_reader_event_dedup.py'
       - 'scripts/quality_gate.py'
       - 'scripts/night_signal_archive_gaps.py'
       - 'config/night_signal_coverage.json'
@@ -38,6 +40,8 @@ jobs:
         run: PYTHONPATH=scripts python3 scripts/test_dec03_release_defects.py
       - name: Verify source, editor, and reader boundary contracts
         run: PYTHONPATH=scripts python3 scripts/test_root_cause_contracts.py
+      - name: Replay December 4 edition-wide duplicate cards on both reader surfaces
+        run: PYTHONPATH=scripts python3 scripts/test_reader_event_dedup.py
       - name: Verify independent editor analysis transport and event isolation
         run: |
           PYTHONPATH=scripts python3 - <<'PY'

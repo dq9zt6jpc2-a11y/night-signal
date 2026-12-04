@@ -15,6 +15,7 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 import night_signal_evidence as evidence_store
+from night_signal_reader_events import group_reader_events
 from render_detail import FORBIDDEN_TEXT as DETAIL_FORBIDDEN_TEXT
 from render_detail import render as render_detail_html
 
@@ -1124,11 +1125,23 @@ def render_card(card: dict[str, Any], *, root: bool) -> str:
     else:
         href_prefix = ""
     slug = html.escape(str(card["slug"]), quote=True)
+    related_links = "".join(
+        f'<li><a href="{href_prefix}details/{html.escape(value, quote=True)}">別報 {index}</a></li>'
+        for index, value in enumerate(card.get("_reader_related", []), 1)
+    )
+    reported_pill = ('<span class="pill">報道</span>'
+                     if card.get("_reader_event_kind") == "reported_financing" else "")
+    related = ""
+    if related_links:
+        caption = ("同じニュースの別報・出典（未確認の見通しを含む）"
+                   if card.get("_reader_event_kind") == "reported_financing"
+                   else "同じニュースの別報・出典")
+        related = f'<details><summary>{caption}</summary><ul>{related_links}</ul></details>'
     return f"""        <article class="card {topic_class}">
-          <div class="meta"><span class="pill">{label_text}{source_date}</span><span class="pill">{html.escape(str(card.get("category", "")))}</span></div>
+          <div class="meta"><span class="pill">{label_text}{source_date}</span><span class="pill">{html.escape(str(card.get("category", "")))}</span>{reported_pill}</div>
           <h3>{title}</h3>
           <p>{summary}</p>
-          <a class="link" href="{href_prefix}details/{slug}">詳細へ</a>
+          <a class="link" href="{href_prefix}details/{slug}">詳細へ</a>{related}
         </article>"""
 
 
@@ -1154,7 +1167,8 @@ def current_display_cards(
 ) -> list[dict[str, Any]]:
     issue_date = require_str(issue, "issue_date")
     display_cards = []
-    for card in current_cards:
+    reader_cards, _ = group_reader_events(issue_date, current_cards)
+    for card in reader_cards:
         source_date = str(card.get("source_published_date", ""))
         display_cards.append(
             {
