@@ -20,6 +20,7 @@ from typing import Any
 import night_signal_core as core
 import night_signal_editor as editor
 import night_signal_evidence as evidence_store
+from night_signal_edition_chain import binding as edition_binding
 import night_signal_source_health as source_health
 import night_signal_state as state
 
@@ -1067,6 +1068,8 @@ def apply_review(
         ),
         "published_cards": len(cards),
         "pending_events": len(pending),
+        "artifact_binding": edition_binding(issue_date, evidence=evidence_path,
+                                            packet=packet_path, review=review_path, issue=issue_path),
         "excluded_events": sum(
             1
             for response in response_by_id.values()

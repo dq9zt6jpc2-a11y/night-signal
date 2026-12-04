@@ -81,17 +81,12 @@ def validate(issue_date: str) -> dict[str, int]:
     dated_index = SITE_ROOT / issue_date / "index.html"
     root_index = SITE_ROOT / "index.html"
     if dated_index.exists() and root_index.exists():
-        dated_text = visible_text(dated_index.read_text(encoding="utf-8"))
-        root_text = visible_text(root_index.read_text(encoding="utf-8"))
+        dated_html, root_html = (path.read_text(encoding="utf-8") for path in (dated_index, root_index))
+        dated_text = visible_text(dated_html)
         for label, config in configured.items():
-            if label not in dated_text or str(config.get("section_id")) not in dated_index.read_text(
-                encoding="utf-8"
-            ):
+            if label not in dated_text or f'id="{config.get("section_id")}"' not in dated_html:
                 fail(f"dated page is missing category section: {label}")
-        for card in cards:
-            title = str(card.get("title"))
-            if title not in dated_text or title not in root_text:
-                fail(f"public pages are missing current update: {title}")
+        validate_reader_projection(issue, root_html, dated_html)
 
     return {
         "categories": len(configured),
@@ -102,6 +97,39 @@ def validate(issue_date: str) -> dict[str, int]:
         "unresolved_source_depth_gaps": len(reported_source_depth_gaps),
         "unattempted_source_depth_gaps": len(unattempted_source_depth_gaps),
     }
+
+
+def validate_reader_projection(issue: dict[str, Any], root_html: str, dated_html: str) -> None:
+    """Check the same projection as the renderer plus all retained detail links."""
+    import quality_gate as reader_markup
+    date = issue["issue_date"]
+    originals = state.normalized_cards(issue)
+    displayed = state.current_display_cards(issue, originals)
+    expected = sorted((re.sub(r"\s+", " ", card["title"]).strip(), card["slug"])
+                      for card in displayed)
+    all_details = {card["slug"] for card in originals}
+    assigned = []
+    for card in displayed:
+        assigned.extend([card["slug"], *card.get("_reader_related", [])])
+    if len(assigned) != len(set(assigned)) or set(assigned) != all_details:
+        fail("reader projection lost or duplicated a validated detail")
+    for view, page in (("root", root_html), ("dated", dated_html)):
+        cards = reader_markup.normal_card_blocks(page)
+        observed = sorted((reader_markup.card_title(card), reader_markup.card_detail_href(card) or "")
+                          for card in cards)
+        if observed != expected:
+            fail(f"{view} headline/detail pairs disagree with the reader projection")
+        # Match each exact dated link under the expected card, not a matching
+        # basename in the archive, another issue, or anywhere else on the page.
+        prefix = f"{date}/details/" if view == "root" else "details/"
+        details_by_lead = {card["slug"]: [card["slug"], *card.get("_reader_related", [])]
+                           for card in displayed}
+        for markup in cards:
+            lead = reader_markup.card_detail_href(markup)
+            expected_links = details_by_lead[lead]
+            paths = re.findall(r'href="' + re.escape(prefix) + r'([a-zA-Z0-9_.-]+\.html)"', markup)
+            if paths != expected_links:
+                fail(f"{view} reader card lost or mislinked an assigned detail")
 
 
 def self_test() -> None:
