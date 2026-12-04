@@ -22,6 +22,10 @@ MAX_OUTPUT = 4096
 class ResourceDeferred(ValueError):
     """No additional inference permitted in this run; retain every candidate."""
 
+    def __init__(self, message, *, reason_code=""):
+        super().__init__(message)
+        self.reason_code = reason_code
+
 def utc_day():
     return datetime.now(timezone.utc).date().isoformat()
 
@@ -80,17 +84,17 @@ class Budget:
         # claim about a proprietary tokenizer. Unknown usage keeps this estimate.
         estimate = cost(len(instructions.encode("utf-8")) + len(payload.encode("utf-8")) + 256, cap)
         with self.lock:
-            reason = ""
+            reason = reason_code = ""
             if self.day_clock() != self.day:
-                reason = "UTC quota reset during run"
+                reason, reason_code = "UTC quota reset during run", "quota_day_changed"
             elif self.clock() + 100 > self.deadline:
-                reason = "inference time reserve exhausted"
+                reason, reason_code = "inference time reserve exhausted", "inference_time_reserve"
             elif self.prior + self.used + sum(self.reserved.values()) + estimate > LOCAL_DAILY:
-                reason = "local free-resource reserve exhausted"
+                reason, reason_code = "local free-resource reserve exhausted", "local_free_resource_reserve"
             if reason:
                 self.blocked = reason
                 self.save()
-                raise ResourceDeferred(reason)
+                raise ResourceDeferred(reason, reason_code=reason_code)
             self.counter += 1
             ticket = self.counter
             self.reserved[ticket] = estimate

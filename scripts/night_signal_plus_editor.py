@@ -20,6 +20,8 @@ from typing import Any
 import night_signal_core as core
 import night_signal_editor as editor
 import night_signal_evidence as evidence_store
+from night_signal_reader_events import group_reader_events
+from night_signal_edition_chain import binding as edition_binding
 import night_signal_source_health as source_health
 import night_signal_state as state
 
@@ -1016,6 +1018,12 @@ def apply_review(
                 separators=(",", ":"),
             )
         )
+    events_by_slug = {}
+    for category_cards in cards_by_category.values():
+        for card in category_cards:
+            event = card.get("_review_event_id")
+            if event:
+                events_by_slug.setdefault(card["detail"]["slug"], set()).add(event)
     cards = [
         card
         for category_label in editor.category_config()
@@ -1057,6 +1065,7 @@ def apply_review(
     issue_path = state_root / issue_date / "issue.json"
     state.validate_issue_state(issue, issue_path, evidence)
     write_json_atomic(issue_path, issue)
+    reader_cards, reader_groups = group_reader_events(issue_date, cards)
     receipt = {
         "contract": PACKET_CONTRACT,
         "issue_date": issue_date,
@@ -1066,7 +1075,17 @@ def apply_review(
             len(request["payload"].get("events", [])) for request in requests
         ),
         "published_cards": len(cards),
+        "reader_update_cards": len(reader_cards),
+        "reader_duplicate_groups": [
+            {**group, "events_by_slug": {
+                slug: sorted(events_by_slug.get(slug, set()))
+                for slug in [group["lead"], *group["related"]]
+            }}
+            for group in reader_groups
+        ],
         "pending_events": len(pending),
+        "artifact_binding": edition_binding(issue_date, evidence=evidence_path,
+                                            packet=packet_path, review=review_path, issue=issue_path),
         "excluded_events": sum(
             1
             for response in response_by_id.values()
