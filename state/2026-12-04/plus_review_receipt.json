@@ -1,0 +1,1039 @@
+{
+  "contract": "codex-plus-editor-v2",
+  "issue_date": "2026-12-04",
+  "evidence_sha256": "f1caeb242d3a3b802e918726ee9cb9c77b27faff73821dbb9e088f3e84158d6b",
+  "requests": 48,
+  "candidate_events": 142,
+  "published_cards": 75,
+  "pending_events": 62,
+  "excluded_events": 5,
+  "model_requests_from_repository": 0,
+  "additional_paid_api_requests": 0,
+  "category_audit": [
+    {
+      "category": "OpenAI",
+      "candidate_events": 41,
+      "watch_topic_discovery": [
+        {
+          "topic": "ipo_financing",
+          "queries_recorded": 10,
+          "resolved_candidates": 17,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "math_research",
+          "queries_recorded": 6,
+          "resolved_candidates": 3,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "product_release",
+          "queries_recorded": 4,
+          "resolved_candidates": 1,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "enterprise_infrastructure",
+          "queries_recorded": 15,
+          "resolved_candidates": 27,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 2,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "safety_security_regulation",
+          "queries_recorded": 4,
+          "resolved_candidates": 2,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "strategic_talent_japan_gtm",
+          "queries_recorded": 10,
+          "resolved_candidates": 16,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 2,
+          "status": "checked_not_proof_of_completeness"
+        }
+      ],
+      "watch_topics_unverified": [],
+      "body_events": 39,
+      "body_events_without_previous_updates": 24,
+      "no_material_body_events_without_previous_updates": 2,
+      "headline_only_events": 2,
+      "decisions": {
+        "pending_validation": 22,
+        "publish": 17,
+        "no_material_update": 2
+      },
+      "final_cards": 17,
+      "source_checks": 12,
+      "unavailable_sources": 1,
+      "resolved_searches": 40,
+      "unresolved_searches": 26,
+      "coverage_limit_reasons": [
+        "unresolved_material_body_candidates",
+        "unresolved_searches",
+        "source_unavailable"
+      ],
+      "body_claims_without_fact_text": 0,
+      "unresolved_body_observations": 35,
+      "unresolved_body_urls": [
+        "https://news.google.com/rss/articles/CBMiTkFVX3lxTE05dG1HUVZVQUcySmlKSHdaenc4LS12Y1NCd3c1OGx5SzlNRWZ0UjRYVVkzbDJLdm1lT1hOSjBJSzZzZ1QzdkkxTjZpTU9rUQ?oc=5",
+        "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBjXzBGY1BvLUppWEdDalJWSW5KQjB5RkxiRzdRenBKc25OVHlab3U4M0YxVVRzR2ZIeEltOW1YVlEyT1BCXzFPaUxadVN5R3V5TGt3?oc=5",
+        "https://news.google.com/rss/articles/CBMiZEFVX3lxTE53T182MXBuSGVzclJwd0VGS3hSZU83LUhORzk2MG1tNzZfaUg1bzB3WVFvQnRMOEotQUtxT3BQS3hFUVNEeEVFYTN2MmpMMXZnc3R5dHRtd3dYWEppQmNKVlhmVTE?oc=5",
+        "https://news.google.com/rss/articles/CBMiaEFVX3lxTE11c3lpLW9YMDI3QUxhYlRxMlkwa015N3BrR3ZIeFl6NHpFY0dFR2hlWTkzWUFlRFBHSzNZWDdJZjBUOXdQaDZVeEZEaVhrcFZlQ0F1Y2NRZ3dIbUxVOHQxZmhfblNUX0Nh?oc=5",
+        "https://news.google.com/rss/articles/CBMibEFVX3lxTE52S2hrbUtBZVVITjJPZ2dOYk8yeXlVWTYyb3dzUnhnN3hNdW1SUnBpZXlWenltTjhPd01IUlJadHZtTlFKb3hkc19zOVRqM3AtbXV0anZNbDR2NkMyVWVLeXFCSEN6MzZUR0JIcw?oc=5",
+        "https://news.google.com/rss/articles/CBMicEFVX3lxTE5PR0ExX0tqT2xQSmFCOE9vaGo4ZWdSZDJvTHlOWXl5RVE2am9kOGJSTE5zaXpBaW4tMkt0dk9hSE43S0RYLXBza3R0RXFocFlkanVmd1I2ZnBUaG5RTWcyWXVMVkJZdmJEWlI3UWtwTEQ?oc=5",
+        "https://news.google.com/rss/articles/CBMidEFVX3lxTFBzS3JmaTBNRzBZSXNmSFRoZm9ZeXNPZllkQ3JJMnVjeVdHQWdzMGU5NjJRZ3RYcXVuUENpMV9jaGV2Yjd5QVpPRFVyYzdQYjJqN29fNy1VQ21NTEh3dDB1MGUxdDhRUlQtMkVmV0xqOFg0SDZZ?oc=5",
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUVdBU1F1QWlJZjNFeFJzbzFYS21JdDdaOTNCRkY3UjVuUWhqNFBhMFNyUVpacmY0MTgyNlc2dEV0Y3RaMU5WdGlCQUFwaVgwNWlVQmVPWU5DZWNUWVlHa3RzUm11X0NLVEEyN1ZOZ1NaMmNielE4UHlPd3U4LUwyVHdoRkZzUzQ?oc=5",
+        "https://news.google.com/rss/articles/CBMijgFBVV95cUxNN1p2T3pjMTNNTkd0aGVWWXF2aTEwTEdlVUdhd05zeFJSNmdvcW92SlBvTVI4SUg0dktjTUtiODEwQ3hZbUZlbFZlLTExdDlGZ1dtc1N1SFUwRGNnQ0x2X3RSYnZyUWhJNVBlY1VBeUlNZTNZRmk4Ri1YWDRPUzFSaHJhV2k4WENnQ2o2T2F3?oc=5",
+        "https://news.google.com/rss/articles/CBMijgFBVV95cUxQN0lyeHlQZ2dlNEJMUU55LTNOeC1qcDRsOEJWdVNTbnQ0UjFyTjFLLXNSemowMC1EaDRFeGpFU2tISFY1bGZ0VlhZb09uNmVuYkhDWFZvbzJSbzRua19RQ3dQT0dGQnJuVUlPREo5ZDR3MUdIY1plMXhjc3I3QzMyMHVGY0tNTkNPYzR1aXJB?oc=5",
+        "https://news.google.com/rss/articles/CBMijgFBVV95cUxQZkRqeXRxc2FrMXh0NGl2NXdJMDdRQnF4XzV1VndON0pPQlVhNy16eXVIVTdIYjVoZWVNc0hnSTkxT1BWNHc0c0ZZa1dIR3NSejRxb3o0bFA2bUlEcFNpQlo5QlBXeDFGbGZrVHMxd0FZd2Vhbll3RUNmNnhwWWE5NDhSRVZ5Um9NVFRPWnN3?oc=5",
+        "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNmxOS0p2QUV5SUNoVkFyNXRYX01iZnBWczg2QWRVR0w3d051WGZ4bm9VTXZGZ3NGbU8zNGpnbTFUY2hObGV4ZkF5MHBuYktRNHVObTlfX2ctWndCMWx4eWtWSDdJZUEwTks5OTBMNVNtZkxua0NsTm5TS2paMEpuUDVabFZPMFVtM2lIME9oXzE?oc=5",
+        "https://news.google.com/rss/articles/CBMinwFBVV95cUxNTGFYNUphbWxSU2FmaGVHeE04UGt1MlNGT2tGdnV0QVc4R2ZUcnh3MG9uUEVBSE94X3BhVDBYT1ptc09pQW85eW1nbVVoV3JVOEkzcDZ5Q2dyMkdrZ01rRTdLQjlDNjRSRVdRQjhUekVEbGUxcVYzekxJYUZvbW9CaFJvUDY5QjN3aVdkRTRyTVhyRTh5THNtenZkdTNmdU0?oc=5",
+        "https://news.google.com/rss/articles/CBMiogJBVV95cUxPSXhDd19pMnE5YTVVaFgtYVoyYUV1M0c3RW5qMkNFUjNURTVkZUFHVGlUMU9fWnlQanZmYzRmeXpta2xteF95RlU0dGZUVmt2ak9MUXFUeVFmNWJQX19vZGZlaW5kUVBPRXcyVGk4bllQVnFHY2UzZFVQOVRKTkFvOXRfakZyVlp3Mm9pdHBQQmxQaDJvYkZneHNfekE1dkhMaE1PcmJFRlM2anRoalpJMlFYWWZEcUZZMlYyWWJIZnpjbHc5UUZyVDM3cEJvenhzV05CSXpMdjR0MVppNFctcHlzcW95OU5oS0F6ODd2Qy14MmgyNmtvSmNnY3VfWFg1b01WQjhSNlc1VUlLMVRIN3RCMTZwWXcybm1LX2Z3N3pWUQ?oc=5",
+        "https://news.google.com/rss/articles/CBMiswFBVV95cUxQbzIwcTRyZkJVSGoxMU9OM0FtV3VtcGc3cEM3YzlOV1BVT3VRSTBmb2w2d1BLTzBfM3lpV3VlVUR3UXRwVjVuRWVkdmRnOVZPbFRVbFdLZjc4OXdPLVZ2R2JEaVZEdHFVVHRpdlFHMGw1V0dCdE14cGpxRmdmV3hGMUh4VEU1WWdXQWs0bFZIN0RaeTV4d1kzNWZOSmtUUnRSeFhCb1BralN0WGZuNmc1OGowdw?oc=5",
+        "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPNFFXV0dIU3YtR2hkZ1dMNWhSNVczdURoSmJHbXlQYzR5OWZGdFJGa3k5WkdfTEdaeVE5VEk3YmJ0N0VqclNoY3JKekhVUVo1Tm9SZ0k0S2tHMHc3Yk9aQkhENnFtdFMwQ3pzUTNUQy1ZOFp2eVRzZkZhclRRVFFHUENnV29CS1psU0Z5aHhTM0EtblUwYkhzWUhfRTFvdEtBRG93aVNLRGFzQUVPbEViQ0lmM3FYenB3?oc=5",
+        "https://news.google.com/rss/articles/CBMixgFBVV95cUxOaEtpZDNBM1U3aEl4UFdZbGhsVk5oVU5TWnFwakJIbmZJSmFrVmpQQXF3bll4OGY2b3B6V2JHQzNzT21McXZ0Yi1wTWF1Tm9DZjlaSEZMa2U5NnN1ZXRNT2NGMHJVRndya0VaWndqSWU4RVF5eGVJSTRRU3pOU0tQenNhR25DY3V4V21qYVVKM3R4UHpsSmdoRklnM3lXSWl1RWFpeEctTGdPaFlYVEdKUTJyeFEyRFN6a3pJQ2NvckI0LWpMMXc?oc=5",
+        "https://www.linkedin.com/company/openai"
+      ],
+      "transport_limited_sources": 0,
+      "source_fact_overflow": 0,
+      "depth_recovery_queries": 10,
+      "depth_recovery_resolved_candidates": 4,
+      "depth_recovery_targeted_queries": 10,
+      "depth_recovery_specialist_resolved_candidates": 0,
+      "depth_recovery_fallback_queries": 10,
+      "pending_validation": 22,
+      "low_count_status": "pending_validation",
+      "recall_risk": false,
+      "unreported_official_result_urls": [],
+      "strategic_coverage": [],
+      "strategic_follow_up": false,
+      "needs_follow_up": true
+    },
+    {
+      "category": "SoftBank",
+      "candidate_events": 19,
+      "watch_topic_discovery": [
+        {
+          "topic": "market_price_nav",
+          "queries_recorded": 6,
+          "resolved_candidates": 0,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "ai_infrastructure",
+          "queries_recorded": 8,
+          "resolved_candidates": 7,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 4,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "power_battery",
+          "queries_recorded": 6,
+          "resolved_candidates": 0,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "corporate_ir_financing",
+          "queries_recorded": 6,
+          "resolved_candidates": 0,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "domestic_services",
+          "queries_recorded": 4,
+          "resolved_candidates": 1,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        }
+      ],
+      "watch_topics_unverified": [],
+      "body_events": 19,
+      "body_events_without_previous_updates": 18,
+      "no_material_body_events_without_previous_updates": 2,
+      "headline_only_events": 0,
+      "decisions": {
+        "publish": 12,
+        "no_material_update": 2,
+        "pending_validation": 5
+      },
+      "final_cards": 12,
+      "source_checks": 17,
+      "unavailable_sources": 3,
+      "resolved_searches": 26,
+      "unresolved_searches": 18,
+      "coverage_limit_reasons": [
+        "unresolved_material_body_candidates",
+        "unresolved_searches",
+        "source_unavailable"
+      ],
+      "body_claims_without_fact_text": 0,
+      "unresolved_body_observations": 20,
+      "unresolved_body_urls": [
+        "https://en.m.wikipedia.org/wiki/SoftBank_Group",
+        "https://news.google.com/rss/articles/CBMibkFVX3lxTE9QaXVTdVlNVlY3N2N5SXV2ODJ1czVHZFZnYkVpbUNUWHFyZ21GLVVMdTZHaGhFT05PR3RzR21NV09HREh5MDRET0FsUnNDdXNBcVNmTWhMUk1SbjFvNFE5VU5idlZpUmp6c2xtTzZB?oc=5",
+        "https://news.google.com/rss/articles/CBMibkFVX3lxTFBER2k4eHlzQThPNHZIeDFvN2J2U1pna0FsZDNHRXc5NnlWQkxCdkxyaGN4THp5R0RqOUVxU3lWWGo5a0VUeGNFZ2drMFNkMlMyd2pqbzFOWHBrUjJaMnRjMW5UVFU0ZjJVOXZuMkpn?oc=5",
+        "https://news.google.com/rss/articles/CBMijgFBVV95cUxOWmxZNFVDRkZmbmFibzVCSk1OMGZPSFIyamxneV8tTk01SWJCQkJIdkwycW0xRGQ4bElFZnFHdnRFVC1tNW1yNFNfR3hiMElLMG1NWTgyWUc3Qmh0ZjJOVTdDMjUxbU1STnppZ0I2ZGlmMnU4dWl2WUU1S18zdmczLTg3aURkdlhzbl9zTXZB?oc=5",
+        "https://news.google.com/rss/articles/CBMijgFBVV95cUxQN0lyeHlQZ2dlNEJMUU55LTNOeC1qcDRsOEJWdVNTbnQ0UjFyTjFLLXNSemowMC1EaDRFeGpFU2tISFY1bGZ0VlhZb09uNmVuYkhDWFZvbzJSbzRua19RQ3dQT0dGQnJuVUlPREo5ZDR3MUdIY1plMXhjc3I3QzMyMHVGY0tNTkNPYzR1aXJB?oc=5",
+        "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNS01MRGVKV2NBeWV2R2IwSzdNR3d1RnhiU1dkcUNPWThsWmxlUkVkMW9oMzlwaTFUVlVqalZxWWpVc2pHUGRjNG1FR3oyYWdVcGY1blJNcDZJNHRTdThJZHh5SWFnXzJOTWhsQVFYN0lwQ0F0UTkwZGk3eXRyV0EzRmFpTndJYkNZRzlDdEo3dlFsWkZHZGlVVzQ2WGR0d3BtcTF6YTlrdzVLbkVSYmNVYzAyN3prX0NWa1RmWmZJVmEyVlU?oc=5"
+      ],
+      "transport_limited_sources": 0,
+      "source_fact_overflow": 0,
+      "depth_recovery_queries": 6,
+      "depth_recovery_resolved_candidates": 0,
+      "depth_recovery_targeted_queries": 6,
+      "depth_recovery_specialist_resolved_candidates": 0,
+      "depth_recovery_fallback_queries": 6,
+      "pending_validation": 5,
+      "low_count_status": "pending_validation",
+      "recall_risk": false,
+      "unreported_official_result_urls": [],
+      "strategic_coverage": [],
+      "strategic_follow_up": false,
+      "needs_follow_up": true
+    },
+    {
+      "category": "Honda",
+      "candidate_events": 10,
+      "watch_topic_discovery": [
+        {
+          "topic": "market_price_reaction",
+          "queries_recorded": 8,
+          "resolved_candidates": 2,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "earnings_guidance",
+          "queries_recorded": 4,
+          "resolved_candidates": 2,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "china_sales",
+          "queries_recorded": 4,
+          "resolved_candidates": 0,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "hybrid_ev_strategy",
+          "queries_recorded": 4,
+          "resolved_candidates": 2,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "regional_production",
+          "queries_recorded": 23,
+          "resolved_candidates": 55,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 2,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "official_product_demand",
+          "queries_recorded": 4,
+          "resolved_candidates": 0,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        }
+      ],
+      "watch_topics_unverified": [],
+      "body_events": 9,
+      "body_events_without_previous_updates": 9,
+      "no_material_body_events_without_previous_updates": 0,
+      "headline_only_events": 1,
+      "decisions": {
+        "publish": 5,
+        "pending_validation": 5
+      },
+      "final_cards": 5,
+      "source_checks": 13,
+      "unavailable_sources": 3,
+      "resolved_searches": 26,
+      "unresolved_searches": 20,
+      "coverage_limit_reasons": [
+        "unresolved_material_body_candidates",
+        "body_transport_limit_reached",
+        "unresolved_searches",
+        "source_unavailable"
+      ],
+      "body_claims_without_fact_text": 0,
+      "unresolved_body_observations": 66,
+      "unresolved_body_urls": [
+        "https://automobiles.honda.com/vehicles",
+        "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQODJqQTVxdXF2blprRy1FS1VkY0RxR2lCbDB4Z3A4M21WZkJXdUZmNzltRzlCS09PN3I4M2NETGtxa3lJVHU0d0J0LXlheWV0OUJqX2k4ckV4cEw4YmdzemdDSjJoa1REdXZmQ05PUTVvRHloeWdMYkhJTTFPZUhuY09ETDJRZFJZVDNSTWMtdWpzeXRMclRoNGItdkR2OTliUm9kc2tSQVZsWlBvalBDR29xeGlfTjFaWGVaOHJuM0FhSTc5endQTVZEOWlRVHpF0gHWAUFVX3lxTE03LVhRV2Z3eVJDSzBIeWhlQnZqdmRIWWY1eE82VFh0bVA0eUM2b0xPMklPQjZaMDFBYTlCU3ZjdXJhNnh4R0RHUVQ0RW9XZ2lZZXhRbFJSUW1zQ253dmt6OGVsWG5QT1loRUxpSDh2QThTalFMTHRDcUNITjBzanZULWZUQUtjXzdlQWl2bFZ4RGtmRldkNlJFakRRbjAyckhLekhDakdyak5Hci1wS1UzejBoRUR4QWNqazVUdzJPUFM2LTl0ZVk1bWNvRVRER0MwN0FaQXc?oc=5",
+        "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNZlRlMloyOXM0WDhGdV84RlJXbjBZeV8teC1Qb1VPU0U2M3M1VXU2ZUJOb0NGcVpNMFdKWTh4YTI1OHhucXR6d2sxMnRBdFVxTWNVMTlIa1NnMFZjX1RRRWd4bnQwZEk5eUJWbE9YeW5wMWdnal80TUdKMUxPU2xHOC1mamFiZHByaWFDS2U3SDJkOU5RTHlscXJ5TXNLRkNhYkh3UWt5aUtlOW5OSEZ6aEU3TTZNTGYtSEZsLUdKd01qLU95Qy0tQnFvRlZzMWNDOE9r0gHaAUFVX3lxTE8zRy1UelVRT19nZms1MTdOVE4wS1A3aHI5VUY2a3J1UFdOVGVaZXNtSDd3Q3poLXBfNVlWUmJSODVYQ01qNG9GYjR2R1hWZGU0Vm1zXzA1X0daVDRNVjJoOUw4bXZ5TnRCU0hUY1kwZV9iRER1MGNDc2c1MWRzSmY1azdJamIydjY5WGdrRkt6cEswb0N6TUo5cmpGem5iekw2SERMUkhmaHl6VlRrYmhvVHM4UFh5OVE1RjB0c3E2b2dLcFhSYWhxSnQ3dDlQODU4czFJRHVvVEpR?oc=5",
+        "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQQ2hqbzVCZmMxUFlBenlYR2dfbVdqV2hVRVJvMThJQ2hZa2k3WHNIaVp1alk0RW85anRRc0xkQVBITWpsU2ZHZXBpWkdNUVJMclVMY18zbUVBSWtXOFU2M1VZSXhhbDExYkVUMUEzNG5iRGVzVkxjeGpBYXBWcHlBR0JEWmt2eXktUFhxQlFGdktSaVd1RURzaU1kZnowdGFKdl9HdUNDaDZhVUFQZ0xWOXdKaElQcUQtZkhhOWZXRjVlYzN5Sm1vbDU3dVllQ29RVDZTRA?oc=5",
+        "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQR0JhVzBTQmd5aVNtYTEzZXplSmhSUjBFSWJyWW0ydHVncy1LOVIxWEZwTGR0d25PY1drUlpzZ1NaZjE1TEtzVk1TVU1mTngxZHJtY29IQlZ3YnAzSGtEbmlmcklXV1VvVTRCUElGd0c2OW54V3hFcVcydGVzTzNzN05sX2l2aG9OY1QxMVZqbFV3S2VHZG9oNEQ5VjVkMXhwUE02MXhKSGVPUmN4ejJCTHB5eXpVRU9HVE1pUjhpNnZsanFaSTlmYW5ITWkyWlhSZFpTMzhCNWJmQQ?oc=5",
+        "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1RS3l1amFUTElKUGxUMDJ3NU11TktBQjRiNjh2MGlLd0hCX2I3WjF3dVBTeVFReE1TQVZBT0ZBVGJHdFdWeEJHUmdrZ3V1YXExNkJISTRnajNMcnNFbW4zaFFYSXNoVWs?oc=5",
+        "https://news.google.com/rss/articles/CBMid0FVX3lxTFB6QzZiUWpoa0t6cHRQeG93TFlVck9sOG41SUpnYjVIUGgxWGdqVUxkVmVZWVZFRnlKeEg5ejlVcnFJWWtRdWxSTUNBd0JubFEwdk1jX2t0bUhocmNCa3hRa0g2eUh6alpDd0tuVmwxRFZ6bXF0N1Y0?oc=5",
+        "https://news.google.com/rss/articles/CBMidEFVX3lxTFBydThmMlRETGxwd1ZJcWE3RFAyQzZqeHFyMmlpSlhiRXhGWmZsQzhRZkpWVXl2enhtN20xdS1Cb0pqVWhOT0NIV0FLUms3cENQdS1KU1U4S3hjMzAxbU5aMHU0NlJpYklERlhiejBKMkp6eWZj0gF6QVVfeXFMUFdEMFNSblBfTVJDazg2eFVoczdBSzVIaGduOU9nNmVBcjdlVWp0X2lVT09XMjNROEpUODVXLXhkZ2Y2VUx3dTViMG9rbjB0cmJxQkZFUERXdkp2YUhhWTF5bUVkSjVjTWVRejduTTFrRlJCRFlGSUYzUnc?oc=5",
+        "https://news.google.com/rss/articles/CBMiggFBVV95cUxQVm9Dd3Z5U2ZyLUdlS0J6SHowUVQyV1dySmM3aUlGVUlaMzFsY1NJQ1kzTFl3Ylc2YWtfUW5uTGhtdFJiUkxEaDVxaVZpQ3ROSUdSd3VrTGFNLTJzVzNVYTJIY0plR1gwOVNtT2dRTjN6ZUo1LXV6eWcyY2lOVFRzN1V3?oc=5",
+        "https://news.google.com/rss/articles/CBMiigFBVV95cUxPQ0QzNVBrSUhMYU5IUWNyWXVXQ1YwRnB5OXFBNHVnWUJoekhtaDJjZklHMGZjOFV6N08xS0tEbEpoOFliU3E4MnRxbFhORW9iZGlyZzJEZXoyX2I0Tzg1enNVSjNKVWNyN0dSMEhyaEVoa2ZvZHIyZXdzMERMeHA4MTRnMEZOLUVPbGc?oc=5",
+        "https://news.google.com/rss/articles/CBMikgFBVV95cUxONjg1SkJBRWNtZTlSVGxxUjJVRm5oME9meGp3OURBWmtYbzdicUc2Q0wxTFBQNnphc0hvcFJQc3R4MzdnV0I0dGxSMnNmNUR1YlhLa01EeDZ5TkhyNUlNVVlpZVJoZkVhZXNmOE1vaU15ZlFxNkFDRDRvQ1FzOVM0ZUVockNHZGpnSVNUNnFwQWRCd9IBkgFBVV95cUxONjg1SkJBRWNtZTlSVGxxUjJVRm5oME9meGp3OURBWmtYbzdicUc2Q0wxTFBQNnphc0hvcFJQc3R4MzdnV0I0dGxSMnNmNUR1YlhLa01EeDZ5TkhyNUlNVVlpZVJoZkVhZXNmOE1vaU15ZlFxNkFDRDRvQ1FzOVM0ZUVockNHZGpnSVNUNnFwQWRCdw?oc=5",
+        "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMTVWT2tKRDZxQTdfbUY2LThGUUlJakVlOWZDd0hOUkhBdHBEQlNmQjVWOVJScURMb3Fhc2hzTFBIajRXekxsQkZPdWt5eWw0aTVJcFBkNlN1cXUxdXFycnhlcEw2bC10eHctTHlubGEwc2xnSGNuVHBzczk2MXVJLVpQRnNFbktKX2VUTldkUlQyUzFT?oc=5",
+        "https://news.google.com/rss/articles/CBMinwFBVV95cUxQY0tEcGFfZURPZ3BVX1ZkeW1ROGFySmNnUmJCd3N0bV9YMTBydGlNUVc1RklNLVlTdEd3c3Zjd2daZUFFMk5FNXJLODE5SDVyM2x3eFR5SldCZU5SUk5wZWl0MV9ndmZ6SWRZNDNpQ2Z6YWJvMUZYWkVwVWt0Qjc5SE9IU0RaaHBXeXJNRjVFUXdrUkdrckd1QmJZWHl4SzjSAacBQVVfeXFMUEtxXzRacU9GMTBSZHlDRXBqSXZQNTZQUXJmYnhCM3JUX2RpUWdvZzBhZkt6bEdJakREVEdRX1ZDdC1mQVVRV3RtNjI5dUgxSmllRVpubXZMNjdjMnBxaG5UVFRxMk1uQ3JGUHdrd2Y4V3BJb0tUVU1rbzJrT3FrV1JRODlNTVdGRXNNSHY2NmdBaGVEcm56cTR5RERFMno3WVdCNnVJMDA?oc=5",
+        "https://news.google.com/rss/articles/CBMipgFBVV95cUxQMmJFNklkMWRMa3VMcWJNakg3V3Joc2VUZ0lielgyVXZwUk9fRVpyVnZBN1hfZEpsSXVJcUZKNFYxeUp3UUVWeWtuQldFZ3dQdWV0NWNkRFAwQW9kd2MtekFvb0RkY283Vkt0ZkVxTnNNeDdqdi1oNjFxaTJneGVEbktwNmhRWjdsOWZXUUE3YndKSWkwdFBSTkoydGZUc0x0NmVVSkd3?oc=5",
+        "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZXphbWloLWZiYmNZRTNQVzhIQl9zRG53MHh0eFBNYXoyN2did2VUajV5a01CRHYtNWdXbkVSYkxGd3I2cUs0OWZRQUZPd0R2RnBZNXNJVXdrNV9SRHpMRkJ4WTg0U3FMRWc2N3lfckZUSXBIb3gxd3FVZHc4dlZiYVFWdWhUd0pOb21FQXZpV05YNk5mY1BrQTFoRzE3M0tIWUFBQkJnaUdrZ9IBsgFBVV95cUxPVm95X3hxczJrMV9acFVGRmFLeWVnUEoxMjJyeTBJcndOSFFMakZLMm1LT29UaXdtN1JzRzJ5UU8xdnF6YXZ1R0Q4c1pzREl4R0JYczlUM0dVTndmUno1bWNCU0pPYjhaLTc2bnhZVF9Dc0JVX0JkSHV6NTBsOHVDWW9wWm1ucEdINGgyYVZIZW1fWXkyRVNWYlV1VUFVdG1hZVB1dGlHSHc5aGNYemtOaFhn?oc=5",
+        "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOb1dfZm5SYUROZk1tNkpLZkdpRnNCQWs1dnI4N1ZUbk94YU1Cbkl2eVgxdFVCV3VLNldZaWVxRGhjdXIzSE5TZjdUMzBCcUliWkMzWExuVUlDQlVEVE9FVjFyTENpb1gzWllfSFZNUzBDY1ExX3JUcGdoNW1jMDZfMTdEemkyWFYwc0NSb0laSW1nZFRFUHJ0cjRUeGV5RUdVY0FCYTloSFl4QQ?oc=5",
+        "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPVjFzdWRILTY0R3p0ajRtMHJpcVJUUDR6N21UOHBPTngxTGtaWnhsMmx4aEtGYlB4WnVHd0k0eTlDeExwY1h1OFN6MGd1cm1YZEdHcE5kUHphMkd5cFViZWJab25Qb291Z0E2WGszWXl5bkNXMV8xVHhPa3R6SzM3QkdTbWh5YmVGMEpoYkJUb0RpSEpWVWg3MkYwVU1fRzhxVHhMajZncXRlTDA?oc=5",
+        "https://news.google.com/rss/articles/CBMirAFBVV95cUxQa05YOG56Q0h0NUpLZzd6WnFwVUpqNTdmdTZnRXNPQmhxNWhlcTBtWFl1TTNCZ3l1dVJrLUc5OVRqa3RWczJBa0k3WC1XUHdERFQtczlhSUNmTEpsMmhLWEtmU3podGtNYjRXT1AxT2RvZWtGd3F6T1Ruak5iRDB2OGwzTF94cTkwWVdWWTRYdWMya3oxT3AyODRhSGlGSWY4c3NJN0JVRDkzdVI2?oc=5",
+        "https://news.google.com/rss/articles/CBMisAFBVV95cUxONVhOcERYTFhnOE1QSjBCRXRKRFVhSnF3OFpvOE54aUpxaTF6ekwyN3NEX0pmbDRlU09taS16NXdNNzNnYnNzbzFzMTFrdnJKVk03VnNnUUpvMFFzdXBYbGJwdFNWeWNjUEJ0V1JHaFhPS0NmdXZBTG81UHc1V21nSjRGQ1ZlNjRHYWhtOF9zWFRLSTNxVHF5OVlIYWZOOS1Ib1VDb1BUTTJDdUNQUUE4dg?oc=5",
+        "https://news.google.com/rss/articles/CBMisAFBVV95cUxOUmRLSk1jUmVFTHNEeWhGU3pSLXJSY1Y2dGVHamk4S1dwR3hIRWR4THNWNWNaa2lyUnhQZFR6VWJjOVJPeHRCUzNsZmZkYnRfN3NrVnk4NEc4WEhxbDNEV3J6c0hmRkhlc1pTdGxDSWFmdnNNcjJXQUpCZ1pVMnZwcTBOVXBreVNoTzFseXo3a0NHZmlGVTV6Wmt6cFdUYlBtM0NRTDRCTkx2TnAyYmFDbg?oc=5",
+        "https://news.google.com/rss/articles/CBMisgFBVV95cUxQYVJxMjNWMEtXOWRDcWJraG0zVWxlUHFfN0tjLUJQMlA2Ym9BVms1bHgzajZzSkdCTldhLUtKZEo4eXUwTGpzOHA2ZDY0Vlc0RXM5alZFSU01V19POV9FRGlsN0dTTS0tZER4ZC1YQmZSWThMNFk1Y2hIMTZDZmkyZVE4Q2ZjclZrU1Y3cGE5NGJHLUVSZVRCSVY5Z1MzUEFNNmpYN29sT2d1dkQzcUpBa2J3?oc=5",
+        "https://news.google.com/rss/articles/CBMiugFBVV95cUxQVERhbjNuSHFIQVE3X2dIV1NuU1NvY0c0RzdsX1FCZGtwV09kZnVfaUZiaTE3SG5mVnZVWjN5eG1zQkFtWi1sMzI5R0N2czBPN1NkRWlFMGdXUm9tc2Y5MDFoOTV3dkRSbkpKLTlOdVJkZGh2SWNSckxtcTFoZndFcjBUaVRPbnF3MW9KWk5rNGtqYkZ2REZMaXdiMEJmSHpISmtoSGZqWGlnSEViU0syN2twYVJ4R2wtQkE?oc=5",
+        "https://www.rosenhondamilwaukee.com/",
+        "https://www.rosenhondamilwaukee.com/new-inventory/index.htm"
+      ],
+      "transport_limited_sources": 1,
+      "source_fact_overflow": 0,
+      "depth_recovery_queries": 12,
+      "depth_recovery_resolved_candidates": 0,
+      "depth_recovery_targeted_queries": 12,
+      "depth_recovery_specialist_resolved_candidates": 0,
+      "depth_recovery_fallback_queries": 12,
+      "pending_validation": 5,
+      "low_count_status": "pending_validation",
+      "recall_risk": false,
+      "unreported_official_result_urls": [],
+      "strategic_coverage": [],
+      "strategic_follow_up": false,
+      "needs_follow_up": true
+    },
+    {
+      "category": "F1",
+      "candidate_events": 9,
+      "watch_topic_discovery": [
+        {
+          "topic": "race_schedule_results",
+          "queries_recorded": 6,
+          "resolved_candidates": 0,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "honda_aston_pu",
+          "queries_recorded": 12,
+          "resolved_candidates": 8,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 2,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "fia_regulation_development",
+          "queries_recorded": 14,
+          "resolved_candidates": 9,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        }
+      ],
+      "watch_topics_unverified": [],
+      "body_events": 8,
+      "body_events_without_previous_updates": 7,
+      "no_material_body_events_without_previous_updates": 0,
+      "headline_only_events": 1,
+      "decisions": {
+        "publish": 5,
+        "pending_validation": 3,
+        "no_material_update": 1
+      },
+      "final_cards": 5,
+      "source_checks": 12,
+      "unavailable_sources": 2,
+      "resolved_searches": 28,
+      "unresolved_searches": 8,
+      "coverage_limit_reasons": [
+        "unresolved_material_body_candidates",
+        "unresolved_searches",
+        "source_unavailable"
+      ],
+      "body_claims_without_fact_text": 0,
+      "unresolved_body_observations": 11,
+      "unresolved_body_urls": [
+        "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNOGJtOTZGdGVfY3ZIeFhlU1ZCYWQ4SzFrT3FYRlBlOXI4TEpNcFZVWnROUkM4TXk0RVdPYW9Ud0RWOXFmWF9zbjNMMzQ3NGF1QzFWT0tXX3psVjRQY05scjI5eUJReFVpU3IwLWk1QmIzN3ZEeXBnUjFwYVFleGpRQ1ZFV0ROeFNBSEt6bjlGQ3gxbnlNXzJXdHJDcUpmNE14czc5TUFEblVwTktVZlRwVjRIbXNTV3FqX2dzMGxFcW1ZcUViNGdBMzNkci1SVy14dC1BMTRsVXphVVVEbXc?oc=5",
+        "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQVnp3djBjbkhYczNlemZ2Q0ZhYzN6SmZxM09DUE9DcWZRVUFoQzV1ZXlnQXE4WmVlOXE1cUJwalVzXzJBTF8tMC1jTXB0REM4RkRQSmlESUhrcVlsbGNDX3N1Xy1NOWlVZDFOdnhhdW5JQWVFZWhDZlFqaVhuXy1WaWlGdFRSLWMyc3A1Zjd6Z01RU01SY29iNmUtZzM1MzZla1FTbDJmTzJreE9teEtFNkVwNFdfMFNCcHowTlFONTlkOGRxc0pXV2tHWmJmY2FDaTJrWklrakNacTFoNzl0NERIbmVraUEtbnVGXzNzTVo?oc=5",
+        "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9lVXoyYjhNM0gxWjhaNUF2UkhPS3VoMVN5VnBfTDEyT1g5RU9TVHN3MDExWXRLX1hycDZyWlB4WFVHemJQcHF0bElZOTZrOTZHZ0F6bg?oc=5",
+        "https://news.google.com/rss/articles/CBMixAFBVV95cUxOQ2FYa2ttWV83b2pwdXM5OGV2U01uNkNwU0MtSnptdElleUMtQ2o1bEliV0hza05NUTVhaWFvY1VZZHZLUDRKVkNUMjlRVXhPUHYtTVZvdlNvUndxMUJkV0NLQzUyR1pnWWF1NGtKRk53OHphVVRNcmJfdkpVYlFQVldYcjlpNGxjV21CS0p5M1pSUERPWmtMNXY4UFBWUFV0QUhVVjFrWGduYTV1OThkN1FXWjFCeTk2a3Rmb0ZtSjFUQWMy?oc=5",
+        "https://news.google.com/rss/articles/CBMizAFBVV95cUxOdXdKbEdYaFRSakdyUEtEUHJWWUZJeTRuSzl1Ym5wTV95U21PZ0c1WGQ0RU9LalUzQWVEaHdEUkFncTNBY3dGWk9NS3lrTGxKSzhJNVJCSVpBdkdzZGZ0ZUxwQ0JrVDJ0TlhBbVZ0NlhwSlZOemZULTcyU3pfaHhHUEVEV3ZpYnpMVFFnc1lHYWdqM2JkQ055UkY2YnV4WFFkN0FZSnN1OFo5M3NMd1RuWnFaZkRkOEZLWW1GcXVST3FNV1p2UXdqWlMxRlQ?oc=5"
+      ],
+      "transport_limited_sources": 0,
+      "source_fact_overflow": 0,
+      "depth_recovery_queries": 6,
+      "depth_recovery_resolved_candidates": 0,
+      "depth_recovery_targeted_queries": 6,
+      "depth_recovery_specialist_resolved_candidates": 0,
+      "depth_recovery_fallback_queries": 6,
+      "pending_validation": 3,
+      "low_count_status": "pending_validation",
+      "recall_risk": false,
+      "unreported_official_result_urls": [],
+      "strategic_coverage": [],
+      "strategic_follow_up": false,
+      "needs_follow_up": true
+    },
+    {
+      "category": "SpaceX",
+      "candidate_events": 26,
+      "watch_topic_discovery": [
+        {
+          "topic": "starship_status",
+          "queries_recorded": 13,
+          "resolved_candidates": 27,
+          "unresolved_queries": 4,
+          "leading_signal_queries": 2,
+          "status": "unresolved"
+        },
+        {
+          "topic": "dragon_iss",
+          "queries_recorded": 5,
+          "resolved_candidates": 6,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "business_contracts",
+          "queries_recorded": 11,
+          "resolved_candidates": 22,
+          "unresolved_queries": 1,
+          "leading_signal_queries": 0,
+          "status": "unresolved"
+        },
+        {
+          "topic": "official_launch_manifest",
+          "queries_recorded": 8,
+          "resolved_candidates": 5,
+          "unresolved_queries": 1,
+          "leading_signal_queries": 0,
+          "status": "unresolved"
+        },
+        {
+          "topic": "ai_mna_compute",
+          "queries_recorded": 17,
+          "resolved_candidates": 25,
+          "unresolved_queries": 2,
+          "leading_signal_queries": 2,
+          "status": "unresolved"
+        }
+      ],
+      "watch_topics_unverified": [
+        "starship_status",
+        "business_contracts",
+        "official_launch_manifest",
+        "ai_mna_compute"
+      ],
+      "body_events": 24,
+      "body_events_without_previous_updates": 10,
+      "no_material_body_events_without_previous_updates": 0,
+      "headline_only_events": 2,
+      "decisions": {
+        "publish": 13,
+        "pending_validation": 13
+      },
+      "final_cards": 13,
+      "source_checks": 14,
+      "unavailable_sources": 1,
+      "resolved_searches": 37,
+      "unresolved_searches": 39,
+      "coverage_limit_reasons": [
+        "unresolved_material_body_candidates",
+        "unresolved_searches",
+        "source_unavailable"
+      ],
+      "body_claims_without_fact_text": 0,
+      "unresolved_body_observations": 136,
+      "unresolved_body_urls": [
+        "https://ir.spacex.com/investors/default.aspx",
+        "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5HdXVNMXFMalFGN0VLYWd2OFZEeEZidE5GeF8wZzVma3MyRk1ucGtBSlEwckEtamZDM240?oc=5",
+        "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1zMFBDdWk1TU1GMzh0cDNmbFh3TlVKbm4wZjZ2cFJRVjdqM1JuLXNhbDcwN3dCVHRVaW5UN0RYbVRfSHo4NXpZcmNBVjdxeDBUaV9tV2trdE5iSEtPS2NSYQ?oc=5",
+        "https://news.google.com/rss/articles/CBMiZkFVX3lxTE41MlhrOUpvOVhjWUN6X1lYMEdPbExpUERWaDBoWHRaRVJXWFpSaUJUZXlaV3FzY3NZOFE5OXZUbkxUSTBTSnhZTTR2bTh1ZFVfbnNNQWVCRFQxRURFN1BzMjdoMXFOUQ?oc=5",
+        "https://news.google.com/rss/articles/CBMib0FVX3lxTE8xdm9adS0wYWNVVzZURGpia29ZdWU0NV9FRk8xemhjWkE0Y3RoR0Ixd2luei1hN1NBdEFtb0ZwMVVOYkxhMjY3YmpLbk1SLVp5OE5Yc3NQTXVJelpzV1AwWWNwOHNnRzZEWV9tLTFfUQ?oc=5",
+        "https://news.google.com/rss/articles/CBMibkFVX3lxTE5EQ1NuOTdhWFhHOWJQOElCVUJRU2dCSlE1WEplY3F4UjhGVzlfbHltQkRsV0F3QzdSQXA1Z0ZIemJHN3F6bGNTTE16Ymx5LUdfMTltWXhEVGRoRHRIYnBqaDRxRzBGQjBHNG9LWWVR?oc=5",
+        "https://news.google.com/rss/articles/CBMicEFVX3lxTE9tZmdwVlFxSGFoMUNtWXpJY3U3QXQwbXNGVmJZYlVWTjF5bjZzM3VYd0ZFZlRZUUFMSV80T3lEVFBQN2hTNTlveXdPX2txUTVmZ0hqMzVzcGl1U3AzTjJvMWdfRjhqRHo3YUxISHVERTM?oc=5",
+        "https://news.google.com/rss/articles/CBMieEFVX3lxTE1ibEFnZ0g5WXJnck01bHZuUW50STlYd2lqeVZtLVd4SzRpWUNlWGhRMHNqOUhQVDlyOGxnWmpUdWcxaTZmX01jTGhsbFFnNXZ6WnBtQzBGVjN3WDJtWEowVmZkNzRNczQySnpmRDQ1Y2J5V3FrcEpmTA?oc=5",
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxNRGNPVnlLUE4yRHJWV2d6cW1EcUthYXZicUdEWUFMTU1KbkdKaS0tWHN2T2xNeHd3bm1RTlNGRmlFT1ZGTFFlV2VmX0NoTHhrNnhZWUNPX2V4dHItUklQS3pnTTNQekVUMjY1clVVUVAyMl94MkJSOTJCcWlEQWFuU25IbG1obmM?oc=5",
+        "https://news.google.com/rss/articles/CBMijgFBVV95cUxQejZqamtLcENianFCNnRhRzdzWW1BajBuV1BTeEoydGRuREFsMVYzdVJVYWdWOVdUQ1RkVndYeXlueGpQMkMwS0tzbGU0dFYzMEh3UVNURGE3SVc0ZGFlOGZpeFNESW5ZSGlIR3Z0WjdCZHg2dlllM3pzVnZEWXNMUUdjTDlfc1ZLaFlXc2tB?oc=5",
+        "https://news.google.com/rss/articles/CBMilgFBVV95cUxQVjRyOFh0MDdfbUtfYUJFNnBqc19UdEZFS01pRWlqeXpNNXNPQ2d1TjBRZDVQaGtFVjhkVlhjenZ6eWgzaXg0NElFaVg0b0RoQnJRNnBjTGFQNlBsUTJockV4MVhuU1A1bGJTUXE1al9pM2YxQklsT3NUWjZaT2t5TWZqSDZ3UDh1MTdFU2ExcVZydDVqRVE?oc=5",
+        "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNU9UMFVabFZBMW9RWHFxbjVLRWM4UkhqbnZHNktNZHJYbWpUdUk1NHl4UHZmNzF0Z25tTDFnZmZpTENGOFpHeFg3aEI4bzNPZUtqdnFMS01GdzVqS0xXQjJQbGRPN0JnSWZ6WjctUmdvYXVsVTI3RE9fajYzeE5xSGpZMDVqVWc1Z0JhUE5waldTWnI2Tnd3?oc=5",
+        "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSWhmSU5HczhoVWhqOXNOZTJKTlpjT2EtZXJEX0lJeVUzZWdWUm5Va0VWMmJ3d1NtYk81Ri1DOHhrTTNXLU9nd0JZSWtOT1hiVUtSVTFuNVpyMUFDbkJJbnJxZzU0QXlpa081RDNSLUQ2UUFlV1FlLWhUZGFCeTl0RHZHVmxhdE1PN3dLUEVHdkRDNnByZDNR?oc=5",
+        "https://news.google.com/rss/articles/CBMiowFBVV95cUxPazg5LS1aa3ZDRGlwNTQ5YlVBUGNSNEVicm9nZW01SjgzVV9oaFN2SlpZb1lneWV5bDlSSG9mRFVMYUlKU2N3OHVPNEJYV0E0cU1NWHlNVTM1cS1yTy05WmhURzBLRnQtZzMwVV9fbTA5QmJhVXNYNk9rSVJlem4wV0FfYjM0elVJSjdIWlBseUlScmFaZkFMMl91SU16RjZLUlJ3?oc=5",
+        "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUTUyalJCTjVldmhxSlhvM05XOHJmTnVfYlUzTEVrdFJORzI3cGN0eDUxb2pDMFlvSkNKcGh6R3ZUR01zcjVxR3p3bURVQWYta19PWVFPY202X1NrTlByVXBhV2I1WXUwT1FBc0ZUQWtxemlnUW41cXM5LVVfS0h4dGR2QkVlWVlqbjBzQmVIdlowN092Q1hib1FtVjJEbnY0bHgxWUdlQWh5WUZRSHc?oc=5",
+        "https://news.google.com/rss/articles/CBMirwFBVV95cUxPbUJmblBLZnhzS3pzb0N3Q1FrTkJJTk8tMk85ZWFXc0xxaDdYVmE5TU9DNW1kUzNqLXNoU2NNYjk3el9LdV9LYkZqcTFaTTB5R0JZTzY1b3k5azJMNld5X3lkeGd4RjNkd0hvdFdSNHFrR3lIaEhmZGFUQ05jdHRMQUktRkNLNGx1cUtrdGVNOWpPYWQzTHdBSEp3c29zdUw2ZUZBMExTRmdYQS1uMEpn?oc=5",
+        "https://news.google.com/rss/articles/CBMisgFBVV95cUxNN1UwRlVkeEpCbkVSSnNmTURPWXF6UVp1S3hXMjhvWmhXMTFRcTFtVFBvbjJNcVpYRUxKNzBJVnVmTVdtUFFwcXktMXhyYmVvY1BXZWNfNlB1SnJhZUl5U3dva2JFR05Oa1hiSksxeHVPZ1lkak02Um5lX3NjaUF5WEZlU0lUU2VFaDhpZW96RHd2WVFFTDd6Vy1EZHk5TDFQay1HakJaUGZwaG1SQlZwQnlR?oc=5",
+        "https://news.google.com/rss/articles/CBMitwFBVV95cUxNbnY2OEF3eG81T2ZqQUZJMTJ0VUhFemd2LWNORGJ2MUljNVhabW51dnF6MjJPTVFrQ0F4aGFmdDNWSHRxUzZyaVQtT0FSUF9KMlMzWC1YU1ozX0g5anZ4My1uLTNZNVZBN0xzSzBDUUE3NWVXX19URFduaENQTFRTSHlDcFF1dk4zZXo2N0JRSjVLZUt1emp1ODhXVHdNMVhidnEySWs3T1FaVnVlNWRkdERRZ1ZGV0U?oc=5",
+        "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPM3czNmxXXzNyTE01OV9VSDVOb2pVNG04VzBXX0wxMHpLX0JtaWVTa3JQQjllZnVuSXpIQXlwN2xpcXlRV2hHRDh0UGdHeDRnR3dSaFdaZUlzd25ZOS1DM3duc1JvX2c0X29rMjhRWTVXbkRGMXR2aklEbWEwTnoyNkhqZjBQUVQxYmhmYXVSSXo3Z1dnWkViRTB5c2pkZ285b1VXanp6R2ZjUGtCcVBIbHVrZmJWN3Fq?oc=5",
+        "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNS1BNU0dmTllHT1daMWJvM3Jhb3JBSnhTRHZMNDU3M0d2M0lJc19DTzFEZTloa2ZJd1V2UURqYk5XRUM4TGhFSnctMG56TU9rMHRLMUl0RXRXS1RxemYwQWVuSmtaSFFsN3EwMmRWRHlnZW92ZTBKeE5HdGd4MVc1YjZaTFdoeXhfbTdqb19WTUljTlpIeHgzTzNEWDZqT21NVGs5RXJWeUxCanhEZ3E4aHE2MjVLTVAtMXFV?oc=5",
+        "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOd29PdnhnWElySnZvZGlhemdoVVJXN2hMSGtuOFBBQ05Dbm1GTXNwWklIcVhFNlVmWmtSRzVvb196NFk4cklfc0Z4dWlSMF9GQlB1Vkg4ZGlBLWNwNUJmQTAwUHFhX1FyU3NKZ3l5aFBuWWg3Y1A5bnN3eXduYXllZVZSMnU5aVAyZnFQNkZKQUl3U1NrQk5OQmliQ19KOXNNWC1zb3YzUzZEWTMtdUl1c3VrTXZzNG44REFn?oc=5",
+        "https://shop.spacex.com/",
+        "https://www.spacex.com/",
+        "https://www.spacex.com/launches",
+        "https://www.youtube.com/@spacex"
+      ],
+      "transport_limited_sources": 0,
+      "source_fact_overflow": 0,
+      "depth_recovery_queries": 10,
+      "depth_recovery_resolved_candidates": 0,
+      "depth_recovery_targeted_queries": 10,
+      "depth_recovery_specialist_resolved_candidates": 0,
+      "depth_recovery_fallback_queries": 6,
+      "pending_validation": 13,
+      "low_count_status": "pending_validation",
+      "recall_risk": false,
+      "unreported_official_result_urls": [],
+      "strategic_coverage": [],
+      "strategic_follow_up": false,
+      "needs_follow_up": true
+    },
+    {
+      "category": "日本経済",
+      "candidate_events": 9,
+      "watch_topic_discovery": [
+        {
+          "topic": "prices_wages_boj",
+          "queries_recorded": 6,
+          "resolved_candidates": 0,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "employment_consumption",
+          "queries_recorded": 23,
+          "resolved_candidates": 43,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "investment_policy_markets",
+          "queries_recorded": 47,
+          "resolved_candidates": 82,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        }
+      ],
+      "watch_topics_unverified": [],
+      "body_events": 8,
+      "body_events_without_previous_updates": 6,
+      "no_material_body_events_without_previous_updates": 0,
+      "headline_only_events": 1,
+      "decisions": {
+        "publish": 8,
+        "pending_validation": 1
+      },
+      "final_cards": 8,
+      "source_checks": 11,
+      "unavailable_sources": 2,
+      "resolved_searches": 36,
+      "unresolved_searches": 25,
+      "coverage_limit_reasons": [
+        "unresolved_material_body_candidates",
+        "unresolved_searches",
+        "source_unavailable"
+      ],
+      "body_claims_without_fact_text": 0,
+      "unresolved_body_observations": 50,
+      "unresolved_body_urls": [
+        "https://baike.baidu.com/item/%E6%97%A5%E6%9C%AC/111617",
+        "https://news.google.com/rss/articles/CBMiSEFVX3lxTFA3VlNocVUyUjMtYmNBUVBSaVJaMmxUSEZFeDhrZ1Fock4yc1kwQWduWXRYRDEtLVF4bXFPeERPSkowTW9kTktscg?oc=5",
+        "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBmamZmZVdNUlJ4dTk5VVB6UEQxMGpBeG9nQko2VkxIVjhZOXlhcndDa1FaTWNzTkxmYmF1OHFCMDRjWVdQVTFZX3lxNzNvREU?oc=5",
+        "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1XV2tiVDByZmlOcXloY3lqSDdCdHFseU82WV9OYTU2c1RtZXhyc2xGbk5yUUFWNWM3MXc4bk1VaF9NdGY0T3c1eC04VlRjMlowN2pR?oc=5",
+        "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5JRklnR05aS29teDBkVHFYMlRmQjRmOUtON1Z5c1U3SG9nRGxUblhQbjMxdVczX0l5NWE4cWFXN3Rad1lPTXpZWW52dWVITmpwY2c?oc=5",
+        "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBNZTc2eEFsdzE4VXhOOG1JS1FwSkVQek9MeVlrMUpCYXloejM0QnI2ellUSGFqclNock84Z2NvYnl6SERiQy1ad0gxZU9OWFplOXNzWC10VkJrSjRheVE?oc=5",
+        "https://news.google.com/rss/articles/CBMiYEFVX3lxTE12S3pyc25pRzlkck5zaG9LcXFURnRkTjdtT2VzQkkxMVdaTFFOT242UXp3eEd2MlBlN2xQNjllZEZzWHFCYmZKRzlRVjdnZ0tiVnFvckU2SkdNaWhnd0IwTw?oc=5",
+        "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1fYkktZW5zbklNU3gyRGxyR0sxZkQ1NDM1aEtmdVU2UlZQb1JpOU9rZHNRUmhSMUJMU0FxYmNhWk51UUR2bkhxb2hLSGlGWll0VmdFd2tVWk9NTEhBMmFyTg?oc=5",
+        "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9TbFVfRVBCSnpDOUtXM1A0RXRVMFRKWmJKXzZTN0pkamRHVk1aNTJmVUZ4emU4U2I5VVFzXzMyMW9iMTR0Xy1QWDA2bFJNS3lBY3FpcklWSHhEWDJwNmNrRg?oc=5",
+        "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1IeXFPLXdCNnRBWHNOOHY0WVFaN24zNDdQeHhuSk5GN3BBZGFRVnNwRVhYd0dFWUpDdVdfWWxZcVJsSjRlZTNFZ013aW9qS1liY2VvcS0xMllXSHNrVmJ6bThoWWZwOVE?oc=5",
+        "https://news.google.com/rss/articles/CBMihgFBVV95cUxPWmMtNlhkX0VLX24zMU91Wnd2RTFsQ0lwbkp3c3h6LXFSa0dfTGtFenI0Q1NLSjdzREJ4cUtSWWlCRFp4SlhJYzNWbnZOYndCQTNiZ3NPT1pBVkFpdTBoOVFXU2pSOFZic0NlMnVQSk9JS0xJNmNBSTZTdllReWdYaXZ4cjVKZw?oc=5",
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxNMXpVSklMQ2w5ajhPY193ZEZnWDZ3ME9MUmE2ZnlaR29jbThnSGFUUVYyZFFBOE1HXzMyWTJ3dGhxLU51NmNqaV9EVlV1cjJjaHlsVnZxWVdvN0ZETEgzRy0tMVgtb1JnSWYwUDBKYkRiS0JqcWxTRG5UZDBvZGNQNW1qOVZEWWM?oc=5",
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWEFROWhQWE5CalJqRTVzdm9MZzBNTWZ1Q1FRZnladTE2XzlSNEp6UmI5MWxLcnVVS2RKQkI0Y1dEbWprbnJMa2JVRVJLNVF4dUo4WlZGZVJtRVVDdVluRFdQRlhVVTAtcHJuZDI3NE1KaXQzNTVJSHpfV092REJXRDNYQlQ5TDg?oc=5",
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxNbnl0QlZXelQyTG15T0FvYzFwWXhRTnBKaU9uY01yWVZPMmFjZFp1UGJEMUJxY1RTX2NkdDY5WFVzOHJaY3pUajdGZFd3aE5IUVRPXzhoZ2ZDODg2VDByZVh4RUp5NlVsQzZyYkY1ZkhaaWhtb3BtU0Q0anVRZ1hBR1hkQXBxUGM?oc=5",
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxNclM3YnpwRkZHRTFueVdPeVVxMVRTQ1NZQmRVZXVDQm9QNmc0V1RPMnowSThnUEhrbGVNZFN1YlFwTHE0ZGk1UVdobDJYOTRJdlU2VVF5b3FNeDM1aUtVUzZHLWxxVlY5LUVyWldmajZPNlh5bGswVnNQd2h2UGNFcFFubWN0bmM?oc=5",
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxON0VKRTh3VThJZG10LVU0WXV0eFFsanlWTmwtMkI1QThoRmZvN3hZYURpUzVjOE0zMW9PTDE4T3hEdG9NaHNONUJDZkZvTDZoeWxnejhWaHNCYlJzNFlDblZOakxFSDRGUUxFS2ZWU0t4WFlkWXVra0NUUmZ6LW5XQ05SRk8xaW8?oc=5",
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxOUDR2YWw2aVhrTkFlZ0dya3M2RHA1Z0M1MjdIMkJqWXNRcDZXQ3k0NGFrblVhbTlCb2JzNjFaWlQ4YURIYnBhY3hJYnRqUGllZ0U5NGtXT01tZjN3NExCV1ZfWlByUVVZRlJGaXlKcDM5U0UwT0dIREFxSFo3ckFacDJiWV92NlE?oc=5",
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxOX19pb3Z6RVZ4NGZra0lyYnl0Ulg4NE90aGEwbGxkS09rTG5LdEpVajU5QmlWbjIxTWxNYXlUb1RWSzN6NHJvZEdqdlhPUzBlNkhWRjFVTDByZkVqcGJULXJCcFBtbjlnYmlXTG1SYWRKNTNkUDEyZjlwMEViaDVUdXM0T1ZoNzQ?oc=5",
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxQR1BzTEdMUDZEWVU5dHY5VmtNaHp3UDFPQm1tQVluS0NaZkthV1I5WDZUUXR1alpLWjdnbkxOb0s4dVFPVFkyWmE3Qms2N1JONGpmWWtkLWt6ZVY5a3FrYVduamQ0eHZuZHl1bF80UExNNmcydTVnSTRnMTRQUG8wYmtLSzRrczg?oc=5",
+        "https://news.google.com/rss/articles/CBMiigFBVV95cUxNbzFLcURjU25OU3BQNnVCRDlGbFFxbGZSNnZ3YjRTOS14YXZtNG9rSm4tSEtoTkF5czdvdDYxLVFfUzA2TEpEUEs2SDRLZkY4UTlFMXhiVVhiRDZpdmdLRkFRTjlTY0wtSU56OEZ4TjU2Q2NZT0pFcFN0QXJXOEN5NzY1WGloRllQbEE?oc=5",
+        "https://news.google.com/rss/articles/CBMijgFBVV95cUxNTDNHcWtLYXJNbjZ4VXQyX0Fsd08zb3FNXy1WSy04OGVVdzd4WTl6dE5GdnVfbl9jTzBMWk54MHpSRHFSQ1pwQXRELTNiVTlzVENVQWx5SEFQWjhMT0ZCYnVvdEVfWGZWUUVSdW5lbHk5WmUxYWxuZ3ZzWTlGNTIwdURZYUtULVRJUFhkajBR?oc=5",
+        "https://news.google.com/rss/articles/CBMijgFBVV95cUxPSk1sQWdUZDc5bHIzZ3NYM0x6N0QtMGdVN21STHByRi1FbnJXVm1nVWJCRGl4VDJZbnNwQkdsazhkcnpMOUQ2LTdNd2liQUVRb2plc0xuRDF2anVhc2ZxQ2JQdGZVUFFYV0dYTEVDUEdiTC1tTlV5WnBqT2FoR2R0OFpQTEQ0N096YUtLUkpR?oc=5",
+        "https://news.google.com/rss/articles/CBMijgFBVV95cUxPTmNfZjIyODJ5YnRpUXI1V2ZCQWZHaXRuZ3NCVWFmQXM2aVgzcmFOSlp2YXp6NjBYalgyMVZTbVpLODA4VzFCRXQ1bmJoaUVUTVh1QlRlUGZfeFVQcjlUbW01a2tNa2pJQ1lIQy1CN244TTZDWWNFUko1TUVfdUxhWGU5M3p5TnV0WGVSbzZR?oc=5",
+        "https://news.google.com/rss/articles/CBMikgFBVV95cUxQQmlZT1RKMDBfalhxVDRqWUlOc2dWQk9TLVpEdkV0Y3F5Zmd4aVAwMHltY3dIWkFhNUtxOW1BV014Z2k1ejBrb3pTTXNVNDF2X09YdEUyLU56ak1LVFhuek54MEZYTnZ0R1BOdkhHVTY0Q0tyVm1kVVhkZG5wYXlkbjJaY0VDU1NxV1BRU25CVG1GQQ?oc=5",
+        "https://news.google.com/rss/articles/CBMingFBVV95cUxPbmFWTUpjb0dydHpvd3pfd09UbElLd3Rhd2tBQmlVR2hYdDZRR3YyNm9aSTBXTU9ya2dyMFlISHZiTW0ydUdBTzJSeTdOS3FBUUJjaURFcWhGS1pZdVNfZ09EeFh0cjFVZUh2Wmw3ZVlEOWluek1uX2JPaE10eDllWXlUVF96NmlFQUxlWHc0UnltTDVIVi1Sdzd5TFZtZw?oc=5",
+        "https://news.google.com/rss/articles/CBMingJBVV95cUxNeVdZcmdoNXppSWJCWE5RQlB5VHRwdWhnLU9DOXVXRTQzV201UWJ1MGtXeFJXUmxWMU4ybEhkaXV6S0tJWk9Vb1dTWWhCMWtRM0RHUlNOa2VoNlZTYU4wVzNTSk9lYkVBT2lWdV92aU1ETzk3aVRxOFE3ZEdic3dUMHRRaklSbV9JWFRHYndHRFk2bjBTTDQ5ang0YVlpRUtyS2N4dGJjVTExaTJOSXYxMjFaU2ZpY0ZsdlBpdFJmS3dELW9sVFJ1Q3ZQVDVtSUZhZl9yYTN1blRVcTZUTmhUamd5SXYyakROT2haU29uYnlSYl9qUVpjeGpZcXNfNW9iWDNaZTVWcTFkMzdwZHhXVGluR0VCRXk4b0ptVjNn?oc=5",
+        "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTkVaY3AzaThrOFkxLXlxX3dENDdMN3lfTDU2SGRPQk1sY2tEYzd6U2NHc2JVQ205Y0xLRUNLY1Z4R2pXSU5laC1IeTJKd3VRTzdaMEU3VmhaN1JrOTRhcDdjX2NnSC1vR2RDZzhyRUZ6Z1ZrR1Y0TU1oLUN6LVJwNXYyUV9YXzEydHN5Y0NPSHBhRUNabjk2c2MwTFRua0RBV2ZJ?oc=5",
+        "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWU5RY01SSHV0YjhGeXhrYzJsTVBxMUxmLURSX0xrVjhObS1zOE5EcEx2VF9INFN6dUZaNFNKb08tc01MS3BzSmdHbzRoRGh2a01mTWJSQmlHdjF6MVNBOU1Rbkk2YWdqblhITjVEdE5pZHFjTjR1cGZURzFqOGdXMzc5d0ZwRjNLVmJVdmxOUzBZRHdpSkxmMVdxYW44R0ZaT3k4TGR3?oc=5",
+        "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNUmdUOHRFTmN5ZV9OZC1xN2NoMnhVaFNyMWloLTZtZzhfdkZ3Tm43OU1PaWRsY3NCVmNtaVNYVGxQS0ZhRERxT2t3cU5qREljZU1YM1BPQmZnRlZORE1VUTRINUZCczJXRXMzUmdqdHhPaUpKalFyN3hEUVFoYURtVW9LMDlMQWxQSW5VajdHZzVhSFZGX2ktOTJjUWhLbzU2bWV5bkJYb1k?oc=5",
+        "https://news.google.com/rss/articles/CBMitgFBVV95cUxPcjBRSVBzUjN4MXZKQUtBTVQ5Uld5NDExNlhfUG5oLVFxUnp2b3phRFhjd0ZfalpCcDJneXc1cERXOHZ6TG15REIyUWVpNUVzU3MyTndqWXNqeHpNZ0J1VkZYbVd6Q2NGRFh3R284S2xaZDJWZ0l0ZXp6Z2ZCalBZUnRDdllaRjRfRTRrTXhqSU52MFRMRXdJamwyR0lodHIzX1dkUjVnelhVMFlxRkU3TTloekd3dw?oc=5"
+      ],
+      "transport_limited_sources": 0,
+      "source_fact_overflow": 0,
+      "depth_recovery_queries": 6,
+      "depth_recovery_resolved_candidates": 0,
+      "depth_recovery_targeted_queries": 6,
+      "depth_recovery_specialist_resolved_candidates": 0,
+      "depth_recovery_fallback_queries": 6,
+      "pending_validation": 1,
+      "low_count_status": "pending_validation",
+      "recall_risk": false,
+      "unreported_official_result_urls": [],
+      "strategic_coverage": [],
+      "strategic_follow_up": false,
+      "needs_follow_up": true
+    },
+    {
+      "category": "YOASOBI / 幾田りら",
+      "candidate_events": 1,
+      "watch_topic_discovery": [
+        {
+          "topic": "official_release",
+          "queries_recorded": 4,
+          "resolved_candidates": 0,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "staff_social_x_instagram",
+          "queries_recorded": 4,
+          "resolved_candidates": 5,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "live_tour_performance",
+          "queries_recorded": 4,
+          "resolved_candidates": 0,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "music_release_chart_tieup",
+          "queries_recorded": 6,
+          "resolved_candidates": 1,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        }
+      ],
+      "watch_topics_unverified": [],
+      "body_events": 1,
+      "body_events_without_previous_updates": 1,
+      "no_material_body_events_without_previous_updates": 0,
+      "headline_only_events": 0,
+      "decisions": {
+        "publish": 1
+      },
+      "final_cards": 1,
+      "source_checks": 10,
+      "unavailable_sources": 4,
+      "resolved_searches": 2,
+      "unresolved_searches": 16,
+      "coverage_limit_reasons": [
+        "unresolved_material_body_candidates",
+        "unresolved_searches",
+        "source_unavailable"
+      ],
+      "body_claims_without_fact_text": 0,
+      "unresolved_body_observations": 46,
+      "unresolved_body_urls": [
+        "https://en.m.wikipedia.org/wiki/Yoasobi_discography",
+        "https://ja.m.wikipedia.org/wiki/YOASOBI",
+        "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9wQXpMMndEYUpzako4UWN6bGZ2YTRVb2tfRUdKV0dtWWw1RV9Va3h4NmZFUjVsLXBCSTM1cFpOajUtYVRHRHZDeHUxcTlJZUlmNDB2TVZEVVZYZllDWFZDNmVVM2Y?oc=5",
+        "https://zh.m.wikipedia.org/wiki/YOASOBI"
+      ],
+      "transport_limited_sources": 0,
+      "source_fact_overflow": 0,
+      "depth_recovery_queries": 8,
+      "depth_recovery_resolved_candidates": 1,
+      "depth_recovery_targeted_queries": 8,
+      "depth_recovery_specialist_resolved_candidates": 1,
+      "depth_recovery_fallback_queries": 8,
+      "pending_validation": 0,
+      "low_count_status": "limited_evidence",
+      "recall_risk": false,
+      "unreported_official_result_urls": [],
+      "strategic_coverage": [],
+      "strategic_follow_up": false,
+      "needs_follow_up": true
+    },
+    {
+      "category": "アジア経済",
+      "candidate_events": 16,
+      "watch_topic_discovery": [
+        {
+          "topic": "ai_compute_semiconductor_controls",
+          "queries_recorded": 17,
+          "resolved_candidates": 10,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "india_macro_policy",
+          "queries_recorded": 4,
+          "resolved_candidates": 0,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "vietnam_macro_investment",
+          "queries_recorded": 4,
+          "resolved_candidates": 2,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "china_macro_policy",
+          "queries_recorded": 15,
+          "resolved_candidates": 20,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "india_vietnam_markets_supply_chain",
+          "queries_recorded": 11,
+          "resolved_candidates": 24,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        }
+      ],
+      "watch_topics_unverified": [],
+      "body_events": 14,
+      "body_events_without_previous_updates": 13,
+      "no_material_body_events_without_previous_updates": 0,
+      "headline_only_events": 2,
+      "decisions": {
+        "publish": 7,
+        "pending_validation": 9
+      },
+      "final_cards": 7,
+      "source_checks": 21,
+      "unavailable_sources": 5,
+      "resolved_searches": 14,
+      "unresolved_searches": 6,
+      "coverage_limit_reasons": [
+        "unresolved_material_body_candidates",
+        "unresolved_searches",
+        "source_unavailable"
+      ],
+      "body_claims_without_fact_text": 0,
+      "unresolved_body_observations": 14,
+      "unresolved_body_urls": [
+        "https://news.google.com/rss/articles/CBMiS0FVX3lxTE40NWduaEF4aUtvVXltc2lYRTBtYnluQzFyQXdMUEI0dXJ3ZWQ2RWlHdFRUMTNreUNHanNwd2hKdFJMcjZQSVpac0VRdw?oc=5",
+        "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBJa0ZQZktGM1lhNlc1bWh3anlZOFR6YlJFUjZyRlJhWkh1WjViODdwcndES21ZNFV2WnQ2WnlZUHh0VmhianRrRQ?oc=5",
+        "https://news.google.com/rss/articles/CBMiUkFVX3lxTE00LWhicWx6eFhYenB1OFY1bEdLSVRqQWs5dXl5Z1VKVU1BbGl0TXIxNm9vWFpidkFPSHVkYzFnMUxaUUpyZENlZTdRTm9pWEpDVHc?oc=5",
+        "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBjMGxaaUE5LU1OTkxiVjJtNU80N1R5Y0NWRXNNTGttUEJkc1hZbURlS29sNl9GQmdoV3diSkxIak5xVm1OY3VZWF82QXFMOXFjcHZ4MXRTR1JCby1C?oc=5",
+        "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5VRXZDX05KNllidV9ORW9iZnVNNnJuNWpTajBsV1NPZkdtMlJfZ0NkY2p5dFFLZTI3X01VM3cxMDA5SlZ4ZTRjVnhOWDdHaUpoSnVSOFkxZVNEcHVpWUdyd0JnREdaeUE?oc=5",
+        "https://news.google.com/rss/articles/CBMiakFVX3lxTE9mZ05mY043emxKRXVWbTdYTE5OSTlwMzlTdWc4eGVBZU1Za3VwbGdPNmJLWHV4N3Juc3d2T3RuTjlRaHRLejY0QUJaSU5oZHVfMFhweEhOaDQ0VGNJNjFIT3ljYmZMTUlVSHc?oc=5",
+        "https://news.google.com/rss/articles/CBMic0FVX3lxTFBTZ3FSOGtjUHNJUTRpQ1RqV2ItWllnWVNZcHN4aUo5WjJUeEpBRVd5bkpGbGhvVy16TjZSTmxhLTF1SXViMF9ucGkyUkdEaUJuUTZUTWxtVWd6ZWF4VGQxQkdzSTlrTjlXR0pGTUt0VFFaZUk?oc=5",
+        "https://news.google.com/rss/articles/CBMickFVX3lxTFB2eVlDb082X2JaUGlsVUw4ZHVNWURoU01SUUZPX3AzbFpxNGxwLXZPSTZWT1NxUGNPMmxpLVdDaUNXd211d1IyU0pTQWJUTzduVjVETlQyenJtZ0d2MWsyd1ozcER0cnFVbjZ4Qmk3aTUtdw?oc=5",
+        "https://news.google.com/rss/articles/CBMif0FVX3lxTFBvelFmQWhpQWNhZm84OURDVWpxVkc1VWxISlEwTkxkVkRBNHk3ODE2QUo1Mk5QY1NLa2t5TFpBaFNxYV9BRzlha1BFNl9JaDJTUmMyVGJvVzhSUzJFYWtQYTdzN2s5VkRrM1BZdmt4N0lGV1E0N0QzUVJJTllPQTQ?oc=5",
+        "https://news.google.com/rss/articles/CBMigAFBVV95cUxQaTVCNHNzWnZtdjNkOTFUaDZJVzZleG1lYk9iSm1pU1BtTG5uVkh1dkdEcmtTbFYyNlNqNHNKX1FaWkc3dHdfWERiTldrT3BGSFM4ZnFFaGc1NUNHR2lYRm5DMm0zWTN4S1U1bXdOb1RQMDhGRDQ0a2dmMmZNSHRCMw?oc=5",
+        "https://news.google.com/rss/articles/CBMihgFBVV95cUxNVEJhOHdhQ2FRYVE2N2FPTGtUZzl4TFFwZ3N0d2FTVGh3VUs2VG1xNG51TmJQMmJ4ZmNHMDY0QnVyZXpHNmhsUzdPdms5cXdNVjN4MmNDMkRLV051bGNSTTVtQVJLREN5cnp1aElVell3QnVKQkRQLUZMR2dKTS1OU2I2R0o3Zw?oc=5",
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxOZFVQc1VVN3dFbGtuSmZzNFBjWm5KeHlJVWZzb1NKTUtrUzB6ZWlleW5PUkFUMmVPdUFkMnZBREMtS0lxUmIwQTBmdklfZi1POWxCMHVVcWdPM2cyLW41aWx0aGJPV3pNc0dmeW1IZnFZaEwyb0xjd3h4YmpJZ1ZEX3dIRUFqVmc?oc=5",
+        "https://news.google.com/rss/articles/CBMijgFBVV95cUxNcGR1QmxIcGNfb2pSZmxQV1lXNFhUZ0R1eFBoZGVLVVhyMS00MXhpdkwwUnJfVGN3Qnhiam9aNVY3MHFBN2d2UnpNUHhMaGVqbXVXUEIyY1FBNHlDRlYtVXg3ekZIREtnMlRJbkJnZGlSUWFyb3NXWG9ULU9ib3JzVTJtZTVpdjNCVHpqcWRB?oc=5",
+        "https://news.google.com/rss/articles/CBMijgFBVV95cUxOY3ExUThWTWZHQ2xzRE5uY1k5YmctUWxYRXRkRmd0dXB1UTVBUER1UGMyV190MEJWU0M0UkJWaWZHV05qcUx3bnVHbDdCZUxZOWxhSW5FT0ZjcFA0cVMtM3NTaEVHVEViSlZBelp5aGdkWFZnWDhXYXZkVTJRSHhnNGJ2NHVydXladVpENm9B?oc=5"
+      ],
+      "transport_limited_sources": 0,
+      "source_fact_overflow": 0,
+      "depth_recovery_queries": 10,
+      "depth_recovery_resolved_candidates": 0,
+      "depth_recovery_targeted_queries": 10,
+      "depth_recovery_specialist_resolved_candidates": 0,
+      "depth_recovery_fallback_queries": 10,
+      "pending_validation": 9,
+      "low_count_status": "pending_validation",
+      "recall_risk": false,
+      "unreported_official_result_urls": [],
+      "strategic_coverage": [
+        {
+          "request_id": "asia-02-a2e181fc0a844814",
+          "event_id": "g006",
+          "titles": [
+            "半導体の対中規制、次の焦点は「歩留まり」か 米MATCH法案の波紋：規制強化が中国の技術力を後押しするか（2/3 ページ）"
+          ],
+          "decision": "pending_validation",
+          "body_source_count": 0,
+          "primary_body_available": false,
+          "primary_body_cited": false,
+          "published": false,
+          "analysis_published": false,
+          "had_previous_updates": false
+        },
+        {
+          "request_id": "asia-04-6e0f60f128f0be85",
+          "event_id": "g014",
+          "titles": [
+            "Smuggling, leasing and stockpiling: how China sneaks in banned AI chips"
+          ],
+          "decision": "pending_validation",
+          "body_source_count": 1,
+          "primary_body_available": false,
+          "primary_body_cited": false,
+          "published": false,
+          "analysis_published": false,
+          "had_previous_updates": false
+        },
+        {
+          "request_id": "asia-05-90f874711209633f",
+          "event_id": "g016",
+          "titles": [
+            "China's AI Chip Market in Chaos as U.S. Tightens Export Controls"
+          ],
+          "decision": "pending_validation",
+          "body_source_count": 1,
+          "primary_body_available": false,
+          "primary_body_cited": false,
+          "published": false,
+          "analysis_published": false,
+          "had_previous_updates": false
+        },
+        {
+          "request_id": "asia-05-90f874711209633f",
+          "event_id": "g015",
+          "titles": [
+            "New BIS rule targets AI chips flowing to China through third countries"
+          ],
+          "decision": "publish",
+          "body_source_count": 1,
+          "primary_body_available": false,
+          "primary_body_cited": false,
+          "published": false,
+          "analysis_published": false,
+          "had_previous_updates": false
+        }
+      ],
+      "strategic_follow_up": true,
+      "needs_follow_up": true
+    },
+    {
+      "category": "北米経済",
+      "candidate_events": 9,
+      "watch_topic_discovery": [
+        {
+          "topic": "us_prices_jobs_fed",
+          "queries_recorded": 27,
+          "resolved_candidates": 71,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "us_markets_fund_flows_rates",
+          "queries_recorded": 14,
+          "resolved_candidates": 31,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "north_america_investment_policy",
+          "queries_recorded": 6,
+          "resolved_candidates": 0,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        }
+      ],
+      "watch_topics_unverified": [],
+      "body_events": 7,
+      "body_events_without_previous_updates": 6,
+      "no_material_body_events_without_previous_updates": 0,
+      "headline_only_events": 2,
+      "decisions": {
+        "publish": 5,
+        "pending_validation": 4
+      },
+      "final_cards": 5,
+      "source_checks": 19,
+      "unavailable_sources": 2,
+      "resolved_searches": 27,
+      "unresolved_searches": 8,
+      "coverage_limit_reasons": [
+        "unresolved_material_body_candidates",
+        "unresolved_searches",
+        "source_unavailable"
+      ],
+      "body_claims_without_fact_text": 0,
+      "unresolved_body_observations": 26,
+      "unresolved_body_urls": [
+        "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNMTUwUnlzUGx6R1FISHFsSmlpOHp0ZGxFSHJKRUhQSGtxWTJ4ZEZ2bmxnRjZHLWFzTkhzZFN5aUgtcXg3R2lZMGMycERoWm5mNW5CYi1jMW0zQUc4aGZIbFNlOGJ0RVlJWlZHblFnZ0Z3RWlVSVp6TWo4c25sQTB4dFY4S1hnWGMwUThUVVc4cVJrVUx5TzlFeEpyaDBTSXAtM01mNHQ1WTMyckU5QUJJbWl5bHlzaUVSbHdNV00yZ0tNdUpRSTdEQy1oS0ZZSVhORU8tMGVuWENyUdIB3wFBVV95cUxNUTdZMElVejFraXMtcGRTZ2JJNjVlWG5YM09zVTVRVUlPSGlfZkZ1ZnpxY1Y0ci1FcldtZ1BpZnQ1VGtfQWJEd19CcHhKaEFPVDVWUF9SOVd4cmZqTkExYXdWUjV6OWh5NkFZYW1XeUxjY0h5cUhRZGdPZWx2cUVnUkJwaWY5YXRSeF9KWjlkTjVqV3ZzNHZxUndkUlhVTnZXczFOWkdGcm56dWVPTVZQb2VXSWFscDk1eHVmS3c2TGJpOHB1X000dUtHUXhBSjQtc1cwNHVvRDhGSFdtSUJR?oc=5",
+        "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5JRklnR05aS29teDBkVHFYMlRmQjRmOUtON1Z5c1U3SG9nRGxUblhQbjMxdVczX0l5NWE4cWFXN3Rad1lPTXpZWW52dWVITmpwY2c?oc=5",
+        "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9DWEdmN1Bldkg2ejNxQXlMUU5HU09EVkJZSTF4azJjaExaOEZRYVdrUl9hdmVLdXAtTmVGbGQ4Nm1iR0ZNalNoQUVXWTN0U3c1b05FMA?oc=5",
+        "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBsTHJ0cGJ6UkdUVzN6NlNLakJuYkNUamNtNWRXWEhpNGR5cjNnZ195NlZnY1JrV2xkaVRvb2hhT3NQRE9hU3M1d0wwaVp1QldvNjBqbA?oc=5",
+        "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBvSEN3ZGNNckdyeWhXSUxsa09QdFQwMTlkX0FHYW5vWVJBbks3TG9aYm1mQzM5T2c1WDRfY2FHaUZiMWRSSXlvams0WXBGU2JxbE81MQ?oc=5",
+        "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5yX3F2blFodmVteWs5bGlYTnd4akJVQXRrZWw3SkJwZkJZcXhHS0FueDVpNFMtSTFPQ0xEZFZCV1NHUjZ1WGtXWjNtTlBFUFpNa3VPNk1MSE9Ka3ZVMHJtcEM3Njl0M3M?oc=5",
+        "https://news.google.com/rss/articles/CBMid0FVX3lxTE5KUjFVUklsTmEzMlo1YzFESXhmTURqdFp4VEZIR082WjZBay14anpsaTZXbXFMUF9tekFuRWdjOU5XVFFfeGQxNFpoUEpJTElTN0ZKX253X25qb3Z3MWhST3BwMEVFaGkyS0dNQkYwcWlmbHRZanVn?oc=5",
+        "https://news.google.com/rss/articles/CBMid0FVX3lxTFBrT3NUWEFPR1dmNVNyZGQ4a0tNTHZpdVFnTU5ncy1INThtTWJxMHg1T3poVFNIY1NmdEtVTjlnbTA4bGVSdHNEeHdLNE9YOEhsTE1nUUF1YkhHQW92Rjc4VWZtM1cwUjd1M2d1d2hTMGxUZVB0b2gw?oc=5",
+        "https://news.google.com/rss/articles/CBMihAFBVV95cUxPRVlQcDdyMVJ4SzU5TjF3V0FVdmFEbzYzazVBRmpPaThPMnFHbHJNbkp2ek1DZllvdHg0SEhsQWhpOGRKZzhlNVJ3eWZaZVB3cTVmOWNXSHQzdUFZaHl4VFhYM1ZRM1RyUVZvUkFGYmpUZ2VEZUZiOWtGMW9GbWxzOElKeVE?oc=5",
+        "https://news.google.com/rss/articles/CBMihgFBVV95cUxPWmMtNlhkX0VLX24zMU91Wnd2RTFsQ0lwbkp3c3h6LXFSa0dfTGtFenI0Q1NLSjdzREJ4cUtSWWlCRFp4SlhJYzNWbnZOYndCQTNiZ3NPT1pBVkFpdTBoOVFXU2pSOFZic0NlMnVQSk9JS0xJNmNBSTZTdllReWdYaXZ4cjVKZw?oc=5",
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxPOGlHWFB6a3Utck5kRzVNcE1KVHpzQzBsNnltcnhOQjMxN1RMOUpuZ3VWbElBUms5azdHU2EwX2k3N3o5Nklobm55U3JmQ1RqT0JYcU9LeXA5TTNGOFNmRllfTXNLRHcyQTA2bmVNY1V5V0NZeERzeXpGekdfdk1LMEhiaUpLbG8?oc=5",
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxQU1JHVEpxcnBHalg2WGlhT09ubU9aVi1kMHN4ZlJwN0pHUmNabTdoY1QwNnhnS2FocEJKN1lYU3VpVDZDR0VhT1I0al9ZVTNtOWU0QjZBNFlmbklaRnRlaldTc180QllzQlAycFpCdXRrUVptd3lIOWNDckxMc0JSRGJlbUF3eE0?oc=5",
+        "https://news.google.com/rss/articles/CBMijgFBVV95cUxPSk1sQWdUZDc5bHIzZ3NYM0x6N0QtMGdVN21STHByRi1FbnJXVm1nVWJCRGl4VDJZbnNwQkdsazhkcnpMOUQ2LTdNd2liQUVRb2plc0xuRDF2anVhc2ZxQ2JQdGZVUFFYV0dYTEVDUEdiTC1tTlV5WnBqT2FoR2R0OFpQTEQ0N096YUtLUkpR?oc=5",
+        "https://news.google.com/rss/articles/CBMijgFBVV95cUxQMWZSek9seVBPaUFpeUFKQWU1cGtaU2k2RlMyZGVtX3lpUFFEMThvV3ZfakdCallVNjU5ak9ZZjF4MkhmcElmd0xENVBOaEZBdk9fZGFCUjBNSXphcXFlWVVlMmpmMGthUExnTGtLamxhM0ZoNDNNN1U3ckdaZzl0T1hDZmZWWlZfWTVaWU1n?oc=5",
+        "https://news.google.com/rss/articles/CBMikgFBVV95cUxQcTFtdGh3S0FPU2k5X1VGZHNzdXZPZEdQSFhKN2gwOHBqQUs2ZWJkVzlFQ0lHdVA0YlBOSkx6ZVdjbFhIUW1CTGNFd0JKVl9JLXJ6ODJRT1BDWXhvcERKSU05Nkl1dDFuRFN3TWRsWU9Xd0p2R3BCei1BdFJ5Sk03enRsbGEwMnBrRFRpVkVhelhRQQ?oc=5",
+        "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZVBkREQyVjMwa0N1eVlydkVsQ0Vla3lYYjRoMWs2UWluQWsxTWhya2ZteVEyRFNRbVBfQUthbE50ekJsa3dHNUR4VVJ2ZERnX3QtRFljTERIOVkyMUk2TS1PN1dBS3gxTUptYzB4WmVXVGRMVGJxdldDMEt4WWdVTjB1MWpCTkdlSmtZZDhXc0dOWmRw?oc=5",
+        "https://news.google.com/rss/articles/CBMimgFBVV95cUxONkN5RXBLMDJnRHAwMVdfNE55MnBiV29vbEFUbWt1WFVOdzZZMUJ4ZFFwMGFGREZJTjRGNXhuLWtGVFM0U3BwYWkzWnVRN3cwbmxFS1kwSmVzdno1dG5fYVY3NlNkRy15SG5CYnAyVFdhdHFjN0NqVHViUGstYXZramhZamJ5SmVWSU5NMTBhLXloeUhCZmdOR2lB?oc=5",
+        "https://news.google.com/rss/articles/CBMingFBVV95cUxOMlBLMTdoaXB0MkE2elBES1FZOTNrVnlqaVRETW9CQl9xcDIzakhWQTFFeU9ZS2NjMFdjUlBEeW5ZVDdvMEF5b0xoTDQtM3hoWnlDNVNBQlpYZlk0VU80ZVI0WC1qdmNrQndqRUtBdlZ6bUxCN3BtZVBqb2JNblpqb3ozVl9yWDdNdkxMOXEwZWthMkV5aGZXR3BhLXNYQQ?oc=5",
+        "https://news.google.com/rss/articles/CBMingFBVV95cUxOUWhGa2ljcGRFWVFCQmFxa05kczh6dF9SRnBmdDFzSVdZazJLVHZCUzJaM1ZXT1k0Xzk2SGxUQnR3YTVETWFub0NDb0JGeG0zWE1kcFM1b1VoRThVTlZJZkswWDNEMi03eTZkS1NfRkdNWXZuT05vR3pnQ3N0ejUtLU43dUZjRDBmZjJzV3pGVTV5Y2dwdE9fdkVKeWZidw?oc=5",
+        "https://news.google.com/rss/articles/CBMioAFBVV95cUxPeTdUblBCdGtISERZSlg0VmdaWlV5VWhUMmdXZm1DZE1CS1FtajRXREtHcjBJU21nbWdrb3JuSjRPOENKbG1QVUhCcVRSY25xT0tDZ3Fxa3NLd2Q4VWM1Q2dyaHlzR2JOanREN0RsU0dlcjlyOXVELWp6ak10c3dOTFJyNm1MU3lNNklvWVUxckFDWnhnZ2hPZ3lvODg1Y2RV?oc=5",
+        "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVzI0OGJmQjg1ZzFPLTNvTms1b0ZLbjRfTGpWZGE4alBkYVFkczFydFBwWHVtY3R6Tlh4N2VaY3BVZVdKb1k1YkVaUUtRbTVOZ0NtU1JWaG5idUoxQzhRNm93T0dCd3J5dWFRNnpadVc5NjdEUC1Edk5idC1SSnVLZ3E2cVNzbHl1aWpzTEJSZmhuNVlkVk9pR3NUVndTckpyVkpVSw?oc=5",
+        "https://news.google.com/rss/articles/CBMipgFBVV95cUxON19zTkFjV3lnVllTVDhCZGRBa3FPWmstdkRlTWtJNkJENEh6T3BQX3pjUHl1RDZZQnlsSzZCdUxzbGZUUHhEWWZoeFFKcmVZdS1zbVFuYXFxNEhndE5OTktHbDN4cGVKTFdmcV9TYVZhUWJBcmhydEhRMkFiUWtsdWFXNUgzeTNVTEdRTUU3Z0hNYVluM1J4OXpZemFNSHRhVmpWQVJn?oc=5",
+        "https://news.google.com/rss/articles/CBMiswFBVV95cUxPeERBWWlPSVpyamJzRkNFR1IwRl8xQ1FXRkZtSE1INm9GbWxOSFdQM3ZQQjdNLWU3eE5Dakpyb25pRlVXNGZVZmdTeVdKS1lhQmRYVjhhYjhFaU1ZR2p0N2U1Zkt4bFNYYmZ4aU0zOXZSVGdJSm5JaWhBZXVNM0lsN2NHM3A4MmFER3N2LXhVYnZYRU14Z0R2ZkotN19rUEFSSklKaEhwZEl1NUU0V0ExY3JQdw?oc=5",
+        "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPSEFzTm9HcldTbmkwbEJIUzRISlJ3Ni1QSi1qV3l3OWxjU0d3cmdZbmdQeHB0RHdMNnEwQTJOb2dCM3pzUGlYMndycURlUjl1Unp0dzJIVjFFT2pxdHQ5WFJ0OXlwd05hNlVUNUdCd2t2cU0zUWFWRVV6ejBiZFNick5MUDd2MHUwUG9PSC0zLUxVRmZYcnBuWTZMRVBYM25JZy1NbTVqVVpYempVQmtZekRDQnFJdFdhWGJvRmFrblNqUWc?oc=5"
+      ],
+      "transport_limited_sources": 0,
+      "source_fact_overflow": 0,
+      "depth_recovery_queries": 6,
+      "depth_recovery_resolved_candidates": 0,
+      "depth_recovery_targeted_queries": 6,
+      "depth_recovery_specialist_resolved_candidates": 0,
+      "depth_recovery_fallback_queries": 6,
+      "pending_validation": 4,
+      "low_count_status": "pending_validation",
+      "recall_risk": false,
+      "unreported_official_result_urls": [],
+      "strategic_coverage": [],
+      "strategic_follow_up": false,
+      "needs_follow_up": true
+    },
+    {
+      "category": "宇都宮ブレックス",
+      "candidate_events": 2,
+      "watch_topic_discovery": [
+        {
+          "topic": "club_roster_staff",
+          "queries_recorded": 6,
+          "resolved_candidates": 4,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "bleague_games_schedule",
+          "queries_recorded": 2,
+          "resolved_candidates": 1,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "media_press_video",
+          "queries_recorded": 4,
+          "resolved_candidates": 1,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        },
+        {
+          "topic": "arena_regional_admin",
+          "queries_recorded": 2,
+          "resolved_candidates": 1,
+          "unresolved_queries": 0,
+          "leading_signal_queries": 0,
+          "status": "checked_not_proof_of_completeness"
+        }
+      ],
+      "watch_topics_unverified": [],
+      "body_events": 2,
+      "body_events_without_previous_updates": 1,
+      "no_material_body_events_without_previous_updates": 0,
+      "headline_only_events": 0,
+      "decisions": {
+        "publish": 2
+      },
+      "final_cards": 2,
+      "source_checks": 14,
+      "unavailable_sources": 3,
+      "resolved_searches": 6,
+      "unresolved_searches": 3,
+      "coverage_limit_reasons": [
+        "unresolved_material_body_candidates",
+        "unresolved_searches",
+        "source_unavailable"
+      ],
+      "body_claims_without_fact_text": 0,
+      "unresolved_body_observations": 3,
+      "unresolved_body_urls": [
+        "https://news.google.com/rss/articles/CBMiYEFVX3lxTE01UjljMFFISmt3RWIyYXVraFRPVkpYUlhKS0d5Y3pjaXdjaE9WVnlheEgwOExKVFdYbVVSQUttbUVEOVBuX2JaQlI3UzBlLWtEWXd3VmdtZkU5SDhaQ29BVg?oc=5"
+      ],
+      "transport_limited_sources": 0,
+      "source_fact_overflow": 0,
+      "depth_recovery_queries": 4,
+      "depth_recovery_resolved_candidates": 1,
+      "depth_recovery_targeted_queries": 4,
+      "depth_recovery_specialist_resolved_candidates": 0,
+      "depth_recovery_fallback_queries": 4,
+      "pending_validation": 0,
+      "low_count_status": "limited_evidence",
+      "recall_risk": false,
+      "unreported_official_result_urls": [],
+      "strategic_coverage": [],
+      "strategic_follow_up": false,
+      "needs_follow_up": true
+    }
+  ],
+  "strategic_follow_up_categories": [
+    "アジア経済"
+  ],
+  "coverage_limited_categories": [
+    "OpenAI",
+    "SoftBank",
+    "Honda",
+    "F1",
+    "SpaceX",
+    "日本経済",
+    "YOASOBI / 幾田りら",
+    "アジア経済",
+    "北米経済",
+    "宇都宮ブレックス"
+  ],
+  "low_count_categories_needing_follow_up": [
+    "OpenAI",
+    "SoftBank",
+    "Honda",
+    "F1",
+    "SpaceX",
+    "日本経済",
+    "YOASOBI / 幾田りら",
+    "アジア経済",
+    "北米経済",
+    "宇都宮ブレックス"
+  ],
+  "recall_risk_categories": []
+}
