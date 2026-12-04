@@ -43,6 +43,8 @@ jobs:
         run: PYTHONPATH=scripts python3 -c 'import night_signal_publish as p; p.self_tests("full")'
       - name: Test bindings for scoped editorial correction
         run: python3 scripts/test_scoped_repair.py
+      - name: Verify edition lifecycle evidence and shared reader projection
+        run: PYTHONPATH=scripts python3 scripts/test_edition_chain.py
       - name: Test incident diagnostics without source or model requests
         run: python3 scripts/test_incident_diagnostics.py
       - name: Check matched production measurement rules without inference
