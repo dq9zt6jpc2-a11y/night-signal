@@ -183,7 +183,7 @@
             "event_id": "g002",
             "decision": "pending_validation",
             "items": [],
-            "reason": "[{\"event_id\": \"g002\", \"reasons\": [\"reported_directive_claim_mismatch\", \"unsupported_summary_point\", \"unsupported_title\"], \"directive_point_diagnostics\": [{\"point_index\": 0, \"codes\": [\"reported_directive_attribution\", \"reported_directive_roles\", \"reported_directive_scope\"]}, {\"point_index\": 0, \"codes\": [\"reported_directive_attribution\", \"reported_directive_roles\", \"reported_directive_scope\"]}, {\"point_index\": 0, \"codes\": [\"reported_directive_attribution\", \"reported_directive_roles\", \"reported_directive_scope\"]}]}]"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -286,6 +286,58 @@
       "response": {
         "events": [
           {
+            "event_id": "g004",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ChatGPT Business向けに広告クレジットの提供を開始",
+                "summary_points": [
+                  {
+                    "text": "ChatGPT Businessのワークスペースオーナーは、毎月最大50米ドル分の広告クレジットを受け取れる",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f19"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "本特典の提供期間は2027年1月31日までで、予定数に達し次第終了する",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "対象となる有料Businessワークスペースは、請求先住所が米国、英国、ドイツ、フランスのいずれかにあるもの",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "たとえば、50ドル分のクレジットがあり、対象の広告費が55ドル発生した場合、50ドル分はクレジットでまかなわれ、残りの5ドルが請求される",
+                    "source_fact_ids": [
+                      "e001:f35"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g005",
             "decision": "publish",
             "items": [
@@ -331,12 +383,6 @@
             "event_id": "g006",
             "decision": "duplicate_previous_event",
             "items": []
-          },
-          {
-            "event_id": "g004",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"ChatGPT Business向けに広告クレジットの提供を開始\", \"reasons\": [\"unchanged_previous_issue_copy\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1208,7 +1254,7 @@
             "event_id": "g023",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g023\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g023\", \"title\": \"ソフトバンク、OpenAIへの累計646億ドル出資を達成\", \"reasons\": [\"retrospective_without_current_evidence\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -1425,7 +1471,7 @@
             "event_id": "g025",
             "decision": "pending_validation",
             "items": [],
-            "reason": "each point needs Japanese text and exact source fact IDs"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -1726,7 +1772,7 @@
             "event_id": "g036",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g036\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g036\", \"title\": \"OpenAI、カリフォルニア州政府向けChatGPT Enterprise契約を拡大\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"OpenAIは、既存のChatGPTアクセスを持つ政府職員が100万人以上いると報告し、米国の公的部門の労働力は約2300万人であると述べた。\"], \"unsupported_point_indexes\": [4], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -1941,7 +1987,7 @@
             "event_id": "g040",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g040\", \"title\": \"OpenAI、AI株急落を受けて収益重視の戦略へ転換\", \"reasons\": [\"repeated_public_summary_punctuation\"]}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -1954,7 +2000,7 @@
             "event_id": "g042",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: {\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {\"g042\": \"unknown_decision\"}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g042\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -2834,7 +2880,7 @@
             "event_id": "g003",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"ハミルトン、フェラーリのストレート効率性と最高速の改善を指摘\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -2847,7 +2893,7 @@
             "event_id": "g005",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"フェラーリ、カタールGP後のパフォーマンス低下を調査\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -2860,13 +2906,13 @@
             "event_id": "g006",
             "decision": "pending_validation",
             "items": [],
-            "reason": "each point needs Japanese text and exact source fact IDs"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g007",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"マーティン・ブルドル、アブダビT5で放送局から追放される\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -2885,13 +2931,13 @@
             "event_id": "g009",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"F1のマイアミGP、オトロ・キャピタルがスポンサー投資を開始\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"Ross Sports & Entertainment、Stephen Rossが主催するグループは、2月12日に運営の終了を発表した。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g008",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"ホンダ育成ドライバー、2027年もF3参戦へ\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -2910,7 +2956,7 @@
             "event_id": "g001",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: output exceeded the completion limit"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -3321,13 +3367,13 @@
             "event_id": "g007",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"テスラ、スペースXとの合併交渉は進行中だが合意には至っていない\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g010",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"テスラとスペースX、クリスマスまで合併交渉を進める\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -4365,7 +4411,7 @@
             "event_id": "g008",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"財務省、美容医療への「負担金」提言を2026年11月に実施\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -4456,7 +4502,7 @@
             "event_id": "g009",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"日本花卉市場、2035年までに約129億3,210万米ドルへ拡大予測\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f35\"]}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -4753,7 +4799,7 @@
             "event_id": "g001",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"中国、エヌビディアのPC用GPU「RTXプロ5500」1000万個超の注文を確認\", \"reasons\": [\"macro_subject_relevance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -4956,16 +5002,16 @@
             ]
           },
           {
-            "event_id": "g014",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"米国、インドネシア、マレーシア、シンガポール、タイ、ブラジルへのチップ輸出を禁止\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f18\"]}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g009",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"中国民間宇宙ステーション初の有人飛行を目指すAZSPACEが商業軌道実験施設を打ち上げ\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_summary_point\"], \"unsupported_facts\": [\"中国のスタートアップAZSPACEが2026年12月3日、無人の商業軌道実験施設を打ち上げ、同社が初めての民間宇宙ステーション構築を目指す\", \"AZSPACEは2024年4月時点で、少なくとも20回の無人テストフライトを行うことを計画しており、最終的には有人飛行を目指している\"], \"unsupported_point_indexes\": [0, 4], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f04\", \"e003:f05\", \"e003:f21\"]}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
+          },
+          {
+            "event_id": "g014",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -5127,13 +5173,13 @@
             "event_id": "g004",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"ウォーレン・バフェット氏死去、バークシャー・ハサウェイCEO交代と日本商社株への投資状況\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g003",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"NVIDIA、四半期報告書提出の延期を発表、米株価が下落\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -5236,7 +5282,7 @@
             "event_id": "g006",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"Nasdaq、欧州向けにTrajectory Tradingを初導入\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"Nasdaqはヨーロッパの機関投資家向けに、13のヨーロッパ市場で2,000銘柄以上をカバーする同国初の軌道取引サービスを開始した。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }

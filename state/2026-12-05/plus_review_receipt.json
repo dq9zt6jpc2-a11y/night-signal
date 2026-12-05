@@ -4,18 +4,18 @@
   "evidence_sha256": "774b43179a7e37e3755bd05159476c651e46c164361a1865811a26cce9b1e67e",
   "requests": 43,
   "candidate_events": 125,
-  "published_cards": 75,
-  "reader_update_cards": 75,
+  "published_cards": 76,
+  "reader_update_cards": 76,
   "reader_duplicate_groups": [],
-  "pending_events": 47,
+  "pending_events": 46,
   "artifact_binding": {
     "schema": "night-signal-edition-binding-v1",
     "issue_date": "2026-12-05",
     "sha256": {
       "evidence.json": "774b43179a7e37e3755bd05159476c651e46c164361a1865811a26cce9b1e67e",
       "editor_packet.json": "8bcc9c38d43f078f70924973fb873bffdf7c883d61c82e1339670e37e1afea04",
-      "editor_review.json": "a770a56762b0e98f15b270e7e395bed781f6038c5690c69dbe2bb9c36889ac40",
-      "issue.json": "45eeebc565a0fb8fb778c16dd8fc400dd23b1b9114ebabdee87f161b48b0aa6e"
+      "editor_review.json": "69fe13e42d4735b9de797aa74b93427157cd9f4b15c4930b47271a4386152f79",
+      "issue.json": "cfb8e9d23afd9f7f72991644d4d2dc9c2070cf622b27e3c9dfe76f56ec508fe4"
     }
   },
   "excluded_events": 3,
@@ -81,11 +81,11 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 6,
       "decisions": {
-        "publish": 27,
-        "pending_validation": 13,
+        "publish": 28,
+        "pending_validation": 12,
         "duplicate_previous_event": 2
       },
-      "final_cards": 27,
+      "final_cards": 28,
       "source_checks": 12,
       "unavailable_sources": 3,
       "resolved_searches": 40,
@@ -130,7 +130,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 10,
-      "pending_validation": 13,
+      "pending_validation": 12,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
