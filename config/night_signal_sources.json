@@ -65,6 +65,8 @@
       {"label": "Formula 1 YouTube", "url": "https://www.youtube.com/@Formula1", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "SpaceX": [
+      {"label": "SpaceX investor updates", "url": "https://ir.spacex.com/updates/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["business_contracts", "ai_mna_compute"]},
+      {"label": "SpaceX financial filings", "url": "https://ir.spacex.com/financials/default.aspx", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["business_contracts", "ai_mna_compute"]},
       {"label": "SpaceX launches", "url": "https://www.spacex.com/launches/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["starship_status", "official_launch_manifest"]},
       {"label": "SpaceX updates", "url": "https://www.spacex.com/updates/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["starship_status", "business_contracts", "ai_mna_compute"]},
       {"label": "NASA missions", "url": "https://www.nasa.gov/missions/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["dragon_iss", "official_launch_manifest"]},
