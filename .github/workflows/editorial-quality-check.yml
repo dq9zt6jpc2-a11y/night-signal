@@ -9,6 +9,7 @@ on:
       - 'scripts/night_signal_independent_editor.py'
       - 'scripts/night_signal_model_budget.py'
       - 'scripts/test_model_budget.py'
+      - 'scripts/test_review_reservation_settlement.py'
       - 'scripts/test_root_cause_contracts.py'
       - 'scripts/night_signal_claim_boundaries.py'
       - 'scripts/night_signal_business_scope.py'
@@ -232,6 +233,8 @@ jobs:
           PY
       - name: Simulate resource limits, parallel reservations and unbounded event coverage
         run: PYTHONPATH=scripts python3 scripts/test_model_budget.py
+      - name: Test editor attempts wait for settled free-budget charges
+        run: PYTHONPATH=scripts python3 scripts/test_review_reservation_settlement.py
       - name: Replay December 1 verified editorial audit without changing sealed Evidence
         run: |
           PYTHONPATH=scripts python3 - <<'PY'
