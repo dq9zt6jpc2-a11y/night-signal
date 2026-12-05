@@ -215,7 +215,11 @@
             "listing",
             "funding",
             "valuation",
-            "上場"
+            "上場",
+            "dilution",
+            "share issuance",
+            "cash runway",
+            "株式希薄化"
           ],
           "event_classes": [
             "capital_markets",
@@ -485,7 +489,11 @@
             "5.12%",
             "2600億円",
             "個人向け",
-            "ハイブリッド債"
+            "ハイブリッド債",
+            "liquidity",
+            "free cash flow",
+            "投資契約",
+            "資金繰り"
           ],
           "event_classes": [
             "financials",
@@ -920,7 +928,13 @@
             "compute",
             "data center",
             "IPO",
-            "valuation"
+            "valuation",
+            "capital expenditure",
+            "financing",
+            "compute commitments",
+            "lease",
+            "稼働率",
+            "設備投資"
           ]
         }
       ],
