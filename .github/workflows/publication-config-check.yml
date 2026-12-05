@@ -69,6 +69,7 @@ jobs:
         run: |
           PYTHONPATH=scripts python3 scripts/test_dec02_chrome_regression.py
           PYTHONPATH=scripts python3 scripts/test_archive_source_capture.py
+          PYTHONPATH=scripts python3 scripts/test_archive_source_capture_html.py
       - name: Replay a second correction using the original immutable packet validator
         timeout-minutes: 6
         run: |
