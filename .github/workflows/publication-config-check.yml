@@ -149,6 +149,8 @@ jobs:
       - name: Test interrupted historical installation and Pages request reuse
         run: |
           PYTHONPATH=scripts python3 scripts/test_archive_install_checkpoint.py
+          PYTHONPATH=scripts python3 scripts/test_archive_published_only_preflight.py
+          PYTHONPATH=scripts python3 scripts/test_archive_corrected_dest_removal.py
           python3 scripts/test_archive_deployment_reuse.py
       - name: Test release identity and safe Pages dispatch without live calls
         run: PYTHONPATH=scripts python3 scripts/test_release_identity.py
