@@ -4,18 +4,18 @@
   "evidence_sha256": "774b43179a7e37e3755bd05159476c651e46c164361a1865811a26cce9b1e67e",
   "requests": 43,
   "candidate_events": 125,
-  "published_cards": 65,
-  "reader_update_cards": 65,
+  "published_cards": 75,
+  "reader_update_cards": 75,
   "reader_duplicate_groups": [],
-  "pending_events": 57,
+  "pending_events": 47,
   "artifact_binding": {
     "schema": "night-signal-edition-binding-v1",
     "issue_date": "2026-12-05",
     "sha256": {
       "evidence.json": "774b43179a7e37e3755bd05159476c651e46c164361a1865811a26cce9b1e67e",
       "editor_packet.json": "8bcc9c38d43f078f70924973fb873bffdf7c883d61c82e1339670e37e1afea04",
-      "editor_review.json": "c657d0209692a4e547d67fe836d5b2f82953013e3502858fe0f296b2568201b1",
-      "issue.json": "a492a333e56d6917d4354bc34b0d9f262db8993e5a7d008fcc424352f7c04692"
+      "editor_review.json": "a770a56762b0e98f15b270e7e395bed781f6038c5690c69dbe2bb9c36889ac40",
+      "issue.json": "45eeebc565a0fb8fb778c16dd8fc400dd23b1b9114ebabdee87f161b48b0aa6e"
     }
   },
   "excluded_events": 3,
@@ -81,11 +81,11 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 6,
       "decisions": {
-        "publish": 20,
-        "pending_validation": 20,
+        "publish": 27,
+        "pending_validation": 13,
         "duplicate_previous_event": 2
       },
-      "final_cards": 20,
+      "final_cards": 27,
       "source_checks": 12,
       "unavailable_sources": 3,
       "resolved_searches": 40,
@@ -130,7 +130,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 10,
-      "pending_validation": 20,
+      "pending_validation": 13,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -284,10 +284,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 2,
       "decisions": {
-        "publish": 10,
-        "pending_validation": 3
+        "publish": 11,
+        "pending_validation": 2
       },
-      "final_cards": 10,
+      "final_cards": 11,
       "source_checks": 13,
       "unavailable_sources": 5,
       "resolved_searches": 29,
@@ -316,7 +316,7 @@
       "depth_recovery_targeted_queries": 12,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 8,
-      "pending_validation": 3,
+      "pending_validation": 2,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -457,10 +457,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 6,
       "decisions": {
-        "pending_validation": 12,
-        "publish": 9
+        "pending_validation": 10,
+        "publish": 11
       },
-      "final_cards": 9,
+      "final_cards": 11,
       "source_checks": 14,
       "unavailable_sources": 3,
       "resolved_searches": 37,
@@ -518,7 +518,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 12,
+      "pending_validation": 10,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],

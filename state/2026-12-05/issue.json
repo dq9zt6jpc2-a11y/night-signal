@@ -278,6 +278,122 @@
     },
     {
       "watch_topic_id": "ipo_financing",
+      "title": "OpenAI、収益目標未達と資金調達目標引き下げでAI株売り圧力",
+      "summary": "OpenAIの年換算収益は11月末時点で約500億ドルで、9月末と横ばい 第4四半期の社内目標を約20%下回り、2カ月前とほぼ同水準 GPT-6.2の投入に対する反応が鈍く、Anthropicがコーディング・生産性ツールで競争優位に立った 最新ラウンドの調達目標を最大200億ドル（評価額1兆2500億ドル）に引き下げ、従来は300億ドル超（評価額1兆4000億ドル以上） 2030年末までに総額約7500億ドルのコンピュート契約を抱え、500億ドルの年換算収益では15年分に相当 AI関連株が売り広がり、Armは7.4%、CoreWeaveは6.7%、Oracleは5.0%、Nvidiaは4.4%安 ソフトバンクは約7%安、半導体ETFは4.7%安 OpenAIはユーザー数ではなく収益を今後の中核的な経営指標とし、株式市場への上場に伴う厳格な監視に備える方針を従業員に伝えた これは広く報じられていた680億ドルを既に下回っていたとCNBCは指摘した。 OpenAIの年換算収入が約500億ドルで伸び悩み、社内の第4四半期目標を約20%下回ったとWSJが報じた。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-05",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-bb680f3b6d47-2026-12-05.html",
+        "sources": [
+          {
+            "label": "financefeeds.com",
+            "url": "https://financefeeds.com/ja/openai-revenue-stalls-ai-stocks-falling/"
+          },
+          {
+            "label": "finance.biggo.jp",
+            "url": "https://finance.biggo.jp/news/accf1478-3044-4f8d-b244-9306dea789e2"
+          },
+          {
+            "label": "zaikei.co.jp",
+            "url": "https://www.zaikei.co.jp/amp/article/20261204/880671.html"
+          }
+        ],
+        "summary": "OpenAIの年換算収益は11月末時点で約500億ドルで、9月末と横ばい 第4四半期の社内目標を約20%下回り、2カ月前とほぼ同水準 GPT-6.2の投入に対する反応が鈍く、Anthropicがコーディング・生産性ツールで競争優位に立った 最新ラウンドの調達目標を最大200億ドル（評価額1兆2500億ドル）に引き下げ、従来は300億ドル超（評価額1兆4000億ドル以上） 2030年末までに総額約7500億ドルのコンピュート契約を抱え、500億ドルの年換算収益では15年分に相当 AI関連株が売り広がり、Armは7.4%、CoreWeaveは6.7%、Oracleは5.0%、Nvidiaは4.4%安 ソフトバンクは約7%安、半導体ETFは4.7%安 OpenAIはユーザー数ではなく収益を今後の中核的な経営指標とし、株式市場への上場に伴う厳格な監視に備える方針を従業員に伝えた これは広く報じられていた680億ドルを既に下回っていたとCNBCは指摘した。 OpenAIの年換算収入が約500億ドルで伸び悩み、社内の第4四半期目標を約20%下回ったとWSJが報じた。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIの年換算収益は11月末時点で約500億ドルで、9月末と横ばい",
+            "第4四半期の社内目標を約20%下回り、2カ月前とほぼ同水準",
+            "GPT-6.2の投入に対する反応が鈍く、Anthropicがコーディング・生産性ツールで競争優位に立った",
+            "最新ラウンドの調達目標を最大200億ドル（評価額1兆2500億ドル）に引き下げ、従来は300億ドル超（評価額1兆4000億ドル以上）",
+            "2030年末までに総額約7500億ドルのコンピュート契約を抱え、500億ドルの年換算収益では15年分に相当",
+            "AI関連株が売り広がり、Armは7.4%、CoreWeaveは6.7%、Oracleは5.0%、Nvidiaは4.4%安",
+            "ソフトバンクは約7%安、半導体ETFは4.7%安",
+            "OpenAIはユーザー数ではなく収益を今後の中核的な経営指標とし、株式市場への上場に伴う厳格な監視に備える方針を従業員に伝えた",
+            "これは広く報じられていた680億ドルを既に下回っていたとCNBCは指摘した。",
+            "OpenAIの年換算収入が約500億ドルで伸び悩み、社内の第4四半期目標を約20%下回ったとWSJが報じた。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIの年換算収益は11月末時点で約500億ドルで、9月末と横ばい",
+              "source_urls": [
+                "https://financefeeds.com/ja/openai-revenue-stalls-ai-stocks-falling/",
+                "https://finance.biggo.jp/news/accf1478-3044-4f8d-b244-9306dea789e2"
+              ]
+            },
+            {
+              "fact": "第4四半期の社内目標を約20%下回り、2カ月前とほぼ同水準",
+              "source_urls": [
+                "https://financefeeds.com/ja/openai-revenue-stalls-ai-stocks-falling/",
+                "https://finance.biggo.jp/news/accf1478-3044-4f8d-b244-9306dea789e2"
+              ]
+            },
+            {
+              "fact": "GPT-6.2の投入に対する反応が鈍く、Anthropicがコーディング・生産性ツールで競争優位に立った",
+              "source_urls": [
+                "https://financefeeds.com/ja/openai-revenue-stalls-ai-stocks-falling/",
+                "https://finance.biggo.jp/news/accf1478-3044-4f8d-b244-9306dea789e2"
+              ]
+            },
+            {
+              "fact": "最新ラウンドの調達目標を最大200億ドル（評価額1兆2500億ドル）に引き下げ、従来は300億ドル超（評価額1兆4000億ドル以上）",
+              "source_urls": [
+                "https://financefeeds.com/ja/openai-revenue-stalls-ai-stocks-falling/",
+                "https://finance.biggo.jp/news/accf1478-3044-4f8d-b244-9306dea789e2"
+              ]
+            },
+            {
+              "fact": "2030年末までに総額約7500億ドルのコンピュート契約を抱え、500億ドルの年換算収益では15年分に相当",
+              "source_urls": [
+                "https://financefeeds.com/ja/openai-revenue-stalls-ai-stocks-falling/",
+                "https://finance.biggo.jp/news/accf1478-3044-4f8d-b244-9306dea789e2"
+              ]
+            },
+            {
+              "fact": "AI関連株が売り広がり、Armは7.4%、CoreWeaveは6.7%、Oracleは5.0%、Nvidiaは4.4%安",
+              "source_urls": [
+                "https://financefeeds.com/ja/openai-revenue-stalls-ai-stocks-falling/",
+                "https://finance.biggo.jp/news/accf1478-3044-4f8d-b244-9306dea789e2"
+              ]
+            },
+            {
+              "fact": "ソフトバンクは約7%安、半導体ETFは4.7%安",
+              "source_urls": [
+                "https://financefeeds.com/ja/openai-revenue-stalls-ai-stocks-falling/",
+                "https://finance.biggo.jp/news/accf1478-3044-4f8d-b244-9306dea789e2"
+              ]
+            },
+            {
+              "fact": "OpenAIはユーザー数ではなく収益を今後の中核的な経営指標とし、株式市場への上場に伴う厳格な監視に備える方針を従業員に伝えた",
+              "source_urls": [
+                "https://finance.biggo.jp/news/accf1478-3044-4f8d-b244-9306dea789e2"
+              ]
+            },
+            {
+              "fact": "これは広く報じられていた680億ドルを既に下回っていたとCNBCは指摘した。",
+              "source_urls": [
+                "https://financefeeds.com/ja/openai-revenue-stalls-ai-stocks-falling/"
+              ]
+            },
+            {
+              "fact": "OpenAIの年換算収入が約500億ドルで伸び悩み、社内の第4四半期目標を約20%下回ったとWSJが報じた。",
+              "source_urls": [
+                "https://www.zaikei.co.jp/amp/article/20261204/880671.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-04",
+            "2026-12-05"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ipo_financing",
       "title": "OpenAI、英サイバーセキュリティ試験を5時間で突破",
       "summary": "米OpenAIの最新AIモデルが、人間の専門家が5カ月かけて作成した英政府機関の高度なサイバーセキュリティー試験をわずか5時間で突破した。 KOSDAQ 4.8%急落…売りサイドカー発動(写真 : KOSDAQ売りサイドカー (PG) [キム・ソンヨン制作] イラスト提供=連合ニュース) 上昇スタートの株式市場、午後に入り急落 KOSPIは当日、序盤に3%ほど上昇し5680線を突破したが、午後に入り下落に転じた。 サムスン電機は9%、ジュソンエンジニアリングは9.8%下落し、暁星重工業とLS ELECTRICもそれぞれ9.9%、9.5%下落した。 米現地報道によると、OpenAIの11月末時点の年換算売上高は約500億ドルで、2ヶ月前とほぼ同水準にとどまった。",
       "section_id": "openai",
@@ -565,6 +681,64 @@
       }
     },
     {
+      "watch_topic_id": "product_release",
+      "title": "ifが法人向けChatGPT・Codex単発研修3コースを開始",
+      "summary": "ifが運営するTech Mentor法人研修が、2026年12月3日よりChatGPT・Codexの単発研修3コースを提供開始 コースはChatGPT基礎編、ChatGPT実践編、ChatGPT&Codex自動化編の3種類で、各2～3時間の1回完結ハンズオン研修 料金は120分あたり20万円（税抜）からで、お申し込みから最短1週間で実施 自動化編はエンジニア・技術者向けで、Codexを含む複数のAIコーディングツールで共通に使える指示ファイルの書き方を学ぶ",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-03",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-fe4a87474e00-2026-12-05.html",
+        "sources": [
+          {
+            "label": "rbbtoday.com",
+            "url": "https://www.rbbtoday.com/release/prtimes2-today/20261203/1417493.html"
+          }
+        ],
+        "summary": "ifが運営するTech Mentor法人研修が、2026年12月3日よりChatGPT・Codexの単発研修3コースを提供開始 コースはChatGPT基礎編、ChatGPT実践編、ChatGPT&Codex自動化編の3種類で、各2～3時間の1回完結ハンズオン研修 料金は120分あたり20万円（税抜）からで、お申し込みから最短1週間で実施 自動化編はエンジニア・技術者向けで、Codexを含む複数のAIコーディングツールで共通に使える指示ファイルの書き方を学ぶ",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ifが運営するTech Mentor法人研修が、2026年12月3日よりChatGPT・Codexの単発研修3コースを提供開始",
+            "コースはChatGPT基礎編、ChatGPT実践編、ChatGPT&Codex自動化編の3種類で、各2～3時間の1回完結ハンズオン研修",
+            "料金は120分あたり20万円（税抜）からで、お申し込みから最短1週間で実施",
+            "自動化編はエンジニア・技術者向けで、Codexを含む複数のAIコーディングツールで共通に使える指示ファイルの書き方を学ぶ"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ifが運営するTech Mentor法人研修が、2026年12月3日よりChatGPT・Codexの単発研修3コースを提供開始",
+              "source_urls": [
+                "https://www.rbbtoday.com/release/prtimes2-today/20261203/1417493.html"
+              ]
+            },
+            {
+              "fact": "コースはChatGPT基礎編、ChatGPT実践編、ChatGPT&Codex自動化編の3種類で、各2～3時間の1回完結ハンズオン研修",
+              "source_urls": [
+                "https://www.rbbtoday.com/release/prtimes2-today/20261203/1417493.html"
+              ]
+            },
+            {
+              "fact": "料金は120分あたり20万円（税抜）からで、お申し込みから最短1週間で実施",
+              "source_urls": [
+                "https://www.rbbtoday.com/release/prtimes2-today/20261203/1417493.html"
+              ]
+            },
+            {
+              "fact": "自動化編はエンジニア・技術者向けで、Codexを含む複数のAIコーディングツールで共通に使える指示ファイルの書き方を学ぶ",
+              "source_urls": [
+                "https://www.rbbtoday.com/release/prtimes2-today/20261203/1417493.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-03"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "ipo_financing",
       "title": "OpenAI、第4四半期の売上高目標を約20%下回る",
       "summary": "OpenAIが10－12月（第4四半期）の売上高について自社が設定した内部目標を達成できていない",
@@ -785,6 +959,85 @@
           ],
           "source_dates": [
             "2026-12-04"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "enterprise_infrastructure",
+      "title": "OpenAI、ChatGPT Plus向け常時稼働エージェント「dots」を提供開始",
+      "summary": "OpenAIはChatGPT Plus向けに常時稼働エージェント「dots」を提供開始し、カスタマイズ可能なタブバーに専用タブを配置する dotsはクラウド上の専用コンピューターにより常時動作し、ユーザーの会話履歴やメモリーを参照して文脈を引き継いで行動する ユーザーはChatGPTアプリ内で通常の対話とdotsをシームレスに切り替えられる iMessageやRCS、「Apple CarPlay」などを通じてテキストや音声でdotsとやり取りできる 議事録作成や会議中の質問対応などの業務支援機能を追加していく予定だ 買い物においても、ユーザーはdotsを使って商品検索や比較といった手続きを自動で進められる セーフティー、セキュリティー、プライバシーを重視している",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-03",
+      "topic_value_class": "technical_or_product_shift",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-778a7025acda-2026-12-05.html",
+        "sources": [
+          {
+            "label": "xtech.nikkei.com",
+            "url": "https://xtech.nikkei.com/atcl/nxt/news/24/03494/"
+          }
+        ],
+        "summary": "OpenAIはChatGPT Plus向けに常時稼働エージェント「dots」を提供開始し、カスタマイズ可能なタブバーに専用タブを配置する dotsはクラウド上の専用コンピューターにより常時動作し、ユーザーの会話履歴やメモリーを参照して文脈を引き継いで行動する ユーザーはChatGPTアプリ内で通常の対話とdotsをシームレスに切り替えられる iMessageやRCS、「Apple CarPlay」などを通じてテキストや音声でdotsとやり取りできる 議事録作成や会議中の質問対応などの業務支援機能を追加していく予定だ 買い物においても、ユーザーはdotsを使って商品検索や比較といった手続きを自動で進められる セーフティー、セキュリティー、プライバシーを重視している",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIはChatGPT Plus向けに常時稼働エージェント「dots」を提供開始し、カスタマイズ可能なタブバーに専用タブを配置する",
+            "dotsはクラウド上の専用コンピューターにより常時動作し、ユーザーの会話履歴やメモリーを参照して文脈を引き継いで行動する",
+            "ユーザーはChatGPTアプリ内で通常の対話とdotsをシームレスに切り替えられる",
+            "iMessageやRCS、「Apple CarPlay」などを通じてテキストや音声でdotsとやり取りできる",
+            "議事録作成や会議中の質問対応などの業務支援機能を追加していく予定だ",
+            "買い物においても、ユーザーはdotsを使って商品検索や比較といった手続きを自動で進められる",
+            "セーフティー、セキュリティー、プライバシーを重視している"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIはChatGPT Plus向けに常時稼働エージェント「dots」を提供開始し、カスタマイズ可能なタブバーに専用タブを配置する",
+              "source_urls": [
+                "https://xtech.nikkei.com/atcl/nxt/news/24/03494/"
+              ]
+            },
+            {
+              "fact": "dotsはクラウド上の専用コンピューターにより常時動作し、ユーザーの会話履歴やメモリーを参照して文脈を引き継いで行動する",
+              "source_urls": [
+                "https://xtech.nikkei.com/atcl/nxt/news/24/03494/"
+              ]
+            },
+            {
+              "fact": "ユーザーはChatGPTアプリ内で通常の対話とdotsをシームレスに切り替えられる",
+              "source_urls": [
+                "https://xtech.nikkei.com/atcl/nxt/news/24/03494/"
+              ]
+            },
+            {
+              "fact": "iMessageやRCS、「Apple CarPlay」などを通じてテキストや音声でdotsとやり取りできる",
+              "source_urls": [
+                "https://xtech.nikkei.com/atcl/nxt/news/24/03494/"
+              ]
+            },
+            {
+              "fact": "議事録作成や会議中の質問対応などの業務支援機能を追加していく予定だ",
+              "source_urls": [
+                "https://xtech.nikkei.com/atcl/nxt/news/24/03494/"
+              ]
+            },
+            {
+              "fact": "買い物においても、ユーザーはdotsを使って商品検索や比較といった手続きを自動で進められる",
+              "source_urls": [
+                "https://xtech.nikkei.com/atcl/nxt/news/24/03494/"
+              ]
+            },
+            {
+              "fact": "セーフティー、セキュリティー、プライバシーを重視している",
+              "source_urls": [
+                "https://xtech.nikkei.com/atcl/nxt/news/24/03494/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-03"
           ]
         }
       }
@@ -1268,6 +1521,78 @@
       }
     },
     {
+      "watch_topic_id": "safety_security_regulation",
+      "title": "AWSとOpenAI、Bedrock上のセキュリティモデル「GPT-6 Cyber」提供とAWSクレジット提供を開始",
+      "summary": "AWSとOpenAIは、Amazon Bedrock上でOpenAIの最新セキュリティモデル「GPT-6 Cyber」を提供し、セキュリティ脆弱性の特定と修正を支援するパートナーシップを継続する。 OpenAIは、エッセンシャルサービス業界の適格顧客に対し、1顧客あたり5万ドルの無料サービスを提供し、合計2,500万ドルのAWSクレジットを提供する。 AWSは、GPT-6 CyberとGPT-6.2 CyberをAWS Continuumでコード脆弱性の検出に使用する計画である。 CRNは、AWSパートナーが知っておくべき、今年のre:Inventで行われた8つの重要なローンチを詳しく解説しています。 その後、新しいTrainium3SRがデコードを担当し、モデルがトークンを1つずつ生成して応答を作成することで、トークン生成を大幅に高速化します。 Ergoは長期タスク向けに設計された1.1兆パラメータモデルを持ち、特にエージェントワークフローとソフトウェアエンジニアリングのユースケースに適しています。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-05",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-2b1d98905109-2026-12-05.html",
+        "sources": [
+          {
+            "label": "crn.com",
+            "url": "https://www.crn.com/news/cloud/2026/aws-re-invent-2026-wrap-up-8-major-ai-bedrock-openai-agentic-and-partner-launches"
+          }
+        ],
+        "summary": "AWSとOpenAIは、Amazon Bedrock上でOpenAIの最新セキュリティモデル「GPT-6 Cyber」を提供し、セキュリティ脆弱性の特定と修正を支援するパートナーシップを継続する。 OpenAIは、エッセンシャルサービス業界の適格顧客に対し、1顧客あたり5万ドルの無料サービスを提供し、合計2,500万ドルのAWSクレジットを提供する。 AWSは、GPT-6 CyberとGPT-6.2 CyberをAWS Continuumでコード脆弱性の検出に使用する計画である。 CRNは、AWSパートナーが知っておくべき、今年のre:Inventで行われた8つの重要なローンチを詳しく解説しています。 その後、新しいTrainium3SRがデコードを担当し、モデルがトークンを1つずつ生成して応答を作成することで、トークン生成を大幅に高速化します。 Ergoは長期タスク向けに設計された1.1兆パラメータモデルを持ち、特にエージェントワークフローとソフトウェアエンジニアリングのユースケースに適しています。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "AWSとOpenAIは、Amazon Bedrock上でOpenAIの最新セキュリティモデル「GPT-6 Cyber」を提供し、セキュリティ脆弱性の特定と修正を支援するパートナーシップを継続する。",
+            "OpenAIは、エッセンシャルサービス業界の適格顧客に対し、1顧客あたり5万ドルの無料サービスを提供し、合計2,500万ドルのAWSクレジットを提供する。",
+            "AWSは、GPT-6 CyberとGPT-6.2 CyberをAWS Continuumでコード脆弱性の検出に使用する計画である。",
+            "CRNは、AWSパートナーが知っておくべき、今年のre:Inventで行われた8つの重要なローンチを詳しく解説しています。",
+            "その後、新しいTrainium3SRがデコードを担当し、モデルがトークンを1つずつ生成して応答を作成することで、トークン生成を大幅に高速化します。",
+            "Ergoは長期タスク向けに設計された1.1兆パラメータモデルを持ち、特にエージェントワークフローとソフトウェアエンジニアリングのユースケースに適しています。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "AWSとOpenAIは、Amazon Bedrock上でOpenAIの最新セキュリティモデル「GPT-6 Cyber」を提供し、セキュリティ脆弱性の特定と修正を支援するパートナーシップを継続する。",
+              "source_urls": [
+                "https://www.crn.com/news/cloud/2026/aws-re-invent-2026-wrap-up-8-major-ai-bedrock-openai-agentic-and-partner-launches"
+              ]
+            },
+            {
+              "fact": "OpenAIは、エッセンシャルサービス業界の適格顧客に対し、1顧客あたり5万ドルの無料サービスを提供し、合計2,500万ドルのAWSクレジットを提供する。",
+              "source_urls": [
+                "https://www.crn.com/news/cloud/2026/aws-re-invent-2026-wrap-up-8-major-ai-bedrock-openai-agentic-and-partner-launches"
+              ]
+            },
+            {
+              "fact": "AWSは、GPT-6 CyberとGPT-6.2 CyberをAWS Continuumでコード脆弱性の検出に使用する計画である。",
+              "source_urls": [
+                "https://www.crn.com/news/cloud/2026/aws-re-invent-2026-wrap-up-8-major-ai-bedrock-openai-agentic-and-partner-launches"
+              ]
+            },
+            {
+              "fact": "CRNは、AWSパートナーが知っておくべき、今年のre:Inventで行われた8つの重要なローンチを詳しく解説しています。",
+              "source_urls": [
+                "https://www.crn.com/news/cloud/2026/aws-re-invent-2026-wrap-up-8-major-ai-bedrock-openai-agentic-and-partner-launches"
+              ]
+            },
+            {
+              "fact": "その後、新しいTrainium3SRがデコードを担当し、モデルがトークンを1つずつ生成して応答を作成することで、トークン生成を大幅に高速化します。",
+              "source_urls": [
+                "https://www.crn.com/news/cloud/2026/aws-re-invent-2026-wrap-up-8-major-ai-bedrock-openai-agentic-and-partner-launches"
+              ]
+            },
+            {
+              "fact": "Ergoは長期タスク向けに設計された1.1兆パラメータモデルを持ち、特にエージェントワークフローとソフトウェアエンジニアリングのユースケースに適しています。",
+              "source_urls": [
+                "https://www.crn.com/news/cloud/2026/aws-re-invent-2026-wrap-up-8-major-ai-bedrock-openai-agentic-and-partner-launches"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-05"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "ipo_financing",
       "title": "エヌビディア株がOpenAIの成長鈍化への懸念で急落",
       "summary": "エヌビディアの株価が一時9.3%下落し、約2週間ぶりの大幅安となった 四半期報告書（10-Q）の提出が遅れる見通しとの報道に加え、OpenAIの成長鈍化への懸念で株価が下落した",
@@ -1302,6 +1627,187 @@
               "fact": "四半期報告書（10-Q）の提出が遅れる見通しとの報道に加え、OpenAIの成長鈍化への懸念で株価が下落した",
               "source_urls": [
                 "https://newsdig.tbs.co.jp/articles/withbloomberg/3136317"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-04"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "enterprise_infrastructure",
+      "title": "カリフォルニア州、OpenAIと提携し州・地方自治体向けにChatGPT Enterpriseを50%オフで提供",
+      "summary": "カリフォルニア州はOpenAIと提携し、州および地方自治体の公共機関に対してChatGPT Enterpriseを50%の割引で提供する新たな契約を結んだ。 この契約は、OpenAIのAPIプラットフォームへのアクセスも含まれ、政府技術チームが独自のソフトウェアやサービスにAI機能を組み込むことが可能になる。 カリフォルニア州技術省（CDT）は、州内の機関がAIツールをより容易かつ安価に利用できるよう、SITeSプラットフォームを通じて事前交渉された契約を活用できるようにする。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-05",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-4bcabdde5b6b-2026-12-05.html",
+        "sources": [
+          {
+            "label": "statescoop.com",
+            "url": "https://statescoop.com/california-expands-ai-access-statewide-through-new-agreement-with-openai/"
+          }
+        ],
+        "summary": "カリフォルニア州はOpenAIと提携し、州および地方自治体の公共機関に対してChatGPT Enterpriseを50%の割引で提供する新たな契約を結んだ。 この契約は、OpenAIのAPIプラットフォームへのアクセスも含まれ、政府技術チームが独自のソフトウェアやサービスにAI機能を組み込むことが可能になる。 カリフォルニア州技術省（CDT）は、州内の機関がAIツールをより容易かつ安価に利用できるよう、SITeSプラットフォームを通じて事前交渉された契約を活用できるようにする。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "カリフォルニア州はOpenAIと提携し、州および地方自治体の公共機関に対してChatGPT Enterpriseを50%の割引で提供する新たな契約を結んだ。",
+            "この契約は、OpenAIのAPIプラットフォームへのアクセスも含まれ、政府技術チームが独自のソフトウェアやサービスにAI機能を組み込むことが可能になる。",
+            "カリフォルニア州技術省（CDT）は、州内の機関がAIツールをより容易かつ安価に利用できるよう、SITeSプラットフォームを通じて事前交渉された契約を活用できるようにする。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "カリフォルニア州はOpenAIと提携し、州および地方自治体の公共機関に対してChatGPT Enterpriseを50%の割引で提供する新たな契約を結んだ。",
+              "source_urls": [
+                "https://statescoop.com/california-expands-ai-access-statewide-through-new-agreement-with-openai/"
+              ]
+            },
+            {
+              "fact": "この契約は、OpenAIのAPIプラットフォームへのアクセスも含まれ、政府技術チームが独自のソフトウェアやサービスにAI機能を組み込むことが可能になる。",
+              "source_urls": [
+                "https://statescoop.com/california-expands-ai-access-statewide-through-new-agreement-with-openai/"
+              ]
+            },
+            {
+              "fact": "カリフォルニア州技術省（CDT）は、州内の機関がAIツールをより容易かつ安価に利用できるよう、SITeSプラットフォームを通じて事前交渉された契約を活用できるようにする。",
+              "source_urls": [
+                "https://statescoop.com/california-expands-ai-access-statewide-through-new-agreement-with-openai/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-05"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ipo_financing",
+      "title": "Anthropic、記録的なIPO高で反発、Nasdaq-100への追加を発表",
+      "summary": "Anthropicの株は9%上昇し、記録的な終値の122.18ドルに達した。 その株価はIPO初日の97.17ドルから約47%高の水準に戻った。 NasdaqはAnthropicをNasdaq-100指数の12月再構成に含めることを確認した。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-04",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-0026977f5750-2026-12-05.html",
+        "sources": [
+          {
+            "label": "coincodex.com",
+            "url": "https://coincodex.com/article/96458/anthropic-stock-rises-9-to-record-high-erasing-post-ipo-slump/"
+          }
+        ],
+        "summary": "Anthropicの株は9%上昇し、記録的な終値の122.18ドルに達した。 その株価はIPO初日の97.17ドルから約47%高の水準に戻った。 NasdaqはAnthropicをNasdaq-100指数の12月再構成に含めることを確認した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "Anthropicの株は9%上昇し、記録的な終値の122.18ドルに達した。",
+            "その株価はIPO初日の97.17ドルから約47%高の水準に戻った。",
+            "NasdaqはAnthropicをNasdaq-100指数の12月再構成に含めることを確認した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "Anthropicの株は9%上昇し、記録的な終値の122.18ドルに達した。",
+              "source_urls": [
+                "https://coincodex.com/article/96458/anthropic-stock-rises-9-to-record-high-erasing-post-ipo-slump/"
+              ]
+            },
+            {
+              "fact": "その株価はIPO初日の97.17ドルから約47%高の水準に戻った。",
+              "source_urls": [
+                "https://coincodex.com/article/96458/anthropic-stock-rises-9-to-record-high-erasing-post-ipo-slump/"
+              ]
+            },
+            {
+              "fact": "NasdaqはAnthropicをNasdaq-100指数の12月再構成に含めることを確認した。",
+              "source_urls": [
+                "https://coincodex.com/article/96458/anthropic-stock-rises-9-to-record-high-erasing-post-ipo-slump/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-04"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "math_research",
+      "title": "NSA、OpenAIとAnthropicに暗号研究の一時停止要請",
+      "summary": "米国家安全保障局（NSA）がオープンAIとアンソロピックに対し、暗号に関する研究を一時的に止めるよう求めた 要請はアンソロピックが主要な暗号を破ったとの噂が広がる前に行われた NSAは12月2日、AI企業が暗号の安全性に影響する発見を報告したとして耐量子暗号への移行加速を勧告した 米国家安全保障局（NSA）が、今後の研究についても、同局と定期的に連絡を取り合う少人数のチームに限定するよう求めた オープンAIが研究者に対し、暗号を破りうる数学の問題に取り組まないよう指示したと伝えている ビットコイン保有量が世界2位のメタプラネットは、保有分の約15%（約4億ドル相当）を売却できるよう投資方針を変更し、年末までの10万BTC保有目標を撤回した メタプラネットは実際に売却するかどうかは決めていないとしている",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-04",
+      "topic_value_class": "risk_or_safety_signal",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-857809082801-2026-12-05.html",
+        "sources": [
+          {
+            "label": "finance.biggo.jp",
+            "url": "https://finance.biggo.jp/news/a0cdb3d5-f8a2-4741-bdc2-98f39b81ab71"
+          }
+        ],
+        "summary": "米国家安全保障局（NSA）がオープンAIとアンソロピックに対し、暗号に関する研究を一時的に止めるよう求めた 要請はアンソロピックが主要な暗号を破ったとの噂が広がる前に行われた NSAは12月2日、AI企業が暗号の安全性に影響する発見を報告したとして耐量子暗号への移行加速を勧告した 米国家安全保障局（NSA）が、今後の研究についても、同局と定期的に連絡を取り合う少人数のチームに限定するよう求めた オープンAIが研究者に対し、暗号を破りうる数学の問題に取り組まないよう指示したと伝えている ビットコイン保有量が世界2位のメタプラネットは、保有分の約15%（約4億ドル相当）を売却できるよう投資方針を変更し、年末までの10万BTC保有目標を撤回した メタプラネットは実際に売却するかどうかは決めていないとしている",
+        "summary_basis": {
+          "confirmed_facts": [
+            "米国家安全保障局（NSA）がオープンAIとアンソロピックに対し、暗号に関する研究を一時的に止めるよう求めた",
+            "要請はアンソロピックが主要な暗号を破ったとの噂が広がる前に行われた",
+            "NSAは12月2日、AI企業が暗号の安全性に影響する発見を報告したとして耐量子暗号への移行加速を勧告した",
+            "米国家安全保障局（NSA）が、今後の研究についても、同局と定期的に連絡を取り合う少人数のチームに限定するよう求めた",
+            "オープンAIが研究者に対し、暗号を破りうる数学の問題に取り組まないよう指示したと伝えている",
+            "ビットコイン保有量が世界2位のメタプラネットは、保有分の約15%（約4億ドル相当）を売却できるよう投資方針を変更し、年末までの10万BTC保有目標を撤回した",
+            "メタプラネットは実際に売却するかどうかは決めていないとしている"
+          ],
+          "fact_sources": [
+            {
+              "fact": "米国家安全保障局（NSA）がオープンAIとアンソロピックに対し、暗号に関する研究を一時的に止めるよう求めた",
+              "source_urls": [
+                "https://finance.biggo.jp/news/a0cdb3d5-f8a2-4741-bdc2-98f39b81ab71"
+              ]
+            },
+            {
+              "fact": "要請はアンソロピックが主要な暗号を破ったとの噂が広がる前に行われた",
+              "source_urls": [
+                "https://finance.biggo.jp/news/a0cdb3d5-f8a2-4741-bdc2-98f39b81ab71"
+              ]
+            },
+            {
+              "fact": "NSAは12月2日、AI企業が暗号の安全性に影響する発見を報告したとして耐量子暗号への移行加速を勧告した",
+              "source_urls": [
+                "https://finance.biggo.jp/news/a0cdb3d5-f8a2-4741-bdc2-98f39b81ab71"
+              ]
+            },
+            {
+              "fact": "米国家安全保障局（NSA）が、今後の研究についても、同局と定期的に連絡を取り合う少人数のチームに限定するよう求めた",
+              "source_urls": [
+                "https://finance.biggo.jp/news/a0cdb3d5-f8a2-4741-bdc2-98f39b81ab71"
+              ]
+            },
+            {
+              "fact": "オープンAIが研究者に対し、暗号を破りうる数学の問題に取り組まないよう指示したと伝えている",
+              "source_urls": [
+                "https://finance.biggo.jp/news/a0cdb3d5-f8a2-4741-bdc2-98f39b81ab71"
+              ]
+            },
+            {
+              "fact": "ビットコイン保有量が世界2位のメタプラネットは、保有分の約15%（約4億ドル相当）を売却できるよう投資方針を変更し、年末までの10万BTC保有目標を撤回した",
+              "source_urls": [
+                "https://finance.biggo.jp/news/a0cdb3d5-f8a2-4741-bdc2-98f39b81ab71"
+              ]
+            },
+            {
+              "fact": "メタプラネットは実際に売却するかどうかは決めていないとしている",
+              "source_urls": [
+                "https://finance.biggo.jp/news/a0cdb3d5-f8a2-4741-bdc2-98f39b81ab71"
               ]
             }
           ],
@@ -1725,6 +2231,92 @@
       }
     },
     {
+      "watch_topic_id": "hybrid_ev_strategy",
+      "title": "2026年型ホンダシビック、マレーシアで発売 1.5L RSと2.0L e:HEV RSの2グレード体制に変更",
+      "summary": "2026年型ホンダシビックがマレーシアで発売され、1.5L RSと2.0L e:HEV RSの2グレード体制に変更された。 e:HEV RSに、ホンダ・プレリュードから導入されたS+シフトが搭載され、e-CVTの挙動を模倣する。 1.5L RSは1.5Lターボエンジン（182 hp/240 Nm）とCVTを組み合わせ、0-100 km/h加速は8.5秒、燃費は6.3 l/100 km。 2.0L e:HEV RSは2.0Lアトキンソンサイクルエンジン（143 hp/189 Nm）と1.05 kWhバッテリー、フロントモーター（184 hp/315 Nm）を組み合わせ、0-100 km/h加速は7.9秒、燃費は4 l/100 km。 外装は2025年モデルのフェイスリフトを踏襲し、フロントバンパーがよりアグレッシブになり、フォグランプが廃止された。 内装は1.5L RSに7インチTFTメータークラスターや8スピーカーサウンドシステムを標準装備。 2.0L e:HEV RSには10.2インチTFTメータークラスターや12スピーカーボーズサウンドシステム、S+シフト用シフトパドルが追加される。 安全装備として、サイドマonitorとクロストラフィックモニタリング、360度サラウンドビューカメラが新たに追加された。 価格は1.5L RSが149,900リンギット、2.0L e:HEV RSが167,900リンギット。",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-12-03",
+      "topic_value_class": "technical_or_product_shift",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-3bf6f2eb16da-2026-12-05.html",
+        "sources": [
+          {
+            "label": "autobuzz.my",
+            "url": "https://autobuzz.my/2026/12/03/new-2026-honda-civic-launched-in-malaysia-s-shift-blind-spot-monitor-from-rm150k/"
+          }
+        ],
+        "summary": "2026年型ホンダシビックがマレーシアで発売され、1.5L RSと2.0L e:HEV RSの2グレード体制に変更された。 e:HEV RSに、ホンダ・プレリュードから導入されたS+シフトが搭載され、e-CVTの挙動を模倣する。 1.5L RSは1.5Lターボエンジン（182 hp/240 Nm）とCVTを組み合わせ、0-100 km/h加速は8.5秒、燃費は6.3 l/100 km。 2.0L e:HEV RSは2.0Lアトキンソンサイクルエンジン（143 hp/189 Nm）と1.05 kWhバッテリー、フロントモーター（184 hp/315 Nm）を組み合わせ、0-100 km/h加速は7.9秒、燃費は4 l/100 km。 外装は2025年モデルのフェイスリフトを踏襲し、フロントバンパーがよりアグレッシブになり、フォグランプが廃止された。 内装は1.5L RSに7インチTFTメータークラスターや8スピーカーサウンドシステムを標準装備。 2.0L e:HEV RSには10.2インチTFTメータークラスターや12スピーカーボーズサウンドシステム、S+シフト用シフトパドルが追加される。 安全装備として、サイドマonitorとクロストラフィックモニタリング、360度サラウンドビューカメラが新たに追加された。 価格は1.5L RSが149,900リンギット、2.0L e:HEV RSが167,900リンギット。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "e:HEV RSに、ホンダ・プレリュードから導入されたS+シフトが搭載され、e-CVTの挙動を模倣する。",
+            "1.5L RSは1.5Lターボエンジン（182 hp/240 Nm）とCVTを組み合わせ、0-100 km/h加速は8.5秒、燃費は6.3 l/100 km。",
+            "2.0L e:HEV RSは2.0Lアトキンソンサイクルエンジン（143 hp/189 Nm）と1.05 kWhバッテリー、フロントモーター（184 hp/315 Nm）を組み合わせ、0-100 km/h加速は7.9秒、燃費は4 l/100 km。",
+            "外装は2025年モデルのフェイスリフトを踏襲し、フロントバンパーがよりアグレッシブになり、フォグランプが廃止された。",
+            "内装は1.5L RSに7インチTFTメータークラスターや8スピーカーサウンドシステムを標準装備。",
+            "2.0L e:HEV RSには10.2インチTFTメータークラスターや12スピーカーボーズサウンドシステム、S+シフト用シフトパドルが追加される。",
+            "安全装備として、サイドマonitorとクロストラフィックモニタリング、360度サラウンドビューカメラが新たに追加された。",
+            "価格は1.5L RSが149,900リンギット、2.0L e:HEV RSが167,900リンギット。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "e:HEV RSに、ホンダ・プレリュードから導入されたS+シフトが搭載され、e-CVTの挙動を模倣する。",
+              "source_urls": [
+                "https://autobuzz.my/2026/12/03/new-2026-honda-civic-launched-in-malaysia-s-shift-blind-spot-monitor-from-rm150k/"
+              ]
+            },
+            {
+              "fact": "1.5L RSは1.5Lターボエンジン（182 hp/240 Nm）とCVTを組み合わせ、0-100 km/h加速は8.5秒、燃費は6.3 l/100 km。",
+              "source_urls": [
+                "https://autobuzz.my/2026/12/03/new-2026-honda-civic-launched-in-malaysia-s-shift-blind-spot-monitor-from-rm150k/"
+              ]
+            },
+            {
+              "fact": "2.0L e:HEV RSは2.0Lアトキンソンサイクルエンジン（143 hp/189 Nm）と1.05 kWhバッテリー、フロントモーター（184 hp/315 Nm）を組み合わせ、0-100 km/h加速は7.9秒、燃費は4 l/100 km。",
+              "source_urls": [
+                "https://autobuzz.my/2026/12/03/new-2026-honda-civic-launched-in-malaysia-s-shift-blind-spot-monitor-from-rm150k/"
+              ]
+            },
+            {
+              "fact": "外装は2025年モデルのフェイスリフトを踏襲し、フロントバンパーがよりアグレッシブになり、フォグランプが廃止された。",
+              "source_urls": [
+                "https://autobuzz.my/2026/12/03/new-2026-honda-civic-launched-in-malaysia-s-shift-blind-spot-monitor-from-rm150k/"
+              ]
+            },
+            {
+              "fact": "内装は1.5L RSに7インチTFTメータークラスターや8スピーカーサウンドシステムを標準装備。",
+              "source_urls": [
+                "https://autobuzz.my/2026/12/03/new-2026-honda-civic-launched-in-malaysia-s-shift-blind-spot-monitor-from-rm150k/"
+              ]
+            },
+            {
+              "fact": "2.0L e:HEV RSには10.2インチTFTメータークラスターや12スピーカーボーズサウンドシステム、S+シフト用シフトパドルが追加される。",
+              "source_urls": [
+                "https://autobuzz.my/2026/12/03/new-2026-honda-civic-launched-in-malaysia-s-shift-blind-spot-monitor-from-rm150k/"
+              ]
+            },
+            {
+              "fact": "安全装備として、サイドマonitorとクロストラフィックモニタリング、360度サラウンドビューカメラが新たに追加された。",
+              "source_urls": [
+                "https://autobuzz.my/2026/12/03/new-2026-honda-civic-launched-in-malaysia-s-shift-blind-spot-monitor-from-rm150k/"
+              ]
+            },
+            {
+              "fact": "価格は1.5L RSが149,900リンギット、2.0L e:HEV RSが167,900リンギット。",
+              "source_urls": [
+                "https://autobuzz.my/2026/12/03/new-2026-honda-civic-launched-in-malaysia-s-shift-blind-spot-monitor-from-rm150k/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-03"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "regional_production",
       "title": "ホンダ、インドで初の電動SUV「ホンダALPHA」の生産を開始",
       "summary": "ホンダ・カーズ・インディアは、タプカラ工場でホンダ初のインド製電動SUV「ホンダALPHA」の生産を開始した。 ホンダALPHAは2026年12月2日に世界初公開され、デリーのショールーム価格は189.9万ルピー（約328万4,962円）から。 車両予約はインド国内のホンダ系販社で開始されており、納車は2027年1月から開始される予定。",
@@ -2068,6 +2660,131 @@
           ],
           "source_dates": [
             "2026-12-03"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "official_launch_manifest",
+      "title": "SpaceX、Falcon 9でMDAのCHORUS地球観測衛星群を打ち上げ",
+      "summary": "SpaceXは2026年12月4日午前7時55分（EST）にフロリダ州ケープカナベラル宇宙軍基地のSLC-40からFalcon 9を打ち上げ、MDAの次世代地球観測衛星群CHORUSを実施した CHORUSはCバンドとXバンドの合成開口レーダー（SAR）衛星2基から構成される Cバンド衛星CHORUS Cは打ち上げから約51分後に展開し、高度約614kmの軌道に投入された Xバンド衛星CHORUS Xは打ち上げから約2時間後に展開し、高度約592kmの軌道に投入された Falcon 9の1段ブースターB1090は15回目の飛行で、SLC-40のランディングゾーン40へRTLS（帰還型）で着陸した CHORUS衛星は約600kmの高度で同じ軌道を飛行し、Xバンド衛星はCバンド衛星より約1時間遅れて通過する MDAはCHORUSの商業運用を2027年初頭に開始する予定であり、CLSの70%株式取得を通じて販売チャネルを拡大する 新しい衛星は金曜日に打ち上げられたCバンドCHORUS衛星に基づく。 打ち上げスケジュールは天候、技術的条件、および運用要件によって変更される可能性があります。 打ち上げを見るための直接の視点では、ベナナ川橋の近くのSR-528の路肩駐車場とUS-1の南部ティトゥスビルの公園、ケネディ・ポイント・パークとロータリー・リバーフロント・パークが最も良い無料の場所です。 打ち上げは午前7時55分に予定されており、このリストにあるすべての公園とビーチは開かれています。 一部の視点の場所は打ち上げ作業のために閉鎖される場合があります。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-05",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-acf2083e75a7-2026-12-05.html",
+        "sources": [
+          {
+            "label": "talkoftitusville.com",
+            "url": "https://talkoftitusville.com/2026/12/02/spacex-planning-to-launch-two-satellites-early-friday/"
+          },
+          {
+            "label": "spaceq.ca",
+            "url": "https://spaceq.ca/mda-chorus-radar-satellites-launch-falcon-9/"
+          }
+        ],
+        "summary": "SpaceXは2026年12月4日午前7時55分（EST）にフロリダ州ケープカナベラル宇宙軍基地のSLC-40からFalcon 9を打ち上げ、MDAの次世代地球観測衛星群CHORUSを実施した CHORUSはCバンドとXバンドの合成開口レーダー（SAR）衛星2基から構成される Cバンド衛星CHORUS Cは打ち上げから約51分後に展開し、高度約614kmの軌道に投入された Xバンド衛星CHORUS Xは打ち上げから約2時間後に展開し、高度約592kmの軌道に投入された Falcon 9の1段ブースターB1090は15回目の飛行で、SLC-40のランディングゾーン40へRTLS（帰還型）で着陸した CHORUS衛星は約600kmの高度で同じ軌道を飛行し、Xバンド衛星はCバンド衛星より約1時間遅れて通過する MDAはCHORUSの商業運用を2027年初頭に開始する予定であり、CLSの70%株式取得を通じて販売チャネルを拡大する 新しい衛星は金曜日に打ち上げられたCバンドCHORUS衛星に基づく。 打ち上げスケジュールは天候、技術的条件、および運用要件によって変更される可能性があります。 打ち上げを見るための直接の視点では、ベナナ川橋の近くのSR-528の路肩駐車場とUS-1の南部ティトゥスビルの公園、ケネディ・ポイント・パークとロータリー・リバーフロント・パークが最も良い無料の場所です。 打ち上げは午前7時55分に予定されており、このリストにあるすべての公園とビーチは開かれています。 一部の視点の場所は打ち上げ作業のために閉鎖される場合があります。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "SpaceXは2026年12月4日午前7時55分（EST）にフロリダ州ケープカナベラル宇宙軍基地のSLC-40からFalcon 9を打ち上げ、MDAの次世代地球観測衛星群CHORUSを実施した",
+            "CHORUSはCバンドとXバンドの合成開口レーダー（SAR）衛星2基から構成される",
+            "Cバンド衛星CHORUS Cは打ち上げから約51分後に展開し、高度約614kmの軌道に投入された",
+            "Xバンド衛星CHORUS Xは打ち上げから約2時間後に展開し、高度約592kmの軌道に投入された",
+            "Falcon 9の1段ブースターB1090は15回目の飛行で、SLC-40のランディングゾーン40へRTLS（帰還型）で着陸した",
+            "CHORUS衛星は約600kmの高度で同じ軌道を飛行し、Xバンド衛星はCバンド衛星より約1時間遅れて通過する",
+            "MDAはCHORUSの商業運用を2027年初頭に開始する予定であり、CLSの70%株式取得を通じて販売チャネルを拡大する",
+            "新しい衛星は金曜日に打ち上げられたCバンドCHORUS衛星に基づく。",
+            "打ち上げスケジュールは天候、技術的条件、および運用要件によって変更される可能性があります。",
+            "打ち上げを見るための直接の視点では、ベナナ川橋の近くのSR-528の路肩駐車場とUS-1の南部ティトゥスビルの公園、ケネディ・ポイント・パークとロータリー・リバーフロント・パークが最も良い無料の場所です。",
+            "打ち上げは午前7時55分に予定されており、このリストにあるすべての公園とビーチは開かれています。",
+            "一部の視点の場所は打ち上げ作業のために閉鎖される場合があります。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "SpaceXは2026年12月4日午前7時55分（EST）にフロリダ州ケープカナベラル宇宙軍基地のSLC-40からFalcon 9を打ち上げ、MDAの次世代地球観測衛星群CHORUSを実施した",
+              "source_urls": [
+                "https://talkoftitusville.com/2026/12/02/spacex-planning-to-launch-two-satellites-early-friday/",
+                "https://spaceq.ca/mda-chorus-radar-satellites-launch-falcon-9/"
+              ]
+            },
+            {
+              "fact": "CHORUSはCバンドとXバンドの合成開口レーダー（SAR）衛星2基から構成される",
+              "source_urls": [
+                "https://talkoftitusville.com/2026/12/02/spacex-planning-to-launch-two-satellites-early-friday/",
+                "https://spaceq.ca/mda-chorus-radar-satellites-launch-falcon-9/"
+              ]
+            },
+            {
+              "fact": "Cバンド衛星CHORUS Cは打ち上げから約51分後に展開し、高度約614kmの軌道に投入された",
+              "source_urls": [
+                "https://talkoftitusville.com/2026/12/02/spacex-planning-to-launch-two-satellites-early-friday/",
+                "https://spaceq.ca/mda-chorus-radar-satellites-launch-falcon-9/"
+              ]
+            },
+            {
+              "fact": "Xバンド衛星CHORUS Xは打ち上げから約2時間後に展開し、高度約592kmの軌道に投入された",
+              "source_urls": [
+                "https://talkoftitusville.com/2026/12/02/spacex-planning-to-launch-two-satellites-early-friday/",
+                "https://spaceq.ca/mda-chorus-radar-satellites-launch-falcon-9/"
+              ]
+            },
+            {
+              "fact": "Falcon 9の1段ブースターB1090は15回目の飛行で、SLC-40のランディングゾーン40へRTLS（帰還型）で着陸した",
+              "source_urls": [
+                "https://talkoftitusville.com/2026/12/02/spacex-planning-to-launch-two-satellites-early-friday/",
+                "https://spaceq.ca/mda-chorus-radar-satellites-launch-falcon-9/"
+              ]
+            },
+            {
+              "fact": "CHORUS衛星は約600kmの高度で同じ軌道を飛行し、Xバンド衛星はCバンド衛星より約1時間遅れて通過する",
+              "source_urls": [
+                "https://talkoftitusville.com/2026/12/02/spacex-planning-to-launch-two-satellites-early-friday/",
+                "https://spaceq.ca/mda-chorus-radar-satellites-launch-falcon-9/"
+              ]
+            },
+            {
+              "fact": "MDAはCHORUSの商業運用を2027年初頭に開始する予定であり、CLSの70%株式取得を通じて販売チャネルを拡大する",
+              "source_urls": [
+                "https://spaceq.ca/mda-chorus-radar-satellites-launch-falcon-9/"
+              ]
+            },
+            {
+              "fact": "新しい衛星は金曜日に打ち上げられたCバンドCHORUS衛星に基づく。",
+              "source_urls": [
+                "https://spaceq.ca/mda-chorus-radar-satellites-launch-falcon-9/"
+              ]
+            },
+            {
+              "fact": "打ち上げスケジュールは天候、技術的条件、および運用要件によって変更される可能性があります。",
+              "source_urls": [
+                "https://talkoftitusville.com/2026/12/02/spacex-planning-to-launch-two-satellites-early-friday/"
+              ]
+            },
+            {
+              "fact": "打ち上げを見るための直接の視点では、ベナナ川橋の近くのSR-528の路肩駐車場とUS-1の南部ティトゥスビルの公園、ケネディ・ポイント・パークとロータリー・リバーフロント・パークが最も良い無料の場所です。",
+              "source_urls": [
+                "https://talkoftitusville.com/2026/12/02/spacex-planning-to-launch-two-satellites-early-friday/"
+              ]
+            },
+            {
+              "fact": "打ち上げは午前7時55分に予定されており、このリストにあるすべての公園とビーチは開かれています。",
+              "source_urls": [
+                "https://talkoftitusville.com/2026/12/02/spacex-planning-to-launch-two-satellites-early-friday/"
+              ]
+            },
+            {
+              "fact": "一部の視点の場所は打ち上げ作業のために閉鎖される場合があります。",
+              "source_urls": [
+                "https://talkoftitusville.com/2026/12/02/spacex-planning-to-launch-two-satellites-early-friday/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-03",
+            "2026-12-05"
           ]
         }
       }
@@ -2767,6 +3484,99 @@
           ],
           "source_dates": [
             "2026-12-04"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "starship_status",
+      "title": "NVIDIAとSpaceX、軌道上AI計算基盤「Kyber Galaxy」を発表",
+      "summary": "中核となるAIインフラ「Kyber Galaxy」は、イーロン・マスク氏率いる米SpaceXと共同設計したものだということです。 これに対し、Kyber Galaxyは、72基のRubin GPUと36基のVera CPUを接続した「Vera Rubin NVL72」システムを基盤としています。 耐放射線性など、宇宙環境に対応した設計で、地上版と同等の計算密度を3分の1のサイズで実現したとしています。 電力については、低軌道に配備されるSpaceXの太陽光発電衛星との統合によって確保し、熱は液冷ループと展開式ラジエーターを通じて宇宙空間へ放出する計画です。 ソフトウェア環境も地上と共通のものを利用できるということです。 両社は、他の宇宙関連企業も利用できる、宇宙環境に対応したNVIDIAシステムの設計指針（リファレンスアーキテクチャ）を構築するとしています。 災害対応や気候モニタリング、地理空間研究などでの活用を想定しているとのことですが、提供時期や価格は公表されていません。 同社は、地上のAIエージェントが使用するトークン量の増加や、衛星が機上で解析できる量を上回るデータを収集するようになったことで、宇宙でのAI計算需要が高まっていると説明。 メールマガジン（不定期配信）のご登録は こちら から あわせて読みたい 軌道上データセンター開発の米Starcloud、約398億円を調達 NVIDIAも出資 米Aitech、NVIDIAの次世代AI基盤を採用 宇宙向けAIコンピューティングを強化 SPEXA（スペクサ）-【国際】宇宙ビジネス展- RX Japan合同会社 PR 注目イベント 1。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-03",
+      "topic_value_class": "cultural_or_audience_signal",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-2fe81241aec7-2026-12-05.html",
+        "sources": [
+          {
+            "label": "spacemedia.jp",
+            "url": "https://spacemedia.jp/news/21750"
+          }
+        ],
+        "summary": "中核となるAIインフラ「Kyber Galaxy」は、イーロン・マスク氏率いる米SpaceXと共同設計したものだということです。 これに対し、Kyber Galaxyは、72基のRubin GPUと36基のVera CPUを接続した「Vera Rubin NVL72」システムを基盤としています。 耐放射線性など、宇宙環境に対応した設計で、地上版と同等の計算密度を3分の1のサイズで実現したとしています。 電力については、低軌道に配備されるSpaceXの太陽光発電衛星との統合によって確保し、熱は液冷ループと展開式ラジエーターを通じて宇宙空間へ放出する計画です。 ソフトウェア環境も地上と共通のものを利用できるということです。 両社は、他の宇宙関連企業も利用できる、宇宙環境に対応したNVIDIAシステムの設計指針（リファレンスアーキテクチャ）を構築するとしています。 災害対応や気候モニタリング、地理空間研究などでの活用を想定しているとのことですが、提供時期や価格は公表されていません。 同社は、地上のAIエージェントが使用するトークン量の増加や、衛星が機上で解析できる量を上回るデータを収集するようになったことで、宇宙でのAI計算需要が高まっていると説明。 メールマガジン（不定期配信）のご登録は こちら から あわせて読みたい 軌道上データセンター開発の米Starcloud、約398億円を調達 NVIDIAも出資 米Aitech、NVIDIAの次世代AI基盤を採用 宇宙向けAIコンピューティングを強化 SPEXA（スペクサ）-【国際】宇宙ビジネス展- RX Japan合同会社 PR 注目イベント 1。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "中核となるAIインフラ「Kyber Galaxy」は、イーロン・マスク氏率いる米SpaceXと共同設計したものだということです。",
+            "これに対し、Kyber Galaxyは、72基のRubin GPUと36基のVera CPUを接続した「Vera Rubin NVL72」システムを基盤としています。",
+            "耐放射線性など、宇宙環境に対応した設計で、地上版と同等の計算密度を3分の1のサイズで実現したとしています。",
+            "電力については、低軌道に配備されるSpaceXの太陽光発電衛星との統合によって確保し、熱は液冷ループと展開式ラジエーターを通じて宇宙空間へ放出する計画です。",
+            "ソフトウェア環境も地上と共通のものを利用できるということです。",
+            "両社は、他の宇宙関連企業も利用できる、宇宙環境に対応したNVIDIAシステムの設計指針（リファレンスアーキテクチャ）を構築するとしています。",
+            "災害対応や気候モニタリング、地理空間研究などでの活用を想定しているとのことですが、提供時期や価格は公表されていません。",
+            "同社は、地上のAIエージェントが使用するトークン量の増加や、衛星が機上で解析できる量を上回るデータを収集するようになったことで、宇宙でのAI計算需要が高まっていると説明。",
+            "メールマガジン（不定期配信）のご登録は こちら から あわせて読みたい 軌道上データセンター開発の米Starcloud、約398億円を調達 NVIDIAも出資 米Aitech、NVIDIAの次世代AI基盤を採用 宇宙向けAIコンピューティングを強化 SPEXA（スペクサ）-【国際】宇宙ビジネス展- RX Japan合同会社 PR 注目イベント 1。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "中核となるAIインフラ「Kyber Galaxy」は、イーロン・マスク氏率いる米SpaceXと共同設計したものだということです。",
+              "source_urls": [
+                "https://spacemedia.jp/news/21750"
+              ]
+            },
+            {
+              "fact": "これに対し、Kyber Galaxyは、72基のRubin GPUと36基のVera CPUを接続した「Vera Rubin NVL72」システムを基盤としています。",
+              "source_urls": [
+                "https://spacemedia.jp/news/21750"
+              ]
+            },
+            {
+              "fact": "耐放射線性など、宇宙環境に対応した設計で、地上版と同等の計算密度を3分の1のサイズで実現したとしています。",
+              "source_urls": [
+                "https://spacemedia.jp/news/21750"
+              ]
+            },
+            {
+              "fact": "電力については、低軌道に配備されるSpaceXの太陽光発電衛星との統合によって確保し、熱は液冷ループと展開式ラジエーターを通じて宇宙空間へ放出する計画です。",
+              "source_urls": [
+                "https://spacemedia.jp/news/21750"
+              ]
+            },
+            {
+              "fact": "ソフトウェア環境も地上と共通のものを利用できるということです。",
+              "source_urls": [
+                "https://spacemedia.jp/news/21750"
+              ]
+            },
+            {
+              "fact": "両社は、他の宇宙関連企業も利用できる、宇宙環境に対応したNVIDIAシステムの設計指針（リファレンスアーキテクチャ）を構築するとしています。",
+              "source_urls": [
+                "https://spacemedia.jp/news/21750"
+              ]
+            },
+            {
+              "fact": "災害対応や気候モニタリング、地理空間研究などでの活用を想定しているとのことですが、提供時期や価格は公表されていません。",
+              "source_urls": [
+                "https://spacemedia.jp/news/21750"
+              ]
+            },
+            {
+              "fact": "同社は、地上のAIエージェントが使用するトークン量の増加や、衛星が機上で解析できる量を上回るデータを収集するようになったことで、宇宙でのAI計算需要が高まっていると説明。",
+              "source_urls": [
+                "https://spacemedia.jp/news/21750"
+              ]
+            },
+            {
+              "fact": "メールマガジン（不定期配信）のご登録は こちら から あわせて読みたい 軌道上データセンター開発の米Starcloud、約398億円を調達 NVIDIAも出資 米Aitech、NVIDIAの次世代AI基盤を採用 宇宙向けAIコンピューティングを強化 SPEXA（スペクサ）-【国際】宇宙ビジネス展- RX Japan合同会社 PR 注目イベント 1。",
+              "source_urls": [
+                "https://spacemedia.jp/news/21750"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-03"
           ]
         }
       }
@@ -4227,25 +5037,13 @@
       "category": "OpenAI",
       "request_id": "openai-02-e31c5bb9fa858348",
       "event_id": "g002",
-      "reason": "[{\"event_id\": \"g002\", \"reasons\": [\"reported_directive_claim_mismatch\", \"unsupported_summary_point\", \"unsupported_title\"], \"directive_point_diagnostics\": [{\"point_index\": 0, \"codes\": [\"reported_directive_attribution\", \"reported_directive_roles\", \"reported_directive_scope\"]}]}]"
+      "reason": "[{\"event_id\": \"g002\", \"reasons\": [\"reported_directive_claim_mismatch\", \"unsupported_summary_point\", \"unsupported_title\"], \"directive_point_diagnostics\": [{\"point_index\": 0, \"codes\": [\"reported_directive_attribution\", \"reported_directive_roles\", \"reported_directive_scope\"]}, {\"point_index\": 0, \"codes\": [\"reported_directive_attribution\", \"reported_directive_roles\", \"reported_directive_scope\"]}, {\"point_index\": 0, \"codes\": [\"reported_directive_attribution\", \"reported_directive_roles\", \"reported_directive_scope\"]}]}]"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-04-5dec4d409e2f95fb",
       "event_id": "g004",
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"ChatGPT Business向けに広告クレジットの提供を開始\", \"reasons\": [\"unchanged_previous_issue_copy\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-05-86a81435a829273f",
-      "event_id": "g007",
-      "reason": "segmented review: plan omits required source facts: e003:f01"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-07-5069214ca181a9c9",
-      "event_id": "g012",
-      "reason": "segmented review: output exceeded the completion limit"
     },
     {
       "category": "OpenAI",
@@ -4262,14 +5060,8 @@
     {
       "category": "OpenAI",
       "request_id": "openai-09-7d34b9c93f39f736",
-      "event_id": "g021",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f02, e001:f03, e001:f04, e001:f05, e001:f09, e001:f11, e001:f13, e004:f02, e004:f03, e004:f04, e004:f05, e004:f09, e004:f11, e004:f13"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-09-7d34b9c93f39f736",
       "event_id": "g023",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g023\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g023\", \"title\": \"ソフトバンクグループがOpenAIへの累計646億ドル出資を完了\", \"reasons\": [\"retrospective_without_current_evidence\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g023\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g023\", \"title\": \"ソフトバンク、OpenAIへの累計646億ドル出資を達成\", \"reasons\": [\"retrospective_without_current_evidence\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "OpenAI",
@@ -4305,43 +5097,19 @@
       "category": "OpenAI",
       "request_id": "openai-13-21506b0526cd6e42",
       "event_id": "g036",
-      "reason": "Provider rate-limited this run; saved checkpoints retained"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-13-21506b0526cd6e42",
-      "event_id": "g032",
-      "reason": "Provider rate-limited this run; saved checkpoints retained"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g036\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g036\", \"title\": \"OpenAI、カリフォルニア州政府向けChatGPT Enterprise契約を拡大\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"OpenAIは、既存のChatGPTアクセスを持つ政府職員が100万人以上いると報告し、米国の公的部門の労働力は約2300万人であると述べた。\"], \"unsupported_point_indexes\": [4], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-14-adeb554c790206be",
       "event_id": "g040",
-      "reason": "Provider rate-limited this run; saved checkpoints retained"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-14-adeb554c790206be",
-      "event_id": "g038",
-      "reason": "Provider rate-limited this run; saved checkpoints retained"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-14-adeb554c790206be",
-      "event_id": "g041",
-      "reason": "Provider rate-limited this run; saved checkpoints retained"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-14-adeb554c790206be",
-      "event_id": "g037",
-      "reason": "Provider rate-limited this run; saved checkpoints retained"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g040\", \"title\": \"OpenAI、AI株急落を受けて収益重視の戦略へ転換\", \"reasons\": [\"repeated_public_summary_punctuation\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-15-63e19969fcb63987",
       "event_id": "g042",
-      "reason": "Provider rate-limited this run; saved checkpoints retained"
+      "reason": "segmented review: {\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {\"g042\": \"unknown_decision\"}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g042\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [], \"unpublishable_items\": []}"
     },
     {
       "category": "SoftBank",
@@ -4362,12 +5130,6 @@
       "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
     },
     {
-      "category": "Honda",
-      "request_id": "honda-02-2f81f2a5d58ea322",
-      "event_id": "g009",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"マレーシア市場で2026年型ホンダシビックが発売、e:HEV RSにS+シフト搭載\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"ハイブリッド車にはさらに10年無制限走行距離のバッテリーと部品保証が付く。\"], \"unsupported_point_indexes\": [10], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f17\"]}], \"unpublishable_items\": []}"
-    },
-    {
       "category": "F1",
       "request_id": "f1-01-e6e6b9351f1476c4",
       "event_id": "g002",
@@ -4383,19 +5145,19 @@
       "category": "F1",
       "request_id": "f1-03-dbaa4bb6b8ff64a3",
       "event_id": "g005",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"Charles Leclerc reveals Ferrari investigation planned after Qatar Grand Prix display\", \"reasons\": [\"title_copy\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"フェラーリ、カタールGP後のパフォーマンス低下を調査\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "F1",
       "request_id": "f1-04-dbbc58e2f6714540",
       "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"メルセデス、FP1で反転式リアウイング「マカレナ」を初投入\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f12\"]}], \"unpublishable_items\": []}"
+      "reason": "each point needs Japanese text and exact source fact IDs"
     },
     {
       "category": "F1",
       "request_id": "f1-04-dbbc58e2f6714540",
       "event_id": "g007",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"マーティン・ブルンデル、アブダビT5で放送局から追放される\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f09\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"マーティン・ブルドル、アブダビT5で放送局から追放される\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "F1",
@@ -4407,7 +5169,7 @@
       "category": "F1",
       "request_id": "f1-05-283e12d6c40967ae",
       "event_id": "g009",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"F1マイアミGP、スポンサー投資家オトロ・キャピタルが参入\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"Ross Sports & Entertainment, Stephen Rossのグループでレースを主催し、12月2日に運営の終了を発表した。\", \"Alpineからグランプリへ：Otroはすでに2023年にF1世界選手権に投資しており、Renaultが発表した通り、Alpine Racing Ltdの24%を2億ユーロで買収するグループを率いた。\"], \"unsupported_point_indexes\": [0, 1], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"F1のマイアミGP、オトロ・キャピタルがスポンサー投資を開始\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"Ross Sports & Entertainment、Stephen Rossが主催するグループは、2月12日に運営の終了を発表した。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "F1",
@@ -4425,19 +5187,13 @@
       "category": "SpaceX",
       "request_id": "spacex-01-a5f6c71d12b24875",
       "event_id": "g001",
-      "reason": "segmented review: plan omits required source facts: e002:f36, e004:f01, e004:f20, e004:f27, e005:f09"
+      "reason": "segmented review: output exceeded the completion limit"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-02-2e7a0f5af061975e",
       "event_id": "g005",
       "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-02-2e7a0f5af061975e",
-      "event_id": "g004",
-      "reason": "segmented review: output exceeded the completion limit"
     },
     {
       "category": "SpaceX",
@@ -4449,7 +5205,7 @@
       "category": "SpaceX",
       "request_id": "spacex-03-769b65c8bcff6f44",
       "event_id": "g010",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"テスラとスペースX、クリスマスまでに合併合意を目指す交渉を進める\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [\"Teslaは現在、市場時価総額が800億ドル以上で取引されており、一方でSpaceXは民間市場で約180億ドルで評価されていた。\"], \"unsupported_point_indexes\": [1], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f08\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"テスラとスペースX、クリスマスまで合併交渉を進める\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
@@ -4467,7 +5223,7 @@
       "category": "SpaceX",
       "request_id": "spacex-05-a8cb518e67e30fc2",
       "event_id": "g013",
-      "reason": "each point needs Japanese text and exact source fact IDs"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
@@ -4482,22 +5238,16 @@
       "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
     },
     {
-      "category": "SpaceX",
-      "request_id": "spacex-09-30822a0553a7fe72",
-      "event_id": "g020",
-      "reason": "segmented review: invalid segmented summary group IDs"
-    },
-    {
       "category": "日本経済",
       "request_id": "japan_economy-02-c3bc4a6a67b0abd1",
       "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"財務省、美容医療への「負担金」を求める提言を発表\", \"reasons\": [\"macro_subject_relevance\", \"historical_announcement_as_new\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"財務省、美容医療への「負担金」提言を2026年11月に実施\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "日本経済",
       "request_id": "japan_economy-03-14fa3097509d1de3",
       "event_id": "g009",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"日本花卉市場、2035年までに約129億3,210万米ドルへ拡大予測\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"日本花卉市場、2035年までに約129億3,210万米ドルへ拡大予測\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f35\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "YOASOBI / 幾田りら",
@@ -4533,7 +5283,7 @@
       "category": "アジア経済",
       "request_id": "asia-01-ea7cde1088ed2cfb",
       "event_id": "g001",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"中国、エヌビディアのRTXプロ5500をAI学習に活用、1000万個超の注文実績\", \"reasons\": [\"macro_subject_relevance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"中国、エヌビディアのPC用GPU「RTXプロ5500」1000万個超の注文を確認\", \"reasons\": [\"macro_subject_relevance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
@@ -4545,26 +5295,26 @@
       "category": "アジア経済",
       "request_id": "asia-02-90cc060f66f3b271",
       "event_id": "g009",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"中国民間宇宙ステーション初の商業実験ラボを打ち上げ\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"中国民間宇宙ステーション初の有人飛行を目指すAZSPACEが商業軌道実験施設を打ち上げ\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_summary_point\"], \"unsupported_facts\": [\"中国のスタートアップAZSPACEが2026年12月3日、無人の商業軌道実験施設を打ち上げ、同社が初めての民間宇宙ステーション構築を目指す\", \"AZSPACEは2024年4月時点で、少なくとも20回の無人テストフライトを行うことを計画しており、最終的には有人飛行を目指している\"], \"unsupported_point_indexes\": [0, 4], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f04\", \"e003:f05\", \"e003:f21\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "北米経済",
       "request_id": "north_america-01-1dbd0e52d9a6b436",
       "event_id": "g004",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"ウォーレン・バフェット氏死去、バークシャー・ハサウェイが96歳で死去を発表\", \"reasons\": [\"macro_subject_relevance\", \"historical_announcement_as_new\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f41\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"ウォーレン・バフェット氏死去、バークシャー・ハサウェイCEO交代と日本商社株への投資状況\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "北米経済",
       "request_id": "north_america-01-1dbd0e52d9a6b436",
       "event_id": "g003",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"NVIDIA、四半期報告書提出の遅延を報じられ、米国株価が下落\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"NVIDIA、四半期報告書提出の延期を発表、米株価が下落\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "北米経済",
       "request_id": "north_america-02-130a11c01295a830",
       "event_id": "g006",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e002:f05, e002:f08, e002:f12"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"Nasdaq、欧州向けにTrajectory Tradingを初導入\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"Nasdaqはヨーロッパの機関投資家向けに、13のヨーロッパ市場で2,000銘柄以上をカバーする同国初の軌道取引サービスを開始した。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 20件、SoftBank 1件、Honda 3件、F1 8件、SpaceX 12件、日本経済 2件、YOASOBI / 幾田りら 1件、アジア経済 7件、北米経済 3件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 13件、SoftBank 1件、Honda 2件、F1 8件、SpaceX 10件、日本経済 2件、YOASOBI / 幾田りら 1件、アジア経済 7件、北米経済 3件。"
 }
