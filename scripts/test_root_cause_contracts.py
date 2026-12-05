@@ -3,10 +3,12 @@
 from copy import deepcopy
 import json
 from pathlib import Path
+import subprocess
 import unittest
 from unittest.mock import patch
 
 import night_signal_core as core
+import night_signal_editor as edition_editor
 import night_signal_independent_editor as editor
 from publication_audit import reconciled_pending
 
@@ -117,10 +119,18 @@ class RootCauseTest(unittest.TestCase):
         self.assertEqual(result["unresolved_body_candidate_count"], 1)
 
     def test_reader_completeness_requires_reconciliation_for_real_issues(self):
-        for day, pending in (("2026-11-30", 0), ("2026-12-02", 56)):
-            p = ROOT / "state" / day
-            issue, review, receipt, packet = [json.loads((p / name).read_text()) for name in
-                                     ("issue.json", "editor_review.json", "plus_review_receipt.json", "editor_packet.json")]
+        # Read the four independently reconciled files at the editions' pinned
+        # publication commits. The live state tree intentionally prunes old dates.
+        snapshots = (
+            ("2026-11-30", "f8af3b860f1a7dcab79e2a1a5d4fe5c05a7101da", 0),
+            ("2026-12-02", "ee84fb6b069f5c3b14b6749558975970f15e3f0c", 56),
+        )
+        for day, commit, pending in snapshots:
+            issue, review, receipt, packet = [
+                json.loads(subprocess.check_output(["git", "show", f"{commit}:state/{day}/{name}"], cwd=ROOT))
+                for name in ("issue.json", "editor_review.json", "plus_review_receipt.json", "editor_packet.json")
+            ]
+            self.assertEqual("pending_editorial_events" in issue, bool(pending))
             self.assertEqual(reconciled_pending(day, issue, review, receipt, packet), pending)
             self.assertIsNone(reconciled_pending(day, issue, review, None, packet))
             self.assertIsNone(reconciled_pending(day, issue, review, {**receipt, "pending_events": False}, packet))
@@ -131,6 +141,86 @@ class RootCauseTest(unittest.TestCase):
             if pending:
                 issue.pop("pending_editorial_events")
                 self.assertIsNone(reconciled_pending(day, issue, review, receipt, packet))
+
+
+class OfficialInfrastructureFeedTest(unittest.TestCase):
+    day = "2026-12-05"
+    source = next(source for source in core.load_object(core.SOURCE_CONFIG)["categories"]["北米経済"]
+                  if source.get("official_rss_article_prefix"))
+    title = "We’re announcing new energy, infrastructure, and community investments in Columbia County, Georgia."
+    body = ("Today, we’re announcing a $17 billion investment to develop a new data center campus in Columbia County, Georgia. "
+            "The investment will deliver thousands of construction jobs and 450 long-term operational roles.")
+    other_title = "Investing in Wyoming’s infrastructure, energy and workforce"
+    other_body = ("Today, Google announced a $17 billion investment to develop a new data center campus in Wyoming. "
+                  "Construction of the Wyoming project includes clean power capacity that will supply the site.")
+
+    def fixture(self, *, wyoming_date="Thu, 05 Nov 2026 17:00:00 +0000"):
+        index = self.source["url"]
+        self.columbia = index.removesuffix("rss/") + "columbia-county-georgia/"
+        self.wyoming = index.removesuffix("rss/") + "wyoming-data-center/"
+        feed = f"""<rss><channel>
+            <item><link>{self.columbia}</link><pubDate>Wed, 02 Dec 2026 16:00:00 +0000</pubDate></item>
+            <item><link>{self.columbia}?tracking=1</link><pubDate>Wed, 02 Dec 2026 16:00:00 +0000</pubDate></item>
+            <item><link>{self.wyoming}</link><pubDate>{wyoming_date}</pubDate></item>
+            <item><link>https://www.example.com{self.source['official_rss_article_prefix']}different/</link>
+                <pubDate>Wed, 02 Dec 2026 17:00:00 +0000</pubDate></item>
+            <item><link>https://blog.google/innovation-and-ai/technology/ai/recap/</link>
+                <pubDate>Thu, 03 Dec 2026 17:00:00 +0000</pubDate></item>
+            </channel></rss>""".encode()
+        def html(title, body, tail=""):
+            return (f"<html><head><title>{title}</title></head><body><article><h1>{title}</h1>"
+                    f"<p>{body}</p>{tail}</article></body></html>").encode()
+        pages = {index: feed, self.columbia: html(self.title, self.body,
+                  "<aside><h2>You may like</h2><p>Wyoming invested a further $99 billion in related stories.</p></aside>"),
+                 self.wyoming: html(self.other_title, self.other_body)}
+        category = next(row for row in core.category_contracts() if row["label"] == "北米経済")
+        return category, pages
+
+    def test_incident_enters_candidate_packet_with_original_jst_day_and_no_sidebar(self):
+        category, pages = self.fixture()
+        with patch.object(core, "request_bytes", side_effect=lambda u, **kw: (pages[u], "text/html", u)) as request:
+            check, project = core.fetch_official_rss_articles(self.source, self.day)
+        self.assertEqual([call.args[0] for call in request.call_args_list], [self.source["url"], self.columbia])
+        self.assertTrue(check["observed"])
+        self.assertEqual(project["published_date"], "2026-12-03")
+        self.assertEqual(project["publisher_published_at"], "Wed, 02 Dec 2026 16:00:00 +0000")
+        self.assertIn("$17 billion", project["excerpt"])
+        self.assertNotIn("Wyoming", project["excerpt"])
+        self.assertNotIn("$99 billion", project["excerpt"])
+        self.assertTrue(core.publication_evidence_record(category, self.day, project))
+        groups = edition_editor.publication_candidate_groups(category, self.day, [check, project])
+        self.assertEqual(len(groups), 1)
+        self.assertFalse(core.publication_evidence_record(category, "2026-12-06", project))
+        self.assertFalse(core.publication_evidence_record(category, "2026-12-02", project))
+
+    def test_same_dollar_amount_is_not_a_source_key(self):
+        category, pages = self.fixture(wyoming_date="Thu, 03 Dec 2026 17:00:00 +0000")
+        with patch.object(core, "request_bytes", side_effect=lambda u, **kw: (pages[u], "text/html", u)):
+            check, *rows = core.fetch_official_rss_articles(self.source, self.day)
+        self.assertEqual({r["url"] for r in rows}, {self.columbia, self.wyoming})
+        canonical = core.editor_evidence_records(category, self.day, rows)
+        self.assertEqual(len(canonical), 2)
+        self.assertEqual(len({core.record_cluster_key(row) for _, row in canonical}), 2)
+
+    def test_readable_feed_does_not_imply_article_body_was_verified(self):
+        _, pages = self.fixture()
+        pages[self.columbia] = f"<html><title>{self.title}</title><p>{self.body}</p></html>".encode()
+        with patch.object(core, "request_bytes", side_effect=lambda u, **kw: (pages[u], "text/html", u)):
+            rows = core.fetch_official_rss_articles(self.source, self.day)
+        self.assertEqual(len(rows), 1)
+        self.assertTrue(rows[0]["observed"])
+        self.assertIn("Window/path matched: 1; article bodies verified: 0", rows[0]["evidence"])
+
+    def test_official_feed_is_bounded_even_when_a_large_number_of_items_are_current(self):
+        prefix = self.source["url"].removesuffix("rss/")
+        candidates = "".join(f"<item><link>{prefix}real-{i}/</link>"
+                             "<pubDate>Wed, 02 Dec 2026 16:00:00 +0000</pubDate></item>"
+                             for i in range(20))
+        feed = f"<rss><channel>{candidates}</channel></rss>".encode()
+        with patch.object(core, "request_bytes", side_effect=lambda u, **kw: (feed, "text/xml", u)) as request:
+            rows = core.fetch_official_rss_articles(self.source, self.day)
+        self.assertEqual(request.call_count, 5)
+        self.assertIn("Window/path matched: 20; article bodies verified: 0", rows[0]["evidence"])
 
 
 if __name__ == "__main__":

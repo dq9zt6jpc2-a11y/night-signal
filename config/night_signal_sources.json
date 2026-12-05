@@ -129,6 +129,7 @@
       {"label": "Reserve Bank of India YouTube", "url": "https://www.youtube.com/channel/UCIfCOl43tunZVNYafeC4RQA", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "北米経済": [
+      {"label":"Google official infrastructure announcements","url":"https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/rss/","official_rss_article_prefix":"/innovation-and-ai/infrastructure-and-cloud/global-network/","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["north_america_investment_policy"]},
       {"label":"S&P DJI press release archive","url":"https://press.spglobal.com/index.php?category=784&l=50","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["us_markets_fund_flows_rates"]},
       {"label":"S&P DJI index announcements","url":"https://www.spglobal.com/spdji/en/index-announcements/","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["us_markets_fund_flows_rates"]},
       {"label":"Federal Reserve supervision and regulation","url":"https://www.federalreserve.gov/supervisionreg.htm","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["us_prices_jobs_fed"]},
