@@ -39,3 +39,34 @@ code; a safe archive correction and public reader verification are separate.
 The regression test uses the pinned pre-fix Dec 4 Evidence, packet and review.
 It also checks a differently dated deal, the actual brand rename, different
 article selectors, today's reader Root/dated links, and unmodified state.
+
+## Dec 5 origin-lineage regression
+
+The published Dec 5 packet used nine distinct accepted event keys for four
+underlying occurrences. Their visible cards did not share both a source
+publication date and article URL. The earlier three reviewed patterns missed
+the newly encountered reports. Use the originating release/report, the stage,
+a matching fact from that event, and exact reviewed article selectors. The
+article's publication day is a bounded corroboration window, not the identity:
+
+| Occurrence | Origin | Validated cards → reader rows |
+| --- | --- | ---: |
+| MDA CHORUS launch | [MDA release](https://mda.space/article/mda-space-successfully-launches-satellites-for-mda-chorus-constellation) and [mission owner](https://www.spacex.com/launches/mdachorus) | 2 → 1 |
+| Intuit/OpenAI NightFalcon open-source publication | [Intuit](https://www.intuit.com/blog/innovative-thinking/tech-innovation/nightfalcon-context-aware-security-review/) and [OpenAI](https://openai.com/ja-JP/business/customer-stories/intuit/) | 2 → 1 |
+| OpenAI funding-target report | [Original FT report](https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26) | 3 → 1 |
+| OpenAI November-revenue report | [Original WSJ report](https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56) | 2 → 1 |
+
+The two original press reports are attributed, not turned into issuer facts.
+The specific financial reports do not merge the same issue's Oracle/NVIDIA or
+regional trading reactions, a confirmed funding close, an IPO stage, or a
+Dots release. A change in flight, release stage, date window or unknown
+article selector also prevents projection under these rules. Reuse the
+rule structure for new adjudicated origins rather than fuzzy topic labels.
+A separate collection/editor investigation is needed before reducing
+editor requests: this change cannot claim savings on already edited items.
+
+On frozen Dec 5 data the dated page and root projection each show 71 rows
+instead of 76. All 76 detail URLs, every source and the 46 unresolved events
+are retained. The build tests the previous Dec 4 behavior without rewriting
+its state or deploying a new issue. This evidence verifies only the replay,
+not the live Dec 5 page, new future repeats, or today’s completeness.
