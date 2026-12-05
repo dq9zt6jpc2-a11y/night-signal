@@ -112,6 +112,52 @@ def preserve_same_day_corrections(repo, issue, staged, patch=None):
             raise ValueError("archive would undo a previously accepted or excluded same-day event")
 
 
+def preserve_corrected_archive(dest, staged, patch, *, supplements=()):
+    """Allow a cumulative replay to remove another exact published defect, never undoing prior decisions."""
+    before, after = pre.load(dest/"issue.json"), pre.load(staged/"issue.json")
+
+    def decision_index(review):
+        entries = [(row["request_id"], event["event_id"], event)
+                   for row in review["responses"] for event in row["response"]["events"]]
+        index = {(rid, eid): event for rid, eid, event in entries}
+        if len(entries) != len(index):
+            raise ValueError("duplicate decisions in corrected archive review")
+        return index
+
+    old = decision_index(pre.load(dest/"editor_review.json"))
+    new = decision_index(pre.load(staged/"editor_review.json"))
+    try:
+        pre.unchanged_articles(before, after)
+    except ValueError:
+        # Only the alternate removal path can relax the pending-progress rule.
+        explicit = [row for row in patch["changes"] if row.get("previous_decision") == "publish"]
+        if not explicit or supplements:
+            raise
+    else:
+        if any(event["decision"] != "pending_validation" and new.get(key) != event
+               for key, event in old.items()):
+            raise ValueError("correction would alter a prior archive decision")
+        return
+
+    pre.validate_published_defects(patch, explicit)
+    if old.keys() != new.keys():
+        raise ValueError("corrected archive review inventory changed")
+    if before.get("archive_source_supplements") != after.get("archive_source_supplements"):
+        raise ValueError("published-only correction changed existing supplements")
+    by_id = {(row["request_id"], row["event_id"]): row for row in explicit}
+    additions = []
+    for key in old:
+        if old[key] == new[key]:
+            continue  # Includes already recorded cumulative exclusions; never counts as progress.
+        row = by_id.get(key)
+        if (row is None or old[key].get("decision") != "publish" or
+                [item.get("title") for item in old[key].get("items", [])] != [row["previous_title"]] or
+                new[key] != {"event_id": key[1], "decision": row["decision"], "items": []}):
+            raise ValueError("published-only correction would alter a prior archive decision")
+        additions.append(row)
+    pre.published_only_change(before, after, dict(patch, changes=additions))
+
+
 def install(repo, request_path, work):
     repo, request_path, work = repo.resolve(), request_path.resolve(), work.resolve()
     req = pre.load(request_path)
@@ -135,7 +181,7 @@ def install(repo, request_path, work):
     if dest.exists():
         if req.get("expected_previous_issue_sha256")!=sha(dest/"issue.json"):
             raise ValueError("archive correction base moved")
-        pre.unchanged_articles(pre.load(dest/"issue.json"),pre.load(staged/"issue.json"))
+        preserve_corrected_archive(dest, staged, req["patch"], supplements=req.get("supplements", []))
     elif req.get("expected_previous_issue_sha256") is not None:
         raise ValueError("unexpected previous correction hash")
     site=repo/"site"
