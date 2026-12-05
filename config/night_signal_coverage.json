@@ -928,13 +928,7 @@
             "compute",
             "data center",
             "IPO",
-            "valuation",
-            "capital expenditure",
-            "financing",
-            "compute commitments",
-            "lease",
-            "稼働率",
-            "設備投資"
+            "valuation"
           ]
         }
       ],
@@ -1028,7 +1022,13 @@
             "compute",
             "data center",
             "IPO",
-            "valuation"
+            "valuation",
+            "capital expenditure",
+            "financing",
+            "compute commitments",
+            "lease",
+            "稼働率",
+            "設備投資"
           ],
           "event_classes": [
             "capital_markets",
