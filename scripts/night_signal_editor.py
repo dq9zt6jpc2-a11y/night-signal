@@ -13,6 +13,7 @@ import tempfile
 from datetime import date
 from pathlib import Path
 from typing import Any, Callable
+from urllib.parse import urlsplit
 
 import night_signal_evidence as evidence_store
 import night_signal_state as state
@@ -751,21 +752,95 @@ def conflicting_event_actions(left: dict[str, Any], right: dict[str, Any]) -> bo
     return bool(a and b and not a.intersection(b))
 
 
+# A location must be the grammatical site of an explicitly new singular
+# facility, not another location mentioned in a source (power supply, company
+# headquarters, comparisons, or regional context).
+_US_STATE_NAMES = (
+    "Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|"
+    "Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|"
+    "Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|"
+    "New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|"
+    "Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|"
+    "Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming"
+)
+_US_STATE_RE = re.compile(rf"\b(?:{_US_STATE_NAMES})\b", re.IGNORECASE)
+_NEW_DATA_CENTER_SITE_RE = re.compile(
+    r"\b(?:first|new) data cent(?:er|re)(?: (?:campus|facility))? (?:in|at) "
+    r"(?:(?:[\w'-]+ ){1,5}County, |the state of )?"
+    rf"(?P<state>{_US_STATE_NAMES})\b",
+    re.IGNORECASE,
+)
+
+
+def official_data_center_project_site(record: dict[str, Any]) -> tuple[str, str] | None:
+    """Return a corroborated (official issuer host, US state) or abstain."""
+    # Host registration can infer a stronger role for an indirectly sourced
+    # record. Only the actual record's declared provenance can authorize a veto.
+    official_roles = ("official_primary", "primary_or_official")
+    if (
+        record.get("source_role") not in official_roles
+        or record.get("source_class") != "official"
+        or core.effective_source_role(record) not in official_roles
+        or core.effective_source_class(record) != "official"
+    ):
+        return None
+    try:
+        source_url = urlsplit(str(record.get("url") or ""))
+        issuer = source_url.hostname if source_url.scheme == "https" else None
+    except ValueError:
+        return None
+    if not issuer:
+        return None
+    title = core.record_public_title(record)
+    lead = core.reader_facing_text(
+        str(record.get("excerpt") or record.get("evidence") or ""), 1200
+    )
+    states = {
+        match.group("state").casefold()
+        for match in _NEW_DATA_CENTER_SITE_RE.finditer(f"{title}。 {lead}")
+    }
+    # If the title doesn't name the one explicitly anchored site, a comparison
+    # or a multi-site announcement may be masquerading as the main project.
+    if len(states) != 1:
+        return None
+    site = next(iter(states))
+    title_states = {match.group().casefold() for match in _US_STATE_RE.finditer(title)}
+    if title_states != {site}:
+        return None
+    return issuer, site
+
+
+def distinct_official_project_sites(
+    left: set[tuple[str, str]], right: set[tuple[str, str]],
+) -> bool:
+    return any(
+        a_issuer == b_issuer and a_site != b_site
+        for a_issuer, a_site in left
+        for b_issuer, b_site in right
+    )
+
+
 def semantically_merge_event_groups(
     category: dict[str, Any],
     event_groups: list[list[dict[str, Any]]],
     *, strict_actions: bool = False,
 ) -> list[list[dict[str, Any]]]:
-    """Merge similar events without an item cap; do not merge known incompatible actions."""
+    """Merge similar events except where high-confidence project sites conflict."""
     ordered = sorted(
         event_groups,
         key=lambda group: event_group_priority(category, group),
         reverse=True,
     )
     merged: list[list[dict[str, Any]]] = []
+    merged_project_sites: list[set[tuple[str, str]]] = []
     topic_index: dict[str, set[int]] = {}
     music_milestone_index: dict[tuple[str, float], int] = {}
     for group in ordered:
+        project_sites = {
+            site
+            for record in group
+            if (site := official_data_center_project_site(record)) is not None
+        }
         topics = {
             str(topic_id)
             for record in group
@@ -794,7 +869,8 @@ def semantically_merge_event_groups(
             (
                 index
                 for index in candidate_indexes
-                if (not strict_actions or not any(conflicting_event_actions(record, existing)
+                if not distinct_official_project_sites(project_sites, merged_project_sites[index])
+                and (not strict_actions or not any(conflicting_event_actions(record, existing)
                         for record in group for existing in merged[index]))
                 and any(
                     records_describe_same_information(record, existing)
@@ -807,8 +883,10 @@ def semantically_merge_event_groups(
         if matching_index is None:
             matching_index = len(merged)
             merged.append(list(group))
+            merged_project_sites.append(set(project_sites))
         else:
             merged[matching_index].extend(group)
+            merged_project_sites[matching_index].update(project_sites)
         for key in milestones:
             music_milestone_index[key] = matching_index
         for topic in topics:

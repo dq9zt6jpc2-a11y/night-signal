@@ -1530,6 +1530,39 @@ def f1_minor_item(title: str, summary: str = "") -> bool:
     )
 
 
+NORTH_AMERICA_CAPEX_TITLE_RE = re.compile(
+    r"\b(?:invest(?:s|ing|ments?)?|capex)\b|設備投資|建設投資|投資計画|大量投資|大型投資",
+    re.I,
+)
+NORTH_AMERICA_CAPEX_REGION_RE = re.compile(
+    r"\b(?:United States|North America|USA|Canada|Mexico|Arizona|County, Georgia|"
+    r"Indiana|Iowa|Ohio|Oregon|Texas|Virginia|Wyoming|Québec|Quebec|Ontario)\b|\bU\.S\.(?!\w)|"
+    r"米国|アメリカ|カナダ|メキシコ",
+    re.I,
+)
+NORTH_AMERICA_CAPEX_BODY_RE = re.compile(
+    r"\b(?:data cent(?:er|re)s?|semiconductor fab(?:rication)?|chip factor(?:y|ies))\b|"
+    r"データセンター|半導体工場",
+    re.I,
+)
+NORTH_AMERICA_CAPEX_SCALE_RE = re.compile(
+    r"\$\s*\d[\d,.]*\s*(?:billion|bn)\b|\d[\d,.]*\s*(?:億|兆)(?:円|ドル)",
+    re.I,
+)
+
+
+def north_america_infrastructure_investment(title: str, body: str) -> bool:
+    # Capex is an existing watch topic; keep major physical projects, not
+    # company/product mentions in an unrelated headline or navigation.
+    lead = body[:1000]
+    return bool(
+        NORTH_AMERICA_CAPEX_TITLE_RE.search(title)
+        and NORTH_AMERICA_CAPEX_REGION_RE.search(title)
+        and NORTH_AMERICA_CAPEX_BODY_RE.search(f"{title} {lead}")
+        and NORTH_AMERICA_CAPEX_SCALE_RE.search(f"{title} {lead}")
+    )
+
+
 def category_identity_ok(category_label: str, title: str, summary: str) -> bool:
     category = configured_category_contracts().get(category_label, {})
     if category_label == "F1":
@@ -1538,6 +1571,8 @@ def category_identity_ok(category_label: str, title: str, summary: str) -> bool:
         return False
     if not category.get("allow_sports_results", False) and SPORTS_RESULT_RE.search(title):
         return False
+    if category_label == "北米経済" and north_america_infrastructure_investment(title, summary):
+        return True
     terms = category_identity_terms(category_label)
     if not terms:
         return True
@@ -1620,7 +1655,7 @@ ARTICLE_CONTENT_END_RE = re.compile(
 ARTICLE_REQUIRED_FACT_TAIL_RE = re.compile(
     r"(?:^|\s)(?:Recent(?:ly)? Published|Latest (?:News|Articles|Stories)|"
     r"TOP STORIES|Related Articles|Recommended (?:Articles|Stories)|"
-    r"You May Also Like|Read Next|More (?:News|Stories|From))(?=\s|[:：]|$)|"
+    r"You May (?:Also )?Like|Read Next|More (?:News|Stories|From))(?=\s|[:：]|$)|"
     r"Download (?:the )?[^。.!?]{0,80}?(?:App|Articles)(?=[\s:：。.!?]|$)|"
     r"Complete profile|Before downloading the whitepaper|"
     r"(?:Follow|Connect with) [^。.!?]{0,80}? on LinkedIn|"
@@ -2483,6 +2518,8 @@ def record_matches_macro_scope(
     if scope_re is None:
         return True
     material_text = article_source_window(record)[:1600]
+    if category.get("label") == "北米経済" and north_america_infrastructure_investment(title, material_text):
+        return True
     if not macro_subject_relevant(str(category.get("label", "")), title, material_text):
         return False
     if (
@@ -3548,6 +3585,62 @@ def fetch_index_articles(source: dict[str, Any], issue_date: str, *, snapshots=N
         if record_evidence_depth(title, record) == "body":
             records.append(record)
     return records
+
+
+def fetch_official_rss_articles(source: dict[str, Any], issue_date: str, *, snapshots=None) -> list[dict[str, Any]]:
+    """Bounded same-origin article discovery from a registered publisher-owned RSS feed."""
+    feed_url = str(source["url"])
+    origin = urllib.parse.urlsplit(feed_url).netloc
+    prefix = str(source["official_rss_article_prefix"])
+    check = {**source, "observed": False, "verification_method": "unavailable"}
+    try:
+        acquire = snapshots.request if snapshots is not None else request_bytes
+        raw, _, resolved = acquire(feed_url, timeout=8)
+        if urllib.parse.urlsplit(resolved).netloc != origin:
+            raise ValueError("official RSS redirected off origin")
+        channel = ET.fromstring(raw).find("channel")
+        if channel is None:
+            raise ValueError("missing RSS channel")
+    except (OSError, TimeoutError, urllib.error.URLError, ValueError, ET.ParseError, http.client.HTTPException) as exc:
+        return [{**check, "error": f"Official RSS not read: {type(exc).__name__}"}]
+
+    candidates = {}
+    for item in channel.findall("item"):
+        published = item.findtext("pubDate")
+        day = parse_rss_date(published)
+        link = urllib.parse.urlsplit((item.findtext("link") or "").strip())
+        if (link.scheme == "https" and link.netloc == origin
+                and link.path.startswith(prefix) and link.path.rstrip("/") != prefix.rstrip("/")
+                and valid_date(day, issue_date)):
+            url = urllib.parse.urlunsplit(("https", origin, link.path, "", ""))
+            candidates.setdefault(url, (day, published))
+    records = []
+    for url, (day, published) in sorted(candidates.items(), key=lambda entry: entry[1][0], reverse=True)[:4]:
+        try:
+            # Official pages can place large inline assets before <article>.
+            # Use a bounded complete read; do not treat RSS teaser as article body.
+            raw, content_type, resolved = request_bytes(url, timeout=8, byte_limit=800_000, allow_partial=False)
+            parts = urllib.parse.urlsplit(resolved)
+            if parts.scheme != "https" or parts.netloc != origin or parts.path != urllib.parse.urlsplit(url).path:
+                continue
+            title, _ = page_text(raw, content_type, full=True)
+            article = ArticleContainerParser(full=True)
+            article.feed(decode_http_text(raw, content_type))
+            excerpt = article.text()
+            tail = ARTICLE_REQUIRED_FACT_TAIL_RE.search(excerpt)
+            if tail:
+                excerpt = excerpt[:tail.start()]
+            record = {**source, "url": url, "publisher_url": feed_url, "title": title,
+                      "published_date": day, "publisher_published_at": published,
+                      "excerpt": excerpt, "observed": True, "verification_method": "direct_fetch"}
+            record["excerpt"] = article_source_window(record, full=True)
+            if len(record["excerpt"]) >= 120 and record_evidence_depth(title, record) == "body":
+                records.append(record)
+        except (OSError, TimeoutError, urllib.error.URLError, ValueError, http.client.HTTPException):
+            continue
+    return [{**check, "observed": True, "verification_method": "direct_fetch",
+             "evidence": f"Official RSS checked. Window/path matched: {len(candidates)}; "
+                         f"article bodies verified: {len(records)}."}, *records]
 
 
 def parse_completed_score_cards(
@@ -6784,7 +6877,12 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
         ]
         source_futures = [
             executor.submit(fetch_source, source, snapshots=snapshots)
+            for source in flat_sources if not source.get("official_rss_article_prefix")
+        ]
+        rss_futures = [
+            executor.submit(fetch_official_rss_articles, source, issue_date, snapshots=snapshots)
             for source in flat_sources
+            if source.get("official_rss_article_prefix") and source.get("source_class") == "official"
         ]
         index_futures = [
             executor.submit(fetch_index_articles, source, issue_date, snapshots=snapshots)
@@ -6800,6 +6898,7 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
         fetched = [future.result() for future in source_futures]
         fetched.extend(record for future in result_futures for record in future.result())
         fetched.extend(record for future in index_futures for record in future.result())
+        fetched.extend(record for future in rss_futures for record in future.result())
         news_results = [future.result() for future in news_futures]
     records_by_category: dict[str, list[dict[str, Any]]] = {
         str(category["label"]): [] for category in contracts
