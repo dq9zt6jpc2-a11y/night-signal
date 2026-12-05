@@ -97,5 +97,96 @@ class ReaderDedupTests(unittest.TestCase):
         self.assertEqual(groups[0]["related"], ["b"])
 
 
+FROZEN_DEC5 = "78ff1ad843cb34784ff9cb8fe872e2f0e4f676a9"
+DEC5 = "2026-12-05"
+DEC5_GROUPS = {
+    "origin:mda-chorus-launch-2026-12-04": {"acf2083e75a7", "24361a85af27"},
+    "origin:intuit-nightfalcon-initial-release-2026-12-03": {"3a8e60060387", "4de7a3c057d2"},
+    "openai-funding-report-2026-12-01": {"fa6fb23f4148", "414a77d0ee51", "f4bed05705d7"},
+    "origin:openai-nov-revenue-wsj-2026-12-04": {"12e470722a37", "d8b49bdacb92"},
+}
+INDEPENDENT_DEC5 = {"778a7025acda", "de261f3a9d57", "5369b70aa242",
+                    "b10a73df9b65", "aa3b4e059162", "d395b1b3434e"}
+
+
+class VerifiedOriginTests(unittest.TestCase):
+    def fixture(self, name):
+        return git("show", f"{FROZEN_DEC5}:state/{DEC5}/{name}.json")
+
+    def test_four_groups_from_frozen_review_preserve_full_reader_links(self):
+        issue = json.loads(self.fixture("issue"))
+        pinned = copy.deepcopy(issue)
+        review = json.loads(self.fixture("editor_review"))
+        packet = json.loads(self.fixture("editor_packet"))
+        roll = json.loads(self.fixture("plus_review_receipt"))
+        events = {(row["request_id"], e["event_id"]): e for row in review["responses"]
+                  for e in row["response"]["events"]}
+        self.assertEqual(set(events), {(req["request_id"], e["id"]) for req in packet["requests"]
+                                      for e in req["payload"]["events"]})
+        self.assertEqual((roll["published_cards"], len(issue["pending_editorial_events"])), (76, 46))
+        display, groups = group_reader_events(DEC5, issue["cards"])
+        self.assertEqual(len(display), 71)
+        slugkey = lambda slug: slug.split("-")[1]
+        self.assertEqual({group["rule"]: {slugkey(s) for s in [group["lead"], *group["related"]]}
+                          for group in groups}, DEC5_GROUPS)
+        self.assertTrue(all(group["verified_origin"].startswith("https://") for group in groups))
+        self.assertTrue(INDEPENDENT_DEC5 <= {slugkey(c["detail"]["slug"]) for c in display})
+        self.assertEqual(issue, pinned)
+        proof_events = {i["title"]: key for key, e in events.items()
+                        if e["decision"] == "publish" for i in e["items"]}
+        titles = {c["detail"]["slug"]: c["title"] for c in issue["cards"]}
+        for g in groups:
+            self.assertEqual(len({proof_events[titles[s]] for s in [g["lead"], *g["related"]]}),
+                             1 + len(g["related"]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            directory = root / "state" / DEC5
+            directory.mkdir(parents=True)
+            for n in ("issue", "evidence"):
+                (directory / f"{n}.json").write_bytes(self.fixture(n))
+            rendered = state.generate_issue(directory / "issue.json", root, write_marker=False)
+            self.assertEqual((rendered["cards"], rendered["display_cards"]), (76, 71))
+            dated = Path(rendered["sample_html"]).read_text()
+            import sync_site
+            prior = sync_site.ISSUE_DATE
+            try:
+                sync_site.ISSUE_DATE = DEC5
+                reader_root = sync_site.rewrite_root_links(dated)
+            finally:
+                sync_site.ISSUE_DATE = prior
+            for page in (dated, reader_root):
+                self.assertEqual(len(normal_card_blocks(page)), 71)
+                validate_unique_detail_links("Dec 5 replay", page)
+                validate_unique_display_clusters("Dec 5 replay", page)
+                self.assertEqual(page.count("未確認の見通しを含む"), 2)
+            links = linked_detail_names(DEC5, reader_root, dated)
+            expected = {c["detail"]["slug"] for c in issue["cards"]}
+            self.assertEqual(links - {"policy.html"}, expected)
+            self.assertTrue(all((root / "details" / name).is_file() for name in expected))
+            self.assertEqual((directory / "issue.json").read_bytes(), self.fixture("issue"))
+
+    def test_close_titles_do_not_override_event_stage_or_provenance(self):
+        from night_signal_reader_events import verified_origin
+        cards = {c["detail"]["slug"].split("-")[1]: c for c in json.loads(self.fixture("issue"))["cards"]}
+        chorus = cards["acf2083e75a7"]
+        launch_facts = chorus["detail"]["summary_basis"]["confirmed_facts"]
+        night = cards["3a8e60060387"]
+        funding = cards["414a77d0ee51"]
+        for mutation in (
+            {**chorus, "title": chorus["title"] + "予定"},
+            {**chorus, "title": chorus["title"] + "第2回"},
+            {**chorus, "source_published_date": "2026-12-06"},
+            {**chorus, "detail": {**chorus["detail"], "summary_basis": {"confirmed_facts": [
+                launch_facts[0].replace("7時55分", "8時55分"), *launch_facts[1:]]}}},
+            {**night, "title": "OpenAIとIntuit、NightFalconの新バージョンをオープンソース公開"},
+            {**night, "detail": {**night["detail"], "sources": [{"url": "https://ai.freelance-job.com/article/other"}]}},
+            {**funding, "title": "OpenAI、200億ドルの資金調達を完了"},
+            cards["de261f3a9d57"], cards["5369b70aa242"], cards["d395b1b3434e"],
+        ):
+            self.assertIsNone(verified_origin(mutation, DEC5), mutation["title"])
+        self.assertIsNone(verified_origin(chorus, DATE))
+        self.assertIsNone(verified_origin(night, DATE))
+
+
 if __name__ == "__main__":
     unittest.main()

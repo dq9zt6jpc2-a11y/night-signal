@@ -1138,11 +1138,11 @@ def render_card(card: dict[str, Any], *, root: bool) -> str:
         for index, value in enumerate(card.get("_reader_related", []), 1)
     )
     reported_pill = ('<span class="pill">報道</span>'
-                     if card.get("_reader_event_kind") == "reported_financing" else "")
+                     if card.get("_reader_event_kind") in {"reported_financing", "reported_revenue"} else "")
     related = ""
     if related_links:
         caption = ("同じニュースの別報・出典（未確認の見通しを含む）"
-                   if card.get("_reader_event_kind") == "reported_financing"
+                   if card.get("_reader_event_kind") in {"reported_financing", "reported_revenue"}
                    else "同じニュースの別報・出典")
         related = f'<details><summary>{caption}</summary><ul>{related_links}</ul></details>'
     return f"""        <article class="card {topic_class}">
