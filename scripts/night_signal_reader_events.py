@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from dataclasses import dataclass
 from urllib.parse import urlsplit
 
 # Dated, reviewed release identities. Restrict to the contemporary reporting
@@ -24,6 +25,68 @@ EDITORIALLY_CONFIRMED = (
      ), r"調達(?:を|が)?完了|調達に成功|上場を実施"),
 )
 
+
+@dataclass(frozen=True)
+class VerifiedOrigin:
+    key: str
+    kind: str
+    first_source_day: str
+    last_source_day: str
+    section: str
+    origin: str
+    title: str
+    fact: str
+    veto: str
+    # Exact traced article selectors; an issuer domain or an overlapping
+    # keyword alone is not source ancestry. Order prefers the cleaner lead.
+    sources: tuple[str, ...] = ()
+
+
+_VERIFIED_FROM = "2026-12-05"
+VERIFIED_ORIGINS = (
+    VerifiedOrigin(
+        "origin:mda-chorus-launch-2026-12-04", "releases", "2026-12-04", "2026-12-05", "spacex",
+        "https://mda.space/article/mda-space-successfully-launches-satellites-for-mda-chorus-constellation",
+        r"spacex.*(?:mda.*chorus|chorus.*mda).*打ち上げ",
+        r"2026年12月4日[^。]{0,50}(?:7時55分|7:55)[^。]{0,120}(?:chorus|打ち上げ)",
+        r"予定|計画|延期|失敗|試験終了|運用開始|新契約|追加の打ち上げ|第[2-9]回",
+        ("www.basenor.com/blogs/news/spacex-falcon-9-launches-mda-chorus-earth-observation-mission-from-florida",
+         "spaceq.ca/mda-chorus-radar-satellites-launch-falcon-9"),
+    ),
+    VerifiedOrigin(
+        "origin:intuit-nightfalcon-initial-release-2026-12-03", "releases", "2026-12-03", "2026-12-05", "openai",
+        "https://openai.com/ja-JP/business/customer-stories/intuit/",
+        r"(?=.*openai)(?=.*intuit)(?=.*\bnightfalcon\b)(?=.*オープンソース)",
+        r"(?=.*openai)(?=.*intuit)(?=.*\bnightfalcon\b).*オープンソース.{0,20}(?:公開|化)",
+        r"公開予定|延期|新バージョン|新機能|更新|改良|再公開|公開を中止|採用|統合",
+        ("openai.com/ja-JP/business/customer-stories/intuit",
+         "www.intuit.com/blog/innovative-thinking/tech-innovation/nightfalcon-context-aware-security-review",
+         "finance.biggo.jp/news/93bce154-fe24-4e6e-9b83-911c128c689f",
+         "ai.freelance-job.com/article/6b1343ef01fd2761cd8a3043"),
+    ),
+    VerifiedOrigin(
+        "openai-funding-report-2026-12-01", "reported_financing", "2026-12-01", "2026-12-05", "openai",
+        "https://www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26",
+        r"openai.*資金調達",
+        r"(?:200億ドル[^。]{0,80}調達|調達[^。]{0,80}200億ドル)",
+        r"調達(?:を|が)?完了|調達に成功|新(?:たな|規)ラウンド|上場を実施",
+        ("www.nikkei.com/prime/ft/article/DGXZQOCB025M50S6A201C2000000",
+         "www.ft.com/content/8426bab7-6a3a-474b-a900-e9cfc3a79b26",
+         "www.gizmodo.jp/article/2612-openai-funding-struggle-ai-investment",
+         "eu.36kr.com/en/p/4095825654759937"),
+    ),
+    VerifiedOrigin(
+        "origin:openai-nov-revenue-wsj-2026-12-04", "reported_revenue", "2026-12-04", "2026-12-05", "openai",
+        "https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56",
+        r"openai.*売上",
+        r"(?:第4四半期[^。]{0,65}(?:売上|目標)|11月末[^。]{0,45}500億ドル)",
+        r"株価|(?:株|先物).{0,5}(?:急落|下落)|公式決算|上場|ipo延期",
+        ("newsdig.tbs.co.jp/articles/withbloomberg/3134108",
+         "www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56",
+         "biz.chosun.com/jp/jp-it/2026/12/04/7DLOYXCYKJH4BGMJSJAN2CJF34"),
+    ),
+)
+
 _PRIORITY = {"top": 0, "priority": 1, "standard": 2}
 _TRACKING = {"fbclid", "gclid"}
 _ACTIVATION_DATE = "2026-12-04"
@@ -33,8 +96,33 @@ def normalize(text):
     return unicodedata.normalize("NFKC", str(text)).casefold().strip()
 
 
-def confirmed_event_identity(card):
+def verified_origin(card, issue_date):
+    if issue_date < _VERIFIED_FROM:
+        return None
+    title = normalize(card.get("title", ""))
+    source_day = card.get("source_published_date", "")
+    fact_list = card.get("detail", {}).get("summary_basis", {}).get("confirmed_facts", [])
+    if not isinstance(fact_list, list):
+        return None
+    # One fact, not a string assembled across unrelated paragraphs, must
+    # contain the anchor. Source queries that select variants are preserved.
+    source_ids = {host + path for host, path, query in article_urls(card) if not query}
+    for rule in VERIFIED_ORIGINS:
+        if (rule.first_source_day <= source_day <= rule.last_source_day
+                and rule.section == card.get("section_id")
+                and source_ids.intersection(rule.sources)
+                and re.search(rule.title, title)
+                and not re.search(rule.veto, title)
+                and any(re.search(rule.fact, normalize(fact)) for fact in fact_list)):
+            return rule
+    return None
+
+
+def confirmed_event_identity(card, issue_date=None):
     """Known event fingerprint, not a topic or fuzzy sentence match."""
+    rule = verified_origin(card, issue_date or "")
+    if rule:
+        return rule.key
     title = normalize(card["title"])
     source_day = card["source_published_date"]
     for key, start, end, _, sections, required, veto in EDITORIALLY_CONFIRMED:
@@ -65,7 +153,14 @@ def exact_reissue_keys(card):
     return set()
 
 
-def lead_rank(card, identity):
+def lead_rank(card, identity, issue_date=""):
+    rule = verified_origin(card, issue_date)
+    if rule and rule.key == identity:
+        source_ids = {host + path for host, path, query in article_urls(card) if not query}
+        position = min(i for i, url in enumerate(rule.sources) if url in source_ids)
+        return (0, position, card["detail"]["slug"])
+    if issue_date >= _VERIFIED_FROM and identity == "openai-funding-report-2026-12-01":
+        return (1, 0, card["detail"]["slug"])
     title = normalize(card["title"])
     key = card["detail"]["slug"]
     if identity.startswith("openai-spacex-"):
@@ -85,7 +180,7 @@ def group_reader_events(issue_date, cards):
         return cards, []
     clusters = []
     for card in cards:
-        identity = confirmed_event_identity(card)
+        identity = confirmed_event_identity(card, issue_date)
         keys = exact_reissue_keys(card)
         for group in clusters:
             if identity and group["identity"] == identity:
@@ -105,17 +200,20 @@ def group_reader_events(issue_date, cards):
             display.append(members[0])
             continue
         identity = group["identity"]
-        representative = min(members, key=lambda card: lead_rank(card, identity))
+        representative = min(members, key=lambda card: lead_rank(card, identity, issue_date))
         related = sorted((card for card in members if card is not representative),
                          key=lambda card: card["detail"]["slug"])
-        remark = next((kind for key, _, _, kind, _, _, _ in EDITORIALLY_CONFIRMED
-                       if key == identity), "same_article")
+        rule = verified_origin(representative, issue_date)
+        remark = (rule.kind if rule else next(
+            (kind for key, _, _, kind, _, _, _ in EDITORIALLY_CONFIRMED if key == identity), "same_article"
+        ))
         priority = min((card.get("priority_class", "standard") for card in members),
                        key=lambda value: _PRIORITY.get(value, 3))
         display.append({**representative, "priority_class": priority,
                         "_reader_related": [card["detail"]["slug"] for card in related],
                         "_reader_event_kind": remark})
-        audit.append({"rule": identity or "same_date_source_and_headline",
+        origin_trace = {"verified_origin": rule.origin} if rule else {}
+        audit.append({"rule": identity or "same_date_source_and_headline", **origin_trace,
                       "lead": representative["detail"]["slug"],
                       "related": [card["detail"]["slug"] for card in related]})
     return display, audit
