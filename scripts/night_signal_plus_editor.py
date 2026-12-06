@@ -593,32 +593,57 @@ def merge_within_event_boundaries(
     return merged
 
 
+def official_results_already_covered(state_root: Path, issue_date: str) -> dict:
+    """Use earlier edition results, never unspecific prompt history, for recall proof."""
+    prior = sorted((path for path in state_root.glob("20??-??-??/issue.json")
+                    if path.parent.name < issue_date), reverse=True)[:3]
+    covered = {}
+    for path in prior:
+        try:
+            issue = read_json(path)
+        except (OSError, ValueError):
+            continue
+        if issue.get("issue_date") != path.parent.name:
+            continue
+        for card in issue.get("cards", []):
+            date = card.get("source_published_date")
+            if not isinstance(date, str) or date >= issue_date or not re.fullmatch(r"20\d{2}-\d{2}-\d{2}", date):
+                continue
+            detail = card.get("detail", {})
+            urls = {source.get("url") for source in detail.get("sources", [])}
+            if len(urls) != 1:
+                continue
+            for row in detail.get("summary_basis", {}).get("fact_sources", []):
+                url = next(iter(urls))
+                fact = " ".join(str(row.get("fact", "")).split())
+                if url and fact and row.get("source_urls") == [url]:
+                    covered.setdefault((card["category"], url, date), set()).add(fact)
+    return covered
+
+
 def unreported_official_result_urls(
-    requests: list[dict[str, Any]], cards: list[dict[str, Any]]
+    requests: list[dict[str, Any]], cards: list[dict[str, Any]],
+    *, already_covered: dict | None = None,
 ) -> list[str]:
-    """Identify fresh, verified result candidates absent from selected cards."""
+    """Flag only real omissions; an identical official result in a prior issue is not new."""
     cited = {
         str(source.get("url"))
         for card in cards
         for source in card.get("detail", {}).get("sources", [])
     }
-    missing = set()
-    for request in requests:
-        new_event_ids = {
-            str(event.get("id"))
-            for event in request.get("payload", {}).get("events", [])
-            if not event.get("previous_updates")
-        }
-        missing.update(
-            str(record["url"])
-            for record in request.get("_records", [])
-            if record.get("result_team")
-            and record.get("source_class") == "official"
-            and record.get("url")
-            and str(record.get("_editor_event_id")) in new_event_ids
-            and str(record["url"]) not in cited
+    return sorted({
+        str(record["url"])
+        for request in requests
+        for record in request.get("_records", [])
+        if record.get("result_team")
+        and record.get("source_class") == "official"
+        and record.get("url")
+        and str(record["url"]) not in cited
+        and " ".join(str(record.get("excerpt", "")).split())
+        not in (already_covered or {}).get(
+            (request.get("category"), record["url"], record.get("published_date")), set()
         )
-    return sorted(missing)
+    })
 
 
 def topic_discovery_audit(category, checks):
@@ -690,6 +715,7 @@ def category_review_audit(
     requests: list[dict[str, Any]],
     response_by_id: dict[str, dict[str, Any]],
     cards_by_category: dict[str, list[dict[str, Any]]],
+    *, already_covered: dict | None = None,
 ) -> list[dict[str, Any]]:
     """Explain every low-count category without imposing a publication quota."""
     evidence_categories = evidence.get("categories", {})
@@ -807,7 +833,9 @@ def category_review_audit(
             for check in discovery_checks
         )
         category_cards = cards_by_category.get(label, [])
-        missing_official_results = unreported_official_result_urls(category_requests, category_cards)
+        missing_official_results = unreported_official_result_urls(
+            category_requests, category_cards, already_covered=already_covered
+        )
         strategic = strategic_coverage_audit(category_requests, response_by_id, category_cards)
         strategic_follow_up = any(
             row["decision"] in {"pending_validation", "unreviewed", "insufficient_evidence"}
@@ -1038,6 +1066,7 @@ def apply_review(
         requests,
         response_by_id,
         cards_by_category,
+        already_covered=official_results_already_covered(state_root, issue_date),
     )
     if pending:
         risk_categories = [row["category"] for row in category_audit if row["recall_risk"]]
@@ -1123,9 +1152,11 @@ def self_test() -> None:
     assert len(strategic) == 1 and strategic[0]["primary_body_available"] and not strategic[0]["published"]
     result_url = "https://example.invalid/result"
     result_request = {
+        "category": "Test league",
         "payload": {"events": [{"id": "g001", "previous_updates": []}]},
         "_records": [{
             "_editor_event_id": "g001", "url": result_url,
+            "published_date": "2099-01-01", "excerpt": "Test team lost 71 to 83.",
             "result_team": "Test team", "source_class": "official",
         }],
     }
@@ -1135,8 +1166,14 @@ def self_test() -> None:
     if unreported_official_result_urls([result_request], [result_card]):
         fail("a published official result was flagged as missing")
     result_request["payload"]["events"][0]["previous_updates"] = [{"title": "Archived result"}]
-    if unreported_official_result_urls([result_request], []):
-        fail("an archived result triggered a new-publication recall review")
+    if unreported_official_result_urls([result_request], []) != [result_url]:
+        fail("generic history improperly hid an official result")
+    proven = {("Test league", result_url, "2099-01-01"): {"Test team lost 71 to 83."}}
+    if unreported_official_result_urls([result_request], [], already_covered=proven):
+        fail("an exactly sourced prior result triggered a missing-result alert")
+    result_request["_records"][0]["excerpt"] = "Test team won 83 to 71."
+    if unreported_official_result_urls([result_request], [], already_covered=proven) != [result_url]:
+        fail("a revised result was hidden as old news")
 
     payload = {
         "category": "OpenAI",
