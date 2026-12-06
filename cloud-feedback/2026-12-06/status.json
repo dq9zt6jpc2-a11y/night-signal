@@ -1,0 +1,46 @@
+{
+  "contract": "night-signal-cloud-feedback-v1",
+  "issue_date": "2026-12-06",
+  "recorded_at": "2026-12-06T04:34:33.438449+00:00",
+  "workflow_run_id": "47608686183",
+  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/47608686183",
+  "recovery_attempt": 0,
+  "status": "failed",
+  "release_verdict": "unverified_failure",
+  "failed_stage": "gates",
+  "first_reader_verification": null,
+  "step_outcomes": {
+    "apply": "success",
+    "restore": "success",
+    "gates": "failure",
+    "base_guard": "skipped",
+    "commit": "skipped",
+    "push": "skipped",
+    "pages": "skipped",
+    "pages_retry": "skipped",
+    "pages_watch": "skipped",
+    "verify": "skipped"
+  },
+  "validator_log_tail": "+ /usr/bin/python3 scripts/night_signal_state.py --generate-issue /home/runner/work/night-signal/night-signal/state/2026-12-06/issue.json\n+ /usr/bin/python3 scripts/sync_site.py 2026-12-06\n+ /usr/bin/python3 scripts/current_issue_audit.py 2026-12-06\n+ /usr/bin/python3 scripts/coverage_audit.py 2026-12-06\n+ /usr/bin/python3 scripts/quality_gate.py 2026-12-06\nQUALITY GATE FAILED: root page still exposes deprecated confirmation information: 確認情報\nNIGHT SIGNAL PUBLISH FAILED: command failed: /usr/bin/python3 scripts/quality_gate.py 2026-12-06\n{\n  \"cards\": 59,\n  \"display_cards\": 59,\n  \"issue_date\": \"2026-12-06\",\n  \"marker_written\": true,\n  \"sample_html\": \"/home/runner/work/night-signal/night-signal/night-brief-web-sample-2026-12-06.html\"\n}\n/home/runner/work/night-signal/night-signal/site/2026-12-06/index.html\n/home/runner/work/night-signal/night-signal/site/index.html\n/home/runner/work/night-signal/night-signal/site/archive.html\nCURRENT ISSUE AUDIT PASSED: 2026-12-06\nCOVERAGE AUDIT PASSED: 2026-12-06, categories=10, cards=59, source_checks=144, discovery_checks=768, observed_urls=1404\n",
+  "rejected_requests": [],
+  "summary_diagnostics": [],
+  "recall_risk_categories": [],
+  "recovery_contract": "reuse the same Evidence; change only named rejected request/event entries",
+  "independent_run_id": "47608028535",
+  "submitted_evidence_sha256": "85f9903252521bf86b552ba4ca783dbe2ab98a40cdaccd11b6ac5cc40009acc6",
+  "submitted_review_sha256": "755e581b4c691d6f7633a6b2baa018251e55ce683f4d5ce70dfe9d891b920475",
+  "workflow_run_attempt": 1,
+  "release_attempts": [
+    {
+      "workflow_run_id": "47608686183",
+      "workflow_run_attempt": 1,
+      "independent_run_id": "47608028535",
+      "submitted_review_sha256": "755e581b4c691d6f7633a6b2baa018251e55ce683f4d5ce70dfe9d891b920475",
+      "submitted_evidence_sha256": "85f9903252521bf86b552ba4ca783dbe2ab98a40cdaccd11b6ac5cc40009acc6",
+      "release_verdict": "unverified_failure",
+      "status": "failed",
+      "failed_stage": "gates",
+      "recorded_at": "2026-12-06T04:34:33.438449+00:00"
+    }
+  ]
+}
