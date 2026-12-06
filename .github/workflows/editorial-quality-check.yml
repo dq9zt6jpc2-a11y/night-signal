@@ -6,6 +6,8 @@ on:
       - 'scripts/night_signal_core.py'
       - 'scripts/night_signal_editor.py'
       - 'scripts/test_previous_source_context.py'
+      - 'scripts/night_signal_prior_fact_audit.py'
+      - 'scripts/test_prior_fact_audit.py'
       - 'scripts/night_signal_plus_editor.py'
       - 'scripts/night_signal_independent_editor.py'
       - 'scripts/night_signal_model_budget.py'
@@ -51,6 +53,8 @@ jobs:
         run: PYTHONPATH=scripts python3 scripts/test_reader_event_dedup.py
       - name: Check prior source context without suppressing new facts
         run: PYTHONPATH=scripts python3 scripts/test_previous_source_context.py
+      - name: Compare original source facts without treating changing sources as old news
+        run: PYTHONPATH=scripts python3 scripts/test_prior_fact_audit.py
       - name: Verify source, editor, and reader boundary contracts
         run: PYTHONPATH=scripts python3 scripts/test_root_cause_contracts.py
       - name: Preserve distinct officially announced projects during editor deduplication

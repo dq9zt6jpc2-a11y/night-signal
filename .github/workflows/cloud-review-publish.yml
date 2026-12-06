@@ -288,6 +288,14 @@ jobs:
             fi
           } 2>&1 | tee "$RUNNER_TEMP/apply.log"
 
+      - name: Identify prior-edition source facts for editorial review (advisory)
+        if: ${{ steps.apply.outcome == 'success' }}
+        continue-on-error: true
+        run: |
+          prior="$(find state -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | grep -E '^20[0-9]{2}-[0-9]{2}-[0-9]{2}$' | awk -v date="$ISSUE_DATE" '$0 < date' | sort | tail -1)"
+          [[ -n "$prior" && -f "state/$prior/editor_review.json" ]] || exit 0
+          python3 scripts/night_signal_prior_fact_audit.py "state/$ISSUE_DATE" "state/$prior" --ids-only
+
       - name: Render and run deterministic publication gates
         id: gates
         if: ${{ steps.already_public.outputs.published != 'true' }}
