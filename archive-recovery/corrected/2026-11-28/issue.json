@@ -1707,6 +1707,105 @@
           ]
         }
       }
+    },
+    {
+      "watch_topic_id": "employment_consumption",
+      "title": "東京都区部の消費者物価指数、11月は生鮮食品を除き前年比2.9%上昇",
+      "summary": "2025年を100とした東京都区部の2026年11月中旬速報値では、総合指数が103.8、前年同月比2.8%上昇 生鮮食品を除く総合指数は103.9、前年同月比2.9%上昇 生鮮食品とエネルギーを除く総合指数は103.6、前年比2.5%上昇 市場予想の中央値3.0%を下回ったが、上昇率は3カ月連続で日銀の2%目標を超えた 政府の電気・ガス補助が11月請求分からなくなり、エネルギー価格は9.5%上昇、都市ガス代は13.7%上昇した 弁当は44.0%、ハンバーガーは16.4%上昇した 生鮮食品の上昇率は前月の7.0%から1.8%へ縮小。 前月は長雨で葉物野菜が値上がりしていた 新規・継続とも賃料が上がり、訪日客の堅調な需要を背景に宿泊料は3.6%上昇した",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-11-27",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-72b4004cebca-2026-11-28.html",
+        "sources": [
+          {
+            "label": "総務省統計局",
+            "url": "https://www.stat.go.jp/info/mail/pdf/20261127_no1921.pdf"
+          },
+          {
+            "label": "nikkei.com",
+            "url": "https://www.nikkei.com/article/DGXZQOUA174MJ0X11C26A1000000/"
+          }
+        ],
+        "summary": "2025年を100とした東京都区部の2026年11月中旬速報値では、総合指数が103.8、前年同月比2.8%上昇 生鮮食品を除く総合指数は103.9、前年同月比2.9%上昇 生鮮食品とエネルギーを除く総合指数は103.6、前年比2.5%上昇 市場予想の中央値3.0%を下回ったが、上昇率は3カ月連続で日銀の2%目標を超えた 政府の電気・ガス補助が11月請求分からなくなり、エネルギー価格は9.5%上昇、都市ガス代は13.7%上昇した 弁当は44.0%、ハンバーガーは16.4%上昇した 生鮮食品の上昇率は前月の7.0%から1.8%へ縮小。 前月は長雨で葉物野菜が値上がりしていた 新規・継続とも賃料が上がり、訪日客の堅調な需要を背景に宿泊料は3.6%上昇した",
+        "summary_basis": {
+          "confirmed_facts": [
+            "2025年を100とした東京都区部の2026年11月中旬速報値では、総合指数が103.8、前年同月比2.8%上昇",
+            "生鮮食品を除く総合指数は103.9、前年同月比2.9%上昇",
+            "生鮮食品とエネルギーを除く総合指数は103.6、前年比2.5%上昇",
+            "市場予想の中央値3.0%を下回ったが、上昇率は3カ月連続で日銀の2%目標を超えた",
+            "政府の電気・ガス補助が11月請求分からなくなり、エネルギー価格は9.5%上昇、都市ガス代は13.7%上昇した",
+            "弁当は44.0%、ハンバーガーは16.4%上昇した",
+            "生鮮食品の上昇率は前月の7.0%から1.8%へ縮小。",
+            "前月は長雨で葉物野菜が値上がりしていた",
+            "新規・継続とも賃料が上がり、訪日客の堅調な需要を背景に宿泊料は3.6%上昇した"
+          ],
+          "fact_sources": [
+            {
+              "fact": "2025年を100とした東京都区部の2026年11月中旬速報値では、総合指数が103.8、前年同月比2.8%上昇",
+              "source_urls": [
+                "https://www.stat.go.jp/info/mail/pdf/20261127_no1921.pdf"
+              ]
+            },
+            {
+              "fact": "生鮮食品を除く総合指数は103.9、前年同月比2.9%上昇",
+              "source_urls": [
+                "https://www.stat.go.jp/info/mail/pdf/20261127_no1921.pdf",
+                "https://www.nikkei.com/article/DGXZQOUA174MJ0X11C26A1000000/"
+              ]
+            },
+            {
+              "fact": "生鮮食品とエネルギーを除く総合指数は103.6、前年比2.5%上昇",
+              "source_urls": [
+                "https://www.stat.go.jp/info/mail/pdf/20261127_no1921.pdf",
+                "https://www.nikkei.com/article/DGXZQOUA174MJ0X11C26A1000000/"
+              ]
+            },
+            {
+              "fact": "市場予想の中央値3.0%を下回ったが、上昇率は3カ月連続で日銀の2%目標を超えた",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOUA174MJ0X11C26A1000000/"
+              ]
+            },
+            {
+              "fact": "政府の電気・ガス補助が11月請求分からなくなり、エネルギー価格は9.5%上昇、都市ガス代は13.7%上昇した",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOUA174MJ0X11C26A1000000/"
+              ]
+            },
+            {
+              "fact": "弁当は44.0%、ハンバーガーは16.4%上昇した",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOUA174MJ0X11C26A1000000/"
+              ]
+            },
+            {
+              "fact": "生鮮食品の上昇率は前月の7.0%から1.8%へ縮小。",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOUA174MJ0X11C26A1000000/"
+              ]
+            },
+            {
+              "fact": "前月は長雨で葉物野菜が値上がりしていた",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOUA174MJ0X11C26A1000000/"
+              ]
+            },
+            {
+              "fact": "新規・継続とも賃料が上がり、訪日客の堅調な需要を背景に宿泊料は3.6%上昇した",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOUA174MJ0X11C26A1000000/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-11-27"
+          ]
+        }
+      }
     }
   ],
   "coverage_manifest": {
@@ -1714,7 +1813,7 @@
     "date": "2026-11-28",
     "collection_completed_at_jst": "2026-11-28T18:53:43+09:00",
     "collection_mode": "web_evidence_plus_review",
-    "evidence_sha256": "ccad9bf287dde47d743828fe16c7ca30378f4bf8ea365b3f86c22dd8961e3ccc",
+    "evidence_sha256": "b26890fd7e000bfd115183b7b79fd7db86038171026349e027657ce7f59cb030",
     "editor_contract_sha256": "d6c3ebf3edf97dd3dff4a22b78881bb748af6ce2d29e7417f703b37f53bce819"
   },
   "pending_editorial_events": [
@@ -1757,12 +1856,6 @@
     {
       "category": "日本経済",
       "request_id": "japan_economy-01-de245f9c15df35fd",
-      "event_id": "g001",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"電気・ガス補助終了でエネルギー価格9.5%上昇、物価上昇率は3カ月連続で2%超\", \"reasons\": [\"invalid_summary_point\", \"category_identity\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f16\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "日本経済",
-      "request_id": "japan_economy-01-de245f9c15df35fd",
       "event_id": "g003",
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g003\": [\"e002:f07\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
     },
@@ -1791,5 +1884,20 @@
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"NVIDIA株価、AIセラーの主導で8.3%下落\", \"reasons\": [\"invalid_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"category_identity\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 2件、Honda 2件、F1 1件、SpaceX 1件、日本経済 3件、北米経済 3件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 2件、Honda 2件、F1 1件、SpaceX 1件、日本経済 2件、北米経済 3件。",
+  "archive_source_supplements": {
+    "base_evidence_sha256": "ccad9bf287dde47d743828fe16c7ca30378f4bf8ea365b3f86c22dd8961e3ccc",
+    "receipts": [
+      {
+        "request_id": "japan_economy-01-de245f9c15df35fd",
+        "event_id": "g001",
+        "source_url": "https://www.stat.go.jp/info/mail/pdf/20261127_no1921.pdf",
+        "acquired_at_jst": "2026-12-02T23:59:46.889903+09:00",
+        "raw_sha256": "8720deeae6aeb7e128d4cea03f5445467a1ea9b54ed61dd3ae62ccbe43e1d87c",
+        "capture_sha256": "d957b3a843c36c469cac01d38c7654d751dfe7b8312d37189d8c79f2850482b6",
+        "capture_workflow_run_id": 46909112722,
+        "capture_artifact_id": 15620990090
+      }
+    ]
+  }
 }

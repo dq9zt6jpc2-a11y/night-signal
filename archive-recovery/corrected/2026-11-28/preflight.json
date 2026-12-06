@@ -1,8 +1,11 @@
 {
   "previous_pending": 30,
-  "remaining_pending": 12,
+  "remaining_pending": 11,
   "previous_cards": 19,
-  "corrected_cards": 30,
+  "corrected_cards": 31,
+  "historical_source_supplements": [
+    "tokyo-cpi"
+  ],
   "archive_render_verified": true,
   "issue_date": "2026-11-28",
   "source_commit": "2545c6028154f0f9cf0147d42332a7f0113e40cf",

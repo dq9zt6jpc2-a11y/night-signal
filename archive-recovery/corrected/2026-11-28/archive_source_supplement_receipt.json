@@ -1,0 +1,173 @@
+{
+  "base_evidence_sha256": "ccad9bf287dde47d743828fe16c7ca30378f4bf8ea365b3f86c22dd8961e3ccc",
+  "receipts": [
+    {
+      "request_id": "japan_economy-01-de245f9c15df35fd",
+      "event_id": "g001",
+      "source_url": "https://www.stat.go.jp/info/mail/pdf/20261127_no1921.pdf",
+      "acquired_at_jst": "2026-12-02T23:59:46.889903+09:00",
+      "raw_sha256": "8720deeae6aeb7e128d4cea03f5445467a1ea9b54ed61dd3ae62ccbe43e1d87c",
+      "capture_sha256": "d957b3a843c36c469cac01d38c7654d751dfe7b8312d37189d8c79f2850482b6",
+      "capture_workflow_run_id": 46909112722,
+      "capture_artifact_id": 15620990090,
+      "review_packet": {
+        "category": "日本経済",
+        "allowed_watch_topic_ids": [
+          "prices_wages_boj",
+          "employment_consumption",
+          "investment_policy_markets"
+        ],
+        "events": [
+          {
+            "id": "g001",
+            "previous_updates": [],
+            "evidence": [
+              {
+                "id": "e001",
+                "watch_topic_ids": [
+                  "employment_consumption"
+                ],
+                "date": "2026-11-27",
+                "source": "総務省統計局",
+                "source_class": "official_dataset",
+                "title": "東京都区部の消費者物価指数（CPI）、11月は生鮮食品を除き2.9%上昇",
+                "evidence_depth": "body",
+                "body": "[e001:f01] ■消費者物価指数(東京都区部:2026年11月中旬速報値)(2025年=100) 総合指数は103.8と、1年前に比べ2.8%の上昇。 [e001:f02] 生鮮食品を除く総合指数は103.9と、1年前に比べ2.9%の上昇。 [e001:f03] 生鮮食品及びエネルギーを除く総合指数は103.6と、1年前に比べ2.5%の上昇。",
+                "required_fact_ids": [
+                  "e001:f01",
+                  "e001:f02"
+                ],
+                "article_fact_count": 3,
+                "source_fact_overflow_count": 0
+              },
+              {
+                "id": "e002",
+                "watch_topic_ids": [
+                  "employment_consumption"
+                ],
+                "date": "2026-11-27",
+                "source": "nikkei.com",
+                "source_class": "major_media",
+                "title": "東京23区の消費者物価、11月2.9%上昇 電気･ガス補助終了で押し上げ",
+                "evidence_depth": "body",
+                "body": "[e002:f01] 総務省が27日発表した11月の東京都区部の消費者物価指数（CPI、中旬速報値、2025年=100）は生鮮食品を除く総合が103.9と前年同月比で2.9%上昇した。 [e002:f02] QUICKが事前にまとめた生鮮食品を除く総合の市場予測の中央値は3.0%の上昇だった。 [e002:f03] 電気・ガス代の政府補助は11月請求分からなくなっている。 [e002:f04] 上昇率は3カ月連続で2%を上回った。 [e002:f05] 日銀は消費者物価の前年比上昇率2%を物価安定目標としてかかげている。 [e002:f06] 10月請求分まで3カ月実施していた電気・ガス代の政府補助の終了を受け、エネルギー価格は9.5%上昇した。 [e002:f07] 都市ガス代は13.7%の上昇だった。 [e002:f08] 生鮮食品を除いた食料は3.1%上昇した。 [e002:f09] 大手企業による価格改定の影響で弁当は44.0%上がった。 [e002:f10] このほか外食のハンバーガーが16.4%上昇と伸びが目立った。 [e002:f11] 比較可能な1971年1月以降、最大の下落幅となった。 [e002:f12] 生鮮食品は1.8%の上昇と前月の7.0%から伸びが縮小した。 [e002:f13] 長雨の影響で前月はレタスやキャベツ、ネギなど葉物野菜を中心に価格が上昇していたが、11月は落ち着いた。 [e002:f14] 物価上昇を背景に新規・継続とも賃料は上がっている。 [e002:f15] 宿泊料は訪日客の需要が堅調で3.6%上昇した。 [e002:f16] 生鮮食品とエネルギーを除けば2.5%の上昇となった。",
+                "required_fact_ids": [
+                  "e002:f01"
+                ],
+                "article_fact_count": 23,
+                "source_fact_overflow_count": 7
+              }
+            ],
+            "novelty_context": {
+              "known_since": null,
+              "explicit_event_dates": []
+            }
+          }
+        ]
+      },
+      "editorial_review": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "東京都区部の消費者物価指数、11月は生鮮食品を除き前年比2.9%上昇",
+                "summary_points": [
+                  {
+                    "text": "2025年を100とした東京都区部の2026年11月中旬速報値では、総合指数が103.8、前年同月比2.8%上昇",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "生鮮食品を除く総合指数は103.9、前年同月比2.9%上昇",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "生鮮食品とエネルギーを除く総合指数は103.6、前年比2.5%上昇",
+                    "source_fact_ids": [
+                      "e001:f03",
+                      "e002:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "市場予想の中央値3.0%を下回ったが、上昇率は3カ月連続で日銀の2%目標を超えた",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e002:f04",
+                      "e002:f05"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "政府の電気・ガス補助が11月請求分からなくなり、エネルギー価格は9.5%上昇、都市ガス代は13.7%上昇した",
+                    "source_fact_ids": [
+                      "e002:f03",
+                      "e002:f06",
+                      "e002:f07"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "生鮮食品を除く食料は3.1%上昇。弁当は44.0%、ハンバーガーは16.4%上昇した",
+                    "source_fact_ids": [
+                      "e002:f08",
+                      "e002:f09",
+                      "e002:f10"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "生鮮食品の上昇率は前月の7.0%から1.8%へ縮小。前月は長雨で葉物野菜が値上がりしていた",
+                    "source_fact_ids": [
+                      "e002:f12",
+                      "e002:f13"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "新規・継続とも賃料が上がり、訪日客の堅調な需要を背景に宿泊料は3.6%上昇した",
+                    "source_fact_ids": [
+                      "e002:f14",
+                      "e002:f15"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
