@@ -120,7 +120,6 @@ READER_PROCESS_LEAK_PATTERNS = [
 ]
 
 FORBIDDEN_PUBLIC_CONFIRMATION_LAYER_TERMS = [
-    "確認情報",
     "直近3日で追加表示する確認情報はありません",
     "候補題目",
 ]
@@ -331,6 +330,20 @@ def validate_reader_process_language(context: str, html: str) -> None:
 def validate_no_confirmation_layer(context: str, html: str) -> None:
     text = visible_text(html)
     leaks = [term for term in FORBIDDEN_PUBLIC_CONFIRMATION_LAYER_TERMS if term in text]
+    # The bare label belongs to a retired page component, not to ordinary
+    # Japanese prose (e.g. 未確認情報). Only exempt prose in the renderer's
+    # verified card shapes. Metadata, links, accordions, and page chrome
+    # remain subject to the check, as do all more specific legacy markers.
+    card_pattern = r'<article class="(?:card|priority-card)(?: [^"]*)?">.*?</article>'
+    prose_pattern = r"<(h3|p)(?: [^>]*)?>.*?</\1>"
+    def without_card_prose(match: re.Match[str]) -> str:
+        def prose(part: re.Match[str]) -> str:
+            return part[0] if visible_text(part[0]) == "確認情報" else " "
+        return re.sub(prose_pattern, prose, match[0], flags=re.S)
+
+    chrome = visible_text(re.sub(card_pattern, without_card_prose, html, flags=re.S))
+    if "確認情報" in chrome:
+        leaks.append("確認情報 (page chrome or card label)")
     if leaks:
         fail(f"{context} still exposes deprecated confirmation information: " + ", ".join(leaks))
 
@@ -843,6 +856,23 @@ def self_test() -> None:
         "Ferrariはタイヤ返却違反でFIAの調査対象になった。",
         "2099-01-02",
     )
+    for klass in ("card signal", "priority-card top"):
+        legitimate = "OpenAI、P=BQP証明の未確認情報を研究者が否定"
+        # Keep both render surfaces and ordinary prose under test.
+        validate_no_confirmation_layer("self-test", f'<article class="{klass}"><h3>{legitimate}</h3><p>確認情報を更新した。</p></article>')
+        for fragment in (
+            '<h2>確認情報</h2>',
+            f'<article class="{klass}"><h3>確認情報</h3></article>',
+            f'<article class="{klass}"><details><summary>確認情報</summary></details></article>',
+            f'<article class="{klass}"><p>直近3日で追加表示する確認情報はありません。</p></article>',
+            f'<article class="{klass}"><p>候補題目が残っています。</p></article>',
+        ):
+            try:
+                validate_no_confirmation_layer("self-test", fragment)
+            except SystemExit:
+                pass
+            else:
+                fail("a deprecated confirmation layer escaped the reader-facing gate")
     print("QUALITY GATE SELF-TEST PASSED")
 
 
