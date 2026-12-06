@@ -35,6 +35,8 @@ SUMMARY_LABEL_RE = re.compile(r"(?:変更点|重要性|確認事実|未確定点
 MAX_EDITOR_RECORDS_PER_EVENT = 2
 MAX_MODEL_RESPONSES_PER_SCOPE = 2
 NOVELTY_HISTORY_ISSUES = 3
+# Existing immutable requests keep their original context and request IDs.
+SOURCE_HISTORY_START = "2026-12-07"
 EVENT_DECISIONS = {
     "publish",
     "duplicate_previous_event",
@@ -403,9 +405,21 @@ def summary_output_budget(record_count: int) -> int:
 def matching_previous_updates(
     titles: list[str],
     previous_updates: list[dict[str, Any]],
+    *,
+    records: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Keep only the strongest matching update from each recent issue."""
-    best_by_issue: dict[str, tuple[tuple[int, int, int, int], int, dict[str, Any]]] = {}
+    """Keep one contextual prior update per issue; never decide novelty from a URL."""
+    anchors = {
+        (str(record.get("url") or ""), str(record.get("published_date") or ""))
+        for record in records or []
+        if core.record_evidence_depth(core.record_public_title(record), record) == "body"
+    }
+    by_date: dict[object, list[int]] = {}
+    for position, update in enumerate(previous_updates):
+        if anchors.intersection(update.get("_source_anchors", [])):
+            by_date.setdefault(update.get("date"), []).append(position)
+    unambiguous = {members[0] for members in by_date.values() if len(members) == 1}
+    best_by_issue: dict[str, tuple[tuple[int, int, int, int, int], int, dict[str, Any]]] = {}
     for position, update in enumerate(previous_updates):
         previous_title = str(update.get("title", ""))
         matching_titles = [
@@ -414,16 +428,18 @@ def matching_previous_updates(
             if core.same_material_event(title, previous_title)
             or event_identity_terms(title) & event_identity_terms(previous_title)
         ]
-        if not matching_titles:
+        anchored = position in unambiguous
+        if not matching_titles and not anchored:
             continue
         score = max(
             (
+                int(anchored),
                 int(state.materially_same_fact(title, previous_title)),
                 len(novelty_numbers(title) & novelty_numbers(previous_title)),
                 round(100 * state.title_repetition_score(title, previous_title)),
                 state.text_overlap(title, previous_title),
             )
-            for title in matching_titles
+            for title in matching_titles or [""]
         )
         issue_key = str(update.get("date") or f"unknown-{position}")
         current = best_by_issue.get(issue_key)
@@ -1002,13 +1018,24 @@ def previous_category_updates(
             signature = state.copy_signature(f"{title} {summary}")
             if not title or signature in seen:
                 continue
-            updates.append(
-                {
-                    "date": issue.get("issue_date"),
-                    "title": title,
-                    "summary": summary,
-                }
-            )
+            update = {"date": issue.get("issue_date"), "title": title, "summary": summary}
+            source_date = card.get("source_published_date")
+            detail = card.get("detail")
+            sources = detail.get("sources") if isinstance(detail, dict) else None
+            # Only use the source/date pair that the card actually associates
+            # with a single source. Never assign a card date to every citation.
+            if (issue_date >= SOURCE_HISTORY_START and isinstance(source_date, str)
+                and re.fullmatch(r"\d{4}-\d{2}-\d{2}", source_date)
+                and isinstance(sources, list) and len(sources) == 1
+                and isinstance(sources[0], dict)):
+                url = str(sources[0].get("url") or "")
+                try:
+                    parsed = urlsplit(url)
+                    if parsed.scheme in ("http", "https") and parsed.hostname and (parsed.path not in ("", "/") or parsed.query):
+                        update["_source_anchors"] = [(url, source_date)]
+                except ValueError:
+                    pass
+            updates.append(update)
             seen.add(signature)
     return updates
 
@@ -1124,7 +1151,10 @@ def publication_record_chunks(
                 "title": compact_text(update.get("title", ""), 180),
                 "summary": compact_text(update.get("summary", ""), 700),
             }
-            for update in matching_previous_updates(titles, previous_updates or [])
+            for update in matching_previous_updates(
+                titles, previous_updates or [],
+                records=group if issue_date >= SOURCE_HISTORY_START else None,
+            )
         ]
         decorated_group = [
             {

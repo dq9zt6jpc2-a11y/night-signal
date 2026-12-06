@@ -5,6 +5,7 @@ on:
     paths:
       - 'scripts/night_signal_core.py'
       - 'scripts/night_signal_editor.py'
+      - 'scripts/test_previous_source_context.py'
       - 'scripts/night_signal_plus_editor.py'
       - 'scripts/night_signal_independent_editor.py'
       - 'scripts/night_signal_model_budget.py'
@@ -48,6 +49,8 @@ jobs:
         run: PYTHONPATH=scripts python3 scripts/test_softbank_vision_scope.py
       - name: Replay edition-wide duplicate cards and preserve all evidence links
         run: PYTHONPATH=scripts python3 scripts/test_reader_event_dedup.py
+      - name: Check prior source context without suppressing new facts
+        run: PYTHONPATH=scripts python3 scripts/test_previous_source_context.py
       - name: Verify source, editor, and reader boundary contracts
         run: PYTHONPATH=scripts python3 scripts/test_root_cause_contracts.py
       - name: Preserve distinct officially announced projects during editor deduplication
