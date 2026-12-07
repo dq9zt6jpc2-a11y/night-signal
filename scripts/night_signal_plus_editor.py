@@ -574,7 +574,7 @@ def cards_from_response(
 
 
 def merge_within_event_boundaries(
-    cards: list[dict[str, Any]],
+    cards: list[dict[str, Any]], *, keep_event_ids: bool = False,
 ) -> list[dict[str, Any]]:
     """Merge repeated wording only inside one deterministic event boundary."""
     groups: dict[str, list[dict[str, Any]]] = {}
@@ -588,9 +588,67 @@ def merge_within_event_boundaries(
     merged: list[dict[str, Any]] = []
     for event_id in order:
         for card in editor.merge_repeated_cards(groups[event_id]):
-            card.pop("_review_event_id", None)
+            if not keep_event_ids:
+                card.pop("_review_event_id", None)
             merged.append(card)
     return merged
+
+
+def allocate_unique_detail_slugs(cards, issue_date, previous_cards=()):
+    """A title is not an event ID. Preserve every validated card and its sources."""
+    ending = f"-{issue_date}.html"
+
+    def key(card):
+        detail = {k: v for k, v in card["detail"].items() if k != "slug"}
+        return json.dumps({**card, "detail": detail}, sort_keys=True, ensure_ascii=False)
+
+    groups = {}
+    for index, card in enumerate(cards):
+        groups.setdefault(card["detail"]["slug"], []).append((key(card), index))
+
+    # Reserve both ordinary addresses and prior public URLs. A novel card must
+    # never silently replace the destination of a different previous card.
+    used = set(groups)
+    prior_urls = set()
+    previous = {}
+    for card in previous_cards:
+        slug = card["detail"]["slug"]
+        used.add(slug)
+        prior_urls.add(slug)
+        previous.setdefault(key(card), []).append(slug)
+    reused = set()
+    assigned = {}
+    for original, group in groups.items():
+        for identity, index in sorted(group):
+            for candidate in sorted(previous.get(identity, ())):
+                if candidate not in reused and candidate.endswith(ending):
+                    assigned[index] = candidate
+                    reused.add(candidate)
+                    break
+    for original, group in groups.items():
+        if not original.endswith(ending):
+            continue  # Leave malformed paths to the existing state validator.
+        unassigned = [(identity, index) for identity, index in sorted(group)
+                      if index not in assigned]
+        if (original not in reused and unassigned
+                and (original not in prior_urls or len(group) == 1)):
+            _, index = unassigned.pop(0)
+            assigned[index] = original
+        for identity, index in unassigned:
+            stem = original[:-len(ending)]
+            digest = hashlib.sha256(identity.encode()).hexdigest()[:16]
+            candidate = f"{stem}-{digest}{ending}"
+            suffix = 2
+            while candidate in used:
+                candidate = f"{stem}-{digest}-{suffix}{ending}"
+                suffix += 1
+            used.add(candidate)
+            assigned[index] = candidate
+    return [
+        card if assigned.get(index, card["detail"]["slug"]) == card["detail"]["slug"]
+        else {**card, "detail": {**card["detail"], "slug": assigned[index]}}
+        for index, card in enumerate(cards)
+    ]
 
 
 def official_results_already_covered(state_root: Path, issue_date: str) -> dict:
@@ -1046,19 +1104,24 @@ def apply_review(
                 separators=(",", ":"),
             )
         )
-    events_by_slug = {}
-    for category_cards in cards_by_category.values():
-        for card in category_cards:
-            event = card.get("_review_event_id")
-            if event:
-                events_by_slug.setdefault(card["detail"]["slug"], set()).add(event)
-    cards = [
+    cards_with_events = [
         card
         for category_label in editor.category_config()
         for card in merge_within_event_boundaries(
-            cards_by_category.get(category_label, [])
+            cards_by_category.get(category_label, []), keep_event_ids=True
         )
     ]
+    issue_path = state_root / issue_date / "issue.json"
+    previous_cards = read_json(issue_path).get("cards", []) if issue_path.is_file() else []
+    cards = allocate_unique_detail_slugs(
+        [{k: v for k, v in card.items() if k != "_review_event_id"} for card in cards_with_events],
+        issue_date, previous_cards,
+    )
+    events_by_slug = {
+        card["detail"]["slug"]: {original["_review_event_id"]}
+        for card, original in zip(cards, cards_with_events)
+        if original.get("_review_event_id")
+    }
     if not cards:
         fail("review produced no evidence-backed important update")
     category_audit = category_review_audit(
@@ -1091,7 +1154,6 @@ def apply_review(
             counts[category] = counts.get(category, 0) + 1
         issue["hero_copy"] = "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 " + "、".join(
             f"{category} {count}件" for category, count in counts.items()) + "。"
-    issue_path = state_root / issue_date / "issue.json"
     state.validate_issue_state(issue, issue_path, evidence)
     write_json_atomic(issue_path, issue)
     reader_cards, reader_groups = group_reader_events(issue_date, cards)

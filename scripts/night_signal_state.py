@@ -1303,9 +1303,21 @@ def validate_manifest_alignment(issue: dict[str, Any], cards: list[dict[str, Any
     evidence_hash = manifest.get("evidence_sha256")
     if not isinstance(evidence_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", evidence_hash):
         fail("coverage_manifest evidence_sha256 must be a SHA-256 hex digest")
-    public_titles = [str(card.get("title")) for card in cards]
+    # "Public titles" refers to the reader projection, which deliberately
+    # groups verified cross-topic events while retaining each detail page.
+    validate_reader_title_uniqueness(issue_date, cards)
+
+
+def validate_reader_title_uniqueness(issue_date: str, cards: list[dict[str, Any]]) -> None:
+    raw_titles = [str(card.get("title")) for card in cards]
+    if len(raw_titles) == len(set(raw_titles)):
+        return
+    reader_cards, _ = group_reader_events(issue_date, cards)
+    public_titles = [str(card.get("title")) for card in reader_cards]
     if len(public_titles) != len(set(public_titles)):
-        fail("cards must have unique public titles")
+        fail("unresolved duplicate reader headlines: " + ", ".join(
+            title for title in dict.fromkeys(public_titles) if public_titles.count(title) > 1
+        ))
 
 
 def validate_issue_evidence(
