@@ -4,13 +4,15 @@ from copy import deepcopy
 import unittest
 
 from night_signal_plus_editor import allocate_unique_detail_slugs
+from night_signal_state import validate_reader_title_uniqueness
 
 DATE = "2026-12-07"
 BASE = f"auto-855740cacb97-{DATE}.html"
 
 
 def card(source, *, slug=BASE):
-    return {"category": "Example", "title": "Same title",
+    return {"category": "Example", "section_id": "example", "source_published_date": DATE,
+            "title": "Same title",
             "summary": f"Facts from {source}",
             "detail": {"slug": slug, "sources": [{"url": f"https://example.org/{source}"}]}}
 
@@ -39,6 +41,14 @@ class DetailSlugAllocation(unittest.TestCase):
         paths = [c["detail"]["slug"] for c in allocate_unique_detail_slugs(cards, DATE)]
         self.assertEqual(len(set(paths)), len(cards))
         self.assertTrue(all(path.endswith(f"-{DATE}.html") for path in paths))
+
+    def test_title_gate_uses_grouped_reader_projection_not_raw_source_records(self):
+        one = card("a")
+        two = {**card("a"), "section_id": "second", "category": "Second"}
+        validate_reader_title_uniqueness(DATE, allocate_unique_detail_slugs([one, two], DATE))
+        two["detail"]["sources"][0]["url"] = "https://example.org/independent-event"
+        with self.assertRaises(SystemExit):
+            validate_reader_title_uniqueness(DATE, allocate_unique_detail_slugs([one, two], DATE))
 
     def test_single_card_and_malformed_url_validation_unchanged(self):
         for value in (card("a"), card("a", slug="bad.html")):
