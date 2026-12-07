@@ -20,7 +20,11 @@ STATE_ROOT = ROOT / "state"
 PACKET_CONTRACT = "codex-plus-editor-v2"
 BRANCH_PREFIX = "night-signal-evidence-"
 MAX_PACKET_BYTES = 20_000_000
-MAX_PART_BYTES = 90_000
+MAX_PART_BYTES = 90_000  # Historical byte layout, including the sealed Dec 7 packet.
+# Web readers may receive a truncated presentation even when the Git blob is
+# intact. Bound each serialized request envelope with substantial headroom.
+WEB_READ_PART_BYTES = 24_000
+WEB_READ_PARTS_FROM = "2026-12-08"
 
 
 def fail(message: str) -> None:
@@ -118,7 +122,7 @@ def compact_json(value: dict[str, Any]) -> bytes:
     ).encode("utf-8")
 
 
-def fragment_request(request, packet):
+def fragment_request(request, packet, part_limit):
     """Bound individual connector blobs, not the amount of retained evidence."""
     source=compact_json(request).decode("utf-8")
     offset=0
@@ -126,14 +130,14 @@ def fragment_request(request, packet):
     while offset<len(source):
         # JSON escaping and multibyte characters are counted on the actual
         # serialized transport envelope, not estimated by character count.
-        low,high=1,min(len(source)-offset,MAX_PART_BYTES)
+        low,high=1,min(len(source)-offset,part_limit)
         best=0
         while low<=high:
             mid=(low+high)//2
             probe={"contract":PACKET_CONTRACT,"issue_date":packet["issue_date"],
                    "evidence_sha256":packet["evidence_sha256"],"request_id":request["request_id"],
                    "fragment_index":len(chunks),"fragment":source[offset:offset+mid]}
-            if len(compact_json(probe))<=MAX_PART_BYTES:
+            if len(compact_json(probe))<=part_limit:
                 best=mid
                 low=mid+1
             else:
@@ -184,6 +188,7 @@ def reconstruct_handoff(manifest,files):
 def handoff_files(packet: dict[str, Any], raw: bytes) -> dict[str, bytes]:
     issue_date = str(packet["issue_date"])
     prefix = f"cloud-evidence/{issue_date}"
+    part_limit = WEB_READ_PART_BYTES if issue_date >= WEB_READ_PARTS_FROM else MAX_PART_BYTES
     parts: list[list[dict[str, Any]]] = []
     current: list[dict[str, Any]] = []
     for request in packet["requests"]:
@@ -194,14 +199,14 @@ def handoff_files(packet: dict[str, Any], raw: bytes) -> dict[str, bytes]:
             "evidence_sha256": packet["evidence_sha256"],
             "requests": candidate,
         }
-        if len(compact_json(part_value)) <= MAX_PART_BYTES:
+        if len(compact_json(part_value)) <= part_limit:
             current = candidate
             continue
         if current:
             parts.append(current)
             current=[]
         single={**part_value,"requests":[request]}
-        if len(compact_json(single))>MAX_PART_BYTES:
+        if len(compact_json(single))>part_limit:
             if issue_date < "2026-12-02":
                 fail("one review request exceeds the cloud handoff part limit")
             parts.append([request])
@@ -221,10 +226,10 @@ def handoff_files(packet: dict[str, Any], raw: bytes) -> dict[str, bytes]:
                 "requests": requests,
             }
         )
-        if len(content)>MAX_PART_BYTES:
+        if len(content)>part_limit:
             if issue_date<"2026-12-02" or len(requests)!=1:
                 fail("invalid oversized request group")
-            chunks=fragment_request(requests[0],packet)
+            chunks=fragment_request(requests[0], packet, part_limit)
             for n,chunk in enumerate(chunks):
                 fragment_path=f"{prefix}/requests/{index:03d}-{n:04d}.json"
                 data=compact_json(chunk)
@@ -416,16 +421,27 @@ def self_test() -> None:
         large_files = handoff_files(large_parsed, large_raw)
         large_manifest = json.loads(large_files[handoff_path(issue_date)])
         if len(large_manifest["parts"]) < 2 or any(
-            int(part["bytes"]) > MAX_PART_BYTES
+            int(part["bytes"]) > WEB_READ_PART_BYTES
             for part in large_manifest["parts"]
         ):
             fail("large review packet was not split into bounded parts")
+        # Both sides of the roll-forward boundary use the same reader
+        # contract. The existing date-keyed immutable snapshot is not repacked.
+        old_day = "2026-12-07"
+        old = {**large_packet, "issue_date": old_day}
+        old_files = handoff_files(old, compact_json(old))
+        old_manifest = json.loads(old_files[handoff_path(old_day)])
+        assert any(p["bytes"] > WEB_READ_PART_BYTES for p in old_manifest["parts"])
+        assert all(p["bytes"] <= MAX_PART_BYTES for p in old_manifest["parts"])
+        assert reconstruct_handoff(old_manifest, old_files) == old["requests"]
+        assert reconstruct_handoff(large_manifest, large_files) == large_parsed["requests"]
+        assert hashlib.sha256(large_raw).hexdigest() == large_manifest["packet_sha256"]
         giant={**packet,"requests":[packet["requests"][0],{"request_id":"huge","payload":{"events":[{"id":"g002","evidence":[{"body":"日本語\\\"\n"*180000+"END-MATERIAL-FACT"}]}]}},large_packet["requests"][0]],"metrics":{"requests":3,"candidate_events":3}}
         # Distinct IDs are required even for a fixture.
         giant["requests"][2]={**giant["requests"][2],"request_id":"small-after"}
         giant_files=handoff_files(giant,compact_json(giant))
         giant_manifest=json.loads(giant_files[handoff_path(issue_date)])
-        assert all(p["bytes"]<=MAX_PART_BYTES for p in giant_manifest["parts"])
+        assert all(p["bytes"] <= WEB_READ_PART_BYTES for p in giant_manifest["parts"])
         assert reconstruct_handoff(giant_manifest,giant_files)==giant["requests"]
         assert len([p for p in giant_manifest["parts"] if p.get("encoding")])>2
         bad=dict(giant_files)
