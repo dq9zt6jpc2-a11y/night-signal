@@ -21,6 +21,8 @@ on:
       - 'scripts/night_signal_reader_events.py'
       - 'scripts/test_reader_event_dedup.py'
       - 'scripts/test_night_signal_mexico_wage.py'
+      - 'scripts/night_signal_late_draft.py'
+      - 'scripts/test_night_signal_late_draft.py'
       - 'scripts/test_reader_claim_boundaries.py'
       - 'scripts/publication_audit.py'
       - 'scripts/test_dec03_release_defects.py'
@@ -54,6 +56,8 @@ jobs:
         run: PYTHONPATH=scripts python3 scripts/test_reader_event_dedup.py
       - name: Test Spanish minimum-wage announcement admission
         run: PYTHONPATH=scripts python3 scripts/test_night_signal_mexico_wage.py
+      - name: Test late-draft source and immutable base boundary
+        run: PYTHONPATH=scripts python3 scripts/test_night_signal_late_draft.py
       - name: Check prior source context without suppressing new facts
         run: PYTHONPATH=scripts python3 scripts/test_previous_source_context.py
       - name: Compare original source facts without treating changing sources as old news
