@@ -109,5 +109,47 @@ class ProjectIdentityTest(unittest.TestCase):
         self.assertFalse(editor.distinct_official_project_sites(a, b))
 
 
+class SportsStageBoundaryTests(unittest.TestCase):
+    def test_qualifying_and_post_race_coverage_never_merge_through_an_ambiguous_title(self):
+        category = {"label": "F1"}
+        qualifying = record("F1アブダビGP予選速報 イザック・ハジャーがポールポジションを獲得",
+                            "結果を公布した。", "qualifying")
+        race = record("F1アブダビGP正式結果：マクラーレンはノリスの5秒ペナルティに控訴の意向",
+                      "決勝後の正式見解。", "race")
+        race_second = record("F1 Abu Dhabi Grand Prix results changed after post-race penalties",
+                             "Results reported by stewards.", "race-2")
+        ambiguous = record("F1アブダビGPの最新情報", "大会について。", "roundup")
+        with (patch.object(editor, "event_group_priority", return_value=1),
+              patch.object(editor, "records_describe_same_information", return_value=True)):
+            for ordering in itertools.permutations([qualifying, race, race_second, ambiguous]):
+                groups = editor.semantically_merge_event_groups(
+                    category, [[item] for item in ordering], separate_f1_sessions=True)
+                self.assertEqual(len(groups), 2)
+                self.assertTrue(any(race in group and race_second in group for group in groups))
+                self.assertFalse(any(qualifying in group and race in group for group in groups))
+                self.assertEqual(sum(map(len, groups)), 4)
+        self.assertEqual(editor.f1_session_stage(
+            record("アブダビGP予選速報、ポールから決勝へ", "", "future")), "qualifying")
+        self.assertEqual(editor.f1_session_stage(ambiguous), "")
+        self.assertEqual(editor.f1_session_stage(
+            record("GP予選正式結果と決勝結果", "", "mixed")), "mixed")
+
+    def test_exact_cluster_key_is_split_only_for_new_f1_issues(self):
+        category = {"label": "F1"}
+        qualifying = record("アブダビGP予選速報", "予選結果。", "qualifying")
+        race = record("アブダビGP決勝：正式結果を発表", "決勝結果。", "race")
+        with (patch.object(editor.core, "editor_evidence_records",
+                           return_value=[("e1", qualifying), ("e2", race)]),
+              patch.object(editor.core, "record_cluster_key", return_value="one-key"),
+              patch.object(editor.core, "sources_from_records", return_value=["source"]),
+              patch.object(editor, "event_group_priority", return_value=1),
+              patch.object(editor, "records_describe_same_information", return_value=True),
+              patch.object(editor, "bounded_candidate_groups",
+                           side_effect=lambda category, groups, *, issue_date: groups)):
+            self.assertEqual(len(editor.publication_candidate_groups(category, "2026-12-08", [])), 1)
+            self.assertEqual(len(editor.publication_candidate_groups(category, "2026-12-09", [])), 2)
+            self.assertEqual(len(editor.publication_candidate_groups({"label": "別分野"}, "2026-12-09", [])), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

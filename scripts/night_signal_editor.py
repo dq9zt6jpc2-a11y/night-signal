@@ -836,10 +836,34 @@ def distinct_official_project_sites(
     )
 
 
+# Apply prospectively: never rebuild the immutable event boundary of older
+# evidence packs with a different stage classification.
+_F1_SESSION_BOUNDARY_FROM = "2026-12-09"
+_F1_QUALIFYING = re.compile(
+    r"予選(?:速報|正式結果|結果|決着|で|に)|ポールポジション|"
+    r"\bqualifying\s+(?:result|report|session)|\bpole position\b", re.I
+)
+_F1_RACE = re.compile(
+    r"(?:グランプリ|gp)(?:の)?正式結果|決勝[：:]|決勝(?:正式|結果|後|レポート|で|を制)|レース後|"
+    r"\bpost[ -]race\b|\brace[ -]day\s+results?\b|\brace\s+(?:final\s+)?results?\b", re.I
+)
+
+
+def f1_session_stage(record: dict[str, Any]) -> str:
+    """Use explicit headline scope; do not infer a session from keyword overlap."""
+    title = core.record_public_title(record)
+    quali, race = bool(_F1_QUALIFYING.search(title)), bool(_F1_RACE.search(title))
+    if quali and race:
+        return "mixed"
+    if not (quali or race):
+        return ""
+    return "qualifying" if quali else "race"
+
+
 def semantically_merge_event_groups(
     category: dict[str, Any],
     event_groups: list[list[dict[str, Any]]],
-    *, strict_actions: bool = False,
+    *, strict_actions: bool = False, separate_f1_sessions: bool = False,
 ) -> list[list[dict[str, Any]]]:
     """Merge similar events except where high-confidence project sites conflict."""
     ordered = sorted(
@@ -849,9 +873,14 @@ def semantically_merge_event_groups(
     )
     merged: list[list[dict[str, Any]]] = []
     merged_project_sites: list[set[tuple[str, str]]] = []
+    merged_f1_stages: list[set[str]] = []
     topic_index: dict[str, set[int]] = {}
     music_milestone_index: dict[tuple[str, float], int] = {}
     for group in ordered:
+        race_stages = (
+            {stage for record in group if (stage := f1_session_stage(record))}
+            if separate_f1_sessions else set()
+        )
         project_sites = {
             site
             for record in group
@@ -886,6 +915,7 @@ def semantically_merge_event_groups(
                 index
                 for index in candidate_indexes
                 if not distinct_official_project_sites(project_sites, merged_project_sites[index])
+                and not (race_stages and merged_f1_stages[index] and race_stages.isdisjoint(merged_f1_stages[index]))
                 and (not strict_actions or not any(conflicting_event_actions(record, existing)
                         for record in group for existing in merged[index]))
                 and any(
@@ -900,9 +930,11 @@ def semantically_merge_event_groups(
             matching_index = len(merged)
             merged.append(list(group))
             merged_project_sites.append(set(project_sites))
+            merged_f1_stages.append(set(race_stages))
         else:
             merged[matching_index].extend(group)
             merged_project_sites[matching_index].update(project_sites)
+            merged_f1_stages[matching_index].update(race_stages)
         for key in milestones:
             music_milestone_index[key] = matching_index
         for topic in topics:
@@ -922,9 +954,14 @@ def publication_candidate_groups(
         record
         for _, record in core.editor_evidence_records(category, issue_date, records)
     ]
-    exact_groups: dict[str, list[dict[str, Any]]] = {}
+    separate_f1_sessions = (
+        category.get("label") == "F1" and issue_date >= _F1_SESSION_BOUNDARY_FROM
+    )
+    exact_groups: dict[str | tuple[str, str], list[dict[str, Any]]] = {}
     for record in selected:
         key = core.record_cluster_key(record) or str(record.get("url", ""))
+        if separate_f1_sessions:
+            key = (key, f1_session_stage(record))
         exact_groups.setdefault(key, []).append(record)
     event_groups = list(exact_groups.values())
     grouped_events = len(event_groups)
@@ -947,8 +984,10 @@ def publication_candidate_groups(
         any(core.record_from_expanded_scope(record) for record in group)
         for group in event_groups
     )
-    semantically_merged = semantically_merge_event_groups(category, event_groups,
-        strict_actions=issue_date >= core.EDITOR_SCOPE_POLICY_V2_FROM)
+    semantically_merged = semantically_merge_event_groups(
+        category, event_groups, strict_actions=issue_date >= core.EDITOR_SCOPE_POLICY_V2_FROM,
+        separate_f1_sessions=separate_f1_sessions,
+    )
     bounded = bounded_candidate_groups(category, semantically_merged, issue_date=issue_date)
     print(
         json.dumps(
