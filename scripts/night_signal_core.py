@@ -1862,6 +1862,35 @@ def editor_required_source_fact_text(fact: str) -> str:
     return " ".join(material)
 
 
+EDITOR_SUBSCRIPTION_SHELL_FROM = "2026-12-09"
+# Require an explicit reader-access message. Subscription prices, pricing
+# changes and the words "paywall" or "subscribe" alone are not this signal.
+SUBSCRIPTION_ACCESS_TAIL_RE = re.compile(
+    r"(?:[「『][^」』。]{1,40}[」』]などの)?他社提供記事は"
+    r"(?:ご覧|お読み)いただけません(?=\s*(?:月額|年額|会員|詳しく見る|読み放題|$))"
+    r"|(?:^|(?<=[。！？\n]))\s*この記事の続きは"
+    r"[^。！？\n]{0,40}(?:会員登録|購読)すると(?:お読み|ご覧)いただけます"
+    r"|(?:^|(?<=[.!?\n]))\s*(?:subscribe|sign in) to (?:continue reading|read the full article)"
+    r"(?=$|[.!?\s])",
+    re.I,
+)
+
+
+def strip_subscription_access_tail(value: str) -> str:
+    """Remove a publisher's access prompt and its promotions, not material facts."""
+    marker = SUBSCRIPTION_ACCESS_TAIL_RE.search(value)
+    return value[:marker.start()].rstrip() if marker else value
+
+
+def subscription_access_record(record: dict[str, Any]) -> dict[str, Any]:
+    original = str(record.get("excerpt") or "")
+    clean = strip_subscription_access_tail(original)
+    if clean == original:
+        return record
+    return {**record, "excerpt": clean,
+            "evidence": strip_subscription_access_tail(str(record.get("evidence") or ""))}
+
+
 EDITOR_PUBLISHER_CHROME_V4_FROM = "2026-12-03"
 
 
@@ -1899,6 +1928,8 @@ def editor_source_fact_inventory(
     # only when selecting mandatory summary facts below.
     if issue_date >= EDITOR_PUBLISHER_CHROME_V4_FROM:
         record = publisher_chrome_v4_record(record)
+    if issue_date >= EDITOR_SUBSCRIPTION_SHELL_FROM:
+        record = subscription_access_record(record)
     facts = editor_article_facts(record, full=True) if lossless_fact_policy(issue_date) else editor_article_facts(record)
     if lossless_fact_policy(issue_date):
         # Remove explicit chrome only, never discard a fact for its position or rank.
@@ -4805,6 +4836,7 @@ ARTICLE_INLINE_AD_V2 = re.compile(
 
 def clean_extracted_body_v2(body: str) -> str:
     """Remove specific publisher boilerplate without truncating after inline ads."""
+    body = strip_subscription_access_tail(body)
     # Author introductions may precede real article prose, so only treat
     # unmistakable comment/recommendation/donation tails as terminal.
     tail = re.search(
@@ -4828,6 +4860,7 @@ def clean_extracted_body_v2(body: str) -> str:
 
 def actual_article_body(record):
     """No snippet, empty inventory or transport-limited body counts as source completion."""
+    record = subscription_access_record(record)
     return (record.get("article_body_policy")!="search-snippet-v1"
             and not record.get("body_transport_limit_reached")
             and record_has_material_body(record_public_title(record),record)
