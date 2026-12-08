@@ -63,6 +63,16 @@ class IsolationTest(unittest.TestCase):
         event.update(decision="no_material_update", items=[])
         self.assertIsNone(self.isolate())
 
+    def test_reader_conflict_keeps_event_keys_and_excludes_verified_group(self):
+        a = {"title": "same", "detail": {"slug": "a"}}
+        b = {"title": "same", "detail": {"slug": "b"}}
+        origins = {"a": {"r1:g1"}, "b": {"r2:g2"}}
+        with patch.object(app.editor, "group_reader_events", return_value=([a, b], [])):
+            result = app.editor.cross_request_reader_conflicts("2026-12-08", [a, b], origins)
+            self.assertEqual([["r1:g1"], ["r2:g2"]], [c["event_keys"] for c in result[0]["occurrences"]])
+        with patch.object(app.editor, "group_reader_events", return_value=([a], [])):
+            self.assertEqual([], app.editor.cross_request_reader_conflicts("2026-12-08", [a, b], origins))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1006,6 +1006,24 @@ def category_review_audit(
     return audits
 
 
+def cross_request_reader_conflicts(issue_date, cards, events_by_slug):
+    """Locate ambiguous display collisions without changing the editorial state."""
+    from collections import defaultdict
+
+    titles = [str(card.get("title")) for card in cards]
+    if len(titles) == len(set(titles)):
+        return []
+    reader_cards, _ = group_reader_events(issue_date, cards)
+    groups = defaultdict(list)
+    for card in reader_cards:
+        slug = card["detail"]["slug"]
+        groups[str(card.get("title"))].append({
+            "detail_slug": slug, "event_keys": sorted(events_by_slug.get(slug, set())),
+        })
+    return [{"reason": "unresolved_duplicate_reader_headline", "occurrences": entries}
+            for entries in groups.values() if len(entries) > 1]
+
+
 def apply_review(
     issue_date: str,
     *,
@@ -1165,6 +1183,14 @@ def apply_review(
             counts[category] = counts.get(category, 0) + 1
         issue["hero_copy"] = "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 " + "、".join(
             f"{category} {count}件" for category, count in counts.items()) + "。"
+    # Preserve event keys when a collision spans requests. Never use the
+    # matching title as proof of equivalence or bypass the publication gate.
+    affected = cross_request_reader_conflicts(issue_date, cards, events_by_slug)
+    if affected:
+        write_json_atomic(state_root / issue_date / "reader_conflicts.json", {
+            "issue_date": issue_date, "evidence_sha256": evidence_hash,
+            "conflicts": affected,
+        })
     state.validate_issue_state(issue, issue_path, evidence)
     write_json_atomic(issue_path, issue)
     reader_cards, reader_groups = group_reader_events(issue_date, cards)
