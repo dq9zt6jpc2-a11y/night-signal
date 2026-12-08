@@ -1245,6 +1245,34 @@ def with_isolated_duplicate_conflicts(review, rejected_requests):
         if event_ids != set(missing):
             return None
         targets[request_id] = event_ids
+    return with_pending_review_targets(review, targets)
+
+
+def with_isolated_reader_conflicts(review, conflicts):
+    """Keep ambiguous cross-request cards out of a provisional publication."""
+    targets = {}
+    for conflict in conflicts:
+        if conflict["reason"] != "unresolved_duplicate_reader_headline":
+            return None
+        occurrences = conflict["occurrences"]
+        if len(occurrences) < 2 or not all(
+            row.get("isolatable") is True and len(row.get("event_keys", [])) == 1
+            for row in occurrences
+        ):
+            return None
+        requests = set()
+        for row in occurrences:
+            request_id, sep, event_id = row["event_keys"][0].partition(":")
+            if not sep or not request_id or not event_id:
+                return None
+            requests.add(request_id)
+            targets.setdefault(request_id, set()).add(event_id)
+        if len(requests) < 2:
+            return None
+    return with_pending_review_targets(review, targets)
+
+
+def with_pending_review_targets(review, targets):
     if not targets:
         return None
 
@@ -1285,16 +1313,26 @@ def apply_retained_review(edition, *, evidence_path, review_path, state_root, is
             structured_rejections=isolate_duplicates,
         )
 
-    try:
-        return apply(review_path), review_path
-    except editor.ReviewBatchValidationError as exc:
-        pending = with_isolated_duplicate_conflicts(editor.read_json(review_path), exc.rejected_requests)
+    path = review_path
+    attempted = set()
+    while True:
+        try:
+            return apply(path), path
+        except editor.ReviewBatchValidationError as exc:
+            kind = "isolated-conflicts"
+            details = {"rejected_requests": exc.rejected_requests}
+            pending = (None if kind in attempted else
+                       with_isolated_duplicate_conflicts(editor.read_json(path), exc.rejected_requests))
+        except editor.ReaderProjectionConflict as exc:
+            kind = "isolated-reader-conflicts"
+            details = {"reader_conflicts": exc.conflicts}
+            pending = (None if kind in attempted else
+                       with_isolated_reader_conflicts(editor.read_json(path), exc.conflicts))
         if pending is None:
-            # Preserve the underlying diagnostics for diagnosis, not just an exception name.
-            editor.fail(f"{exc}: " + json.dumps({"rejected_requests": exc.rejected_requests}, ensure_ascii=False))
-        recovered_path = review_path.with_name("candidate_review.isolated-conflicts.json")
-        editor.write_json_atomic(recovered_path, pending)
-        return apply(recovered_path), recovered_path
+            editor.fail("cannot safely isolate saved-review rejection: " + json.dumps(details, ensure_ascii=False))
+        attempted.add(kind)
+        path = review_path.with_name(f"candidate_review.{kind}.json")
+        editor.write_json_atomic(path, pending)
 
 
 def retry_not_before(header, now, provider_message=""):

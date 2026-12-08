@@ -49,6 +49,14 @@ class ReviewBatchValidationError(ValueError):
         self.rejected_requests = rejected_requests
 
 
+class ReaderProjectionConflict(ValueError):
+    """Display conflicts with exact, complete event provenance."""
+
+    def __init__(self, conflicts):
+        super().__init__("unresolved duplicate reader headlines")
+        self.conflicts = conflicts
+
+
 def fail(message: str) -> None:
     print(f"NIGHT SIGNAL PLUS REVIEW FAILED: {message}", file=__import__("sys").stderr)
     raise SystemExit(1)
@@ -1013,15 +1021,30 @@ def cross_request_reader_conflicts(issue_date, cards, events_by_slug):
     titles = [str(card.get("title")) for card in cards]
     if len(titles) == len(set(titles)):
         return []
-    reader_cards, _ = group_reader_events(issue_date, cards)
+    reader_cards, verified_groups = group_reader_events(issue_date, cards)
+    grouped_leads = {group['lead'] for group in verified_groups}
     groups = defaultdict(list)
     for card in reader_cards:
         slug = card["detail"]["slug"]
         groups[str(card.get("title"))].append({
             "detail_slug": slug, "event_keys": sorted(events_by_slug.get(slug, set())),
         })
-    return [{"reason": "unresolved_duplicate_reader_headline", "occurrences": entries}
-            for entries in groups.values() if len(entries) > 1]
+    conflicts = [{"reason": "unresolved_duplicate_reader_headline", "occurrences": entries}
+                 for entries in groups.values() if len(entries) > 1]
+    by_event = defaultdict(set)
+    for slug, keys in events_by_slug.items():
+        for key in keys:
+            by_event[key].add(slug)
+    # Pending is event-scoped. Never automatically hold another good card
+    # from a colliding event, or infer which candidate from an already grouped card.
+    for conflict in conflicts:
+        for row in conflict["occurrences"]:
+            keys = row["event_keys"]
+            row["isolatable"] = (
+                len(keys) == 1 and row["detail_slug"] not in grouped_leads
+                and by_event[keys[0]] == {row["detail_slug"]}
+            )
+    return conflicts
 
 
 def apply_review(
@@ -1191,6 +1214,8 @@ def apply_review(
             "issue_date": issue_date, "evidence_sha256": evidence_hash,
             "conflicts": affected,
         })
+        if structured_rejections:
+            raise ReaderProjectionConflict(affected)
     state.validate_issue_state(issue, issue_path, evidence)
     write_json_atomic(issue_path, issue)
     reader_cards, reader_groups = group_reader_events(issue_date, cards)

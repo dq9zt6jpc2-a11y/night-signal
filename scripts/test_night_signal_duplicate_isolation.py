@@ -73,6 +73,41 @@ class IsolationTest(unittest.TestCase):
         with patch.object(app.editor, "group_reader_events", return_value=([a], [])):
             self.assertEqual([], app.editor.cross_request_reader_conflicts("2026-12-08", [a, b], origins))
 
+    def test_cross_request_collision_keeps_only_named_events_pending(self):
+        def card(e):
+            return {"event_id":e, "decision":"publish", "items":[{"title":"same"}]}
+        review={"responses": [
+            {"request_id":"r1", "response":{"events":[card("g1"),card("g9")]}},
+            {"request_id":"r2", "response":{"events":[card("g2")]}}
+        ]}
+        conflict=[{"reason":"unresolved_duplicate_reader_headline","occurrences":[
+            {"detail_slug":"a","event_keys":["r1:g1"],"isolatable":True},
+            {"detail_slug":"b","event_keys":["r2:g2"],"isolatable":True},
+        ]}]
+        result=app.with_isolated_reader_conflicts(review,conflict)
+        self.assertEqual("pending_validation", result["responses"][0]["response"]["events"][0]["decision"])
+        self.assertEqual("pending_validation", result["responses"][1]["response"]["events"][0]["decision"])
+        self.assertEqual(card("g9"), result["responses"][0]["response"]["events"][1])
+        conflict[0]["occurrences"][1]["isolatable"]=False
+        self.assertIsNone(app.with_isolated_reader_conflicts(review,conflict))
+
+    def test_other_documented_card_prevents_automatic_isolation(self):
+        a = {"title": "same", "detail": {"slug": "a"}}
+        b = {"title": "same", "detail": {"slug": "b"}}
+        x = {"title": "different", "detail": {"slug": "x"}}
+        with patch.object(app.editor, "group_reader_events", return_value=([a,b,x], [])):
+            conflict,=app.editor.cross_request_reader_conflicts(
+                "2026-12-08",[a,b,x],{"a":{"r1:g1"},"b":{"r2:g2"},"x":{"r1:g1"}})
+        self.assertFalse(conflict["occurrences"][0]["isolatable"])
+        self.assertTrue(conflict["occurrences"][1]["isolatable"])
+
+    def test_same_request_is_not_treated_as_cross_request_collision(self):
+        conflict=[{"reason":"unresolved_duplicate_reader_headline","occurrences":[
+            {"event_keys":["r:g1"],"isolatable":True},
+            {"event_keys":["r:g2"],"isolatable":True},
+        ]}]
+        self.assertIsNone(app.with_isolated_reader_conflicts(self.review,conflict))
+
 
 if __name__ == "__main__":
     unittest.main()
