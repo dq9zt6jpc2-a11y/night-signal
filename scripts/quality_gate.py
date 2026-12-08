@@ -15,6 +15,7 @@ from pathlib import Path
 
 from coverage_audit import load_contract, max_adopted_source_age_days
 import night_signal_state as state_contract
+import night_signal_primary_table_audit as primary_tables
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -743,6 +744,50 @@ def validate_category_sections(root_html: str) -> None:
         fail("category sections below minimum cards: " + ", ".join(too_thin))
 
 
+def validate_required_primary_tables(issue_date: str, root_html: str, dated_html: str) -> None:
+    registry = ROOT / "config" / "night-signal-primary-tables"
+    try:
+        required = json.loads((registry / "required.json").read_bytes())
+        if not isinstance(required, dict):
+            raise ValueError("invalid primary table registry")
+        entries = required.get(issue_date, [])
+        if not isinstance(entries, list) or len(set(entries)) != len(entries):
+            raise ValueError("invalid primary table check list")
+        if not entries:
+            return
+        issue = json.loads((STATE_ROOT / issue_date / "issue.json").read_bytes())
+        for entry in entries:
+            if not re.fullmatch(r"[0-9a-z-]+", entry):
+                raise ValueError("invalid primary table check identifier")
+            spec = json.loads((registry / f"{entry}.json").read_bytes())
+            capture = (registry / f"{entry}.txt").read_bytes()
+            _, errors = primary_tables.audit(issue, spec, capture)
+            if errors:
+                raise ValueError("; ".join(errors))
+            expected = primary_tables.bound_card(issue, spec)
+            slug = expected["detail"]["slug"]
+            if not re.fullmatch(r"[a-zA-Z0-9_.-]+\.html", slug):
+                raise ValueError("invalid primary table detail slug")
+            # Check the actual reader copy too. A correct state must not bless
+            # HTML built from a prior issue or a divergent render.
+            detail = read(SITE_ROOT / issue_date / "details" / slug)
+            for label, surface in (("root", root_html), ("dated", dated_html)):
+                copies = [c for c in card_blocks(surface)
+                          if card_detail_target(issue_date, c) == (issue_date, slug)]
+                if not copies:
+                    raise ValueError(f"bound article missing in {label} reader page")
+                rendered = {"issue_date": issue_date, "cards": [{
+                    "title": expected["title"], "category": expected["category"],
+                    "summary": " ".join(visible_text(c) for c in copies),
+                    "detail": {"summary": visible_text(detail)},
+                }]}
+                _, errors = primary_tables.audit(rendered, spec, capture)
+                if errors:
+                    raise ValueError(f"{label}: " + "; ".join(errors))
+    except (ValueError, KeyError, TypeError, IndexError, OSError) as exc:
+        fail(f"required primary table audit: {exc}")
+
+
 def validate(issue_date: str) -> None:
     issue_dt = datetime.strptime(issue_date, "%Y-%m-%d").date()
     sample = ROOT / f"night-brief-web-sample-{issue_date}.html"
@@ -752,6 +797,7 @@ def validate(issue_date: str) -> None:
     sample_html = read(sample)
     root_html = read(root_index)
     dated_html = read(dated_index)
+    validate_required_primary_tables(issue_date, root_html, dated_html)
     validate_daily_delta(issue_date, sample_html)
 
     expected_title = f"NIGHT SIGNAL | {issue_date}"
