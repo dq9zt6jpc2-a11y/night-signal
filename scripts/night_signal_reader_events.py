@@ -44,6 +44,18 @@ class VerifiedOrigin:
 
 _VERIFIED_FROM = "2026-12-05"
 VERIFIED_ORIGINS = (
+    # The dated artist announcement and the traced report are two references
+    # to the same opening announcement, not separate tour milestones.
+    VerifiedOrigin(
+        "origin:yoasobi-2man-arena-tour-2027-announcement-2026-12-06", "releases",
+        "2026-12-06", "2026-12-08", "yoasobi_ikuta",
+        "https://x.com/YOASOBI_staff/status/2129531316689326395",
+        r"yoasobi.*2027年.*(?:ツーマン|2マン).*(?:ツアー).*発表",
+        r"(?=.*2027年10月)(?=.*(?<![0-9])6都市)(?=.*(?<![0-9])12公演)(?=.*yoasobi\s*2man\s*arena\s*tour\s*2027)",
+        r"出演者発表|ゲスト決定|ゲスト発表|先行受付|一般発売|追加公演|完売|公演中止|延期|開催地変更",
+        ("skream.jp/news/2026/12/yoasobi_2man_arena_tour_2027.php",
+         "x.com/YOASOBI_staff/status/2129531316689326395"),
+    ),
     # Both issuers' Dec 7 Item 8.01 filings establish one terminated negotiation,
     # not closing, a price change, or a later resumption. Source lineage and a
     # substantive commitment-stage anchor are mandatory.

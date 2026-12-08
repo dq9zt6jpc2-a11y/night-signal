@@ -110,6 +110,36 @@ INDEPENDENT_DEC5 = {"778a7025acda", "de261f3a9d57", "5369b70aa242",
 
 
 class VerifiedOriginTests(unittest.TestCase):
+    def test_artist_and_report_keep_one_tour_announcement_without_hiding_later_milestones(self):
+        from night_signal_reader_events import verified_origin
+
+        def make(slug, title, url, day):
+            return {
+                "title": title, "section_id": "yoasobi_ikuta", "source_published_date": day,
+                "detail": {
+                    "slug": slug, "sources": [{"url": url}],
+                    "summary_basis": {"confirmed_facts": [
+                        "YOASOBI 2MAN ARENA TOUR 2027は2027年10月から6都市12公演。"
+                    ]},
+                },
+            }
+
+        report = make("report", "YOASOBI、2027年10月より全国6都市12公演のツーマン・アリーナ・ツアー開催を発表",
+                      "https://skream.jp/news/2026/12/yoasobi_2man_arena_tour_2027.php", "2026-12-07")
+        artist = make("artist", "YOASOBI、2027年秋に自身初のツーマン・アリーナ・ツアー開催を発表",
+                      "https://x.com/YOASOBI_staff/status/2129531316689326395", "2026-12-06")
+        later = make("later", report["title"] + "、ゲスト決定", report["detail"]["sources"][0]["url"], "2026-12-07")
+        wrong_source = make("unlinked", report["title"], "https://x.com/YOASOBI_staff/status/123456", "2026-12-07")
+        wrong_size = copy.deepcopy(report)
+        wrong_size["detail"]["summary_basis"]["confirmed_facts"][0] = "YOASOBI 2MAN ARENA TOUR 2027は2027年10月から16都市12公演。"
+        self.assertIsNone(verified_origin(wrong_size, "2026-12-08"))
+        source = [artist, report, later, wrong_source]
+        frozen = copy.deepcopy(source)
+        display, groups = group_reader_events("2026-12-08", source)
+        self.assertEqual([row["detail"]["slug"] for row in display], ["report", "later", "unlinked"])
+        self.assertEqual(groups[0]["related"], ["artist"])
+        self.assertEqual(source, frozen)
+
     def fixture(self, name):
         return git("show", f"{FROZEN_DEC5}:state/{DEC5}/{name}.json")
 
