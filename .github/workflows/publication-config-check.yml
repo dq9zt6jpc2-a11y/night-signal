@@ -155,6 +155,10 @@ jobs:
           PYTHONPATH=scripts python3 scripts/test_archive_published_only_preflight.py
           PYTHONPATH=scripts python3 scripts/test_archive_corrected_dest_removal.py
           python3 scripts/test_archive_deployment_reuse.py
+      - name: Test exact primary table bindings and reader HTML
+        run: |
+          python3 scripts/test_night_signal_primary_table_audit.py
+          python3 scripts/test_night_signal_primary_gate_integration.py
       - name: Test Pages preflight refusal before upload
         run: bash scripts/test_night_signal_site_preflight.sh
       - name: Test release identity and safe Pages dispatch without live calls
