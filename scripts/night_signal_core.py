@@ -2426,6 +2426,25 @@ def material_infrastructure_negotiation(category: dict[str, Any], title: str, re
     )
 
 
+def official_mexico_minimum_wage_decision(category, title, record):
+    """Recognize a dated, enacted CONASAMI decision in its original Spanish."""
+    if category.get("label") != "北米経済" or record.get("source_class") not in {"official", "official_dataset"}:
+        return False
+    parts = urllib.parse.urlsplit(str(record.get("url", "")))
+    if (parts.scheme != "https" or parts.netloc not in {"gob.mx", "www.gob.mx"}
+            or not parts.path.startswith("/conasami/prensa/")):
+        return False
+    body = reader_facing_text(record.get("excerpt") or "", 1600)
+    return bool(
+        record_evidence_depth(title, record) == "body"
+        and re.search(r"\bsalario m[ií]nimo (?:general )?(?:aumenta|sube) \d+(?:[.,]\d+)?\s*%", title, re.I)
+        and not re.search(r"\b(?:podr[ií]a|propuesta|pron[oó]stico|simulaci[oó]n|previsi[oó]n)\b|[?¿]", title, re.I)
+        and re.search(r"\banunci[oó] el acuerdo alcanzado por unanimidad\b", body, re.I)
+        and re.search(r"a partir del 1(?:[º°]|\.?o)? de enero de 20\d{2}", body, re.I)
+        and re.search(r"\d+(?:[.,]\d+) pesos diarios", body, re.I)
+    )
+
+
 def record_title_has_material_change(
     category: dict[str, Any],
     title: str,
@@ -2445,6 +2464,7 @@ def record_title_has_material_change(
         return True
     return bool(
         material_infrastructure_negotiation(category, title, record)
+        or official_mexico_minimum_wage_decision(category, title, record)
         or REALIZED_MATERIAL_CHANGE_RE.search(title)
         or ai_control_material_title(title)
         or MATERIAL_RESULT_TITLE_RE.search(title)
@@ -2515,6 +2535,8 @@ def record_matches_macro_scope(
 ) -> bool:
     """Keep geographic macro items inside their configured region."""
     scope_re = MACRO_CATEGORY_SCOPE_RE.get(str(category.get("label", "")))
+    if official_mexico_minimum_wage_decision(category, title, record):
+        return True
     if scope_re is None:
         return True
     material_text = article_source_window(record)[:1600]
