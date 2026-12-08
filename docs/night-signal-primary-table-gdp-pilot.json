@@ -1,0 +1,21 @@
+{
+  "issue_date": "2026-12-08",
+  "category": "日本経済",
+  "title_pattern": "(?=.*(?:日本|内閣府))(?=.*7[〜～-]9月期)(?=.*GDP)",
+  "source_url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263_2/pdf/gaiyou2632.pdf",
+  "source_text_sha256": "7b0753d62e3303f4aedcc7e0502ce5a747129137b239824bad8bfa37042308b4",
+  "table_start": "1−1．1次速報値と2次速報値の比較（四半期値、実質、季節調整済前期比）",
+  "table_end": "（参考）",
+  "cells": [
+    {
+      "metric": "private_non_residential_investment",
+      "period": "2026Q3",
+      "basis": "real_sa_qoq",
+      "unit": "pct",
+      "vintage": "2026-12-08_second_preliminary",
+      "row_pattern": "民間企業設備(-?[0-9]+\\.[0-9])(-?[0-9]+\\.[0-9])(-?[0-9]+\\.[0-9])(-?[0-9]+\\.[0-9])",
+      "column": 1,
+      "claim_pattern": "(?:民間企業設備|設備投資)(?:は|が)(?:前期比)?(?:(?:-?[0-9]+\\.[0-9])%増から)?(?P<value>-?[0-9]+(?:\\.[0-9]+)?)%(?P<change>[増減])"
+    }
+  ]
+}
