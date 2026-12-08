@@ -1,5 +1,7 @@
 """Regression tests for the saved-review recovery boundary."""
 import copy
+import tempfile
+from pathlib import Path
 import unittest
 from unittest.mock import patch
 
@@ -107,6 +109,50 @@ class IsolationTest(unittest.TestCase):
             {"event_keys":["r:g2"],"isolatable":True},
         ]}]
         self.assertIsNone(app.with_isolated_reader_conflicts(self.review,conflict))
+
+
+class RetainedRequestCacheTest(unittest.TestCase):
+    def setUp(self):
+        root = tempfile.TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        self.state = Path(root.name)
+        self.prior = self.state / "2026-12-07" / "issue.json"
+        self.prior.parent.mkdir()
+        self.prior.write_text('{"cards":[]}')
+        self.cache = app.editor.RetainedRequestCache()
+
+    def load(self, sha="hash"):
+        return self.cache.requests("2026-12-08", {}, sha, self.state)
+
+    def test_same_inputs_build_once_and_validators_cannot_mutate_cache(self):
+        with patch.object(app.editor, "review_requests", return_value=[{"payload":{"events":[1]}}]) as build:
+            self.load()[0]["payload"]["events"].clear()
+            self.assertEqual(self.load(), [{"payload":{"events":[1]}}])
+            build.assert_called_once()
+
+    def test_history_change_and_evidence_change_each_fail_closed(self):
+        for mutation in ("evidence", "history", "new-prior"):
+            with self.subTest(mutation=mutation):
+                self.cache = app.editor.RetainedRequestCache()
+                with patch.object(app.editor, "review_requests", return_value=[]) as build:
+                    self.load()
+                    if mutation == "history":
+                        self.prior.write_text('{"cards":[1]}')
+                    elif mutation == "new-prior":
+                        earlier = self.state / "2026-12-06" / "issue.json"
+                        earlier.parent.mkdir()
+                        earlier.write_text('{"cards":[]}')
+                    with self.assertRaises(SystemExit):
+                        self.load("different" if mutation == "evidence" else "hash")
+                    build.assert_called_once()
+
+    def test_history_changed_while_building_not_cached(self):
+        def rewrite(*args):
+            self.prior.write_text('{"cards":[1]}')
+            return []
+        with patch.object(app.editor, "review_requests", side_effect=rewrite):
+            with self.assertRaises(SystemExit):
+                self.load()
 
 
 if __name__ == "__main__":

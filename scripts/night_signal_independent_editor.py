@@ -1307,10 +1307,12 @@ def with_pending_review_targets(review, targets):
 
 def apply_retained_review(edition, *, evidence_path, review_path, state_root, isolate_duplicates):
     """Reuse the retained draft and return the exact path bound to the receipt."""
+    request_cache = editor.RetainedRequestCache() if isolate_duplicates else None
+
     def apply(path):
         return editor.apply_review(
             edition, evidence_path=evidence_path, review_path=path, state_root=state_root,
-            structured_rejections=isolate_duplicates,
+            structured_rejections=isolate_duplicates, retained_request_cache=request_cache,
         )
 
     path = review_path

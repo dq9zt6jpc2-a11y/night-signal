@@ -10,6 +10,7 @@ former hosted-model editor.  No API or GitHub Models request is made here.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import re
@@ -1047,6 +1048,37 @@ def cross_request_reader_conflicts(issue_date, cards, events_by_slug):
     return conflicts
 
 
+class RetainedRequestCache:
+    """Reuse only the immutable inputs of one local recovery invocation."""
+
+    def __init__(self):
+        self._key = None
+        self._requests = None
+
+    @staticmethod
+    def _history(issue_date, state_root):
+        try:
+            return tuple(
+                (path.parent.name, hashlib.sha256(path.read_bytes()).hexdigest())
+                for path in editor.previous_issue_paths(state_root, issue_date)
+            )
+        except OSError as exc:
+            fail(f"cannot seal prior-issue inputs for recovery: {exc}")
+
+    def requests(self, issue_date, evidence, evidence_hash, state_root):
+        history = self._history(issue_date, state_root)
+        key = (issue_date, evidence_hash, state_root.resolve(), history)
+        if self._key is None:
+            requests = review_requests(issue_date, evidence, state_root)
+            if self._history(issue_date, state_root) != history:
+                fail("prior-issue inputs changed during saved-review recovery")
+            self._key = key
+            self._requests = requests
+        elif key != self._key:
+            fail("review inputs changed during saved-review recovery")
+        return copy.deepcopy(self._requests)
+
+
 def apply_review(
     issue_date: str,
     *,
@@ -1054,13 +1086,20 @@ def apply_review(
     review_path: Path,
     state_root: Path,
     structured_rejections: bool = False,
+    retained_request_cache: RetainedRequestCache | None = None,
 ) -> dict[str, Any]:
-    evidence = read_json(evidence_path)
+    try:
+        evidence_bytes = evidence_path.read_bytes()
+        evidence = json.loads(evidence_bytes.decode("utf-8"))
+    except (OSError, ValueError) as exc:
+        fail(f"cannot read saved Evidence: {exc}")
+    if not isinstance(evidence, dict):
+        fail("saved Evidence must be a JSON object")
     try:
         evidence_store.validate_bundle(evidence, issue_date)
     except evidence_store.EvidenceContractError as exc:
         fail(str(exc))
-    evidence_hash = evidence_store.bundle_sha256(evidence_path)
+    evidence_hash = hashlib.sha256(evidence_bytes).hexdigest()
     review = read_json(review_path)
     if review.get("contract") != PACKET_CONTRACT:
         fail(f"review contract must be {PACKET_CONTRACT}")
@@ -1095,7 +1134,8 @@ def apply_review(
         fail("saved editor packet was generated from different Evidence")
     requests = bind_immutable_packet_requests(
         packet,
-        review_requests(issue_date, evidence, state_root),
+        (retained_request_cache.requests(issue_date, evidence, evidence_hash, state_root)
+         if retained_request_cache is not None else review_requests(issue_date, evidence, state_root)),
     )
     expected_ids = {str(request["request_id"]) for request in requests}
     supplied_ids = set(response_by_id)
