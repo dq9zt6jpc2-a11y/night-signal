@@ -167,6 +167,8 @@ jobs:
         run: PYTHONPATH=scripts python3 scripts/test_pages_service_receipt.py
       - name: Test bounded checkpoint recovery without real dispatches
         run: python3 scripts/test_release_checkpoint_recovery.py
+      - name: Test saved-review collision isolation and exact-input reuse
+        run: python3 scripts/test_night_signal_duplicate_isolation.py
       - name: Observe currently deployed reader pages (advisory, no publication)
         if: github.event_name == 'pull_request'
         continue-on-error: true

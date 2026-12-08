@@ -981,6 +981,15 @@ def publication_candidate_groups(
     return bounded
 
 
+def previous_issue_paths(
+    state_root: Path, issue_date: str, history_issues: int = NOVELTY_HISTORY_ISSUES,
+) -> list[Path]:
+    return sorted(
+        (path for path in state_root.glob("20??-??-??/issue.json") if path.parent.name < issue_date),
+        reverse=True,
+    )[:history_issues]
+
+
 def previous_category_updates(
     state_root: Path,
     issue_date: str,
@@ -989,14 +998,7 @@ def previous_category_updates(
     history_issues: int = NOVELTY_HISTORY_ISSUES,
 ) -> list[dict[str, Any]]:
     """Return the latest three prior issues as novelty context, never Evidence."""
-    issue_paths = sorted(
-        (
-            path
-            for path in state_root.glob("20??-??-??/issue.json")
-            if path.parent.name < issue_date
-        ),
-        reverse=True,
-    )[:history_issues]
+    issue_paths = previous_issue_paths(state_root, issue_date, history_issues)
     updates: list[dict[str, Any]] = []
     seen: set[str] = set()
     for issue_path in issue_paths:
