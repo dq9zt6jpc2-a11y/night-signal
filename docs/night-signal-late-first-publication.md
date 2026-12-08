@@ -29,7 +29,8 @@ The production installation is not wired in this proposal. Before wiring it:
 3. Dispatch at most once for the single exact site tree. An ambiguous return
    is a status check, not a reason to send again. Verify latest is byte-for-byte
    unchanged and the dated index, archive and all details match before recording
-   delivery. An original on-time miss remains a miss.
+   delivery. The read-only `--verify-staged <stage-receipt>` command now
+   implements that exact reader check. An original on-time miss remains a miss.
 
 The lack of a trusted producer or an unresolved article is not an instruction
 to lower those gates. The routine old-issue and on-time publication flows are

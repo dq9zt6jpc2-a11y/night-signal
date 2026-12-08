@@ -79,6 +79,24 @@ class StageTests(unittest.TestCase):
         self.assertEqual(json.loads((self.out / "stage-receipt.json").read_text()), result)
         self.assertIn("details/x.html", result["files"])
 
+    def test_readback_uses_full_exact_manifest_and_rejects_stale_item(self):
+        with patch.object(late, "report", side_effect=lambda *_: fixture_report()), patch.object(late, "run_gate", self.fake_gate):
+            stage = self.invoke()
+        site = self.out / "site"
+        observed = {"index.html": self.root, f"{LATEST}/index.html": self.dated}
+        observed |= {f: (site / f).read_bytes() for f in
+                     ["archive.html", f"{TARGET}/index.html", f"{TARGET}/details/x.html"]}
+        checked = late.verify_reader(stage, observed.get)
+        self.assertEqual(checked["sha256"].keys(), observed.keys())
+        self.assertTrue(checked["reader_verified"])
+        self.assertFalse(checked["on_time"])
+        observed[f"{TARGET}/details/x.html"] = b"cache lag"
+        with self.assertRaisesRegex(ValueError, "details/x.html"):
+            late.verify_reader(stage, observed.get)
+        observed["index.html"] = b"incorrectly promoted old issue"
+        with self.assertRaisesRegex(ValueError, "index.html"):
+            late.verify_reader(stage, observed.get)
+
     def test_production_checks_fail_closed_before_render(self):
         cases = (
             (fixture_report() | {"pending_editorial_events": 19}, {}, "zero pending"),

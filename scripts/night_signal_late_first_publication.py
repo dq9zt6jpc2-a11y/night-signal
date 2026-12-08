@@ -171,7 +171,47 @@ def stage(repo: Path, edition: Path, issue: str, output: Path, review_sha: str, 
     return receipt
 
 
+def verify_reader(stage_receipt: dict, fetch) -> dict:
+    """Re-read exact staged bytes, preserving latest; never count as on time."""
+    if stage_receipt.get("schema") != SCHEMA:
+        raise ValueError("not a late-first stage receipt")
+    issue, latest = stage_receipt["issue_date"], stage_receipt["latest_date"]
+    issue_day(issue)
+    issue_day(latest)
+    if latest == issue or stage_receipt.get("on_time") is not False:
+        raise ValueError("invalid late first reader identity")
+    files = stage_receipt["files"]
+    if (not isinstance(files, dict) or "index.html" not in files
+            or any(name != "index.html" and not re.fullmatch(r"details/[A-Za-z0-9_.-]+\.(?:html|css)", name)
+                   for name in files)):
+        raise ValueError("stage manifest contains invalid reader paths")
+    expected = {
+        "index.html": stage_receipt["reader_root_sha256"],
+        f"{latest}/index.html": stage_receipt["local_latest_sha256"],
+        "archive.html": stage_receipt["archive_sha256"],
+        **{f"{issue}/{name}": h for name, h in files.items()},
+    }
+    if any(not isinstance(h, str) or not SHA.fullmatch(h) for h in expected.values()):
+        raise ValueError("invalid reader digests")
+    observed = {}
+    for name, wanted in expected.items():
+        result = fetch(name)
+        if not isinstance(result, bytes) or digest(result) != wanted:
+            raise ValueError(f"reader version or availability did not match: {name}")
+        observed[name] = wanted
+    return {"schema": "night-signal-late-first-reader-v1", "issue_date": issue,
+            "latest_date": latest, "reader_verified": True, "on_time": False,
+            "sha256": observed}
+
+
+
 def main() -> None:
+    if len(sys.argv) == 3 and sys.argv[1] == "--verify-staged":
+        from publication_audit import PUBLIC_ROOT, read_public
+        receipt = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+        checked = verify_reader(receipt, lambda path: read_public(PUBLIC_ROOT + path).encode("utf-8"))
+        print(json.dumps(checked, indent=2))
+        return
     ap = argparse.ArgumentParser(description=__doc__)
     for k in ("repo", "edition", "output", "reader_root"):
         ap.add_argument("--" + k.replace("_", "-"), required=True, type=Path)
