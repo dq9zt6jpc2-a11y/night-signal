@@ -169,6 +169,8 @@ jobs:
         run: python3 scripts/test_release_checkpoint_recovery.py
       - name: Test saved-review collision isolation and exact-input reuse
         run: python3 scripts/test_night_signal_duplicate_isolation.py
+      - name: Test exact retained-review intake
+        run: python3 scripts/test_night_signal_retained_intake.py
       - name: Observe currently deployed reader pages (advisory, no publication)
         if: github.event_name == 'pull_request'
         continue-on-error: true
