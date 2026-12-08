@@ -35,3 +35,21 @@ The production installation is not wired in this proposal. Before wiring it:
 The lack of a trusted producer or an unresolved article is not an instruction
 to lower those gates. The routine old-issue and on-time publication flows are
 unchanged by the staging tool.
+
+## Dated-only delivery workflow (manual, off by default)
+
+The delivery proposal connects the same producer and staging checks to the
+existing Pages tree-pinned transport. It runs on trusted main only and takes
+an explicit `confirm_publish` input, default false. The writer uses the
+same serialized release lock as ordinary publication, rechecks the remote
+base and reader baseline, commits only the dated directory, archive index
+and retention receipt, and submits one correlated Pages request. It verifies
+the bytes of the root, latest and late dated pages and detail files. An
+ambiguous dispatch reconciles by request ID, never resubmits. A retention
+receipt is not a delivery receipt; ordinary retention keeps its existing cap
+and retains exact late editions separately.
+
+On partial failure after commit, do not rerun publication. Reconcile the
+existing Pages request and run the read-only receipt verifier; an installed
+date is rejected on re-entry. This change has no schedule and does not change
+past on-time metrics. It cannot make an unfinished issue eligible.

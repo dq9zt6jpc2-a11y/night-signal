@@ -99,6 +99,12 @@ def ensure_issue_is_latest() -> None:
         )
 
 
+def is_late_first_issue(path: Path) -> bool:
+    from night_signal_late_install import is_retained_late_issue
+    return is_retained_late_issue(ROOT, path)
+
+
+
 def prune_old_issues() -> None:
     dated_directories: list[tuple[datetime.date, Path]] = []
     for path in SITE_ROOT.iterdir():
@@ -109,12 +115,10 @@ def prune_old_issues() -> None:
         except ValueError:
             continue
         dated_directories.append((parsed, path))
-    retained = {
-        path
-        for _, path in sorted(dated_directories, reverse=True)[
-            : ARCHIVED_PREVIOUS_ISSUES + 1
-        ]
-    }
+    late = {path for _, path in dated_directories if is_late_first_issue(path)}
+    regular = [path for _, path in sorted(dated_directories, reverse=True) if path not in late]
+    # Keep the existing quota for ordinary recent editions, plus late ones.
+    retained = set(regular[:ARCHIVED_PREVIOUS_ISSUES + 1]) | late
     for _, path in dated_directories:
         if path not in retained:
             shutil.rmtree(path)
@@ -122,6 +126,8 @@ def prune_old_issues() -> None:
 
 def update_retained_archive_links() -> None:
     for issue_index in SITE_ROOT.glob("20??-??-??/index.html"):
+        if is_late_first_issue(issue_index.parent):
+            continue
         html = issue_index.read_text(encoding="utf-8")
         updated = ensure_archive_link(html)
         if updated != html:
@@ -141,7 +147,7 @@ def write_archive_index() -> None:
     )
     links = "\n".join(
         f'      <li><a href="{issue_date}/index.html">{issue_date}</a>'
-        f'{" <span>最新号</span>" if issue_date == ISSUE_DATE else ""}</li>'
+        f'{" <span>最新号</span>" if issue_date == ISSUE_DATE else " <span>遅延公開</span>" if is_late_first_issue(SITE_ROOT / issue_date) else ""}</li>'
         for issue_date in issues
     )
     previous_count = max(0, len(issues) - 1)
