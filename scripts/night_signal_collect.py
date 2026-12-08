@@ -56,6 +56,21 @@ def self_test() -> None:
     assert core.sentence_parts("Kalshi prices a deal before Feb. 1 at 76%. Shares rose.")[0].endswith("Feb.")
     with patch.object(core,"record_has_material_body",return_value=True),patch.object(core,"editor_source_fact_inventory",return_value=[]):
         assert not core.actual_article_body(first)
+    # A publisher paywall is not an article even when it contains plan prices.
+    shell = "「全国のニュース」などの他社提供記事はご覧いただけません 月額3,700円のプランなら すべての記事が読み放題 ブランの内容や料金を詳しく見る。"
+    gated = {**first, "title": "中国１１月輸出３０・２％増", "excerpt": shell}
+    assert core.clean_extracted_body_v2(shell) == ""
+    assert not core.actual_article_body(gated)
+    assert core.editor_source_fact_inventory("e", gated, "2026-12-08")
+    assert not core.editor_source_fact_inventory("e", gated, "2026-12-09")
+    material = "中国11月輸出30.2％増を受け、中国11月輸出の金額は4297億米ドルに達したと海関総署が発表した。"
+    assert core.clean_extracted_body_v2(material + shell) == material
+    assert core.actual_article_body({**gated, "excerpt": material + shell})
+    quoted = "The company said its subscription price would rise to $25 a month."
+    assert core.clean_extracted_body_v2(quoted) == quoted
+    reporting = "新聞社は「他社提供記事はご覧いただけません」と表示し、料金は据え置いた。"
+    assert core.clean_extracted_body_v2(reporting) == reporting
+    assert core.clean_extracted_body_v2("Subscribe to continue reading. A plan costs $25.") == ""
     # All remaining distinct events are eligible, but successful bodies are not
     # re-searched. Cross-publisher search preserves distinct source URLs.
     cat={"label":"CoverageTest","watch_topics":[{"id":"topic-0"}]}
