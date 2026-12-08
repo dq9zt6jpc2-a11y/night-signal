@@ -1201,13 +1201,100 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
     })
     if repair is not None:
         scoped_repair.verify_delta(repair, original_review, review_path)
-    receipt = editor.apply_review(
-        issue_date, evidence_path=evidence_path, review_path=review_path, state_root=state_root
+    receipt, validated_path = apply_retained_review(
+        issue_date, evidence_path=evidence_path, review_path=review_path, state_root=state_root,
+        isolate_duplicates=repair is None,
     )
     if repair is not None:
         (trial / "scoped_repair.json").write_bytes(repair_manifest.read_bytes())
-    review_path.replace(trial / "candidate_review.json")
+    validated_path.replace(trial / "candidate_review.json")
     return receipt
+
+
+def with_isolated_duplicate_conflicts(review, rejected_requests):
+    """Quarantine only fully identified collisions. Never declare an item old.
+
+    Duplicate labels are not evidence of equivalence or reader publication.
+    The changed review is passed through all normal checks again.
+    """
+    allowed = {"duplicate_title", "duplicate_cluster"}
+    targets = {}
+    for failure in rejected_requests:
+        request_id = failure["request_id"]
+        rejected = failure.get("rejected_items") or []
+        missing = failure.get("missing_event_ids") or []
+        if (request_id in targets or not rejected or not missing
+                or "event_response" not in failure
+                or any(failure["event_response"].values())
+                or failure.get("conflicting_event_ids")
+                or failure.get("missing_source_fact_ids_by_event")
+                or failure.get("unpublishable_items")):
+            return None
+        event_ids = set()
+        for item in rejected:
+            reasons = set(item.get("reasons") or [])
+            event_id = item.get("event_id")
+            if (not event_id or not reasons or not reasons <= allowed
+                    or any(item.get(k) for k in (
+                        "unsupported_facts", "unsupported_point_indexes",
+                        "invalid_summary_points", "invalid_source_fact_ids",
+                        "uncovered_source_fact_ids", "directive_point_diagnostics",
+                    ))):
+                return None
+            event_ids.add(event_id)
+        if event_ids != set(missing):
+            return None
+        targets[request_id] = event_ids
+    if not targets:
+        return None
+
+    # Preserve every sibling response, its order, and the original review file.
+    seen = set()
+    responses = []
+    for part in review["responses"]:
+        request_id = part["request_id"]
+        if request_id not in targets:
+            responses.append(part)
+            continue
+        response = part["response"]
+        events = []
+        for event in response["events"]:
+            event_id = event["event_id"]
+            if event_id not in targets[request_id]:
+                events.append(event)
+                continue
+            key = request_id, event_id
+            if key in seen or event.get("decision") != "publish" or not event.get("items"):
+                return None
+            seen.add(key)
+            events.append({
+                "event_id": event_id, "decision": "pending_validation", "items": [],
+                "reason": "reader_duplicate_conflict: 同一事象か、読者に未掲載の新事実がないかを原典で確認する",
+            })
+        responses.append({**part, "response": {**response, "events": events}})
+    if seen != {(rid, eid) for rid, ids in targets.items() for eid in ids}:
+        return None
+    return {**review, "responses": responses}
+
+
+def apply_retained_review(edition, *, evidence_path, review_path, state_root, isolate_duplicates):
+    """Reuse the retained draft and return the exact path bound to the receipt."""
+    def apply(path):
+        return editor.apply_review(
+            edition, evidence_path=evidence_path, review_path=path, state_root=state_root,
+            structured_rejections=isolate_duplicates,
+        )
+
+    try:
+        return apply(review_path), review_path
+    except editor.ReviewBatchValidationError as exc:
+        pending = with_isolated_duplicate_conflicts(editor.read_json(review_path), exc.rejected_requests)
+        if pending is None:
+            # Preserve the underlying diagnostics for diagnosis, not just an exception name.
+            editor.fail(f"{exc}: " + json.dumps({"rejected_requests": exc.rejected_requests}, ensure_ascii=False))
+        recovered_path = review_path.with_name("candidate_review.isolated-conflicts.json")
+        editor.write_json_atomic(recovered_path, pending)
+        return apply(recovered_path), recovered_path
 
 
 def retry_not_before(header, now, provider_message=""):

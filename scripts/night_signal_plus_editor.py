@@ -41,6 +41,14 @@ class ReviewResponseValidationError(ValueError):
         self.details = details
 
 
+class ReviewBatchValidationError(ValueError):
+    """Structured whole-review rejection for the bounded offline recovery path."""
+
+    def __init__(self, rejected_requests):
+        super().__init__("review responses failed deterministic validation")
+        self.rejected_requests = rejected_requests
+
+
 def fail(message: str) -> None:
     print(f"NIGHT SIGNAL PLUS REVIEW FAILED: {message}", file=__import__("sys").stderr)
     raise SystemExit(1)
@@ -1004,6 +1012,7 @@ def apply_review(
     evidence_path: Path,
     review_path: Path,
     state_root: Path,
+    structured_rejections: bool = False,
 ) -> dict[str, Any]:
     evidence = read_json(evidence_path)
     try:
@@ -1096,6 +1105,8 @@ def apply_review(
             request_cards
         )
     if rejected_requests:
+        if structured_rejections:
+            raise ReviewBatchValidationError(rejected_requests)
         fail(
             "review responses failed deterministic validation: "
             + json.dumps(
