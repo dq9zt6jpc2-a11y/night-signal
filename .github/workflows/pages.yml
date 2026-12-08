@@ -27,8 +27,8 @@ on:
         required: false
         type: string
       expected_site_tree:
-        description: "Git tree ID for the reviewed site."
-        required: false
+        description: "Git tree ID of the exact approved site (all publication modes)."
+        required: true
         type: string
 
 permissions:
@@ -62,10 +62,8 @@ jobs:
           REDEPLOY_PUBLISHED: ${{ inputs.redeploy_published || 'false' }}
           DEPLOY_EDITED_FINAL_EVIDENCE: ${{ inputs.deploy_edited_final_evidence || 'false' }}
         run: |
-          if [[ -n "$EXPECTED_SITE_TREE" && "$(git rev-parse HEAD:site)" != "$EXPECTED_SITE_TREE" ]]; then
-            echo "The reviewed site version has changed. Refusing this deployment." >&2
-            exit 1
-          fi
+          # All entry modes share this gate; reject before artifact upload or Pages calls.
+          bash scripts/preflight_night_signal_site.sh "$EXPECTED_SITE_TREE"
           if [[ "$REDEPLOY_PUBLISHED" == "true" ]]; then
             ISSUE_DATE="${REQUESTED_ISSUE_DATE:?Specify the issue date for a static redeploy}"
             [[ "$DEPLOY_EDITED_FINAL_EVIDENCE" != "true" ]]
