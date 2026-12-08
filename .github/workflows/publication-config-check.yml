@@ -31,6 +31,8 @@ jobs:
           fetch-depth: 0
       - name: Check the publication schedule against the operating policy
         run: python3 scripts/publication_schedule_audit.py
+      - name: Verify dated-only late first publication staging
+        run: python3 scripts/test_night_signal_late_first_publication.py
       - name: Check recovery syntax and deadline classification
         run: |
           bash -n scripts/recover_release_checkpoint.sh
