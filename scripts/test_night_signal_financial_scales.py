@@ -1,0 +1,26 @@
+import unittest
+
+from night_signal_core import normalized_financial_amounts, numeric_claims, summary_claims_supported_by_source_facts
+
+
+class FinancialScales(unittest.TestCase):
+    def test_round_valuation_in_english_and_japanese(self):
+        facts = [{"text": "First external round raised more than $10bn and the valuation exceeded $140bn."}]
+        self.assertTrue(summary_claims_supported_by_source_facts(
+            "初の外部調達は100億米ドル超で、企業評価額は1,400億米ドルを超えた。", facts))
+        for incorrect in ("140億米ドル", "1兆4,000億米ドル", "1,400億円"):
+            with self.subTest(incorrect=incorrect):
+                self.assertFalse(summary_claims_supported_by_source_facts(
+                    f"初の外部調達は100億米ドル超で、企業評価額は{incorrect}を超えた。", facts))
+
+    def test_scale_requires_explicit_currency(self):
+        self.assertEqual(normalized_financial_amounts("€2.5bn; £350mn; $1tn")[0],
+                         [("EUR", 2.5e9), ("GBP", 350e6), ("USD", 1e12)])
+        self.assertEqual(normalized_financial_amounts("5bn tokens; $4bnext")[0],
+                         [("USD", 4.0)])
+        self.assertNotIn(5e9, numeric_claims("5bn tokens"))
+        self.assertIn(2.5e9, numeric_claims("€2.5bn"))
+
+
+if __name__ == "__main__":
+    unittest.main()

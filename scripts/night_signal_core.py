@@ -2784,7 +2784,19 @@ def editor_evidence_records(
     ]
 
 
+def expand_explicit_currency_scales(value: str) -> str:
+    """Expand financial abbreviations only when a currency symbol is explicit."""
+    scales = {"mn": "million", "bn": "billion", "tn": "trillion"}
+    return re.sub(
+        r"([$€£]\s*\d[\d,]*(?:\.\d+)?)\s*(mn|bn|tn)\b",
+        lambda m: f"{m[1]} {scales[m[2].casefold()]}",
+        value,
+        flags=re.IGNORECASE,
+    )
+
+
 def normalized_financial_amounts(value: str) -> tuple[list[tuple[str, float]], str]:
+    value = expand_explicit_currency_scales(value)
     amounts: list[tuple[str, float]] = []
     spans: list[tuple[int, int]] = []
     japanese_number = (
@@ -2792,14 +2804,14 @@ def normalized_financial_amounts(value: str) -> tuple[list[tuple[str, float]], s
         r"(?:\d[\d,]*(?:\.\d+)?)?"
     )
     japanese = re.compile(
-        rf"(?P<number>{japanese_number})\s*(?P<currency>ドル|円|ユーロ|ポンド)"
+        rf"(?P<number>{japanese_number})\s*(?P<currency>米ドル|ドル|円|ユーロ|ポンド)"
     )
     japanese_range = re.compile(
         rf"(?P<left>{japanese_number})\s*[～〜–—-]\s*"
-        rf"(?P<right>{japanese_number})\s*(?P<currency>ドル|円|ユーロ|ポンド)"
+        rf"(?P<right>{japanese_number})\s*(?P<currency>米ドル|ドル|円|ユーロ|ポンド)"
     )
     unit_scale = {"兆": 1e12, "億": 1e8, "万": 1e4, "千": 1e3}
-    currency_map = {"ドル": "USD", "円": "JPY", "ユーロ": "EUR", "ポンド": "GBP"}
+    currency_map = {"米ドル": "USD", "ドル": "USD", "円": "JPY", "ユーロ": "EUR", "ポンド": "GBP"}
 
     def japanese_amount(raw: str) -> float:
         total = sum(
@@ -2834,7 +2846,7 @@ def normalized_financial_amounts(value: str) -> tuple[list[tuple[str, float]], s
         spans.append(match.span())
     plain_japanese = re.compile(
         r"(?P<number>\d[\d,]*(?:[.．]\d+)?)\s*"
-        r"(?P<currency>ドル|円|ユーロ|ポンド)"
+        r"(?P<currency>米ドル|ドル|円|ユーロ|ポンド)"
     )
     for match in plain_japanese.finditer(value):
         if any(match.start() < end and match.end() > start for start, end in spans):
@@ -2921,6 +2933,7 @@ def numeric_literals(value: str) -> set[float]:
 
 
 def normalized_scaled_numbers(value: str) -> tuple[set[float], str]:
+    value = expand_explicit_currency_scales(value)
     pattern = re.compile(
         r"(?<![\d.])((?:\d[\d,]*(?:\.\d+)?\s*(?:兆|億|万|千))+)([0-9][0-9,]*)?"
     )
