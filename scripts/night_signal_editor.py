@@ -849,21 +849,42 @@ _F1_RACE = re.compile(
 )
 
 
-def f1_session_stage(record: dict[str, Any]) -> str:
+_F1_PERSONNEL_BOUNDARY_FROM = "2026-12-10"
+_F1_STAFF_ROLE = re.compile(
+    r"チーム代表|技術責任者|トラックサイド(?:・)?オフィサー|"
+    r"\b(?:team principal|technical director|chief trackside officer)\b", re.I)
+_F1_STAFF_EXIT = re.compile(
+    r"退任|退団|辞任|更迭|離脱|\b(?:depart(?:ure|s|ed)?|steps? down|leav(?:es|ing)|exit)\b", re.I)
+_F1_STAFF_APPOINTMENT = re.compile(
+    r"就任|新任|任命|昇格|\b(?:appointed|appoints|named|promoted)\b", re.I)
+_F1_EXPLICIT_PERSONNEL_EXIT = re.compile(
+    r"\b(?:personnel|staff|leadership)\s+(?:departure|exit)\b", re.I)
+_F1_EXPLICIT_PERSONNEL_APPOINTMENT = re.compile(
+    r"\b(?:personnel|staff|leadership)\s+appointment\b", re.I)
+
+
+
+def f1_session_stage(record: dict[str, Any], *, separate_personnel: bool = False) -> str:
     """Use explicit headline scope; do not infer a session from keyword overlap."""
     title = core.record_public_title(record)
     quali, race = bool(_F1_QUALIFYING.search(title)), bool(_F1_RACE.search(title))
-    if quali and race:
-        return "mixed"
-    if not (quali or race):
-        return ""
-    return "qualifying" if quali else "race"
+    scopes = ["qualifying"] if quali else []
+    if race:
+        scopes.append("race")
+    if separate_personnel:
+        role = _F1_STAFF_ROLE.search(title)
+        if _F1_EXPLICIT_PERSONNEL_EXIT.search(title) or (role and _F1_STAFF_EXIT.search(title)):
+            scopes.append("staff_exit")
+        if _F1_EXPLICIT_PERSONNEL_APPOINTMENT.search(title) or (role and _F1_STAFF_APPOINTMENT.search(title)):
+            scopes.append("staff_appointment")
+    return "mixed" if len(scopes) > 1 else scopes[0] if scopes else ""
 
 
 def semantically_merge_event_groups(
     category: dict[str, Any],
     event_groups: list[list[dict[str, Any]]],
     *, strict_actions: bool = False, separate_f1_sessions: bool = False,
+    separate_f1_personnel: bool = False,
 ) -> list[list[dict[str, Any]]]:
     """Merge similar events except where high-confidence project sites conflict."""
     ordered = sorted(
@@ -878,7 +899,8 @@ def semantically_merge_event_groups(
     music_milestone_index: dict[tuple[str, float], int] = {}
     for group in ordered:
         race_stages = (
-            {stage for record in group if (stage := f1_session_stage(record))}
+            {stage for record in group
+             if (stage := f1_session_stage(record, separate_personnel=separate_f1_personnel))}
             if separate_f1_sessions else set()
         )
         project_sites = {
@@ -957,11 +979,12 @@ def publication_candidate_groups(
     separate_f1_sessions = (
         category.get("label") == "F1" and issue_date >= _F1_SESSION_BOUNDARY_FROM
     )
+    separate_f1_personnel = separate_f1_sessions and issue_date >= _F1_PERSONNEL_BOUNDARY_FROM
     exact_groups: dict[str | tuple[str, str], list[dict[str, Any]]] = {}
     for record in selected:
         key = core.record_cluster_key(record) or str(record.get("url", ""))
         if separate_f1_sessions:
-            key = (key, f1_session_stage(record))
+            key = (key, f1_session_stage(record, separate_personnel=separate_f1_personnel))
         exact_groups.setdefault(key, []).append(record)
     event_groups = list(exact_groups.values())
     grouped_events = len(event_groups)
@@ -987,6 +1010,7 @@ def publication_candidate_groups(
     semantically_merged = semantically_merge_event_groups(
         category, event_groups, strict_actions=issue_date >= core.EDITOR_SCOPE_POLICY_V2_FROM,
         separate_f1_sessions=separate_f1_sessions,
+        separate_f1_personnel=separate_f1_personnel,
     )
     bounded = bounded_candidate_groups(category, semantically_merged, issue_date=issue_date)
     print(

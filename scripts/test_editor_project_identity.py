@@ -134,6 +134,28 @@ class SportsStageBoundaryTests(unittest.TestCase):
         self.assertEqual(editor.f1_session_stage(
             record("GP予選正式結果と決勝結果", "", "mixed")), "mixed")
 
+    def test_race_and_staff_move_separate_in_future_even_if_metadata_overlaps(self):
+        category = {"label": "F1"}
+        race = record("F1 Abu Dhabi Grand Prix results changed as FIA announce post-race penalties", "", "race")
+        staff = record("BREAKING: Aston Martin suffers major F1 personnel exit as official announcement made", "", "staff")
+        followup = record("アストンマーティンF1 チーフ・トラックサイド・オフィサーのクラックが退団", "", "staff2")
+        new_role = record("アストンマーティンF1 新チーム代表を任命", "", "new-role")
+        ambiguous = record("F1 Abu Dhabi latest updates", "", "roundup")
+        mixed = record("アブダビGP決勝結果とアストンマーティンのチーム代表辞任", "", "mixed")
+        self.assertEqual(editor.f1_session_stage(staff), "")
+        self.assertEqual(editor.f1_session_stage(staff, separate_personnel=True), "staff_exit")
+        self.assertEqual(editor.f1_session_stage(mixed, separate_personnel=True), "mixed")
+        self.assertEqual(editor.f1_session_stage(ambiguous, separate_personnel=True), "")
+        with (patch.object(editor, "event_group_priority", return_value=1),
+              patch.object(editor, "records_describe_same_information", return_value=True)):
+            for ordering in itertools.permutations([race, staff, followup, new_role, ambiguous]):
+                groups = editor.semantically_merge_event_groups(
+                    category, [[r] for r in ordering], separate_f1_sessions=True, separate_f1_personnel=True)
+                self.assertEqual(len(groups), 3)
+                self.assertTrue(any(staff in g and followup in g for g in groups))
+                self.assertFalse(any(staff in g and (race in g or new_role in g) for g in groups))
+                self.assertEqual(sum(map(len, groups)), 5)
+
     def test_exact_cluster_key_is_split_only_for_new_f1_issues(self):
         category = {"label": "F1"}
         qualifying = record("アブダビGP予選速報", "予選結果。", "qualifying")
