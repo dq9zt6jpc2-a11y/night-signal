@@ -44,6 +44,19 @@ class VerifiedOrigin:
 
 _VERIFIED_FROM = "2026-12-05"
 VERIFIED_ORIGINS = (
+    # Both issuers' Dec 7 Item 8.01 filings establish one terminated negotiation,
+    # not closing, a price change, or a later resumption. Source lineage and a
+    # substantive commitment-stage anchor are mandatory.
+    VerifiedOrigin(
+        "origin:spacex-tesla-terminated-combination-talks-2026-12-07", "merger_talks", "2026-12-07", "2026-12-08", "spacex",
+        "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077534/spcx-20261207.htm",
+        r"(?=.*(?:tesla|テスラ))(?=.*(?:spacex|スペースx)).*(?:合併|経営統合|統合)協議.{0,12}(?:終了|打ち切|断念)",
+        r"(?:協議を.{0,12}(?:終了|打ち切)|合意に至らなかった.{0,40}特別委員会.{0,18}解散)",
+        r"協議再開|合併完了|統合完了|最終契約|株主承認|別件",
+        ("www.itmedia.co.jp/news/article/2612/08/2000003804",
+         "www.businessinsider.com/tesla-spacex-merger-off-elon-musk-talks-over-valuation-fail-2026-12",
+         "xenospectrum.com/tesla-spacex-merger-talks-end-megapack"),
+    ),
     VerifiedOrigin(
         "origin:mda-chorus-launch-2026-12-04", "releases", "2026-12-04", "2026-12-05", "spacex",
         "https://mda.space/article/mda-space-successfully-launches-satellites-for-mda-chorus-constellation",

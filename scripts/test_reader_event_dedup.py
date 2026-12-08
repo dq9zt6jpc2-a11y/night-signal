@@ -188,5 +188,41 @@ class VerifiedOriginTests(unittest.TestCase):
         self.assertIsNone(verified_origin(night, DATE))
 
 
+    def test_dual_filing_does_not_merge_new_merger_stages_or_market_action(self):
+        from night_signal_reader_events import verified_origin
+
+        day = "2026-12-08"
+
+        def card(slug, title, source, fact):
+            return {"section_id": "spacex", "source_published_date": day, "title": title,
+                    "detail": {"slug": slug, "sources": [{"url": "https://" + source}],
+                               "summary_basis": {"confirmed_facts": [fact]}}}
+
+        price = card("price", "テスラとスペースX、合併協議を終了し、株価が下落",
+                     "www.businessinsider.com/tesla-spacex-merger-off-elon-musk-talks-over-valuation-fail-2026-12",
+                     "両社は合併協議を終了した。")
+        lead = card("lead", "SpaceXとテスラ、合併協議を打ち切り",
+                    "www.itmedia.co.jp/news/article/2612/08/2000003804",
+                    "両社は合併協議を打ち切った。")
+        alternate = card("alternate", "SpaceXとTesla、経営統合協議を断念",
+                         "xenospectrum.com/tesla-spacex-merger-talks-end-megapack",
+                         "評価額で合意に至らなかったため特別委員会を解散した。")
+        inputs = [price, lead, alternate]
+        pinned = copy.deepcopy(inputs)
+        displayed, groups = group_reader_events(day, inputs)
+        self.assertEqual([c["detail"]["slug"] for c in displayed], ["lead"])
+        self.assertEqual(groups[0]["related"], ["alternate", "price"])
+        self.assertEqual(inputs, pinned)
+        for candidate in (
+            {**lead, "title": "SpaceXとTesla、経営統合の協議再開"},
+            {**lead, "title": "SpaceXとTesla、合併協議を終了後に最終契約を締結"},
+            {**lead, "title": "Tesla株価が10%低下"},
+            {**lead, "source_published_date": "2026-12-09"},
+            {**lead, "detail": {**lead["detail"], "sources": [{"url": "https://example.com/same-title"}]}},
+            {**lead, "detail": {**lead["detail"], "summary_basis": {"confirmed_facts": ["株価は下落した"]}}},
+        ):
+            self.assertIsNone(verified_origin(candidate, day))
+
+
 if __name__ == "__main__":
     unittest.main()
