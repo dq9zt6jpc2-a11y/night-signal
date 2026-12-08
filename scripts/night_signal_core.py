@@ -2862,7 +2862,7 @@ def normalized_financial_amounts(value: str) -> tuple[list[tuple[str, float]], s
         r"(?:(?P<symbol>[$€£])\s*)?"
         r"(?P<number>\d[\d,]*(?:\.\d+)?)\s*"
         r"(?P<unit>trillion|billion|million)"
-        r"(?:\s*(?P<word>dollars?|euros?|pounds?|yen))?",
+        r"(?:\s*(?P<word>(?:(?:U\.S\.|US)\s*)?dollars?|euros?|pounds?|yen))?",
         re.I,
     )
     english_scale = {"trillion": 1e12, "billion": 1e9, "million": 1e6}
@@ -2884,7 +2884,7 @@ def normalized_financial_amounts(value: str) -> tuple[list[tuple[str, float]], s
             continue
         amounts.append(
             (
-                english_currency.get(marker, "UNSPECIFIED"),
+                english_currency.get(re.sub(r"^u\.?s\.?\s*", "", marker), "UNSPECIFIED"),
                 float(match.group("number").replace(",", ""))
                 * english_scale[match.group("unit").lower()],
             )

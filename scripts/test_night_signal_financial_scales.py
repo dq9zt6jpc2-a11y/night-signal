@@ -13,6 +13,13 @@ class FinancialScales(unittest.TestCase):
                 self.assertFalse(summary_claims_supported_by_source_facts(
                     f"初の外部調達は100億米ドル超で、企業評価額は{incorrect}を超えた。", facts))
 
+    def test_historical_yuan_conversion_uses_qualified_dollar_unit(self):
+        facts = [{"text": "China allocated 250 billion yuan (about 37.27 billion U.S. dollars)."}]
+        self.assertTrue(summary_claims_supported_by_source_facts(
+            "中国は2,500億元（約372.7億米ドル）を割り当てた。", facts))
+        self.assertFalse(summary_claims_supported_by_source_facts(
+            "中国は2,500億元（約37.27億米ドル）を割り当てた。", facts))
+
     def test_scale_requires_explicit_currency(self):
         self.assertEqual(normalized_financial_amounts("€2.5bn; £350mn; $1tn")[0],
                          [("EUR", 2.5e9), ("GBP", 350e6), ("USD", 1e12)])
