@@ -33,6 +33,8 @@ jobs:
         run: python3 scripts/publication_schedule_audit.py
       - name: Verify late first publication producer trust
         run: python3 scripts/test_night_signal_late_producer.py
+      - name: Verify dated-only delivery installation and retention
+        run: python3 scripts/test_night_signal_late_install.py
       - name: Verify dated-only late first publication staging
         run: python3 scripts/test_night_signal_late_first_publication.py
       - name: Check recovery syntax and deadline classification

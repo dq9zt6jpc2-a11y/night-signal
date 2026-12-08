@@ -1,0 +1,169 @@
+name: Deliver verified late NIGHT SIGNAL edition
+run-name: Deliver late NIGHT SIGNAL ${{ inputs.issue_date }} run ${{ inputs.producer_run }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue_date:
+        description: "Exact past issue date (JST)."
+        required: true
+        type: string
+      producer_run:
+        description: "Successful independent-editor run on trusted main for this issue."
+        required: true
+        type: string
+      expected_review_sha:
+        description: "Approved exact editor review SHA-256."
+        required: true
+        type: string
+      expected_issue_sha:
+        description: "Approved exact issue SHA-256."
+        required: true
+        type: string
+
+      confirm_publish:
+        description: "Authorize a dated-only deploy (default validates without deploying)."
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: night-signal-release-writes
+  queue: max
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Pin the trusted writer base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          base="$(git rev-parse HEAD)"
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" == "$base" ]]
+          echo "LATE_BASE=$base" >> "$GITHUB_ENV"
+      - name: Authenticate producer and restore exact sealed inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_DATE: ${{ inputs.issue_date }}
+          PRODUCER_RUN: ${{ inputs.producer_run }}
+        run: |
+          set -euo pipefail
+          python3 scripts/night_signal_late_producer.py "$ISSUE_DATE" "$PRODUCER_RUN" "$GITHUB_REPOSITORY"
+          io="$RUNNER_TEMP/late-producer"
+          gh run download "$PRODUCER_RUN" --name independent-editor-trial --dir "$io"
+          dest="$io/state/$ISSUE_DATE"
+          [[ -f "$io/candidate_review.json" && ! -f "$io/revision.json" ]]
+          [[ -f "$dest/issue.json" && -f "$dest/plus_review_receipt.json" && -f "$dest/editor_packet.json" ]]
+          python3 scripts/night_signal_review_artifact.py "$ISSUE_DATE" --restore-only
+          cmp "state/$ISSUE_DATE/editor_packet.json" "$dest/editor_packet.json"
+          cp "state/$ISSUE_DATE/evidence.json" "$dest/evidence.json"
+          cp "$io/candidate_review.json" "$dest/editor_review.json"
+      - name: Prove dated absence and latest reader baseline, then run unchanged release gates
+        env:
+          ISSUE_DATE: ${{ inputs.issue_date }}
+          EXPECTED_REVIEW: ${{ inputs.expected_review_sha }}
+          EXPECTED_ISSUE: ${{ inputs.expected_issue_sha }}
+        run: |
+          set -euo pipefail
+          url='https://dq9zt6jpc2-a11y.github.io/night-signal/'
+          scan="request=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          curl --fail --silent --show-error --max-time 20 --header 'Cache-Control: no-cache' \
+            "$url?$scan" --output "$RUNNER_TEMP/latest-reader.html"
+          dated_status="$(curl --silent --show-error --max-time 20 --header 'Cache-Control: no-cache' \
+            "${url}${ISSUE_DATE}/index.html?$scan" --output /dev/null --write-out '%{http_code}')"
+          python3 scripts/night_signal_late_first_publication.py --repo . \
+            --edition "$RUNNER_TEMP/late-producer/state/$ISSUE_DATE" --issue "$ISSUE_DATE" \
+            --output "$RUNNER_TEMP/late-validated" --review-sha "$EXPECTED_REVIEW" \
+            --issue-sha "$EXPECTED_ISSUE" --reader-root "$RUNNER_TEMP/latest-reader.html" \
+            --reader-dated-http-status "$dated_status" | tee -a "$GITHUB_STEP_SUMMARY"
+      # Store the stage receipt separately from any reader proof.
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: late-first-stage-receipt-${{ inputs.issue_date }}
+          path: ${{ runner.temp }}/late-validated/stage-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Install only the dated issue and its archive entry on the exact base
+        if: inputs.confirm_publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_DATE: ${{ inputs.issue_date }}
+        run: |
+          set -euo pipefail
+          [[ "$(git rev-parse HEAD)" == "$LATE_BASE" ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" == "$LATE_BASE" ]]
+          url='https://dq9zt6jpc2-a11y.github.io/night-signal/'
+          latest="$(cat .night-signal-issue-date)"
+          python3 scripts/publication_audit.py "$latest" --public-content-only --static-correction
+          code="$(curl --silent --show-error --max-time 20 --header 'Cache-Control: no-cache'             "${url}${ISSUE_DATE}/index.html?before=$GITHUB_RUN_ID" --output /dev/null --write-out '%{http_code}')"
+          [[ "$code" == 404 ]]
+          python3 scripts/night_signal_late_install.py . "$RUNNER_TEMP/late-validated" "$ISSUE_DATE"
+          git add -- "site/$ISSUE_DATE" site/archive.html "late-first-publications/$ISSUE_DATE.json"
+          git diff --cached --exit-code -- .night-signal-issue-date site/index.html "site/$latest"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Stage dated-only late NIGHT SIGNAL $ISSUE_DATE"
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" == "$LATE_BASE" ]]
+          git push origin HEAD:main
+          echo "LATE_SITE_TREE=$(git rev-parse HEAD:site)" >> "$GITHUB_ENV"
+          echo "LATE_LATEST=$latest" >> "$GITHUB_ENV"
+      - name: Submit once for the same site tree and verify exact reader delivery
+        if: inputs.confirm_publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_DATE: ${{ inputs.issue_date }}
+        run: |
+          set -euo pipefail
+          request="late-first-$GITHUB_RUN_ID"
+          title="Publish NIGHT SIGNAL $LATE_LATEST $request"
+          lookup() {
+            local rows
+            rows="$(gh run list --workflow pages.yml --branch main --event workflow_dispatch --limit 100 --json databaseId,displayTitle)" || return 1
+            jq -e --arg t "$title" '([.[] | select(.displayTitle == $t)] | length) <= 1 and (length < 100 or any(.[]; .displayTitle == $t))' <<< "$rows" >/dev/null || return 1
+            jq -r --arg t "$title" '.[] | select(.displayTitle == $t) | .databaseId' <<< "$rows"
+          }
+          run="$(lookup)"
+          if [[ -z "$run" ]]; then
+            [[ "$GITHUB_RUN_ATTEMPT" == 1 ]]
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" == "$(git rev-parse HEAD)" ]]
+            if ! gh workflow run pages.yml --ref main -f "issue_date=$LATE_LATEST"                 -f redeploy_published=true -f test_direct_deployment=true                 -f "expected_site_tree=$LATE_SITE_TREE" -f "request_id=$request"; then
+              echo "Dispatch result is uncertain; reconcile this exact request without resending."
+            fi
+            for _ in $(seq 1 24); do
+              run="$(lookup)"
+              [[ -z "$run" ]] || break
+              sleep 5
+            done
+          fi
+          [[ "$run" =~ ^[1-9][0-9]*$ ]]
+          gh run watch "$run" --exit-status || true
+          for _ in $(seq 1 10); do
+            if python3 scripts/night_signal_late_first_publication.py --verify-staged                 "$RUNNER_TEMP/late-validated/stage-receipt.json" > "$RUNNER_TEMP/late-reader-proof.json"; then
+              cat "$RUNNER_TEMP/late-reader-proof.json" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 12
+          done
+          exit 1
+      - uses: actions/upload-artifact@v7.0.1
+        if: success() && inputs.confirm_publish
+        with:
+          name: late-first-reader-proof-${{ inputs.issue_date }}
+          path: ${{ runner.temp }}/late-reader-proof.json
+          if-no-files-found: error
+          retention-days: 90

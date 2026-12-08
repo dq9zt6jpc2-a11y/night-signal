@@ -630,8 +630,10 @@ def validate_archive(issue_date: str, root_html: str, dated_html: str) -> None:
     )
     if issue_date not in dated_issues:
         fail(f"archive is missing the current issue: {issue_date}")
-    if len(dated_issues) > ARCHIVED_PREVIOUS_ISSUES + 1:
-        fail(f"archive retained too many issues: {len(dated_issues)}")
+    from night_signal_late_install import is_retained_late_issue
+    ordinary = [d for d in dated_issues if not is_retained_late_issue(ROOT, SITE_ROOT / d)]
+    if len(ordinary) > ARCHIVED_PREVIOUS_ISSUES + 1:
+        fail(f"archive retained too many ordinary issues: {len(ordinary)}")
     if 'href="archive.html"' not in root_html:
         fail("root page is missing the archive link")
     if 'href="../archive.html"' not in dated_html:
