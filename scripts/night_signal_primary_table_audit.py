@@ -22,6 +22,17 @@ def compact(s):
     return re.sub(r"\s+", "", normalized(s))
 
 
+def bound_card(issue, protocol):
+    cards = [
+        c for c in issue["cards"]
+        if c.get("category") == protocol["category"]
+        and re.search(protocol["title_pattern"], normalized(c.get("title", "")))
+    ]
+    if len(cards) != 1:
+        raise ValueError(f"expected one bound card, got {len(cards)}")
+    return cards[0]
+
+
 def audit(issue, protocol, raw):
     if issue.get("issue_date") != protocol["issue_date"]:
         raise ValueError("issue date does not match primary-table binding")
@@ -36,14 +47,7 @@ def audit(issue, protocol, raw):
     if stop < 0:
         raise ValueError("official table end not found")
     table = text[start[0].end():stop]
-    cards = [
-        c for c in issue["cards"]
-        if c.get("category") == protocol["category"]
-        and re.search(protocol["title_pattern"], normalized(c.get("title", "")))
-    ]
-    if len(cards) != 1:
-        raise ValueError(f"expected one bound card, got {len(cards)}")
-    card, = cards
+    card = bound_card(issue, protocol)
     # Include title and reader detail, not just index copy.
     passages = [card.get("title", ""), card.get("summary", ""),
                 card.get("detail", {}).get("summary", "")]

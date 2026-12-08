@@ -166,6 +166,7 @@ jobs:
           bash scripts/test_night_signal_site_preflight.sh
           python3 scripts/test_night_signal_duplicate_isolation.py
           python3 scripts/test_night_signal_primary_table_audit.py
+          python3 scripts/test_night_signal_primary_gate_integration.py
       - name: Observe currently deployed reader pages (advisory, no publication)
         if: github.event_name == 'pull_request'
         continue-on-error: true
