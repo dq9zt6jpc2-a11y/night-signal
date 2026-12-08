@@ -1522,7 +1522,7 @@
     },
     {
       "label": "北米経済",
-      "identity_terms": ["米", "米国", "アメリカ", "Canada", "Fed", "FRB", "S&P", "Nasdaq", "Mexico", "México"],
+      "identity_terms": ["米", "米国", "アメリカ", "Canada", "Fed", "FRB", "S&P", "Nasdaq", "Mexico", "México", "メキシコ"],
       "section_id": "north_america",
       "required_official_scopes": ["united_states", "canada", "mexico"],
       "required_local_horizon_locales": ["fr-CA", "es-MX"],
