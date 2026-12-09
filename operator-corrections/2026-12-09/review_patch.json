@@ -111,13 +111,6 @@
           ]
         }
       ]
-    },
-    {
-      "request_id": "honda-01-79145b6e9141b07b",
-      "event_id": "g002",
-      "previous_decision": "pending_validation",
-      "decision": "no_material_update",
-      "reason": "12月8日付のレスポンス記事（https://response.jp/article/2026/12/08/419921.html）の新色・価格・12月生産開始/下旬入荷予定はAmerican Hondaが11月5日（https://hondanews.com/en-US/powersports/releases/honda-provides-update-on-2026-pioneer-1000-elite）に発表済み。記事本文は12月の実際の生産・入荷を確認していない。新規ニュースとしては保留を解消し、実績が後日確認されれば別事象とする。"
     }
   ]
 }
