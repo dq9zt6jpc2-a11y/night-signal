@@ -18,5 +18,10 @@ def advances(previous, incoming):
 
 
 if __name__ == "__main__":
-    old, new = (json.loads(Path(arg).read_text()) for arg in sys.argv[1:])
-    sys.exit(0 if advances(old, new) else 1)
+    try:
+        old, new = (json.loads(Path(arg).read_text()) for arg in sys.argv[1:])
+        decision = advances(old, new)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"Edition progress check failed: {exc}", file=sys.stderr)
+        sys.exit(2)
+    sys.exit(0 if decision else 1)
