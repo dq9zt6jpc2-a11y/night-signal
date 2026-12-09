@@ -1,0 +1,2550 @@
+{
+  "contract": "codex-plus-editor-v2",
+  "issue_date": "2026-12-09",
+  "evidence_sha256": "770d868005b909e09decfd0a9a5017d1bf9b126c96e774882fa798da40de8574",
+  "evaluation": {
+    "provider": "cloudflare-workers-ai",
+    "model": "@cf/zai-org/glm-4.7-flash"
+  },
+  "responses": [
+    {
+      "request_id": "openai-01-6b2a9206868dad18",
+      "response": {
+        "events": [
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、セキュリティ自動化ツールDaybreakのアクセス制御を導入し、組織統合を開始",
+                "summary_points": [
+                  {
+                    "text": "OpenAIはAPIとCodexにDaybreak（旧称Trusted Access for Cyber）機能のアクセス制御を導入し、管理者はプロジェクトやユーザーごとに利用を指定できるようにした",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02",
+                      "e001:f03",
+                      "e001:f04",
+                      "e001:f05",
+                      "e001:f06",
+                      "e001:f07",
+                      "e001:f08",
+                      "e001:f09",
+                      "e001:f10",
+                      "e001:f11",
+                      "e001:f12",
+                      "e001:f13",
+                      "e001:f14"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Cyberモデルへのアクセスはプロジェクトレベルで設定でき、社外向けのユースケースを含む他のAPI利用と分離して管理できる",
+                    "source_fact_ids": [
+                      "e001:f04",
+                      "e001:f07",
+                      "e001:f11",
+                      "e001:f36",
+                      "e001:f44",
+                      "e001:f45"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Daybreakの利用承認は社内のセキュリティ研究、レッドチーム評価、脅威分析、脆弱性評価、防御テスト、セキュリティのためのコードレビュー、インシデント調査などに限定され、第三者への提供は禁止されている",
+                    "source_fact_ids": [
+                      "e001:f46",
+                      "e001:f48",
+                      "e001:f49"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIはCyber専用の組織またはワークスペースを無効化する前に14日間の猶予期間を設け、移行と検証の時間を確保している",
+                    "source_fact_ids": [
+                      "e001:f29",
+                      "e001:f30",
+                      "e001:f31",
+                      "e001:f39",
+                      "e001:f50",
+                      "e001:f51",
+                      "e001:f52",
+                      "e001:f53",
+                      "e001:f54",
+                      "e001:f55",
+                      "e001:f56"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAIとAnthropic、AIによる暗号技術の脆弱性発見を公表――ポスト量子暗号移行を2027年前半に前倒し",
+                "summary_points": [
+                  {
+                    "text": "OpenAIとAnthropicは、AIモデルのテスト過程で暗号の根底にある数学的構造に潜んでいた弱点をそれぞれ独立して確認した",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "両社は、この問題が一般社会に直ちに危険を及ぼす性質のものではないと強調",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e002:f03",
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "発見を受け、両社は当初数年がかりで進める計画だった自社システムの耐量子暗号への移行を大幅に前倒しし、2027年前半までの完了を目指す方針を打ち出した",
+                    "source_fact_ids": [
+                      "e002:f08",
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "これを受け、NSAは国家安全保障システムを運用する各機関に対して耐量子技術への移行を急ぐよう異例の要請を行った",
+                    "source_fact_ids": [
+                      "e002:f06",
+                      "e002:f07"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "暗号資産市場ではAIによる暗号解読に関する未確認の憶測が飛び交い、ビットコインは週初めの5万9,000ドル台から一時4万1,000ドル付近まで急落した",
+                    "source_fact_ids": [
+                      "e002:f14",
+                      "e002:f15",
+                      "e002:f16",
+                      "e002:f17",
+                      "e002:f18",
+                      "e002:f19",
+                      "e002:f20",
+                      "e002:f21",
+                      "e002:f22",
+                      "e002:f23"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "分析企業Glassnode（グラスノード）の集計によると、投資家の確定損失額は2日間で過去最大の90億ドルに達し、時価総額上位の銘柄でも最安値更新が相次いだ。",
+                    "source_fact_ids": [
+                      "e002:f22"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g001",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-02-95d497142c79b233",
+      "response": {
+        "events": [
+          {
+            "event_id": "g006",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ChatGPT Business向けに広告クレジットの提供を開始",
+                "summary_points": [
+                  {
+                    "text": "ChatGPT Businessのワークスペースオーナーは、毎月最大50米ドル分の広告クレジットを受け取れる",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f19"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "本特典の提供期間は2027年1月31日までで、予定数に達し次第終了する",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "対象となる有料Businessワークスペースは、請求先住所が米国、英国、ドイツ、フランスのいずれかにあるもの",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "たとえば、50 ドル分のクレジットがあり、対象の広告費が 55 ドル発生した場合、50 ドル分はクレジットでまかなわれ、残りの 5 ドルが請求されます。",
+                    "source_fact_ids": [
+                      "e001:f35"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g004",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "MillenniumとOpenAI、エンタープライズAI提携を拡大",
+                "summary_points": [
+                  {
+                    "text": "MillenniumはOpenAIのエンジニアと協力し、GPT‑6 AstraやGPT‑6.2 Solなどのモデルを金融機関やヘッジファンドで採用する加速に対応する拡大した提携を締結した。",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f02",
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "cultural_or_audience_signal",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g005",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g007",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-03-900ce69e2607cf03",
+      "response": {
+        "events": [
+          {
+            "event_id": "g008",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g009",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-04-cec3a96d6a9fe5c9",
+      "response": {
+        "events": [
+          {
+            "event_id": "g011",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、AWSのセキュリティプラットフォーム「AWS Continuum」にGPT-6 Cyberを統合",
+                "summary_points": [
+                  {
+                    "text": "関連するタグ OpenAI Amazon。",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g012",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g010",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-05-eeecf1456e0f268d",
+      "response": {
+        "events": [
+          {
+            "event_id": "g013",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g014",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-06-836494d4bb35889b",
+      "response": {
+        "events": [
+          {
+            "event_id": "g016",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "シスコとOpenAIが共同でオープンソースのセキュリティプロジェクト「Shirudo」を立ち上げ、eBPFとAIエージェントを用いた脆弱性検出・防御メカニズムの自動生成を実現",
+                "summary_points": [
+                  {
+                    "text": "シスコとOpenAIが共同でオープンソースのセキュリティプロジェクト「Shirudo」を立ち上げ、eBPF技術とAIエージェントを応用して脆弱性を検出し、防御メカニズムを自動的に生成します",
+                    "source_fact_ids": [
+                      "e007:f01"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g019",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g017",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g020",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g018",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g015",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-07-8f0dd5ce2c8877d8",
+      "response": {
+        "events": [
+          {
+            "event_id": "g022",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g021",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g024",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g023",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-08-6e88307de711dcbd",
+      "response": {
+        "events": [
+          {
+            "event_id": "g026",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g027",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g029",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g028",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g025",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-09-35fcf7d7c0fd7a09",
+      "response": {
+        "events": [
+          {
+            "event_id": "g030",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "softbank-01-7063103a716a6da9",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f01, e001:f02, e001:f03, e001:f05, e001:f09, e001:f13"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "honda-01-79145b6e9141b07b",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "Honda、eVTOLの新たな機体構成を世界初公開",
+                "summary_points": [
+                  {
+                    "text": "Hondaは安全性、快適性、そしてHondaが培ってきた技術と品質へのこだわりを込めた、新たな機体構成をCG映像で公開しました。",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "新しい空の移動を、これからの私たちの選択肢に。",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g004",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "アストン・マーティン、2027年にジョナサン・ウィーリーをチーム代表に招聘",
+                "summary_points": [
+                  {
+                    "text": "アストン・マーティンは2027年、チーム代表にジョナサン・ウィーリーを招聘する",
+                    "source_fact_ids": [
+                      "e003:f01",
+                      "e003:f07"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "ウィーリーは2024年3月にアウディを退社し、アストン・マーティンへ移籍する",
+                    "source_fact_ids": [
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "AutoNocionのホルヘ・ピエロによると、ウィートリーは「予期せぬ事情が生じなければ、1月に新しい役職を開始する」と報じた。",
+                    "source_fact_ids": [
+                      "e003:f09"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "現チーム代表のマイク・クラックは5シーズン目の終了をもってチームを去る",
+                    "source_fact_ids": [
+                      "e003:f10"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "Audiのチームの初めてのレースがオーストラリアで行われた直後の3月に、WheatleyのAudiからの衝撃的な退社が発表された。",
+                    "source_fact_ids": [
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g003",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"ホンダ、インド向けモジュラープラットフォームと1.5Lフレックス燃料ハイブリッドエンジンを開発\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 6, \"text\": \"Honda Targets Aggressive Expansion In India Honda recently launched its first electric SUV in India, the Alpha, at an introductory price of Rs 18.99 lakh.\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "honda-02-77e91aaaa8613eb8",
+      "response": {
+        "events": [
+          {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ホンダ、中国生産規模の大幅縮小と北米ハイブリッド依存の進行",
+                "summary_points": [
+                  {
+                    "text": "ホンダは2026年7月の中国生産台数が前年同月比75.1％減の1万3932台、8月も71.7％減の1万4130台に落ち込んでいる。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f05",
+                      "e002:f15",
+                      "e003:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "ホンダは2024年に中国のエンジン車生産ラインを閉鎖・休止し、年間生産能力を149万台から120万台へと約2割削減する方針を打ち出している。",
+                    "source_fact_ids": [
+                      "e001:f10",
+                      "e002:f17",
+                      "e003:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "北米では「CR-V」や「シビック」などのハイブリッド車が販売の柱となっており、EVへの全面的な移行が進んでいない市場で競争力を発揮している。",
+                    "source_fact_ids": [
+                      "e001:f11",
+                      "e002:f19",
+                      "e003:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "トヨタは北米のハイブリッド車需要と多地域の収益基盤で中国の落ち込みを緩衝し、2026年3月期は増収減益ながら巨額の営業利益を確保した。",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "ブランド別でも比亜迪（BYD）が1万7354台で首位に立ち、長年トップだったトヨタが2位に後退した。",
+                    "source_fact_ids": [
+                      "e001:f28"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-01-c682d355ecf4d0b8",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "マクラーレン、F1アブダビGPの結果覆しをFIAへ申請",
+                "summary_points": [
+                  {
+                    "text": "マクラーレンはFIA国際スポーツコード第14条に基づき、2026年アブダビGPの審判員文書62（ランド・ノリスの5秒ペナルティ）の再審査をFIA審判員に申請した",
+                    "source_fact_ids": [
+                      "e001:f03",
+                      "e003:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "ノリスはジョージ・ラッセルとのバトルでコースアウトし優位を得たとして5秒ペナルティを受け、チームは3位のコンストラクターズタイトルを1ポイント失った",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f03",
+                      "e002:f03",
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "審査が成功するには、当時入手可能でなかった「重要かつ関連性のある新たな要素」を提示する必要がある",
+                    "source_fact_ids": [
+                      "e001:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "3位と4位の差額は約1000万ドルと推定される",
+                    "source_fact_ids": [
+                      "e001:f09",
+                      "e003:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ダイソー、F1マシンにロゴ掲出へ ホンダ・レーシングとパートナーシップ締結",
+                "summary_points": [
+                  {
+                    "text": "大創産業はホンダ・レーシングとF1を活用したパートナーシップに関する業務契約を結んだことを発表した。",
+                    "source_fact_ids": [
+                      "e004:f01"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "本パートナーシップでは、2026 FIA Formula One World Championshipにおいて、メキシコGP、ブラジルGP、ラスベガスGPの3大会を対象に、Hondaのパワーユニットを搭載するF1マシン「AMR26」へのDAISOブランドロゴの掲出を予定している。",
+                    "source_fact_ids": [
+                      "e004:f04"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "両社は各グランプリ開催に合わせて、F1マシンのビジュアルやHRCロゴなどを活用したプロモーション施策を検討・展開していく。",
+                    "source_fact_ids": [
+                      "e004:f05"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "HRCはグローバルに事業を展開する大創産業との協業を通じて、「日常の中でF1の魅力をより身近に感じていただける機会を創出し、新たなファンとの接点拡大につなげていきます」と発表した。",
+                    "source_fact_ids": [
+                      "e004:f07"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "「DAISO」ロゴを掲げたマシンのリバリーはメキシコGPにて披露される予定。",
+                    "source_fact_ids": [
+                      "e004:f09"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-02-e3a966e67f9c5658",
+      "response": {
+        "events": [
+          {
+            "event_id": "g003",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-03-62ed6d3056dad8d2",
+      "response": {
+        "events": [
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "The read operation timed out"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-04-8e0ea116df635026",
+      "response": {
+        "events": [
+          {
+            "event_id": "g007",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g005",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g006",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g008",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-05-ef60a9b6bb462e2d",
+      "response": {
+        "events": [
+          {
+            "event_id": "g015",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g014",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g011",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g010",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g012",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g009",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g013",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-06-8a2ad4ffd7647020",
+      "response": {
+        "events": [
+          {
+            "event_id": "g016",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-07-6d9afa5113b33079",
+      "response": {
+        "events": [
+          {
+            "event_id": "g019",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g018",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g020",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g017",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-08-655c093ee2e9b38b",
+      "response": {
+        "events": [
+          {
+            "event_id": "g025",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g021",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g024",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g022",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g023",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-01-b299f4053ee5daf9",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "output exceeded the completion limit"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-02-b9f5bc6eff455ea1",
+      "response": {
+        "events": [
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceXとテスラの合併交渉が決裂",
+                "summary_points": [
+                  {
+                    "text": "SpaceXとテスラは合併交渉を終了した",
+                    "source_fact_ids": [
+                      "e001:f04",
+                      "e002:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "交渉の決裂の主な理由は評価額の合意不一致だった",
+                    "source_fact_ids": [
+                      "e001:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "テスラの株価は合併ニュースを受けて下落し、今年から20%以上減少している",
+                    "source_fact_ids": [
+                      "e001:f20"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "推定時価総額は変動する可能性がある。$1.84T、当日レンジ$127.98 - $135.65、52週レンジ$104.83 - $225.64、出来高730.1K、平均出来高99.4M。合併は直ちには進んでいないかもしれないが、長期的には依然として可能性が残っている。マスクが合併が両社にとって最善の利益であると信じている限り、実現の可能性は依然として残っている。",
+                    "source_fact_ids": [
+                      "e001:f23",
+                      "e002:f23"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXとテスラの合併は、主に評価額の問題により、両社が合意に至らなかったため、今のところは白紙に戻った。",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "合併失敗のニュースが出て以来、テスラの株価は急落しており、それは今後も続く可能性が高い。",
+                    "source_fact_ids": [
+                      "e001:f25"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "結局のところ、Stock Advisorの平均リターンは755%*で、S&P 500の200%に比べて市場を圧倒するパフォーマンスだ。",
+                    "source_fact_ids": [
+                      "e001:f28"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "彼らは、Stock Advisorに加入すると利用可能になる、投資家が今すぐ買うべき10の銘柄を発表した。",
+                    "source_fact_ids": [
+                      "e001:f29"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "その間、スペースXの成長は爆発的で、Q3には前年比161%増の収益が伸びた。",
+                    "source_fact_ids": [
+                      "e002:f13"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-03-cf981449331547a0",
+      "response": {
+        "events": [
+          {
+            "event_id": "g003",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-04-3e0e1231941fed68",
+      "response": {
+        "events": [
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g005",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-05-6f58db1acd9354e3",
+      "response": {
+        "events": [
+          {
+            "event_id": "g006",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-06-0e6c4cd61f596942",
+      "response": {
+        "events": [
+          {
+            "event_id": "g010",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g008",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g009",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g007",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-07-101b19b7672ac7da",
+      "response": {
+        "events": [
+          {
+            "event_id": "g011",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g012",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-08-023d13d468a2fe81",
+      "response": {
+        "events": [
+          {
+            "event_id": "g014",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g013",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g015",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-09-45fa8da141e5154c",
+      "response": {
+        "events": [
+          {
+            "event_id": "g017",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g016",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-10-4bac35d4cd0e7428",
+      "response": {
+        "events": [
+          {
+            "event_id": "g018",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g019",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-11-f4f4899458fafc8a",
+      "response": {
+        "events": [
+          {
+            "event_id": "g020",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-12-7cea193aa5e049a1",
+      "response": {
+        "events": [
+          {
+            "event_id": "g021",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-13-0d602c7ae0d03776",
+      "response": {
+        "events": [
+          {
+            "event_id": "g022",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "japan_economy-01-01e33639dfea10e0",
+      "response": {
+        "events": [
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "10月の家計調査、実質消費支出が11カ月連続で減少",
+                "summary_points": [
+                  {
+                    "text": "10月の二人以上の世帯の実質消費支出は前年同月比1.4%減となり、11カ月連続の減少となった。",
+                    "source_fact_ids": [
+                      "e001:f03",
+                      "e004:f02",
+                      "e004:f08"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "10月の二人以上の世帯の消費支出は1世帯当たり31万784円で、名目では1.3%増となった。",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e001:f07",
+                      "e004:f08"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "電気代などの光熱・水道費は実質11.4%減となり、8か月連続の減少となった。",
+                    "source_fact_ids": [
+                      "e004:f01",
+                      "e004:f17",
+                      "e004:f18"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "10月は台風や長雨の影響で消費が落ち込み、9月の6.8%減から一定程度持ち直した。",
+                    "source_fact_ids": [
+                      "e001:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "cultural_or_audience_signal",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "日本の10年債利回り、GDP縮小と賃金上昇の下で低下",
+                "summary_points": [
+                  {
+                    "text": "日本の10年国債利回りは月曜日に約2.74%に低下し、2週間ぶりの高値から後退しました。",
+                    "source_fact_ids": [
+                      "e002:f05"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "輸出の弱さにより第3四半期の経済が当初の予想以上に縮小したためです。",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "9月までの3か月間でGDPは前期比0.2%縮小し、停滞の初期予測を下回り、前四半期の0.6%の成長を逆転させました。",
+                    "source_fact_ids": [
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "日本の実質賃金は10月に0.9%増加し、10か月連続の増加を記録しましたが、成長は9月の2%の上昇から大幅に減速しました。",
+                    "source_fact_ids": [
+                      "e002:f03"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "経済見通しが弱いにもかかわらず、持続的なインフレ圧力の中で日本銀行が今月後半に金利を引き上げると広く予想されています。",
+                    "source_fact_ids": [
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "エニーカラー、今期経常を230億円に上方修正、配当を80円に増額",
+                "summary_points": [
+                  {
+                    "text": "27年4月期第2四半期累計(5-10月)の経常利益(非連結)は前年同期比14.7％増の127億円に伸びた。",
+                    "source_fact_ids": [
+                      "e003:f01",
+                      "e006:f01"
+                    ],
+                    "evidence_ids": [
+                      "e003",
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "通期の経常利益を従来予想の180億～200億円から230億円に上方修正した。",
+                    "source_fact_ids": [
+                      "e003:f02",
+                      "e006:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003",
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "今期の年間配当を従来計画の62円から80円(前期は75円)に増額修正した。",
+                    "source_fact_ids": [
+                      "e003:f04",
+                      "e006:f04"
+                    ],
+                    "evidence_ids": [
+                      "e003",
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "直近3ヵ月の実績である8-10月期(2Q)の経常利益は前年同期比55.0％増の63.2億円に拡大した。",
+                    "source_fact_ids": [
+                      "e003:f05",
+                      "e006:f05"
+                    ],
+                    "evidence_ids": [
+                      "e003",
+                      "e006"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "実質GDP下方修正 年率0.8％の減に、個人消費2期連続のマイナス",
+                "summary_points": [
+                  {
+                    "text": "今年7月から9月のGDP＝国内総生産の改定値は、物価変動の影響を除いた実質で前の3か月と比べ、年率で0.8％減少しました。",
+                    "source_fact_ids": [
+                      "e005:f01"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "速報値のマイナス0.1％から下方修正され、1年ぶりのマイナス成長でした。",
+                    "source_fact_ids": [
+                      "e005:f02"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "最新の統計を反映した結果、住宅投資はマイナス1.1％からマイナス1.5％へと下げ幅を拡大しました。",
+                    "source_fact_ids": [
+                      "e005:f03"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "金利上昇への懸念や住宅価格の高騰などが要因とみられます。",
+                    "source_fact_ids": [
+                      "e005:f04"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "一方、GDPの半分以上を占める個人消費は、自動車やゲーム機の販売が伸び、わずかに下げ幅を縮小したものの、2期連続のマイナスで、引き続き消費の弱さが鮮明となっています。",
+                    "source_fact_ids": [
+                      "e005:f05"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "japan_economy-02-6a4d6d8c56df559a",
+      "response": {
+        "events": [
+          {
+            "event_id": "g010",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g009",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g007",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g006",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g008",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "japan_economy-03-77d40d3600084868",
+      "response": {
+        "events": [
+          {
+            "event_id": "g012",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g011",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g013",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "japan_economy-04-055ada1485506d95",
+      "response": {
+        "events": [
+          {
+            "event_id": "g014",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "yoasobi_ikuta-01-4039c22ffa57e0a7",
+      "response": {
+        "events": [
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "『ブラッサム』主題歌ができるまで特別版の放送決定",
+                "summary_points": [
+                  {
+                    "text": "連続テレビ小説『#ブラッサム』主題歌ができるまで 特別版の放送が決定！",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02",
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "priority",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "渋谷の観光支援施設「shibuya-san」で多言語AIによる観光案内「Chat with shibuya-san」の実証を開始",
+                "summary_points": [
+                  {
+                    "text": "渋谷フクラス1階の観光支援施設「shibuya-san」を拠点に、メッセージアプリ「WhatsApp」を活用した多言語AIによる観光案内サービスの運用を、2026年11月7日（土）より開始しました",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f12"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "実証運用期間は2026年11月7日～2027年2月（予定）で、効果の検証・報告は2027年3月まで",
+                    "source_fact_ids": [
+                      "e002:f12"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "対応言語は50言語、対応時間は24時間（AIによる自動応答）",
+                    "source_fact_ids": [
+                      "e002:f12"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "旅行者が施設を離れた後も施設外で質問を続けられるよう、館内のQRコードやNFCタグ、shibuya-sanのウェブサイトから利用を開始できます",
+                    "source_fact_ids": [
+                      "e002:f09",
+                      "e002:f10"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "現場の声で育てるAIで回答できない問い合わせにはスタッフが対応し、その内容や施設スタッフから寄せられる現場の声をもとに、よくある質問や地域の情報を継続的に追加し、回答の精度を高めていきます",
+                    "source_fact_ids": [
+                      "e002:f11"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "旅行者がどのような情報を求め、どこで困っているのかを把握し、観光案内の改善と地域内の回遊促進につなげます",
+                    "source_fact_ids": [
+                      "e002:f14"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "実証の結果を踏まえ、ほかの施設や渋谷区内の観光拠点への展開の可能性を検討します。",
+                    "source_fact_ids": [
+                      "e002:f14"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"二宮和也、セルフカバーアルバム12月16日発売決定\", \"reasons\": [\"expired_plan_claim\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "yoasobi_ikuta-02-82b8533cfb47d0bb",
+      "response": {
+        "events": [
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g005",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-01-e0d2d1774bb402bd",
+      "response": {
+        "events": [
+          {
+            "event_id": "g002",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g001",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g003",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-02-fed1e2ccba895eaf",
+      "response": {
+        "events": [
+          {
+            "event_id": "g011",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g009",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g010",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g008",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g007",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g005",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g006",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-03-7490ffab73d7576f",
+      "response": {
+        "events": [
+          {
+            "event_id": "g016",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g012",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g013",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g015",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g014",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-04-540cb70429667991",
+      "response": {
+        "events": [
+          {
+            "event_id": "g018",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g018\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g018\", \"title\": \"Nvidia GPUレンタル価格が輸出管理規制の影響で下落、中国関連需要の減少と代替需要の動向\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"オンデマンド価格も同方向に推移：Ornnデータによると、11月8日から11月24日の間にB200の1時間あたりのレンタル料は8.8%下落し、9.94ドルから9.07ドルとなった。\", \"輸出規制が主要顧客基盤を乱した：11月19日に発効した米国の規制は、海外データセンターの高度な計算能力が中国やその他の制限された目的地に拠点を置く企業向けに向けられている場合、認証を必要とする。\"], \"unsupported_point_indexes\": [1, 4], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f05\", \"e004:f07\"]}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g017",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g019",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-05-b3f6258da02bbca5",
+      "response": {
+        "events": [
+          {
+            "event_id": "g020",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米NDAA法案、対中AI半導体輸出を18カ月封鎖",
+                "summary_points": [
+                  {
+                    "text": "米議会は2027会計年度の国防権限法（NDAA）に、対中先端AI半導体および半導体製造装置の輸出を制限する3つの措置を盛り込んだ。",
+                    "source_fact_ids": [
+                      "e004:f01",
+                      "e004:f04",
+                      "e004:f07"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "一定性能以上のAI半導体の対中輸出は最低18カ月間全面禁止され、NvidiaのBlackwell級チップが直接の対象となる。",
+                    "source_fact_ids": [
+                      "e004:f02",
+                      "e004:f11"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "中国製自動車の米国販売は来年1月から禁止され、中国製ソフトウェアは2027年モデルから、中国製通信ハードウェアは2030年モデル車両から搭載できなくなる。",
+                    "source_fact_ids": [
+                      "e004:f28"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g021",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g021\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g021\", \"title\": \"米国 MATCH 法案が ASML の中国向け DUV リソグラフィ設備販売と保守を制限へ\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"ASMLの2026年の見通しは収入430億～450億ドルを示しており、2027年にはEUVおよび浸漬DUVの両方で30%のキャパシティ増を計画している。\"], \"unsupported_point_indexes\": [4], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g023",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g022",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g024",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-06-16909ed464302448",
+      "response": {
+        "events": [
+          {
+            "event_id": "g028",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g029",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g027",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g025",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g026",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "north_america-01-2f02583f787c8457",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米FRB政策決定前のテック株回復とNVIDIAの動向",
+                "summary_points": [
+                  {
+                    "text": "米国中央銀行はCMEのFedWatchツールによると、水曜日の2日間の会合を25ベーシスポイントの利上げで終えることが広く予想されている。取引者はすでに水曜日の25ベーシスポイントの利上げを織り込み、2027年の金利軌道に関する示唆を待ち望んでいる。",
+                    "source_fact_ids": [
+                      "e001:f05",
+                      "e002:f18"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "S&P 500は1.4%上昇し、ITセクターが主導した",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "NVIDIAは4日連続で下落した後、反発に転じた",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "ダウ、S&P 500、ナスダックはそれぞれ0.63%、0.48%、0.84%上昇した",
+                    "source_fact_ids": [
+                      "e001:f09",
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "NVIDIAは10-Qの提出を延期しており、CEOの証言が予定されている",
+                    "source_fact_ids": [
+                      "e001:f15",
+                      "e001:f19",
+                      "e002:f15"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "中国企業によるNVIDIAチップの違法輸出疑惑が報じられている",
+                    "source_fact_ids": [
+                      "e001:f18",
+                      "e002:f19"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Melsonは、投資家が2027年の金利に関する連邦準備制度理事会の政策立案者の予測を示したチャートであるドットプロットに変更があるかどうかを確認するのを待っていると述べた。",
+                    "source_fact_ids": [
+                      "e001:f06"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "S&P Dow Jones Indices、Kalshiデータに基づくバスケットボール指数を発表",
+                "summary_points": [
+                  {
+                    "text": "S&P Dow Jones Indicesは、Kalshiの予測市場データに基づき、全30のプロバスケットボールチームを追跡する指数を立ち上げた。",
+                    "source_fact_ids": [
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "これらの指数は、チームの予想シーズン成績の推移を測定し、チームの成功や失敗を表す「株式」を購入できるトランザクブル・デリバティブを将来構築する。",
+                    "source_fact_ids": [
+                      "e003:f02",
+                      "e003:f13"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "Kalshiは予測市場として、公正な二面金融契約と、全取引のタイムスタンプ付き記録を提供し、S&P DJIに信頼できるベンチマーク構築の原材料を提供する。",
+                    "source_fact_ids": [
+                      "e003:f18"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "north_america-02-2f1a2de2a78d1ca1",
+      "response": {
+        "events": [
+          {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "メキシコの自動車輸出、11月は前年比8%減へ トランプ政権の関税合意遅れで輸出が停滞",
+                "summary_points": [
+                  {
+                    "text": "メキシコの自動車輸出台数は11月に前年同月比8%減の25万6260台となり、3カ月連続で減少した。",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "トランプ米政権が求める関税引き下げの合意が得られず、米国向け輸出の様子見が続いている。",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "トランプ氏は2025年1月にアメリカ大統領に就任した。",
+                    "source_fact_ids": [
+                      "e001:f06"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "有料会員の方は過去30日分の紙面を閲覧いただけます。",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "政権の行方など最新ニュースや解説を掲載します。",
+                    "source_fact_ids": [
+                      "e001:f06"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g003",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "north_america-03-a3a4f3a4da53ccd4",
+      "response": {
+        "events": [
+          {
+            "event_id": "g008",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "金価格はFRBの決定待ちで安定、SJCの金地金は1テールあたり1億3700万ベトナムドン",
+                "summary_points": [
+                  {
+                    "text": "12月8日午前、金価格は市場が連邦準備制度理事会（FRB）の決定を待つ中、安定した状態を維持した。",
+                    "source_fact_ids": [
+                      "e004:f01"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "SJCの金地金は1テールあたり1億3700万ベトナムドンで取引された。",
+                    "source_fact_ids": [
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g009",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g007",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          },
+          {
+            "event_id": "g006",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "north_america-04-f6a13681a8d0c2c2",
+      "response": {
+        "events": [
+          {
+            "event_id": "g010",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "inference time reserve exhausted"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "brex-01-18f19fbda57b5796",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "石川裕大選手の期限付移籍期間を2026年12月27日まで延長",
+                "summary_points": [
+                  {
+                    "text": "期限付移籍期間は2026年12月27日(日)まで延長される",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "石川裕大（Yudai Ishikawa）は宇都宮ブレックス（B1 U22枠）所属",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "宇都宮ブレックス、2026-27シーズン向けムック本を2027年2月8日発売",
+                "summary_points": [
+                  {
+                    "text": "ムック本「宇都宮ブレックスwith BREX NATION 2026-27」が2027年2月8日発売される。",
+                    "source_fact_ids": [
+                      "e002:f05",
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "出版社は扶桑社で、本体価格は2,310円（税込）、オールカラー96ページ。",
+                    "source_fact_ids": [
+                      "e002:f05",
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "予約受付は2026年12月12日18:00から12月17日12:00まで。",
+                    "source_fact_ids": [
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "公式オンラインショップおよび2月6日・7日の仙台戦会場で先行販売が行われる。",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Amazonでは2027年5月7日23:59までの購入分に通常版デジタルフォトブックが付与される。",
+                    "source_fact_ids": [
+                      "e002:f12"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "公式オンラインショップおよび会場購入には表紙めじるしチャームと豪華版デジタルフォトブックが付与される。",
+                    "source_fact_ids": [
+                      "e002:f04",
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "会場購入の特典として、7名の選手サイン入り本が抽選でプレゼントされる。",
+                    "source_fact_ids": [
+                      "e002:f08",
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "宇都宮ブレックス、石川裕大の期限付き移籍を12月27日まで延長",
+                "summary_points": [
+                  {
+                    "text": "石川裕大は栃木県出身の22歳ポイントガードで、今シーズン10月8日にアースフレンズ東京Zへの期限付き移籍が発表され、13試合に出場し平均12分3秒のプレータイムで4.7得点、1.8アシストを記録していた。",
+                    "source_fact_ids": [
+                      "e004:f01",
+                      "e004:f05",
+                      "e007:f01",
+                      "e007:f05"
+                    ],
+                    "evidence_ids": [
+                      "e004",
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "石川裕大は2カ月間の契約期間を終えて12月27日まで延長することに合意した。",
+                    "source_fact_ids": [
+                      "e004:f05",
+                      "e007:f05"
+                    ],
+                    "evidence_ids": [
+                      "e004",
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "PR TIMES / 2026年12月9日 6時10分 扶桑社より、男子プロバスケットボールチーム「宇都宮ブレックス」の選手の素顔をお届けするムック本『宇都宮ブレックスwith BREX NATION 2026-27』の発売が決定しました。",
+                    "source_fact_ids": [
+                      "e005:f03"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "Amazonでの購入はこちら ２.宇都宮ブレックス公式オンラインショップ ・予約受付期間：2026年12月12日(土)18:00～12月17日(木)12:00 ※予定数量がなくなり次第受付終了 ・お届け時期：2027年2月中旬頃 ・特典：表紙めじるしチャーム、豪華版デジタルフォトブック 宇都宮ブレックス公式オンラインショップ ３.2/6（土）、7（日）仙台戦ホームゲーム会場＜先行発売＞ ・場所：とちぎん・ブレックスアリーナ宇都宮 会場内特設ブース ・時間：決定次第お知らせします ・特典1：全員…表紙めじるしチャーム、豪華版デジタルフォトブック ・特典2：7名…選手サイン入りブックプレゼント 当日販売する本の中に、企画に参加した7選手いずれかのサイン入り本が合計7冊混ざっています。",
+                    "source_fact_ids": [
+                      "e005:f15"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "通常版…4枚程度のもの 豪華版…通常版の内容に4枚程度を追加し、合計8枚程度のもの 【書誌情報】 タイトル：『宇都宮ブレックスwith BREX NATION 2026-27』 定価：2,310円（税込） 発行：扶桑社 発売日：2027年2月8日（月） 判型：A4版（オールカラー96ページ） ISBN：9784594625801 雑誌コード：67763-01 ※全国の書店、ネット書店にて予約受付中！",
+                    "source_fact_ids": [
+                      "e005:f21"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "株式会社扶桑社 2026年12月8日 12時00分 男子プロバスケットボールチーム「宇都宮ブレックス」の選手の素顔をお届けするムック本の第2弾『宇都宮ブレックスwith BREX NATION 2026-27』の発売が決定しました。",
+                    "source_fact_ids": [
+                      "e006:f02"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
