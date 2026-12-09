@@ -294,7 +294,50 @@ def select_large_event(infer,message,event, *, cache=None):
     return json.dumps({**original,"payload":{**original["payload"],"events":[reduced]}},ensure_ascii=False,separators=(",",":"))
 
 
-def staged_review(infer, message, event, reserve, feedback="", *, segment_cache=None):
+def segment_identity(message, event):
+    return hashlib.sha256(json.dumps([message, event], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def save_segment_progress(path, binding, feedback, cache):
+    """Save an in-progress plan and checked groups, never as an accepted event."""
+    record = {"contract": "night-signal-partial-segments-v1", "binding": binding, "feedback": feedback,
+              "entries": [[list(key), value] for key, value in cache.items()]}
+    record["content_sha256"] = hashlib.sha256(
+        json.dumps(record, ensure_ascii=False, sort_keys=True).encode()
+    ).hexdigest()
+    editor.write_json_atomic(path, record)
+
+
+def load_segment_progress(path, binding):
+    """Changed input/policy/model or a broken checkpoint starts clean."""
+    try:
+        if path.stat().st_size > 1024 * 1024:
+            return None
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if (not isinstance(data, dict) or data.get("contract") != "night-signal-partial-segments-v1"
+                or data.get("binding") != binding or not isinstance(data.get("feedback"), str)
+                or not isinstance(data.get("entries"), list)):
+            return None
+        expected = data.pop("content_sha256", None)
+        if expected != hashlib.sha256(json.dumps(data, ensure_ascii=False, sort_keys=True).encode()).hexdigest():
+            return None
+        cache = {}
+        for raw, value in data["entries"]:
+            if (not isinstance(raw, list) or len(raw) not in {2, 3}
+                    or not all(isinstance(x, str) for x in raw[:2])
+                    or (len(raw) == 3 and (not isinstance(raw[2], list)
+                        or not all(isinstance(ref, str) for ref in raw[2])))):
+                return None
+            key = (*raw[:2], tuple(raw[2])) if len(raw) == 3 else tuple(raw)
+            if key in cache:
+                return None
+            cache[key] = value
+        return data["feedback"], cache
+    except (OSError, ValueError, TypeError, UnicodeError):
+        return None
+
+
+def staged_review(infer, message, event, reserve, feedback="", *, segment_cache=None, save_progress=None):
     """After truncation, select facts once, then write bounded groups of Japanese points."""
     exact_request = hashlib.sha256(
         json.dumps([message, event, feedback], ensure_ascii=False, sort_keys=True).encode()
@@ -343,6 +386,8 @@ def staged_review(infer, message, event, reserve, feedback="", *, segment_cache=
                for group in item["groups"]):
             raise RecoverableReviewError("invalid planned source reference")
     cache[plan_key] = json.loads(json.dumps(plan))
+    if save_progress:
+        save_progress(cache)
     for item_index, item in enumerate(plan["items"]):
         groups = item.pop("groups")
         item["points"] = []
@@ -350,7 +395,16 @@ def staged_review(infer, message, event, reserve, feedback="", *, segment_cache=
             batch = groups[offset:offset + 3]
             handles = {f"g{item_index}:{offset + i}": refs for i, refs in enumerate(batch)}
             keys = {handle: (exact_request, handle, tuple(refs)) for handle, refs in handles.items()}
-            todo = {handle: refs for handle, refs in handles.items() if keys[handle] not in cache}
+            def valid_sentence(handle, refs):
+                value = cache.get(keys[handle])
+                facts = [{"text": inventory[ref]["fact"]} for ref in refs]
+                return (isinstance(value, str) and bool(value.strip())
+                        and editor.core.reader_public_copy_ok(value, kind="summary")
+                        and editor.core.summary_claims_supported_by_source_facts(value, facts))
+
+            todo = {handle: refs for handle, refs in handles.items() if not valid_sentence(handle, refs)}
+            for handle in todo:
+                cache.pop(keys[handle], None)
             if todo:
                 if not reserve():
                     raise RecoverableReviewError("bounded editorial correction budget exhausted")
@@ -370,6 +424,8 @@ def staged_review(infer, message, event, reserve, feedback="", *, segment_cache=
                             and editor.core.reader_public_copy_ok(value, kind="summary")
                             and editor.core.summary_claims_supported_by_source_facts(value, facts)):
                         cache[keys[handle]] = value
+                if save_progress:
+                    save_progress(cache)
                 if any(keys[handle] not in cache for handle in todo):
                     raise SegmentShapeError("incomplete or ungrounded segmented summary")
             item["points"].extend([cache[keys[handle]], *refs] for handle, refs in handles.items())
@@ -1002,8 +1058,15 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                             except OSError: pass
             message = select_large_event(infer,message,source_event,cache=selection_cache)
 
-        was_truncated = (request_id, event_id) in split_on_resume
-        segment_cache = {}
+        segment_path = trial / "partial_segments" / f"{name}.json"
+        binding = {
+            "checkpoint_id": checkpoint_id, "request_id": request_id, "event_id": event_id,
+            "message_sha256": segment_identity(message, source_event),
+        }
+        prior_segments = (load_segment_progress(resume / "partial_segments" / segment_path.name, binding)
+                          if resume is not None and repair is None else None)
+        was_truncated = (request_id, event_id) in split_on_resume or prior_segments is not None
+        resume_feedback, segment_cache = prior_segments if prior_segments else ("", {})
 
         # Store only narrowly repairable drafts, separately from accepted checkpoints.
         draft_path = trial / "repair_drafts" / f"{name}.json"
@@ -1043,8 +1106,18 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                                  "appropriate. Otherwise repair the supported event, retaining all required "
                                  "facts. Do not exclude merely to avoid a validation failure. Diagnostics: " + prior)
                 try:
-                    raw = (staged_review(infer, message, source_event, reserve_segment, extra, segment_cache=segment_cache) if was_truncated
-                           else infer(instructions + extra, message))
+                    if was_truncated:
+                        feedback = extra or resume_feedback
+                        raw = staged_review(
+                            infer, message, source_event, reserve_segment, feedback,
+                            segment_cache=segment_cache,
+                            save_progress=lambda cache: save_segment_progress(segment_path, binding, feedback, cache),
+                        )
+                        # If the finished event fails its full validator, don't
+                        # restart the same partial material on the next run.
+                        segment_path.unlink(missing_ok=True)
+                    else:
+                        raw = infer(instructions + extra, message)
                 except OutputLimitError:
                     was_truncated = True
                     raise
@@ -1179,7 +1252,8 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
             return False
         if resume is not None:
             name = hashlib.sha256(f"{key[0]}/{key[1]}".encode()).hexdigest()
-            if (resume / "repair_drafts" / f"{name}.json").exists():
+            if any((resume / directory / f"{name}.json").exists()
+                   for directory in ("repair_drafts", "partial_segments")):
                 return False
         return True
 

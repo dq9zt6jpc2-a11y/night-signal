@@ -1,0 +1,28 @@
+{
+  "issue_date": "2026-12-09",
+  "issue_sha256": "02c67bd8a72359da6533d4300ef2875c915b2651bf8cee99d702cc8a3dedbfed",
+  "scope": "Manually verified, limited independent source sample. Not a category-wide recall denominator.",
+  "events": [
+    {
+      "event_key": "openai/millennium/multiyear-expansion/2026-12-08",
+      "category": "OpenAI",
+      "primary_urls": ["https://openai.com/index/millennium-expands-openai-access/"],
+      "state": "matched",
+      "reader_cards": ["auto-e5ba7e01be4b-2026-12-09.html", "auto-c1404b8a6744-2026-12-09.html"]
+    },
+    {
+      "event_key": "brex/ishikawa-yudai/tokyo-z/loan-extension/2026-12-27",
+      "category": "宇都宮ブレックス",
+      "primary_urls": ["https://www.utsunomiyabrex.com/loan/2026-27_15_2/", "https://eftokyo-z.jp/news/261209-1"],
+      "state": "matched",
+      "reader_cards": ["auto-450856bd9cd9-2026-12-09.html", "auto-6ac812806e20-2026-12-09.html"]
+    },
+    {
+      "event_key": "brex/photo-book/preorder-announcement/2026-12-08",
+      "category": "宇都宮ブレックス",
+      "primary_urls": ["https://www.utsunomiyabrex.com/news/detail/id=27371"],
+      "state": "matched",
+      "reader_cards": ["auto-ca1786e5b590-2026-12-09.html"]
+    }
+  ]
+}

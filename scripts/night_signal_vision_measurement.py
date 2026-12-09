@@ -80,6 +80,78 @@ def comparison(old, new):
             "after": {k: new[k] for k in metrics}, "delta": {k: new[k] - old[k] for k in metrics}}
 
 
+
+OPENAI_SCOPES = frozenset({"gpt", "work", "codex"})
+SHA256 = re.compile(r"[a-f0-9]{64}")
+
+def openai_usage(manifest, incoming):
+    """Compare actual gross token use, without treating a missing export as zero.
+
+    The manifest is independently assembled from start/end scope receipts (even
+    a scope known to be idle needs an explicit empty entry). The incoming
+    export must be measured, cover every expected operation, and bind to the
+    same frozen edition. Retries have distinct IDs. Cache is a subset of input.
+    """
+    unknown = {"status": "unmeasured", "prompt_tokens": None, "completion_tokens": None}
+    if not isinstance(manifest, dict) or not isinstance(incoming, dict):
+        return unknown
+    binding = ("issue_date","packet_sha256","evidence_sha256","validated_decisions_sha256")
+    if (not re.fullmatch(r"20\d{2}-\d{2}-\d{2}", str(manifest.get("issue_date")))
+            or any(not SHA256.fullmatch(str(manifest.get(k))) for k in binding[1:])
+            or any(manifest.get(k) != incoming.get(k) for k in binding)):
+        return unknown
+    scopes = manifest.get("closed_scopes")
+    if not isinstance(scopes, dict) or set(scopes) != OPENAI_SCOPES:
+        return unknown
+    by_key = set()
+    for scope, operations in scopes.items():
+        if not isinstance(operations,list) or any(not isinstance(v,str) or not v for v in operations):
+            return unknown
+        if len(set(operations)) != len(operations):
+            return unknown
+        by_key |= {(scope,operation) for operation in operations}
+    # Work may call Codex: a provider request may have exactly one canonical ID
+    # across all surfaces. Duplicate accounting is rejected, not double-counted.
+    if len({v for _,v in by_key}) != len(by_key):
+        return unknown
+    rows = incoming.get("operations")
+    if not isinstance(rows, list):
+        return unknown
+    seen = set()
+    totals = dict(prompt_tokens=0,completion_tokens=0,cached_prompt_tokens=0)
+    for op in rows:
+        if (not isinstance(op,dict) or op.get("provider")!="openai" or op.get("measured") is not True
+                or not isinstance(op.get("surface"),str) or not isinstance(op.get("operation_id"),str)):
+            return unknown
+        key = (op["surface"],op["operation_id"])
+        if key not in by_key or key in seen:
+            return unknown
+        if any(type(op.get(k)) is not int or op[k] < 0 for k in totals):
+            return unknown
+        if op["cached_prompt_tokens"] > op["prompt_tokens"]:
+            return unknown
+        seen.add(key)
+        for k in totals:
+            totals[k] += op[k]
+    if seen != by_key:
+        return unknown
+    return {"status":"measured", **totals,
+            "gross_tokens":totals["prompt_tokens"]+totals["completion_tokens"],
+            "operations":len(seen)}
+
+def openai_usage_comparison(old_manifest, old_export, new_manifest, new_export):
+    old, new = openai_usage(old_manifest,old_export),openai_usage(new_manifest,new_export)
+    dimensions = ("issue_date","packet_sha256","evidence_sha256","validated_decisions_sha256")
+    if (old["status"] != "measured" or new["status"] != "measured"
+            or any(old_manifest.get(k)!=new_manifest.get(k) for k in dimensions)
+            or not old_manifest.get("run_id") or not new_manifest.get("run_id")
+            or old_manifest["run_id"] == new_manifest["run_id"]
+            or old_manifest["run_id"] != old_export.get("run_id")
+            or new_manifest["run_id"] != new_export.get("run_id")):
+        return {"status":"unproven","before":old,"after":new}
+    return {"status":"measured","before":old,"after":new,"delta_gross_tokens":new["gross_tokens"]-old["gross_tokens"]}
+
+
 def daily(root, audit, repo):
     issue = audit["issue_date"]
     if not re.fullmatch(r"20\d{2}-\d{2}-\d{2}", issue):
@@ -118,7 +190,13 @@ if __name__ == "__main__":
     modes = cli.add_mutually_exclusive_group(required=True)
     modes.add_argument("--audit", type=Path)
     modes.add_argument("--compare", type=Path, nargs=2)
+    modes.add_argument("--compare-openai", type=Path, nargs=4, metavar=("OLD_MANIFEST","OLD_EXPORT","NEW_MANIFEST","NEW_EXPORT"))
     args = cli.parse_args()
-    result = (comparison(*(load(path) for path in args.compare)) if args.compare
-              else daily(ROOT, load(args.audit), os.environ["GITHUB_REPOSITORY"]))
+    if args.compare_openai:
+        result = openai_usage_comparison(*(load(path) for path in args.compare_openai))
+    elif args.compare:
+        result = comparison(*(load(path) for path in args.compare))
+    else:
+        result = daily(ROOT, load(args.audit), os.environ["GITHUB_REPOSITORY"])
+
     print(json.dumps(result, ensure_ascii=False, indent=2))
