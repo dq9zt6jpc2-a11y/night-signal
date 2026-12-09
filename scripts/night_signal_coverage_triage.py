@@ -4,6 +4,8 @@ from collections import Counter
 import argparse
 import hashlib
 import json
+import re
+import unicodedata
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -69,6 +71,45 @@ def list_checks(categories, cards, independently_reviewed):
     return results
 
 
+# A link to investigate, never an association approved for publication. This
+# uses the collector's explicit alternate-source attempt, not semantic reuse.
+_SYNDICATION_SUFFIX = re.compile(
+    r"(?:\s*\([^()]{1,35}\))?\s*[-–｜|]\s*(?:Yahoo!ニュース|au Webポータル)$", re.I
+)
+def title_key(title, publisher):
+    title = _SYNDICATION_SUFFIX.sub("", unicodedata.normalize("NFKC", title or ""))
+    if publisher in {"Yahoo!ニュース", "au Webポータル"}:
+        title = re.sub(r"\s*\([^()]{1,35}\)\s*$", "", title)
+    return " ".join(title.split()).casefold()
+
+def unbound_body_candidates(event, records):
+    out = set()
+    for entry in event["evidence"]:
+        if entry.get("evidence_depth") != "headline":
+            continue
+        title = title_key(entry.get("title"),entry.get("source"))
+        day = entry.get("date")
+        if not title or not day:
+            continue
+        def exact_record(record):
+            return (record.get("observed") is True and record.get("published_date") == day
+                    and title_key(record.get("title"),record.get("label")) == title)
+        alternate_ids = {
+            key for record in records
+            if exact_record(record) and record.get("label") == entry.get("source")
+            for key in record.get("discovery_query_ids", []) if key.startswith("alternate-source:")
+        }
+        for record in records:
+            url = record.get("url") or ""
+            if (alternate_ids.intersection(record.get("discovery_query_ids", []))
+                    and exact_record(record) and record.get("label") != entry.get("source")
+                    and record.get("article_body_policy") == "clean-body-v2"
+                    and not record.get("body_transport_limit_reached")
+                    and (record.get("excerpt") or "").strip() and urlsplit(url).scheme == "https"):
+                out.add(url)
+    return sorted(out)
+
+
 def triage(root, config_path, independent_path=None):
     cfg = read(config_path)
     categories = [c["label"] for c in cfg["categories"]]
@@ -90,7 +131,11 @@ def triage(root, config_path, independent_path=None):
             fail("wrong edition or altered " + n)
     if pkt["evidence_sha256"] != review["evidence_sha256"] or pkt["evidence_sha256"] != hashes["evidence.json"]:
         fail("wrong Evidence binding")
+    evidence = read(root/"evidence.json")
+    if evidence["issue_date"] != day or set(evidence["categories"]) != set(categories):
+        fail("wrong sealed source roster")
     keys = {}
+    packet_events = {}
     for req in pkt["requests"]:
         if req["category"] not in categories:
             fail("unknown packet category")
@@ -99,6 +144,7 @@ def triage(root, config_path, independent_path=None):
             if k in keys:
                 fail("duplicate packet event")
             keys[k] = req["category"]
+            packet_events[k] = e
     response = {}
     for req in review["responses"]:
         for e in req["response"]["events"]:
@@ -166,8 +212,15 @@ def triage(root, config_path, independent_path=None):
             if keys[(request, event)] != c:
                 continue
             stage = stage_of(reason)
-            pending_work.append({"request_id": request, "event_id": event, "stage": stage,
-                                 "next_action": lane_action[stage], "reason": reason})
+            sealed_candidates = (unbound_body_candidates(packet_events[(request,event)],
+                                  evidence["categories"][c]["records"])
+                                  if stage == "source_recovery" else [])
+            work = {"request_id": request, "event_id": event, "stage": stage,
+                    "next_action": lane_action[stage], "reason": reason}
+            if sealed_candidates:
+                work.update(next_action="inspect_sealed_body_binding_before_any_fetch",
+                            unbound_sealed_body_urls=sealed_candidates)
+            pending_work.append(work)
         rows[c] = {"candidate_events":event_count, "editorial_pending":dict(stages),
                    "pending_work":pending_work,"follow_up":followup,
                    "published_details":detail_count, "unresolved_query_observations":query_buckets[c],

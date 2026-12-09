@@ -5,7 +5,7 @@ import os
 import tempfile
 import unittest
 
-from night_signal_coverage_triage import list_checks, stage_of, triage
+from night_signal_coverage_triage import list_checks, stage_of, triage, unbound_body_candidates
 
 
 class TriageTest(unittest.TestCase):
@@ -47,6 +47,19 @@ class TriageTest(unittest.TestCase):
         self.assertEqual(stage_of("output exceeded the completion limit"),"editorial_or_validation")
         self.assertEqual(stage_of("upstream reason never observed"),"undetermined")
 
+    def test_sealed_body_requires_same_day_and_alternate_id(self):
+        event={"evidence":[{"title":"Example A (wire)", "source":"Yahoo!ニュース",
+                             "date":"2026-12-09", "evidence_depth":"headline"}]}
+        seed={"title":"Example A (wire) - Yahoo!ニュース","label":"Yahoo!ニュース",
+              "observed":True,"published_date":"2026-12-09","discovery_query_ids":["alternate-source:1"]}
+        body={"title":"Example A","label":"wire","observed":True,"published_date":"2026-12-09",
+              "discovery_query_ids":["alternate-source:1"],"excerpt":"full reported body",
+              "article_body_policy":"clean-body-v2","url":"https://example.net/a"}
+        self.assertEqual(unbound_body_candidates(event,[seed,body]),["https://example.net/a"])
+        for delta in ({"published_date":"2026-12-10"},{"discovery_query_ids":["alternate-source:2"]},
+                      {"title":"Example B (wire)"},{"body_transport_limit_reached":True}):
+            self.assertEqual(unbound_body_candidates(event,[seed,body|delta]),[])
+
     def test_pinned_edition(self):
         path = Path(os.environ.get("NS_COVERAGE_FIXTURE_DIR", Path(__file__).resolve().parent))
         if not (path/"issue.json").exists():
@@ -58,7 +71,10 @@ class TriageTest(unittest.TestCase):
             self.assertEqual(sum(c["editorial_pending"].get(lane,0) for c in result["rows"].values()),count)
         work=[w for row in result["rows"].values() for w in row["pending_work"]]
         self.assertEqual(len({(w["request_id"],w["event_id"]) for w in work}),64)
-        self.assertEqual(sum(w["next_action"]=="retrieve_original_before_review" for w in work),14)
+        self.assertEqual(sum(w["stage"]=="source_recovery" for w in work),14)
+        honda=next(w for w in result["rows"]["Honda"]["pending_work"] if w["event_id"]=="g002")
+        self.assertEqual(honda["next_action"],"inspect_sealed_body_binding_before_any_fetch")
+        self.assertIn("https://response.jp/article/2026/12/08/419921.html",honda["unbound_sealed_body_urls"])
         self.assertEqual(sum(w["next_action"].startswith("wait_for_verified_capacity") for w in work),46)
         self.assertEqual(sum(w["next_action"].startswith("repair_this_event") for w in work),4)
         self.assertEqual(result["independent_reviewed_case_count"],3)
