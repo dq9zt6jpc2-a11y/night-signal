@@ -1,9 +1,9 @@
 {
   "contract": "night-signal-cloud-feedback-v1",
   "issue_date": "2026-12-09",
-  "recorded_at": "2026-12-09T08:48:49.760798+00:00",
-  "workflow_run_id": "48263816977",
-  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/48263816977",
+  "recorded_at": "2026-12-09T18:28:46.716251+00:00",
+  "workflow_run_id": "48373390060",
+  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/48373390060",
   "recovery_attempt": 0,
   "status": "success",
   "release_verdict": "not_reader_verified",
@@ -148,8 +148,8 @@
   "step_outcomes": {
     "apply": "success",
     "restore": "success",
-    "gates": "success",
-    "base_guard": "success",
+    "gates": "skipped",
+    "base_guard": "skipped",
     "commit": "skipped",
     "push": "skipped",
     "pages": "skipped",
@@ -162,9 +162,9 @@
   "summary_diagnostics": [],
   "recall_risk_categories": [],
   "recovery_contract": "reuse the same Evidence; change only named rejected request/event entries",
-  "independent_run_id": "48262800518",
+  "independent_run_id": "48371958235",
   "submitted_evidence_sha256": "770d868005b909e09decfd0a9a5017d1bf9b126c96e774882fa798da40de8574",
-  "submitted_review_sha256": "e0818826251288821ca3aabe90322ea54b4d91ed209acfc0f41ca48b20d06619",
+  "submitted_review_sha256": "a7d65d495530501b73f56123843b0e8a5dd6cae5fd935e61e5e9637400fedf5c",
   "workflow_run_attempt": 1,
   "reader_verifications": [
     {
@@ -725,6 +725,17 @@
       "status": "success",
       "failed_stage": null,
       "recorded_at": "2026-12-09T08:48:49.760798+00:00"
+    },
+    {
+      "workflow_run_id": "48373390060",
+      "workflow_run_attempt": 1,
+      "independent_run_id": "48371958235",
+      "submitted_review_sha256": "a7d65d495530501b73f56123843b0e8a5dd6cae5fd935e61e5e9637400fedf5c",
+      "submitted_evidence_sha256": "770d868005b909e09decfd0a9a5017d1bf9b126c96e774882fa798da40de8574",
+      "release_verdict": "not_reader_verified",
+      "status": "success",
+      "failed_stage": null,
+      "recorded_at": "2026-12-09T18:28:46.716251+00:00"
     }
   ]
 }
