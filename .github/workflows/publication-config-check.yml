@@ -55,6 +55,8 @@ jobs:
         run: python3 scripts/test_vision_measurement.py
       - name: Test owner lease and measured usage receipt
         run: PYTHONPATH=scripts python3 scripts/test_vision_guard.py
+      - name: Verify segmented review can restart without repeating checked facts
+        run: python3 scripts/test_night_signal_partial_segments.py
       - name: Test frozen operator replay integrity
         timeout-minutes: 6
         run: |
