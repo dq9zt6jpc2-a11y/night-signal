@@ -266,16 +266,87 @@
             ]
           },
           {
+            "event_id": "g007",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、Stargateデータセンター「Freebird」向けJalapeñoチップ導入をSB Energyと協議中",
+                "summary_points": [
+                  {
+                    "text": "OpenAIは、テキサス州ミラム郡の容量1.2GWのStargateデータセンター「Freebird」に自社開発のAIチップ「Jalapeño」を導入する計画です。",
+                    "source_fact_ids": [
+                      "e003:f01",
+                      "e003:f02",
+                      "e003:f05",
+                      "e003:f13",
+                      "e003:f14",
+                      "e003:f15",
+                      "e003:f16",
+                      "e003:f17",
+                      "e003:f18"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "SB Energyは、データセンターの建設支援のため、数十億ドルの借入について金融機関と協議中です。",
+                    "source_fact_ids": [
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIとソフトバンクは、それぞれ5億ドルをSB Energyに出資することを表明しました。",
+                    "source_fact_ids": [
+                      "e003:f09"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIは2025年9月、同データセンターの開発計画を発表しました。",
+                    "source_fact_ids": [
+                      "e003:f04"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIは今年6月、Broadcomと共同開発したJalapeñoチップを発表しました。",
+                    "source_fact_ids": [
+                      "e003:f13"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIのチップエンジニアは2025年初頭に、同社の大規模言語モデル（LLM）を利用してJalapeñoの設計を支援しました。",
+                    "source_fact_ids": [
+                      "e003:f17"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "cultural_or_audience_signal",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g005",
             "decision": "pending_validation",
             "items": [],
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-          },
-          {
-            "event_id": "g007",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -285,16 +356,101 @@
       "response": {
         "events": [
           {
+            "event_id": "g009",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、ChatGPT向け独自広告スタックの設計と年間10億ドルの収益ペースを公開",
+                "summary_points": [
+                  {
+                    "text": "OpenAIがChatGPT向けに独自構築したLLMベースの広告スタックの設計を詳細に明かし、広告選択と回答生成を完全に異なるサービス境界で分離している",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e002:f08",
+                      "e002:f09",
+                      "e002:f10",
+                      "e002:f11",
+                      "e002:f12",
+                      "e002:f13",
+                      "e002:f14",
+                      "e002:f15",
+                      "e002:f16",
+                      "e002:f17",
+                      "e002:f18",
+                      "e002:f19",
+                      "e002:f20",
+                      "e002:f21",
+                      "e002:f22",
+                      "e002:f23",
+                      "e002:f24",
+                      "e002:f25",
+                      "e002:f26",
+                      "e002:f27",
+                      "e002:f28",
+                      "e002:f29",
+                      "e002:f30",
+                      "e002:f31",
+                      "e002:f32",
+                      "e002:f33"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ローンチから200日未満で年間10億ドルの収益ペースに達し、広告主数は10万社以上にのぼっている",
+                    "source_fact_ids": [
+                      "e002:f04",
+                      "e002:f17"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "広告が表示されないこと自体を「成功」として設計上明示的に許容し、広告配信が遅延または利用不能になっても回答生成はそのまま続行される",
+                    "source_fact_ids": [
+                      "e002:f03",
+                      "e002:f10",
+                      "e002:f11",
+                      "e002:f12",
+                      "e002:f13"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "技術的詳細はOpenAI公式ブログ「Building ChatGPT Ad Stack」に公開されている",
+                    "source_fact_ids": [
+                      "e002:f22"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "01 / WEEKLY 週1回、編集部のAIブリーフィングをメールで 02 / PERSONALIZE あなたの関心に合わせてコンテンツを最適化 03 / SYNC お気に入りと履歴をデバイス間で共通化 PR Hajimari 採用情報 【HR領域を中心に事業を展開/リモート】開発組織エンジニアリングマネージャー（候補） 自社サービス、または TUKURUS（SES 事業）のプロジェクトで開発をリードするポジション。",
+                    "source_fact_ids": [
+                      "e002:f34"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g008",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g009",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"オラクル、OpenAI向けの新インフラ投資と債務リスクが株価を3年安値に\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"先月、同社はOpenAI取引のインフラ構築資金が、20億ドルの株式と債務発行の後、完全に調達されたと発表しました。\"], \"unsupported_point_indexes\": [6], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f15\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -303,6 +459,72 @@
       "request_id": "openai-04-cec3a96d6a9fe5c9",
       "response": {
         "events": [
+          {
+            "event_id": "g010",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "NVIDIA、OpenAI、Microsoft、NotionがAIエージェント間のコンテキスト共有標準化のための連携を発表",
+                "summary_points": [
+                  {
+                    "text": "NVIDIA、OpenAI、Microsoft、Notionが「相互運用可能なコンテキスト」ワーキンググループを設立し、AIエージェント間の情報の壁を取り払うオープン標準の推進で提携した",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02",
+                      "e001:f05",
+                      "e001:f06",
+                      "e001:f07",
+                      "e001:f08",
+                      "e001:f09",
+                      "e001:f10",
+                      "e001:f11",
+                      "e001:f12",
+                      "e001:f13",
+                      "e001:f14",
+                      "e001:f15",
+                      "e001:f16",
+                      "e001:f17",
+                      "e001:f18",
+                      "e001:f19",
+                      "e001:f20",
+                      "e001:f21",
+                      "e001:f22",
+                      "e001:f23",
+                      "e001:f24",
+                      "e001:f25",
+                      "e001:f26",
+                      "e001:f27",
+                      "e001:f28",
+                      "e001:f29",
+                      "e001:f30",
+                      "e001:f31",
+                      "e001:f32",
+                      "e001:f33",
+                      "e001:f34",
+                      "e001:f35",
+                      "e001:f36",
+                      "e001:f37",
+                      "e001:f38",
+                      "e001:f39",
+                      "e001:f40",
+                      "e001:f41",
+                      "e001:f42",
+                      "e001:f43",
+                      "e001:f44",
+                      "e001:f45"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
           {
             "event_id": "g011",
             "decision": "publish",
@@ -332,12 +554,6 @@
             "decision": "pending_validation",
             "items": [],
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-          },
-          {
-            "event_id": "g010",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -348,15 +564,126 @@
         "events": [
           {
             "event_id": "g013",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、リアルタイムAI向けWebRTC拡張とサイレントテスト手法を公開",
+                "summary_points": [
+                  {
+                    "text": "OpenAIはWebRTCを維持しつつ、起動遅延を低減するためにWebRTC Abridged Roundtrip Protocol（WARP）の改良とInstant Connectを導入した。",
+                    "source_fact_ids": [
+                      "e001:f08",
+                      "e001:f33"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "サイレントテストでは、ユーザーが聞く音声を変えずに本番環境のVoiceセッションをGPT-Liveへミラーリングし、実際の音声トラフィックを用いてメディアループと推論サービスをテストした。",
+                    "source_fact_ids": [
+                      "e001:f39"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "サイレントテストにより、合成テストでは見逃されていた高負荷時の性能低下や、一部地域でGPUとCPUが異なる場所に配置されていることによる想定外の遅延が判明した。",
+                    "source_fact_ids": [
+                      "e001:f45",
+                      "e001:f47"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "この仕組みを安全かつ実運用を正確に反映したものにするため、どのようなアーキテクチャ上のメカニズムを採用したのか。",
+                    "source_fact_ids": [
+                      "e001:f39"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g014",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "AIパーソナルトレーナー「エアトレ」、個人向けアプリ側MCPを提供開始",
+                "summary_points": [
+                  {
+                    "text": "Do&Do. 株式会社は2026年12月8日、スマートフォンアプリ「エアトレ」において、会員ご本人のトレーニング記録を外部AIと安全に連携できるアプリ側「MCP連携機能」を提供開始した",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e002:f12"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "エアトレのアプリユーザーは、ChatGPTやClaudeなど主要AIツールから自身の記録へ接続し、直近のトレーニングカルテ・歩数・体重の推移・目標データを踏まえたアドバイスを「他AIからのマルチAIコーチング」として受け取れる",
+                    "source_fact_ids": [
+                      "e002:f03",
+                      "e002:f07",
+                      "e002:f08"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "アプリ側MCPでは、氏名や連絡先などの個人情報を一切外に出さないZero-PII・閲覧専用の設計を徹底し、本人の記録のみ・完全閲覧専用で外部AIに提供する",
+                    "source_fact_ids": [
+                      "e002:f20",
+                      "e002:f21",
+                      "e002:f22",
+                      "e002:f23"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "個人向けの「アプリ側MCP」と、ジム・企業向けの「管理ツール側MCP」は、接続URL・認証基盤・アクセス権限を完全に分離しており、用途を明確に使い分けられる",
+                    "source_fact_ids": [
+                      "e002:f09",
+                      "e002:f31",
+                      "e002:f32",
+                      "e002:f33"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Do&Do. 株式会社は、AIパーソナルトレーナー「エアトレ」を含む個人向けアプリ、フィットネスジム向け「エアトレ.gym」、法人向け「エアトレ.biz」、管理ツール「エアトレ.tool」を提供している",
+                    "source_fact_ids": [
+                      "e002:f39",
+                      "e002:f41"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -365,6 +692,252 @@
       "request_id": "openai-06-836494d4bb35889b",
       "response": {
         "events": [
+          {
+            "event_id": "g017",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAIのAIが.NET Frameworkの深刻な脆弱性を発見、Microsoftが修正プログラムを提供",
+                "summary_points": [
+                  {
+                    "text": "OpenAIのAIが.NET Frameworkの脆弱性を発見し、深刻度は「緊急」でCVSSスコアは9.8。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIのAIが脆弱性の発見から対策までの過程で活用された。",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "脆弱性はWebアプリケーションの開発基盤の実行時コンパイル処理に存在し、ユーザーの操作は不要。",
+                    "source_fact_ids": [
+                      "e001:f04",
+                      "e001:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "脆弱性は英Searchlight Cyberのアダム・キューズ氏が発見し、OpenAIのコーディングエージェント「Codex」やセキュリティ取り組み「Daybreak」が関与した。",
+                    "source_fact_ids": [
+                      "e001:f06",
+                      "e001:f07",
+                      "e001:f08"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIと研究チームはMicrosoftとCISAに情報を提供し、協調的な脆弱性開示を行った。",
+                    "source_fact_ids": [
+                      "e001:f09",
+                      "e001:f12"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "MicrosoftはCodexを活用して暫定的な防御策を開発・検証し、MSRCが謝意を表明した。",
+                    "source_fact_ids": [
+                      "e001:f10",
+                      "e001:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Microsoftは影響を受けるWindowsおよびWindows Serverシステムに更新プログラムの適用と再起動を呼び掛けた。",
+                    "source_fact_ids": [
+                      "e001:f14",
+                      "e001:f15",
+                      "e001:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "公開時点で悪用は確認されていないが、今後悪用される可能性は高いとしている。",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g020",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、Microsoft、NVIDIA、Notionがエージェント間のコンテキスト相互運用性標準化に合意",
+                "summary_points": [
+                  {
+                    "text": "OpenAI、Microsoft、NVIDIA、Notionの4社が「Context Interoperability」ワーキンググループを共同設立し、エージェント間のコンテキスト（知識、スキル、プラグイン、作業成果）の相互運用性を標準化する方針を示した",
+                    "source_fact_ids": [
+                      "e003:f31",
+                      "e003:f34",
+                      "e003:f46"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "12月8日の発表では、GPT-6 AstraとGPT-6.2 Solが、銀行やヘッジファンドで現在展開されているOpenAIのモデルであると名指しされている。",
+                    "source_fact_ids": [
+                      "e006:f02"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g018",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、ハードウェアのバイナリスキャンサービスを開始",
+                "summary_points": [
+                  {
+                    "text": "OpenAIはバイナリスキャンサービスを開始する計画である",
+                    "source_fact_ids": [
+                      "e004:f01",
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "同社のセキュリティモデルGPT-6.2 Cyberはバイナリ解析の能力を新たなレベルに達成した",
+                    "source_fact_ids": [
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "Dell、Cisco、Nvidiaがパートナーとして参加している",
+                    "source_fact_ids": [
+                      "e004:f03"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "同社はパートナーと協力してサービスのスケールアップを開始している",
+                    "source_fact_ids": [
+                      "e004:f03"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIは、ビジネスがハードウェアデバイスに隠れたセキュリティの欠陥を見つけるのを支援するために「バイナリスキャンサービス」を開始する。",
+                    "source_fact_ids": [
+                      "e004:f08"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g015",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ミレニアム、OpenAIと複数年契約を締結、エンジニアをチームに配置",
+                "summary_points": [
+                  {
+                    "text": "ミレニアムは約950億ドルを運用するグローバルなオルタナティブ投資会社であり、OpenAIと複数年契約を締結した",
+                    "source_fact_ids": [
+                      "e005:f01",
+                      "e005:f05"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "この契約は標準的なソフトウェアライセンスの枠を超え、従業員のChatGPTおよびCodexへのアクセスを拡大するとともに、OpenAIの応用AIエンジニアを投資・技術・運用の各チームに配置する",
+                    "source_fact_ids": [
+                      "e005:f11",
+                      "e005:f06",
+                      "e005:f08"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "ミレニアムはJPモルガン・チェース、モルガン・スタンレー、エバーコア、シンクロニー・バンク、カスタマーズ・バンクを含む金融セクターのリストに加わる",
+                    "source_fact_ids": [
+                      "e005:f04",
+                      "e005:f12"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "銀行やヘッジファンドは、GPT-6 AstraやGPT-6.2 Solといったモデルを日々の業務に取り込む動きを急速に進めており、こうしたトレンドが今回の提携を支えている。",
+                    "source_fact_ids": [
+                      "e005:f13"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
           {
             "event_id": "g016",
             "decision": "publish",
@@ -394,30 +967,6 @@
             "decision": "pending_validation",
             "items": [],
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-          },
-          {
-            "event_id": "g017",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g020",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g018",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g015",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -426,6 +975,75 @@
       "request_id": "openai-07-8f0dd5ce2c8877d8",
       "response": {
         "events": [
+          {
+            "event_id": "g023",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、4次元ポアンカレ予想の否定を発表",
+                "summary_points": [
+                  {
+                    "text": "OpenAIは177ページの論文を公開し、4次元球面における滑らかなポアンカレ予想を否定した",
+                    "source_fact_ids": [
+                      "e003:f05"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "この発見が独立した専門家によって確認されれば、トポロジー分野で最も重要な問いの一つを解決する基礎となり得る",
+                    "source_fact_ids": [
+                      "e003:f06"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIは今年、エルデシュ予想の解決やナビエ・ストークス問題の解決、アンソニクが提案したリーマン予想の解決結果の確認など、数多くの数学的問題の解決に大きく前進した",
+                    "source_fact_ids": [
+                      "e003:f07"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIは10月に370件以上の数学的結果を公開した",
+                    "source_fact_ids": [
+                      "e003:f08"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "Paul Wedrich（ハンブルク大学）は、OpenAIの結果はまだ詳細の検討段階にあり、4次元空間の本質に関する問いであると指摘した",
+                    "source_fact_ids": [
+                      "e003:f16"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIは独立した専門家組織であるプリンストン高等研究所（IAS）と協力し、数学者が将来の道筋を決定する発言権を持つようになると述べたが、複雑な数学的問題を解くためにAIモデルを使用することを停止するとは明言していない",
+                    "source_fact_ids": [
+                      "e003:f20"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
           {
             "event_id": "g022",
             "decision": "pending_validation",
@@ -436,19 +1054,13 @@
             "event_id": "g021",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g021\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g021\", \"title\": \"Blue Origin、初の外部資金調達を完了、NVIDIAやOpenAIが投資に参加\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"66.6億元の資金調達：NVIDIAとOpenAIがMuskの強力なライバルを支援 智东西 2026-12-08 10:07 これは同社にとって、外部資金調達の初の導入となる。\", \"Blue Originは7日、アメリカの民間宇宙会社として、100億ドル以上（約66.6億人民元）の資金調達を完了したと発表。\", \"評価額は1.4兆ドルを超えている（約9.33兆人民元）。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g024",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g023",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "segmented review: output exceeded the completion limit"
           }
         ]
       }
@@ -841,9 +1453,67 @@
         "events": [
           {
             "event_id": "g003",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "F1アブダビGPの結果、レース後の処罰でマクラーレンがコンストラクターズ3位を失う",
+                "summary_points": [
+                  {
+                    "text": "F1アブダビGPの決勝レースはマックス・ベストペンが制し、マクラーレンのオスカー・パイストリが2位、ランド・ノリスが4位でフィニッシュした。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e002:f02",
+                      "e004:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002",
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "Lando Norrisは、George Russellに対して防御中にFIAフォーミュラ1規定のArticle B1.8.6「コースを離脱し、永続的なアドバンテージを得た」として摘発された。",
+                    "source_fact_ids": [
+                      "e001:f25"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "フォーミュラ1の審判員はアブダビグランプリの捜査を開始し、チャンピオンシップの結果を変更した。これはマクラーレンにとって大きな打撃である。",
+                    "source_fact_ids": [
+                      "e004:f01"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "フォーミュラ1の提案するV8復帰には方向性は合意されているが、次のエンジンフォーミュラの重要な詳細は未解決のままである。",
+                    "source_fact_ids": [
+                      "e005:f01"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "Lando Norrisは調査を受けており、有罪と判断されればコンストラクターズ・チャンピオンシップの3位にコストがかかる。",
+                    "source_fact_ids": [
+                      "e006:f01"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -854,9 +1524,162 @@
         "events": [
           {
             "event_id": "g004",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "The read operation timed out"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "F1が2027年シーズン開幕イベントをミラノで開催、全22ドライバーとチームが一堂に会",
+                "summary_points": [
+                  {
+                    "text": "F1は2027年シーズン開幕イベントを2027年2月18日、イタリア・ミラノのUnipol Domeで開催する",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f04",
+                      "e006:f01",
+                      "e006:f25",
+                      "e008:f01",
+                      "e009:f02",
+                      "e010:f01",
+                      "e011:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e006",
+                      "e008",
+                      "e009",
+                      "e010",
+                      "e011"
+                    ]
+                  },
+                  {
+                    "text": "イベントは「F1 The Show」としてブランド化され、全11チームの22ドライバーとチーム代表が集結し、新レーシングカラーリングを披露する",
+                    "source_fact_ids": [
+                      "e002:f06",
+                      "e006:f05",
+                      "e008:f02",
+                      "e009:f05",
+                      "e010:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e006",
+                      "e008",
+                      "e009",
+                      "e010"
+                    ]
+                  },
+                  {
+                    "text": "チケットは2026年12月10日14:00 GMTより一般販売を開始し、F1 Unlocked会員は2時間前の先行販売にアクセスできる",
+                    "source_fact_ids": [
+                      "e005:f08",
+                      "e006:f06",
+                      "e006:f17",
+                      "e008:f04",
+                      "e009:f03",
+                      "e009:f04",
+                      "e010:f02"
+                    ],
+                    "evidence_ids": [
+                      "e005",
+                      "e006",
+                      "e008",
+                      "e009",
+                      "e010"
+                    ]
+                  },
+                  {
+                    "text": "チケットの一般販売価格は50ユーロからで、イベントは3日間の「F1 Live Milan」プログラムのハイライトとなる",
+                    "source_fact_ids": [
+                      "e005:f15",
+                      "e006:f02",
+                      "e006:f18",
+                      "e008:f01",
+                      "e009:f05",
+                      "e010:f01"
+                    ],
+                    "evidence_ids": [
+                      "e005",
+                      "e006",
+                      "e008",
+                      "e009",
+                      "e010"
+                    ]
+                  },
+                  {
+                    "text": "ミラノでは2月18日から20日まで「F1 FanFest」が開催され、2月17日から20日には「Casa F1」も開設される",
+                    "source_fact_ids": [
+                      "e002:f09",
+                      "e006:f11",
+                      "e008:f08",
+                      "e009:f07"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e006",
+                      "e008",
+                      "e009"
+                    ]
+                  },
+                  {
+                    "text": "McLaren Racing Limited、McLaren Mastercard F1 Teamとして出場し、Article 14 of the 2026 FIA International Sporting Codeに基づき、Article B1.8.6の違反（コースを離脱し持続的なアドバンテージを得たとされる）によりCar #1（Lando Norris）に科された5秒のタイムペナルティを課したStewards’ Document 62を審査するよう、2026 Abu Dhabi Grand PrixのStewardsに申立を行った。Norrisは4位でフィニッシュし、Oscar Piastriの表彰台フィニッシュと合わせれば、McLarenはコンストラクターズ・ランキングでRed Bullを1ポイント上回って3位に入る可能性があった。",
+                    "source_fact_ids": [
+                      "e004:f03"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "McLarenの再審査申請が成功するには、チームはまず、元の決定時に申請当事者にとって入手可能でなかった、重要かつ関連性のある新たな要素を提示しなければならない。",
+                    "source_fact_ids": [
+                      "e004:f07"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "これにより、Andrea Kimi Antonelliが初めて、王者としての集団的なF1シーズン・ランチに参加することになる。",
+                    "source_fact_ids": [
+                      "e006:f14"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "2027年チャンピオンシップは、F1の現在の技術規定の下での2シーズン目を表し、チームはPirelliのタイヤラインナップの変更にも備えている。",
+                    "source_fact_ids": [
+                      "e006:f23"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "イベントのハイライトは、2月18日（木）にミラノのUnipol Domeで開催されるF1 The Showとなる。",
+                    "source_fact_ids": [
+                      "e007:f03"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "F1 2027シーズンのプレゼンテーションは、伝統的なランチイベントにとどまらず、ファンに向けた一連のイニシアチブを通じてロンバルディアの首都を巻き込むものとなる。",
+                    "source_fact_ids": [
+                      "e007:f05"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -866,28 +1689,112 @@
       "response": {
         "events": [
           {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "マクラーレン、F1アブダビGPの裁定に対し再審査請求を申立",
+                "summary_points": [
+                  {
+                    "text": "マクラーレンは2026年12月8日、FIA国際競技規則第14条に基づき、2026年F1最終戦アブダビGPのスチュワードに対し再審査請求の申立書を提出した。",
+                    "source_fact_ids": [
+                      "e003:f13",
+                      "e004:f13",
+                      "e007:f01"
+                    ],
+                    "evidence_ids": [
+                      "e003",
+                      "e004",
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "FIA F1レギュレーション第B1.8.6条への違反（コースを離れて永続的なアドバンテージを得ること）があったとして、ランド・ノリスに5秒のタイムペナルティが科された。",
+                    "source_fact_ids": [
+                      "e003:f14",
+                      "e004:f14"
+                    ],
+                    "evidence_ids": [
+                      "e003",
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "この裁定により、マクラーレンはコンストラクターズ選手権3位の座をレッドブルに明け渡し、選手権4位に後退した。",
+                    "source_fact_ids": [
+                      "e003:f02",
+                      "e003:f10",
+                      "e004:f02",
+                      "e004:f10",
+                      "e007:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003",
+                      "e004",
+                      "e007"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g008",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "マクラーレンF1、ランビアーゼ移籍でレッドブルと合意、加入は2027年以降に早まる可能性",
+                "summary_points": [
+                  {
+                    "text": "マクラーレンのブラウンCEO、ランビアーゼのマクラーレン移籍でレッドブルとの合意を認める",
+                    "source_fact_ids": [
+                      "e008:f01"
+                    ],
+                    "evidence_ids": [
+                      "e008"
+                    ]
+                  },
+                  {
+                    "text": "F1公式は2027年と報道。フェルスタッペン、アブダビGPがランビアーゼとの最終戦と明言。",
+                    "source_fact_ids": [
+                      "e008:f02"
+                    ],
+                    "evidence_ids": [
+                      "e008"
+                    ]
+                  },
+                  {
+                    "text": "マクラーレンのブラウンCEO、ステラ代表のフェラーリ移籍説を「フェイクニュース」と一蹴",
+                    "source_fact_ids": [
+                      "e009:f01"
+                    ],
+                    "evidence_ids": [
+                      "e009"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g007",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g005",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"FIA、Norrisの外周走行でペナルティ調査へ\", \"reasons\": [\"f1_subject_or_importance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g006",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g008",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"FIA、2030年V8エンジン復活の合意に圧力がかかる\", \"reasons\": [\"f1_subject_or_importance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -896,6 +1803,102 @@
       "request_id": "f1-05-ef60a9b6bb462e2d",
       "response": {
         "events": [
+          {
+            "event_id": "g012",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "2026年F1アブダビテスト：ハジャーが最速、岩佐歩夢は4番手、平川亮は132周",
+                "summary_points": [
+                  {
+                    "text": "アイザック・ハジャー（レッドブル）が2026年12月8日のF1ポストシーズン・アブダビテストで1分24秒870を記録し、ランド・ノリスを0.582秒上回ってトップに立った",
+                    "source_fact_ids": [
+                      "e003:f02",
+                      "e003:f07"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "岩佐歩夢（レッドブル）が104周を走行して4番手に入った",
+                    "source_fact_ids": [
+                      "e003:f03",
+                      "e003:f11"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "平川亮（ハース）が132周を走行して21番手でテストを終えた",
+                    "source_fact_ids": [
+                      "e003:f18",
+                      "e003:f19"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g013",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "岩佐歩夢、トヨタ陣営へ移籍しTGRがハースF1の冠スポンサーに就任",
+                "summary_points": [
+                  {
+                    "text": "岩佐はホンダ陣営からトヨタ陣営へ移籍した",
+                    "source_fact_ids": [
+                      "e005:f01"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "TGRは12月7日に岩佐の加入を正式発表した",
+                    "source_fact_ids": [
+                      "e005:f02"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "TGRはハースF1の冠スポンサーで育成でも協力している",
+                    "source_fact_ids": [
+                      "e005:f03"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "ハースF1は岩佐の加入を発表していない",
+                    "source_fact_ids": [
+                      "e005:f04"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
           {
             "event_id": "g015",
             "decision": "pending_validation",
@@ -912,31 +1915,19 @@
             "event_id": "g011",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "segmented review: {\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"ビクター・マルタンス、アストンマーティンWECワークス契約へ\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f14\", \"e001:f16\", \"e001:f17\", \"e001:f19\", \"e001:f20\", \"e001:f32\"]}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g010",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g012",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"キミ・アントネッリのスーパーライセンス費用は約1億3000万円増へ\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f14\"]}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g009",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g013",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"ハミルトン、イーロン・マスクの批判に反論し人道支援の拠出を表明\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f02\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -949,7 +1940,7 @@
             "event_id": "g016",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "each point needs Japanese text and exact source fact IDs"
           }
         ]
       }
@@ -959,28 +1950,148 @@
       "response": {
         "events": [
           {
+            "event_id": "g018",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "フェラーリ、2026年シーズンの失敗とハミルトンのパワーユニット批判",
+                "summary_points": [
+                  {
+                    "text": "フェラーリは2026年シーズン、ハミルトンがモナコとシルバストンで勝利し、レーション争いの可能性があったものの、その後勝利をあげられず、最終的にグリッド4番手の車両となった",
+                    "source_fact_ids": [
+                      "e001:f06",
+                      "e001:f07",
+                      "e001:f10"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "ハミルトンはアブダビGP後にマラネッロの工場に向かい、パワーユニットの弱点を特定するための分析を開始すると述べた",
+                    "source_fact_ids": [
+                      "e001:f11",
+                      "e001:f12",
+                      "e001:f18"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "フェラーリのパワーユニットはレッドブルやメルセデスのそれに比べて大きく遅れており、ハミルトンはストレートでの性能不足が最大の課題であると認めた",
+                    "source_fact_ids": [
+                      "e001:f14",
+                      "e001:f15",
+                      "e001:f18",
+                      "e001:f21"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g017",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "アストンマーティンF1、マイク・クラックのチーム離脱を発表",
+                "summary_points": [
+                  {
+                    "text": "アストンマーティンF1は2026年12月7日、チーフ・トラックサイド・オフィサーを務めるマイク・クラックが5年間在籍したチームを離れることを発表した。",
+                    "source_fact_ids": [
+                      "e004:f23",
+                      "e004:f24"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "クラックは2022年にチーム代表に就任し、2025年からはチーフ・トラックサイド・オフィサーとしてレース現場を統括した。",
+                    "source_fact_ids": [
+                      "e004:f07",
+                      "e004:f08",
+                      "e004:f11"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "2023年にはフェルナンド・アロンソが8回の表彰台を獲得し、チームベストのコンストラクターズ5位獲得を支えた。",
+                    "source_fact_ids": [
+                      "e004:f08",
+                      "e004:f09"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "2024年も選手権5位となるも、獲得ポイントでトップ4チームには大きく溝を開けた。",
+                    "source_fact_ids": [
+                      "e004:f10"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "2025年初頭、アストンマーティンF1の組織改革の一環として、クラックはチーフ・トラックサイド・オフィサーに就任した。",
+                    "source_fact_ids": [
+                      "e004:f11"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "クラックは2026年シーズンが幕を閉じた後、チームを去ることを明かし、「充実した5年間だった」と振り返った。",
+                    "source_fact_ids": [
+                      "e004:f16",
+                      "e004:f18"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "折原伸太郎がマイク・クラックに惜別のメッセージ アストンマーティンは12月7日、チーフ・トラックサイド・オフィサーを務めるマイク・クラックが5年間在籍したチームを離れることを正式発表した。",
+                    "source_fact_ids": [
+                      "e005:f03"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g019",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g018",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g019\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g019\", \"title\": \"フェラーリ、バスール代表が2027年もチームを率いると明言し、ルクレールに発言を控えるよう要請\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g020",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g017",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "segmented review: {\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g020\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g020\", \"title\": \"リム・ローソン、2027年ロードオブチャンピオンズに参加\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -990,16 +2101,47 @@
       "response": {
         "events": [
           {
+            "event_id": "g021",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "F1アブダビGP：マクラーレンが1ストップ作戦で1-2フィニッシュ、フェルスタッペンが最終ラップでピアストリをオーバーテイク",
+                "summary_points": [
+                  {
+                    "text": "マックス・フェルスタッペンがレース終盤のオーバーテイクでマクラーレンのオスカー・ピアストリを破り、F1アブダビGPを制した",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e001:f27",
+                      "e001:f32"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "マクラーレン勢が1ストップ作戦を採用し、タイヤの性能劣化がゼロのペースを維持して1-2フィニッシュを達成した",
+                    "source_fact_ids": [
+                      "e001:f14",
+                      "e001:f15",
+                      "e001:f22"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g025",
             "decision": "pending_validation",
             "items": [],
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-          },
-          {
-            "event_id": "g021",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
           },
           {
             "event_id": "g024",
@@ -1150,7 +2292,7 @@
             "event_id": "g003",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"SpaceXとテスラ、合併交渉の打ち切りを発表、テスラ株が10%下落\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"複数の報道で引用されたヤフーファイナンスの計算による約168億ドルの市場価値の消滅。\", \"11月5日には約164億ドルの前の損失。\", \"教訓：168億ドルの損失は、1回のセッションで消滅した取引プレミアムを反映しており、テスラのエンジニアリングに対する判決ではない。\"], \"unsupported_point_indexes\": [8, 11], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f02\", \"e002:f143\", \"e002:f145\", \"e002:f49\", \"e003:f02\", \"e003:f08\", \"e006:f04\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1160,16 +2302,43 @@
       "response": {
         "events": [
           {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "テスラとSpaceX、合併協議を断念",
+                "summary_points": [
+                  {
+                    "text": "テスラとSpaceXは12月7日、両社の合併に向けた協議を打ち切ると発表した",
+                    "source_fact_ids": [
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "試験提供中の機能のため、記事本文と併せてご確認ください。",
+                    "source_fact_ids": [
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g004",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g005",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g004\": [\"e002:f06\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1182,7 +2351,7 @@
             "event_id": "g006",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "segmented review: output exceeded the completion limit"
           }
         ]
       }
@@ -1191,6 +2360,51 @@
       "request_id": "spacex-06-0e6c4cd61f596942",
       "response": {
         "events": [
+          {
+            "event_id": "g007",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "テスラ、スペースXとの合併交渉が決裂し、株価が史上最大の1日安を記録",
+                "summary_points": [
+                  {
+                    "text": "テスラはマスク氏のスペースXとの合併交渉が破綻し、史上最大の1日当たりの市場価値減少を記録した。約10%の下落は、最新ラウンドのスペースXとの合併交渉に関連する上昇をすべて帳消しにした。",
+                    "source_fact_ids": [
+                      "e003:f01",
+                      "e003:f03",
+                      "e003:f07"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "テスラは特別委員会を解散し、取引を進めていたアドバイザーとの関係を終了した",
+                    "source_fact_ids": [
+                      "e003:f05",
+                      "e003:f06"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "スペースXは独自の戦略を追求すると発表した",
+                    "source_fact_ids": [
+                      "e003:f06"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
           {
             "event_id": "g010",
             "decision": "pending_validation",
@@ -1201,19 +2415,13 @@
             "event_id": "g008",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"SpaceX Wins $93M Space Force Contract for Falcon 9 Military Satellite Launch\", \"reasons\": [\"title_copy\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g009",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g007",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "segmented review: output exceeded the completion limit"
           }
         ]
       }
@@ -1224,15 +2432,151 @@
         "events": [
           {
             "event_id": "g011",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceXとTesla、合併協議を打ち切り 評価額などで合意できず",
+                "summary_points": [
+                  {
+                    "text": "SpaceXとTeslaは、合併に向けた協議を打ち切ったと、それぞれがSECに提出した文書で明らかにした。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "両社の特別委員会が協議してきたが、評価額や価格などの条件で合意できなかった。",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e003:f05",
+                      "e003:f06"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは今後も独自の戦略とミッションの遂行に注力するとしている。",
+                    "source_fact_ids": [
+                      "e001:f03",
+                      "e003:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは2月にxAIを買収し、6月に米NASDAQに上場した。",
+                    "source_fact_ids": [
+                      "e003:f12"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g012",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceXとTesla、経営統合協議を断念",
+                "summary_points": [
+                  {
+                    "text": "Teslaは2026年12月7日、SpaceXとの経営統合協議を打ち切ったと明らかにした",
+                    "source_fact_ids": [
+                      "e002:f05"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "両社の特別委員会が企業評価額を含む条件で合意に至らなかったためで、Tesla側の特別委員会はすでに解散している",
+                    "source_fact_ids": [
+                      "e002:f06",
+                      "e002:f11",
+                      "e002:f12"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "交渉ではTesla株に10〜30%のプレミアムを付ける案が議論されたものの、その範囲では合意に至らなかった",
+                    "source_fact_ids": [
+                      "e002:f13",
+                      "e002:f14"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "発表後、Tesla株は10%超、SpaceX株は約2%下落した",
+                    "source_fact_ids": [
+                      "e002:f15"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは今後、独自の事業戦略と使命の遂行に集中する方針を示した",
+                    "source_fact_ids": [
+                      "e002:f16"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "経営統合の構想は、Elon Musk氏が10月20日のSpaceXの決算説明会で明らかにしたものだ",
+                    "source_fact_ids": [
+                      "e002:f17"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "統合実現には全株式の50%に相当する賛成票が必要とされていた",
+                    "source_fact_ids": [
+                      "e002:f20"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "7〜9月期の 2億 2,100万 ドルを上回れば、経営統合が実現しなくても両社の取引が拡大していることを数字で確認できる。",
+                    "source_fact_ids": [
+                      "e002:f47"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -1242,22 +2586,134 @@
       "response": {
         "events": [
           {
-            "event_id": "g014",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
             "event_id": "g013",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "Eutelsat、Falcon 9で32基のOneWeb更新衛星を軌道投入",
+                "summary_points": [
+                  {
+                    "text": "Eutelsatは2026年12月7日、カリフォルニア州バンデンバーグ宇宙軍基地からFalcon 9を打ち上げ、32基のOneWeb低軌道（LEO）衛星を軌道に投入した",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f02",
+                      "e002:f10"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "このミッションはEutelsatの669基のOneWeb更新プログラムにおける最初の展開であり、既存のOneWebコンステレーション（600基以上）の置き換えと能力向上を目的としている",
+                    "source_fact_ids": [
+                      "e002:f03",
+                      "e002:f05",
+                      "e003:f01",
+                      "e003:f06"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "Falcon 9の1段ブースターは今回が9回目の着陸であり、バンデンバーグへ帰還型（RTLS）で着陸した",
+                    "source_fact_ids": [
+                      "e002:f07",
+                      "e002:f08"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Eutelsatは今後も更新ミッションを継続し、OneWebコンステレーションを通じて政府、航空、海事、企業市場向けのセキュアでレジリエントなLEO接続を提供する計画である",
+                    "source_fact_ids": [
+                      "e002:f06",
+                      "e003:f07",
+                      "e003:f10"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g015",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米5州の財務当局者、Anthropicの主要指数組み入れ延期を要請",
+                "summary_points": [
+                  {
+                    "text": "米5州の財務当局者は、Anthropicの主要指数への採用延期をNasdaqとFTSE Russellに要請した。",
+                    "source_fact_ids": [
+                      "e005:f01",
+                      "e005:f03",
+                      "e005:f06",
+                      "e005:f07"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXの上場後の大幅な株価変動を引き合いに、超大型IPO銘柄の早期組み入れルール見直しを求めている。",
+                    "source_fact_ids": [
+                      "e005:f02",
+                      "e005:f04",
+                      "e005:f09",
+                      "e005:f10",
+                      "e005:f11",
+                      "e005:f14",
+                      "e005:f15",
+                      "e005:f16",
+                      "e005:f17"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "SpaceX株は6月12日に1株135ドルで上場。その後、日中高値225.64ドルまで上昇する一方、安値104.83ドルまで下落するなど、大きく変動した。",
+                    "source_fact_ids": [
+                      "e005:f15",
+                      "e005:f16"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "FTSE Russellは12月11日の取引終了後にAnthropicをラッセル米国指数へ組み入れる計画で、Nasdaqは12月21日の取引開始前にNasdaq100へ追加する予定だ。",
+                    "source_fact_ids": [
+                      "e005:f18"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g014",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"Eutelsat、SpaceXのファルコン9でOneWeb補充ミッションを開始\", \"reasons\": [\"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"ATLANTA – Eutelsatは、OneWebの補充ミッションの最初のものとして12月7日にFalcon 9で32のブロードバンド衛星を打ち上げた。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1268,15 +2724,14 @@
         "events": [
           {
             "event_id": "g017",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "no_material_update",
+            "items": []
           },
           {
             "event_id": "g016",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "segmented review: output exceeded the completion limit"
           }
         ]
       }
@@ -1287,15 +2742,51 @@
         "events": [
           {
             "event_id": "g018",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "アリゾナ州検事総長がコチセ郡のスペースXデータセンター計画に42の質問を提出",
+                "summary_points": [
+                  {
+                    "text": "アリゾナ州検事総長のKris Mayes氏は、コチセ郡のスペースX「Colossus 3」データセンター計画について、42の質問を含む書簡を同社に送付した。",
+                    "source_fact_ids": [
+                      "e001:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Mayes氏は、同社の以前のColossusデータセンターで発生した問題が今回の計画でも起きる可能性があるかを問い、天然ガス発電所の建設や移動式ガスタービンによる電源供給の回避を求めている。",
+                    "source_fact_ids": [
+                      "e001:f08"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Mayesはタンクの用途、数、水量、および再充填頻度を尋ねる。",
+                    "source_fact_ids": [
+                      "e001:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g019",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g019\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g019\", \"title\": \"Mesa市議会、Falcon Field空港への着陸料導入を可決\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"Mesa市議会は2026年12月8日、Falcon Field空港への着陸料導入を全会一致で可決した。\", \"着陸料は2027年2月1日に発効する。\", \"市は空港の財政的持続可能性を確保するため、20年前の土地売却による準備金が枯渇に向かっているとして、着陸料導入を求めている。\"], \"unsupported_point_indexes\": [0, 2, 3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f08\", \"e003:f09\", \"e003:f18\", \"e004:f03\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1306,9 +2797,108 @@
         "events": [
           {
             "event_id": "g020",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "スペースX、ケープカナベラルでの初のスターシップ打ち上げを来月予定",
+                "summary_points": [
+                  {
+                    "text": "スペースXは、初のスーパーヘビーブースターをフロリダのスペース・コーストに向かわせている。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f05",
+                      "e002:f01",
+                      "e002:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "イーロン・マスク氏は、来月ケープカナベラルから初のスターシップ打ち上げが行われると述べた。",
+                    "source_fact_ids": [
+                      "e001:f05",
+                      "e002:f02",
+                      "e002:f12"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "スペースXは、スターシップの運用がフロリダに移ることをX（旧Twitter）で発表した。",
+                    "source_fact_ids": [
+                      "e001:f05",
+                      "e002:f10"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "テキサス州のスターゲートは1年間に25回の打ち上げに認可されているため、スペースXはムスクが目指す週1回のペースに達するために第2の打ち上げプラットフォームが必要です。",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "より多くのフライトは、スペースリンクのV3衛星を意味し、これはスペースXの第3四半期の営業利益の大部分をもたらし、それはT-MobileとViasatにとって重要です。",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "ムスクはテキサス単独では自分のペースに達することができません。FAAは、スペースXのテキサス拠点であるスターゲートを、1年間に最大25回のスターシップ打ち上げに認可しました。",
+                    "source_fact_ids": [
+                      "e001:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "スペースXのアナリスト・レーティングを見る スターリンクには追加の打ち上げが必要 スターリンクのコネクティビティ部門は、スペースXの第3四半期営業利益27.9億ドルのうち23.7億ドルを稼ぎ出した。",
+                    "source_fact_ids": [
+                      "e002:f25"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "アナリストは収益が急上昇すると予想している： スペースX (SPCX): 収益、実績とコンセンサス予想、単位：10億ドル、会計年度2026-2028年 ( TIKR ) この上昇の多くはAIコンピュートのレンタルによるものだ。",
+                    "source_fact_ids": [
+                      "e002:f29"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "9月30日現在、スターリンクはViasatの主要市場の一つである航空機分野で、約12,000機の航空機と契約し、3,800機以上に機器を設置済みだ。",
+                    "source_fact_ids": [
+                      "e002:f38"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -1583,9 +3173,54 @@
           },
           {
             "event_id": "g004",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "日経平均、AI半導体売りで5万9000円割れ、テスラ統合破談とエヌビディア警戒が要因",
+                "summary_points": [
+                  {
+                    "text": "日経平均は取引開始から値を下げ、その後も下げ幅を広げています。",
+                    "source_fact_ids": [
+                      "e007:f01"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "取引時間中に5万9000円を割り込むのは先月27日以来です。",
+                    "source_fact_ids": [
+                      "e007:f02"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "アメリカでは電気自動車大手「テスラ」と宇宙開発企業「スペースX」の経営統合に向けた協議が打ち切られました。",
+                    "source_fact_ids": [
+                      "e007:f04"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "市場関係者は、AI関連の需要拡大への期待がしぼんだことや、アメリカの半導体大手「エヌビディア」の経営を巡る警戒感の広がりが売りにつながっていると指摘しています。",
+                    "source_fact_ids": [
+                      "e007:f05"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "priority",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -1595,34 +3230,188 @@
       "response": {
         "events": [
           {
-            "event_id": "g010",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g009",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
             "event_id": "g007",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "2027年1〜3月期のコアCPI上昇率は3％台前半に高まる見通し",
+                "summary_points": [
+                  {
+                    "text": "2026年10月のコアCPI上昇率は2.2％",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "特殊要因を除いたコアCPI上昇率は3.5％",
+                    "source_fact_ids": [
+                      "e002:f05"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "2027年1〜3月期のコアCPI上昇率は3％台前半に高まる見通し",
+                    "source_fact_ids": [
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g006",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米雇用統計、非農業部門雇用者数が前月比6,000人減と予想外に悪化",
+                "summary_points": [
+                  {
+                    "text": "米11月の非農業部門雇用者数は前月比6,000人減と発表され、市場予想の9万人増を下回った",
+                    "source_fact_ids": [
+                      "e003:f04",
+                      "e003:f21"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "失業率は4.1％から4.0％へ改善した",
+                    "source_fact_ids": [
+                      "e003:f05"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "平均時給は前月比0.2％上昇と予想の0.3％を下回った",
+                    "source_fact_ids": [
+                      "e003:f06"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "9月と10月のNFPが合計7.8万人下方修正され、3カ月平均は4.7万人増と前回発表時の13.7万人増から大きく減速した",
+                    "source_fact_ids": [
+                      "e003:f08"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "それでも、 ドル円は160円を割り込まず、160円台後半で週末を迎えました。",
+                    "source_fact_ids": [
+                      "e003:f10"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "米雇用統計発表当日の市場反応｜ドル円・米国株・金 為替市場：予想外の雇用減でも160円割れを回避 ドル円は雇用統計の発表前に161.17円付近まで上昇しましたが、NFPが予想外のマイナスとなるとドル売りが強まり、一時160.38円付近まで下落しました。",
+                    "source_fact_ids": [
+                      "e003:f21"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "背景には、12月FOMCでの利上げ観測が維持されたことや、米長期金利が低下後も5％前後の高水準にあったことが考えられます。",
+                    "source_fact_ids": [
+                      "e003:f26"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "CFDチャート5分足 外為どっとコム「CFDネクスト」 ※チャート：米国S&P500、米国DJ30、日本N225、金スポット、5分足 外為どっとコム「 株価指数・商品CFDチャート 」 今後の焦点｜12月利上げは維持、来年のペースに変化も 今回の雇用統計を受けても、12月8～9日のFOMCで0.25％の利上げが行われるとの市場の見方は維持されました。",
+                    "source_fact_ids": [
+                      "e003:f39"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "市場の利上げ見通しを判断するうえでは、日本時間12月10日午前4時のFOMC結果と、同日22時30分の米11月消費者物価指数（CPI）が重要になりそうです。",
+                    "source_fact_ids": [
+                      "e003:f43"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "米労働市場の減速が鮮明になった一方、ドル円は160円台を維持しました。",
+                    "source_fact_ids": [
+                      "e003:f46"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g009",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米ドル/円が下落、日本の賃金・GDP発表に伴う介入リスクが円を支持",
+                "summary_points": [
+                  {
+                    "text": "米ドルが上昇の勢いを失い、ドル/円が下落傾向にある",
+                    "source_fact_ids": [
+                      "e005:f01"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g010",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"賃上げが家計の消費を刺激しない構造的背景\", \"reasons\": [\"category_identity\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g008",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"熊本県立大学、2027年4月に日本初の「半導体学部」開設へ\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f01\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1633,21 +3422,148 @@
         "events": [
           {
             "event_id": "g012",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "2027年の不動産税制改正で短期転売への課税強化へ",
+                "summary_points": [
+                  {
+                    "text": "2027年は短期転売への課税強化と相続税の評価ルールの見直しが重なる",
+                    "source_fact_ids": [
+                      "e001:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "中山登志朗氏はLIFULL HOME'S総研フェロー",
+                    "source_fact_ids": [
+                      "e001:f10",
+                      "e001:f08"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "中山氏は国土交通省、経済産業省、東京都の審議会委員などを歴任",
+                    "source_fact_ids": [
+                      "e001:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "上がり続けてきた東京都心6区の中古マンション価格が、今年2月をピークに1500万円ほど下がっています。",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "2014年9月にHOME'S総研副所長に就任。",
+                    "source_fact_ids": [
+                      "e001:f10"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g011",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "日本人の魚介類消費量は23年間で約半減、漁業就業者は10年間で約33％減少",
+                "summary_points": [
+                  {
+                    "text": "日本人1人当たりの年間魚介類消費量は2001年から2024年までの23年間で、40.2kgから21.3kgへと約47％減少している。",
+                    "source_fact_ids": [
+                      "e002:f10"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "水産庁「令和7年度水産白書・水産物消費の状況」を引用。",
+                    "source_fact_ids": [
+                      "e002:f15"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "日本の漁業就業者数は2010年の202,880人から2020年の135,660人へと、わずか10年間で約67,000人、約33％減少している。",
+                    "source_fact_ids": [
+                      "e002:f18"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "cultural_or_audience_signal",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g013",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "日本の半導体サプライチェーン現地化：政府が2030年までに国内生産の売上高15兆円以上を目標に掲げる",
+                "summary_points": [
+                  {
+                    "text": "日本の半導体サプライチェーン国内現地化市場について、KDマーケットインサイツが解説した",
+                    "source_fact_ids": [
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "政府は2030年までに国内生産の半導体関連売上高15兆円以上を目標に掲げている",
+                    "source_fact_ids": [
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "Rapidusは一部先端品の生産が2028年度以降に延期の可能性と、ロイターが報じた",
+                    "source_fact_ids": [
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -1660,7 +3576,7 @@
             "event_id": "g014",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"大日本印刷、埼玉県ふじみ野市の上福岡工場に半導体関連事業の新棟を建設\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1790,15 +3706,91 @@
         "events": [
           {
             "event_id": "g004",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "YOASOBI、東京ドーム公演で高さ25メートルの空中移動演出を実施",
+                "summary_points": [
+                  {
+                    "text": "YOASOBIが東京ドーム公演で高さ25メートルまで上昇する空中移動演出を実施した。",
+                    "source_fact_ids": [
+                      "e001:f10",
+                      "e002:f33"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Ayaseは高所恐怖症で前回の気球演出は高さ5メートルまでだったが、今回のツアーに向けて克服した。",
+                    "source_fact_ids": [
+                      "e001:f10",
+                      "e002:f33"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "HEART BEAT M15. あの夢をなぞって M16. セブンティーン M17. アイドル M18. 群青 M19. 咲き誇れ EN01.",
+                    "source_fact_ids": [
+                      "e002:f47"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g005",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "YOASOBI、2027年秋に自身初のツーマン・アリーナ・ツアー開催を発表",
+                "summary_points": [
+                  {
+                    "text": "2027年10月より全国6都市で計12公演を開催するYOASOBI初のツーマン・アリーナ・ツアー「YOASOBI 2MAN ARENA TOUR 2027」を発表した。",
+                    "source_fact_ids": [
+                      "e003:f07"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "2026年には自身最大規模の北米アリーナツアーを成功に収め、満を持して臨んだ国内5大ドーム公演では、大阪・名古屋・北海道・福岡・東京公演を各都市2日間実施し、延べ32万人を動員した。",
+                    "source_fact_ids": [
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "場内に一歩足を踏み入れると、客席を埋め尽くした5万人の熱気に包まれる。",
+                    "source_fact_ids": [
+                      "e003:f18"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -1808,22 +3800,118 @@
       "response": {
         "events": [
           {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "軍民両用技術の輸出管理強化、来年1月30日開始",
+                "summary_points": [
+                  {
+                    "text": "来年1月30日、外為法に基づき軍民両用技術の輸出管理が強化される。",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e004:f03",
+                      "e005:f03"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e004",
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "対象となるのは、日本が輸出管理が適切と認める米国や韓国など27カ国を除いた国・地域。",
+                    "source_fact_ids": [
+                      "e002:f05",
+                      "e004:f06",
+                      "e005:f06"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e004",
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "民間企業が外国に技術を移転する場合の事前報告義務に、電気自動車（EV）向け電池や半導体製造装置などの生産に必要な六つの技術が加わる。",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e004:f02",
+                      "e005:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e004",
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "2024年12月に始まった枠組みで、経済産業省が技術を移す前に取引を把握し、技術流出の防止策を協議する。",
+                    "source_fact_ids": [
+                      "e002:f06",
+                      "e004:f07",
+                      "e005:f07"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e004",
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "中国がハイテク製品に不可欠なレアアース（希土類）の対日輸出規制を続けており、事業継続を目的に海外生産に乗り出さざるを得ない事態にも対応する。",
+                    "source_fact_ids": [
+                      "e002:f03",
+                      "e004:f04",
+                      "e005:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e004",
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "ロシアへの迂回流出の懸念も念頭にある。",
+                    "source_fact_ids": [
+                      "e002:f04",
+                      "e004:f05",
+                      "e005:f05"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e004",
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "知っておきたい、「相談」の大切さ 大学特集〜大学教育の未来を探る〜 創業5年で売り上げ50億円達成の背景に「自責」の精神 渡辺喜久男会長と塚本拓夢オーナーが「おたからや」の成功を語る 「おたからや」に学ぶ、FC経営成功の秘訣 大畑典道オーナーと渡辺喜久男会長が本音で語る 幅広い知識と技術で、顧客の省エネを支え続ける 最前線で奮闘するKenesの社員たち 幅広い分野の革新的で優れたサービスを募集 第6回日本サービス大賞エントリー受付開始 [PR]特別企画をもっと見る ピックアップ求人情報 「データ入力/一般事務」20代女子活躍中!",
+                    "source_fact_ids": [
+                      "e002:f08"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g002",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g001",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"米国のAIチップ輸出規制がASEANのデータセンター投資とFDIに与える影響\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"米国産業安全保障局の11月16日の措置は、米国以外の本拠地を持たない買主に対し、シンガポール、マレーシア、タイ、インドネシア、ブラジルへの先進AIチップの輸送にライセンスを求める。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f25\"]}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g003",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"中国、自動車製造手法を活用した自爆無人機の量産能力を公開\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1832,6 +3920,376 @@
       "request_id": "asia-02-fed1e2ccba895eaf",
       "response": {
         "events": [
+          {
+            "event_id": "g008",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "中国企業、米国のAIチップ輸出規制を迂回する合意と東南アジアへの米国資金流入",
+                "summary_points": [
+                  {
+                    "text": "中国企業が中国政府とエヌビディア（NVIDIA）間の非公開合意を利用して、米国のAIチップの輸出規制を迂回していたことが分かった。",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "エヌビディアは2020年に買収したイスラエルの半導体企業メラノックス（Mellanox）の技術を米国に移転しないという内容で、中国政府と法的拘束力のある合意を結んだ。",
+                    "source_fact_ids": [
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "中国企業は米国の対中輸出規制の対象ではないH800などの低スペックチップでサーバーを構成した。",
+                    "source_fact_ids": [
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "昨年初めに米国のAIモデルに匹敵する性能を披露した中国企業「ディープシーク（DeepSeek）」は、技術報告書でメラノックスの技術で接続された低スペックのエヌビディア製チップを使用したと明らかにした。",
+                    "source_fact_ids": [
+                      "e002:f11"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "東南アジアのデータセンターに約75億ドル（約1兆2000億円）の米国資金が流入した。",
+                    "source_fact_ids": [
+                      "e002:f12",
+                      "e002:f18"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "米紙ニューヨーク・タイムズ（NYT）は、マレーシア・シンガポール・インドネシアなどに建設された大規模データセンター85カ所のうち29カ所が、中国資本が持ち分を保有する企業、または中国企業を顧客とする企業によって建設されたと推算した。",
+                    "source_fact_ids": [
+                      "e002:f13"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "米シンクタンク「技術・国家戦略センター」によると、中国企業は東南アジア全体のコンピューティング資源の約60％を使用していると推計されている。",
+                    "source_fact_ids": [
+                      "e002:f15"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "中国と関係のあるデータセンター事業の約50％は何らかの形で米国から投資を受けている。",
+                    "source_fact_ids": [
+                      "e002:f17"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "米投資ファンド「ベインキャピタル」は2017年、データセンター開発会社ブリッジ・データセンターズの設立を支援した。",
+                    "source_fact_ids": [
+                      "e002:f20"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "同社は2022年、マレーシアにバイトダンスが使用する大規模施設を開設した。",
+                    "source_fact_ids": [
+                      "e002:f21"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "米投資ファンド「ベインキャピタル」の投資資金の一部は、カリフォルニア州やイリノイ州などの公的年金運用機関が投資したアジアファンドから調達された。",
+                    "source_fact_ids": [
+                      "e002:f22"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "米国人の年金と退職資金が、米国の輸出規制を迂回するために作られたビジネスモデルに巻き込まれることになった。",
+                    "source_fact_ids": [
+                      "e002:f23"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "シンガポールのクラウドコンピューティング企業メガスピード（Megaspeed）も、エヌビディア創業者のジェンスン・フアン氏と不倫関係にあったアリス・フアン氏が役員を務めていた企業として確認された。",
+                    "source_fact_ids": [
+                      "e002:f24",
+                      "e002:f25"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "cultural_or_audience_signal",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g007",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米国の対中AI半導体輸出規制の精査がAMDにも及ぶ",
+                "summary_points": [
+                  {
+                    "text": "米国の対中半導体輸出規制の精査の対象がAMDにも広がっている",
+                    "source_fact_ids": [
+                      "e003:f01",
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "AMDの中国・香港向け売上は2025年通期で22%を占める",
+                    "source_fact_ids": [
+                      "e003:f02",
+                      "e003:f06"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "その中心はPCやゲーム機向けで、AIデータセンターGPUへの依存度は低い",
+                    "source_fact_ids": [
+                      "e003:f02",
+                      "e003:f08",
+                      "e003:f09",
+                      "e003:f10",
+                      "e003:f11"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "AMDは規制の影響と無縁ではないとし、2025年にMI308の輸出許可要件適用に伴い約4億4000万ドルを計上した",
+                    "source_fact_ids": [
+                      "e003:f19",
+                      "e003:f20",
+                      "e003:f21",
+                      "e003:f22",
+                      "e003:f23",
+                      "e003:f24",
+                      "e003:f25",
+                      "e003:f26",
+                      "e003:f27",
+                      "e003:f28",
+                      "e003:f29",
+                      "e003:f30",
+                      "e003:f31",
+                      "e003:f32",
+                      "e003:f33",
+                      "e003:f34",
+                      "e003:f35"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "cultural_or_audience_signal",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "NVIDIA台湾法人社員ら、米輸出規制対象AIサーバー74台を中国へ密輸出",
+                "summary_points": [
+                  {
+                    "text": "NVIDIA台湾法人社員らが、米国の輸出規制対象である最先端AI半導体を搭載したサーバー74台を中国に密輸出した容疑で起訴された。",
+                    "source_fact_ids": [
+                      "e004:f01",
+                      "e004:f04"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "密輸出されたサーバーはスーパーマイクロ製AIサーバー74台で、NVIDIAのGPU「ブラックウェル」シリーズB300が搭載されていた。",
+                    "source_fact_ids": [
+                      "e004:f05",
+                      "e004:f06"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "被告らは昨年からAIサーバー130台の取引に関与し、そのうち74台を中国に不正に搬出した。",
+                    "source_fact_ids": [
+                      "e004:f07",
+                      "e004:f08"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "彼らは犯行に加担した見返りとして34億円相当の不当利得を得ていた。",
+                    "source_fact_ids": [
+                      "e004:f09"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "NVIDIAはジェンスン・フアンCEOに対する独立調査を理由に四半期報告書の開示を延期し、台湾地域の輸出規制適合性と財務への影響を再評価している。",
+                    "source_fact_ids": [
+                      "e004:f10",
+                      "e004:f11"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "8人はエヌビディアの現地社員を中心に取引先関係者らと共謀し、米国の対中半導体輸出規制に違反した疑いが持たれている。",
+                    "source_fact_ids": [
+                      "e004:f04"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g004",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "中国の対外貿易、前11か月で20.8%増",
+                "summary_points": [
+                  {
+                    "text": "中国の対外貿易は2026年第1四半期から11か月間で20.8%増加。輸出入は前年同期比で20.8%増の49.8兆元（約7.43兆米ドル）。輸入は24.6%増、輸出は18.1%増。",
+                    "source_fact_ids": [
+                      "e006:f01",
+                      "e006:f02"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g006",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "政府、EV電池や半導体製造装置など6技術の輸出管理を強化",
+                "summary_points": [
+                  {
+                    "text": "政府が軍民両用技術の輸出管理を強化する。",
+                    "source_fact_ids": [
+                      "e007:f01",
+                      "e007:f05"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "民間企業が外国に技術を移転する際の事前報告義務に、EV向け電池や半導体製造装置などの生産に必要な6技術を追加し、外為法に基づき来年1月30日から開始する。",
+                    "source_fact_ids": [
+                      "e007:f02",
+                      "e007:f06",
+                      "e007:f07"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "これまでに炭素繊維や永久磁石などに関する24技術が指定されている。",
+                    "source_fact_ids": [
+                      "e007:f10"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "中国によるレアアースの対日輸出規制の継続や、ロシアへの迂回流出への懸念が背景にある。",
+                    "source_fact_ids": [
+                      "e007:f04",
+                      "e007:f11",
+                      "e007:f13"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "経済産業省が技術移転の前に取引を把握し、技術流出の防止策を協議する仕組みだ。",
+                    "source_fact_ids": [
+                      "e007:f09"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
           {
             "event_id": "g011",
             "decision": "pending_validation",
@@ -1842,43 +4300,13 @@
             "event_id": "g009",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"中国、2027年の政策姿勢を維持、財政政策を「有効」と意味\", \"reasons\": [\"title_copy\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g010",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g008",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g007",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g005",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g004",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g006",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"インド市場、ドル売りと原油安で買い先行\", \"reasons\": [\"macro_subject_relevance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1887,6 +4315,65 @@
       "request_id": "asia-03-7490ffab73d7576f",
       "response": {
         "events": [
+          {
+            "event_id": "g013",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米国のAIチップ輸出規制強化により、中国の密輸ルートが東南アジアから欧州へシフト",
+                "summary_points": [
+                  {
+                    "text": "米国は2026年11月中旬、東南アジアやラテンアメリカ諸国へのハイエンドAIチップ輸出管理を大幅に強化し、不正転売や遠隔計算力レンタルの抜け穴対策を実施した",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "従来の中継拠点であるシンガポール、マレーシア、タイ、インドネシアが輸出管理の対象となり、11月16日よりこれら諸国へのハイエンドAIチップ輸出に米国側の特別許可証の取得が必須となった",
+                    "source_fact_ids": [
+                      "e002:f06",
+                      "e002:f08",
+                      "e002:f20"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "中国のAIチップバイヤーや闇の仲介業者は、東南アジアのルートが封鎖されたことを受け、調達と密輸の拠点を英国、フランス、ドイツ、デンマークなどの欧州諸国へとシフトさせている",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e002:f05",
+                      "e002:f09",
+                      "e002:f11"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "中国のブラック市場における「RTX 5090」の価格が直近で最大150%も高騰し、NVIDIAの中国向け特例版「RTX Pro 5500」の出荷見送りも伝えられている",
+                    "source_fact_ids": [
+                      "e002:f03",
+                      "e002:f12",
+                      "e002:f13"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "cultural_or_audience_signal",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
           {
             "event_id": "g016",
             "decision": "pending_validation",
@@ -1898,12 +4385,6 @@
             "decision": "pending_validation",
             "items": [],
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-          },
-          {
-            "event_id": "g013",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
           },
           {
             "event_id": "g015",
@@ -1928,7 +4409,7 @@
             "event_id": "g018",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g018\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g018\", \"title\": \"Nvidia GPUレンタル価格が輸出管理規制の影響で下落、中国関連需要の減少と代替需要の動向\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"オンデマンド価格も同方向に推移：Ornnデータによると、11月8日から11月24日の間にB200の1時間あたりのレンタル料は8.8%下落し、9.94ドルから9.07ドルとなった。\", \"輸出規制が主要顧客基盤を乱した：11月19日に発効した米国の規制は、海外データセンターの高度な計算能力が中国やその他の制限された目的地に拠点を置く企業向けに向けられている場合、認証を必要とする。\"], \"unsupported_point_indexes\": [1, 4], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f05\", \"e004:f07\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g018\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g018\", \"title\": \"Nvidia GPUレンタル価格が輸出管理規制の影響で下落、中国関連需要の減少と代替需要の動向\", \"reasons\": [\"unsupported_summary_point\", \"unknown_topic_value\"], \"unsupported_facts\": [\"Ornnデータによると、11月8日から11月24日の間に、B200の1時間あたりのレンタル料金は8.8%下落し、9.94ドルから9.07ドルとなった。\", \"11月19日に発効した米国の規則は、海外データセンターの高度な計算能力が中国やその他の制限された目的地に拠点を置く企業向けに向けられている場合、認証を必要とする。\"], \"unsupported_point_indexes\": [1, 3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g017",
@@ -1998,7 +4479,7 @@
             "event_id": "g021",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g021\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g021\", \"title\": \"米国 MATCH 法案が ASML の中国向け DUV リソグラフィ設備販売と保守を制限へ\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"ASMLの2026年の見通しは収入430億～450億ドルを示しており、2027年にはEUVおよび浸漬DUVの両方で30%のキャパシティ増を計画している。\"], \"unsupported_point_indexes\": [4], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g021\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g021\", \"title\": \"米国 MATCH 法案が ASML の中国向け DUV リソグラフィ設備販売と保守を制限へ\", \"reasons\": [\"unsupported_summary_point\", \"unknown_topic_value\"], \"unsupported_facts\": [\"ASMLの2026年の見通しは収入430億～450億ドルを示しており、2027年にはEUVおよび浸漬DUVの両方で30%のキャパシティ増を計画している。\"], \"unsupported_point_indexes\": [3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g023",
@@ -2027,33 +4508,262 @@
         "events": [
           {
             "event_id": "g028",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "オランダ、米MATCH法の対中ASML規制強化案に反発",
+                "summary_points": [
+                  {
+                    "text": "オランダは、米国の対中ASML規制強化を求めるMATCH法（ハードウェア規制の多国間調整法）に反対し、貿易相がワシントンで交渉を行う",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e001:f04",
+                      "e001:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "オランダはすでにASMLの最先端機材の対中輸出を制限しているが、同法はより低い技術レベルの機材や関連サービスにも制限を拡大する可能性がある",
+                    "source_fact_ids": [
+                      "e001:f06",
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "オランダ首相は同法を「極めて不適切」と批判し、単一の国による領域外適用を懸念している",
+                    "source_fact_ids": [
+                      "e001:f12",
+                      "e001:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "欧州当局は、同盟国の企業に米国が制限を課すことが主権を損なうと懸念している",
+                    "source_fact_ids": [
+                      "e001:f12"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "ASMLは、最も高度なコンピュータチップの製造に不可欠な極端紫外線リソグラフィマシンを生産できる唯一の企業であるため、世界的半導体産業にとって特に重要である。",
+                    "source_fact_ids": [
+                      "e001:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Reutersによると、中国はASMLにとって依然として重要な市場であり、その売上の約20％を占めている。",
+                    "source_fact_ids": [
+                      "e001:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g029",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ASML、米MATCH法が中国向けサービスに適用される懸念で対米対応",
+                "summary_points": [
+                  {
+                    "text": "米MATCH法が議会で審議中で、ASMLの中国向けサービス（既存機器のメンテナンスを含む）への輸出規制を強化する可能性がある",
+                    "source_fact_ids": [
+                      "e002:f03",
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ASMLの中国事業は同社の売上の約20%を占め、米MATCH法は既存機器のメンテナンスを含むサービス規制を強化し、オランダも追随を求められる",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e002:f03"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "オランダの貿易相は12月4日の修正案を依然として受け入れられないとし、首相は米議会に法案の却下を求めている",
+                    "source_fact_ids": [
+                      "e002:f06",
+                      "e002:f07"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "米下院は12月3日、MATCH法の通過に反対する党派を超えた動議を送付し、ASMLを含むオランダ半導体産業への損害を警告した",
+                    "source_fact_ids": [
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ニュースストリート・リサーチがASMLの評価を「ニュートラル」から「買い」に引き上げ、翌日には同社の株価が1.4%上昇した",
+                    "source_fact_ids": [
+                      "e002:f10",
+                      "e002:f11"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ASMLはオランダ技術部門の削減人員を当初の1,300人から441人に削減する計画に変更した",
+                    "source_fact_ids": [
+                      "e002:f12",
+                      "e002:f13"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g026",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米議会、NVIDIAとASML向け中国向けAIチップ・製造装置輸出規制を前進",
+                "summary_points": [
+                  {
+                    "text": "米議会はNVIDIAとASMLに対し、中国向けのターゲットAIチップおよび半導体製造装置の販売をブロックする輸出規制を前進させている",
+                    "source_fact_ids": [
+                      "e005:f02",
+                      "e006:f03",
+                      "e007:f01"
+                    ],
+                    "evidence_ids": [
+                      "e005",
+                      "e006",
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "同規制はNVIDIAの中国における高度AIプロセッサ販売能力をさらに制限し、ASMLの半導体製造装置販売を制限するものである",
+                    "source_fact_ids": [
+                      "e005:f03",
+                      "e006:f04",
+                      "e007:f03"
+                    ],
+                    "evidence_ids": [
+                      "e005",
+                      "e006",
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "これらは米国とオランダが既に課している輸出制限に基づき、中国のAIおよび半導体産業の中核技術を対象としている",
+                    "source_fact_ids": [
+                      "e005:f04",
+                      "e006:f05",
+                      "e007:f03"
+                    ],
+                    "evidence_ids": [
+                      "e005",
+                      "e006",
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "同規制は野党を含む両党派の支持を得ている",
+                    "source_fact_ids": [
+                      "e005:f05",
+                      "e006:f06",
+                      "e007:f02"
+                    ],
+                    "evidence_ids": [
+                      "e005",
+                      "e006",
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "NVIDIAにとっては、AI製品の重要な市場へのアクセスが減少し、将来の売上成長に影響を与える可能性がある",
+                    "source_fact_ids": [
+                      "e005:f06",
+                      "e006:f07",
+                      "e007:f05",
+                      "e007:f07"
+                    ],
+                    "evidence_ids": [
+                      "e005",
+                      "e006",
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "市場はこれらの動きをNVIDIAの2026年末時点での市場評価額が4兆ドルを下回る可能性を高める要因と解釈している",
+                    "source_fact_ids": [
+                      "e007:f04",
+                      "e007:f06"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "米国議会はNvidiaとASMLの中国向け販売をブロックする輸出管理規制を通過させる見通しである。",
+                    "source_fact_ids": [
+                      "e007:f09"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g027",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g027\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g027\", \"title\": \"台湾、米国のAIチップ輸出管理強化に協力し、規制拡大を検討\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g025",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g026",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g025\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g025\", \"title\": \"台湾、米国の中国向けAIチップ規制に合わせ18品目を追加\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -2266,13 +4976,13 @@
             "event_id": "g003",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"WesBanco、四半期配当を再び増額\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g004",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"金価格、FOMC決定とNVIDIA株安の影響で動揺\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f22\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -2281,6 +4991,141 @@
       "request_id": "north_america-03-a3a4f3a4da53ccd4",
       "response": {
         "events": [
+          {
+            "event_id": "g007",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米連邦準備制度理事会（FRB）12月9日の会合",
+                "summary_points": [
+                  {
+                    "text": "連邦準備制度理事会は12月9日に会合を開き、金利を引き上げるかどうかを決定する。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02",
+                      "e001:f03",
+                      "e001:f04",
+                      "e001:f06",
+                      "e001:f07",
+                      "e001:f08",
+                      "e001:f09",
+                      "e001:f10",
+                      "e001:f11",
+                      "e001:f12",
+                      "e001:f13",
+                      "e001:f14",
+                      "e001:f15",
+                      "e001:f16",
+                      "e001:f17",
+                      "e001:f18",
+                      "e001:f19",
+                      "e001:f20",
+                      "e001:f21",
+                      "e001:f22",
+                      "e001:f23",
+                      "e001:f24",
+                      "e001:f25",
+                      "e001:f26",
+                      "e001:f27",
+                      "e001:f28",
+                      "e001:f29",
+                      "e001:f30",
+                      "e001:f31",
+                      "e001:f32",
+                      "e001:f33",
+                      "e001:f34",
+                      "e001:f35",
+                      "e001:f36",
+                      "e001:f37",
+                      "e001:f38",
+                      "e001:f39",
+                      "e001:f40"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g006",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米連邦準備制度理事会、3回連続の利上げを控え、インフレ抑制の見通しに不透明さ",
+                "summary_points": [
+                  {
+                    "text": "米連邦準備制度理事会は来週の会合で利上げを予想しており、3回連続の利上げとなる可能性がある。",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f03",
+                      "e003:f05"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "米連邦準備制度理事会の好むインフレ指標であるPCE物価指数は10月に前年比3.3%と3年ぶりの高水準となり、月次で3か月連続で0.3%上昇した。",
+                    "source_fact_ids": [
+                      "e002:f05",
+                      "e002:f06"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "米連邦準備制度理事会の内部モデルでは、インフレの要因を供給ショックと需要要因で意見が分かれており、利上げがタリフや原油価格の上昇を解消できないと指摘されている。",
+                    "source_fact_ids": [
+                      "e003:f03",
+                      "e003:f08",
+                      "e003:f09",
+                      "e003:f12"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "米連邦準備制度理事会はAI関連のインフラ投資が経済成長とインフレの両方を押し上げていると認識しており、利上げがAIセクターの脆弱性を露呈させるリスクがあると懸念している。",
+                    "source_fact_ids": [
+                      "e002:f21",
+                      "e002:f22",
+                      "e002:f28",
+                      "e003:f25",
+                      "e003:f26",
+                      "e003:f29"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "しかし政策当局者はどの程度積極的に対応すべきかで意見が分かれ、バージニア州リスビル連邦準備銀行総裁リサ・クックとクリーブランド連邦準備銀行総裁ベス・ハマックが反対し、「今週の会合で連邦基金金利の目標範囲を0.25パーセントポイント引き上げることを好む」と、連邦準備制度理事会は声明で述べた。",
+                    "source_fact_ids": [
+                      "e003:f31"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "priority",
+                "change_class": "new_event"
+              }
+            ]
+          },
           {
             "event_id": "g008",
             "decision": "publish",
@@ -2319,18 +5164,6 @@
             "decision": "pending_validation",
             "items": [],
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-          },
-          {
-            "event_id": "g007",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g006",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -2341,9 +5174,110 @@
         "events": [
           {
             "event_id": "g010",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米雇用統計、求人770万件と雇用6000人減の逆説、フィデリティが構造的変化を警告",
+                "summary_points": [
+                  {
+                    "text": "米国の求人件数は10月に770万件と2年ぶりの高水準に達した",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "11月の雇用は6000人減となり、エコノミスト予想の約9万人増を大きく下回った",
+                    "source_fact_ids": [
+                      "e001:f08",
+                      "e001:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "過去1年間の月平均採用数は6万7000人で、2023〜24年の16万6000人ペースから落ち込んでいる",
+                    "source_fact_ids": [
+                      "e001:f09",
+                      "e001:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "フィデリティ・インベストメンツは求人と雇用の乖離の背景に移民減少、退職者の増加、労働者の流動性低下を挙げている",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e001:f19",
+                      "e001:f20",
+                      "e001:f21"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "失業率は11月に4.0%と1年前の4.5%から低下した",
+                    "source_fact_ids": [
+                      "e001:f11",
+                      "e001:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "労働参加率は61.8%で、1年前の62.5%から低下した",
+                    "source_fact_ids": [
+                      "e001:f27",
+                      "e001:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "賃金上昇率は3%にとどまり、家計の緩衝材にはならない",
+                    "source_fact_ids": [
+                      "e001:f04",
+                      "e001:f29",
+                      "e001:f30"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "市場は12月のFRBによる0.25ポイント利上げを94.6%の確率で織り込んでいる",
+                    "source_fact_ids": [
+                      "e001:f04",
+                      "e001:f40"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "CMEグループのFedWatchツールによると、12月9日の会合で0.25ポイントの利上げが実施される確率は12月4日時点で94.6%と、前日の92.5%から上昇した",
+                    "source_fact_ids": [
+                      "e001:f40"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }

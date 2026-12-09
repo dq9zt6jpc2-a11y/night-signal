@@ -4,21 +4,38 @@
   "evidence_sha256": "770d868005b909e09decfd0a9a5017d1bf9b126c96e774882fa798da40de8574",
   "requests": 50,
   "candidate_events": 144,
-  "published_cards": 26,
-  "reader_update_cards": 26,
-  "reader_duplicate_groups": [],
-  "pending_events": 118,
+  "published_cards": 75,
+  "reader_update_cards": 74,
+  "reader_duplicate_groups": [
+    {
+      "rule": "origin:spacex-tesla-terminated-combination-talks-2026-12-07",
+      "verified_origin": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077534/spcx-20261207.htm",
+      "lead": "auto-21f87731586f-2026-12-09.html",
+      "related": [
+        "auto-a407cd42b0aa-2026-12-09.html"
+      ],
+      "events_by_slug": {
+        "auto-21f87731586f-2026-12-09.html": [
+          "spacex-07-101b19b7672ac7da:g011"
+        ],
+        "auto-a407cd42b0aa-2026-12-09.html": [
+          "spacex-07-101b19b7672ac7da:g012"
+        ]
+      }
+    }
+  ],
+  "pending_events": 68,
   "artifact_binding": {
     "schema": "night-signal-edition-binding-v1",
     "issue_date": "2026-12-09",
     "sha256": {
       "evidence.json": "770d868005b909e09decfd0a9a5017d1bf9b126c96e774882fa798da40de8574",
       "editor_packet.json": "391334c8e00dc21a94426d188f24250b1d580ebe4d5ba2afa2884c29b627d271",
-      "editor_review.json": "f470a968795409c95f683b9a7e2feb2bf6f5dbac67dc4396cf5d57d0d5f29845",
-      "issue.json": "43c7df8b10a65845e67363b277b93fe2c10c5e2cb26c9cdf6374e97edbf88299"
+      "editor_review.json": "8f3a8369d4468e067ec86f1eebea233ffb71d186f92c2d4c5b11102ec2d7f6d5",
+      "issue.json": "e77cc1ccf0726933e2cd1bde9087e97a810005b5cceccb5f23d16e3111c653db"
     }
   },
-  "excluded_events": 0,
+  "excluded_events": 1,
   "model_requests_from_repository": 0,
   "additional_paid_api_requests": 0,
   "category_audit": [
@@ -83,10 +100,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 5,
       "decisions": {
-        "publish": 6,
-        "pending_validation": 24
+        "publish": 16,
+        "pending_validation": 14
       },
-      "final_cards": 6,
+      "final_cards": 16,
       "source_checks": 12,
       "unavailable_sources": 0,
       "resolved_searches": 36,
@@ -126,7 +143,7 @@
       "depth_recovery_targeted_queries": 12,
       "depth_recovery_specialist_resolved_candidates": 1,
       "depth_recovery_fallback_queries": 12,
-      "pending_validation": 24,
+      "pending_validation": 14,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -349,10 +366,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 3,
       "decisions": {
-        "publish": 2,
-        "pending_validation": 23
+        "publish": 11,
+        "pending_validation": 14
       },
-      "final_cards": 2,
+      "final_cards": 11,
       "source_checks": 12,
       "unavailable_sources": 3,
       "resolved_searches": 38,
@@ -392,7 +409,7 @@
       "depth_recovery_targeted_queries": 6,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 23,
+      "pending_validation": 14,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -448,13 +465,14 @@
       "watch_topics_unverified": [],
       "body_events": 21,
       "body_events_without_previous_updates": 12,
-      "no_material_body_events_without_previous_updates": 0,
+      "no_material_body_events_without_previous_updates": 1,
       "headline_only_events": 1,
       "decisions": {
-        "pending_validation": 21,
-        "publish": 1
+        "pending_validation": 12,
+        "publish": 9,
+        "no_material_update": 1
       },
-      "final_cards": 1,
+      "final_cards": 9,
       "source_checks": 14,
       "unavailable_sources": 2,
       "resolved_searches": 48,
@@ -507,7 +525,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 21,
+      "pending_validation": 12,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -550,10 +568,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 0,
       "decisions": {
-        "publish": 4,
-        "pending_validation": 10
+        "publish": 11,
+        "pending_validation": 3
       },
-      "final_cards": 4,
+      "final_cards": 11,
       "source_checks": 11,
       "unavailable_sources": 3,
       "resolved_searches": 20,
@@ -602,7 +620,7 @@
       "depth_recovery_targeted_queries": 6,
       "depth_recovery_specialist_resolved_candidates": 1,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 10,
+      "pending_validation": 3,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -653,10 +671,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 0,
       "decisions": {
-        "publish": 2,
-        "pending_validation": 3
+        "publish": 4,
+        "pending_validation": 1
       },
-      "final_cards": 2,
+      "final_cards": 4,
       "source_checks": 10,
       "unavailable_sources": 7,
       "resolved_searches": 22,
@@ -683,7 +701,7 @@
       "depth_recovery_targeted_queries": 8,
       "depth_recovery_specialist_resolved_candidates": 12,
       "depth_recovery_fallback_queries": 8,
-      "pending_validation": 3,
+      "pending_validation": 1,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -742,10 +760,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 3,
       "decisions": {
-        "pending_validation": 28,
-        "publish": 1
+        "publish": 11,
+        "pending_validation": 18
       },
-      "final_cards": 1,
+      "final_cards": 11,
       "source_checks": 21,
       "unavailable_sources": 7,
       "resolved_searches": 19,
@@ -789,7 +807,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 10,
-      "pending_validation": 28,
+      "pending_validation": 18,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -857,11 +875,11 @@
           "titles": [
             "Netherlands Pushes Back Against US Bill Seeking Tighter Restrictions On ASML’s China Business"
           ],
-          "decision": "pending_validation",
+          "decision": "publish",
           "body_source_count": 1,
           "primary_body_available": false,
           "primary_body_cited": false,
-          "published": false,
+          "published": true,
           "analysis_published": false,
           "had_previous_updates": false
         },
@@ -871,11 +889,11 @@
           "titles": [
             "ASML's China Servicing Business Emerges as Flashpoint While Dutch Restructuring Shrinks"
           ],
-          "decision": "pending_validation",
+          "decision": "publish",
           "body_source_count": 1,
           "primary_body_available": false,
           "primary_body_cited": false,
-          "published": false,
+          "published": true,
           "analysis_published": false,
           "had_previous_updates": false
         },
@@ -915,11 +933,11 @@
             "Congress Advances Export Controls Blocking Nvidia and ASML Sales of AI Chips to China",
             "Congress on track to pass export controls blocking Nvidia and ASML sales to China"
           ],
-          "decision": "pending_validation",
+          "decision": "publish",
           "body_source_count": 3,
           "primary_body_available": false,
           "primary_body_cited": false,
-          "published": false,
+          "published": true,
           "analysis_published": false,
           "had_previous_updates": false
         }
@@ -962,10 +980,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 1,
       "decisions": {
-        "publish": 4,
-        "pending_validation": 6
+        "publish": 7,
+        "pending_validation": 3
       },
-      "final_cards": 4,
+      "final_cards": 7,
       "source_checks": 20,
       "unavailable_sources": 3,
       "resolved_searches": 36,
@@ -1021,7 +1039,7 @@
       "depth_recovery_targeted_queries": 6,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 6,
+      "pending_validation": 3,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
