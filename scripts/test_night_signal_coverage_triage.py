@@ -56,6 +56,11 @@ class TriageTest(unittest.TestCase):
         self.assertEqual(sum(len(c["unresolved_query_observations"]) for c in result["rows"].values()),31)
         for lane,count in {"source_recovery":14,"resource_or_time":46,"editorial_or_validation":4}.items():
             self.assertEqual(sum(c["editorial_pending"].get(lane,0) for c in result["rows"].values()),count)
+        work=[w for row in result["rows"].values() for w in row["pending_work"]]
+        self.assertEqual(len({(w["request_id"],w["event_id"]) for w in work}),64)
+        self.assertEqual(sum(w["next_action"]=="retrieve_original_before_review" for w in work),14)
+        self.assertEqual(sum(w["next_action"].startswith("wait_for_verified_capacity") for w in work),46)
+        self.assertEqual(sum(w["next_action"].startswith("repair_this_event") for w in work),4)
         self.assertEqual(result["independent_reviewed_case_count"],3)
         self.assertTrue(all(c["independent_recall"]=="unmeasured" for c in result["rows"].values()))
         self.assertEqual(sum(len(e["reader_cards"]) for c in result["rows"].values()
@@ -67,12 +72,14 @@ class TriageTest(unittest.TestCase):
             self.skipTest("needs the exact sealed read-only input set")
         with tempfile.TemporaryDirectory() as d:
             tmp=Path(d)
-            for n in ("editor_packet","editor_review","issue","plus_review_receipt","eval_report"):
+            for n in ("evidence","editor_packet","editor_review","issue","plus_review_receipt","eval_report"):
                 (tmp/(n+".json")).write_bytes((path/(n+".json")).read_bytes())
-            with (tmp/"issue.json").open("ab") as f:
-                f.write(b" ")
-            with self.assertRaisesRegex(ValueError,"wrong edition"):
-                triage(tmp,path/"config.json")
+            for name in ("issue.json","evidence.json"):
+                old=(tmp/name).read_bytes()
+                (tmp/name).write_bytes(old+b" ")
+                with self.assertRaisesRegex(ValueError,"wrong edition or altered "+name):
+                    triage(tmp,path/"config.json")
+                (tmp/name).write_bytes(old)
 
 
 if __name__ == "__main__":

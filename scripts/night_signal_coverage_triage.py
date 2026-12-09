@@ -85,8 +85,8 @@ def triage(root, config_path, independent_path=None):
     if binding["issue_date"] != day:
         fail("wrong binding day")
     hashes = binding["sha256"]
-    for n in ("editor_packet.json", "editor_review.json", "issue.json"):
-        if hashlib.sha256(docs[n]).hexdigest() != hashes[n]:
+    for n in ("evidence.json", "editor_packet.json", "editor_review.json", "issue.json"):
+        if hashlib.sha256((root/n).read_bytes() if n == "evidence.json" else docs[n]).hexdigest() != hashes[n]:
             fail("wrong edition or altered " + n)
     if pkt["evidence_sha256"] != review["evidence_sha256"] or pkt["evidence_sha256"] != hashes["evidence.json"]:
         fail("wrong Evidence binding")
@@ -137,6 +137,12 @@ def triage(root, config_path, independent_path=None):
         fail("independent checks refer to another issue")
     checks = list_checks(categories,cards,sample)
     rows = {}
+    lane_action = {
+        "source_recovery": "retrieve_original_before_review",
+        "resource_or_time": "wait_for_verified_capacity_then_resume_only_this_event",
+        "editorial_or_validation": "repair_this_event_only_after_validation_diagnosis",
+        "undetermined": "diagnose_stage_before_any_new_request",
+    }
     for c in categories:
         event_count = sum(v==c for v in keys.values())
         detail_count = sum(v["category"]==c for v in cards.values())
@@ -155,7 +161,15 @@ def triage(root, config_path, independent_path=None):
             followup.append("compare_weak_topics_with_independent_primary_feeds")
         if any(x["category"] == c and x["duplicate_confirmed_by_reviewer"] for x in checks):
             followup.append("retain_distinct_facts_and_choose_one_card_per_confirmed_event")
-        rows[c] = {"candidate_events":event_count, "editorial_pending":dict(stages), "follow_up":followup,
+        pending_work = []
+        for (request, event), reason in sorted(pending.items()):
+            if keys[(request, event)] != c:
+                continue
+            stage = stage_of(reason)
+            pending_work.append({"request_id": request, "event_id": event, "stage": stage,
+                                 "next_action": lane_action[stage], "reason": reason})
+        rows[c] = {"candidate_events":event_count, "editorial_pending":dict(stages),
+                   "pending_work":pending_work,"follow_up":followup,
                    "published_details":detail_count, "unresolved_query_observations":query_buckets[c],
                    "receipt_unresolved_search_observations":a.get("unresolved_searches"),
                    "unresolved_collected_body_urls":a.get("unresolved_body_urls"),
@@ -164,7 +178,7 @@ def triage(root, config_path, independent_path=None):
                    "independent_recall":"unmeasured",
                    "independent_reviewed_events":[x for x in checks if x["category"]==c]}
     return {"issue_date":day,"issue_sha256":hashes["issue.json"],
-            "candidate_events":len(keys),"pending_events":len(pending),
+            "candidate_events":len(keys),"pending_events":len(pending),"evidence_sha256":hashes["evidence.json"],
             "published_details":len(cards),"rows":rows,
             "independent_reviewed_case_count":len(checks),
             "scope_notes":["Query attempts, article bodies, candidate events and reader cards are different denominators.",
