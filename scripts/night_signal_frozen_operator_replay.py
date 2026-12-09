@@ -42,7 +42,7 @@ def verify_changes(before, after, patch):
     new_cards = [c for c in after["cards"]
                  if json.dumps(c, ensure_ascii=False, sort_keys=True) not in expected]
     if sorted(c["title"] for c in new_cards) != sorted(allowed_new_titles):
-        raise ValueError("unrelated new card or declared replacement missing")
+        raise ValueError("frozen correction must remove exactly the declared cards and add exactly the declared replacements; unrelated new card or declared replacement missing")
     old, new = pending(before), pending(after)
     automated = patch.get("automated_pending_recovery", False)
     if not isinstance(automated, bool):
