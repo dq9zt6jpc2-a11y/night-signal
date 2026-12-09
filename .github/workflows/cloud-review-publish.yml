@@ -288,8 +288,23 @@ jobs:
             fi
           } 2>&1 | tee "$RUNNER_TEMP/apply.log"
 
+      - name: Stop a validated same-Evidence supplement that adds no publishable progress
+        id: supplement_progress
+        if: ${{ steps.apply.outcome == 'success' && env.VALIDATION_ONLY != 'true' && env.LATE_EVIDENCE_REVISION != 'true' }}
+        run: |
+          previous="$RUNNER_TEMP/previous-edition.json"
+          [[ -f "$previous" ]] || exit 0
+          if python3 scripts/night_signal_edition_progress.py "$previous" "state/$ISSUE_DATE/issue.json"; then
+            echo "decision=advances" >> "$GITHUB_OUTPUT"
+          else
+            status=$?
+            [[ "$status" == 1 ]] || exit "$status"
+            echo "decision=no_additive_progress" >> "$GITHUB_OUTPUT"
+            echo "Keeping the committed edition; no additive progress. Render, commit, and Pages skipped." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Identify prior-edition source facts for editorial review (advisory)
-        if: ${{ steps.apply.outcome == 'success' }}
+        if: ${{ steps.apply.outcome == 'success' && steps.supplement_progress.outputs.decision != 'no_additive_progress' }}
         continue-on-error: true
         run: |
           prior="$(find state -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | grep -E '^20[0-9]{2}-[0-9]{2}-[0-9]{2}$' | awk -v date="$ISSUE_DATE" '$0 < date' | sort | tail -1)"
@@ -298,7 +313,7 @@ jobs:
 
       - name: Render and run deterministic publication gates
         id: gates
-        if: ${{ steps.already_public.outputs.published != 'true' }}
+        if: ${{ steps.already_public.outputs.published != 'true' && steps.supplement_progress.outputs.decision != 'no_additive_progress' }}
         run: |
           set -o pipefail
           {
@@ -377,7 +392,7 @@ jobs:
 
       - name: Require the same trusted main before committing
         id: base_guard
-        if: ${{ env.VALIDATION_ONLY != 'true' && steps.already_public.outputs.published != 'true' }}
+        if: ${{ env.VALIDATION_ONLY != 'true' && steps.already_public.outputs.published != 'true' && steps.supplement_progress.outputs.decision != 'no_additive_progress' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -432,6 +447,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          checkpoint="$(git rev-parse --verify 'HEAD^{commit}')"
+          echo "checkpoint=$checkpoint" >> "$GITHUB_OUTPUT"
           if [[ "${{ steps.commit.outputs.changed }}" != "true" ]]; then
             echo "proceed=true" >> "$GITHUB_OUTPUT"
             exit 0
@@ -503,11 +520,18 @@ jobs:
       - name: Verify origin, root URL, and dated URL
         id: verify
         if: ${{ steps.push.outputs.proceed == 'true' }}
+        env:
+          RELEASE_CHECKPOINT: ${{ steps.push.outputs.checkpoint }}
         run: |
           set -o pipefail
           {
-            git fetch origin main
-            git checkout --detach origin/main
+            [[ "$RELEASE_CHECKPOINT" =~ ^[a-f0-9]{40}$ && "$(git rev-parse HEAD)" == "$RELEASE_CHECKPOINT" ]] || {
+              echo "Cannot verify reader URLs: publisher checkpoint no longer matches local HEAD." >&2
+              exit 1
+            }
+            git checkout --detach "$RELEASE_CHECKPOINT" || exit 1
+            tree="$(git rev-parse HEAD:site)" || exit 1
+            printf 'publisher_checkpoint=%s site_tree=%s\n' "$RELEASE_CHECKPOINT" "$tree"
             python3 scripts/publication_audit.py "$ISSUE_DATE"
           } 2>&1 | tee "$RUNNER_TEMP/verify.log"
 

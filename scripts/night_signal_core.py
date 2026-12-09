@@ -2338,6 +2338,27 @@ def record_is_routine_sports_schedule(
     )
 
 
+
+# Do not change candidate IDs in packets already sealed before this policy.
+HONDA_ANNOUNCEMENT_SCOPE_FROM = "2026-12-11"
+
+
+def honda_body_reports_product_announcement(category, title, record):
+    """Separate an attributed completed announcement from a future release date."""
+    if (category.get("label") != "Honda"
+            or not re.search(r"(?:ホンダ|Honda).{0,140}発売へ$", title, re.I)
+            or UNCONFIRMED_FUTURE_RE.search(title.removesuffix("発売へ"))
+            or re.search(r"との見方|観測|可能性|検討中|未確認|報道によると", title)
+            or record.get("body_transport_limit_reached")
+            or record_evidence_depth(title, record) != "body"):
+        return False
+    body = editor_source_text(record, 1000)
+    return bool(
+        re.match(r"(?:アメリカンホンダ|米国ホンダ|本田技研工業|ホンダ)は[、,]?.{1,140}?(?:モデル|車種|新型車).{0,30}?(?:発表|公表)した[。．]", body)
+        and re.search(r"生産は.{0,70}工場で開始する[。．]", body)
+    )
+
+
 def record_is_low_importance_routine(
     category: dict[str, Any],
     title: str,
@@ -2358,6 +2379,8 @@ def record_is_low_importance_routine(
         UNCONFIRMED_FUTURE_RE.search(title)
         and not CONFIRMED_FUTURE_OVERRIDE_RE.search(title)
         and not material_infrastructure_negotiation(category, title, record)
+        and not (issue_date >= HONDA_ANNOUNCEMENT_SCOPE_FROM
+                 and honda_body_reports_product_announcement(category, title, record))
     ):
         return True
     if ROUTINE_INVESTMENT_COMMENTARY_RE.search(text):

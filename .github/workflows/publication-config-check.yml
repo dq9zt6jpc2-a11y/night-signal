@@ -55,6 +55,10 @@ jobs:
         run: python3 scripts/test_vision_measurement.py
       - name: Test owner lease and measured usage receipt
         run: PYTHONPATH=scripts python3 scripts/test_vision_guard.py
+      - name: Verify gross OpenAI tokens only from complete matched scope exports
+        run: python3 scripts/test_night_signal_openai_usage.py
+      - name: Verify segmented review can restart without repeating checked facts
+        run: python3 scripts/test_night_signal_partial_segments.py
       - name: Test frozen operator replay integrity
         timeout-minutes: 6
         run: |
@@ -169,8 +173,20 @@ jobs:
         run: PYTHONPATH=scripts python3 scripts/test_pages_service_receipt.py
       - name: Test bounded checkpoint recovery without real dispatches
         run: python3 scripts/test_release_checkpoint_recovery.py
+      - name: Check same-Evidence supplement progress before rendering
+        run: python3 scripts/test_night_signal_supplement_progress.py
       - name: Test saved-review collision isolation and exact-input reuse
         run: python3 scripts/test_night_signal_duplicate_isolation.py
+      - name: Replay the exact Dec 9 edition across triage, capacity and reader invariants
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ns-integrated"
+          git archive ce9e35b3cd8de2b12938f8fc173f2d1d0f5000bb state/2026-12-09 site/index.html site/2026-12-09 \
+            | tar -x -C "$RUNNER_TEMP/ns-integrated"
+          NS_INTEGRATED_FIXTURE="$RUNNER_TEMP/ns-integrated" PYTHONPATH=scripts \
+            python3 scripts/test_night_signal_integrated_recovery.py
+          NS_INTEGRATED_FIXTURE="$RUNNER_TEMP/ns-integrated" PYTHONPATH=scripts \
+            python3 scripts/test_honda_announcement_intake.py
       - name: Observe currently deployed reader pages (advisory, no publication)
         if: github.event_name == 'pull_request'
         continue-on-error: true
