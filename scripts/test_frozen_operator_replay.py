@@ -64,3 +64,16 @@ for fields in ({'automated_pending_recovery':True},{'source_commit':None},{'base
     except ValueError: pass
     else: raise AssertionError(fields)
 print("Pinned summary repair guard: 2 positive assertions and 9 rejected invalid inputs")
+
+published_change=deepcopy(patch)
+published_change["changes"]=[change | {"previous_title":"wrong","replacement_title":"revised"}]
+draft=deepcopy(base)
+draft["cards"][1]={"title":"revised","fact":"two, rephrased"}
+verify_changes(base,draft,published_change)
+for cards in (draft["cards"][:1],draft["cards"]+[{"title":"silent insertion"}]):
+    altered=deepcopy(draft)
+    altered["cards"]=cards
+    try: verify_changes(base,altered,published_change)
+    except ValueError: pass
+    else: raise AssertionError("replacement missing or an unrelated extra card escaped")
+print("Replacement existence and new-card set verified")
