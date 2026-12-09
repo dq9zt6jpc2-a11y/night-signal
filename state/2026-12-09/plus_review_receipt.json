@@ -4,8 +4,8 @@
   "evidence_sha256": "770d868005b909e09decfd0a9a5017d1bf9b126c96e774882fa798da40de8574",
   "requests": 50,
   "candidate_events": 144,
-  "published_cards": 75,
-  "reader_update_cards": 74,
+  "published_cards": 79,
+  "reader_update_cards": 78,
   "reader_duplicate_groups": [
     {
       "rule": "origin:spacex-tesla-terminated-combination-talks-2026-12-07",
@@ -24,15 +24,15 @@
       }
     }
   ],
-  "pending_events": 68,
+  "pending_events": 64,
   "artifact_binding": {
     "schema": "night-signal-edition-binding-v1",
     "issue_date": "2026-12-09",
     "sha256": {
       "evidence.json": "770d868005b909e09decfd0a9a5017d1bf9b126c96e774882fa798da40de8574",
       "editor_packet.json": "391334c8e00dc21a94426d188f24250b1d580ebe4d5ba2afa2884c29b627d271",
-      "editor_review.json": "8f3a8369d4468e067ec86f1eebea233ffb71d186f92c2d4c5b11102ec2d7f6d5",
-      "issue.json": "e77cc1ccf0726933e2cd1bde9087e97a810005b5cceccb5f23d16e3111c653db"
+      "editor_review.json": "a47456ada53cab446471cca7fe7fb5a54ec081c565476a75d22f0540099b8ffc",
+      "issue.json": "02c67bd8a72359da6533d4300ef2875c915b2651bf8cee99d702cc8a3dedbfed"
     }
   },
   "excluded_events": 1,
@@ -202,9 +202,9 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 0,
       "decisions": {
-        "pending_validation": 1
+        "publish": 1
       },
-      "final_cards": 0,
+      "final_cards": 1,
       "source_checks": 17,
       "unavailable_sources": 2,
       "resolved_searches": 22,
@@ -226,8 +226,8 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 9,
-      "pending_validation": 1,
-      "low_count_status": "pending_validation",
+      "pending_validation": 0,
+      "low_count_status": "limited_evidence",
       "recall_risk": false,
       "unreported_official_result_urls": [],
       "strategic_coverage": [],
@@ -468,11 +468,11 @@
       "no_material_body_events_without_previous_updates": 1,
       "headline_only_events": 1,
       "decisions": {
-        "pending_validation": 12,
-        "publish": 9,
+        "pending_validation": 10,
+        "publish": 11,
         "no_material_update": 1
       },
-      "final_cards": 9,
+      "final_cards": 11,
       "source_checks": 14,
       "unavailable_sources": 2,
       "resolved_searches": 48,
@@ -525,7 +525,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 12,
+      "pending_validation": 10,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -760,10 +760,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 3,
       "decisions": {
-        "publish": 11,
-        "pending_validation": 18
+        "publish": 12,
+        "pending_validation": 17
       },
-      "final_cards": 11,
+      "final_cards": 12,
       "source_checks": 21,
       "unavailable_sources": 7,
       "resolved_searches": 19,
@@ -807,7 +807,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 10,
-      "pending_validation": 18,
+      "pending_validation": 17,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],

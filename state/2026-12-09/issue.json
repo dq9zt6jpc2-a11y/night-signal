@@ -927,6 +927,71 @@
       }
     },
     {
+      "watch_topic_id": "ai_infrastructure",
+      "title": "OpenAI、Stargate「Freebird」向けにSB EnergyとJalapeñoチップ導入を協議",
+      "summary": "OpenAIは、テキサス州ミラム郡のStargateデータセンター「Freebird」向けに、OpenAIとBroadcomが共同開発したAIチップ「Jalapeño」を300MW規模で導入するため、SB Energyと協議中です。 SB Energyは、データセンターの建設支援のため、数十億ドルの借入について金融機関と協議しており、金利は10％台後半になるとみられています。 今年1月、OpenAIとソフトバンクは、それぞれ5億ドルをSB Energyに出資することを表明しました。 この施設は総額5,000億ドル規模のStargateプロジェクトの一環として、建設する予定の5施設のうちの1つです。 OpenAIは、チップエンジニアが2025年初頭に、同社の大規模言語モデル（LLM）を利用してJalapeñoの設計を支援したことを明らかにしました。",
+      "section_id": "softbank",
+      "category": "SoftBank",
+      "source_published_date": "2026-12-07",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-927c924f3e40-2026-12-09.html",
+        "sources": [
+          {
+            "label": "cafe-dc.com",
+            "url": "https://cafe-dc.com/semiconductor/openai-in-talks-with-sb-energy-for-300mw-jalapeno-chip-deployment-at-freebird-data-center-in-texas-report/"
+          }
+        ],
+        "summary": "OpenAIは、テキサス州ミラム郡のStargateデータセンター「Freebird」向けに、OpenAIとBroadcomが共同開発したAIチップ「Jalapeño」を300MW規模で導入するため、SB Energyと協議中です。 SB Energyは、データセンターの建設支援のため、数十億ドルの借入について金融機関と協議しており、金利は10％台後半になるとみられています。 今年1月、OpenAIとソフトバンクは、それぞれ5億ドルをSB Energyに出資することを表明しました。 この施設は総額5,000億ドル規模のStargateプロジェクトの一環として、建設する予定の5施設のうちの1つです。 OpenAIは、チップエンジニアが2025年初頭に、同社の大規模言語モデル（LLM）を利用してJalapeñoの設計を支援したことを明らかにしました。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIは、テキサス州ミラム郡のStargateデータセンター「Freebird」向けに、OpenAIとBroadcomが共同開発したAIチップ「Jalapeño」を300MW規模で導入するため、SB Energyと協議中です。",
+            "SB Energyは、データセンターの建設支援のため、数十億ドルの借入について金融機関と協議しており、金利は10％台後半になるとみられています。",
+            "今年1月、OpenAIとソフトバンクは、それぞれ5億ドルをSB Energyに出資することを表明しました。",
+            "この施設は総額5,000億ドル規模のStargateプロジェクトの一環として、建設する予定の5施設のうちの1つです。",
+            "OpenAIは、チップエンジニアが2025年初頭に、同社の大規模言語モデル（LLM）を利用してJalapeñoの設計を支援したことを明らかにしました。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIは、テキサス州ミラム郡のStargateデータセンター「Freebird」向けに、OpenAIとBroadcomが共同開発したAIチップ「Jalapeño」を300MW規模で導入するため、SB Energyと協議中です。",
+              "source_urls": [
+                "https://cafe-dc.com/semiconductor/openai-in-talks-with-sb-energy-for-300mw-jalapeno-chip-deployment-at-freebird-data-center-in-texas-report/"
+              ]
+            },
+            {
+              "fact": "SB Energyは、データセンターの建設支援のため、数十億ドルの借入について金融機関と協議しており、金利は10％台後半になるとみられています。",
+              "source_urls": [
+                "https://cafe-dc.com/semiconductor/openai-in-talks-with-sb-energy-for-300mw-jalapeno-chip-deployment-at-freebird-data-center-in-texas-report/"
+              ]
+            },
+            {
+              "fact": "今年1月、OpenAIとソフトバンクは、それぞれ5億ドルをSB Energyに出資することを表明しました。",
+              "source_urls": [
+                "https://cafe-dc.com/semiconductor/openai-in-talks-with-sb-energy-for-300mw-jalapeno-chip-deployment-at-freebird-data-center-in-texas-report/"
+              ]
+            },
+            {
+              "fact": "この施設は総額5,000億ドル規模のStargateプロジェクトの一環として、建設する予定の5施設のうちの1つです。",
+              "source_urls": [
+                "https://cafe-dc.com/semiconductor/openai-in-talks-with-sb-energy-for-300mw-jalapeno-chip-deployment-at-freebird-data-center-in-texas-report/"
+              ]
+            },
+            {
+              "fact": "OpenAIは、チップエンジニアが2025年初頭に、同社の大規模言語モデル（LLM）を利用してJalapeñoの設計を支援したことを明らかにしました。",
+              "source_urls": [
+                "https://cafe-dc.com/semiconductor/openai-in-talks-with-sb-energy-for-300mw-jalapeno-chip-deployment-at-freebird-data-center-in-texas-report/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-07"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "hybrid_ev_strategy",
       "title": "Honda、eVTOLの新たな機体構成を世界初公開",
       "summary": "Hondaは安全性、快適性、そしてHondaが培ってきた技術と品質へのこだわりを込めた、新たな機体構成をCG映像で公開しました。 新しい空の移動を、これからの私たちの選択肢に。",
@@ -2070,6 +2135,85 @@
       }
     },
     {
+      "watch_topic_id": "business_contracts",
+      "title": "SpaceXがSpace Forceから9300万ドルの契約を獲得し、2028年に軍用衛星を打ち上げる",
+      "summary": "Space ForceはSpaceXに9300万ドルの契約を授与し、Falcon 9ロケットで複数の軍用通信衛星を打ち上げる。 打ち上げは2028年度第四半期に予定されている。 Space Systems Commandは2026年11月30日にタスクオーダーを発行し、12月7日に公表した。 SpaceXとULAはNSSL Phase 3の認定プロバイダーである ミッションはSDA-5と指定され、ロケット・ラボが製造したTranche 2 Transport Layerデータリレー衛星を搭載する 契約はNSSL Phase 3 Lane 1の迅速調達モデルに基づき、2028年第1四半期に打ち上げ予定 この契約は、先月のNROL-132諜報衛星ミッションや、11月下旬のバンデンバーグからの分類されたUSSF-380ミッションを含む、政府の打ち上げの忙しい期間に続くものである。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-09",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-0a791d3c2500-2026-12-09.html",
+        "sources": [
+          {
+            "label": "basenor.com",
+            "url": "https://www.basenor.com/blogs/news/spacex-wins-93m-space-force-contract-for-falcon-9-military-satellite-launch"
+          }
+        ],
+        "summary": "Space ForceはSpaceXに9300万ドルの契約を授与し、Falcon 9ロケットで複数の軍用通信衛星を打ち上げる。 打ち上げは2028年度第四半期に予定されている。 Space Systems Commandは2026年11月30日にタスクオーダーを発行し、12月7日に公表した。 SpaceXとULAはNSSL Phase 3の認定プロバイダーである ミッションはSDA-5と指定され、ロケット・ラボが製造したTranche 2 Transport Layerデータリレー衛星を搭載する 契約はNSSL Phase 3 Lane 1の迅速調達モデルに基づき、2028年第1四半期に打ち上げ予定 この契約は、先月のNROL-132諜報衛星ミッションや、11月下旬のバンデンバーグからの分類されたUSSF-380ミッションを含む、政府の打ち上げの忙しい期間に続くものである。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "Space ForceはSpaceXに9300万ドルの契約を授与し、Falcon 9ロケットで複数の軍用通信衛星を打ち上げる。",
+            "打ち上げは2028年度第四半期に予定されている。",
+            "Space Systems Commandは2026年11月30日にタスクオーダーを発行し、12月7日に公表した。",
+            "SpaceXとULAはNSSL Phase 3の認定プロバイダーである",
+            "ミッションはSDA-5と指定され、ロケット・ラボが製造したTranche 2 Transport Layerデータリレー衛星を搭載する",
+            "契約はNSSL Phase 3 Lane 1の迅速調達モデルに基づき、2028年第1四半期に打ち上げ予定",
+            "この契約は、先月のNROL-132諜報衛星ミッションや、11月下旬のバンデンバーグからの分類されたUSSF-380ミッションを含む、政府の打ち上げの忙しい期間に続くものである。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "Space ForceはSpaceXに9300万ドルの契約を授与し、Falcon 9ロケットで複数の軍用通信衛星を打ち上げる。",
+              "source_urls": [
+                "https://www.basenor.com/blogs/news/spacex-wins-93m-space-force-contract-for-falcon-9-military-satellite-launch"
+              ]
+            },
+            {
+              "fact": "打ち上げは2028年度第四半期に予定されている。",
+              "source_urls": [
+                "https://www.basenor.com/blogs/news/spacex-wins-93m-space-force-contract-for-falcon-9-military-satellite-launch"
+              ]
+            },
+            {
+              "fact": "Space Systems Commandは2026年11月30日にタスクオーダーを発行し、12月7日に公表した。",
+              "source_urls": [
+                "https://www.basenor.com/blogs/news/spacex-wins-93m-space-force-contract-for-falcon-9-military-satellite-launch"
+              ]
+            },
+            {
+              "fact": "SpaceXとULAはNSSL Phase 3の認定プロバイダーである",
+              "source_urls": [
+                "https://www.basenor.com/blogs/news/spacex-wins-93m-space-force-contract-for-falcon-9-military-satellite-launch"
+              ]
+            },
+            {
+              "fact": "ミッションはSDA-5と指定され、ロケット・ラボが製造したTranche 2 Transport Layerデータリレー衛星を搭載する",
+              "source_urls": [
+                "https://www.basenor.com/blogs/news/spacex-wins-93m-space-force-contract-for-falcon-9-military-satellite-launch"
+              ]
+            },
+            {
+              "fact": "契約はNSSL Phase 3 Lane 1の迅速調達モデルに基づき、2028年第1四半期に打ち上げ予定",
+              "source_urls": [
+                "https://www.basenor.com/blogs/news/spacex-wins-93m-space-force-contract-for-falcon-9-military-satellite-launch"
+              ]
+            },
+            {
+              "fact": "この契約は、先月のNROL-132諜報衛星ミッションや、11月下旬のバンデンバーグからの分類されたUSSF-380ミッションを含む、政府の打ち上げの忙しい期間に続くものである。",
+              "source_urls": [
+                "https://www.basenor.com/blogs/news/spacex-wins-93m-space-force-contract-for-falcon-9-military-satellite-launch"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-09"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "ai_mna_compute",
       "title": "テスラ、スペースXとの合併交渉が決裂し、株価が史上最大の1日安を記録",
       "summary": "テスラはマスク氏のスペースXとの合併交渉が破綻し、史上最大の1日当たりの市場価値減少を記録した。 約10%の下落は、最新ラウンドのスペースXとの合併交渉に関連する上昇をすべて帳消しにした。 テスラは特別委員会を解散し、取引を進めていたアドバイザーとの関係を終了した スペースXは独自の戦略を追求すると発表した",
@@ -2442,6 +2586,125 @@
               "fact": "Mayesはタンクの用途、数、水量、および再充填頻度を尋ねる。",
               "source_urls": [
                 "https://ktar.com/arizona-politics-news/spacex-data-center-cochise-county-kris-mayes-42-questions"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-09"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "starship_status",
+      "title": "Mesa市議会、Falcon Field空港への着陸料導入を可決",
+      "summary": "MESA, AZ (AZFamily) — メサ市議会は火曜日、全会一致でファルコン・フィールド空港の着陸料の改定版を承認した。 着陸料は最大着陸重量1,000ポンドにつき4.04ドル（約6〜14ドル/着陸） 着陸料の導入は、フライト追跡システムの状況に応じて遅れる可能性がある。 また、着陸料がなければ4年以内にファルコン・フィールドは現金の備蓄を使い果たすと、リーダーたちは述べた。 空港は土地売却の残高が低下しており、着陸料導入により財政的持続可能性を確保する 彼らはメサが隣人からの航空機騒音への苦情を鎮めるために過剰請求していると主張し、着陸料が彼らを破綻させると述べている。 ファルコン・フィールドで小規模なフライトスクールを運営するデヴァインは、火曜日の会議で、着陸料が事故につながる可能性があると述べた。 「今まさに空中衝突が起きる」とデヴァインは言った。 メサ市議会は火曜の夜、着陸料を承認するために投票し、今年2回目の投票となった。 市のリーダーは、市有の空港が資金不足に陥るのを防ぐため、料金を承認したと述べているが、同地に拠点を置くいくつかのフライトスクールがこれに反対している。 料金は航空機の最大重量1,000ポンドにつき4.04ドルであり、機体の大きさによっては着陸につき約6ドルから14ドルになる。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-09",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-1db84eb3a1a4-2026-12-09.html",
+        "sources": [
+          {
+            "label": "azfamily.com",
+            "url": "https://www.azfamily.com/2026/12/09/mesa-city-council-approves-new-revised-falcon-field-landing-fees/"
+          },
+          {
+            "label": "abc15.com",
+            "url": "https://www.abc15.com/news/region-southeast-valley/mesa/mesa-council-approves-landing-fees-at-falcon-field"
+          },
+          {
+            "label": "fox10phoenix.com",
+            "url": "https://www.fox10phoenix.com/news/mesa-city-council-approves-revised-landing-fees-falcon-field-airport"
+          }
+        ],
+        "summary": "MESA, AZ (AZFamily) — メサ市議会は火曜日、全会一致でファルコン・フィールド空港の着陸料の改定版を承認した。 着陸料は最大着陸重量1,000ポンドにつき4.04ドル（約6〜14ドル/着陸） 着陸料の導入は、フライト追跡システムの状況に応じて遅れる可能性がある。 また、着陸料がなければ4年以内にファルコン・フィールドは現金の備蓄を使い果たすと、リーダーたちは述べた。 空港は土地売却の残高が低下しており、着陸料導入により財政的持続可能性を確保する 彼らはメサが隣人からの航空機騒音への苦情を鎮めるために過剰請求していると主張し、着陸料が彼らを破綻させると述べている。 ファルコン・フィールドで小規模なフライトスクールを運営するデヴァインは、火曜日の会議で、着陸料が事故につながる可能性があると述べた。 「今まさに空中衝突が起きる」とデヴァインは言った。 メサ市議会は火曜の夜、着陸料を承認するために投票し、今年2回目の投票となった。 市のリーダーは、市有の空港が資金不足に陥るのを防ぐため、料金を承認したと述べているが、同地に拠点を置くいくつかのフライトスクールがこれに反対している。 料金は航空機の最大重量1,000ポンドにつき4.04ドルであり、機体の大きさによっては着陸につき約6ドルから14ドルになる。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "MESA, AZ (AZFamily) — メサ市議会は火曜日、全会一致でファルコン・フィールド空港の着陸料の改定版を承認した。",
+            "着陸料は最大着陸重量1,000ポンドにつき4.04ドル（約6〜14ドル/着陸）",
+            "着陸料の導入は、フライト追跡システムの状況に応じて遅れる可能性がある。",
+            "また、着陸料がなければ4年以内にファルコン・フィールドは現金の備蓄を使い果たすと、リーダーたちは述べた。",
+            "空港は土地売却の残高が低下しており、着陸料導入により財政的持続可能性を確保する",
+            "彼らはメサが隣人からの航空機騒音への苦情を鎮めるために過剰請求していると主張し、着陸料が彼らを破綻させると述べている。",
+            "ファルコン・フィールドで小規模なフライトスクールを運営するデヴァインは、火曜日の会議で、着陸料が事故につながる可能性があると述べた。",
+            "「今まさに空中衝突が起きる」とデヴァインは言った。",
+            "メサ市議会は火曜の夜、着陸料を承認するために投票し、今年2回目の投票となった。",
+            "市のリーダーは、市有の空港が資金不足に陥るのを防ぐため、料金を承認したと述べているが、同地に拠点を置くいくつかのフライトスクールがこれに反対している。",
+            "料金は航空機の最大重量1,000ポンドにつき4.04ドルであり、機体の大きさによっては着陸につき約6ドルから14ドルになる。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "MESA, AZ (AZFamily) — メサ市議会は火曜日、全会一致でファルコン・フィールド空港の着陸料の改定版を承認した。",
+              "source_urls": [
+                "https://www.azfamily.com/2026/12/09/mesa-city-council-approves-new-revised-falcon-field-landing-fees/",
+                "https://www.abc15.com/news/region-southeast-valley/mesa/mesa-council-approves-landing-fees-at-falcon-field"
+              ]
+            },
+            {
+              "fact": "着陸料は最大着陸重量1,000ポンドにつき4.04ドル（約6〜14ドル/着陸）",
+              "source_urls": [
+                "https://www.azfamily.com/2026/12/09/mesa-city-council-approves-new-revised-falcon-field-landing-fees/",
+                "https://www.abc15.com/news/region-southeast-valley/mesa/mesa-council-approves-landing-fees-at-falcon-field"
+              ]
+            },
+            {
+              "fact": "着陸料の導入は、フライト追跡システムの状況に応じて遅れる可能性がある。",
+              "source_urls": [
+                "https://www.azfamily.com/2026/12/09/mesa-city-council-approves-new-revised-falcon-field-landing-fees/",
+                "https://www.abc15.com/news/region-southeast-valley/mesa/mesa-council-approves-landing-fees-at-falcon-field"
+              ]
+            },
+            {
+              "fact": "また、着陸料がなければ4年以内にファルコン・フィールドは現金の備蓄を使い果たすと、リーダーたちは述べた。",
+              "source_urls": [
+                "https://www.azfamily.com/2026/12/09/mesa-city-council-approves-new-revised-falcon-field-landing-fees/",
+                "https://www.abc15.com/news/region-southeast-valley/mesa/mesa-council-approves-landing-fees-at-falcon-field"
+              ]
+            },
+            {
+              "fact": "空港は土地売却の残高が低下しており、着陸料導入により財政的持続可能性を確保する",
+              "source_urls": [
+                "https://www.azfamily.com/2026/12/09/mesa-city-council-approves-new-revised-falcon-field-landing-fees/"
+              ]
+            },
+            {
+              "fact": "彼らはメサが隣人からの航空機騒音への苦情を鎮めるために過剰請求していると主張し、着陸料が彼らを破綻させると述べている。",
+              "source_urls": [
+                "https://www.abc15.com/news/region-southeast-valley/mesa/mesa-council-approves-landing-fees-at-falcon-field"
+              ]
+            },
+            {
+              "fact": "ファルコン・フィールドで小規模なフライトスクールを運営するデヴァインは、火曜日の会議で、着陸料が事故につながる可能性があると述べた。",
+              "source_urls": [
+                "https://www.abc15.com/news/region-southeast-valley/mesa/mesa-council-approves-landing-fees-at-falcon-field"
+              ]
+            },
+            {
+              "fact": "「今まさに空中衝突が起きる」とデヴァインは言った。",
+              "source_urls": [
+                "https://www.abc15.com/news/region-southeast-valley/mesa/mesa-council-approves-landing-fees-at-falcon-field"
+              ]
+            },
+            {
+              "fact": "メサ市議会は火曜の夜、着陸料を承認するために投票し、今年2回目の投票となった。",
+              "source_urls": [
+                "https://www.fox10phoenix.com/news/mesa-city-council-approves-revised-landing-fees-falcon-field-airport"
+              ]
+            },
+            {
+              "fact": "市のリーダーは、市有の空港が資金不足に陥るのを防ぐため、料金を承認したと述べているが、同地に拠点を置くいくつかのフライトスクールがこれに反対している。",
+              "source_urls": [
+                "https://www.abc15.com/news/region-southeast-valley/mesa/mesa-council-approves-landing-fees-at-falcon-field"
+              ]
+            },
+            {
+              "fact": "料金は航空機の最大重量1,000ポンドにつき4.04ドルであり、機体の大きさによっては着陸につき約6ドルから14ドルになる。",
+              "source_urls": [
+                "https://www.abc15.com/news/region-southeast-valley/mesa/mesa-council-approves-landing-fees-at-falcon-field"
               ]
             }
           ],
@@ -3538,6 +3801,57 @@
               "fact": "知っておきたい、「相談」の大切さ 大学特集〜大学教育の未来を探る〜 創業5年で売り上げ50億円達成の背景に「自責」の精神 渡辺喜久男会長と塚本拓夢オーナーが「おたからや」の成功を語る 「おたからや」に学ぶ、FC経営成功の秘訣 大畑典道オーナーと渡辺喜久男会長が本音で語る 幅広い知識と技術で、顧客の省エネを支え続ける 最前線で奮闘するKenesの社員たち 幅広い分野の革新的で優れたサービスを募集 第6回日本サービス大賞エントリー受付開始 [PR]特別企画をもっと見る ピックアップ求人情報 「データ入力/一般事務」20代女子活躍中!",
               "source_urls": [
                 "https://www.47news.jp/15347832.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-08"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "china_macro_policy",
+      "title": "中国、2027年の政策姿勢を維持、財政政策を「有効」と評価",
+      "summary": "月曜日の政治局会議は、2025年の中央経済工作会議および2026年7月の政治局会議で用いられた表現と比較して、財政政策について「有効」という言葉を加えた。 同会議は政策改革の調整、雇用、リスク防止を強調した。 GMT+8 00:00 00:00 / 00:00 您的浏览器不支持 audio 标签。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-08",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-9c9d9ac4ed33-2026-12-09.html",
+        "sources": [
+          {
+            "label": "caixinglobal.com",
+            "url": "https://www.caixinglobal.com/2026-12-08/china-signals-steady-policy-stance-for-2027-as-growth-outlook-diverges-102513290.html"
+          }
+        ],
+        "summary": "月曜日の政治局会議は、2025年の中央経済工作会議および2026年7月の政治局会議で用いられた表現と比較して、財政政策について「有効」という言葉を加えた。 同会議は政策改革の調整、雇用、リスク防止を強調した。 GMT+8 00:00 00:00 / 00:00 您的浏览器不支持 audio 标签。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "月曜日の政治局会議は、2025年の中央経済工作会議および2026年7月の政治局会議で用いられた表現と比較して、財政政策について「有効」という言葉を加えた。",
+            "同会議は政策改革の調整、雇用、リスク防止を強調した。",
+            "GMT+8 00:00 00:00 / 00:00 您的浏览器不支持 audio 标签。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "月曜日の政治局会議は、2025年の中央経済工作会議および2026年7月の政治局会議で用いられた表現と比較して、財政政策について「有効」という言葉を加えた。",
+              "source_urls": [
+                "https://www.caixinglobal.com/2026-12-08/china-signals-steady-policy-stance-for-2027-as-growth-outlook-diverges-102513290.html"
+              ]
+            },
+            {
+              "fact": "同会議は政策改革の調整、雇用、リスク防止を強調した。",
+              "source_urls": [
+                "https://www.caixinglobal.com/2026-12-08/china-signals-steady-policy-stance-for-2027-as-growth-outlook-diverges-102513290.html"
+              ]
+            },
+            {
+              "fact": "GMT+8 00:00 00:00 / 00:00 您的浏览器不支持 audio 标签。",
+              "source_urls": [
+                "https://www.caixinglobal.com/2026-12-08/china-signals-steady-policy-stance-for-2027-as-growth-outlook-diverges-102513290.html"
               ]
             }
           ],
@@ -4950,7 +5264,7 @@
       "category": "OpenAI",
       "request_id": "openai-03-900ce69e2607cf03",
       "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"オラクル、OpenAI向けの新インフラ投資と債務リスクが株価を3年安値に\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"先月、同社はOpenAI取引のインフラ構築資金が、20億ドルの株式と債務発行の後、完全に調達されたと発表しました。\"], \"unsupported_point_indexes\": [6], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f15\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
@@ -4973,56 +5287,50 @@
     {
       "category": "OpenAI",
       "request_id": "openai-07-8f0dd5ce2c8877d8",
-      "event_id": "g021",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g021\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g021\", \"title\": \"Blue Origin、初の外部資金調達を完了、NVIDIAやOpenAIが投資に参加\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"66.6億元の資金調達：NVIDIAとOpenAIがMuskの強力なライバルを支援 智东西 2026-12-08 10:07 これは同社にとって、外部資金調達の初の導入となる。\", \"Blue Originは7日、アメリカの民間宇宙会社として、100億ドル以上（約66.6億人民元）の資金調達を完了したと発表。\", \"評価額は1.4兆ドルを超えている（約9.33兆人民元）。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "event_id": "g024",
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-07-8f0dd5ce2c8877d8",
-      "event_id": "g024",
-      "reason": "segmented review: output exceeded the completion limit"
+      "event_id": "g021",
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-08-6e88307de711dcbd",
       "event_id": "g026",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-08-6e88307de711dcbd",
       "event_id": "g027",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-08-6e88307de711dcbd",
-      "event_id": "g029",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-08-6e88307de711dcbd",
-      "event_id": "g028",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-08-6e88307de711dcbd",
       "event_id": "g025",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-08-6e88307de711dcbd",
+      "event_id": "g029",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-08-6e88307de711dcbd",
+      "event_id": "g028",
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-09-35fcf7d7c0fd7a09",
       "event_id": "g030",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "SoftBank",
-      "request_id": "softbank-01-7063103a716a6da9",
-      "event_id": "g001",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f01, e001:f02, e001:f03, e001:f05, e001:f09, e001:f13"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "Honda",
@@ -5034,19 +5342,19 @@
       "category": "Honda",
       "request_id": "honda-01-79145b6e9141b07b",
       "event_id": "g003",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"ホンダ、インド向けモジュラープラットフォームと1.5Lフレックス燃料ハイブリッドエンジンを開発\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 6, \"text\": \"Honda Targets Aggressive Expansion In India Honda recently launched its first electric SUV in India, the Alpha, at an introductory price of Rs 18.99 lakh.\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"Honda Will Launch Flex-Fuel Hybrid SUV And CNG SUV In India\", \"reasons\": [\"title_copy\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "F1",
       "request_id": "f1-04-8e0ea116df635026",
       "event_id": "g007",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"FIA、Norrisの外周走行でペナルティ調査へ\", \"reasons\": [\"f1_subject_or_importance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
       "request_id": "f1-04-8e0ea116df635026",
       "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"FIA、2030年V8エンジン復活の合意に圧力がかかる\", \"reasons\": [\"f1_subject_or_importance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
@@ -5064,37 +5372,37 @@
       "category": "F1",
       "request_id": "f1-05-ef60a9b6bb462e2d",
       "event_id": "g011",
-      "reason": "segmented review: {\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"ビクター・マルタンス、アストンマーティンWECワークス契約へ\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f14\", \"e001:f16\", \"e001:f17\", \"e001:f19\", \"e001:f20\", \"e001:f32\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
       "request_id": "f1-05-ef60a9b6bb462e2d",
       "event_id": "g010",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"キミ・アントネッリのスーパーライセンス費用は約1億3000万円増へ\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f14\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
       "request_id": "f1-05-ef60a9b6bb462e2d",
       "event_id": "g009",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"ハミルトン、イーロン・マスクの批判に反論し人道支援の拠出を表明\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f02\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
       "request_id": "f1-06-8a2ad4ffd7647020",
       "event_id": "g016",
-      "reason": "each point needs Japanese text and exact source fact IDs"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
       "request_id": "f1-07-6d9afa5113b33079",
       "event_id": "g019",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g019\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g019\", \"title\": \"フェラーリ、バスール代表が2027年もチームを率いると明言し、ルクレールに発言を控えるよう要請\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
       "request_id": "f1-07-6d9afa5113b33079",
       "event_id": "g020",
-      "reason": "segmented review: {\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g020\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g020\", \"title\": \"リム・ローソン、2027年ロードオブチャンピオンズに参加\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
@@ -5105,20 +5413,20 @@
     {
       "category": "F1",
       "request_id": "f1-08-655c093ee2e9b38b",
+      "event_id": "g023",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "F1",
+      "request_id": "f1-08-655c093ee2e9b38b",
       "event_id": "g024",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
       "request_id": "f1-08-655c093ee2e9b38b",
       "event_id": "g022",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "F1",
-      "request_id": "f1-08-655c093ee2e9b38b",
-      "event_id": "g023",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
@@ -5130,19 +5438,19 @@
       "category": "SpaceX",
       "request_id": "spacex-03-cf981449331547a0",
       "event_id": "g003",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"SpaceXとテスラ、合併交渉の打ち切りを発表、テスラ株が10%下落\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"複数の報道で引用されたヤフーファイナンスの計算による約168億ドルの市場価値の消滅。\", \"11月5日には約164億ドルの前の損失。\", \"教訓：168億ドルの損失は、1回のセッションで消滅した取引プレミアムを反映しており、テスラのエンジニアリングに対する判決ではない。\"], \"unsupported_point_indexes\": [8, 11], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f02\", \"e002:f143\", \"e002:f145\", \"e002:f49\", \"e003:f02\", \"e003:f08\", \"e006:f04\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-04-3e0e1231941fed68",
       "event_id": "g004",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g004\": [\"e002:f06\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-05-6f58db1acd9354e3",
       "event_id": "g006",
-      "reason": "segmented review: output exceeded the completion limit"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
@@ -5153,80 +5461,68 @@
     {
       "category": "SpaceX",
       "request_id": "spacex-06-0e6c4cd61f596942",
-      "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"SpaceX Wins $93M Space Force Contract for Falcon 9 Military Satellite Launch\", \"reasons\": [\"title_copy\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-06-0e6c4cd61f596942",
       "event_id": "g009",
-      "reason": "segmented review: output exceeded the completion limit"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-08-023d13d468a2fe81",
       "event_id": "g014",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"Eutelsat、SpaceXのファルコン9でOneWeb補充ミッションを開始\", \"reasons\": [\"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"ATLANTA – Eutelsatは、OneWebの補充ミッションの最初のものとして12月7日にFalcon 9で32のブロードバンド衛星を打ち上げた。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-09-45fa8da141e5154c",
       "event_id": "g016",
-      "reason": "segmented review: output exceeded the completion limit"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-10-4bac35d4cd0e7428",
-      "event_id": "g019",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g019\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g019\", \"title\": \"Mesa市議会、Falcon Field空港への着陸料導入を可決\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"Mesa市議会は2026年12月8日、Falcon Field空港への着陸料導入を全会一致で可決した。\", \"着陸料は2027年2月1日に発効する。\", \"市は空港の財政的持続可能性を確保するため、20年前の土地売却による準備金が枯渇に向かっているとして、着陸料導入を求めている。\"], \"unsupported_point_indexes\": [0, 2, 3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f08\", \"e003:f09\", \"e003:f18\", \"e004:f03\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-12-7cea193aa5e049a1",
       "event_id": "g021",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-13-0d602c7ae0d03776",
       "event_id": "g022",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "日本経済",
       "request_id": "japan_economy-02-6a4d6d8c56df559a",
       "event_id": "g010",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"賃上げが家計の消費を刺激しない構造的背景\", \"reasons\": [\"category_identity\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "日本経済",
       "request_id": "japan_economy-02-6a4d6d8c56df559a",
       "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"熊本県立大学、2027年4月に日本初の「半導体学部」開設へ\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f01\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "日本経済",
       "request_id": "japan_economy-04-055ada1485506d95",
       "event_id": "g014",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"大日本印刷、埼玉県ふじみ野市の上福岡工場に半導体関連事業の新棟を建設\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "YOASOBI / 幾田りら",
       "request_id": "yoasobi_ikuta-01-4039c22ffa57e0a7",
       "event_id": "g002",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"二宮和也、セルフカバーアルバム12月16日発売決定\", \"reasons\": [\"expired_plan_claim\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "アジア経済",
-      "request_id": "asia-01-e0d2d1774bb402bd",
-      "event_id": "g002",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"米国のAIチップ輸出規制がASEANのデータセンター投資とFDIに与える影響\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"米国産業安全保障局の11月16日の措置は、米国以外の本拠地を持たない買主に対し、シンガポール、マレーシア、タイ、インドネシア、ブラジルへの先進AIチップの輸送にライセンスを求める。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f25\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-01-e0d2d1774bb402bd",
       "event_id": "g003",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"中国、自動車製造手法を活用した自爆無人機の量産能力を公開\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-01-e0d2d1774bb402bd",
+      "event_id": "g002",
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
@@ -5237,14 +5533,8 @@
     {
       "category": "アジア経済",
       "request_id": "asia-02-fed1e2ccba895eaf",
-      "event_id": "g009",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"中国、2027年の政策姿勢を維持、財政政策を「有効」と意味\", \"reasons\": [\"title_copy\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "アジア経済",
-      "request_id": "asia-02-fed1e2ccba895eaf",
       "event_id": "g010",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"インド市場、ドル売りと原油安で買い先行\", \"reasons\": [\"macro_subject_relevance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
@@ -5262,67 +5552,67 @@
       "category": "アジア経済",
       "request_id": "asia-03-7490ffab73d7576f",
       "event_id": "g015",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-03-7490ffab73d7576f",
       "event_id": "g014",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-04-540cb70429667991",
       "event_id": "g018",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g018\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g018\", \"title\": \"Nvidia GPUレンタル価格が輸出管理規制の影響で下落、中国関連需要の減少と代替需要の動向\", \"reasons\": [\"unsupported_summary_point\", \"unknown_topic_value\"], \"unsupported_facts\": [\"Ornnデータによると、11月8日から11月24日の間に、B200の1時間あたりのレンタル料金は8.8%下落し、9.94ドルから9.07ドルとなった。\", \"11月19日に発効した米国の規則は、海外データセンターの高度な計算能力が中国やその他の制限された目的地に拠点を置く企業向けに向けられている場合、認証を必要とする。\"], \"unsupported_point_indexes\": [1, 3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "each point needs Japanese text and exact source fact IDs"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-04-540cb70429667991",
       "event_id": "g017",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-04-540cb70429667991",
       "event_id": "g019",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-05-b3f6258da02bbca5",
       "event_id": "g021",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g021\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g021\", \"title\": \"米国 MATCH 法案が ASML の中国向け DUV リソグラフィ設備販売と保守を制限へ\", \"reasons\": [\"unsupported_summary_point\", \"unknown_topic_value\"], \"unsupported_facts\": [\"ASMLの2026年の見通しは収入430億～450億ドルを示しており、2027年にはEUVおよび浸漬DUVの両方で30%のキャパシティ増を計画している。\"], \"unsupported_point_indexes\": [3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-05-b3f6258da02bbca5",
       "event_id": "g023",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-05-b3f6258da02bbca5",
       "event_id": "g022",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-05-b3f6258da02bbca5",
       "event_id": "g024",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-06-16909ed464302448",
       "event_id": "g027",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g027\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g027\", \"title\": \"台湾、米国のAIチップ輸出管理強化に協力し、規制拡大を検討\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-06-16909ed464302448",
       "event_id": "g025",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g025\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g025\", \"title\": \"台湾、米国の中国向けAIチップ規制に合わせ18品目を追加\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "北米経済",
@@ -5334,7 +5624,7 @@
       "category": "北米経済",
       "request_id": "north_america-02-2f1a2de2a78d1ca1",
       "event_id": "g004",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"金価格、FOMC決定とNVIDIA株安の影響で動揺\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f22\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "北米経済",
@@ -5343,5 +5633,5 @@
       "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 14件、SoftBank 1件、Honda 2件、F1 14件、SpaceX 12件、日本経済 3件、YOASOBI / 幾田りら 1件、アジア経済 18件、北米経済 3件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 14件、Honda 2件、F1 14件、SpaceX 10件、日本経済 3件、YOASOBI / 幾田りら 1件、アジア経済 17件、北米経済 3件。"
 }
