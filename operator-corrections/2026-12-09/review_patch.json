@@ -18,8 +18,8 @@
       "event_id": "g006",
       "previous_decision": "publish",
       "previous_title": "米雇用統計、非農業部門雇用者数が前月比6,000人減と予想外に悪化",
-      "decision": "pending_validation",
-      "reason": "発表主体も主題も米国の雇用統計。日本経済での誤分類は除去するが、北米への再分類・BLS原典との照合を残すため保留台帳に戻す。"
+      "decision": "duplicate_previous_event",
+      "reason": "米BLSの12月4日発表。北米欄の12月5日公開記事 auto-b72384fcab97-2026-12-05.html で雇用者数6千人減・失業率4.0%を読者側確認済み。再掲された市場反応も同発表時のため、12月9日の新規の国内ニュースとしては出さない。"
     },
     {
       "request_id": "yoasobi_ikuta-01-4039c22ffa57e0a7",
