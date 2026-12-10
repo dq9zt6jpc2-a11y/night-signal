@@ -1760,7 +1760,39 @@ def clean_article_sentence(value: str) -> str:
     return sentence.strip(" -–—|｜")
 
 
-def editor_article_facts(record: dict[str, Any], *, full=False) -> list[str]:
+SHORT_OFFICIAL_TARIFF_FROM = "2026-12-11"
+_OFFICIAL_FIXED_TARIFF_RE = re.compile(
+    r"(?:通常料金|標準料金|通常価格|標準価格)(?:は|：|:)\s*(?:として)?"
+    r"(?:月額|年額)\s*(?:[₹$€£¥￥]\s*[0-9][0-9,]*(?:\.[0-9]+)?|"
+    r"[0-9][0-9,]*(?:\.[0-9]+)?\s*(?:円|インドルピー|ルピー|米ドル|ユーロ|ポンド))"
+    r"\s*(?:です|となります)?[。.]?",
+)
+
+
+def short_official_tariff(record, sentence, issue_date):
+    """A short official fixed fee is a fact; a paywall sales pitch is not."""
+    if (issue_date < SHORT_OFFICIAL_TARIFF_FROM or record.get("article_body_policy") != "clean-body-v2"
+            or not _OFFICIAL_FIXED_TARIFF_RE.fullmatch(unicodedata.normalize("NFKC", sentence))):
+        return False
+    # The fetched page itself must be on a configured official host.
+    # Never grant authority from a publisher label or a linked publisher URL.
+    url = str(record.get("url") or "")
+    if not url.startswith("https://"):
+        return False
+    host = normalized_source_host(url)
+    profile = configured_source_profile_for_hosts((host,)) if host else None
+    return profile is not None and profile[1] in {"official_primary", "primary_or_official"}
+
+
+def bad_article_source_fact(record, sentence, issue_date):
+    violations = state_contract.source_material_fact_violations(sentence)
+    # Do not waive any other restriction (markup, promotion, uncertainty).
+    return bool(violations) and not (
+        violations == ["too short to be a material fact"]
+        and short_official_tariff(record, sentence, issue_date))
+
+
+def editor_article_facts(record: dict[str, Any], *, full=False, issue_date="") -> list[str]:
     """Return the complete, article-specific confirmed-fact inventory."""
     title = record_public_title(record)
     window = article_source_window(record, full=full)
@@ -1779,7 +1811,7 @@ def editor_article_facts(record: dict[str, Any], *, full=False) -> list[str]:
             or ARTICLE_CHROME_SENTENCE_RE.search(sentence)
             or state_contract.DOCUMENT_EXTRACTION_NOISE_RE.search(sentence)
             or state_contract.navigation_shell_text(sentence)
-            or state_contract.source_material_fact_violations(sentence)
+            or bad_article_source_fact(record, sentence, issue_date)
             or state_contract.GENERIC_ENTITY_OVERVIEW_RE.search(sentence)
             or INVESTMENT_GUIDE_RE.search(sentence)
             or NON_NEWS_GUIDE_RE.search(sentence)
@@ -1930,7 +1962,7 @@ def editor_source_fact_inventory(
         record = publisher_chrome_v4_record(record)
     if issue_date >= EDITOR_SUBSCRIPTION_SHELL_FROM:
         record = subscription_access_record(record)
-    facts = editor_article_facts(record, full=True) if lossless_fact_policy(issue_date) else editor_article_facts(record)
+    facts = editor_article_facts(record, full=lossless_fact_policy(issue_date), issue_date=issue_date)
     if lossless_fact_policy(issue_date):
         # Remove explicit chrome only, never discard a fact for its position or rank.
         facts = [fact for fact in facts if not editor_source_fact_is_noise(fact)

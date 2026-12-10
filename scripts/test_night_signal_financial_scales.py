@@ -20,6 +20,28 @@ class FinancialScales(unittest.TestCase):
         self.assertFalse(summary_claims_supported_by_source_facts(
             "中国は2,500億元（約37.27億米ドル）を割り当てた。", facts))
 
+    def test_short_official_fee_is_retained_not_reinterpreted(self):
+        import json
+        import subprocess
+        import night_signal_core as core
+        original = json.loads(subprocess.check_output([
+            "git", "show", "2a838ecebd3df5367766cc0c9a0cbc8e0c2debf6:state/2026-12-10/evidence.json"]))
+        record = next(r for r in original["categories"]["OpenAI"]["records"]
+                      if "india-trial-renewals-and-continuation-offers" in r.get("url", ""))
+        short = "通常料金は月額 ₹399 です。"
+        def facts(one, day):
+            return [f["text"] for f in core.editor_source_fact_inventory("e001", one, day)]
+        before, after = facts(record, "2026-12-10"), facts(record, "2026-12-11")
+        self.assertNotIn(short, before)
+        self.assertIn(short, after)
+        self.assertEqual([v for v in after if v != short], before)
+        impostor = dict(record, url="https://example.net/article", publisher_url=record["url"])
+        self.assertFalse(core.short_official_tariff(impostor, short, "2026-12-11"))
+        self.assertNotIn(short, facts(impostor, "2026-12-11"))
+        self.assertFalse(core.short_official_tariff(record, "今すぐ月額399円で購読", "2026-12-11"))
+        self.assertFalse(core.short_official_tariff(record, "通常料金は月額399です。", "2026-12-11"))
+        self.assertFalse(core.short_official_tariff(record, "通常料金は月額399円？", "2026-12-11"))
+
     def test_scale_requires_explicit_currency(self):
         self.assertEqual(normalized_financial_amounts("€2.5bn; £350mn; $1tn")[0],
                          [("EUR", 2.5e9), ("GBP", 350e6), ("USD", 1e12)])
