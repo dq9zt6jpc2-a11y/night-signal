@@ -1207,6 +1207,14 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                     rejected = details.get("rejected_items", [])
                     items = events[0].get("items", [])
                     missing = details.get("missing_source_fact_ids_by_event", {}).get(event_id, [])
+                    if "required_scope" not in repaired_kinds and rejected:
+                        repaired_scope = editor.core.claim_boundaries.repair_required_reader_scope(response, rejected)
+                        if repaired_scope is not None:
+                            repaired_kinds.add("required_scope")
+                            response = repaired_scope
+                            events = response["events"]
+                            save_for_repair(response)
+                            continue
                     if ("topic" not in repaired_kinds and rejected and
                             repair_topic_value(response, rejected, infer_repair, reserve_segment)):
                         repaired_kinds.add("topic")

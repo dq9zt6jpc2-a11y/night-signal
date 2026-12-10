@@ -106,3 +106,93 @@ def directive_title_overbroad(title, source_texts):
     if re.search(r"(?:AI|モデル|ツール)(?:の)?(?:利用|使用)|(?:利用|使用).{0,12}(?:AI|モデル)", title, re.I):
         return False
     return any(_DIRECTIVE.search(text) for text in source_texts)
+
+
+AUDIENCE_MEASUREMENT_SCOPE_FROM = "2026-12-11"
+_SCOPE_REJECTION = "required_reader_scope_missing"
+_COUNTRY_IN = re.compile(r"インド(?!ネシア|以外|を除く)|(?<![A-Za-z])India(?:n)?(?![A-Za-z])", re.I)
+_GO = re.compile(r"ChatGPT\s*Go", re.I)
+_ONSITE = re.compile(
+    r"データセンター(?:施設)?(?:の)?(?:内|構内|現地)|"
+    r"データセンター(?:で|が)(?:直接)?(?:使|使用|消費)|"
+    r"\bonsite\b|water (?:consumed|used) (?:at|inside) the data cent(?:er|re)", re.I)
+_ML_002 = re.compile(r"(?<![\d.])0\.002\s*(?:ミリリットル|m[lL])(?![A-Za-z0-9])")
+_GO_HELP_PATH = re.compile(
+    r"/(?:[a-z]{2}(?:-[a-z]{2})?/)?articles/20001631-chatgpt-go-india-trial-renewals-and-continuation-offers/?",
+    re.I,
+)
+_WATER_ARTICLES = {
+    ("openai.com", "/index/how-much-water-and-electricity-does-ai-use"),
+    ("cdn.openai.com", "/pdf/inference-energy-and-water-use.pdf"),
+    # This exact published report explicitly identifies the same measurement.
+    ("hashout.jp", "/ai/15564"),
+}
+
+
+def _scope_url(record):
+    from urllib.parse import urlsplit
+    try:
+        u = urlsplit(str(record.get("url") or ""))
+        if u.scheme == "https" and u.hostname == u.netloc.lower():
+            return u.hostname, u.path.rstrip("/")
+    except ValueError:
+        pass
+    return "", ""
+
+
+def required_reader_scope(category, issue_date, title, points, records_by_id):
+    """Require explicit audience/metric context only for authenticated source frames.
+
+    Each point is (original zero-based index, reader text, direct evidence IDs).
+    A citation in analysis or an unrelated point cannot trigger the metric rule.
+    """
+    if category != "OpenAI" or issue_date < AUDIENCE_MEASUREMENT_SCOPE_FROM:
+        return []
+    urls = {key: _scope_url(record) for key, record in records_by_id.items()}
+    findings = []
+    copy = " ".join([title, *(text for _, text, _ in points)])
+    if (_GO.search(title)
+            and any(re.search(r"無料(?:期間|トライアル)|有料|継続特典|解約", text) for _, text, _ in points)
+            and not _COUNTRY_IN.search(unicodedata.normalize("NFKC", copy))
+            and any(urls[key][0] == "help.openai.com" and _GO_HELP_PATH.fullmatch(urls[key][1])
+                    for _, _, ids in points for key in ids if key in urls)):
+        findings.append({"code": "india_trial_audience", "point_index": None})
+    for index, text, ids in points:
+        text = unicodedata.normalize("NFKC", text)
+        if not (_ML_002.search(text) and re.search(r"水|\bwater\b", text, re.I)) or _ONSITE.search(text):
+            continue
+        if any(urls.get(key) in _WATER_ARTICLES for key in ids):
+            findings.append({"code": "onsite_water_measurement", "point_index": index})
+    return findings
+
+
+def repair_required_reader_scope(response, rejected):
+    """One exact, model-free wording repair; the caller must rerun all validation."""
+    from copy import deepcopy
+    events = response.get("events") or []
+    if len(events) != 1 or len(rejected) != 1:
+        return None
+    items = events[0].get("items") or []
+    row = rejected[0]
+    if (len(items) != 1 or row.get("event_id") != events[0].get("event_id")
+            or set(row.get("reasons") or []) != {_SCOPE_REJECTION}):
+        return None
+    updated = deepcopy(response)
+    item = updated["events"][0]["items"][0]
+    points = item.get("summary_points") or []
+    findings = row.get("required_scope_diagnostics") or []
+    if not findings:
+        return None
+    for entry in findings:
+        idx = entry.get("point_index")
+        if entry.get("code") == "india_trial_audience" and idx is None and _GO.match(item["title"]):
+            item["title"] = "インドの" + item["title"]
+        elif entry.get("code") == "onsite_water_measurement" and type(idx) is int and 0 <= idx < len(points):
+            old = points[idx]["text"]
+            new, count = re.subn(r"水(?=\s*0\.002\s*ミリリットル)", "データセンター内で直接消費した水", old)
+            if count != 1:
+                return None
+            points[idx]["text"] = new
+        else:
+            return None
+    return updated
