@@ -2684,7 +2684,7 @@ _CIVIL_AIRCRAFT_EVENT = re.compile(
     re.I,
 )
 _FALCON_SPACE_EVENT = re.compile(
-    r"\b(?:SpaceX|Starlink|Starship|Falcon\s*(?:9|Heavy)|Dragon\s+(?:capsule|spacecraft))\b|"
+    r"(?<![A-Za-z0-9])(?:SpaceX|Starlink|Starship|Falcon\s*(?:9|Heavy)|Dragon\s+(?:capsule|spacecraft))(?![A-Za-z0-9])|"
     r"スペース\s*[XＸ]|スターリンク|スターシップ|ファルコン[・\s]*(?:[9９]|ヘビー)|"
     r"ドラゴン宇宙船",
     re.I,
