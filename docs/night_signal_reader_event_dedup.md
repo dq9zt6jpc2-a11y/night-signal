@@ -101,8 +101,8 @@ headline can join another category's row without naming a company, publication,
 or category in a rule. The proof requires the same source publication date,
 change class, normalized lead and complete set of confirmed facts, and one
 shared exact article URL referenced by **every** fact on both cards. A substantial
-shared headline phrase must occur in the common lead fact. Headline stage and
-number signatures must agree. Tracking parameters are removable, edition
+shared headline phrase must occur in the common lead fact. Headline stage (including explicit planned/completed verb forms)
+and number signatures must agree. Tracking parameters are removable, edition
 selectors are not. No general similarity threshold is used.
 
 Previously confirmed clusters retain priority. Intersect the whole group's

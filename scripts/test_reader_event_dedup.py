@@ -453,6 +453,14 @@ class GeneralDedupeTests(unittest.TestCase):
         self.assertEqual(group_reader_events(self.day, [a,b]), ([a,b], []))
 
 
+    def test_verb_tense_changes_stay_separate_even_with_identical_source_facts(self):
+        planned = self.card("future.html", "Aurora Roboticsが物流ロボットを発売する")
+        performed = self.card("actual.html", "Aurora Roboticsが物流ロボットを発売した")
+        self.assertEqual(group_reader_events(self.day, [planned, performed]), ([planned, performed], []))
+        reprint = {**planned, "title": "詳報｜" + planned["title"],
+                   "detail": {**planned["detail"], "slug": "reprint.html"}}
+        self.assertEqual(len(group_reader_events(self.day, [planned, reprint])[0]), 1)
+
     def test_fourfold_copies_have_one_row_and_no_lost_detail(self):
         a, _ = self.pair()
         inputs = [a] + [self.card(f"replica-{i:03}.html", f"{'詳報' * i}｜" + a["title"], section=f"cat-{i}")

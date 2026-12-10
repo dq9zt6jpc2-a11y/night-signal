@@ -158,8 +158,10 @@ _HEADLINE_STAGES = tuple(re.compile(x) for x in (
     r"完了|完売|引き渡し|閉幕|決着|\bcomplet(?:e|es|ed|ion)\b|\bclosed\b",
     r"中止|停止|打ち切|撤回|失敗|延期|辞退|解除|\bcancell?ed\b|\bpostponed\b",
     r"更新|延長|改定|訂正|追加|修正|変更|再開|\bupdate[sd]?\b|\bextend(?:s|ed)?\b",
-    r"未発表|未決定|見送り|否定|せず|しない|不成立|反対|拒否|異議|\bnot\b|\bdeny|\bdenied\b",
+    r"(?:開始|発売|就任|稼働|着工|締結|決定|延長|公開)(?:する|させる)(?:[と、。]|$)|\b(?:will|scheduled to)\b",
+    r"(?:開始|発売|就任|稼働|着工|締結|決定|延長|公開)(?:した|された|済み)|\b(?:has|have) (?:launched|started|completed)\b",
 ))
+_HEADLINE_NEGATION = re.compile(r"未発表|未決定|見送り|否定|せず|しない|不成立|反対|拒否|異議|\bnot\b|\bdeny|\bdenied\b")
 
 
 def normalize(text):
@@ -244,7 +246,7 @@ def bound_fact_reissue_keys(card):
     title = normalize(card["title"])
     stages = tuple(i for i, pattern in enumerate(_HEADLINE_STAGES) if pattern.search(title))
     change = card.get("change_class")
-    if not any(i < 7 for i in stages) or not change or not isinstance(facts, list) or not isinstance(bindings, list):
+    if not stages or not change or not isinstance(facts, list) or not isinstance(bindings, list):
         return set()
     if len(facts) < 2 or len(facts) != len(bindings) or not all(isinstance(f, str) for f in facts):
         return set()
@@ -275,7 +277,7 @@ def bound_fact_reissue_keys(card):
     # Different headline numbers, times or currencies may be a new milestone
     # even when the two cards share the same background evidence.
     number_context = tuple(re.findall(r"[+−-]?\d[\d,.]*(?:[%年月日回個件人台万億兆倍]|usd|eur|円|ドル)?|[$¥€£]", title))
-    return {("bound_facts", card["source_published_date"], change, stages,
+    return {("bound_facts", card["source_published_date"], change, stages, bool(_HEADLINE_NEGATION.search(title)),
              number_context, asserted[0], tuple(sorted(asserted)), url, anchor)
             for url in urls for anchor in anchors}
 
