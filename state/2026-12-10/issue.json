@@ -1,0 +1,3612 @@
+{
+  "issue_date": "2026-12-10",
+  "cards": [
+    {
+      "watch_topic_id": "product_release",
+      "title": "OpenAI、脆弱性の発見と修正を加速するためのAI活用と研究者連携を強化",
+      "summary": "OpenAIはセキュリティ研究者、開発者、プロバイダーを結集し、脆弱性の調査結果を共有するとともに、一般公開に先立って修正策を準備する取り組みを調整しています。 同社はCodexとフロンティアモデルを活用して、製品全体にわたる脆弱性を追跡し、顧客がどの製品や環境でリスクにさらされているかを特定するとともに、パッチの準備が整う前に顧客を保護する方法をテストします。 OpenAIはDaybreakへのアクセスを信頼できるセキュリティ研究者、セキュリティ企業、オープンソースのメンテナー、重要なサービスを保護する組織に拡大しました。 同社はWiz、Cloudflareなどと連携して対応を調整し、メンテナーと協力して修正をテストするとともに、脆弱性の影響を受ける可能性のあるPHPのバージョンを組織が特定できるようツールを公開しました。 OpenAIはMicrosoftと共同で脆弱性の影響範囲を理解し、Microsoftがパッチを開発する間、Codexを使ってラボで一時的な保護策を設計・テストしました。 同社は「Patch the Planet」を通じて、オープンソースのメンテナーが脆弱性を調査し、パッチを開発・テストできるよう支援しています。 OpenAIは、AIによって研究者が数十年にわたって使われてきたソフトウェアを再調査し、そうでなければ何年も発見されないままだった可能性のある欠陥を見つけられるようになるにつれて、ますます一般的になると予想しています。 同社は、防御側が先手を打つための猶予が狭まっていると指摘しています。 OpenAIは、脆弱性の発見から、人々が頼るシステムに修正を適用するまでの時間を短縮できるかが、進歩を測る最も重要な指標の一つになると述べています。 OpenAIは、脆弱性の発見と修正のプロセスを加速させ、より多くの人々がより高性能なAIを利用できるようにすることを目指しています。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-08",
+      "topic_value_class": "technical_or_product_shift",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-1182bd1ce5ca-2026-12-10.html",
+        "sources": [
+          {
+            "label": "openai.com",
+            "url": "https://openai.com/ja-JP/index/vulnerability-response-with-ai/"
+          }
+        ],
+        "summary": "OpenAIはセキュリティ研究者、開発者、プロバイダーを結集し、脆弱性の調査結果を共有するとともに、一般公開に先立って修正策を準備する取り組みを調整しています。 同社はCodexとフロンティアモデルを活用して、製品全体にわたる脆弱性を追跡し、顧客がどの製品や環境でリスクにさらされているかを特定するとともに、パッチの準備が整う前に顧客を保護する方法をテストします。 OpenAIはDaybreakへのアクセスを信頼できるセキュリティ研究者、セキュリティ企業、オープンソースのメンテナー、重要なサービスを保護する組織に拡大しました。 同社はWiz、Cloudflareなどと連携して対応を調整し、メンテナーと協力して修正をテストするとともに、脆弱性の影響を受ける可能性のあるPHPのバージョンを組織が特定できるようツールを公開しました。 OpenAIはMicrosoftと共同で脆弱性の影響範囲を理解し、Microsoftがパッチを開発する間、Codexを使ってラボで一時的な保護策を設計・テストしました。 同社は「Patch the Planet」を通じて、オープンソースのメンテナーが脆弱性を調査し、パッチを開発・テストできるよう支援しています。 OpenAIは、AIによって研究者が数十年にわたって使われてきたソフトウェアを再調査し、そうでなければ何年も発見されないままだった可能性のある欠陥を見つけられるようになるにつれて、ますます一般的になると予想しています。 同社は、防御側が先手を打つための猶予が狭まっていると指摘しています。 OpenAIは、脆弱性の発見から、人々が頼るシステムに修正を適用するまでの時間を短縮できるかが、進歩を測る最も重要な指標の一つになると述べています。 OpenAIは、脆弱性の発見と修正のプロセスを加速させ、より多くの人々がより高性能なAIを利用できるようにすることを目指しています。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIはセキュリティ研究者、開発者、プロバイダーを結集し、脆弱性の調査結果を共有するとともに、一般公開に先立って修正策を準備する取り組みを調整しています。",
+            "同社はCodexとフロンティアモデルを活用して、製品全体にわたる脆弱性を追跡し、顧客がどの製品や環境でリスクにさらされているかを特定するとともに、パッチの準備が整う前に顧客を保護する方法をテストします。",
+            "OpenAIはDaybreakへのアクセスを信頼できるセキュリティ研究者、セキュリティ企業、オープンソースのメンテナー、重要なサービスを保護する組織に拡大しました。",
+            "同社はWiz、Cloudflareなどと連携して対応を調整し、メンテナーと協力して修正をテストするとともに、脆弱性の影響を受ける可能性のあるPHPのバージョンを組織が特定できるようツールを公開しました。",
+            "OpenAIはMicrosoftと共同で脆弱性の影響範囲を理解し、Microsoftがパッチを開発する間、Codexを使ってラボで一時的な保護策を設計・テストしました。",
+            "同社は「Patch the Planet」を通じて、オープンソースのメンテナーが脆弱性を調査し、パッチを開発・テストできるよう支援しています。",
+            "OpenAIは、AIによって研究者が数十年にわたって使われてきたソフトウェアを再調査し、そうでなければ何年も発見されないままだった可能性のある欠陥を見つけられるようになるにつれて、ますます一般的になると予想しています。",
+            "同社は、防御側が先手を打つための猶予が狭まっていると指摘しています。",
+            "OpenAIは、脆弱性の発見から、人々が頼るシステムに修正を適用するまでの時間を短縮できるかが、進歩を測る最も重要な指標の一つになると述べています。",
+            "OpenAIは、脆弱性の発見と修正のプロセスを加速させ、より多くの人々がより高性能なAIを利用できるようにすることを目指しています。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIはセキュリティ研究者、開発者、プロバイダーを結集し、脆弱性の調査結果を共有するとともに、一般公開に先立って修正策を準備する取り組みを調整しています。",
+              "source_urls": [
+                "https://openai.com/ja-JP/index/vulnerability-response-with-ai/"
+              ]
+            },
+            {
+              "fact": "同社はCodexとフロンティアモデルを活用して、製品全体にわたる脆弱性を追跡し、顧客がどの製品や環境でリスクにさらされているかを特定するとともに、パッチの準備が整う前に顧客を保護する方法をテストします。",
+              "source_urls": [
+                "https://openai.com/ja-JP/index/vulnerability-response-with-ai/"
+              ]
+            },
+            {
+              "fact": "OpenAIはDaybreakへのアクセスを信頼できるセキュリティ研究者、セキュリティ企業、オープンソースのメンテナー、重要なサービスを保護する組織に拡大しました。",
+              "source_urls": [
+                "https://openai.com/ja-JP/index/vulnerability-response-with-ai/"
+              ]
+            },
+            {
+              "fact": "同社はWiz、Cloudflareなどと連携して対応を調整し、メンテナーと協力して修正をテストするとともに、脆弱性の影響を受ける可能性のあるPHPのバージョンを組織が特定できるようツールを公開しました。",
+              "source_urls": [
+                "https://openai.com/ja-JP/index/vulnerability-response-with-ai/"
+              ]
+            },
+            {
+              "fact": "OpenAIはMicrosoftと共同で脆弱性の影響範囲を理解し、Microsoftがパッチを開発する間、Codexを使ってラボで一時的な保護策を設計・テストしました。",
+              "source_urls": [
+                "https://openai.com/ja-JP/index/vulnerability-response-with-ai/"
+              ]
+            },
+            {
+              "fact": "同社は「Patch the Planet」を通じて、オープンソースのメンテナーが脆弱性を調査し、パッチを開発・テストできるよう支援しています。",
+              "source_urls": [
+                "https://openai.com/ja-JP/index/vulnerability-response-with-ai/"
+              ]
+            },
+            {
+              "fact": "OpenAIは、AIによって研究者が数十年にわたって使われてきたソフトウェアを再調査し、そうでなければ何年も発見されないままだった可能性のある欠陥を見つけられるようになるにつれて、ますます一般的になると予想しています。",
+              "source_urls": [
+                "https://openai.com/ja-JP/index/vulnerability-response-with-ai/"
+              ]
+            },
+            {
+              "fact": "同社は、防御側が先手を打つための猶予が狭まっていると指摘しています。",
+              "source_urls": [
+                "https://openai.com/ja-JP/index/vulnerability-response-with-ai/"
+              ]
+            },
+            {
+              "fact": "OpenAIは、脆弱性の発見から、人々が頼るシステムに修正を適用するまでの時間を短縮できるかが、進歩を測る最も重要な指標の一つになると述べています。",
+              "source_urls": [
+                "https://openai.com/ja-JP/index/vulnerability-response-with-ai/"
+              ]
+            },
+            {
+              "fact": "OpenAIは、脆弱性の発見と修正のプロセスを加速させ、より多くの人々がより高性能なAIを利用できるようにすることを目指しています。",
+              "source_urls": [
+                "https://openai.com/ja-JP/index/vulnerability-response-with-ai/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-08"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "enterprise_infrastructure",
+      "title": "Millennium、OpenAIとの提携を拡大し、エンジニアリング支援とChatGPT/Codexへのアクセスを強化",
+      "summary": "MillenniumはOpenAIのエンジニアリングチームと協力し、GPT‑6 AstraやGPT‑6.2 Solなどのモデルを金融機関やヘッジファンドで採用する加速に対応する拡大した提携を締結した Millenniumの従業員はOpenAIのChatGPTとCodex製品へのより広範なアクセスを得る OpenAIのエンジニアはMillenniumの技術およびビジネスリーダーと協力し、AIモデルの追加用途を特定する",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "cultural_or_audience_signal",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-3f3fc42279ff-2026-12-10.html",
+        "sources": [
+          {
+            "label": "openai.com",
+            "url": "https://openai.com/index/millennium-expands-openai-access/"
+          },
+          {
+            "label": "hedgeweek.com",
+            "url": "https://hedgeweek.com/news/millennium-expands-openai-partnership-to-streamline-hedge-fund-operations"
+          }
+        ],
+        "summary": "MillenniumはOpenAIのエンジニアリングチームと協力し、GPT‑6 AstraやGPT‑6.2 Solなどのモデルを金融機関やヘッジファンドで採用する加速に対応する拡大した提携を締結した Millenniumの従業員はOpenAIのChatGPTとCodex製品へのより広範なアクセスを得る OpenAIのエンジニアはMillenniumの技術およびビジネスリーダーと協力し、AIモデルの追加用途を特定する",
+        "summary_basis": {
+          "confirmed_facts": [
+            "MillenniumはOpenAIのエンジニアリングチームと協力し、GPT‑6 AstraやGPT‑6.2 Solなどのモデルを金融機関やヘッジファンドで採用する加速に対応する拡大した提携を締結した",
+            "Millenniumの従業員はOpenAIのChatGPTとCodex製品へのより広範なアクセスを得る",
+            "OpenAIのエンジニアはMillenniumの技術およびビジネスリーダーと協力し、AIモデルの追加用途を特定する"
+          ],
+          "fact_sources": [
+            {
+              "fact": "MillenniumはOpenAIのエンジニアリングチームと協力し、GPT‑6 AstraやGPT‑6.2 Solなどのモデルを金融機関やヘッジファンドで採用する加速に対応する拡大した提携を締結した",
+              "source_urls": [
+                "https://openai.com/index/millennium-expands-openai-access/"
+              ]
+            },
+            {
+              "fact": "Millenniumの従業員はOpenAIのChatGPTとCodex製品へのより広範なアクセスを得る",
+              "source_urls": [
+                "https://hedgeweek.com/news/millennium-expands-openai-partnership-to-streamline-hedge-fund-operations"
+              ]
+            },
+            {
+              "fact": "OpenAIのエンジニアはMillenniumの技術およびビジネスリーダーと協力し、AIモデルの追加用途を特定する",
+              "source_urls": [
+                "https://openai.com/index/millennium-expands-openai-access/",
+                "https://hedgeweek.com/news/millennium-expands-openai-partnership-to-streamline-hedge-fund-operations"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-08",
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "product_release",
+      "title": "ChatGPT Goの有料サブスクリプション継続特典の更新と条件",
+      "summary": "ChatGPT Goの1年間の無料期間はサブスクリプションに表示されている日付に終了する 更新が有効になっている場合、Goは有料の月額サブスクリプションとして継続される 更新日の少なくとも24時間前までに、サブスクリプションの申込先で解約する",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-20977bc39714-2026-12-10.html",
+        "sources": [
+          {
+            "label": "help.openai.com",
+            "url": "https://help.openai.com/ja-jp/articles/20001631-chatgpt-go-india-trial-renewals-and-continuation-offers"
+          }
+        ],
+        "summary": "ChatGPT Goの1年間の無料期間はサブスクリプションに表示されている日付に終了する 更新が有効になっている場合、Goは有料の月額サブスクリプションとして継続される 更新日の少なくとも24時間前までに、サブスクリプションの申込先で解約する",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ChatGPT Goの1年間の無料期間はサブスクリプションに表示されている日付に終了する",
+            "更新が有効になっている場合、Goは有料の月額サブスクリプションとして継続される",
+            "更新日の少なくとも24時間前までに、サブスクリプションの申込先で解約する"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ChatGPT Goの1年間の無料期間はサブスクリプションに表示されている日付に終了する",
+              "source_urls": [
+                "https://help.openai.com/ja-jp/articles/20001631-chatgpt-go-india-trial-renewals-and-continuation-offers"
+              ]
+            },
+            {
+              "fact": "更新が有効になっている場合、Goは有料の月額サブスクリプションとして継続される",
+              "source_urls": [
+                "https://help.openai.com/ja-jp/articles/20001631-chatgpt-go-india-trial-renewals-and-continuation-offers"
+              ]
+            },
+            {
+              "fact": "更新日の少なくとも24時間前までに、サブスクリプションの申込先で解約する",
+              "source_urls": [
+                "https://help.openai.com/ja-jp/articles/20001631-chatgpt-go-india-trial-renewals-and-continuation-offers"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "enterprise_infrastructure",
+      "title": "AIパーソナルトレーナー「エアトレ」、個人向けアプリ側MCPを提供開始",
+      "summary": "Do&Do. 株式会社は2026年12月8日、スマートフォンアプリ「エアトレ」において、会員ご本人のトレーニング記録を外部AIと安全に連携できるアプリ側「MCP連携機能」を提供開始した エアトレのアプリユーザーは、ChatGPTやClaudeなど主要AIツールから自身の記録へ接続し、直近のトレーニングカルテ・歩数・体重の推移・目標データを踏まえたアドバイスを「他AIからのマルチAIコーチング」として受け取れる アプリ側MCPでは、氏名や連絡先などの個人情報を一切外に出さないZero-PII・閲覧専用の設計を徹底し、本人の記録のみ・完全閲覧専用で外部AIに提供する 個人向けの「アプリ側MCP」と、ジム・企業向けの「管理ツール側MCP」は、接続URL・認証基盤・アクセス権限を完全に分離しており、用途を明確に使い分けられる 自分の記録をChatGPTやClaudeへ安全につなぎ、マルチAIコーチングを実現 2026年12月8日 11時24分 by ライブドアニュース編集部 ざっくり言うと この記事の見出しと要約は、ライブドアニュースが独自の機能で作成したものです。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-08",
+      "topic_value_class": "technical_or_product_shift",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-f85c8a9cb78f-2026-12-10.html",
+        "sources": [
+          {
+            "label": "prtimes.jp",
+            "url": "https://prtimes.jp/main/html/rd/p/000000026.000123517.html"
+          },
+          {
+            "label": "news.livedoor.com",
+            "url": "https://news.livedoor.com/pr_topics/detail/33009577/"
+          }
+        ],
+        "summary": "Do&Do. 株式会社は2026年12月8日、スマートフォンアプリ「エアトレ」において、会員ご本人のトレーニング記録を外部AIと安全に連携できるアプリ側「MCP連携機能」を提供開始した エアトレのアプリユーザーは、ChatGPTやClaudeなど主要AIツールから自身の記録へ接続し、直近のトレーニングカルテ・歩数・体重の推移・目標データを踏まえたアドバイスを「他AIからのマルチAIコーチング」として受け取れる アプリ側MCPでは、氏名や連絡先などの個人情報を一切外に出さないZero-PII・閲覧専用の設計を徹底し、本人の記録のみ・完全閲覧専用で外部AIに提供する 個人向けの「アプリ側MCP」と、ジム・企業向けの「管理ツール側MCP」は、接続URL・認証基盤・アクセス権限を完全に分離しており、用途を明確に使い分けられる 自分の記録をChatGPTやClaudeへ安全につなぎ、マルチAIコーチングを実現 2026年12月8日 11時24分 by ライブドアニュース編集部 ざっくり言うと この記事の見出しと要約は、ライブドアニュースが独自の機能で作成したものです。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "Do&Do. 株式会社は2026年12月8日、スマートフォンアプリ「エアトレ」において、会員ご本人のトレーニング記録を外部AIと安全に連携できるアプリ側「MCP連携機能」を提供開始した",
+            "エアトレのアプリユーザーは、ChatGPTやClaudeなど主要AIツールから自身の記録へ接続し、直近のトレーニングカルテ・歩数・体重の推移・目標データを踏まえたアドバイスを「他AIからのマルチAIコーチング」として受け取れる",
+            "アプリ側MCPでは、氏名や連絡先などの個人情報を一切外に出さないZero-PII・閲覧専用の設計を徹底し、本人の記録のみ・完全閲覧専用で外部AIに提供する",
+            "個人向けの「アプリ側MCP」と、ジム・企業向けの「管理ツール側MCP」は、接続URL・認証基盤・アクセス権限を完全に分離しており、用途を明確に使い分けられる",
+            "自分の記録をChatGPTやClaudeへ安全につなぎ、マルチAIコーチングを実現 2026年12月8日 11時24分 by ライブドアニュース編集部 ざっくり言うと この記事の見出しと要約は、ライブドアニュースが独自の機能で作成したものです。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "Do&Do. 株式会社は2026年12月8日、スマートフォンアプリ「エアトレ」において、会員ご本人のトレーニング記録を外部AIと安全に連携できるアプリ側「MCP連携機能」を提供開始した",
+              "source_urls": [
+                "https://prtimes.jp/main/html/rd/p/000000026.000123517.html"
+              ]
+            },
+            {
+              "fact": "エアトレのアプリユーザーは、ChatGPTやClaudeなど主要AIツールから自身の記録へ接続し、直近のトレーニングカルテ・歩数・体重の推移・目標データを踏まえたアドバイスを「他AIからのマルチAIコーチング」として受け取れる",
+              "source_urls": [
+                "https://prtimes.jp/main/html/rd/p/000000026.000123517.html"
+              ]
+            },
+            {
+              "fact": "アプリ側MCPでは、氏名や連絡先などの個人情報を一切外に出さないZero-PII・閲覧専用の設計を徹底し、本人の記録のみ・完全閲覧専用で外部AIに提供する",
+              "source_urls": [
+                "https://prtimes.jp/main/html/rd/p/000000026.000123517.html"
+              ]
+            },
+            {
+              "fact": "個人向けの「アプリ側MCP」と、ジム・企業向けの「管理ツール側MCP」は、接続URL・認証基盤・アクセス権限を完全に分離しており、用途を明確に使い分けられる",
+              "source_urls": [
+                "https://prtimes.jp/main/html/rd/p/000000026.000123517.html"
+              ]
+            },
+            {
+              "fact": "自分の記録をChatGPTやClaudeへ安全につなぎ、マルチAIコーチングを実現 2026年12月8日 11時24分 by ライブドアニュース編集部 ざっくり言うと この記事の見出しと要約は、ライブドアニュースが独自の機能で作成したものです。",
+              "source_urls": [
+                "https://news.livedoor.com/pr_topics/detail/33009577/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-08"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "enterprise_infrastructure",
+      "title": "OpenAI、ChatGPT1クエリあたりの電力・水消費量を公開",
+      "summary": "OpenAIが2026年12月9日、ChatGPTとCodexの1クエリあたりの電力・水消費量を示す技術レポートを公開した 対象は2026年7月の実データで、推論に使う設備の4分の1強から1か月分を集計した 中央値は電力0.33ワット時・水0.002ミリリットル、平均値は電力2.9ワット時と中央値の約9倍 3月から7月の間に、平均の電力使用量は27%、データセンターの水使用量は49%減った",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "technical_or_product_shift",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-4e6941e53e8e-2026-12-10.html",
+        "sources": [
+          {
+            "label": "hashout.jp",
+            "url": "https://hashout.jp/ai/15564/"
+          }
+        ],
+        "summary": "OpenAIが2026年12月9日、ChatGPTとCodexの1クエリあたりの電力・水消費量を示す技術レポートを公開した 対象は2026年7月の実データで、推論に使う設備の4分の1強から1か月分を集計した 中央値は電力0.33ワット時・水0.002ミリリットル、平均値は電力2.9ワット時と中央値の約9倍 3月から7月の間に、平均の電力使用量は27%、データセンターの水使用量は49%減った",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIが2026年12月9日、ChatGPTとCodexの1クエリあたりの電力・水消費量を示す技術レポートを公開した",
+            "対象は2026年7月の実データで、推論に使う設備の4分の1強から1か月分を集計した",
+            "中央値は電力0.33ワット時・水0.002ミリリットル、平均値は電力2.9ワット時と中央値の約9倍",
+            "3月から7月の間に、平均の電力使用量は27%、データセンターの水使用量は49%減った"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIが2026年12月9日、ChatGPTとCodexの1クエリあたりの電力・水消費量を示す技術レポートを公開した",
+              "source_urls": [
+                "https://hashout.jp/ai/15564/"
+              ]
+            },
+            {
+              "fact": "対象は2026年7月の実データで、推論に使う設備の4分の1強から1か月分を集計した",
+              "source_urls": [
+                "https://hashout.jp/ai/15564/"
+              ]
+            },
+            {
+              "fact": "中央値は電力0.33ワット時・水0.002ミリリットル、平均値は電力2.9ワット時と中央値の約9倍",
+              "source_urls": [
+                "https://hashout.jp/ai/15564/"
+              ]
+            },
+            {
+              "fact": "3月から7月の間に、平均の電力使用量は27%、データセンターの水使用量は49%減った",
+              "source_urls": [
+                "https://hashout.jp/ai/15564/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "domestic_services",
+      "title": "OPPO Find X10シリーズ、SoftBank Free Style向けに12月17日発売",
+      "summary": "OPPO Find X10はグレイシャーブルーとミストグレーの2色で展開します OPPO Find X10（ミストグレー）は数量限定の購入特典としてOPPO Find X10 Quicksand Shimmer Magnetic CaseとOPPO UltraSlim Magnetic Power Bank 5000mAhの限定セットが進呈されます OPPO Find X10はSIMフリースマートフォン（オープンマーケットモデル）のため、SoftBankスマートフォン向けのアプリはインストールされておらず、Google Play™より別途インストールしてください OPPO Find X10にeSIMを移行する場合は機種変更の手数料が発生します OPPO Find X10 Pro Max（ルナホワイト）もSoftBank Free Styleから12月17日に発売されます",
+      "section_id": "softbank",
+      "category": "SoftBank",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "cultural_or_audience_signal",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-acffa451de9b-2026-12-10.html",
+        "sources": [
+          {
+            "label": "softbank.jp",
+            "url": "https://www.softbank.jp/mobile/info/personal/news/product/20261210a/"
+          },
+          {
+            "label": "softbank.jp",
+            "url": "https://www.softbank.jp/mobile/info/personal/news/product/20261210b/"
+          }
+        ],
+        "summary": "OPPO Find X10はグレイシャーブルーとミストグレーの2色で展開します OPPO Find X10（ミストグレー）は数量限定の購入特典としてOPPO Find X10 Quicksand Shimmer Magnetic CaseとOPPO UltraSlim Magnetic Power Bank 5000mAhの限定セットが進呈されます OPPO Find X10はSIMフリースマートフォン（オープンマーケットモデル）のため、SoftBankスマートフォン向けのアプリはインストールされておらず、Google Play™より別途インストールしてください OPPO Find X10にeSIMを移行する場合は機種変更の手数料が発生します OPPO Find X10 Pro Max（ルナホワイト）もSoftBank Free Styleから12月17日に発売されます",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OPPO Find X10はグレイシャーブルーとミストグレーの2色で展開します",
+            "OPPO Find X10（ミストグレー）は数量限定の購入特典としてOPPO Find X10 Quicksand Shimmer Magnetic CaseとOPPO UltraSlim Magnetic Power Bank 5000mAhの限定セットが進呈されます",
+            "OPPO Find X10はSIMフリースマートフォン（オープンマーケットモデル）のため、SoftBankスマートフォン向けのアプリはインストールされておらず、Google Play™より別途インストールしてください",
+            "OPPO Find X10にeSIMを移行する場合は機種変更の手数料が発生します",
+            "OPPO Find X10 Pro Max（ルナホワイト）もSoftBank Free Styleから12月17日に発売されます"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OPPO Find X10はグレイシャーブルーとミストグレーの2色で展開します",
+              "source_urls": [
+                "https://www.softbank.jp/mobile/info/personal/news/product/20261210a/"
+              ]
+            },
+            {
+              "fact": "OPPO Find X10（ミストグレー）は数量限定の購入特典としてOPPO Find X10 Quicksand Shimmer Magnetic CaseとOPPO UltraSlim Magnetic Power Bank 5000mAhの限定セットが進呈されます",
+              "source_urls": [
+                "https://www.softbank.jp/mobile/info/personal/news/product/20261210a/"
+              ]
+            },
+            {
+              "fact": "OPPO Find X10はSIMフリースマートフォン（オープンマーケットモデル）のため、SoftBankスマートフォン向けのアプリはインストールされておらず、Google Play™より別途インストールしてください",
+              "source_urls": [
+                "https://www.softbank.jp/mobile/info/personal/news/product/20261210a/"
+              ]
+            },
+            {
+              "fact": "OPPO Find X10にeSIMを移行する場合は機種変更の手数料が発生します",
+              "source_urls": [
+                "https://www.softbank.jp/mobile/info/personal/news/product/20261210a/"
+              ]
+            },
+            {
+              "fact": "OPPO Find X10 Pro Max（ルナホワイト）もSoftBank Free Styleから12月17日に発売されます",
+              "source_urls": [
+                "https://www.softbank.jp/mobile/info/personal/news/product/20261210b/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "domestic_services",
+      "title": "ソフトバンク、5G SAの人口カバー率を約90％に拡大",
+      "summary": "ソフトバンクは5G SAの人口カバー率を約90％に達したと発表した。 ソフトバンクは5G SAの基地局数を11.5万局に達し、人口カバー率を2025年度末時点の85.5％から現在の約90％まで向上させた。 5G SAの対応端末の浸透率は約65％まで上昇しており、SAの接続率は20％を超え、実際の利用者数は前年比2.4倍に急増している。 5G SAはNSAよりも速やかに接続できる特性があるため、スループットや応答完了時間が速くなる。 ドコモが11月に、SAの契約者を収容する交換機の輻輳に起因する通信障害を3回起こした。",
+      "section_id": "softbank",
+      "category": "SoftBank",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-febf964ec701-2026-12-10.html",
+        "sources": [
+          {
+            "label": "itmedia.co.jp",
+            "url": "https://www.itmedia.co.jp/mobile/amp/2612/10/news061.html"
+          }
+        ],
+        "summary": "ソフトバンクは5G SAの人口カバー率を約90％に達したと発表した。 ソフトバンクは5G SAの基地局数を11.5万局に達し、人口カバー率を2025年度末時点の85.5％から現在の約90％まで向上させた。 5G SAの対応端末の浸透率は約65％まで上昇しており、SAの接続率は20％を超え、実際の利用者数は前年比2.4倍に急増している。 5G SAはNSAよりも速やかに接続できる特性があるため、スループットや応答完了時間が速くなる。 ドコモが11月に、SAの契約者を収容する交換機の輻輳に起因する通信障害を3回起こした。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ソフトバンクは5G SAの基地局数を11.5万局に達し、人口カバー率を2025年度末時点の85.5％から現在の約90％まで向上させた。",
+            "5G SAの対応端末の浸透率は約65％まで上昇しており、SAの接続率は20％を超え、実際の利用者数は前年比2.4倍に急増している。",
+            "5G SAはNSAよりも速やかに接続できる特性があるため、スループットや応答完了時間が速くなる。",
+            "ドコモが11月に、SAの契約者を収容する交換機の輻輳に起因する通信障害を3回起こした。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ソフトバンクは5G SAの基地局数を11.5万局に達し、人口カバー率を2025年度末時点の85.5％から現在の約90％まで向上させた。",
+              "source_urls": [
+                "https://www.itmedia.co.jp/mobile/amp/2612/10/news061.html"
+              ]
+            },
+            {
+              "fact": "5G SAの対応端末の浸透率は約65％まで上昇しており、SAの接続率は20％を超え、実際の利用者数は前年比2.4倍に急増している。",
+              "source_urls": [
+                "https://www.itmedia.co.jp/mobile/amp/2612/10/news061.html"
+              ]
+            },
+            {
+              "fact": "5G SAはNSAよりも速やかに接続できる特性があるため、スループットや応答完了時間が速くなる。",
+              "source_urls": [
+                "https://www.itmedia.co.jp/mobile/amp/2612/10/news061.html"
+              ]
+            },
+            {
+              "fact": "ドコモが11月に、SAの契約者を収容する交換機の輻輳に起因する通信障害を3回起こした。",
+              "source_urls": [
+                "https://www.itmedia.co.jp/mobile/amp/2612/10/news061.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "hybrid_ev_strategy",
+      "title": "ホンダ、SUV「ZR-V」にRSグレード「e:HEV RS」を追加 2027年1月発売へ",
+      "summary": "ホンダが2026年12月10日、SUV「ZR-V」に追加予定の新グレード「e:HEV RS」の情報を公式ウェブサイトで先行公開した。 同グレードは2027年1月に追加される見通しで、先行予約は2026年12月7日から全国のHonda Carsで受付を開始している。 ZR-V e:HEV RSは2.0L直噴エンジンとハイブリッドユニットを組み合わせた「スポーツe:HEV」を搭載し、ハイブリッド制御技術「Honda S+ Shift」を採用する。 ZR-Vは2023年の発売以降、X・Z（e:HEVのみ）と特別仕様車の構成で、RSグレードは設定されていなかったが、今回が初となる。 S＋シフト採用の新グレードとして先行公開 投稿日: 2026.12.10 15:34 ホンダZR-V “e：HEV RS”にはハイブリッド制御技術『S＋ Shift（エスプラスシフト）』が採用に このフォトが使われている記事へ © Honda このフォトが使われている記事へ © Honda このフォトが使われている記事へ © Honda。",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-cbfb2c5de2eb-2026-12-10.html",
+        "sources": [
+          {
+            "label": "global.honda",
+            "url": "https://global.honda/jp/news/2026/4261210.html"
+          },
+          {
+            "label": "car.watch.impress.co.jp",
+            "url": "https://car.watch.impress.co.jp/docs/news/2163521.html"
+          },
+          {
+            "label": "car-repo.jp",
+            "url": "https://car-repo.jp/blog-entry-2027-honda-new-zr-v-ehev-rs-pre-order.html"
+          },
+          {
+            "label": "motomegane.com",
+            "url": "https://www.motomegane.com/car_news/news_flash/info_honda-zrv-ehev-rs_20261210"
+          },
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/7c9a74b4fc0c8e1893c95712a67e81b26525b5f4"
+          },
+          {
+            "label": "carview.yahoo.co.jp",
+            "url": "https://carview.yahoo.co.jp/news/detail/9707c72a683b86c3a16e5d7bb0b7e0a190830602/"
+          },
+          {
+            "label": "topics.smt.docomo.ne.jp",
+            "url": "https://topics.smt.docomo.ne.jp/amp/article/asweb/sports/asweb-20261210_1382558"
+          },
+          {
+            "label": "carview.yahoo.co.jp",
+            "url": "https://carview.yahoo.co.jp/news/detail/19387dfc58d934a0f5e7009b16159c900622941d/"
+          },
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/a52eb5797b80a9c2bd3251c4e91d58120ac3fb0a"
+          },
+          {
+            "label": "carview.yahoo.co.jp",
+            "url": "https://carview.yahoo.co.jp/news/detail/c3f188ed06678390ec0ab9c00d58b33d4b8e7ccb/"
+          },
+          {
+            "label": "carview.yahoo.co.jp",
+            "url": "https://carview.yahoo.co.jp/article/detail/9a0a5ff9c33abb325f44726b9b93cfca34556cfd/"
+          },
+          {
+            "label": "webcg.net",
+            "url": "https://www.webcg.net/articles/-/54640"
+          },
+          {
+            "label": "carview.yahoo.co.jp",
+            "url": "https://carview.yahoo.co.jp/news/detail/f7e9959c5fb306c678a321e901c7339b6abccf2e/"
+          },
+          {
+            "label": "as-web.jp",
+            "url": "https://www.as-web.jp/car/1382558"
+          },
+          {
+            "label": "as-web.jp",
+            "url": "https://www.as-web.jp/car/1382558/attachment/03-962"
+          }
+        ],
+        "summary": "ホンダが2026年12月10日、SUV「ZR-V」に追加予定の新グレード「e:HEV RS」の情報を公式ウェブサイトで先行公開した。 同グレードは2027年1月に追加される見通しで、先行予約は2026年12月7日から全国のHonda Carsで受付を開始している。 ZR-V e:HEV RSは2.0L直噴エンジンとハイブリッドユニットを組み合わせた「スポーツe:HEV」を搭載し、ハイブリッド制御技術「Honda S+ Shift」を採用する。 ZR-Vは2023年の発売以降、X・Z（e:HEVのみ）と特別仕様車の構成で、RSグレードは設定されていなかったが、今回が初となる。 S＋シフト採用の新グレードとして先行公開 投稿日: 2026.12.10 15:34 ホンダZR-V “e：HEV RS”にはハイブリッド制御技術『S＋ Shift（エスプラスシフト）』が採用に このフォトが使われている記事へ © Honda このフォトが使われている記事へ © Honda このフォトが使われている記事へ © Honda。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ホンダが2026年12月10日、SUV「ZR-V」に追加予定の新グレード「e:HEV RS」の情報を公式ウェブサイトで先行公開した。",
+            "同グレードは2027年1月に追加される見通しで、先行予約は2026年12月7日から全国のHonda Carsで受付を開始している。",
+            "ZR-V e:HEV RSは2.0L直噴エンジンとハイブリッドユニットを組み合わせた「スポーツe:HEV」を搭載し、ハイブリッド制御技術「Honda S+ Shift」を採用する。",
+            "ZR-Vは2023年の発売以降、X・Z（e:HEVのみ）と特別仕様車の構成で、RSグレードは設定されていなかったが、今回が初となる。",
+            "S＋シフト採用の新グレードとして先行公開 投稿日: 2026.12.10 15:34 ホンダZR-V “e：HEV RS”にはハイブリッド制御技術『S＋ Shift（エスプラスシフト）』が採用に このフォトが使われている記事へ © Honda このフォトが使われている記事へ © Honda このフォトが使われている記事へ © Honda。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ホンダが2026年12月10日、SUV「ZR-V」に追加予定の新グレード「e:HEV RS」の情報を公式ウェブサイトで先行公開した。",
+              "source_urls": [
+                "https://global.honda/jp/news/2026/4261210.html",
+                "https://car.watch.impress.co.jp/docs/news/2163521.html",
+                "https://car-repo.jp/blog-entry-2027-honda-new-zr-v-ehev-rs-pre-order.html",
+                "https://www.motomegane.com/car_news/news_flash/info_honda-zrv-ehev-rs_20261210",
+                "https://news.yahoo.co.jp/articles/7c9a74b4fc0c8e1893c95712a67e81b26525b5f4",
+                "https://carview.yahoo.co.jp/news/detail/9707c72a683b86c3a16e5d7bb0b7e0a190830602/",
+                "https://topics.smt.docomo.ne.jp/amp/article/asweb/sports/asweb-20261210_1382558",
+                "https://carview.yahoo.co.jp/news/detail/19387dfc58d934a0f5e7009b16159c900622941d/",
+                "https://news.yahoo.co.jp/articles/a52eb5797b80a9c2bd3251c4e91d58120ac3fb0a",
+                "https://carview.yahoo.co.jp/news/detail/c3f188ed06678390ec0ab9c00d58b33d4b8e7ccb/",
+                "https://carview.yahoo.co.jp/article/detail/9a0a5ff9c33abb325f44726b9b93cfca34556cfd/",
+                "https://www.webcg.net/articles/-/54640",
+                "https://carview.yahoo.co.jp/news/detail/f7e9959c5fb306c678a321e901c7339b6abccf2e/",
+                "https://www.as-web.jp/car/1382558"
+              ]
+            },
+            {
+              "fact": "同グレードは2027年1月に追加される見通しで、先行予約は2026年12月7日から全国のHonda Carsで受付を開始している。",
+              "source_urls": [
+                "https://global.honda/jp/news/2026/4261210.html",
+                "https://car.watch.impress.co.jp/docs/news/2163521.html",
+                "https://car-repo.jp/blog-entry-2027-honda-new-zr-v-ehev-rs-pre-order.html",
+                "https://www.motomegane.com/car_news/news_flash/info_honda-zrv-ehev-rs_20261210",
+                "https://news.yahoo.co.jp/articles/7c9a74b4fc0c8e1893c95712a67e81b26525b5f4",
+                "https://carview.yahoo.co.jp/news/detail/9707c72a683b86c3a16e5d7bb0b7e0a190830602/",
+                "https://topics.smt.docomo.ne.jp/amp/article/asweb/sports/asweb-20261210_1382558",
+                "https://carview.yahoo.co.jp/news/detail/19387dfc58d934a0f5e7009b16159c900622941d/",
+                "https://news.yahoo.co.jp/articles/a52eb5797b80a9c2bd3251c4e91d58120ac3fb0a",
+                "https://carview.yahoo.co.jp/news/detail/c3f188ed06678390ec0ab9c00d58b33d4b8e7ccb/",
+                "https://carview.yahoo.co.jp/article/detail/9a0a5ff9c33abb325f44726b9b93cfca34556cfd/",
+                "https://www.webcg.net/articles/-/54640",
+                "https://carview.yahoo.co.jp/news/detail/f7e9959c5fb306c678a321e901c7339b6abccf2e/",
+                "https://www.as-web.jp/car/1382558"
+              ]
+            },
+            {
+              "fact": "ZR-V e:HEV RSは2.0L直噴エンジンとハイブリッドユニットを組み合わせた「スポーツe:HEV」を搭載し、ハイブリッド制御技術「Honda S+ Shift」を採用する。",
+              "source_urls": [
+                "https://global.honda/jp/news/2026/4261210.html",
+                "https://car.watch.impress.co.jp/docs/news/2163521.html",
+                "https://car-repo.jp/blog-entry-2027-honda-new-zr-v-ehev-rs-pre-order.html",
+                "https://www.motomegane.com/car_news/news_flash/info_honda-zrv-ehev-rs_20261210",
+                "https://news.yahoo.co.jp/articles/7c9a74b4fc0c8e1893c95712a67e81b26525b5f4",
+                "https://carview.yahoo.co.jp/news/detail/9707c72a683b86c3a16e5d7bb0b7e0a190830602/",
+                "https://topics.smt.docomo.ne.jp/amp/article/asweb/sports/asweb-20261210_1382558",
+                "https://carview.yahoo.co.jp/news/detail/19387dfc58d934a0f5e7009b16159c900622941d/",
+                "https://news.yahoo.co.jp/articles/a52eb5797b80a9c2bd3251c4e91d58120ac3fb0a",
+                "https://carview.yahoo.co.jp/news/detail/c3f188ed06678390ec0ab9c00d58b33d4b8e7ccb/",
+                "https://carview.yahoo.co.jp/article/detail/9a0a5ff9c33abb325f44726b9b93cfca34556cfd/",
+                "https://www.webcg.net/articles/-/54640",
+                "https://carview.yahoo.co.jp/news/detail/f7e9959c5fb306c678a321e901c7339b6abccf2e/",
+                "https://www.as-web.jp/car/1382558"
+              ]
+            },
+            {
+              "fact": "ZR-Vは2023年の発売以降、X・Z（e:HEVのみ）と特別仕様車の構成で、RSグレードは設定されていなかったが、今回が初となる。",
+              "source_urls": [
+                "https://car-repo.jp/blog-entry-2027-honda-new-zr-v-ehev-rs-pre-order.html"
+              ]
+            },
+            {
+              "fact": "S＋シフト採用の新グレードとして先行公開 投稿日: 2026.12.10 15:34 ホンダZR-V “e：HEV RS”にはハイブリッド制御技術『S＋ Shift（エスプラスシフト）』が採用に このフォトが使われている記事へ © Honda このフォトが使われている記事へ © Honda このフォトが使われている記事へ © Honda。",
+              "source_urls": [
+                "https://www.as-web.jp/car/1382558/attachment/03-962"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "earnings_guidance",
+      "title": "ホンダ、四竈真人氏を新社長に昇格 2027年4月1日付で就任",
+      "summary": "ホンダは12月10日、四竈真人取締役（49）を2027年4月1日付で代表執行役社長に昇格させると発表した。 三部敏宏社長（65）は同日付で代表権のない会長に就任する。 四竈氏は2002年にホンダに入社し、エンジン開発から自動運転技術の開発を担当した。 四竈氏は21年には条件付き自動運転「レベル3」を搭載した車両を世界で初めて世に出した。 四竈氏はSDV（ソフトウエア定義車両）の開発を率いてきた。 四竈氏は2026年6月に企業変革責任者を務めるとともにコーポレート戦略を担当している。 大江健介執行役常務（59）が代表執行役副社長に昇格する。 四竈氏は「責任の重さをしっかり受け止め、ホンダの未来を切り開いていく覚悟だ」と決意を述べた。 四竈氏は「面白いホンダが帰ってきた」と言われるよう目指すとしている。 四竈氏は「ホンダの意思決定と行動のスピードを徹底的に高めること」を優先課題としている。 ホンダは主力の米国市場でEV需要が減速し、EV3車種の開発中止などで今期までに計約1.8兆円の損失を計上した。 ホンダは2026年3月期に上場以来初の最終赤字を計上した。 ホンダは2026年からのF1正式復帰を決定している。",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-49d9021e9c3f-2026-12-10.html",
+        "sources": [
+          {
+            "label": "nikkei.com",
+            "url": "https://www.nikkei.com/article/DGXZQOUC07BHG0X01C26A2000000/"
+          },
+          {
+            "label": "newsdig.tbs.co.jp",
+            "url": "https://newsdig.tbs.co.jp/articles/withbloomberg/3148755?display=1"
+          },
+          {
+            "label": "newsdig.tbs.co.jp",
+            "url": "https://newsdig.tbs.co.jp/articles/withbloomberg/3146785"
+          },
+          {
+            "label": "news.infoseek.co.jp",
+            "url": "https://news.infoseek.co.jp/article/tbs_3146785/"
+          },
+          {
+            "label": "news.livedoor.com",
+            "url": "https://news.livedoor.com/article/image_detail/33026125/?img_id=58167808"
+          },
+          {
+            "label": "topics.smt.docomo.ne.jp",
+            "url": "https://topics.smt.docomo.ne.jp/article/yomiuri/business/yomiuri-20261210-GYT1T00112"
+          },
+          {
+            "label": "news.infoseek.co.jp",
+            "url": "https://news.infoseek.co.jp/topics/yomiuri_20261210_gyt1t00112/"
+          },
+          {
+            "label": "f1-gate.com",
+            "url": "https://f1-gate.com/honda/235805.html"
+          },
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/272981d77412ceb335ec2c1f2d3c799e8890a162"
+          },
+          {
+            "label": "autobi-r.net",
+            "url": "https://autobi-r.net/news/%E3%83%9B%E3%83%B3%E3%83%80%E3%80%81%E5%9B%9B%E7%AB%88%E6%B0%8F%E3%81%8C%E7%A4%BE%E9%95%B7%E5%B0%B1%E4%BB%BB%E3%81%B8%E3%80%80%E3%80%8027%E5%B9%B44%E6%9C%881%E6%97%A5%E4%BB%98%E3%81%A7%E3%80%80/"
+          },
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/2db77cb46e507eea2bf17b4db34aaa67c19f516a?source=rss"
+          },
+          {
+            "label": "dosyahaber.com",
+            "url": "https://dosyahaber.com/post/20274-8fcf1bdc-17537384602728"
+          },
+          {
+            "label": "arabnews.jp",
+            "url": "https://www.arabnews.jp/business/honda4%E6%9C%881%E6%97%A5%E4%BB%98%E3%81%A7%E5%9B%9B%E7%AB%88%E7%9C%9F%E4%BA%BA%E5%8F%96%E7%B7%A0%E5%BD%B9%E3%81%AE%E7%A4%BE%E9%95%B7%E5%B0%B1%E4%BB%BB%E3%82%92%E7%99%BA%E8%A1%A8-%E3%83%99%E3%83%86%E3%83%A9%E3%83%B3%E6%8A%80%E8%A1%93%E8%80%85-3001830"
+          },
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/7b003bfdb74452a41a81f2b6b61155d6d644e3c6"
+          },
+          {
+            "label": "news.tv-asahi.co.jp",
+            "url": "https://news.tv-asahi.co.jp/news_economy/articles/000554109.html"
+          },
+          {
+            "label": "qab.co.jp",
+            "url": "https://www.qab.co.jp/quebee/video/000554109/"
+          },
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/97cbb251b601ad56e4c8c95b57065109b773af36"
+          },
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/24332d569331603f54e65a0cecc1df6ceaa76ac4"
+          },
+          {
+            "label": "as-web.jp",
+            "url": "https://www.as-web.jp/info/1382595"
+          },
+          {
+            "label": "topnews.jp",
+            "url": "https://topnews.jp/2026/12/10/news/auto/honda-motor/266676.html"
+          },
+          {
+            "label": "diamond.jp",
+            "url": "https://diamond.jp/articles/-/405438"
+          }
+        ],
+        "summary": "ホンダは12月10日、四竈真人取締役（49）を2027年4月1日付で代表執行役社長に昇格させると発表した。 三部敏宏社長（65）は同日付で代表権のない会長に就任する。 四竈氏は2002年にホンダに入社し、エンジン開発から自動運転技術の開発を担当した。 四竈氏は21年には条件付き自動運転「レベル3」を搭載した車両を世界で初めて世に出した。 四竈氏はSDV（ソフトウエア定義車両）の開発を率いてきた。 四竈氏は2026年6月に企業変革責任者を務めるとともにコーポレート戦略を担当している。 大江健介執行役常務（59）が代表執行役副社長に昇格する。 四竈氏は「責任の重さをしっかり受け止め、ホンダの未来を切り開いていく覚悟だ」と決意を述べた。 四竈氏は「面白いホンダが帰ってきた」と言われるよう目指すとしている。 四竈氏は「ホンダの意思決定と行動のスピードを徹底的に高めること」を優先課題としている。 ホンダは主力の米国市場でEV需要が減速し、EV3車種の開発中止などで今期までに計約1.8兆円の損失を計上した。 ホンダは2026年3月期に上場以来初の最終赤字を計上した。 ホンダは2026年からのF1正式復帰を決定している。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ホンダは12月10日、四竈真人取締役（49）を2027年4月1日付で代表執行役社長に昇格させると発表した。",
+            "三部敏宏社長（65）は同日付で代表権のない会長に就任する。",
+            "四竈氏は2002年にホンダに入社し、エンジン開発から自動運転技術の開発を担当した。",
+            "四竈氏は21年には条件付き自動運転「レベル3」を搭載した車両を世界で初めて世に出した。",
+            "四竈氏はSDV（ソフトウエア定義車両）の開発を率いてきた。",
+            "四竈氏は2026年6月に企業変革責任者を務めるとともにコーポレート戦略を担当している。",
+            "大江健介執行役常務（59）が代表執行役副社長に昇格する。",
+            "四竈氏は「責任の重さをしっかり受け止め、ホンダの未来を切り開いていく覚悟だ」と決意を述べた。",
+            "四竈氏は「面白いホンダが帰ってきた」と言われるよう目指すとしている。",
+            "四竈氏は「ホンダの意思決定と行動のスピードを徹底的に高めること」を優先課題としている。",
+            "ホンダは主力の米国市場でEV需要が減速し、EV3車種の開発中止などで今期までに計約1.8兆円の損失を計上した。",
+            "ホンダは2026年3月期に上場以来初の最終赤字を計上した。",
+            "ホンダは2026年からのF1正式復帰を決定している。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ホンダは12月10日、四竈真人取締役（49）を2027年4月1日付で代表執行役社長に昇格させると発表した。",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOUC07BHG0X01C26A2000000/",
+                "https://newsdig.tbs.co.jp/articles/withbloomberg/3148755?display=1",
+                "https://newsdig.tbs.co.jp/articles/withbloomberg/3146785",
+                "https://news.infoseek.co.jp/article/tbs_3146785/",
+                "https://news.livedoor.com/article/image_detail/33026125/?img_id=58167808",
+                "https://topics.smt.docomo.ne.jp/article/yomiuri/business/yomiuri-20261210-GYT1T00112",
+                "https://news.infoseek.co.jp/topics/yomiuri_20261210_gyt1t00112/",
+                "https://f1-gate.com/honda/235805.html",
+                "https://news.yahoo.co.jp/articles/272981d77412ceb335ec2c1f2d3c799e8890a162",
+                "https://autobi-r.net/news/%E3%83%9B%E3%83%B3%E3%83%80%E3%80%81%E5%9B%9B%E7%AB%88%E6%B0%8F%E3%81%8C%E7%A4%BE%E9%95%B7%E5%B0%B1%E4%BB%BB%E3%81%B8%E3%80%80%E3%80%8027%E5%B9%B44%E6%9C%881%E6%97%A5%E4%BB%98%E3%81%A7%E3%80%80/",
+                "https://news.yahoo.co.jp/articles/2db77cb46e507eea2bf17b4db34aaa67c19f516a?source=rss",
+                "https://dosyahaber.com/post/20274-8fcf1bdc-17537384602728",
+                "https://www.arabnews.jp/business/honda4%E6%9C%881%E6%97%A5%E4%BB%98%E3%81%A7%E5%9B%9B%E7%AB%88%E7%9C%9F%E4%BA%BA%E5%8F%96%E7%B7%A0%E5%BD%B9%E3%81%AE%E7%A4%BE%E9%95%B7%E5%B0%B1%E4%BB%BB%E3%82%92%E7%99%BA%E8%A1%A8-%E3%83%99%E3%83%86%E3%83%A9%E3%83%B3%E6%8A%80%E8%A1%93%E8%80%85-3001830",
+                "https://news.yahoo.co.jp/articles/7b003bfdb74452a41a81f2b6b61155d6d644e3c6",
+                "https://news.tv-asahi.co.jp/news_economy/articles/000554109.html",
+                "https://www.qab.co.jp/quebee/video/000554109/",
+                "https://news.yahoo.co.jp/articles/97cbb251b601ad56e4c8c95b57065109b773af36",
+                "https://news.yahoo.co.jp/articles/24332d569331603f54e65a0cecc1df6ceaa76ac4",
+                "https://www.as-web.jp/info/1382595",
+                "https://topnews.jp/2026/12/10/news/auto/honda-motor/266676.html"
+              ]
+            },
+            {
+              "fact": "三部敏宏社長（65）は同日付で代表権のない会長に就任する。",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOUC07BHG0X01C26A2000000/",
+                "https://newsdig.tbs.co.jp/articles/withbloomberg/3148755?display=1",
+                "https://newsdig.tbs.co.jp/articles/withbloomberg/3146785",
+                "https://news.infoseek.co.jp/article/tbs_3146785/",
+                "https://news.livedoor.com/article/image_detail/33026125/?img_id=58167808",
+                "https://topics.smt.docomo.ne.jp/article/yomiuri/business/yomiuri-20261210-GYT1T00112",
+                "https://news.infoseek.co.jp/topics/yomiuri_20261210_gyt1t00112/",
+                "https://f1-gate.com/honda/235805.html",
+                "https://news.yahoo.co.jp/articles/272981d77412ceb335ec2c1f2d3c799e8890a162",
+                "https://autobi-r.net/news/%E3%83%9B%E3%83%B3%E3%83%80%E3%80%81%E5%9B%9B%E7%AB%88%E6%B0%8F%E3%81%8C%E7%A4%BE%E9%95%B7%E5%B0%B1%E4%BB%BB%E3%81%B8%E3%80%80%E3%80%8027%E5%B9%B44%E6%9C%881%E6%97%A5%E4%BB%98%E3%81%A7%E3%80%80/",
+                "https://news.yahoo.co.jp/articles/2db77cb46e507eea2bf17b4db34aaa67c19f516a?source=rss",
+                "https://dosyahaber.com/post/20274-8fcf1bdc-17537384602728",
+                "https://www.arabnews.jp/business/honda4%E6%9C%881%E6%97%A5%E4%BB%98%E3%81%A7%E5%9B%9B%E7%AB%88%E7%9C%9F%E4%BA%BA%E5%8F%96%E7%B7%A0%E5%BD%B9%E3%81%AE%E7%A4%BE%E9%95%B7%E5%B0%B1%E4%BB%BB%E3%82%92%E7%99%BA%E8%A1%A8-%E3%83%99%E3%83%86%E3%83%A9%E3%83%B3%E6%8A%80%E8%A1%93%E8%80%85-3001830",
+                "https://news.yahoo.co.jp/articles/7b003bfdb74452a41a81f2b6b61155d6d644e3c6",
+                "https://news.tv-asahi.co.jp/news_economy/articles/000554109.html",
+                "https://www.qab.co.jp/quebee/video/000554109/",
+                "https://news.yahoo.co.jp/articles/97cbb251b601ad56e4c8c95b57065109b773af36",
+                "https://news.yahoo.co.jp/articles/24332d569331603f54e65a0cecc1df6ceaa76ac4",
+                "https://www.as-web.jp/info/1382595",
+                "https://topnews.jp/2026/12/10/news/auto/honda-motor/266676.html"
+              ]
+            },
+            {
+              "fact": "四竈氏は2002年にホンダに入社し、エンジン開発から自動運転技術の開発を担当した。",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOUC07BHG0X01C26A2000000/",
+                "https://diamond.jp/articles/-/405438",
+                "https://topics.smt.docomo.ne.jp/article/yomiuri/business/yomiuri-20261210-GYT1T00112",
+                "https://news.yahoo.co.jp/articles/272981d77412ceb335ec2c1f2d3c799e8890a162",
+                "https://autobi-r.net/news/%E3%83%9B%E3%83%B3%E3%83%80%E3%80%81%E5%9B%9B%E7%AB%88%E6%B0%8F%E3%81%8C%E7%A4%BE%E9%95%B7%E5%B0%B1%E4%BB%BB%E3%81%B8%E3%80%80%E3%80%8027%E5%B9%B44%E6%9C%881%E6%97%A5%E4%BB%98%E3%81%A7%E3%80%80/",
+                "https://news.yahoo.co.jp/articles/2db77cb46e507eea2bf17b4db34aaa67c19f516a?source=rss",
+                "https://dosyahaber.com/post/20274-8fcf1bdc-17537384602728",
+                "https://news.yahoo.co.jp/articles/7b003bfdb74452a41a81f2b6b61155d6d644e3c6",
+                "https://news.tv-asahi.co.jp/news_economy/articles/000554109.html",
+                "https://www.qab.co.jp/quebee/video/000554109/",
+                "https://news.yahoo.co.jp/articles/97cbb251b601ad56e4c8c95b57065109b773af36",
+                "https://www.as-web.jp/info/1382595",
+                "https://topnews.jp/2026/12/10/news/auto/honda-motor/266676.html"
+              ]
+            },
+            {
+              "fact": "四竈氏は21年には条件付き自動運転「レベル3」を搭載した車両を世界で初めて世に出した。",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOUC07BHG0X01C26A2000000/",
+                "https://diamond.jp/articles/-/405438",
+                "https://topics.smt.docomo.ne.jp/article/yomiuri/business/yomiuri-20261210-GYT1T00112",
+                "https://news.yahoo.co.jp/articles/272981d77412ceb335ec2c1f2d3c799e8890a162",
+                "https://autobi-r.net/news/%E3%83%9B%E3%83%B3%E3%83%80%E3%80%81%E5%9B%9B%E7%AB%88%E6%B0%8F%E3%81%8C%E7%A4%BE%E9%95%B7%E5%B0%B1%E4%BB%BB%E3%81%B8%E3%80%80%E3%80%8027%E5%B9%B44%E6%9C%881%E6%97%A5%E4%BB%98%E3%81%A7%E3%80%80/",
+                "https://news.yahoo.co.jp/articles/2db77cb46e507eea2bf17b4db34aaa67c19f516a?source=rss",
+                "https://dosyahaber.com/post/20274-8fcf1bdc-17537384602728",
+                "https://news.yahoo.co.jp/articles/7b003bfdb74452a41a81f2b6b61155d6d644e3c6",
+                "https://news.tv-asahi.co.jp/news_economy/articles/000554109.html",
+                "https://www.qab.co.jp/quebee/video/000554109/",
+                "https://news.yahoo.co.jp/articles/97cbb251b601ad56e4c8c95b57065109b773af36",
+                "https://www.as-web.jp/info/1382595",
+                "https://topnews.jp/2026/12/10/news/auto/honda-motor/266676.html"
+              ]
+            },
+            {
+              "fact": "四竈氏はSDV（ソフトウエア定義車両）の開発を率いてきた。",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOUC07BHG0X01C26A2000000/",
+                "https://diamond.jp/articles/-/405438",
+                "https://topics.smt.docomo.ne.jp/article/yomiuri/business/yomiuri-20261210-GYT1T00112",
+                "https://news.yahoo.co.jp/articles/272981d77412ceb335ec2c1f2d3c799e8890a162",
+                "https://autobi-r.net/news/%E3%83%9B%E3%83%B3%E3%83%80%E3%80%81%E5%9B%9B%E7%AB%88%E6%B0%8F%E3%81%8C%E7%A4%BE%E9%95%B7%E5%B0%B1%E4%BB%BB%E3%81%B8%E3%80%80%E3%80%8027%E5%B9%B44%E6%9C%881%E6%97%A5%E4%BB%98%E3%81%A7%E3%80%80/",
+                "https://news.yahoo.co.jp/articles/2db77cb46e507eea2bf17b4db34aaa67c19f516a?source=rss",
+                "https://dosyahaber.com/post/20274-8fcf1bdc-17537384602728",
+                "https://news.yahoo.co.jp/articles/7b003bfdb74452a41a81f2b6b61155d6d644e3c6",
+                "https://news.tv-asahi.co.jp/news_economy/articles/000554109.html",
+                "https://www.qab.co.jp/quebee/video/000554109/",
+                "https://www.as-web.jp/info/1382595",
+                "https://topnews.jp/2026/12/10/news/auto/honda-motor/266676.html"
+              ]
+            },
+            {
+              "fact": "四竈氏は2026年6月に企業変革責任者を務めるとともにコーポレート戦略を担当している。",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOUC07BHG0X01C26A2000000/",
+                "https://news.yahoo.co.jp/articles/272981d77412ceb335ec2c1f2d3c799e8890a162",
+                "https://autobi-r.net/news/%E3%83%9B%E3%83%B3%E3%83%80%E3%80%81%E5%9B%9B%E7%AB%88%E6%B0%8F%E3%81%8C%E7%A4%BE%E9%95%B7%E5%B0%B1%E4%BB%BB%E3%81%B8%E3%80%80%E3%80%8027%E5%B9%B44%E6%9C%881%E6%97%A5%E4%BB%98%E3%81%A7%E3%80%80/",
+                "https://news.yahoo.co.jp/articles/2db77cb46e507eea2bf17b4db34aaa67c19f516a?source=rss",
+                "https://dosyahaber.com/post/20274-8fcf1bdc-17537384602728",
+                "https://www.as-web.jp/info/1382595"
+              ]
+            },
+            {
+              "fact": "大江健介執行役常務（59）が代表執行役副社長に昇格する。",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOUC07BHG0X01C26A2000000/",
+                "https://news.yahoo.co.jp/articles/2db77cb46e507eea2bf17b4db34aaa67c19f516a?source=rss"
+              ]
+            },
+            {
+              "fact": "四竈氏は「責任の重さをしっかり受け止め、ホンダの未来を切り開いていく覚悟だ」と決意を述べた。",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOUC07BHG0X01C26A2000000/",
+                "https://autobi-r.net/news/%E3%83%9B%E3%83%B3%E3%83%80%E3%80%81%E5%9B%9B%E7%AB%88%E6%B0%8F%E3%81%8C%E7%A4%BE%E9%95%B7%E5%B0%B1%E4%BB%BB%E3%81%B8%E3%80%80%E3%80%8027%E5%B9%B44%E6%9C%881%E6%97%A5%E4%BB%98%E3%81%A7%E3%80%80/"
+              ]
+            },
+            {
+              "fact": "四竈氏は「面白いホンダが帰ってきた」と言われるよう目指すとしている。",
+              "source_urls": [
+                "https://newsdig.tbs.co.jp/articles/withbloomberg/3148755?display=1",
+                "https://autobi-r.net/news/%E3%83%9B%E3%83%B3%E3%83%80%E3%80%81%E5%9B%9B%E7%AB%88%E6%B0%8F%E3%81%8C%E7%A4%BE%E9%95%B7%E5%B0%B1%E4%BB%BB%E3%81%B8%E3%80%80%E3%80%8027%E5%B9%B44%E6%9C%881%E6%97%A5%E4%BB%98%E3%81%A7%E3%80%80/",
+                "https://news.yahoo.co.jp/articles/7b003bfdb74452a41a81f2b6b61155d6d644e3c6",
+                "https://news.tv-asahi.co.jp/news_economy/articles/000554109.html",
+                "https://www.qab.co.jp/quebee/video/000554109/",
+                "https://news.yahoo.co.jp/articles/97cbb251b601ad56e4c8c95b57065109b773af36"
+              ]
+            },
+            {
+              "fact": "四竈氏は「ホンダの意思決定と行動のスピードを徹底的に高めること」を優先課題としている。",
+              "source_urls": [
+                "https://newsdig.tbs.co.jp/articles/withbloomberg/3146785",
+                "https://autobi-r.net/news/%E3%83%9B%E3%83%B3%E3%83%80%E3%80%81%E5%9B%9B%E7%AB%88%E6%B0%8F%E3%81%8C%E7%A4%BE%E9%95%B7%E5%B0%B1%E4%BB%BB%E3%81%B8%E3%80%80%E3%80%8027%E5%B9%B44%E6%9C%881%E6%97%A5%E4%BB%98%E3%81%A7%E3%80%80/"
+              ]
+            },
+            {
+              "fact": "ホンダは主力の米国市場でEV需要が減速し、EV3車種の開発中止などで今期までに計約1.8兆円の損失を計上した。",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOUC07BHG0X01C26A2000000/",
+                "https://topics.smt.docomo.ne.jp/article/yomiuri/business/yomiuri-20261210-GYT1T00112",
+                "https://autobi-r.net/news/%E3%83%9B%E3%83%B3%E3%83%80%E3%80%81%E5%9B%9B%E7%AB%88%E6%B0%8F%E3%81%8C%E7%A4%BE%E9%95%B7%E5%B0%B1%E4%BB%BB%E3%81%B8%E3%80%80%E3%80%8027%E5%B9%B44%E6%9C%881%E6%97%A5%E4%BB%98%E3%81%A7%E3%80%80/",
+                "https://dosyahaber.com/post/20274-8fcf1bdc-17537384602728"
+              ]
+            },
+            {
+              "fact": "ホンダは2026年3月期に上場以来初の最終赤字を計上した。",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOUC07BHG0X01C26A2000000/",
+                "https://topics.smt.docomo.ne.jp/article/yomiuri/business/yomiuri-20261210-GYT1T00112",
+                "https://autobi-r.net/news/%E3%83%9B%E3%83%B3%E3%83%80%E3%80%81%E5%9B%9B%E7%AB%88%E6%B0%8F%E3%81%8C%E7%A4%BE%E9%95%B7%E5%B0%B1%E4%BB%BB%E3%81%B8%E3%80%80%E3%80%8027%E5%B9%B44%E6%9C%881%E6%97%A5%E4%BB%98%E3%81%A7%E3%80%80/",
+                "https://dosyahaber.com/post/20274-8fcf1bdc-17537384602728"
+              ]
+            },
+            {
+              "fact": "ホンダは2026年からのF1正式復帰を決定している。",
+              "source_urls": [
+                "https://f1-gate.com/honda/235805.html",
+                "https://news.yahoo.co.jp/articles/272981d77412ceb335ec2c1f2d3c799e8890a162",
+                "https://autobi-r.net/news/%E3%83%9B%E3%83%B3%E3%83%80%E3%80%81%E5%9B%9B%E7%AB%88%E6%B0%8F%E3%81%8C%E7%A4%BE%E9%95%B7%E5%B0%B1%E4%BB%BB%E3%81%B8%E3%80%80%E3%80%8027%E5%B9%B44%E6%9C%881%E6%97%A5%E4%BB%98%E3%81%A7%E3%80%80/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-09",
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "regional_production",
+      "title": "ホンダ、四竃真人氏を次期社長に任命、日産統合破談とEV損失の再建を託す",
+      "summary": "四竃真人氏がホンダの次期社長に就任し、日産自動車との経営統合の破談や2兆円規模のEV損失計上といった屋台骨である四輪事業の凋落からの再建を託される。 副社長には北米生産・開発統括のHDMA社長である大江健介氏が就任する。 現社長の三部敏宏氏は取締役会長に就任する。 ホンダで40代の社長が誕生するのは、45歳の河島喜好氏以来となる53年ぶりとなる。 四竃氏は日産との経営統合破談やEV損失の計上など、経営課題が山積する中で次期社長に選ばれた。",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-721533c9e988-2026-12-10.html",
+        "sources": [
+          {
+            "label": "toyokeizai.net",
+            "url": "https://toyokeizai.net/articles/-/967182?display=b"
+          }
+        ],
+        "summary": "四竃真人氏がホンダの次期社長に就任し、日産自動車との経営統合の破談や2兆円規模のEV損失計上といった屋台骨である四輪事業の凋落からの再建を託される。 副社長には北米生産・開発統括のHDMA社長である大江健介氏が就任する。 現社長の三部敏宏氏は取締役会長に就任する。 ホンダで40代の社長が誕生するのは、45歳の河島喜好氏以来となる53年ぶりとなる。 四竃氏は日産との経営統合破談やEV損失の計上など、経営課題が山積する中で次期社長に選ばれた。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "四竃真人氏がホンダの次期社長に就任し、日産自動車との経営統合の破談や2兆円規模のEV損失計上といった屋台骨である四輪事業の凋落からの再建を託される。",
+            "副社長には北米生産・開発統括のHDMA社長である大江健介氏が就任する。",
+            "現社長の三部敏宏氏は取締役会長に就任する。",
+            "ホンダで40代の社長が誕生するのは、45歳の河島喜好氏以来となる53年ぶりとなる。",
+            "四竃氏は日産との経営統合破談やEV損失の計上など、経営課題が山積する中で次期社長に選ばれた。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "四竃真人氏がホンダの次期社長に就任し、日産自動車との経営統合の破談や2兆円規模のEV損失計上といった屋台骨である四輪事業の凋落からの再建を託される。",
+              "source_urls": [
+                "https://toyokeizai.net/articles/-/967182?display=b"
+              ]
+            },
+            {
+              "fact": "副社長には北米生産・開発統括のHDMA社長である大江健介氏が就任する。",
+              "source_urls": [
+                "https://toyokeizai.net/articles/-/967182?display=b"
+              ]
+            },
+            {
+              "fact": "現社長の三部敏宏氏は取締役会長に就任する。",
+              "source_urls": [
+                "https://toyokeizai.net/articles/-/967182?display=b"
+              ]
+            },
+            {
+              "fact": "ホンダで40代の社長が誕生するのは、45歳の河島喜好氏以来となる53年ぶりとなる。",
+              "source_urls": [
+                "https://toyokeizai.net/articles/-/967182?display=b"
+              ]
+            },
+            {
+              "fact": "四竃氏は日産との経営統合破談やEV損失の計上など、経営課題が山積する中で次期社長に選ばれた。",
+              "source_urls": [
+                "https://toyokeizai.net/articles/-/967182?display=b"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "earnings_guidance",
+      "title": "ホンダ、新社長に四竈真人氏、三部敏宏氏は会長に就任",
+      "summary": "四竈真人氏が取締役代表執行役社長に就任し、三部敏宏氏は取締役会長に就任する。 四竈氏は2002年入社以来、エンジン開発を経て自動運転技術の開発を担当し、2021年に自動運転レベル3の実用化に貢献した。 四竈氏は2026年6月に取締役執行役に就任し、現在は企業変革責任者を務めている。 三部敏宏氏は2021年から約6年間、自動車産業の電動化・知能化を中心とした変革期において、自由な移動の喜びをサステナブルに提供し続けるという目指す姿を掲げて企業変革をリードしてきた。 三部氏は2050年のカーボンニュートラルと交通事故死者ゼロの実現に向けた取り組みを推進し、電動化・知能化を軸とした新たな価値創造やeVTOLやロボティクス、宇宙領域など将来の成長に向けた技術研究に取り組んできた。 三部氏は急速に変化する事業環境を踏まえ、四輪電動化戦略の見直しや経営資源の再配分、開発・生産体質の強化など、事業競争力の再構築に向けた改革を推進してきた。",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-f027f66c48b8-2026-12-10.html",
+        "sources": [
+          {
+            "label": "car.watch.impress.co.jp",
+            "url": "https://car.watch.impress.co.jp/docs/news/2163442.html"
+          }
+        ],
+        "summary": "四竈真人氏が取締役代表執行役社長に就任し、三部敏宏氏は取締役会長に就任する。 四竈氏は2002年入社以来、エンジン開発を経て自動運転技術の開発を担当し、2021年に自動運転レベル3の実用化に貢献した。 四竈氏は2026年6月に取締役執行役に就任し、現在は企業変革責任者を務めている。 三部敏宏氏は2021年から約6年間、自動車産業の電動化・知能化を中心とした変革期において、自由な移動の喜びをサステナブルに提供し続けるという目指す姿を掲げて企業変革をリードしてきた。 三部氏は2050年のカーボンニュートラルと交通事故死者ゼロの実現に向けた取り組みを推進し、電動化・知能化を軸とした新たな価値創造やeVTOLやロボティクス、宇宙領域など将来の成長に向けた技術研究に取り組んできた。 三部氏は急速に変化する事業環境を踏まえ、四輪電動化戦略の見直しや経営資源の再配分、開発・生産体質の強化など、事業競争力の再構築に向けた改革を推進してきた。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "四竈真人氏が取締役代表執行役社長に就任し、三部敏宏氏は取締役会長に就任する。",
+            "四竈氏は2002年入社以来、エンジン開発を経て自動運転技術の開発を担当し、2021年に自動運転レベル3の実用化に貢献した。",
+            "四竈氏は2026年6月に取締役執行役に就任し、現在は企業変革責任者を務めている。",
+            "三部敏宏氏は2021年から約6年間、自動車産業の電動化・知能化を中心とした変革期において、自由な移動の喜びをサステナブルに提供し続けるという目指す姿を掲げて企業変革をリードしてきた。",
+            "三部氏は2050年のカーボンニュートラルと交通事故死者ゼロの実現に向けた取り組みを推進し、電動化・知能化を軸とした新たな価値創造やeVTOLやロボティクス、宇宙領域など将来の成長に向けた技術研究に取り組んできた。",
+            "三部氏は急速に変化する事業環境を踏まえ、四輪電動化戦略の見直しや経営資源の再配分、開発・生産体質の強化など、事業競争力の再構築に向けた改革を推進してきた。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "四竈真人氏が取締役代表執行役社長に就任し、三部敏宏氏は取締役会長に就任する。",
+              "source_urls": [
+                "https://car.watch.impress.co.jp/docs/news/2163442.html"
+              ]
+            },
+            {
+              "fact": "四竈氏は2002年入社以来、エンジン開発を経て自動運転技術の開発を担当し、2021年に自動運転レベル3の実用化に貢献した。",
+              "source_urls": [
+                "https://car.watch.impress.co.jp/docs/news/2163442.html"
+              ]
+            },
+            {
+              "fact": "四竈氏は2026年6月に取締役執行役に就任し、現在は企業変革責任者を務めている。",
+              "source_urls": [
+                "https://car.watch.impress.co.jp/docs/news/2163442.html"
+              ]
+            },
+            {
+              "fact": "三部敏宏氏は2021年から約6年間、自動車産業の電動化・知能化を中心とした変革期において、自由な移動の喜びをサステナブルに提供し続けるという目指す姿を掲げて企業変革をリードしてきた。",
+              "source_urls": [
+                "https://car.watch.impress.co.jp/docs/news/2163442.html"
+              ]
+            },
+            {
+              "fact": "三部氏は2050年のカーボンニュートラルと交通事故死者ゼロの実現に向けた取り組みを推進し、電動化・知能化を軸とした新たな価値創造やeVTOLやロボティクス、宇宙領域など将来の成長に向けた技術研究に取り組んできた。",
+              "source_urls": [
+                "https://car.watch.impress.co.jp/docs/news/2163442.html"
+              ]
+            },
+            {
+              "fact": "三部氏は急速に変化する事業環境を踏まえ、四輪電動化戦略の見直しや経営資源の再配分、開発・生産体質の強化など、事業競争力の再構築に向けた改革を推進してきた。",
+              "source_urls": [
+                "https://car.watch.impress.co.jp/docs/news/2163442.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "hybrid_ev_strategy",
+      "title": "2027年型Acura MDXの新仕様と価格、2026年12月8日発売開始",
+      "summary": "2027年型Acura MDXは、限定仕様のUrban Spec trimを含む新ラインナップで登場する。 外観はモデル年ごとの大きな変更はないが、A-SpecおよびA-Spec Advance trimには黒色の下回りとUrban Grayの塗装が追加される。 インテリアは大きな変更がなく、Advance trimにはType S trimの高級感を取り入れたUltrasuede、Milanoレザー、ブラックメタルオープンホールウッドが採用される。 Advance trimには31スピーカーのBang & Olufsenオーディオシステムが追加される。 2027年型Acura MDXは3.5リッターヴォルテックエンジン（290馬力、267ポンドフィート）を搭載し、10速オートマチックトランスミッションと前輪駆動が標準、全輪駆動がオプションとなる。 安全装備には衝突予警、歩行者検知、車線維持支援、自動緊急ブレーキ、アダプティブクルーズコントロール、車線逸脱警告、ブラインドスポットモニタリング、交通標識認識、マルチビューリアカメラ、自動ハイビームアシスト、後方横断警報、渋滞支援が含まれる。 2027年型Acura MDXの価格は53,350ドルから始まり、前年モデルと同じ。 2027年型Acura MDXは2026年12月8日にディーラーに到着する。 Type S trimは2027年のラインナップから欠落する。",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-12-08",
+      "topic_value_class": "technical_or_product_shift",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-3a2bf4c16359-2026-12-10.html",
+        "sources": [
+          {
+            "label": "carsdirect.com",
+            "url": "https://www.carsdirect.com/acura/mdx/2027"
+          }
+        ],
+        "summary": "2027年型Acura MDXは、限定仕様のUrban Spec trimを含む新ラインナップで登場する。 外観はモデル年ごとの大きな変更はないが、A-SpecおよびA-Spec Advance trimには黒色の下回りとUrban Grayの塗装が追加される。 インテリアは大きな変更がなく、Advance trimにはType S trimの高級感を取り入れたUltrasuede、Milanoレザー、ブラックメタルオープンホールウッドが採用される。 Advance trimには31スピーカーのBang & Olufsenオーディオシステムが追加される。 2027年型Acura MDXは3.5リッターヴォルテックエンジン（290馬力、267ポンドフィート）を搭載し、10速オートマチックトランスミッションと前輪駆動が標準、全輪駆動がオプションとなる。 安全装備には衝突予警、歩行者検知、車線維持支援、自動緊急ブレーキ、アダプティブクルーズコントロール、車線逸脱警告、ブラインドスポットモニタリング、交通標識認識、マルチビューリアカメラ、自動ハイビームアシスト、後方横断警報、渋滞支援が含まれる。 2027年型Acura MDXの価格は53,350ドルから始まり、前年モデルと同じ。 2027年型Acura MDXは2026年12月8日にディーラーに到着する。 Type S trimは2027年のラインナップから欠落する。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "2027年型Acura MDXは、限定仕様のUrban Spec trimを含む新ラインナップで登場する。",
+            "外観はモデル年ごとの大きな変更はないが、A-SpecおよびA-Spec Advance trimには黒色の下回りとUrban Grayの塗装が追加される。",
+            "インテリアは大きな変更がなく、Advance trimにはType S trimの高級感を取り入れたUltrasuede、Milanoレザー、ブラックメタルオープンホールウッドが採用される。",
+            "Advance trimには31スピーカーのBang & Olufsenオーディオシステムが追加される。",
+            "2027年型Acura MDXは3.5リッターヴォルテックエンジン（290馬力、267ポンドフィート）を搭載し、10速オートマチックトランスミッションと前輪駆動が標準、全輪駆動がオプションとなる。",
+            "安全装備には衝突予警、歩行者検知、車線維持支援、自動緊急ブレーキ、アダプティブクルーズコントロール、車線逸脱警告、ブラインドスポットモニタリング、交通標識認識、マルチビューリアカメラ、自動ハイビームアシスト、後方横断警報、渋滞支援が含まれる。",
+            "2027年型Acura MDXの価格は53,350ドルから始まり、前年モデルと同じ。",
+            "2027年型Acura MDXは2026年12月8日にディーラーに到着する。",
+            "Type S trimは2027年のラインナップから欠落する。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "2027年型Acura MDXは、限定仕様のUrban Spec trimを含む新ラインナップで登場する。",
+              "source_urls": [
+                "https://www.carsdirect.com/acura/mdx/2027"
+              ]
+            },
+            {
+              "fact": "外観はモデル年ごとの大きな変更はないが、A-SpecおよびA-Spec Advance trimには黒色の下回りとUrban Grayの塗装が追加される。",
+              "source_urls": [
+                "https://www.carsdirect.com/acura/mdx/2027"
+              ]
+            },
+            {
+              "fact": "インテリアは大きな変更がなく、Advance trimにはType S trimの高級感を取り入れたUltrasuede、Milanoレザー、ブラックメタルオープンホールウッドが採用される。",
+              "source_urls": [
+                "https://www.carsdirect.com/acura/mdx/2027"
+              ]
+            },
+            {
+              "fact": "Advance trimには31スピーカーのBang & Olufsenオーディオシステムが追加される。",
+              "source_urls": [
+                "https://www.carsdirect.com/acura/mdx/2027"
+              ]
+            },
+            {
+              "fact": "2027年型Acura MDXは3.5リッターヴォルテックエンジン（290馬力、267ポンドフィート）を搭載し、10速オートマチックトランスミッションと前輪駆動が標準、全輪駆動がオプションとなる。",
+              "source_urls": [
+                "https://www.carsdirect.com/acura/mdx/2027"
+              ]
+            },
+            {
+              "fact": "安全装備には衝突予警、歩行者検知、車線維持支援、自動緊急ブレーキ、アダプティブクルーズコントロール、車線逸脱警告、ブラインドスポットモニタリング、交通標識認識、マルチビューリアカメラ、自動ハイビームアシスト、後方横断警報、渋滞支援が含まれる。",
+              "source_urls": [
+                "https://www.carsdirect.com/acura/mdx/2027"
+              ]
+            },
+            {
+              "fact": "2027年型Acura MDXの価格は53,350ドルから始まり、前年モデルと同じ。",
+              "source_urls": [
+                "https://www.carsdirect.com/acura/mdx/2027"
+              ]
+            },
+            {
+              "fact": "2027年型Acura MDXは2026年12月8日にディーラーに到着する。",
+              "source_urls": [
+                "https://www.carsdirect.com/acura/mdx/2027"
+              ]
+            },
+            {
+              "fact": "Type S trimは2027年のラインナップから欠落する。",
+              "source_urls": [
+                "https://www.carsdirect.com/acura/mdx/2027"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-08"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "market_price_reaction",
+      "title": "ホンダ、F1プロジェクトの困難を理由に渡辺康治HRC社長が退任",
+      "summary": "ホンダは12月9日、公式SNSを通じて渡辺康治HRC社長の動画メッセージを公開した。 渡辺康治HRC社長は、HRCの社長として最後のF1レースウィークエンドとなったアブダビGPの現地から、世界中のファンにメッセージを送った。 「この状況で退任することは、非常に心苦しく思っています」 渡辺康治社長は2022年、二輪と四輪のモータースポーツ活動を統合した新生HRCの代表取締役社長に就任。 ホンダのF1復帰を決断した中心人物のひとりであり、2023年にはアストンマーティンとの2026年からのワークスパートナーシップを発表した。 アストンマーティンとホンダの新プロジェクトは信頼性とパフォーマンスの両面で苦戦し、コンストラクターズランキング10位という厳しい結果で初年度を終えた。 HRCは10月5日、渡辺康治社長が2027年1月1日付で退任し、現代表取締役副社長の安田啓一氏が後任に就任することを発表している。",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-12-09",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-b8a5187b6816-2026-12-10.html",
+        "sources": [
+          {
+            "label": "f1-gate.com",
+            "url": "https://f1-gate.com/honda/235716.html"
+          }
+        ],
+        "summary": "ホンダは12月9日、公式SNSを通じて渡辺康治HRC社長の動画メッセージを公開した。 渡辺康治HRC社長は、HRCの社長として最後のF1レースウィークエンドとなったアブダビGPの現地から、世界中のファンにメッセージを送った。 「この状況で退任することは、非常に心苦しく思っています」 渡辺康治社長は2022年、二輪と四輪のモータースポーツ活動を統合した新生HRCの代表取締役社長に就任。 ホンダのF1復帰を決断した中心人物のひとりであり、2023年にはアストンマーティンとの2026年からのワークスパートナーシップを発表した。 アストンマーティンとホンダの新プロジェクトは信頼性とパフォーマンスの両面で苦戦し、コンストラクターズランキング10位という厳しい結果で初年度を終えた。 HRCは10月5日、渡辺康治社長が2027年1月1日付で退任し、現代表取締役副社長の安田啓一氏が後任に就任することを発表している。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ホンダは12月9日、公式SNSを通じて渡辺康治HRC社長の動画メッセージを公開した。",
+            "渡辺康治HRC社長は、HRCの社長として最後のF1レースウィークエンドとなったアブダビGPの現地から、世界中のファンにメッセージを送った。",
+            "「この状況で退任することは、非常に心苦しく思っています」",
+            "渡辺康治社長は2022年、二輪と四輪のモータースポーツ活動を統合した新生HRCの代表取締役社長に就任。",
+            "ホンダのF1復帰を決断した中心人物のひとりであり、2023年にはアストンマーティンとの2026年からのワークスパートナーシップを発表した。",
+            "アストンマーティンとホンダの新プロジェクトは信頼性とパフォーマンスの両面で苦戦し、コンストラクターズランキング10位という厳しい結果で初年度を終えた。",
+            "HRCは10月5日、渡辺康治社長が2027年1月1日付で退任し、現代表取締役副社長の安田啓一氏が後任に就任することを発表している。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ホンダは12月9日、公式SNSを通じて渡辺康治HRC社長の動画メッセージを公開した。",
+              "source_urls": [
+                "https://f1-gate.com/honda/235716.html"
+              ]
+            },
+            {
+              "fact": "渡辺康治HRC社長は、HRCの社長として最後のF1レースウィークエンドとなったアブダビGPの現地から、世界中のファンにメッセージを送った。",
+              "source_urls": [
+                "https://f1-gate.com/honda/235716.html"
+              ]
+            },
+            {
+              "fact": "「この状況で退任することは、非常に心苦しく思っています」",
+              "source_urls": [
+                "https://f1-gate.com/honda/235716.html"
+              ]
+            },
+            {
+              "fact": "渡辺康治社長は2022年、二輪と四輪のモータースポーツ活動を統合した新生HRCの代表取締役社長に就任。",
+              "source_urls": [
+                "https://f1-gate.com/honda/235716.html"
+              ]
+            },
+            {
+              "fact": "ホンダのF1復帰を決断した中心人物のひとりであり、2023年にはアストンマーティンとの2026年からのワークスパートナーシップを発表した。",
+              "source_urls": [
+                "https://f1-gate.com/honda/235716.html"
+              ]
+            },
+            {
+              "fact": "アストンマーティンとホンダの新プロジェクトは信頼性とパフォーマンスの両面で苦戦し、コンストラクターズランキング10位という厳しい結果で初年度を終えた。",
+              "source_urls": [
+                "https://f1-gate.com/honda/235716.html"
+              ]
+            },
+            {
+              "fact": "HRCは10月5日、渡辺康治社長が2027年1月1日付で退任し、現代表取締役副社長の安田啓一氏が後任に就任することを発表している。",
+              "source_urls": [
+                "https://f1-gate.com/honda/235716.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-09"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "race_schedule_results",
+      "title": "元F1技術ディレクターが主導する新シリーズ「FVX」のV10エンジンと2028年開幕計画",
+      "summary": "元Williams、Red Bull、MercedesのF1エンジニアGeoff Willisが技術ディレクターを務める新シリーズ「FVX」が2028年に開幕し、4輪の1種車「FVX01」を用いて開催される。 FVX01は自然吸気4リッターV10エンジン（13,000rpmで800bhp）を搭載し、Juddが供給する。 FVX01はFIAの安全基準（ハロ、ホイールテザー）を満たし、F1と同様の先進持続可能燃料を使用する。 FVXは2027年にテストを開始し、2028年第4四半期にヨーロッパ4ラウンドで開幕、その後カレンダーを拡大して2032年には16ラウンドに至る。 Willis氏は、FVXはパフォーマンスと予算の面でF2とF1の間に位置し、トップレベルのドライバーを惹きつけることを目指すと述べた。 FIAは、McLaren Racing LimitedがMcLaren Mastercard F1 Teamとして、2026年アブダビグランプリの裁定に関するArticle 14.1.1を根拠に、Article B1.8.6の違反についてのArticle 14.3に基づき、Article 14.1.1の請願を提出したと述べた。 最初の段階では、請願が受理可能か、および「決定に関連する重要かつ関連性のある新たな要素が、請求人および裁定人に利用可能でなかったか」について、請求人からの証拠および陳述を聞くことになる。 裁定人が請願が受理可能であり、Article 14.3に基づきそのような要素が存在すると判断した場合、2回目の聴聞会が別の時間で開催される。",
+      "section_id": "f1",
+      "category": "F1",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-ee228936c017-2026-12-10.html",
+        "sources": [
+          {
+            "label": "the-race.com",
+            "url": "https://www.the-race.com/business/ex-f1-technical-director-launches-new-v10-racing-series/"
+          },
+          {
+            "label": "gpfans.com",
+            "url": "https://www.gpfans.com/en/f1-news/1094041/fia-mclaren-f1-right-review-announcement-lando-norris-penalty-hearing-date/"
+          }
+        ],
+        "summary": "元Williams、Red Bull、MercedesのF1エンジニアGeoff Willisが技術ディレクターを務める新シリーズ「FVX」が2028年に開幕し、4輪の1種車「FVX01」を用いて開催される。 FVX01は自然吸気4リッターV10エンジン（13,000rpmで800bhp）を搭載し、Juddが供給する。 FVX01はFIAの安全基準（ハロ、ホイールテザー）を満たし、F1と同様の先進持続可能燃料を使用する。 FVXは2027年にテストを開始し、2028年第4四半期にヨーロッパ4ラウンドで開幕、その後カレンダーを拡大して2032年には16ラウンドに至る。 Willis氏は、FVXはパフォーマンスと予算の面でF2とF1の間に位置し、トップレベルのドライバーを惹きつけることを目指すと述べた。 FIAは、McLaren Racing LimitedがMcLaren Mastercard F1 Teamとして、2026年アブダビグランプリの裁定に関するArticle 14.1.1を根拠に、Article B1.8.6の違反についてのArticle 14.3に基づき、Article 14.1.1の請願を提出したと述べた。 最初の段階では、請願が受理可能か、および「決定に関連する重要かつ関連性のある新たな要素が、請求人および裁定人に利用可能でなかったか」について、請求人からの証拠および陳述を聞くことになる。 裁定人が請願が受理可能であり、Article 14.3に基づきそのような要素が存在すると判断した場合、2回目の聴聞会が別の時間で開催される。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "元Williams、Red Bull、MercedesのF1エンジニアGeoff Willisが技術ディレクターを務める新シリーズ「FVX」が2028年に開幕し、4輪の1種車「FVX01」を用いて開催される。",
+            "FVX01は自然吸気4リッターV10エンジン（13,000rpmで800bhp）を搭載し、Juddが供給する。",
+            "FVX01はFIAの安全基準（ハロ、ホイールテザー）を満たし、F1と同様の先進持続可能燃料を使用する。",
+            "FVXは2027年にテストを開始し、2028年第4四半期にヨーロッパ4ラウンドで開幕、その後カレンダーを拡大して2032年には16ラウンドに至る。",
+            "Willis氏は、FVXはパフォーマンスと予算の面でF2とF1の間に位置し、トップレベルのドライバーを惹きつけることを目指すと述べた。",
+            "FIAは、McLaren Racing LimitedがMcLaren Mastercard F1 Teamとして、2026年アブダビグランプリの裁定に関するArticle 14.1.1を根拠に、Article B1.8.6の違反についてのArticle 14.3に基づき、Article 14.1.1の請願を提出したと述べた。",
+            "最初の段階では、請願が受理可能か、および「決定に関連する重要かつ関連性のある新たな要素が、請求人および裁定人に利用可能でなかったか」について、請求人からの証拠および陳述を聞くことになる。",
+            "裁定人が請願が受理可能であり、Article 14.3に基づきそのような要素が存在すると判断した場合、2回目の聴聞会が別の時間で開催される。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "元Williams、Red Bull、MercedesのF1エンジニアGeoff Willisが技術ディレクターを務める新シリーズ「FVX」が2028年に開幕し、4輪の1種車「FVX01」を用いて開催される。",
+              "source_urls": [
+                "https://www.the-race.com/business/ex-f1-technical-director-launches-new-v10-racing-series/"
+              ]
+            },
+            {
+              "fact": "FVX01は自然吸気4リッターV10エンジン（13,000rpmで800bhp）を搭載し、Juddが供給する。",
+              "source_urls": [
+                "https://www.the-race.com/business/ex-f1-technical-director-launches-new-v10-racing-series/"
+              ]
+            },
+            {
+              "fact": "FVX01はFIAの安全基準（ハロ、ホイールテザー）を満たし、F1と同様の先進持続可能燃料を使用する。",
+              "source_urls": [
+                "https://www.the-race.com/business/ex-f1-technical-director-launches-new-v10-racing-series/"
+              ]
+            },
+            {
+              "fact": "FVXは2027年にテストを開始し、2028年第4四半期にヨーロッパ4ラウンドで開幕、その後カレンダーを拡大して2032年には16ラウンドに至る。",
+              "source_urls": [
+                "https://www.the-race.com/business/ex-f1-technical-director-launches-new-v10-racing-series/"
+              ]
+            },
+            {
+              "fact": "Willis氏は、FVXはパフォーマンスと予算の面でF2とF1の間に位置し、トップレベルのドライバーを惹きつけることを目指すと述べた。",
+              "source_urls": [
+                "https://www.the-race.com/business/ex-f1-technical-director-launches-new-v10-racing-series/"
+              ]
+            },
+            {
+              "fact": "FIAは、McLaren Racing LimitedがMcLaren Mastercard F1 Teamとして、2026年アブダビグランプリの裁定に関するArticle 14.1.1を根拠に、Article B1.8.6の違反についてのArticle 14.3に基づき、Article 14.1.1の請願を提出したと述べた。",
+              "source_urls": [
+                "https://www.gpfans.com/en/f1-news/1094041/fia-mclaren-f1-right-review-announcement-lando-norris-penalty-hearing-date/"
+              ]
+            },
+            {
+              "fact": "最初の段階では、請願が受理可能か、および「決定に関連する重要かつ関連性のある新たな要素が、請求人および裁定人に利用可能でなかったか」について、請求人からの証拠および陳述を聞くことになる。",
+              "source_urls": [
+                "https://www.gpfans.com/en/f1-news/1094041/fia-mclaren-f1-right-review-announcement-lando-norris-penalty-hearing-date/"
+              ]
+            },
+            {
+              "fact": "裁定人が請願が受理可能であり、Article 14.3に基づきそのような要素が存在すると判断した場合、2回目の聴聞会が別の時間で開催される。",
+              "source_urls": [
+                "https://www.gpfans.com/en/f1-news/1094041/fia-mclaren-f1-right-review-announcement-lando-norris-penalty-hearing-date/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "race_schedule_results",
+      "title": "マクラーレン、2030年V8移行に向けメルセデスとの契約継続交渉を開始",
+      "summary": "マクラーレンはF1がV8エンジンへ移行する2030年以降もメルセデスとの関係を継続するべく、具体的な交渉に乗り出している マクラーレンはメルセデスとの契約継続に自信を持ち、現時点では他のメーカーとの交渉を進める必要性を感じていない ザク・ブラウンCEOはアブダビGPの週末にメルセデスの首脳陣と複数回にわたり会談し、将来の計画や契約締結に向けた協議を行った メルセデスは現在の3つのカスタマーチームのうち1チームを手放さなければならない マクラーレン、ウィリアムズ、アルピーヌのいずれかが新たな供給元を探す必要に迫られる マクラーレンは2025年にメルセデスを破ってコンストラクターズチャンピオンに輝いたため、メルセデスから契約継続を見送られる可能性が指摘されてきた メルセデスの副チーム代表ブラッドリー・ロードは、メルセデスのワークスマシンがグランプリで勝てない場合、ライバルメーカーのエンジンを搭載したマシンが勝つよりも、メルセデスのエンジンを搭載したマシンが勝つ方が望ましいと強調した アウディは2030年以降、カスタマーチームの獲得を優先事項としており、ウィリアムズあるいはアルピーヌとの提携は理にかなった選択肢となる アウディは、F1参入初年度に2チーム目から得られる走行距離や知見がなかったことで、開発の進展が制限されたと認識している。",
+      "section_id": "f1",
+      "category": "F1",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-30ae4aff717e-2026-12-10.html",
+        "sources": [
+          {
+            "label": "f1-gate.com",
+            "url": "https://f1-gate.com/mclaren/235843.html"
+          }
+        ],
+        "summary": "マクラーレンはF1がV8エンジンへ移行する2030年以降もメルセデスとの関係を継続するべく、具体的な交渉に乗り出している マクラーレンはメルセデスとの契約継続に自信を持ち、現時点では他のメーカーとの交渉を進める必要性を感じていない ザク・ブラウンCEOはアブダビGPの週末にメルセデスの首脳陣と複数回にわたり会談し、将来の計画や契約締結に向けた協議を行った メルセデスは現在の3つのカスタマーチームのうち1チームを手放さなければならない マクラーレン、ウィリアムズ、アルピーヌのいずれかが新たな供給元を探す必要に迫られる マクラーレンは2025年にメルセデスを破ってコンストラクターズチャンピオンに輝いたため、メルセデスから契約継続を見送られる可能性が指摘されてきた メルセデスの副チーム代表ブラッドリー・ロードは、メルセデスのワークスマシンがグランプリで勝てない場合、ライバルメーカーのエンジンを搭載したマシンが勝つよりも、メルセデスのエンジンを搭載したマシンが勝つ方が望ましいと強調した アウディは2030年以降、カスタマーチームの獲得を優先事項としており、ウィリアムズあるいはアルピーヌとの提携は理にかなった選択肢となる アウディは、F1参入初年度に2チーム目から得られる走行距離や知見がなかったことで、開発の進展が制限されたと認識している。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "マクラーレンはF1がV8エンジンへ移行する2030年以降もメルセデスとの関係を継続するべく、具体的な交渉に乗り出している",
+            "マクラーレンはメルセデスとの契約継続に自信を持ち、現時点では他のメーカーとの交渉を進める必要性を感じていない",
+            "ザク・ブラウンCEOはアブダビGPの週末にメルセデスの首脳陣と複数回にわたり会談し、将来の計画や契約締結に向けた協議を行った",
+            "メルセデスは現在の3つのカスタマーチームのうち1チームを手放さなければならない",
+            "マクラーレン、ウィリアムズ、アルピーヌのいずれかが新たな供給元を探す必要に迫られる",
+            "マクラーレンは2025年にメルセデスを破ってコンストラクターズチャンピオンに輝いたため、メルセデスから契約継続を見送られる可能性が指摘されてきた",
+            "メルセデスの副チーム代表ブラッドリー・ロードは、メルセデスのワークスマシンがグランプリで勝てない場合、ライバルメーカーのエンジンを搭載したマシンが勝つよりも、メルセデスのエンジンを搭載したマシンが勝つ方が望ましいと強調した",
+            "アウディは2030年以降、カスタマーチームの獲得を優先事項としており、ウィリアムズあるいはアルピーヌとの提携は理にかなった選択肢となる",
+            "アウディは、F1参入初年度に2チーム目から得られる走行距離や知見がなかったことで、開発の進展が制限されたと認識している。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "マクラーレンはF1がV8エンジンへ移行する2030年以降もメルセデスとの関係を継続するべく、具体的な交渉に乗り出している",
+              "source_urls": [
+                "https://f1-gate.com/mclaren/235843.html"
+              ]
+            },
+            {
+              "fact": "マクラーレンはメルセデスとの契約継続に自信を持ち、現時点では他のメーカーとの交渉を進める必要性を感じていない",
+              "source_urls": [
+                "https://f1-gate.com/mclaren/235843.html"
+              ]
+            },
+            {
+              "fact": "ザク・ブラウンCEOはアブダビGPの週末にメルセデスの首脳陣と複数回にわたり会談し、将来の計画や契約締結に向けた協議を行った",
+              "source_urls": [
+                "https://f1-gate.com/mclaren/235843.html"
+              ]
+            },
+            {
+              "fact": "メルセデスは現在の3つのカスタマーチームのうち1チームを手放さなければならない",
+              "source_urls": [
+                "https://f1-gate.com/mclaren/235843.html"
+              ]
+            },
+            {
+              "fact": "マクラーレン、ウィリアムズ、アルピーヌのいずれかが新たな供給元を探す必要に迫られる",
+              "source_urls": [
+                "https://f1-gate.com/mclaren/235843.html"
+              ]
+            },
+            {
+              "fact": "マクラーレンは2025年にメルセデスを破ってコンストラクターズチャンピオンに輝いたため、メルセデスから契約継続を見送られる可能性が指摘されてきた",
+              "source_urls": [
+                "https://f1-gate.com/mclaren/235843.html"
+              ]
+            },
+            {
+              "fact": "メルセデスの副チーム代表ブラッドリー・ロードは、メルセデスのワークスマシンがグランプリで勝てない場合、ライバルメーカーのエンジンを搭載したマシンが勝つよりも、メルセデスのエンジンを搭載したマシンが勝つ方が望ましいと強調した",
+              "source_urls": [
+                "https://f1-gate.com/mclaren/235843.html"
+              ]
+            },
+            {
+              "fact": "アウディは2030年以降、カスタマーチームの獲得を優先事項としており、ウィリアムズあるいはアルピーヌとの提携は理にかなった選択肢となる",
+              "source_urls": [
+                "https://f1-gate.com/mclaren/235843.html"
+              ]
+            },
+            {
+              "fact": "アウディは、F1参入初年度に2チーム目から得られる走行距離や知見がなかったことで、開発の進展が制限されたと認識している。",
+              "source_urls": [
+                "https://f1-gate.com/mclaren/235843.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "race_schedule_results",
+      "title": "2027年F1日本GPは4月11日15時決勝、スプリントを10大会に拡大",
+      "summary": "2027年F1は全24戦でスプリントを10戦に拡大 日本GPは4月11日（日）15時に決勝がスタート 鈴鹿サーキットで初開催となるスプリントは4月10日（土）11時にスタート スプリント開催は年間10戦に拡大され、4月11日の日本GP決勝は15時にスタートする。 記事に戻る：2027年F1全24戦のスタート時刻が正式発表 日本GPは4月11日15時決勝 FIA（国際自動車連盟） の写真 もっと見る F1日本GP の写真 もっと見る。 ・FIAが2027年F1全24戦の予選・決勝と、10大会のスプリント開始時刻を発表した。",
+      "section_id": "f1",
+      "category": "F1",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-8211014a6e15-2026-12-10.html",
+        "sources": [
+          {
+            "label": "f1-gate.com",
+            "url": "https://f1-gate.com/fia/235742.html"
+          },
+          {
+            "label": "f1-gate.com",
+            "url": "https://f1-gate.com/fia/235742/photo/"
+          },
+          {
+            "label": "topnews.jp",
+            "url": "https://topnews.jp/2026/12/09/news/f1/f1-2027/266543.html"
+          }
+        ],
+        "summary": "2027年F1は全24戦でスプリントを10戦に拡大 日本GPは4月11日（日）15時に決勝がスタート 鈴鹿サーキットで初開催となるスプリントは4月10日（土）11時にスタート スプリント開催は年間10戦に拡大され、4月11日の日本GP決勝は15時にスタートする。 記事に戻る：2027年F1全24戦のスタート時刻が正式発表 日本GPは4月11日15時決勝 FIA（国際自動車連盟） の写真 もっと見る F1日本GP の写真 もっと見る。 ・FIAが2027年F1全24戦の予選・決勝と、10大会のスプリント開始時刻を発表した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "2027年F1は全24戦でスプリントを10戦に拡大",
+            "日本GPは4月11日（日）15時に決勝がスタート",
+            "鈴鹿サーキットで初開催となるスプリントは4月10日（土）11時にスタート",
+            "スプリント開催は年間10戦に拡大され、4月11日の日本GP決勝は15時にスタートする。",
+            "記事に戻る：2027年F1全24戦のスタート時刻が正式発表 日本GPは4月11日15時決勝 FIA（国際自動車連盟） の写真 もっと見る F1日本GP の写真 もっと見る。",
+            "・FIAが2027年F1全24戦の予選・決勝と、10大会のスプリント開始時刻を発表した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "2027年F1は全24戦でスプリントを10戦に拡大",
+              "source_urls": [
+                "https://f1-gate.com/fia/235742.html"
+              ]
+            },
+            {
+              "fact": "日本GPは4月11日（日）15時に決勝がスタート",
+              "source_urls": [
+                "https://f1-gate.com/fia/235742.html"
+              ]
+            },
+            {
+              "fact": "鈴鹿サーキットで初開催となるスプリントは4月10日（土）11時にスタート",
+              "source_urls": [
+                "https://f1-gate.com/fia/235742.html"
+              ]
+            },
+            {
+              "fact": "スプリント開催は年間10戦に拡大され、4月11日の日本GP決勝は15時にスタートする。",
+              "source_urls": [
+                "https://f1-gate.com/fia/235742/photo/"
+              ]
+            },
+            {
+              "fact": "記事に戻る：2027年F1全24戦のスタート時刻が正式発表 日本GPは4月11日15時決勝 FIA（国際自動車連盟） の写真 もっと見る F1日本GP の写真 もっと見る。",
+              "source_urls": [
+                "https://f1-gate.com/fia/235742/photo/"
+              ]
+            },
+            {
+              "fact": "・FIAが2027年F1全24戦の予選・決勝と、10大会のスプリント開始時刻を発表した。",
+              "source_urls": [
+                "https://topnews.jp/2026/12/09/news/f1/f1-2027/266543.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-09",
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "race_schedule_results",
+      "title": "ホンダF1、渡辺康治HRC社長が退任へ 2027年1月に安田啓一氏が就任",
+      "summary": "渡辺康治HRC社長が2026年12月9日付でアブダビGPの現地から退任を表明し、この状況で退任することは心苦しいと述べた。 渡辺康治社長は2022年にHRC代表取締役社長に就任し、ホンダF1復帰とアストンマーティンとの2026年からのワークスパートナーシップを決断した中心人物である。 アストンマーティンとのパートナーシップ初年度は信頼性とパフォーマンスの両面で苦戦し、コンストラクターズランキング10位でシーズンを終えた。 HRCは2026年10月5日に、渡辺康治社長が2027年1月1日付で退任し、現代表取締役副社長の安田啓一氏が後任に就任することを発表した。 安田啓一氏は2027年1月から新体制に移行し、HRCはアストンマーティンとのF1プロジェクトの立て直しを図る。 かつてホンダのF1活動に携わったサフナウアーは、外部から経験豊富な人材を獲得するのではなく、社内で人材を育成・登用するホンダの方針が、新たなパワーユニットレギュレーションへの対応において大きな足かせになったとの見解を示した。 ホンダ独自の人材育成方針が開発目標に影響 ホンダは2021年シーズン限りでF1から正式に撤退した。 サフナウアーは、他社から人材を獲得しないという方針が、F1において克服すべき大きな障壁のひとつになっていると考えている。 一方、サフナウアーは、ホンダがF1撤退に伴って失った人的資産と経験の大きさについても言及した。 「アストンマーティンの誰かがそのことを知っていたなら、違う決断を下していたかもしれない」 2027年に向けてパワーユニットの改良を進めるホンダだが、サフナウアーの指摘は、技術開発だけでなく、人材戦略や組織体制にも競争力回復の鍵がある可能性を示している。",
+      "section_id": "f1",
+      "category": "F1",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-a07e485a3d9e-2026-12-10.html",
+        "sources": [
+          {
+            "label": "f1-gate.com",
+            "url": "https://f1-gate.com/honda/235716.html"
+          },
+          {
+            "label": "f1-gate.com",
+            "url": "https://f1-gate.com/honda/235221.html"
+          }
+        ],
+        "summary": "渡辺康治HRC社長が2026年12月9日付でアブダビGPの現地から退任を表明し、この状況で退任することは心苦しいと述べた。 渡辺康治社長は2022年にHRC代表取締役社長に就任し、ホンダF1復帰とアストンマーティンとの2026年からのワークスパートナーシップを決断した中心人物である。 アストンマーティンとのパートナーシップ初年度は信頼性とパフォーマンスの両面で苦戦し、コンストラクターズランキング10位でシーズンを終えた。 HRCは2026年10月5日に、渡辺康治社長が2027年1月1日付で退任し、現代表取締役副社長の安田啓一氏が後任に就任することを発表した。 安田啓一氏は2027年1月から新体制に移行し、HRCはアストンマーティンとのF1プロジェクトの立て直しを図る。 かつてホンダのF1活動に携わったサフナウアーは、外部から経験豊富な人材を獲得するのではなく、社内で人材を育成・登用するホンダの方針が、新たなパワーユニットレギュレーションへの対応において大きな足かせになったとの見解を示した。 ホンダ独自の人材育成方針が開発目標に影響 ホンダは2021年シーズン限りでF1から正式に撤退した。 サフナウアーは、他社から人材を獲得しないという方針が、F1において克服すべき大きな障壁のひとつになっていると考えている。 一方、サフナウアーは、ホンダがF1撤退に伴って失った人的資産と経験の大きさについても言及した。 「アストンマーティンの誰かがそのことを知っていたなら、違う決断を下していたかもしれない」 2027年に向けてパワーユニットの改良を進めるホンダだが、サフナウアーの指摘は、技術開発だけでなく、人材戦略や組織体制にも競争力回復の鍵がある可能性を示している。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "渡辺康治HRC社長が2026年12月9日付でアブダビGPの現地から退任を表明し、この状況で退任することは心苦しいと述べた。",
+            "渡辺康治社長は2022年にHRC代表取締役社長に就任し、ホンダF1復帰とアストンマーティンとの2026年からのワークスパートナーシップを決断した中心人物である。",
+            "アストンマーティンとのパートナーシップ初年度は信頼性とパフォーマンスの両面で苦戦し、コンストラクターズランキング10位でシーズンを終えた。",
+            "HRCは2026年10月5日に、渡辺康治社長が2027年1月1日付で退任し、現代表取締役副社長の安田啓一氏が後任に就任することを発表した。",
+            "安田啓一氏は2027年1月から新体制に移行し、HRCはアストンマーティンとのF1プロジェクトの立て直しを図る。",
+            "かつてホンダのF1活動に携わったサフナウアーは、外部から経験豊富な人材を獲得するのではなく、社内で人材を育成・登用するホンダの方針が、新たなパワーユニットレギュレーションへの対応において大きな足かせになったとの見解を示した。",
+            "ホンダ独自の人材育成方針が開発目標に影響 ホンダは2021年シーズン限りでF1から正式に撤退した。",
+            "サフナウアーは、他社から人材を獲得しないという方針が、F1において克服すべき大きな障壁のひとつになっていると考えている。",
+            "一方、サフナウアーは、ホンダがF1撤退に伴って失った人的資産と経験の大きさについても言及した。",
+            "「アストンマーティンの誰かがそのことを知っていたなら、違う決断を下していたかもしれない」 2027年に向けてパワーユニットの改良を進めるホンダだが、サフナウアーの指摘は、技術開発だけでなく、人材戦略や組織体制にも競争力回復の鍵がある可能性を示している。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "渡辺康治HRC社長が2026年12月9日付でアブダビGPの現地から退任を表明し、この状況で退任することは心苦しいと述べた。",
+              "source_urls": [
+                "https://f1-gate.com/honda/235716.html"
+              ]
+            },
+            {
+              "fact": "渡辺康治社長は2022年にHRC代表取締役社長に就任し、ホンダF1復帰とアストンマーティンとの2026年からのワークスパートナーシップを決断した中心人物である。",
+              "source_urls": [
+                "https://f1-gate.com/honda/235716.html"
+              ]
+            },
+            {
+              "fact": "アストンマーティンとのパートナーシップ初年度は信頼性とパフォーマンスの両面で苦戦し、コンストラクターズランキング10位でシーズンを終えた。",
+              "source_urls": [
+                "https://f1-gate.com/honda/235716.html"
+              ]
+            },
+            {
+              "fact": "HRCは2026年10月5日に、渡辺康治社長が2027年1月1日付で退任し、現代表取締役副社長の安田啓一氏が後任に就任することを発表した。",
+              "source_urls": [
+                "https://f1-gate.com/honda/235716.html"
+              ]
+            },
+            {
+              "fact": "安田啓一氏は2027年1月から新体制に移行し、HRCはアストンマーティンとのF1プロジェクトの立て直しを図る。",
+              "source_urls": [
+                "https://f1-gate.com/honda/235716.html"
+              ]
+            },
+            {
+              "fact": "かつてホンダのF1活動に携わったサフナウアーは、外部から経験豊富な人材を獲得するのではなく、社内で人材を育成・登用するホンダの方針が、新たなパワーユニットレギュレーションへの対応において大きな足かせになったとの見解を示した。",
+              "source_urls": [
+                "https://f1-gate.com/honda/235221.html"
+              ]
+            },
+            {
+              "fact": "ホンダ独自の人材育成方針が開発目標に影響 ホンダは2021年シーズン限りでF1から正式に撤退した。",
+              "source_urls": [
+                "https://f1-gate.com/honda/235221.html"
+              ]
+            },
+            {
+              "fact": "サフナウアーは、他社から人材を獲得しないという方針が、F1において克服すべき大きな障壁のひとつになっていると考えている。",
+              "source_urls": [
+                "https://f1-gate.com/honda/235221.html"
+              ]
+            },
+            {
+              "fact": "一方、サフナウアーは、ホンダがF1撤退に伴って失った人的資産と経験の大きさについても言及した。",
+              "source_urls": [
+                "https://f1-gate.com/honda/235221.html"
+              ]
+            },
+            {
+              "fact": "「アストンマーティンの誰かがそのことを知っていたなら、違う決断を下していたかもしれない」 2027年に向けてパワーユニットの改良を進めるホンダだが、サフナウアーの指摘は、技術開発だけでなく、人材戦略や組織体制にも競争力回復の鍵がある可能性を示している。",
+              "source_urls": [
+                "https://f1-gate.com/honda/235221.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-09",
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "starship_status",
+      "title": "SpaceX、Starship 16の早期打ち上げを12月16日と報じる",
+      "summary": "SpaceXはStarship 16の打ち上げを12月16日までに実施する可能性があると報じている 航空交通計画書は12月16日を早期打ち上げの候補日として示唆している Starship 15は11月14日に部分的成功を収め、上段は軌道に到達し26基のStarlink V3衛星を展開した後、パッド2のタワーでキャッチされた SpaceXは、Starbase、テキサス州で約240億ドルのガス火力発電所およびスーパーコンピューティングプロジェクトを計画しており、Bloom Energyの燃料電池は約4.3ギガワットに相当すると、ReutersおよびBloombergが報じた。 SpaceXの2025年の純損失は49億ドル、収益は187億ドルで、その大部分はStarlinkによるものである。 SpaceXの関連会社Lone Star Mineral Developmentは、Starshipロケット向けの液化メタン工場に供給する8マイルのガスパイプライン「Starpipe」の建設計画を申請しており、2027年1月の運用開始を目指している カameron郡委員会は、同プロジェクトの10年間の100%固定資産税免除申請を3対2の賛成多数で却下したが、プロジェクト自体は継続される",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-4fefbfd925cf-2026-12-10.html",
+        "sources": [
+          {
+            "label": "heygotrade.com",
+            "url": "https://www.heygotrade.com/en/news/spacex-ipo-stock-starship-flight-16-energy-build-out/"
+          }
+        ],
+        "summary": "SpaceXはStarship 16の打ち上げを12月16日までに実施する可能性があると報じている 航空交通計画書は12月16日を早期打ち上げの候補日として示唆している Starship 15は11月14日に部分的成功を収め、上段は軌道に到達し26基のStarlink V3衛星を展開した後、パッド2のタワーでキャッチされた SpaceXは、Starbase、テキサス州で約240億ドルのガス火力発電所およびスーパーコンピューティングプロジェクトを計画しており、Bloom Energyの燃料電池は約4.3ギガワットに相当すると、ReutersおよびBloombergが報じた。 SpaceXの2025年の純損失は49億ドル、収益は187億ドルで、その大部分はStarlinkによるものである。 SpaceXの関連会社Lone Star Mineral Developmentは、Starshipロケット向けの液化メタン工場に供給する8マイルのガスパイプライン「Starpipe」の建設計画を申請しており、2027年1月の運用開始を目指している カameron郡委員会は、同プロジェクトの10年間の100%固定資産税免除申請を3対2の賛成多数で却下したが、プロジェクト自体は継続される",
+        "summary_basis": {
+          "confirmed_facts": [
+            "SpaceXはStarship 16の打ち上げを12月16日までに実施する可能性があると報じている",
+            "航空交通計画書は12月16日を早期打ち上げの候補日として示唆している",
+            "Starship 15は11月14日に部分的成功を収め、上段は軌道に到達し26基のStarlink V3衛星を展開した後、パッド2のタワーでキャッチされた",
+            "SpaceXは、Starbase、テキサス州で約240億ドルのガス火力発電所およびスーパーコンピューティングプロジェクトを計画しており、Bloom Energyの燃料電池は約4.3ギガワットに相当すると、ReutersおよびBloombergが報じた。",
+            "SpaceXの2025年の純損失は49億ドル、収益は187億ドルで、その大部分はStarlinkによるものである。",
+            "SpaceXの関連会社Lone Star Mineral Developmentは、Starshipロケット向けの液化メタン工場に供給する8マイルのガスパイプライン「Starpipe」の建設計画を申請しており、2027年1月の運用開始を目指している",
+            "カameron郡委員会は、同プロジェクトの10年間の100%固定資産税免除申請を3対2の賛成多数で却下したが、プロジェクト自体は継続される"
+          ],
+          "fact_sources": [
+            {
+              "fact": "SpaceXはStarship 16の打ち上げを12月16日までに実施する可能性があると報じている",
+              "source_urls": [
+                "https://www.heygotrade.com/en/news/spacex-ipo-stock-starship-flight-16-energy-build-out/"
+              ]
+            },
+            {
+              "fact": "航空交通計画書は12月16日を早期打ち上げの候補日として示唆している",
+              "source_urls": [
+                "https://www.heygotrade.com/en/news/spacex-ipo-stock-starship-flight-16-energy-build-out/"
+              ]
+            },
+            {
+              "fact": "Starship 15は11月14日に部分的成功を収め、上段は軌道に到達し26基のStarlink V3衛星を展開した後、パッド2のタワーでキャッチされた",
+              "source_urls": [
+                "https://www.heygotrade.com/en/news/spacex-ipo-stock-starship-flight-16-energy-build-out/"
+              ]
+            },
+            {
+              "fact": "SpaceXは、Starbase、テキサス州で約240億ドルのガス火力発電所およびスーパーコンピューティングプロジェクトを計画しており、Bloom Energyの燃料電池は約4.3ギガワットに相当すると、ReutersおよびBloombergが報じた。",
+              "source_urls": [
+                "https://www.heygotrade.com/en/news/spacex-ipo-stock-starship-flight-16-energy-build-out/"
+              ]
+            },
+            {
+              "fact": "SpaceXの2025年の純損失は49億ドル、収益は187億ドルで、その大部分はStarlinkによるものである。",
+              "source_urls": [
+                "https://www.heygotrade.com/en/news/spacex-ipo-stock-starship-flight-16-energy-build-out/"
+              ]
+            },
+            {
+              "fact": "SpaceXの関連会社Lone Star Mineral Developmentは、Starshipロケット向けの液化メタン工場に供給する8マイルのガスパイプライン「Starpipe」の建設計画を申請しており、2027年1月の運用開始を目指している",
+              "source_urls": [
+                "https://www.heygotrade.com/en/news/spacex-ipo-stock-starship-flight-16-energy-build-out/"
+              ]
+            },
+            {
+              "fact": "カameron郡委員会は、同プロジェクトの10年間の100%固定資産税免除申請を3対2の賛成多数で却下したが、プロジェクト自体は継続される",
+              "source_urls": [
+                "https://www.heygotrade.com/en/news/spacex-ipo-stock-starship-flight-16-energy-build-out/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "starship_status",
+      "title": "Falcon Technic、ASM Air向けチャレンジャー605改造とGogo HDX Wi-Fi設置契約を締結",
+      "summary": "Falcon TechnicがASM Air（Aviation Services Management）とチャレンジャー605の改造およびGogo HDX Wi-Fiの設置契約を締結した ASM AirはUAEのGCAA発行のAOCを有する自社運航会社ASM Airを運営するAlex Group Investmentの創業者Sultan Rashit Sheneが契約をコメント",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-09",
+      "topic_value_class": "cultural_or_audience_signal",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-eb140a01af06-2026-12-10.html",
+        "sources": [
+          {
+            "label": "prnewswire.com",
+            "url": "https://www.prnewswire.com/news-releases/falcon-technic-signs-agreement-with-aviation-services-management-at-mebaa-2026-302962095.html"
+          }
+        ],
+        "summary": "Falcon TechnicがASM Air（Aviation Services Management）とチャレンジャー605の改造およびGogo HDX Wi-Fiの設置契約を締結した ASM AirはUAEのGCAA発行のAOCを有する自社運航会社ASM Airを運営するAlex Group Investmentの創業者Sultan Rashit Sheneが契約をコメント",
+        "summary_basis": {
+          "confirmed_facts": [
+            "Falcon TechnicがASM Air（Aviation Services Management）とチャレンジャー605の改造およびGogo HDX Wi-Fiの設置契約を締結した",
+            "ASM AirはUAEのGCAA発行のAOCを有する自社運航会社ASM Airを運営するAlex Group Investmentの創業者Sultan Rashit Sheneが契約をコメント"
+          ],
+          "fact_sources": [
+            {
+              "fact": "Falcon TechnicがASM Air（Aviation Services Management）とチャレンジャー605の改造およびGogo HDX Wi-Fiの設置契約を締結した",
+              "source_urls": [
+                "https://www.prnewswire.com/news-releases/falcon-technic-signs-agreement-with-aviation-services-management-at-mebaa-2026-302962095.html"
+              ]
+            },
+            {
+              "fact": "ASM AirはUAEのGCAA発行のAOCを有する自社運航会社ASM Airを運営するAlex Group Investmentの創業者Sultan Rashit Sheneが契約をコメント",
+              "source_urls": [
+                "https://www.prnewswire.com/news-releases/falcon-technic-signs-agreement-with-aviation-services-management-at-mebaa-2026-302962095.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-09"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_mna_compute",
+      "title": "SpaceX、テスラとの合併協議を断念",
+      "summary": "テスラとSpaceXは12月7日、両社の合併に向けた協議を打ち切ると発表した 企業価値の評価や取引条件で合意に至らず、特別委員会は解散した 試験提供中の機能のため、記事本文と併せてご確認ください。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-08",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-f53dfca5910c-2026-12-10.html",
+        "sources": [
+          {
+            "label": "news.livedoor.com",
+            "url": "https://news.livedoor.com/topics/detail/33005886/"
+          }
+        ],
+        "summary": "テスラとSpaceXは12月7日、両社の合併に向けた協議を打ち切ると発表した 企業価値の評価や取引条件で合意に至らず、特別委員会は解散した 試験提供中の機能のため、記事本文と併せてご確認ください。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "テスラとSpaceXは12月7日、両社の合併に向けた協議を打ち切ると発表した",
+            "企業価値の評価や取引条件で合意に至らず、特別委員会は解散した",
+            "試験提供中の機能のため、記事本文と併せてご確認ください。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "テスラとSpaceXは12月7日、両社の合併に向けた協議を打ち切ると発表した",
+              "source_urls": [
+                "https://news.livedoor.com/topics/detail/33005886/"
+              ]
+            },
+            {
+              "fact": "企業価値の評価や取引条件で合意に至らず、特別委員会は解散した",
+              "source_urls": [
+                "https://news.livedoor.com/topics/detail/33005886/"
+              ]
+            },
+            {
+              "fact": "試験提供中の機能のため、記事本文と併せてご確認ください。",
+              "source_urls": [
+                "https://news.livedoor.com/topics/detail/33005886/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-08"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "investment_policy_markets",
+      "title": "ドル円、FOMC利上げで161円台半ばまで上昇した後、利益確定売りで160円台へ後退",
+      "summary": "ドル円は12月9日、円売り地合いのなかで161円台を回復した。 FOMCが0.25％の利上げを実施したことから、ドル円は161.681円まで上昇した。 ウォーシュFRB議長が1月の追加利上げについて強く示唆しなかったことで、ドル円は利益確定の売りに押され、160.945円まで下落した。 12月10日、ドル円は160.743円まで下落した。 ドル円の取引金額は前日比34.0％増となり、売り比率は52％となった。 ドル円の売ポジションは前日比3.1％増、買ポジションは10.9％減少した。 メキシコペソ円の売ポジションは前日比35.2％増、NZドル円の売ポジションは21.1％増加した。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-73fe6fc6dd84-2026-12-10.html",
+        "sources": [
+          {
+            "label": "gaitame.com",
+            "url": "https://www.gaitame.com/media/entry/2026/12/10/151320"
+          }
+        ],
+        "summary": "ドル円は12月9日、円売り地合いのなかで161円台を回復した。 FOMCが0.25％の利上げを実施したことから、ドル円は161.681円まで上昇した。 ウォーシュFRB議長が1月の追加利上げについて強く示唆しなかったことで、ドル円は利益確定の売りに押され、160.945円まで下落した。 12月10日、ドル円は160.743円まで下落した。 ドル円の取引金額は前日比34.0％増となり、売り比率は52％となった。 ドル円の売ポジションは前日比3.1％増、買ポジションは10.9％減少した。 メキシコペソ円の売ポジションは前日比35.2％増、NZドル円の売ポジションは21.1％増加した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ドル円は12月9日、円売り地合いのなかで161円台を回復した。",
+            "FOMCが0.25％の利上げを実施したことから、ドル円は161.681円まで上昇した。",
+            "ウォーシュFRB議長が1月の追加利上げについて強く示唆しなかったことで、ドル円は利益確定の売りに押され、160.945円まで下落した。",
+            "12月10日、ドル円は160.743円まで下落した。",
+            "ドル円の取引金額は前日比34.0％増となり、売り比率は52％となった。",
+            "ドル円の売ポジションは前日比3.1％増、買ポジションは10.9％減少した。",
+            "メキシコペソ円の売ポジションは前日比35.2％増、NZドル円の売ポジションは21.1％増加した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ドル円は12月9日、円売り地合いのなかで161円台を回復した。",
+              "source_urls": [
+                "https://www.gaitame.com/media/entry/2026/12/10/151320"
+              ]
+            },
+            {
+              "fact": "FOMCが0.25％の利上げを実施したことから、ドル円は161.681円まで上昇した。",
+              "source_urls": [
+                "https://www.gaitame.com/media/entry/2026/12/10/151320"
+              ]
+            },
+            {
+              "fact": "ウォーシュFRB議長が1月の追加利上げについて強く示唆しなかったことで、ドル円は利益確定の売りに押され、160.945円まで下落した。",
+              "source_urls": [
+                "https://www.gaitame.com/media/entry/2026/12/10/151320"
+              ]
+            },
+            {
+              "fact": "12月10日、ドル円は160.743円まで下落した。",
+              "source_urls": [
+                "https://www.gaitame.com/media/entry/2026/12/10/151320"
+              ]
+            },
+            {
+              "fact": "ドル円の取引金額は前日比34.0％増となり、売り比率は52％となった。",
+              "source_urls": [
+                "https://www.gaitame.com/media/entry/2026/12/10/151320"
+              ]
+            },
+            {
+              "fact": "ドル円の売ポジションは前日比3.1％増、買ポジションは10.9％減少した。",
+              "source_urls": [
+                "https://www.gaitame.com/media/entry/2026/12/10/151320"
+              ]
+            },
+            {
+              "fact": "メキシコペソ円の売ポジションは前日比35.2％増、NZドル円の売ポジションは21.1％増加した。",
+              "source_urls": [
+                "https://www.gaitame.com/media/entry/2026/12/10/151320"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "employment_consumption",
+      "title": "習近平が｢日本に行くな｣と煽って1年経った結果…中国人客が約449万人減なのに､訪日消費が過去最高の理由",
+      "summary": "2026年1〜10月の中国人訪日客は前年同期比54.7％減の約449万人に減少した。 1〜9月の訪日外国人旅行消費額は7兆574億円で、同じ期間の過去最高を更新した。 10月の訪日外客数は391万2500人で単月過去最高を更新した。 クルーズ客を除く一般客は人数が2.1％減ったにもかかわらず、直近7〜9月期の消費額は3.9％増加した。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-18faa4406249-2026-12-10.html",
+        "sources": [
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/b3e244470de2f54818fb542d54002d5bac6ac9f3"
+          }
+        ],
+        "summary": "2026年1〜10月の中国人訪日客は前年同期比54.7％減の約449万人に減少した。 1〜9月の訪日外国人旅行消費額は7兆574億円で、同じ期間の過去最高を更新した。 10月の訪日外客数は391万2500人で単月過去最高を更新した。 クルーズ客を除く一般客は人数が2.1％減ったにもかかわらず、直近7〜9月期の消費額は3.9％増加した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "2026年1〜10月の中国人訪日客は前年同期比54.7％減の約449万人に減少した。",
+            "1〜9月の訪日外国人旅行消費額は7兆574億円で、同じ期間の過去最高を更新した。",
+            "10月の訪日外客数は391万2500人で単月過去最高を更新した。",
+            "クルーズ客を除く一般客は人数が2.1％減ったにもかかわらず、直近7〜9月期の消費額は3.9％増加した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "2026年1〜10月の中国人訪日客は前年同期比54.7％減の約449万人に減少した。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/b3e244470de2f54818fb542d54002d5bac6ac9f3"
+              ]
+            },
+            {
+              "fact": "1〜9月の訪日外国人旅行消費額は7兆574億円で、同じ期間の過去最高を更新した。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/b3e244470de2f54818fb542d54002d5bac6ac9f3"
+              ]
+            },
+            {
+              "fact": "10月の訪日外客数は391万2500人で単月過去最高を更新した。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/b3e244470de2f54818fb542d54002d5bac6ac9f3"
+              ]
+            },
+            {
+              "fact": "クルーズ客を除く一般客は人数が2.1％減ったにもかかわらず、直近7〜9月期の消費額は3.9％増加した。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/b3e244470de2f54818fb542d54002d5bac6ac9f3"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "investment_policy_markets",
+      "title": "ドル円、FOMC利上げ決定後の急伸を経て161円台で米CPI発表待ちのこう着",
+      "summary": "FOMCでは0．25％の利上げを決定。 参加者による最新の政策金利見通しの中央値では、2027年に0．25％幅で2回の利上げが想定され、「ややタカ派的」と受け止められたため、結果公表直後の為替市場はドル買い・円売りで反応した。 FOMC結果公表直後、ドルは約4カ月ぶりの高値水準まで急伸した（e003:f03,e004:f03,e005:f03,e006:f03） 結果公表後は161円70銭近くと約4カ月ぶりの高値水準まで急伸したがウォーシュ米連邦準備制度理事会（FRB）議長の会見中から反落し、一時161円を割り込んだ。 その後、161円20銭台まで値を戻したが、東京時間早朝はやや売りが強まり、161円近辺で推移した。 「時間外取引の米長期金利の低下や、日経平均株価の上げ幅縮小がドル円の上値を抑えた」との声が聞かれた。 午後は新規の手掛かり材料の乏しい中、おおむね160円90銭～161円10銭台のレンジ内で、方向感に欠ける展開だった。 「米CPIの発表を前に、積極的な取引は手控えられている」とされる。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-b39e60c20d30-2026-12-10.html",
+        "sources": [
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/d3297d07e73d25dcb1f79a6d2d78d53eea3414f8"
+          },
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/c3bdf8638177184c406c515296a5122fde430d86"
+          },
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/998699ba93d3f32b1a3bce6a516bc471fa3818a6"
+          },
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/65b2e230511954b3b113bc0d7dd1ca0f38e18935"
+          }
+        ],
+        "summary": "FOMCでは0．25％の利上げを決定。 参加者による最新の政策金利見通しの中央値では、2027年に0．25％幅で2回の利上げが想定され、「ややタカ派的」と受け止められたため、結果公表直後の為替市場はドル買い・円売りで反応した。 FOMC結果公表直後、ドルは約4カ月ぶりの高値水準まで急伸した（e003:f03,e004:f03,e005:f03,e006:f03） 結果公表後は161円70銭近くと約4カ月ぶりの高値水準まで急伸したがウォーシュ米連邦準備制度理事会（FRB）議長の会見中から反落し、一時161円を割り込んだ。 その後、161円20銭台まで値を戻したが、東京時間早朝はやや売りが強まり、161円近辺で推移した。 「時間外取引の米長期金利の低下や、日経平均株価の上げ幅縮小がドル円の上値を抑えた」との声が聞かれた。 午後は新規の手掛かり材料の乏しい中、おおむね160円90銭～161円10銭台のレンジ内で、方向感に欠ける展開だった。 「米CPIの発表を前に、積極的な取引は手控えられている」とされる。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "FOMCでは0．25％の利上げを決定。",
+            "参加者による最新の政策金利見通しの中央値では、2027年に0．25％幅で2回の利上げが想定され、「ややタカ派的」と受け止められたため、結果公表直後の為替市場はドル買い・円売りで反応した。",
+            "FOMC結果公表直後、ドルは約4カ月ぶりの高値水準まで急伸した（e003:f03,e004:f03,e005:f03,e006:f03）",
+            "結果公表後は161円70銭近くと約4カ月ぶりの高値水準まで急伸したがウォーシュ米連邦準備制度理事会（FRB）議長の会見中から反落し、一時161円を割り込んだ。",
+            "その後、161円20銭台まで値を戻したが、東京時間早朝はやや売りが強まり、161円近辺で推移した。",
+            "「時間外取引の米長期金利の低下や、日経平均株価の上げ幅縮小がドル円の上値を抑えた」との声が聞かれた。",
+            "午後は新規の手掛かり材料の乏しい中、おおむね160円90銭～161円10銭台のレンジ内で、方向感に欠ける展開だった。",
+            "「米CPIの発表を前に、積極的な取引は手控えられている」とされる。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "FOMCでは0．25％の利上げを決定。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/d3297d07e73d25dcb1f79a6d2d78d53eea3414f8"
+              ]
+            },
+            {
+              "fact": "参加者による最新の政策金利見通しの中央値では、2027年に0．25％幅で2回の利上げが想定され、「ややタカ派的」と受け止められたため、結果公表直後の為替市場はドル買い・円売りで反応した。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/d3297d07e73d25dcb1f79a6d2d78d53eea3414f8"
+              ]
+            },
+            {
+              "fact": "FOMC結果公表直後、ドルは約4カ月ぶりの高値水準まで急伸した（e003:f03,e004:f03,e005:f03,e006:f03）",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/c3bdf8638177184c406c515296a5122fde430d86",
+                "https://news.yahoo.co.jp/articles/d3297d07e73d25dcb1f79a6d2d78d53eea3414f8",
+                "https://news.yahoo.co.jp/articles/998699ba93d3f32b1a3bce6a516bc471fa3818a6",
+                "https://news.yahoo.co.jp/articles/65b2e230511954b3b113bc0d7dd1ca0f38e18935"
+              ]
+            },
+            {
+              "fact": "結果公表後は161円70銭近くと約4カ月ぶりの高値水準まで急伸したがウォーシュ米連邦準備制度理事会（FRB）議長の会見中から反落し、一時161円を割り込んだ。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/c3bdf8638177184c406c515296a5122fde430d86",
+                "https://news.yahoo.co.jp/articles/d3297d07e73d25dcb1f79a6d2d78d53eea3414f8",
+                "https://news.yahoo.co.jp/articles/998699ba93d3f32b1a3bce6a516bc471fa3818a6",
+                "https://news.yahoo.co.jp/articles/65b2e230511954b3b113bc0d7dd1ca0f38e18935"
+              ]
+            },
+            {
+              "fact": "その後、161円20銭台まで値を戻したが、東京時間早朝はやや売りが強まり、161円近辺で推移した。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/c3bdf8638177184c406c515296a5122fde430d86",
+                "https://news.yahoo.co.jp/articles/998699ba93d3f32b1a3bce6a516bc471fa3818a6",
+                "https://news.yahoo.co.jp/articles/65b2e230511954b3b113bc0d7dd1ca0f38e18935"
+              ]
+            },
+            {
+              "fact": "「時間外取引の米長期金利の低下や、日経平均株価の上げ幅縮小がドル円の上値を抑えた」との声が聞かれた。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/c3bdf8638177184c406c515296a5122fde430d86",
+                "https://news.yahoo.co.jp/articles/998699ba93d3f32b1a3bce6a516bc471fa3818a6",
+                "https://news.yahoo.co.jp/articles/65b2e230511954b3b113bc0d7dd1ca0f38e18935"
+              ]
+            },
+            {
+              "fact": "午後は新規の手掛かり材料の乏しい中、おおむね160円90銭～161円10銭台のレンジ内で、方向感に欠ける展開だった。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/c3bdf8638177184c406c515296a5122fde430d86",
+                "https://news.yahoo.co.jp/articles/998699ba93d3f32b1a3bce6a516bc471fa3818a6"
+              ]
+            },
+            {
+              "fact": "「米CPIの発表を前に、積極的な取引は手控えられている」とされる。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/c3bdf8638177184c406c515296a5122fde430d86",
+                "https://news.yahoo.co.jp/articles/998699ba93d3f32b1a3bce6a516bc471fa3818a6"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "investment_policy_markets",
+      "title": "日経平均株価が一時1000円超上昇、AI・半導体関連株の買戻しで",
+      "summary": "日経平均株価の上げ幅が一時1000円を超えました。 日経平均は300円程度値上がりして取引を開始すると、その後、上げ幅を拡大して一時1000円以上、上昇しました。 アメリカの来年のGDP（国内総生産）成長率の予測が引き上げられ、経済の強さが示された事も好感されています。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-bd99dd79478f-2026-12-10.html",
+        "sources": [
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/84b4e53e233db19e0d2d42376b4dd612145ce3c0"
+          },
+          {
+            "label": "news.tv-asahi.co.jp",
+            "url": "https://news.tv-asahi.co.jp/news_economy/articles/000554090.html"
+          }
+        ],
+        "summary": "日経平均株価の上げ幅が一時1000円を超えました。 日経平均は300円程度値上がりして取引を開始すると、その後、上げ幅を拡大して一時1000円以上、上昇しました。 アメリカの来年のGDP（国内総生産）成長率の予測が引き上げられ、経済の強さが示された事も好感されています。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "日経平均は300円程度値上がりして取引を開始すると、その後、上げ幅を拡大して一時1000円以上、上昇しました。",
+            "アメリカの来年のGDP（国内総生産）成長率の予測が引き上げられ、経済の強さが示された事も好感されています。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "日経平均は300円程度値上がりして取引を開始すると、その後、上げ幅を拡大して一時1000円以上、上昇しました。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/84b4e53e233db19e0d2d42376b4dd612145ce3c0",
+                "https://news.tv-asahi.co.jp/news_economy/articles/000554090.html"
+              ]
+            },
+            {
+              "fact": "アメリカの来年のGDP（国内総生産）成長率の予測が引き上げられ、経済の強さが示された事も好感されています。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/84b4e53e233db19e0d2d42376b4dd612145ce3c0",
+                "https://news.tv-asahi.co.jp/news_economy/articles/000554090.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "staff_social_x_instagram",
+      "title": "YOASOBI、東京ドーム公演で25メートルまで上昇する空中移動演出を実施",
+      "summary": "YOASOBIが東京ドーム公演で高さ25メートルまで上昇する空中移動演出を実施した。 Ayaseは高所恐怖症で前回の気球演出は高さ5メートルまでだったが、今回のツアーに向けて克服した。 アンコールでAyaseとikuraがパジャマ姿の気球につり下げられたベッドに乗り、「アドベンチャー」を届けながら東京ドームの空中を移動した。 Ayaseは「過去最高のYOASOBIを今夜届けます」と宣言し、新曲「KILLA」を披露した。 国内5都市10公演を巡った同ツアー。 HEART BEAT M15. あの夢をなぞって M16. セブンティーン M17. アイドル M18. 群青 M19. 咲き誇れ EN01.",
+      "section_id": "yoasobi_ikuta",
+      "category": "YOASOBI / 幾田りら",
+      "source_published_date": "2026-12-08",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-349c413673a8-2026-12-10.html",
+        "sources": [
+          {
+            "label": "topics.smt.docomo.ne.jp",
+            "url": "https://topics.smt.docomo.ne.jp/article/oricon/entertainment/oricon-2498017?page=3"
+          },
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/c54f8dd69e32d8f43cd4c73115866fcd19d23d91"
+          }
+        ],
+        "summary": "YOASOBIが東京ドーム公演で高さ25メートルまで上昇する空中移動演出を実施した。 Ayaseは高所恐怖症で前回の気球演出は高さ5メートルまでだったが、今回のツアーに向けて克服した。 アンコールでAyaseとikuraがパジャマ姿の気球につり下げられたベッドに乗り、「アドベンチャー」を届けながら東京ドームの空中を移動した。 Ayaseは「過去最高のYOASOBIを今夜届けます」と宣言し、新曲「KILLA」を披露した。 国内5都市10公演を巡った同ツアー。 HEART BEAT M15. あの夢をなぞって M16. セブンティーン M17. アイドル M18. 群青 M19. 咲き誇れ EN01.",
+        "summary_basis": {
+          "confirmed_facts": [
+            "Ayaseは高所恐怖症で前回の気球演出は高さ5メートルまでだったが、今回のツアーに向けて克服した。",
+            "アンコールでAyaseとikuraがパジャマ姿の気球につり下げられたベッドに乗り、「アドベンチャー」を届けながら東京ドームの空中を移動した。",
+            "Ayaseは「過去最高のYOASOBIを今夜届けます」と宣言し、新曲「KILLA」を披露した。",
+            "国内5都市10公演を巡った同ツアー。",
+            "HEART BEAT M15. あの夢をなぞって M16. セブンティーン M17. アイドル M18. 群青 M19. 咲き誇れ EN01."
+          ],
+          "fact_sources": [
+            {
+              "fact": "Ayaseは高所恐怖症で前回の気球演出は高さ5メートルまでだったが、今回のツアーに向けて克服した。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/oricon/entertainment/oricon-2498017?page=3",
+                "https://news.yahoo.co.jp/articles/c54f8dd69e32d8f43cd4c73115866fcd19d23d91"
+              ]
+            },
+            {
+              "fact": "アンコールでAyaseとikuraがパジャマ姿の気球につり下げられたベッドに乗り、「アドベンチャー」を届けながら東京ドームの空中を移動した。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/oricon/entertainment/oricon-2498017?page=3",
+                "https://news.yahoo.co.jp/articles/c54f8dd69e32d8f43cd4c73115866fcd19d23d91"
+              ]
+            },
+            {
+              "fact": "Ayaseは「過去最高のYOASOBIを今夜届けます」と宣言し、新曲「KILLA」を披露した。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/oricon/entertainment/oricon-2498017?page=3",
+                "https://news.yahoo.co.jp/articles/c54f8dd69e32d8f43cd4c73115866fcd19d23d91"
+              ]
+            },
+            {
+              "fact": "国内5都市10公演を巡った同ツアー。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/oricon/entertainment/oricon-2498017?page=3"
+              ]
+            },
+            {
+              "fact": "HEART BEAT M15. あの夢をなぞって M16. セブンティーン M17. アイドル M18. 群青 M19. 咲き誇れ EN01.",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/oricon/entertainment/oricon-2498017?page=3"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-08"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "staff_social_x_instagram",
+      "title": "幾田りら、TK from 凛として時雨の15周年記念トリビュートに参加",
+      "summary": "幾田りらがTK from 凛として時雨の15周年記念トリビュート作品に参加することを発表した。 同作は12月23日に配信リリースされる。 各アーティストの参加楽曲は12月10日より順次発表される。 あわせて、参加アーティスト全13組とジャケット写真を公開した。",
+      "section_id": "yoasobi_ikuta",
+      "category": "YOASOBI / 幾田りら",
+      "source_published_date": "2026-12-09",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-8590bfbaa541-2026-12-10.html",
+        "sources": [
+          {
+            "label": "news.livedoor.com",
+            "url": "https://news.livedoor.com/article/detail/33021412/"
+          }
+        ],
+        "summary": "幾田りらがTK from 凛として時雨の15周年記念トリビュート作品に参加することを発表した。 同作は12月23日に配信リリースされる。 各アーティストの参加楽曲は12月10日より順次発表される。 あわせて、参加アーティスト全13組とジャケット写真を公開した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "幾田りらがTK from 凛として時雨の15周年記念トリビュート作品に参加することを発表した。",
+            "同作は12月23日に配信リリースされる。",
+            "各アーティストの参加楽曲は12月10日より順次発表される。",
+            "あわせて、参加アーティスト全13組とジャケット写真を公開した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "幾田りらがTK from 凛として時雨の15周年記念トリビュート作品に参加することを発表した。",
+              "source_urls": [
+                "https://news.livedoor.com/article/detail/33021412/"
+              ]
+            },
+            {
+              "fact": "同作は12月23日に配信リリースされる。",
+              "source_urls": [
+                "https://news.livedoor.com/article/detail/33021412/"
+              ]
+            },
+            {
+              "fact": "各アーティストの参加楽曲は12月10日より順次発表される。",
+              "source_urls": [
+                "https://news.livedoor.com/article/detail/33021412/"
+              ]
+            },
+            {
+              "fact": "あわせて、参加アーティスト全13組とジャケット写真を公開した。",
+              "source_urls": [
+                "https://news.livedoor.com/article/detail/33021412/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-09"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "china_macro_policy",
+      "title": "中国の乗用車輸出が前年比46.8％増へ大幅拡大",
+      "summary": "中国の11月の乗用車輸出台数は前年同期比46.8％増となった。 11月の乗用車輸出台数は前年同期比46.8％増、前月比5％減の88万2000台だった。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-dc1f638880ae-2026-12-10.html",
+        "sources": [
+          {
+            "label": "news.infoseek.co.jp",
+            "url": "https://news.infoseek.co.jp/article/recordchina_RC_1000562/"
+          }
+        ],
+        "summary": "中国の11月の乗用車輸出台数は前年同期比46.8％増となった。 11月の乗用車輸出台数は前年同期比46.8％増、前月比5％減の88万2000台だった。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "中国の11月の乗用車輸出台数は前年同期比46.8％増となった。",
+            "11月の乗用車輸出台数は前年同期比46.8％増、前月比5％減の88万2000台だった。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "中国の11月の乗用車輸出台数は前年同期比46.8％増となった。",
+              "source_urls": [
+                "https://news.infoseek.co.jp/article/recordchina_RC_1000562/"
+              ]
+            },
+            {
+              "fact": "11月の乗用車輸出台数は前年同期比46.8％増、前月比5％減の88万2000台だった。",
+              "source_urls": [
+                "https://news.infoseek.co.jp/article/recordchina_RC_1000562/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "米AI半導体輸出規制の抜け穴：台湾と中国のサーバー貿易統計の乖離",
+      "summary": "米国の対中AI半導体輸出規制の強化に伴い、台湾と中国のサーバー貿易統計の乖離が拡大し、2025年には139倍に達した。 SemiAnalysisが台湾、中国、米国の税関統計を分析したところ、2026年1～10月に中国側が計上した台湾原産のサーバー関連製品の輸入額は、台湾側が計上した中国向け輸出額の75倍に達した。 SemiAnalysisは、こうした異常な流通経路が疑われる関連製品の取引額を少なくとも約110億ドルと推計している。 SemiAnalysisによると、電力容量換算で1.5ギガワットを超える規模のNVIDIA製の輸出規制対象半導体が、最終的に中国に流入したという。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-09",
+      "topic_value_class": "cultural_or_audience_signal",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-002c1faa2c54-2026-12-10.html",
+        "sources": [
+          {
+            "label": "japan.storm.mg",
+            "url": "https://japan.storm.mg/articles/1188758"
+          }
+        ],
+        "summary": "米国の対中AI半導体輸出規制の強化に伴い、台湾と中国のサーバー貿易統計の乖離が拡大し、2025年には139倍に達した。 SemiAnalysisが台湾、中国、米国の税関統計を分析したところ、2026年1～10月に中国側が計上した台湾原産のサーバー関連製品の輸入額は、台湾側が計上した中国向け輸出額の75倍に達した。 SemiAnalysisは、こうした異常な流通経路が疑われる関連製品の取引額を少なくとも約110億ドルと推計している。 SemiAnalysisによると、電力容量換算で1.5ギガワットを超える規模のNVIDIA製の輸出規制対象半導体が、最終的に中国に流入したという。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "米国の対中AI半導体輸出規制の強化に伴い、台湾と中国のサーバー貿易統計の乖離が拡大し、2025年には139倍に達した。",
+            "SemiAnalysisが台湾、中国、米国の税関統計を分析したところ、2026年1～10月に中国側が計上した台湾原産のサーバー関連製品の輸入額は、台湾側が計上した中国向け輸出額の75倍に達した。",
+            "SemiAnalysisは、こうした異常な流通経路が疑われる関連製品の取引額を少なくとも約110億ドルと推計している。",
+            "SemiAnalysisによると、電力容量換算で1.5ギガワットを超える規模のNVIDIA製の輸出規制対象半導体が、最終的に中国に流入したという。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "米国の対中AI半導体輸出規制の強化に伴い、台湾と中国のサーバー貿易統計の乖離が拡大し、2025年には139倍に達した。",
+              "source_urls": [
+                "https://japan.storm.mg/articles/1188758"
+              ]
+            },
+            {
+              "fact": "SemiAnalysisが台湾、中国、米国の税関統計を分析したところ、2026年1～10月に中国側が計上した台湾原産のサーバー関連製品の輸入額は、台湾側が計上した中国向け輸出額の75倍に達した。",
+              "source_urls": [
+                "https://japan.storm.mg/articles/1188758"
+              ]
+            },
+            {
+              "fact": "SemiAnalysisは、こうした異常な流通経路が疑われる関連製品の取引額を少なくとも約110億ドルと推計している。",
+              "source_urls": [
+                "https://japan.storm.mg/articles/1188758"
+              ]
+            },
+            {
+              "fact": "SemiAnalysisによると、電力容量換算で1.5ギガワットを超える規模のNVIDIA製の輸出規制対象半導体が、最終的に中国に流入したという。",
+              "source_urls": [
+                "https://japan.storm.mg/articles/1188758"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-09"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "india_vietnam_markets_supply_chain",
+      "title": "中国企業がエジプトのタイヤ工場に10億ドル投資",
+      "summary": "中国のSailun Groupがエジプトのタイヤ産業に10億ドルを投資し、新工場を建設して現地製造を拡大し、雇用を創出し、自動車サプライチェーンを強化する。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-09",
+      "topic_value_class": "cultural_or_audience_signal",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-482ef4f97d0c-2026-12-10.html",
+        "sources": [
+          {
+            "label": "forbesmiddleeast.com",
+            "url": "https://www.forbesmiddleeast.com/industry/automotive-and-ev/egypt-lands-$1b-investment-from-chinas-sailun-group-for-tire-production"
+          }
+        ],
+        "summary": "中国のSailun Groupがエジプトのタイヤ産業に10億ドルを投資し、新工場を建設して現地製造を拡大し、雇用を創出し、自動車サプライチェーンを強化する。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "中国のSailun Groupがエジプトのタイヤ産業に10億ドルを投資し、新工場を建設して現地製造を拡大し、雇用を創出し、自動車サプライチェーンを強化する。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "中国のSailun Groupがエジプトのタイヤ産業に10億ドルを投資し、新工場を建設して現地製造を拡大し、雇用を創出し、自動車サプライチェーンを強化する。",
+              "source_urls": [
+                "https://www.forbesmiddleeast.com/industry/automotive-and-ev/egypt-lands-$1b-investment-from-chinas-sailun-group-for-tire-production"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-09"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "米NDAA法案、対中AI半導体輸出を18カ月封鎖",
+      "summary": "米下院軍事委員会のマイク・ロジャース委員長（共和党）が8日、NDAA法案を公表した NDAA法案には半導体輸出規制の3措置が盛り込まれ、CHIPSセキュリティ法、MATCH Act、AI監視法が反映されている 一定の性能基準を超えるAI半導体の対中輸出を根元から遮断し、中国など懸念国の企業に対する輸出許可をすべて拒否する NvidiaのBlackwell級チップは最低18カ月間、中国向けが遮断される 中国など懸念国の企業がクラウドサービスを通じて海外にある先端AI半導体へ遠隔アクセスする場合、一定規模を超えれば米商務省の許可を取得する必要がある 海外へ輸出されるデータセンター向けAI半導体には、迂回輸出の有無を検証できるセキュリティ装置の搭載が義務化される オランダASMLの深紫外線（DUV）液浸露光装置や先端ハイブリッドボンディング、熱圧着（TC）ボンディング装置などがMATCH Actの適用対象となる 米商務省は法制定後150日以内に関連規則を整備しなければならず、同盟国が歩調を合わせない場合、当該国の装置にも米国の規制を拡大する 中国など懸念国の企業が輸出許可を申請する場合、少なくとも15日前に申請書と許可案を議会に提出しなければならない 来年1月から中国などで主に設計・製造された車両の米国販売が禁止され、中国製ソフトウェアは2027年モデルから、中国製通信ハードウェアは2030年モデル車両から搭載できなくなる Nvidiaは中国売上の相当部分が最低1年半にわたり封鎖される Samsung ElectronicsとSKハイニックスは中国現地工場への装置搬入問題では一息つけるが、導入する米国製AI半導体にセキュリティ検証義務が新たに適用される可能性がある",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-09",
+      "topic_value_class": "cultural_or_audience_signal",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-d63e302d886c-2026-12-10.html",
+        "sources": [
+          {
+            "label": "finance.biggo.jp",
+            "url": "https://finance.biggo.jp/news/12ae2f2a-da72-453f-971d-e61f48112934"
+          }
+        ],
+        "summary": "米下院軍事委員会のマイク・ロジャース委員長（共和党）が8日、NDAA法案を公表した NDAA法案には半導体輸出規制の3措置が盛り込まれ、CHIPSセキュリティ法、MATCH Act、AI監視法が反映されている 一定の性能基準を超えるAI半導体の対中輸出を根元から遮断し、中国など懸念国の企業に対する輸出許可をすべて拒否する NvidiaのBlackwell級チップは最低18カ月間、中国向けが遮断される 中国など懸念国の企業がクラウドサービスを通じて海外にある先端AI半導体へ遠隔アクセスする場合、一定規模を超えれば米商務省の許可を取得する必要がある 海外へ輸出されるデータセンター向けAI半導体には、迂回輸出の有無を検証できるセキュリティ装置の搭載が義務化される オランダASMLの深紫外線（DUV）液浸露光装置や先端ハイブリッドボンディング、熱圧着（TC）ボンディング装置などがMATCH Actの適用対象となる 米商務省は法制定後150日以内に関連規則を整備しなければならず、同盟国が歩調を合わせない場合、当該国の装置にも米国の規制を拡大する 中国など懸念国の企業が輸出許可を申請する場合、少なくとも15日前に申請書と許可案を議会に提出しなければならない 来年1月から中国などで主に設計・製造された車両の米国販売が禁止され、中国製ソフトウェアは2027年モデルから、中国製通信ハードウェアは2030年モデル車両から搭載できなくなる Nvidiaは中国売上の相当部分が最低1年半にわたり封鎖される Samsung ElectronicsとSKハイニックスは中国現地工場への装置搬入問題では一息つけるが、導入する米国製AI半導体にセキュリティ検証義務が新たに適用される可能性がある",
+        "summary_basis": {
+          "confirmed_facts": [
+            "米下院軍事委員会のマイク・ロジャース委員長（共和党）が8日、NDAA法案を公表した",
+            "NDAA法案には半導体輸出規制の3措置が盛り込まれ、CHIPSセキュリティ法、MATCH Act、AI監視法が反映されている",
+            "一定の性能基準を超えるAI半導体の対中輸出を根元から遮断し、中国など懸念国の企業に対する輸出許可をすべて拒否する",
+            "NvidiaのBlackwell級チップは最低18カ月間、中国向けが遮断される",
+            "中国など懸念国の企業がクラウドサービスを通じて海外にある先端AI半導体へ遠隔アクセスする場合、一定規模を超えれば米商務省の許可を取得する必要がある",
+            "海外へ輸出されるデータセンター向けAI半導体には、迂回輸出の有無を検証できるセキュリティ装置の搭載が義務化される",
+            "オランダASMLの深紫外線（DUV）液浸露光装置や先端ハイブリッドボンディング、熱圧着（TC）ボンディング装置などがMATCH Actの適用対象となる",
+            "米商務省は法制定後150日以内に関連規則を整備しなければならず、同盟国が歩調を合わせない場合、当該国の装置にも米国の規制を拡大する",
+            "中国など懸念国の企業が輸出許可を申請する場合、少なくとも15日前に申請書と許可案を議会に提出しなければならない",
+            "来年1月から中国などで主に設計・製造された車両の米国販売が禁止され、中国製ソフトウェアは2027年モデルから、中国製通信ハードウェアは2030年モデル車両から搭載できなくなる",
+            "Nvidiaは中国売上の相当部分が最低1年半にわたり封鎖される",
+            "Samsung ElectronicsとSKハイニックスは中国現地工場への装置搬入問題では一息つけるが、導入する米国製AI半導体にセキュリティ検証義務が新たに適用される可能性がある"
+          ],
+          "fact_sources": [
+            {
+              "fact": "米下院軍事委員会のマイク・ロジャース委員長（共和党）が8日、NDAA法案を公表した",
+              "source_urls": [
+                "https://finance.biggo.jp/news/12ae2f2a-da72-453f-971d-e61f48112934"
+              ]
+            },
+            {
+              "fact": "NDAA法案には半導体輸出規制の3措置が盛り込まれ、CHIPSセキュリティ法、MATCH Act、AI監視法が反映されている",
+              "source_urls": [
+                "https://finance.biggo.jp/news/12ae2f2a-da72-453f-971d-e61f48112934"
+              ]
+            },
+            {
+              "fact": "一定の性能基準を超えるAI半導体の対中輸出を根元から遮断し、中国など懸念国の企業に対する輸出許可をすべて拒否する",
+              "source_urls": [
+                "https://finance.biggo.jp/news/12ae2f2a-da72-453f-971d-e61f48112934"
+              ]
+            },
+            {
+              "fact": "NvidiaのBlackwell級チップは最低18カ月間、中国向けが遮断される",
+              "source_urls": [
+                "https://finance.biggo.jp/news/12ae2f2a-da72-453f-971d-e61f48112934"
+              ]
+            },
+            {
+              "fact": "中国など懸念国の企業がクラウドサービスを通じて海外にある先端AI半導体へ遠隔アクセスする場合、一定規模を超えれば米商務省の許可を取得する必要がある",
+              "source_urls": [
+                "https://finance.biggo.jp/news/12ae2f2a-da72-453f-971d-e61f48112934"
+              ]
+            },
+            {
+              "fact": "海外へ輸出されるデータセンター向けAI半導体には、迂回輸出の有無を検証できるセキュリティ装置の搭載が義務化される",
+              "source_urls": [
+                "https://finance.biggo.jp/news/12ae2f2a-da72-453f-971d-e61f48112934"
+              ]
+            },
+            {
+              "fact": "オランダASMLの深紫外線（DUV）液浸露光装置や先端ハイブリッドボンディング、熱圧着（TC）ボンディング装置などがMATCH Actの適用対象となる",
+              "source_urls": [
+                "https://finance.biggo.jp/news/12ae2f2a-da72-453f-971d-e61f48112934"
+              ]
+            },
+            {
+              "fact": "米商務省は法制定後150日以内に関連規則を整備しなければならず、同盟国が歩調を合わせない場合、当該国の装置にも米国の規制を拡大する",
+              "source_urls": [
+                "https://finance.biggo.jp/news/12ae2f2a-da72-453f-971d-e61f48112934"
+              ]
+            },
+            {
+              "fact": "中国など懸念国の企業が輸出許可を申請する場合、少なくとも15日前に申請書と許可案を議会に提出しなければならない",
+              "source_urls": [
+                "https://finance.biggo.jp/news/12ae2f2a-da72-453f-971d-e61f48112934"
+              ]
+            },
+            {
+              "fact": "来年1月から中国などで主に設計・製造された車両の米国販売が禁止され、中国製ソフトウェアは2027年モデルから、中国製通信ハードウェアは2030年モデル車両から搭載できなくなる",
+              "source_urls": [
+                "https://finance.biggo.jp/news/12ae2f2a-da72-453f-971d-e61f48112934"
+              ]
+            },
+            {
+              "fact": "Nvidiaは中国売上の相当部分が最低1年半にわたり封鎖される",
+              "source_urls": [
+                "https://finance.biggo.jp/news/12ae2f2a-da72-453f-971d-e61f48112934"
+              ]
+            },
+            {
+              "fact": "Samsung ElectronicsとSKハイニックスは中国現地工場への装置搬入問題では一息つけるが、導入する米国製AI半導体にセキュリティ検証義務が新たに適用される可能性がある",
+              "source_urls": [
+                "https://finance.biggo.jp/news/12ae2f2a-da72-453f-971d-e61f48112934"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-09"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "オランダ、米MATCH法の対中ASML規制強化案に反発",
+      "summary": "ASMLは、米MATCH法（ハードウェア規制の多国間調整法）に基づく対中輸出規制強化案が「意図しない結果をもたらす可能性がある」と警告したが、具体的な損失額は示していない MATCH法の規定は、2027年度の国防権限法（NDAA）交渉テキストに盛り込まれた提案であり、現時点では法として成立していない ASMLは、規制の拡大範囲や同盟国との調整、最終的な有効日や実施ガイダンスに依存して影響が決まるとして懸念を表明している オランダの貿易相Sjoerd Sjoerdsmaはワシントンで交渉を行い、同法の変更を求めている オランダ首相Rob Jettenは同法を「極めて不適切」と批判し、領域外適用を懸念している オランダはすでにASMLの最先端機材の対中輸出を制限しているが、同法はより低い技術レベルの機材や関連サービスにも制限を拡大する可能性がある 中国はASMLの売上の約20％を占めており、規制強化は同社の国際ビジネスの重要な部分に影響を与える可能性がある オランダは、ASMLの中国事業に対するより厳しい制限を求める米国の法案に反発している。 ASMLは、世界の半導体産業にとって特に重要であり、最も高度なコンピュータチップの製造に不可欠な極端紫外線リソグラフィ装置を製造できる唯一の企業である。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-90934f09189e-2026-12-10.html",
+        "sources": [
+          {
+            "label": "neoteo.com",
+            "url": "https://www.neoteo.com/en/asml-warns-of-unintended-consequences-from-proposed-ndaa-china-restrictions"
+          },
+          {
+            "label": "arise.tv",
+            "url": "https://www.arise.tv/netherlands-pushes-back-against-us-bill-seeking-tighter-restrictions-on-asmls-china-business/"
+          }
+        ],
+        "summary": "ASMLは、米MATCH法（ハードウェア規制の多国間調整法）に基づく対中輸出規制強化案が「意図しない結果をもたらす可能性がある」と警告したが、具体的な損失額は示していない MATCH法の規定は、2027年度の国防権限法（NDAA）交渉テキストに盛り込まれた提案であり、現時点では法として成立していない ASMLは、規制の拡大範囲や同盟国との調整、最終的な有効日や実施ガイダンスに依存して影響が決まるとして懸念を表明している オランダの貿易相Sjoerd Sjoerdsmaはワシントンで交渉を行い、同法の変更を求めている オランダ首相Rob Jettenは同法を「極めて不適切」と批判し、領域外適用を懸念している オランダはすでにASMLの最先端機材の対中輸出を制限しているが、同法はより低い技術レベルの機材や関連サービスにも制限を拡大する可能性がある 中国はASMLの売上の約20％を占めており、規制強化は同社の国際ビジネスの重要な部分に影響を与える可能性がある オランダは、ASMLの中国事業に対するより厳しい制限を求める米国の法案に反発している。 ASMLは、世界の半導体産業にとって特に重要であり、最も高度なコンピュータチップの製造に不可欠な極端紫外線リソグラフィ装置を製造できる唯一の企業である。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ASMLは、米MATCH法（ハードウェア規制の多国間調整法）に基づく対中輸出規制強化案が「意図しない結果をもたらす可能性がある」と警告したが、具体的な損失額は示していない",
+            "MATCH法の規定は、2027年度の国防権限法（NDAA）交渉テキストに盛り込まれた提案であり、現時点では法として成立していない",
+            "ASMLは、規制の拡大範囲や同盟国との調整、最終的な有効日や実施ガイダンスに依存して影響が決まるとして懸念を表明している",
+            "オランダの貿易相Sjoerd Sjoerdsmaはワシントンで交渉を行い、同法の変更を求めている",
+            "オランダ首相Rob Jettenは同法を「極めて不適切」と批判し、領域外適用を懸念している",
+            "オランダはすでにASMLの最先端機材の対中輸出を制限しているが、同法はより低い技術レベルの機材や関連サービスにも制限を拡大する可能性がある",
+            "中国はASMLの売上の約20％を占めており、規制強化は同社の国際ビジネスの重要な部分に影響を与える可能性がある",
+            "オランダは、ASMLの中国事業に対するより厳しい制限を求める米国の法案に反発している。",
+            "ASMLは、世界の半導体産業にとって特に重要であり、最も高度なコンピュータチップの製造に不可欠な極端紫外線リソグラフィ装置を製造できる唯一の企業である。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ASMLは、米MATCH法（ハードウェア規制の多国間調整法）に基づく対中輸出規制強化案が「意図しない結果をもたらす可能性がある」と警告したが、具体的な損失額は示していない",
+              "source_urls": [
+                "https://www.neoteo.com/en/asml-warns-of-unintended-consequences-from-proposed-ndaa-china-restrictions"
+              ]
+            },
+            {
+              "fact": "MATCH法の規定は、2027年度の国防権限法（NDAA）交渉テキストに盛り込まれた提案であり、現時点では法として成立していない",
+              "source_urls": [
+                "https://www.neoteo.com/en/asml-warns-of-unintended-consequences-from-proposed-ndaa-china-restrictions"
+              ]
+            },
+            {
+              "fact": "ASMLは、規制の拡大範囲や同盟国との調整、最終的な有効日や実施ガイダンスに依存して影響が決まるとして懸念を表明している",
+              "source_urls": [
+                "https://www.neoteo.com/en/asml-warns-of-unintended-consequences-from-proposed-ndaa-china-restrictions"
+              ]
+            },
+            {
+              "fact": "オランダの貿易相Sjoerd Sjoerdsmaはワシントンで交渉を行い、同法の変更を求めている",
+              "source_urls": [
+                "https://www.neoteo.com/en/asml-warns-of-unintended-consequences-from-proposed-ndaa-china-restrictions",
+                "https://www.arise.tv/netherlands-pushes-back-against-us-bill-seeking-tighter-restrictions-on-asmls-china-business/"
+              ]
+            },
+            {
+              "fact": "オランダ首相Rob Jettenは同法を「極めて不適切」と批判し、領域外適用を懸念している",
+              "source_urls": [
+                "https://www.arise.tv/netherlands-pushes-back-against-us-bill-seeking-tighter-restrictions-on-asmls-china-business/"
+              ]
+            },
+            {
+              "fact": "オランダはすでにASMLの最先端機材の対中輸出を制限しているが、同法はより低い技術レベルの機材や関連サービスにも制限を拡大する可能性がある",
+              "source_urls": [
+                "https://www.arise.tv/netherlands-pushes-back-against-us-bill-seeking-tighter-restrictions-on-asmls-china-business/",
+                "https://www.neoteo.com/en/asml-warns-of-unintended-consequences-from-proposed-ndaa-china-restrictions"
+              ]
+            },
+            {
+              "fact": "中国はASMLの売上の約20％を占めており、規制強化は同社の国際ビジネスの重要な部分に影響を与える可能性がある",
+              "source_urls": [
+                "https://www.neoteo.com/en/asml-warns-of-unintended-consequences-from-proposed-ndaa-china-restrictions",
+                "https://www.arise.tv/netherlands-pushes-back-against-us-bill-seeking-tighter-restrictions-on-asmls-china-business/"
+              ]
+            },
+            {
+              "fact": "オランダは、ASMLの中国事業に対するより厳しい制限を求める米国の法案に反発している。",
+              "source_urls": [
+                "https://www.arise.tv/netherlands-pushes-back-against-us-bill-seeking-tighter-restrictions-on-asmls-china-business/"
+              ]
+            },
+            {
+              "fact": "ASMLは、世界の半導体産業にとって特に重要であり、最も高度なコンピュータチップの製造に不可欠な極端紫外線リソグラフィ装置を製造できる唯一の企業である。",
+              "source_urls": [
+                "https://www.arise.tv/netherlands-pushes-back-against-us-bill-seeking-tighter-restrictions-on-asmls-china-business/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-08",
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "米国、AI半導体の遠隔利用を含む輸出管理を国防権限法案に盛り込む",
+      "summary": "米国は2027会計年度の国防権限法案に、先端AI半導体への遠隔アクセスも含む輸出管理を拡大する規定を盛り込んだ。 規定は、クラウドやインターネットを通じた計算能力の利用を対象とし、懸念国に所在・本拠を置く利用者やその親会社を許可要件の対象にする。 高性能な半導体の懸念国向け取引では許可を拒否し、中国・マカオ向け累計出荷量を米国内利用向け出荷量の50％以下に制限する条件を設ける。 本会議での審議に向けて、日本時間10日午前2時に下院規則委員会の会合が予定されている。 中国は9日、この規定を国防権限法案に組み込むことに反対を表明した。 RS Estados Unidos · 公開： 2026年12月9日 08:12 ET English Español 日本語 米国立標準技術研究所（NIST）が公開した半導体チップの資料写真。 商務省は、成立から18カ月後以降、協議、通知、安全保障上の条件に従って技術基準を追加・変更できる。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-09",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-2e575d66f979-2026-12-10.html",
+        "sources": [
+          {
+            "label": "razonysaber.com",
+            "url": "https://www.razonysaber.com/ja/articulos/us-defense-bill-ai-chips-china-cloud-licenses-2026/"
+          }
+        ],
+        "summary": "米国は2027会計年度の国防権限法案に、先端AI半導体への遠隔アクセスも含む輸出管理を拡大する規定を盛り込んだ。 規定は、クラウドやインターネットを通じた計算能力の利用を対象とし、懸念国に所在・本拠を置く利用者やその親会社を許可要件の対象にする。 高性能な半導体の懸念国向け取引では許可を拒否し、中国・マカオ向け累計出荷量を米国内利用向け出荷量の50％以下に制限する条件を設ける。 本会議での審議に向けて、日本時間10日午前2時に下院規則委員会の会合が予定されている。 中国は9日、この規定を国防権限法案に組み込むことに反対を表明した。 RS Estados Unidos · 公開： 2026年12月9日 08:12 ET English Español 日本語 米国立標準技術研究所（NIST）が公開した半導体チップの資料写真。 商務省は、成立から18カ月後以降、協議、通知、安全保障上の条件に従って技術基準を追加・変更できる。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "米国は2027会計年度の国防権限法案に、先端AI半導体への遠隔アクセスも含む輸出管理を拡大する規定を盛り込んだ。",
+            "規定は、クラウドやインターネットを通じた計算能力の利用を対象とし、懸念国に所在・本拠を置く利用者やその親会社を許可要件の対象にする。",
+            "高性能な半導体の懸念国向け取引では許可を拒否し、中国・マカオ向け累計出荷量を米国内利用向け出荷量の50％以下に制限する条件を設ける。",
+            "本会議での審議に向けて、日本時間10日午前2時に下院規則委員会の会合が予定されている。",
+            "中国は9日、この規定を国防権限法案に組み込むことに反対を表明した。",
+            "RS Estados Unidos · 公開： 2026年12月9日 08:12 ET English Español 日本語 米国立標準技術研究所（NIST）が公開した半導体チップの資料写真。",
+            "商務省は、成立から18カ月後以降、協議、通知、安全保障上の条件に従って技術基準を追加・変更できる。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "米国は2027会計年度の国防権限法案に、先端AI半導体への遠隔アクセスも含む輸出管理を拡大する規定を盛り込んだ。",
+              "source_urls": [
+                "https://www.razonysaber.com/ja/articulos/us-defense-bill-ai-chips-china-cloud-licenses-2026/"
+              ]
+            },
+            {
+              "fact": "規定は、クラウドやインターネットを通じた計算能力の利用を対象とし、懸念国に所在・本拠を置く利用者やその親会社を許可要件の対象にする。",
+              "source_urls": [
+                "https://www.razonysaber.com/ja/articulos/us-defense-bill-ai-chips-china-cloud-licenses-2026/"
+              ]
+            },
+            {
+              "fact": "高性能な半導体の懸念国向け取引では許可を拒否し、中国・マカオ向け累計出荷量を米国内利用向け出荷量の50％以下に制限する条件を設ける。",
+              "source_urls": [
+                "https://www.razonysaber.com/ja/articulos/us-defense-bill-ai-chips-china-cloud-licenses-2026/"
+              ]
+            },
+            {
+              "fact": "本会議での審議に向けて、日本時間10日午前2時に下院規則委員会の会合が予定されている。",
+              "source_urls": [
+                "https://www.razonysaber.com/ja/articulos/us-defense-bill-ai-chips-china-cloud-licenses-2026/"
+              ]
+            },
+            {
+              "fact": "中国は9日、この規定を国防権限法案に組み込むことに反対を表明した。",
+              "source_urls": [
+                "https://www.razonysaber.com/ja/articulos/us-defense-bill-ai-chips-china-cloud-licenses-2026/"
+              ]
+            },
+            {
+              "fact": "RS Estados Unidos · 公開： 2026年12月9日 08:12 ET English Español 日本語 米国立標準技術研究所（NIST）が公開した半導体チップの資料写真。",
+              "source_urls": [
+                "https://www.razonysaber.com/ja/articulos/us-defense-bill-ai-chips-china-cloud-licenses-2026/"
+              ]
+            },
+            {
+              "fact": "商務省は、成立から18カ月後以降、協議、通知、安全保障上の条件に従って技術基準を追加・変更できる。",
+              "source_urls": [
+                "https://www.razonysaber.com/ja/articulos/us-defense-bill-ai-chips-china-cloud-licenses-2026/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-09"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "us_prices_jobs_fed",
+      "title": "メキシコの11月消費者物価、3.88%上昇で4カ月連続拡大 電気料金とトマトが主因",
+      "summary": "メキシコの11月の消費者物価上昇率は前年同月比3.88%となり、10月の3.75%から拡大し4カ月連続で上昇した 変動の大きい品目などを除くコア物価は前年同月比3.65%上昇し、前月比では0.04%の小幅な上昇にとどまった 電気料金と赤いトマトの2品目だけで、前月比の物価上昇の約69%を占めた 電気料金は前月比20.74%上昇し、夏季の電気料金補助の終了が影響している 赤いトマトは前月比41.39%上昇し、トマティーヨは58.66%上昇した RS Mundo · 公開： 2026年12月9日 11:11 ET English Español 日本語 メキシコ市のコヨアカン市場にある青果店。",
+      "section_id": "north_america",
+      "category": "北米経済",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-1bdcc89dfd05-2026-12-10.html",
+        "sources": [
+          {
+            "label": "razonysaber.com",
+            "url": "https://www.razonysaber.com/ja/articulos/mexico-inflacion-noviembre-2026-ja/"
+          }
+        ],
+        "summary": "メキシコの11月の消費者物価上昇率は前年同月比3.88%となり、10月の3.75%から拡大し4カ月連続で上昇した 変動の大きい品目などを除くコア物価は前年同月比3.65%上昇し、前月比では0.04%の小幅な上昇にとどまった 電気料金と赤いトマトの2品目だけで、前月比の物価上昇の約69%を占めた 電気料金は前月比20.74%上昇し、夏季の電気料金補助の終了が影響している 赤いトマトは前月比41.39%上昇し、トマティーヨは58.66%上昇した RS Mundo · 公開： 2026年12月9日 11:11 ET English Español 日本語 メキシコ市のコヨアカン市場にある青果店。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "メキシコの11月の消費者物価上昇率は前年同月比3.88%となり、10月の3.75%から拡大し4カ月連続で上昇した",
+            "変動の大きい品目などを除くコア物価は前年同月比3.65%上昇し、前月比では0.04%の小幅な上昇にとどまった",
+            "電気料金と赤いトマトの2品目だけで、前月比の物価上昇の約69%を占めた",
+            "電気料金は前月比20.74%上昇し、夏季の電気料金補助の終了が影響している",
+            "赤いトマトは前月比41.39%上昇し、トマティーヨは58.66%上昇した",
+            "RS Mundo · 公開： 2026年12月9日 11:11 ET English Español 日本語 メキシコ市のコヨアカン市場にある青果店。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "メキシコの11月の消費者物価上昇率は前年同月比3.88%となり、10月の3.75%から拡大し4カ月連続で上昇した",
+              "source_urls": [
+                "https://www.razonysaber.com/ja/articulos/mexico-inflacion-noviembre-2026-ja/"
+              ]
+            },
+            {
+              "fact": "変動の大きい品目などを除くコア物価は前年同月比3.65%上昇し、前月比では0.04%の小幅な上昇にとどまった",
+              "source_urls": [
+                "https://www.razonysaber.com/ja/articulos/mexico-inflacion-noviembre-2026-ja/"
+              ]
+            },
+            {
+              "fact": "電気料金と赤いトマトの2品目だけで、前月比の物価上昇の約69%を占めた",
+              "source_urls": [
+                "https://www.razonysaber.com/ja/articulos/mexico-inflacion-noviembre-2026-ja/"
+              ]
+            },
+            {
+              "fact": "電気料金は前月比20.74%上昇し、夏季の電気料金補助の終了が影響している",
+              "source_urls": [
+                "https://www.razonysaber.com/ja/articulos/mexico-inflacion-noviembre-2026-ja/"
+              ]
+            },
+            {
+              "fact": "赤いトマトは前月比41.39%上昇し、トマティーヨは58.66%上昇した",
+              "source_urls": [
+                "https://www.razonysaber.com/ja/articulos/mexico-inflacion-noviembre-2026-ja/"
+              ]
+            },
+            {
+              "fact": "RS Mundo · 公開： 2026年12月9日 11:11 ET English Español 日本語 メキシコ市のコヨアカン市場にある青果店。",
+              "source_urls": [
+                "https://www.razonysaber.com/ja/articulos/mexico-inflacion-noviembre-2026-ja/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "us_prices_jobs_fed",
+      "title": "PNC銀行、連邦準備制度理事会の利上げに伴いプライムレートを7.25%に引き上げ",
+      "summary": "PNC Bank, N.A.は2026年12月10日、プライムレートを7.25%に引き上げると発表した この引き上げは、連邦公開市場委員会が同日、連邦基金金利目標レンジを4%–4.25%に引き上げた25ベーシスポイント相当の調整と一致する PNCの新プライムレートの発効日は、連邦準備制度理事会が準備預金口座に支払う金利を4.15%に引き上げた日と同日である 連邦準備制度理事会は、プライムクレジットレートを4.25%に25ベーシスポイント引き上げることを全会一致で承認した 12月9日に連邦準備制度理事会が連邦基金金利目標範囲を0.25%引き上げて4%–4.25%にした決定と調整幅は一致する。 経済見通しの要約は、2026年末の適切な連邦基金金利の中央値を4.1%、2027年末を4.6%とし、2027年の中央値は9月時点で4.1%であった。 連邦準備制度理事会は2026年の最後の金融政策会合で、基準金利を3.75%-4%から4%-4.25%に一様に引き上げた。 金利引き上げは予想通りであったが、連邦準備制度理事会の最新の経済見通しは、2027年末までに金利が4.6%に達し、来年さらに50ベーシスポイントの金融引き締めを意味すると示唆している。 「米連邦準備制度理事会会合の更新：連邦準備制度理事会が25ベーシスポイントの金利引き上げを行った後の注目すべき5つの重要事項」も参照。 米連邦準備制度理事会は2026年12月9日に発表した四半期ごとの経済見通しの要約によると、来年のインフレ予想をわずかに引き上げ、インフレが2%の目標に達するのは2029年までになると予想している。",
+      "section_id": "north_america",
+      "category": "北米経済",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-77b35c252b66-2026-12-10.html",
+        "sources": [
+          {
+            "label": "securities.io",
+            "url": "https://www.securities.io/pnc-bank-to-raise-prime-rate-to-7-25-after-federal-reserve-hike/"
+          },
+          {
+            "label": "kotakneo.com",
+            "url": "https://www.kotakneo.com/news/global-markets/us-fed-rate-hike-impact-on-gold-prices-fall-nearly-2-percent-as-federal-reserve-signals-two-more-rate-hikes-in-2027/"
+          },
+          {
+            "label": "clb.org.hk",
+            "url": "https://clb.org.hk/en/business/US-Fed-slightly-raises-2027-inflation-forecast-sees-2-target-5dfc8f"
+          }
+        ],
+        "summary": "PNC Bank, N.A.は2026年12月10日、プライムレートを7.25%に引き上げると発表した この引き上げは、連邦公開市場委員会が同日、連邦基金金利目標レンジを4%–4.25%に引き上げた25ベーシスポイント相当の調整と一致する PNCの新プライムレートの発効日は、連邦準備制度理事会が準備預金口座に支払う金利を4.15%に引き上げた日と同日である 連邦準備制度理事会は、プライムクレジットレートを4.25%に25ベーシスポイント引き上げることを全会一致で承認した 12月9日に連邦準備制度理事会が連邦基金金利目標範囲を0.25%引き上げて4%–4.25%にした決定と調整幅は一致する。 経済見通しの要約は、2026年末の適切な連邦基金金利の中央値を4.1%、2027年末を4.6%とし、2027年の中央値は9月時点で4.1%であった。 連邦準備制度理事会は2026年の最後の金融政策会合で、基準金利を3.75%-4%から4%-4.25%に一様に引き上げた。 金利引き上げは予想通りであったが、連邦準備制度理事会の最新の経済見通しは、2027年末までに金利が4.6%に達し、来年さらに50ベーシスポイントの金融引き締めを意味すると示唆している。 「米連邦準備制度理事会会合の更新：連邦準備制度理事会が25ベーシスポイントの金利引き上げを行った後の注目すべき5つの重要事項」も参照。 米連邦準備制度理事会は2026年12月9日に発表した四半期ごとの経済見通しの要約によると、来年のインフレ予想をわずかに引き上げ、インフレが2%の目標に達するのは2029年までになると予想している。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "PNC Bank, N.A.は2026年12月10日、プライムレートを7.25%に引き上げると発表した",
+            "この引き上げは、連邦公開市場委員会が同日、連邦基金金利目標レンジを4%–4.25%に引き上げた25ベーシスポイント相当の調整と一致する",
+            "PNCの新プライムレートの発効日は、連邦準備制度理事会が準備預金口座に支払う金利を4.15%に引き上げた日と同日である",
+            "連邦準備制度理事会は、プライムクレジットレートを4.25%に25ベーシスポイント引き上げることを全会一致で承認した",
+            "12月9日に連邦準備制度理事会が連邦基金金利目標範囲を0.25%引き上げて4%–4.25%にした決定と調整幅は一致する。",
+            "経済見通しの要約は、2026年末の適切な連邦基金金利の中央値を4.1%、2027年末を4.6%とし、2027年の中央値は9月時点で4.1%であった。",
+            "連邦準備制度理事会は2026年の最後の金融政策会合で、基準金利を3.75%-4%から4%-4.25%に一様に引き上げた。",
+            "金利引き上げは予想通りであったが、連邦準備制度理事会の最新の経済見通しは、2027年末までに金利が4.6%に達し、来年さらに50ベーシスポイントの金融引き締めを意味すると示唆している。",
+            "「米連邦準備制度理事会会合の更新：連邦準備制度理事会が25ベーシスポイントの金利引き上げを行った後の注目すべき5つの重要事項」も参照。",
+            "米連邦準備制度理事会は2026年12月9日に発表した四半期ごとの経済見通しの要約によると、来年のインフレ予想をわずかに引き上げ、インフレが2%の目標に達するのは2029年までになると予想している。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "PNC Bank, N.A.は2026年12月10日、プライムレートを7.25%に引き上げると発表した",
+              "source_urls": [
+                "https://www.securities.io/pnc-bank-to-raise-prime-rate-to-7-25-after-federal-reserve-hike/"
+              ]
+            },
+            {
+              "fact": "この引き上げは、連邦公開市場委員会が同日、連邦基金金利目標レンジを4%–4.25%に引き上げた25ベーシスポイント相当の調整と一致する",
+              "source_urls": [
+                "https://www.securities.io/pnc-bank-to-raise-prime-rate-to-7-25-after-federal-reserve-hike/"
+              ]
+            },
+            {
+              "fact": "PNCの新プライムレートの発効日は、連邦準備制度理事会が準備預金口座に支払う金利を4.15%に引き上げた日と同日である",
+              "source_urls": [
+                "https://www.securities.io/pnc-bank-to-raise-prime-rate-to-7-25-after-federal-reserve-hike/"
+              ]
+            },
+            {
+              "fact": "連邦準備制度理事会は、プライムクレジットレートを4.25%に25ベーシスポイント引き上げることを全会一致で承認した",
+              "source_urls": [
+                "https://www.securities.io/pnc-bank-to-raise-prime-rate-to-7-25-after-federal-reserve-hike/"
+              ]
+            },
+            {
+              "fact": "12月9日に連邦準備制度理事会が連邦基金金利目標範囲を0.25%引き上げて4%–4.25%にした決定と調整幅は一致する。",
+              "source_urls": [
+                "https://www.securities.io/pnc-bank-to-raise-prime-rate-to-7-25-after-federal-reserve-hike/"
+              ]
+            },
+            {
+              "fact": "経済見通しの要約は、2026年末の適切な連邦基金金利の中央値を4.1%、2027年末を4.6%とし、2027年の中央値は9月時点で4.1%であった。",
+              "source_urls": [
+                "https://www.securities.io/pnc-bank-to-raise-prime-rate-to-7-25-after-federal-reserve-hike/"
+              ]
+            },
+            {
+              "fact": "連邦準備制度理事会は2026年の最後の金融政策会合で、基準金利を3.75%-4%から4%-4.25%に一様に引き上げた。",
+              "source_urls": [
+                "https://www.kotakneo.com/news/global-markets/us-fed-rate-hike-impact-on-gold-prices-fall-nearly-2-percent-as-federal-reserve-signals-two-more-rate-hikes-in-2027/"
+              ]
+            },
+            {
+              "fact": "金利引き上げは予想通りであったが、連邦準備制度理事会の最新の経済見通しは、2027年末までに金利が4.6%に達し、来年さらに50ベーシスポイントの金融引き締めを意味すると示唆している。",
+              "source_urls": [
+                "https://www.kotakneo.com/news/global-markets/us-fed-rate-hike-impact-on-gold-prices-fall-nearly-2-percent-as-federal-reserve-signals-two-more-rate-hikes-in-2027/"
+              ]
+            },
+            {
+              "fact": "「米連邦準備制度理事会会合の更新：連邦準備制度理事会が25ベーシスポイントの金利引き上げを行った後の注目すべき5つの重要事項」も参照。",
+              "source_urls": [
+                "https://www.kotakneo.com/news/global-markets/us-fed-rate-hike-impact-on-gold-prices-fall-nearly-2-percent-as-federal-reserve-signals-two-more-rate-hikes-in-2027/"
+              ]
+            },
+            {
+              "fact": "米連邦準備制度理事会は2026年12月9日に発表した四半期ごとの経済見通しの要約によると、来年のインフレ予想をわずかに引き上げ、インフレが2%の目標に達するのは2029年までになると予想している。",
+              "source_urls": [
+                "https://clb.org.hk/en/business/US-Fed-slightly-raises-2027-inflation-forecast-sees-2-target-5dfc8f"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "us_prices_jobs_fed",
+      "title": "FRBが利上げ決定、円が161円台前半まで下落",
+      "summary": "FRBは9日、連邦公開市場委員会（FOMC）でフェデラルファンド（FF）金利の誘導目標を0.25%ポイント引き上げ、4.00〜4.25%とすることを全会一致で決定した。 市場は今回の決定と2027年末の中央値が0.25%の利上げ2回分を示唆する政策金利見通しをタカ派と受け止めている。 9日のニューヨーク市場では円相場が一時1ドル＝161円68銭まで下落し、7月下旬以来およそ4カ月半ぶりの円安・ドル高水準を付けた。 円は終盤に前日同時刻に比べ29銭の円安・ドル高で取引を終えている。 FRB議長は会見で、インフレ率が依然として高すぎるとの認識を示したうえで、米経済は底堅さを維持しており、労働市場は完全雇用に近い状態にあると指摘した。 市場では、インフレ鈍化が確認できればFOMC参加者が示した見通しよりも利上げ回数が少なくなる可能性も考えられるとの声も聞かれた。 円は対ユーロでも3日続落し、前日比75銭の円安・ユーロ高となる1ユーロ＝175円35〜45銭で終えた。 カナダ銀行は9日、政策金利を0.25%引き上げて2.75%とした。 カナダドルは対米ドルで前日比0.0040カナダドルの米ドル高・カナダドル安となる1米ドル＝1.4285〜95カナダドルで取引を終えた。 ドル／円の日中高値は161円68銭、安値は160円97銭。 東京市場でも9日、円相場は3営業日ぶりに反落し、17時時点で前日同時点に比べ68銭の円安・ドル高となる1ドル＝161円20〜22銭で推移した。",
+      "section_id": "north_america",
+      "category": "北米経済",
+      "source_published_date": "2026-12-10",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-15723f439e45-2026-12-10.html",
+        "sources": [
+          {
+            "label": "finance.biggo.jp",
+            "url": "https://finance.biggo.jp/news/c3239146-e2e3-4c5e-acf4-4e09827f3836"
+          }
+        ],
+        "summary": "FRBは9日、連邦公開市場委員会（FOMC）でフェデラルファンド（FF）金利の誘導目標を0.25%ポイント引き上げ、4.00〜4.25%とすることを全会一致で決定した。 市場は今回の決定と2027年末の中央値が0.25%の利上げ2回分を示唆する政策金利見通しをタカ派と受け止めている。 9日のニューヨーク市場では円相場が一時1ドル＝161円68銭まで下落し、7月下旬以来およそ4カ月半ぶりの円安・ドル高水準を付けた。 円は終盤に前日同時刻に比べ29銭の円安・ドル高で取引を終えている。 FRB議長は会見で、インフレ率が依然として高すぎるとの認識を示したうえで、米経済は底堅さを維持しており、労働市場は完全雇用に近い状態にあると指摘した。 市場では、インフレ鈍化が確認できればFOMC参加者が示した見通しよりも利上げ回数が少なくなる可能性も考えられるとの声も聞かれた。 円は対ユーロでも3日続落し、前日比75銭の円安・ユーロ高となる1ユーロ＝175円35〜45銭で終えた。 カナダ銀行は9日、政策金利を0.25%引き上げて2.75%とした。 カナダドルは対米ドルで前日比0.0040カナダドルの米ドル高・カナダドル安となる1米ドル＝1.4285〜95カナダドルで取引を終えた。 ドル／円の日中高値は161円68銭、安値は160円97銭。 東京市場でも9日、円相場は3営業日ぶりに反落し、17時時点で前日同時点に比べ68銭の円安・ドル高となる1ドル＝161円20〜22銭で推移した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "FRBは9日、連邦公開市場委員会（FOMC）でフェデラルファンド（FF）金利の誘導目標を0.25%ポイント引き上げ、4.00〜4.25%とすることを全会一致で決定した。",
+            "市場は今回の決定と2027年末の中央値が0.25%の利上げ2回分を示唆する政策金利見通しをタカ派と受け止めている。",
+            "9日のニューヨーク市場では円相場が一時1ドル＝161円68銭まで下落し、7月下旬以来およそ4カ月半ぶりの円安・ドル高水準を付けた。",
+            "円は終盤に前日同時刻に比べ29銭の円安・ドル高で取引を終えている。",
+            "FRB議長は会見で、インフレ率が依然として高すぎるとの認識を示したうえで、米経済は底堅さを維持しており、労働市場は完全雇用に近い状態にあると指摘した。",
+            "市場では、インフレ鈍化が確認できればFOMC参加者が示した見通しよりも利上げ回数が少なくなる可能性も考えられるとの声も聞かれた。",
+            "円は対ユーロでも3日続落し、前日比75銭の円安・ユーロ高となる1ユーロ＝175円35〜45銭で終えた。",
+            "カナダ銀行は9日、政策金利を0.25%引き上げて2.75%とした。",
+            "カナダドルは対米ドルで前日比0.0040カナダドルの米ドル高・カナダドル安となる1米ドル＝1.4285〜95カナダドルで取引を終えた。",
+            "ドル／円の日中高値は161円68銭、安値は160円97銭。",
+            "東京市場でも9日、円相場は3営業日ぶりに反落し、17時時点で前日同時点に比べ68銭の円安・ドル高となる1ドル＝161円20〜22銭で推移した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "FRBは9日、連邦公開市場委員会（FOMC）でフェデラルファンド（FF）金利の誘導目標を0.25%ポイント引き上げ、4.00〜4.25%とすることを全会一致で決定した。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/c3239146-e2e3-4c5e-acf4-4e09827f3836"
+              ]
+            },
+            {
+              "fact": "市場は今回の決定と2027年末の中央値が0.25%の利上げ2回分を示唆する政策金利見通しをタカ派と受け止めている。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/c3239146-e2e3-4c5e-acf4-4e09827f3836"
+              ]
+            },
+            {
+              "fact": "9日のニューヨーク市場では円相場が一時1ドル＝161円68銭まで下落し、7月下旬以来およそ4カ月半ぶりの円安・ドル高水準を付けた。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/c3239146-e2e3-4c5e-acf4-4e09827f3836"
+              ]
+            },
+            {
+              "fact": "円は終盤に前日同時刻に比べ29銭の円安・ドル高で取引を終えている。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/c3239146-e2e3-4c5e-acf4-4e09827f3836"
+              ]
+            },
+            {
+              "fact": "FRB議長は会見で、インフレ率が依然として高すぎるとの認識を示したうえで、米経済は底堅さを維持しており、労働市場は完全雇用に近い状態にあると指摘した。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/c3239146-e2e3-4c5e-acf4-4e09827f3836"
+              ]
+            },
+            {
+              "fact": "市場では、インフレ鈍化が確認できればFOMC参加者が示した見通しよりも利上げ回数が少なくなる可能性も考えられるとの声も聞かれた。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/c3239146-e2e3-4c5e-acf4-4e09827f3836"
+              ]
+            },
+            {
+              "fact": "円は対ユーロでも3日続落し、前日比75銭の円安・ユーロ高となる1ユーロ＝175円35〜45銭で終えた。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/c3239146-e2e3-4c5e-acf4-4e09827f3836"
+              ]
+            },
+            {
+              "fact": "カナダ銀行は9日、政策金利を0.25%引き上げて2.75%とした。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/c3239146-e2e3-4c5e-acf4-4e09827f3836"
+              ]
+            },
+            {
+              "fact": "カナダドルは対米ドルで前日比0.0040カナダドルの米ドル高・カナダドル安となる1米ドル＝1.4285〜95カナダドルで取引を終えた。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/c3239146-e2e3-4c5e-acf4-4e09827f3836"
+              ]
+            },
+            {
+              "fact": "ドル／円の日中高値は161円68銭、安値は160円97銭。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/c3239146-e2e3-4c5e-acf4-4e09827f3836"
+              ]
+            },
+            {
+              "fact": "東京市場でも9日、円相場は3営業日ぶりに反落し、17時時点で前日同時点に比べ68銭の円安・ドル高となる1ドル＝161円20〜22銭で推移した。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/c3239146-e2e3-4c5e-acf4-4e09827f3836"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-10"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "club_roster_staff",
+      "title": "石川裕大選手の期限付移籍期間を2026年12月27日まで延長",
+      "summary": "期限付移籍期間は2026年12月27日(日)まで延長される 石川 裕大 （Yudai Ishikawa） 背番号 15 ポジション PG 身長/体重 176cm / 75kg 出身地 栃木県宇都宮市 生年月日 2004年11月24日 経歴 宇都宮市立西原小→宇都宮市立一条中→帝京高校→Combine Academy ※プレップスクール 2024-26 宇都宮ブレックス（B1 U22枠） 2025 信州ブレイブウォリアーズ（B2 期限付移籍） 2026 山形ワイヴァンズ（B2 期限付移籍） 2026 宇都宮ブレックス（ U22枠） 2026～ アースフレンズ東京Z（ 期限付移籍）",
+      "section_id": "brex",
+      "category": "宇都宮ブレックス",
+      "source_published_date": "2026-12-09",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-450856bd9cd9-2026-12-10.html",
+        "sources": [
+          {
+            "label": "utsunomiyabrex.com",
+            "url": "https://www.utsunomiyabrex.com/loan/2026-27_15_2/"
+          }
+        ],
+        "summary": "期限付移籍期間は2026年12月27日(日)まで延長される 石川 裕大 （Yudai Ishikawa） 背番号 15 ポジション PG 身長/体重 176cm / 75kg 出身地 栃木県宇都宮市 生年月日 2004年11月24日 経歴 宇都宮市立西原小→宇都宮市立一条中→帝京高校→Combine Academy ※プレップスクール 2024-26 宇都宮ブレックス（B1 U22枠） 2025 信州ブレイブウォリアーズ（B2 期限付移籍） 2026 山形ワイヴァンズ（B2 期限付移籍） 2026 宇都宮ブレックス（ U22枠） 2026～ アースフレンズ東京Z（ 期限付移籍）",
+        "summary_basis": {
+          "confirmed_facts": [
+            "石川 裕大 （Yudai Ishikawa） 背番号 15 ポジション PG 身長/体重 176cm / 75kg 出身地 栃木県宇都宮市 生年月日 2004年11月24日 経歴 宇都宮市立西原小→宇都宮市立一条中→帝京高校→Combine Academy ※プレップスクール 2024-26 宇都宮ブレックス（B1 U22枠） 2025 信州ブレイブウォリアーズ（B2 期限付移籍） 2026 山形ワイヴァンズ（B2 期限付移籍） 2026 宇都宮ブレックス（ U22枠） 2026～ アースフレンズ東京Z（ 期限付移籍）"
+          ],
+          "fact_sources": [
+            {
+              "fact": "石川 裕大 （Yudai Ishikawa） 背番号 15 ポジション PG 身長/体重 176cm / 75kg 出身地 栃木県宇都宮市 生年月日 2004年11月24日 経歴 宇都宮市立西原小→宇都宮市立一条中→帝京高校→Combine Academy ※プレップスクール 2024-26 宇都宮ブレックス（B1 U22枠） 2025 信州ブレイブウォリアーズ（B2 期限付移籍） 2026 山形ワイヴァンズ（B2 期限付移籍） 2026 宇都宮ブレックス（ U22枠） 2026～ アースフレンズ東京Z（ 期限付移籍）",
+              "source_urls": [
+                "https://www.utsunomiyabrex.com/loan/2026-27_15_2/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-09"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "club_roster_staff",
+      "title": "宇都宮ブレックス、2026-27シーズン向けムック本を2027年2月8日発売",
+      "summary": "オールカラー96ページのムック本「宇都宮ブレックスwith BREX NATION 2026-27」が2027年2月8日発売される。 出版社は扶桑社で、本体価格は2,310円（税込）。 予約受付は2026年12月12日18:00から12月17日12:00まで。 公式オンラインショップおよび2月6日・7日の仙台戦会場で先行販売が行われる。 Amazonでは2027年5月7日23:59までの購入分に通常版デジタルフォトブックが付与される。 会場購入の特典として、7名の選手サイン入り本が抽選でプレゼントされる。",
+      "section_id": "brex",
+      "category": "宇都宮ブレックス",
+      "source_published_date": "2026-12-08",
+      "topic_value_class": "material_schedule_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-ca1786e5b590-2026-12-10.html",
+        "sources": [
+          {
+            "label": "Utsunomiya Brex News",
+            "url": "https://www.utsunomiyabrex.com/news/detail/id=27371"
+          }
+        ],
+        "summary": "オールカラー96ページのムック本「宇都宮ブレックスwith BREX NATION 2026-27」が2027年2月8日発売される。 出版社は扶桑社で、本体価格は2,310円（税込）。 予約受付は2026年12月12日18:00から12月17日12:00まで。 公式オンラインショップおよび2月6日・7日の仙台戦会場で先行販売が行われる。 Amazonでは2027年5月7日23:59までの購入分に通常版デジタルフォトブックが付与される。 会場購入の特典として、7名の選手サイン入り本が抽選でプレゼントされる。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "オールカラー96ページのムック本「宇都宮ブレックスwith BREX NATION 2026-27」が2027年2月8日発売される。",
+            "出版社は扶桑社で、本体価格は2,310円（税込）。",
+            "予約受付は2026年12月12日18:00から12月17日12:00まで。",
+            "公式オンラインショップおよび2月6日・7日の仙台戦会場で先行販売が行われる。",
+            "Amazonでは2027年5月7日23:59までの購入分に通常版デジタルフォトブックが付与される。",
+            "会場購入の特典として、7名の選手サイン入り本が抽選でプレゼントされる。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "オールカラー96ページのムック本「宇都宮ブレックスwith BREX NATION 2026-27」が2027年2月8日発売される。",
+              "source_urls": [
+                "https://www.utsunomiyabrex.com/news/detail/id=27371"
+              ]
+            },
+            {
+              "fact": "出版社は扶桑社で、本体価格は2,310円（税込）。",
+              "source_urls": [
+                "https://www.utsunomiyabrex.com/news/detail/id=27371"
+              ]
+            },
+            {
+              "fact": "予約受付は2026年12月12日18:00から12月17日12:00まで。",
+              "source_urls": [
+                "https://www.utsunomiyabrex.com/news/detail/id=27371"
+              ]
+            },
+            {
+              "fact": "公式オンラインショップおよび2月6日・7日の仙台戦会場で先行販売が行われる。",
+              "source_urls": [
+                "https://www.utsunomiyabrex.com/news/detail/id=27371"
+              ]
+            },
+            {
+              "fact": "Amazonでは2027年5月7日23:59までの購入分に通常版デジタルフォトブックが付与される。",
+              "source_urls": [
+                "https://www.utsunomiyabrex.com/news/detail/id=27371"
+              ]
+            },
+            {
+              "fact": "会場購入の特典として、7名の選手サイン入り本が抽選でプレゼントされる。",
+              "source_urls": [
+                "https://www.utsunomiyabrex.com/news/detail/id=27371"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-08"
+          ]
+        }
+      }
+    }
+  ],
+  "coverage_manifest": {
+    "contract_version": "2026-07-11.02",
+    "date": "2026-12-10",
+    "collection_completed_at_jst": "2026-12-10T20:15:15+09:00",
+    "collection_mode": "web_evidence_plus_review",
+    "evidence_sha256": "584cf2d00429d2308b10a01807098ddaecb55a1dfe9f3c085969788ea8670f1d",
+    "editor_contract_sha256": "d6c3ebf3edf97dd3dff4a22b78881bb748af6ce2d29e7417f703b37f53bce819"
+  },
+  "pending_editorial_events": [
+    {
+      "category": "OpenAI",
+      "request_id": "openai-01-6937b84832888446",
+      "event_id": "g001",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-01-6937b84832888446",
+      "event_id": "g006",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-01-6937b84832888446",
+      "event_id": "g002",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-01-6937b84832888446",
+      "event_id": "g003",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"ChatGPT Business向けに広告クレジットの提供を開始\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-03-ea144e868abdb5f4",
+      "event_id": "g008",
+      "reason": "segmented review: incomplete or ungrounded segmented summary"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-05-c09765409abef2a2",
+      "event_id": "g012",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-05-c09765409abef2a2",
+      "event_id": "g014",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-05-c09765409abef2a2",
+      "event_id": "g013",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-05-c09765409abef2a2",
+      "event_id": "g015",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-05-c09765409abef2a2",
+      "event_id": "g011",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-06-26dbb45ef8ade49a",
+      "event_id": "g018",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-06-26dbb45ef8ade49a",
+      "event_id": "g016",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-06-26dbb45ef8ade49a",
+      "event_id": "g017",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-07-c6581223b735b5d4",
+      "event_id": "g019",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-08-477485edb1f2dfcd",
+      "event_id": "g020",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-08-477485edb1f2dfcd",
+      "event_id": "g021",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-08-477485edb1f2dfcd",
+      "event_id": "g022",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-08-477485edb1f2dfcd",
+      "event_id": "g023",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-09-a610519573c2e4ea",
+      "event_id": "g027",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-09-a610519573c2e4ea",
+      "event_id": "g025",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-09-a610519573c2e4ea",
+      "event_id": "g026",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-09-a610519573c2e4ea",
+      "event_id": "g024",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "SoftBank",
+      "request_id": "softbank-01-4354a622e103c82d",
+      "event_id": "g001",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "Honda",
+      "request_id": "honda-01-606d0b99025678d7",
+      "event_id": "g001",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"Honda to appoint new CEO after $2.6 billion operating loss\", \"reasons\": [\"title_copy\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "Honda",
+      "request_id": "honda-03-2c6898526155b860",
+      "event_id": "g003",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "Honda",
+      "request_id": "honda-06-31876db4505b9958",
+      "event_id": "g009",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "Honda",
+      "request_id": "honda-06-31876db4505b9958",
+      "event_id": "g010",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "F1",
+      "request_id": "f1-02-aa4c0b03be6248f7",
+      "event_id": "g004",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"マクラーレン、ノリスのペナルティに対しFIA再審査を申請\", \"reasons\": [\"f1_subject_or_importance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "F1",
+      "request_id": "f1-03-e4a62edf3c23911e",
+      "event_id": "g007",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"ハミルトン、イーロン・マスクの批判に対し人道支援の拠出を表明\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "F1",
+      "request_id": "f1-03-e4a62edf3c23911e",
+      "event_id": "g006",
+      "reason": "each point needs Japanese text and exact source fact IDs"
+    },
+    {
+      "category": "F1",
+      "request_id": "f1-04-63fea16edede2844",
+      "event_id": "g010",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"フェラーリ、2027年もバスール代表が率いる方針を明言し、マシン開発の改善を求める\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "F1",
+      "request_id": "f1-04-63fea16edede2844",
+      "event_id": "g008",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "F1",
+      "request_id": "f1-04-63fea16edede2844",
+      "event_id": "g009",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "F1",
+      "request_id": "f1-05-94f81325e0919236",
+      "event_id": "g015",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "F1",
+      "request_id": "f1-05-94f81325e0919236",
+      "event_id": "g014",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "F1",
+      "request_id": "f1-05-94f81325e0919236",
+      "event_id": "g012",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "F1",
+      "request_id": "f1-05-94f81325e0919236",
+      "event_id": "g011",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "F1",
+      "request_id": "f1-05-94f81325e0919236",
+      "event_id": "g013",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "F1",
+      "request_id": "f1-05-94f81325e0919236",
+      "event_id": "g016",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-01-cde20ba46f631bf1",
+      "event_id": "g001",
+      "reason": "segmented review: output exceeded the completion limit"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-02-f8263ef0192eafc2",
+      "event_id": "g002",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"SpaceXとテスラの合併交渉が決裂、評価額の不一致が主因\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"[1] 次の四半期の決算に先立ち、Rocket LabはQ4 2026の収益を2億700万ドルから2億900万ドルに導いた。\"], \"unsupported_point_indexes\": [8], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f35\", \"e003:f03\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-03-e9e1332557c5ff7f",
+      "event_id": "g004",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-03-e9e1332557c5ff7f",
+      "event_id": "g006",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"SpaceX、Space Forceから9300万ドルのNSSL Phase 3契約を獲得、2028年第1四半期に軍用衛星を打ち上げ\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"ATLANTA – Eutelsatは12月7日、シリーズの最初のOneWeb補充ミッションを開始し、SpaceXのFalcon 9で32のブロードバンド衛星を打ち上げた。\"], \"unsupported_point_indexes\": [6], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f17\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-04-84f05363c28764b8",
+      "event_id": "g012",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-04-84f05363c28764b8",
+      "event_id": "g011",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-04-84f05363c28764b8",
+      "event_id": "g009",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-04-84f05363c28764b8",
+      "event_id": "g010",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-04-84f05363c28764b8",
+      "event_id": "g013",
+      "reason": "segmented review: output exceeded the completion limit"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-04-84f05363c28764b8",
+      "event_id": "g008",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-04-84f05363c28764b8",
+      "event_id": "g014",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-05-1be13096bbda5ba4",
+      "event_id": "g015",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-05-1be13096bbda5ba4",
+      "event_id": "g016",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-05-1be13096bbda5ba4",
+      "event_id": "g017",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-06-5f72699be16b8e9e",
+      "event_id": "g018",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-07-dbe7866a06f6cce0",
+      "event_id": "g019",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-07-dbe7866a06f6cce0",
+      "event_id": "g020",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-07-dbe7866a06f6cce0",
+      "event_id": "g021",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-08-8d9dc732f194b63d",
+      "event_id": "g023",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-08-8d9dc732f194b63d",
+      "event_id": "g022",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-08-8d9dc732f194b63d",
+      "event_id": "g024",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-08-8d9dc732f194b63d",
+      "event_id": "g025",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-08-8d9dc732f194b63d",
+      "event_id": "g026",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "日本経済",
+      "request_id": "japan_economy-02-cd85d22db5d8d47a",
+      "event_id": "g007",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "日本経済",
+      "request_id": "japan_economy-02-cd85d22db5d8d47a",
+      "event_id": "g005",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"旧村上ファンド系、日本製紙株を買い増し 保有比率11.91%に\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f03\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "日本経済",
+      "request_id": "japan_economy-02-cd85d22db5d8d47a",
+      "event_id": "g006",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "日本経済",
+      "request_id": "japan_economy-02-cd85d22db5d8d47a",
+      "event_id": "g010",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "日本経済",
+      "request_id": "japan_economy-02-cd85d22db5d8d47a",
+      "event_id": "g011",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "日本経済",
+      "request_id": "japan_economy-03-1b2e53ab9f182b75",
+      "event_id": "g012",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "日本経済",
+      "request_id": "japan_economy-03-1b2e53ab9f182b75",
+      "event_id": "g014",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "日本経済",
+      "request_id": "japan_economy-03-1b2e53ab9f182b75",
+      "event_id": "g013",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "日本経済",
+      "request_id": "japan_economy-03-1b2e53ab9f182b75",
+      "event_id": "g015",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "YOASOBI / 幾田りら",
+      "request_id": "yoasobi_ikuta-01-4661cdd9f577c18d",
+      "event_id": "g002",
+      "reason": "each point needs Japanese text and exact source fact IDs"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-01-28e3ec8579f6e343",
+      "event_id": "g003",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-01-28e3ec8579f6e343",
+      "event_id": "g001",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-02-8a8d204f5bc15064",
+      "event_id": "g005",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-03-5157c90ffdf97a7d",
+      "event_id": "g006",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-03-5157c90ffdf97a7d",
+      "event_id": "g007",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-04-5e3f61aff5072070",
+      "event_id": "g009",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"Nvidia GPUレンタル料、輸出管理規制で最大40%下落、中国関連需要のキャンセルが供給過剰を招く\", \"reasons\": [\"unsupported_summary_point\", \"unknown_topic_value\"], \"unsupported_facts\": [\"米国の規制は11月19日に発効し、海外データセンターの高度な計算能力が中国やその他の制限された目的地に拠点を置く企業向けに使用される場合、認証を必要とします。\", \"Ornnのデータによると、11月8日から11月24日にかけて、1時間あたりのB200レンタル料金は8.8%下落し、9.94ドルから9.07ドルになりました。\"], \"unsupported_point_indexes\": [0, 2], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f05\", \"e002:f07\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-05-daf8d0aa4ca74cd6",
+      "event_id": "g013",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-05-daf8d0aa4ca74cd6",
+      "event_id": "g012",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"米国 MATCH 法が ASML の中国向けサービスを制限、欧州の対中 DUV 規制統合を求める\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"ASMLの2026年の見通しは収入430億～450億ドルを示しており、2027年にはEUVおよび浸漬DUVの両方で30%の増産計画を立てている。\"], \"unsupported_point_indexes\": [1], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-05-daf8d0aa4ca74cd6",
+      "event_id": "g011",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-06-74c6faaea4ffb806",
+      "event_id": "g015",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-07-39a31f757058b0fc",
+      "event_id": "g017",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "北米経済",
+      "request_id": "north_america-01-d43615a4df5eec95",
+      "event_id": "g001",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "北米経済",
+      "request_id": "north_america-02-61292514b3e31c71",
+      "event_id": "g003",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"WesBancoが第3四半期の普通株配当を再び増額\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_summary_point\", \"unsupported_title\"], \"unsupported_facts\": [\"WesBancoは第3四半期の普通配当を再び増額しました。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "北米経済",
+      "request_id": "north_america-03-8baeb757ff398324",
+      "event_id": "g007",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "北米経済",
+      "request_id": "north_america-03-8baeb757ff398324",
+      "event_id": "g005",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"米連邦準備制度理事会、利上げ0.25%で4.00%–4.25%に、2027年にも追加利上げの見通し\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\"], \"unsupported_facts\": [\"10年物国債は4.939%で前日比6.88ベーシスポイント下落。\"], \"unsupported_point_indexes\": [2], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f01\", \"e004:f07\", \"e004:f08\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "北米経済",
+      "request_id": "north_america-04-6aa0b26ff42535ab",
+      "event_id": "g011",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "北米経済",
+      "request_id": "north_america-04-6aa0b26ff42535ab",
+      "event_id": "g008",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "北米経済",
+      "request_id": "north_america-04-6aa0b26ff42535ab",
+      "event_id": "g012",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "北米経済",
+      "request_id": "north_america-04-6aa0b26ff42535ab",
+      "event_id": "g010",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "北米経済",
+      "request_id": "north_america-04-6aa0b26ff42535ab",
+      "event_id": "g009",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "北米経済",
+      "request_id": "north_america-05-1a25e8850ed52382",
+      "event_id": "g014",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "北米経済",
+      "request_id": "north_america-05-1a25e8850ed52382",
+      "event_id": "g013",
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "宇都宮ブレックス",
+      "request_id": "brex-01-1c8b4a847e9941a0",
+      "event_id": "g002",
+      "reason": "reader_duplicate_conflict: 同一事象か、読者に未掲載の新事実がないかを原典で確認する"
+    }
+  ],
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 22件、SoftBank 1件、Honda 4件、F1 12件、SpaceX 23件、日本経済 9件、YOASOBI / 幾田りら 1件、アジア経済 11件、北米経済 11件、宇都宮ブレックス 1件。"
+}
