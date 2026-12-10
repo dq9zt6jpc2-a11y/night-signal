@@ -29,6 +29,56 @@ def fixture(name):
 
 
 class ReaderDedupTests(unittest.TestCase):
+    def test_explicit_action_conflict_vetoes_real_cross_topic_title_match(self):
+        import night_signal_editor as editor
+        raw = git("show", "c60f0f198ac5f268cd6f4e9d86a1c30e7cf75510:state/2026-12-10/evidence.json")
+        records = json.loads(raw)["categories"]["宇都宮ブレックス"]["records"]
+        def titled(text):
+            return next(r for r in records if text in editor.core.record_public_title(r))
+        book = titled("【メディア】2/8")
+        syndicated = titled("＜好評につき第2弾！＞男子プロバスケットボールチーム")
+        movement = titled("アースフレンズ東京Zに期限付き移籍している")
+        roster = titled("契約情報（2026年12月9日")
+        self.assertTrue(editor.records_describe_same_information(book, movement))
+        self.assertTrue(editor.records_describe_same_information(book, roster))
+        self.assertTrue(editor.different_explicit_sports_actions(book, movement))
+        self.assertTrue(editor.different_explicit_sports_actions(book, roster))
+        self.assertFalse(editor.different_explicit_sports_actions(book, syndicated))
+        self.assertTrue(editor.different_explicit_sports_actions(syndicated, movement))
+        self.assertFalse(editor.different_explicit_sports_actions(book, {"title": "その他のお知らせ"}))
+        # Use the same grouper with and without the new prospective policy.
+        pool = [[r] for r in (book, syndicated, movement, roster)]
+        config = {"label":"宇都宮ブレックス"}
+        legacy = editor.semantically_merge_event_groups(config, pool)
+        checked = editor.semantically_merge_event_groups(config, pool, separate_sports_actions=True)
+        self.assertTrue(any(book in row and (movement in row or roster in row) for row in legacy))
+        self.assertTrue(editor.records_describe_same_information(book, syndicated))
+        shared_topic = [dict(r, watch_topic_ids=["same-discovery-lane"])
+                        for r in (book, syndicated)]
+        equivalent = editor.semantically_merge_event_groups(
+            config, [[r] for r in shared_topic], separate_sports_actions=True)
+        self.assertEqual([len(row) for row in equivalent], [2])
+        for row in checked:
+            self.assertTrue(not(book in row and (movement in row or roster in row)))
+        self.assertCountEqual([r["url"] for row in checked for r in row],
+                              [r["url"] for row in pool for r in row])
+        from unittest.mock import patch
+        cfg = json.loads((state.ROOT / "config/night_signal_coverage.json").read_bytes())
+        brex = next(c for c in cfg["categories"] if c["label"] == "宇都宮ブレックス")
+        day = "2026-12-10"
+        priors = editor.previous_category_updates(state.ROOT / "state", day, brex["label"])
+        before = editor.publication_candidate_groups(brex, day, records, previous_updates=priors)
+        with patch.object(editor, "_EXPLICIT_SPORTS_ACTIONS_FROM", day):
+            after = editor.publication_candidate_groups(brex, day, records, previous_updates=priors)
+        for row in after:
+            self.assertTrue(all(not editor.different_explicit_sports_actions(a, b)
+                                for a in row for b in row))
+        self.assertTrue(any(any(editor.different_explicit_sports_actions(a, b)
+                                for a in row for b in row) for row in before))
+        self.assertCountEqual([r["url"] for row in before for r in row],
+                              [r["url"] for row in after for r in row])
+
+
     def test_frozen_editor_to_dated_page_and_root(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
