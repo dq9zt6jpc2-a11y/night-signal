@@ -70,3 +70,26 @@ instead of 76. All 76 detail URLs, every source and the 46 unresolved events
 are retained. The build tests the previous Dec 4 behavior without rewriting
 its state or deploying a new issue. This evidence verifies only the replay,
 not the live Dec 5 page, new future repeats, or today’s completeness.
+
+## Dec 10: one event can appear in different categories
+
+The Dec 10 saved issue had three Honda parent-company CEO appointment cards and
+two reports of the same Dec 9 HRC farewell remarks (Honda and F1). The previous
+reader projection only grouped known exact sources without article-selecting
+query strings and a single section per verified rule. Two of the appointment
+cards did not carry an explicit effective date in their summaries; the traced
+underlying report and the same named appointment matter instead of forcing
+a title/date similarity threshold.
+
+The appointment uses Honda's [notice](https://global.honda/jp/news/2026/c261210b.html)
+and the exact article variants cited in those three cards. The farewell cards
+share [the Dec 9 report](https://f1-gate.com/honda/235716.html); the
+[October HRC decision](https://honda.racing/ja/features/executive-changes-2027)
+is a different stage and not the origin of those remarks. Distinct subsequent
+news, untraced source variants and unrelated actions are not hidden.
+
+Replaying the unchanged issue yields 37→34 rows on both surfaces. All 37 detail
+URLs, original facts and sources, and 95 unresolved candidates are retained.
+The patch changes reader projection only: it neither changes earlier editorial
+queries nor publishes a replacement historical edition. A merge alone is not
+proof of reader deployment or fewer GPT/Codex calls.

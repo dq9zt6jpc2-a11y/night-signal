@@ -304,5 +304,80 @@ class VerifiedOriginTests(unittest.TestCase):
             self.assertIsNone(verified_origin(candidate, day))
 
 
+class December10VerifiedOrigins(unittest.TestCase):
+    day = "2026-12-10"
+    ref = "a38cd5ed003bbf2bff6ba6c88acb1afa1f193a24"
+
+    def original(self, name):
+        return git("show", f"{self.ref}:state/{self.day}/{name}.json")
+
+    def test_deployed_input_has_two_duplicate_families(self):
+        from unittest.mock import patch
+        import night_signal_reader_events as reader
+        import sync_site
+
+        raw = self.original("issue")
+        issue = json.loads(raw)
+        old_rules = tuple(r for r in reader.VERIFIED_ORIGINS if r.first_issue_day != self.day)
+        with patch.object(reader, "VERIFIED_ORIGINS", old_rules):
+            old_rows, old_groups = group_reader_events(self.day, issue["cards"])
+        self.assertEqual((len(old_rows), old_groups), (37, []))
+        display, groups = group_reader_events(self.day, issue["cards"])
+        self.assertEqual((len(display), len(groups), len(issue["pending_editorial_events"])), (34, 2, 95))
+        self.assertEqual(
+            [({g["lead"].split("-")[1], *(v.split("-")[1] for v in g["related"])},
+              g["verified_origin"]) for g in groups],
+            [({"49d9021e9c3f", "721533c9e988", "f027f66c48b8"},
+              "https://global.honda/jp/news/2026/c261210b.html"),
+             ({"a07e485a3d9e", "b8a5187b6816"}, "https://f1-gate.com/honda/235716.html")])
+        self.assertTrue(any(c["section_id"] == "f1" and c["detail"]["slug"] == groups[1]["lead"]
+                            for c in display))
+        members = {slug for g in groups for slug in [g["lead"], *g["related"]]}
+        self.assertEqual([c for c in old_rows if c["detail"]["slug"] not in members],
+                         [c for c in display if c["detail"]["slug"] not in members])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "state" / self.day
+            folder.mkdir(parents=True)
+            (folder/"issue.json").write_bytes(raw)
+            (folder/"evidence.json").write_bytes(self.original("evidence"))
+            rendered = state.generate_issue(folder/"issue.json", root, write_marker=False)
+            self.assertEqual((rendered["cards"], rendered["display_cards"]), (37, 34))
+            dated = Path(rendered["sample_html"]).read_text()
+            with patch.object(sync_site, "ISSUE_DATE", self.day):
+                home = sync_site.rewrite_root_links(dated)
+            expected = {c["detail"]["slug"] for c in issue["cards"]}
+            for page in (dated, home):
+                self.assertEqual(len(normal_card_blocks(page)), 34)
+                validate_unique_detail_links("Dec 10 replay", page)
+                validate_unique_display_clusters("Dec 10 replay", page)
+            self.assertEqual(linked_detail_names(self.day, home, dated) - {"policy.html"}, expected)
+            self.assertEqual({p.name for p in (root/"details").glob("*.html")}, expected)
+            self.assertEqual((folder/"issue.json").read_bytes(), raw)
+
+    def test_origin_selector_and_stages_fail_closed(self):
+        from night_signal_reader_events import verified_origin
+        cards = {c["detail"]["slug"].split("-")[1]: c for c in json.loads(self.original("issue"))["cards"]}
+        brief = cards["721533c9e988"]
+        self.assertIsNotNone(verified_origin(brief, self.day))
+        self.assertIsNone(verified_origin(brief, "2026-12-09"))
+        for suffix in ("", "?display=a", "?display=b&version=2"):
+            card = copy.deepcopy(brief)
+            card["detail"]["sources"][0]["url"] = "https://toyokeizai.net/articles/-/967182" + suffix
+            self.assertIsNone(verified_origin(card, self.day))
+        for title in (brief["title"] + "・就任会見", brief["title"] + "・就任日変更",
+                      brief["title"].replace("四竃真人", "四竃正人")):
+            self.assertIsNone(verified_origin({**brief, "title": title}, self.day))
+        launch = cards["a07e485a3d9e"]
+        self.assertIsNotNone(verified_origin(launch, self.day))
+        # The October decision shares a person and effective date but not the
+        # actual Dec 9 farewell fact or the underlying source.
+        different = copy.deepcopy(launch)
+        section = different["detail"]["summary_basis"]
+        section["confirmed_facts"] = [f for f in section["confirmed_facts"] if "10月5日" in f]
+        self.assertIsNone(verified_origin(different, self.day))
+        self.assertIsNone(verified_origin({**launch, "title": launch["title"] + "・新体制発足"}, self.day))
+
+
 if __name__ == "__main__":
     unittest.main()
