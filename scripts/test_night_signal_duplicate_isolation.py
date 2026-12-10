@@ -154,6 +154,36 @@ class RetainedRequestCacheTest(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 self.load()
 
+    def test_warm_binding_is_exact_and_validators_cannot_mutate_it(self):
+        packet = {"requests": [{"request_id": "one"}]}
+        def read(packet=packet):
+            return self.cache.bind(packet, "2026-12-08", {}, "hash", self.state)
+        with patch.object(app.editor, "review_requests", return_value=[{}]) as build, \
+             patch.object(app.editor, "bind_immutable_packet_requests",
+                          return_value=[{"payload": {"events": [1]}}]) as bind:
+            read()[0]["payload"]["events"].clear()
+            self.assertEqual(read()[0]["payload"]["events"], [1])
+            with self.assertRaises(SystemExit):
+                read({"requests": [{"request_id": "two"}]})
+            build.assert_called_once()
+            bind.assert_called_once()
+
+    def test_resume_finalization_rejects_changed_draft_history_and_input_digest(self):
+        resume = self.state / "resume"
+        resume.mkdir()
+        edition, key, raw = "2026-12-08", "exact-editor-input", b'{"responses":[]}'
+        source = resume / app.FINALIZATION_INPUT
+        source.write_bytes(raw)
+        app.editor.write_json_atomic(resume / app.FINALIZATION_BINDING,
+            app.finalization_binding(edition, key, self.state, raw))
+        self.assertEqual(app.restore_finalization_input(resume, edition, key, self.state), raw)
+        self.assertIsNone(app.restore_finalization_input(resume, edition, "changed", self.state))
+        source.write_bytes(raw + b" ")
+        self.assertIsNone(app.restore_finalization_input(resume, edition, key, self.state))
+        source.write_bytes(raw)
+        self.prior.write_text('{"cards":[1]}')
+        self.assertIsNone(app.restore_finalization_input(resume, edition, key, self.state))
+
 
 if __name__ == "__main__":
     unittest.main()

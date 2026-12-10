@@ -88,7 +88,7 @@ def assess(report, now, policy, owner_slots, trial_minutes, recovery_cutoff=time
         "latest_single_trial": latest_single.isoformat(),
         "latest_trial_with_retry": latest_with_retry.isoformat(),
         "retry_fits": reason == "eligible_for_independent_editor" and now <= latest_with_retry,
-        "deadline_missed": now > deadline and not report.get("published"),
+        "deadline_missed": now > deadline and report.get("confirmed_complete_by_deadline") is not True,
         "dispatched": False,
     }
 

@@ -46,6 +46,7 @@ class TriageTest(unittest.TestCase):
         self.assertEqual(stage_of("local free-resource reserve exhausted"),"resource_or_time")
         self.assertEqual(stage_of("output exceeded the completion limit"),"editorial_or_validation")
         self.assertEqual(stage_of("upstream reason never observed"),"undetermined")
+        self.assertEqual(stage_of("reader_duplicate_conflict: requires original"), "reader_duplicate")
 
     def test_sealed_body_requires_same_day_and_alternate_id(self):
         event={"evidence":[{"title":"Example A (wire)", "source":"Yahoo!ニュース",
