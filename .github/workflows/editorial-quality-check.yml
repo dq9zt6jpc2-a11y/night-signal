@@ -15,6 +15,7 @@ on:
       - 'scripts/test_review_reservation_settlement.py'
       - 'scripts/test_night_signal_repair_checkpoint.py'
       - 'scripts/test_root_cause_contracts.py'
+      - 'scripts/test_official_rdf_news.py'
       - 'scripts/test_night_signal_financial_scales.py'
       - 'scripts/test_editor_project_identity.py'
       - 'scripts/night_signal_claim_boundaries.py'
@@ -62,6 +63,8 @@ jobs:
         run: PYTHONPATH=scripts python3 scripts/test_prior_fact_audit.py
       - name: Verify source, editor, and reader boundary contracts
         run: PYTHONPATH=scripts python3 scripts/test_root_cause_contracts.py
+      - name: Check official RSS 1.0 source admission and distinct appointment events
+        run: PYTHONPATH=scripts python3 scripts/test_official_rdf_news.py
       - name: Validate explicit-currency scale conversions
         run: PYTHONPATH=scripts python3 scripts/test_night_signal_financial_scales.py
       - name: Preserve distinct officially announced projects during editor deduplication

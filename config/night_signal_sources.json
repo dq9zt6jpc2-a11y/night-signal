@@ -36,6 +36,7 @@
       {"label": "SoftBank Group YouTube", "url": "https://www.youtube.com/user/SoftBankCorp", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "Honda": [
+      {"label":"Honda official Japan news feed","url":"https://global.honda/jp/rss/hotnews.xml","official_rss_article_prefix":"/jp/news/","source_role":"primary_or_official","channel":"web","source_class":"official"},
       {"label":"Honda Atlas Pakistan official","url":"https://www.honda.com.pk/","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["regional_production","official_product_demand"]},
       {"label": "Honda News", "url": "https://global.honda/en/newsroom/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["earnings_guidance", "china_sales", "hybrid_ev_strategy", "regional_production", "official_product_demand"]},
       {"label": "Honda IR", "url": "https://global.honda/en/investors/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["market_price_reaction", "earnings_guidance"]},
