@@ -40,10 +40,42 @@ class VerifiedOrigin:
     # Exact traced article selectors; an issuer domain or an overlapping
     # keyword alone is not source ancestry. Order prefers the cleaner lead.
     sources: tuple[str, ...] = ()
+    other_sections: tuple[str, ...] = ()
+    first_issue_day: str = ""
+    preferred_section: str = ""
 
 
 _VERIFIED_FROM = "2026-12-05"
 VERIFIED_ORIGINS = (
+    # The issuer confirms one board decision, not three appointments. The
+    # traced Toyo Keizai article needs its exact edition selector.
+    VerifiedOrigin(
+        "origin:honda-board-president-appointment-2026-12-10", "releases",
+        "2026-12-10", "2026-12-10", "honda",
+        "https://global.honda/jp/news/2026/c261210b.html",
+        r"^(?:ホンダ|honda)(?=.*四[竈竃]\s*真人)(?=.*(?:新社長|次期社長|代表執行役\s*社長))",
+        r"四[竈竃]\s*真人[^。]{0,45}(?:代表執行役\s*社長に[^。]{0,10}(?:昇格|就任)|次期社長に(?:就任|選ばれ))",
+        r"就任した|就任済み|就任会見|新体制発足|就任日変更|撤回|辞退|延期|再任|候補に浮上",
+        ("global.honda/jp/news/2026/c261210b.html",
+         "global.honda/jp/news/2026/c261210a.html",
+         "global.honda/en/newsroom/news/2026/c261210beng.html",
+         "www.nikkei.com/article/DGXZQOUC07BHG0X01C26A2000000",
+         "car.watch.impress.co.jp/docs/news/2163442.html",
+         "toyokeizai.net/articles/-/967182?display=b"),
+        first_issue_day="2026-12-10",
+    ),
+    # Both cards cite the same Dec 9 report on the farewell remarks. The
+    # October board decision and the January succession are distinct stages.
+    VerifiedOrigin(
+        "origin:hrc-watanabe-farewell-report-2026-12-09", "releases",
+        "2026-12-09", "2026-12-10", "f1",
+        "https://f1-gate.com/honda/235716.html",
+        r"(?=.*渡辺康治)(?=.*hrc).*(?:退任|別れのメッセージ)",
+        r"12月9日[^。]{0,100}(?:動画メッセージを公開|渡辺康治[^。]{0,45}メッセージ|アブダビgpの現地から退任を表明)",
+        r"後任のみ|就任した|就任済み|新体制発足|辞任撤回|後任変更|退任日変更",
+        ("f1-gate.com/honda/235716.html",),
+        other_sections=("honda",), first_issue_day="2026-12-10", preferred_section="f1",
+    ),
     # The dated artist announcement and the traced report are two references
     # to the same opening announcement, not separate tour milestones.
     VerifiedOrigin(
@@ -121,6 +153,13 @@ def normalize(text):
     return unicodedata.normalize("NFKC", str(text)).casefold().strip()
 
 
+def origin_source_position(card, rule):
+    # Canonical tracking is already removed; keep edition selectors exact.
+    selectors = {host + path + ("?" + query if query else "")
+                 for host, path, query in article_urls(card)}
+    return next((i for i, source in enumerate(rule.sources) if source in selectors), None)
+
+
 def verified_origin(card, issue_date):
     if issue_date < _VERIFIED_FROM:
         return None
@@ -131,11 +170,11 @@ def verified_origin(card, issue_date):
         return None
     # One fact, not a string assembled across unrelated paragraphs, must
     # contain the anchor. Source queries that select variants are preserved.
-    source_ids = {host + path for host, path, query in article_urls(card) if not query}
     for rule in VERIFIED_ORIGINS:
-        if (rule.first_source_day <= source_day <= rule.last_source_day
-                and rule.section == card.get("section_id")
-                and source_ids.intersection(rule.sources)
+        if (issue_date >= rule.first_issue_day
+                and rule.first_source_day <= source_day <= rule.last_source_day
+                and card.get("section_id") in (rule.section, *rule.other_sections)
+                and origin_source_position(card, rule) is not None
                 and re.search(rule.title, title)
                 and not re.search(rule.veto, title)
                 and any(re.search(rule.fact, normalize(fact)) for fact in fact_list)):
@@ -181,9 +220,9 @@ def exact_reissue_keys(card):
 def lead_rank(card, identity, issue_date=""):
     rule = verified_origin(card, issue_date)
     if rule and rule.key == identity:
-        source_ids = {host + path for host, path, query in article_urls(card) if not query}
-        position = min(i for i, url in enumerate(rule.sources) if url in source_ids)
-        return (0, position, card["detail"]["slug"])
+        position = origin_source_position(card, rule)
+        other = bool(rule.preferred_section and card["section_id"] != rule.preferred_section)
+        return (0, other, position, card["detail"]["slug"])
     if issue_date >= _VERIFIED_FROM and identity == "openai-funding-report-2026-12-01":
         return (1, 0, card["detail"]["slug"])
     title = normalize(card["title"])
