@@ -2531,6 +2531,34 @@ def official_mexico_minimum_wage_decision(category, title, record):
     )
 
 
+def official_honda_leadership_notice(category, title, record):
+    """Read a dated decision under a generic newsroom headline, not a rumor."""
+    if (category.get("label") != "Honda"
+            or record.get("observed") is not True
+            or record.get("source_role") != "primary_or_official"
+            or record.get("source_class") != "official"
+            or record.get("verification_method") != "direct_fetch"
+            or record.get("publisher_url") != "https://global.honda/jp/rss/hotnews.xml"
+            or record.get("body_transport_limit_reached")
+            or record_evidence_depth(title, record) != "body"):
+        return False
+    try:
+        url = urllib.parse.urlsplit(str(record.get("url") or ""))
+    except ValueError:
+        return False
+    if (url.scheme != "https" or url.netloc != "global.honda"
+            or not re.fullmatch(r"/jp/news/20[0-9]{2}/[A-Za-z0-9_-]+[.]html", url.path)):
+        return False
+    body = reader_facing_text(record.get("excerpt") or "", 1400)
+    return bool(
+        re.search(r"社長人事|代表執行役の異動|社長(?:の)?交代|社長就任", title)
+        and re.search(r"Hondaは|本田技研工業は", body, re.I)
+        and re.search(r"取締役会.{0,100}(?:決定しました|決議しました)", body)
+        and re.search(r"(?:20[0-9]{2}年)?[0-9]{1,2}月[0-9]{1,2}日付", body)
+        and re.search(r"代表執行役\s*社長", body)
+    )
+
+
 def record_title_has_material_change(
     category: dict[str, Any],
     title: str,
@@ -2551,6 +2579,7 @@ def record_title_has_material_change(
     return bool(
         material_infrastructure_negotiation(category, title, record)
         or official_mexico_minimum_wage_decision(category, title, record)
+        or official_honda_leadership_notice(category, title, record)
         or REALIZED_MATERIAL_CHANGE_RE.search(title)
         or ai_control_material_title(title)
         or MATERIAL_RESULT_TITLE_RE.search(title)
@@ -3775,17 +3804,43 @@ def fetch_official_rss_articles(source: dict[str, Any], issue_date: str, *, snap
         raw, _, resolved = acquire(feed_url, timeout=8)
         if urllib.parse.urlsplit(resolved).netloc != origin:
             raise ValueError("official RSS redirected off origin")
-        channel = ET.fromstring(raw).find("channel")
-        if channel is None:
-            raise ValueError("missing RSS channel")
+        root = ET.fromstring(raw)
+        channel = root.find("channel")
+        rss_ns = "{http://purl.org/rss/1.0/}"
+        rdf_ns = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}"
+        dc_date = "{http://purl.org/dc/elements/1.1/}date"
+        if root.tag == "rss" and channel is not None:
+            entries = ((item.findtext("link"), item.findtext("pubDate"), False)
+                       for item in channel.findall("item"))
+        elif root.tag == rdf_ns + "RDF" and root.find(rss_ns + "channel") is not None:
+            # RSS 1.0 publishes item nodes beside, not inside, its channel.
+            entries = ((item.findtext(rss_ns + "link"), item.findtext(dc_date), True)
+                       for item in root.findall(rss_ns + "item"))
+        else:
+            raise ValueError("unsupported official RSS structure")
     except (OSError, TimeoutError, urllib.error.URLError, ValueError, ET.ParseError, http.client.HTTPException) as exc:
         return [{**check, "error": f"Official RSS not read: {type(exc).__name__}"}]
 
     candidates = {}
-    for item in channel.findall("item"):
-        published = item.findtext("pubDate")
-        day = parse_rss_date(published)
-        link = urllib.parse.urlsplit((item.findtext("link") or "").strip())
+    for target, published, is_rdf in entries:
+        if is_rdf:
+            # A feed's date-only value is safe as a calendar date. A timed
+            # value must state its zone so host timezone cannot shift the day.
+            try:
+                stamp = (published or "").strip()
+                if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", stamp):
+                    day = date.fromisoformat(stamp).isoformat()
+                else:
+                    instant = datetime.fromisoformat(stamp)
+                    day = instant.astimezone(JST).date().isoformat() if instant.tzinfo else None
+            except (ValueError, OverflowError):
+                day = None
+        else:
+            day = parse_rss_date(published)
+        try:
+            link = urllib.parse.urlsplit((target or "").strip())
+        except ValueError:
+            continue
         if (link.scheme == "https" and link.netloc == origin
                 and link.path.startswith(prefix) and link.path.rstrip("/") != prefix.rstrip("/")
                 and valid_date(day, issue_date)):

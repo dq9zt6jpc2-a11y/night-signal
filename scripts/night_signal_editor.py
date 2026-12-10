@@ -994,6 +994,55 @@ def semantically_merge_event_groups(
     return merged
 
 
+def official_honda_appointment_keys(category, records):
+    """Unify the official announcement and clearly matching Japanese reports."""
+    if category.get("label") != "Honda":
+        return {}
+    date_pattern = r"20[0-9]{2}年[0-9]{1,2}月[0-9]{1,2}日"
+    name_pattern = r"([一-龥々]{2,4})\s+([一-龥々]{2,4})"
+    anchors = {}
+    for record in records:
+        title = core.record_public_title(record)
+        if not core.official_honda_leadership_notice(category, title, record):
+            continue
+        body = core.reader_facing_text(record.get("excerpt") or "", 1400)
+        decision = re.search(
+            rf"{name_pattern}(?:\s*[（(][^）)]{{2,25}}[）)])?\s*が\s*[、,]?"
+            rf"\s*({date_pattern})付で[^。]{{0,24}}代表執行役\s*社長に就任", body,
+        )
+        if decision:
+            surname, given, effective = decision.groups()
+        else:
+            table = re.search(
+                rf"({date_pattern})付\s*氏名\s*現職\s*新職.{{0,140}}?"
+                rf"{name_pattern}\s*取締役\s*執行役\s*取締役\s*代表執行役\s*社長", body,
+            )
+            if not table:
+                continue
+            effective, surname, given = table.groups()
+        name = (surname + given).replace("竃", "竈")
+        anchors.setdefault((name, effective), set()).add(str(record.get("url", "")))
+    keys = {}
+    for record in records:
+        url = str(record.get("url", ""))
+        title = core.record_public_title(record)
+        body = core.reader_facing_text(record.get("excerpt") or "", 1400)
+        headline = re.sub(r"\s+", "", title).replace("竃", "竈")
+        matches = [
+            key for key, originals in anchors.items()
+            if url in originals or (
+                key[0] in headline
+                and key[1] in body
+                and re.search(r"新社長|社長(?:に|へ|就任|昇格|交代)", headline)
+                and re.search(r"Honda|ホンダ|本田技研工業", headline, re.I)
+                and not re.search(r"候補|観測|噂|誤報|撤回|白紙|否定|訂正|別人", headline)
+            )
+        ]
+        if url and len(matches) == 1:
+            keys[url] = "honda-board-appointment:" + ":".join(matches[0])
+    return keys
+
+
 def publication_candidate_groups(
     category: dict[str, Any],
     issue_date: str,
@@ -1013,8 +1062,10 @@ def publication_candidate_groups(
     separate_sports_actions = (issue_date >= _EXPLICIT_SPORTS_ACTIONS_FROM
                                and category.get("label") in {"F1", "宇都宮ブレックス"})
     exact_groups: dict[str | tuple[str, str], list[dict[str, Any]]] = {}
+    appointment_keys = official_honda_appointment_keys(category, selected)
     for record in selected:
-        key = core.record_cluster_key(record) or str(record.get("url", ""))
+        url = str(record.get("url", ""))
+        key = appointment_keys.get(url) or core.record_cluster_key(record) or url
         if separate_f1_sessions:
             key = (key, f1_session_stage(record, separate_personnel=separate_f1_personnel))
         exact_groups.setdefault(key, []).append(record)
