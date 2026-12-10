@@ -1054,6 +1054,8 @@ class RetainedRequestCache:
     def __init__(self):
         self._key = None
         self._requests = None
+        self._bound_key = None
+        self._bound = None
 
     @staticmethod
     def _history(issue_date, state_root):
@@ -1065,9 +1067,12 @@ class RetainedRequestCache:
         except OSError as exc:
             fail(f"cannot seal prior-issue inputs for recovery: {exc}")
 
+    def _input_key(self, issue_date, evidence_hash, state_root):
+        return (issue_date, evidence_hash, state_root.resolve(), self._history(issue_date, state_root))
+
     def requests(self, issue_date, evidence, evidence_hash, state_root):
-        history = self._history(issue_date, state_root)
-        key = (issue_date, evidence_hash, state_root.resolve(), history)
+        key = self._input_key(issue_date, evidence_hash, state_root)
+        history = key[-1]
         if self._key is None:
             requests = review_requests(issue_date, evidence, state_root)
             if self._history(issue_date, state_root) != history:
@@ -1077,6 +1082,20 @@ class RetainedRequestCache:
         elif key != self._key:
             fail("review inputs changed during saved-review recovery")
         return copy.deepcopy(self._requests)
+
+    def bind(self, packet, issue_date, evidence, evidence_hash, state_root):
+        # In one invocation the same sealed inputs are bound before inference
+        # and again for each final gate pass. Never reuse editorial output here.
+        packet_hash = hashlib.sha256(json.dumps(packet, ensure_ascii=False,
+                                                separators=(",", ":")).encode()).hexdigest()
+        key = (self._input_key(issue_date, evidence_hash, state_root), packet_hash)
+        if self._bound_key is None:
+            self._bound = bind_immutable_packet_requests(
+                packet, self.requests(issue_date, evidence, evidence_hash, state_root))
+            self._bound_key = key
+        elif key != self._bound_key:
+            fail("immutable packet or Evidence inputs changed during saved-review recovery")
+        return copy.deepcopy(self._bound)
 
 
 def apply_review(
@@ -1132,11 +1151,9 @@ def apply_review(
         fail("saved editor packet issue date does not match")
     if packet.get("evidence_sha256") != evidence_hash:
         fail("saved editor packet was generated from different Evidence")
-    requests = bind_immutable_packet_requests(
-        packet,
-        (retained_request_cache.requests(issue_date, evidence, evidence_hash, state_root)
-         if retained_request_cache is not None else review_requests(issue_date, evidence, state_root)),
-    )
+    requests = (retained_request_cache.bind(packet, issue_date, evidence, evidence_hash, state_root)
+                if retained_request_cache is not None else
+                bind_immutable_packet_requests(packet, review_requests(issue_date, evidence, state_root)))
     expected_ids = {str(request["request_id"]) for request in requests}
     supplied_ids = set(response_by_id)
     if expected_ids != supplied_ids:

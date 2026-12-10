@@ -19,10 +19,12 @@ def read(path):
 
 
 def stage_of(reason):
+    if reason.startswith(("reader_duplicate_conflict:", "duplicate_conflict:")):
+        return "reader_duplicate"
     if reason.startswith("source_recovery_required:"):
         return "source_recovery"
     if reason in {"local free-resource reserve exhausted", "inference time reserve exhausted",
-                  "UTC quota reset during run"}:
+                  "UTC quota reset during run"} or reason.startswith("Provider rate-limited this run;"):
         return "resource_or_time"
     if (reason in {"output exceeded the completion limit",
                    "each point needs Japanese text and exact source fact IDs"}
@@ -187,6 +189,7 @@ def triage(root, config_path, independent_path=None):
         "source_recovery": "retrieve_original_before_review",
         "resource_or_time": "wait_for_verified_capacity_then_resume_only_this_event",
         "editorial_or_validation": "repair_this_event_only_after_validation_diagnosis",
+        "reader_duplicate": "compare_original_events_before_merge_or_exclusion",
         "undetermined": "diagnose_stage_before_any_new_request",
     }
     for c in categories:
@@ -202,6 +205,7 @@ def triage(root, config_path, independent_path=None):
             followup.append("retrieve_missing_body_not_reedit")
         if stages.get("resource_or_time"): followup.append("reconcile_resources_before_resuming_pending_ids")
         if stages.get("editorial_or_validation"): followup.append("repair_targeted_validation_failure")
+        if stages.get("reader_duplicate"): followup.append("compare_duplicate_events_using_primary_evidence")
         if stages.get("undetermined"): followup.append("classify_unknown_editorial_stop")
         if ev["source_diagnostics"][c].get("weak_material_topics"):
             followup.append("compare_weak_topics_with_independent_primary_feeds")

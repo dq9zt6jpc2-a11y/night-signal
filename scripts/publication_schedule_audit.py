@@ -236,6 +236,14 @@ def main() -> int:
                           time.fromisoformat(operations["late_recovery_cutoff_jst"]))
         if decision["reason"] != reason:
             fail(f"{clock}: expected {reason}, got {decision['reason']}")
+        if clock == "19:15" and override.get("published"):
+            if not decision["deadline_missed"] or assess(
+                    {**report, **override, "confirmed_complete_by_deadline": True},
+                    now, timing.load_policy(),
+                    [time.fromisoformat(t) for t in operations["editor_owner_heartbeats_jst"]],
+                    operations["independent_editor_trial_budget_minutes"],
+                    time.fromisoformat(operations["late_recovery_cutoff_jst"]))["deadline_missed"]:
+                fail("a provisional edition must not mask a missed deadline")
     owner_heartbeats = operations.get("editor_owner_heartbeats_jst")
     if owner_heartbeats != ["16:00"]:
         fail("Web-owner heartbeat policy must contain the sole 16:00 JST primary")

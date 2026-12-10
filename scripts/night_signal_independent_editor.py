@@ -703,6 +703,32 @@ def inference_policy(policy):
     }
 
 
+FINALIZATION_INPUT = "candidate_review.unvalidated.json"
+FINALIZATION_BINDING = "finalization_input.json"
+
+
+def finalization_binding(edition, checkpoint_id, state_root, raw):
+    """Bind a complete but not yet validated draft to its exact work inputs."""
+    return {
+        "schema": "night-signal-finalization-input-v1",
+        "issue_date": edition, "checkpoint_id": checkpoint_id,
+        "history": [list(pair) for pair in editor.RetainedRequestCache._history(edition, state_root)],
+        "review_sha256": hashlib.sha256(raw).hexdigest(),
+    }
+
+
+def restore_finalization_input(resume, edition, checkpoint_id, state_root):
+    """This never approves a draft: the caller must re-run every final gate."""
+    if resume is None:
+        return None
+    try:
+        raw = (resume / FINALIZATION_INPUT).read_bytes()
+        marker = editor.read_json(resume / FINALIZATION_BINDING)
+    except (OSError, ValueError, SystemExit):
+        return None
+    return raw if marker == finalization_binding(edition, checkpoint_id, state_root, raw) else None
+
+
 def run_review(packet_path: Path, evidence_path: Path, trial: Path, infer, *, sample: bool = False, history_commit: str = "", resume: Path | None = None, revision_base: Path | None = None, repair_manifest: Path | None = None) -> dict:
     packet = editor.read_json(packet_path)
     digest = hashlib.sha256(evidence_path.read_bytes()).hexdigest()
@@ -797,7 +823,8 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                 destination.write_bytes(prior_issue.read_bytes())
     evidence = editor.read_json(evidence_path)
     editor.evidence_store.validate_bundle(evidence, issue_date)
-    bound = editor.bind_immutable_packet_requests(packet, editor.review_requests(issue_date, evidence, state_root))
+    request_cache = editor.RetainedRequestCache()
+    bound = request_cache.bind(packet, issue_date, evidence, digest, state_root)
     validation_inputs = {}
     for request in bound:
         # Keep the original request-local evidence IDs when checking a single event.
@@ -844,6 +871,36 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
         identity.update(len(component).to_bytes(8, "big"))
         identity.update(component)
     checkpoint_id = identity.hexdigest()
+
+    review_path = trial / FINALIZATION_INPUT
+    def finalize():
+        print("Validating exact saved editorial decisions before release", flush=True)
+        receipt, validated_path = apply_retained_review(
+            issue_date, evidence_path=evidence_path, review_path=review_path, state_root=state_root,
+            isolate_duplicates=repair_manifest is None, request_cache=request_cache,
+        )
+        # Keep the source input bound to its marker for diagnosis/recovery.
+        # Atomically write the validated file from full gate output.
+        staged = trial / "candidate_review.ready.tmp"
+        staged.write_bytes(validated_path.read_bytes())
+        staged.replace(trial / "candidate_review.json")
+        return receipt
+
+    # Do not rematerialize an old draft over a reader-verified edition, or
+    # bypass scoped repair, late revision, or sample-mode requirements.
+    if (not sample and repair_manifest is None and revision_base is None
+            and resume is not None and (resume / FINALIZATION_BINDING).is_file()
+            and not (resume / "candidate_review.json").is_file()):
+        if (ROOT / "state" / issue_date / "editor_review.json").is_file():
+            raise ValueError("do not resume an unfinished finalization over a committed review")
+        retained = restore_finalization_input(resume, issue_date, checkpoint_id, state_root)
+        if retained is None:
+            raise ValueError("saved finalization input is unbound; no inference was started")
+        review_path.write_bytes(retained)
+        editor.write_json_atomic(trial / FINALIZATION_BINDING,
+                                 finalization_binding(issue_date, checkpoint_id, state_root, retained))
+        print("Resuming exact editorial finalization without inference", flush=True)
+        return finalize()
 
     # Reuse only the failure classification, never an unchecked draft. The
     # archived packet must exactly match the issue before using even this hint.
@@ -1265,7 +1322,6 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
         {"request_id": request_id, "response": {"events": events}}
         for request_id, events in by_request.items()
     ]
-    review_path = trial / "candidate_review.unvalidated.json"
     editor.write_json_atomic(review_path, {
         "contract": packet["contract"],
         "issue_date": issue_date,
@@ -1275,13 +1331,12 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
     })
     if repair is not None:
         scoped_repair.verify_delta(repair, original_review, review_path)
-    receipt, validated_path = apply_retained_review(
-        issue_date, evidence_path=evidence_path, review_path=review_path, state_root=state_root,
-        isolate_duplicates=repair is None,
-    )
+    elif revision_base is None:
+        editor.write_json_atomic(trial / FINALIZATION_BINDING, finalization_binding(
+            issue_date, checkpoint_id, state_root, review_path.read_bytes()))
+    receipt = finalize()
     if repair is not None:
         (trial / "scoped_repair.json").write_bytes(repair_manifest.read_bytes())
-    validated_path.replace(trial / "candidate_review.json")
     return receipt
 
 
@@ -1379,9 +1434,11 @@ def with_pending_review_targets(review, targets):
     return {**review, "responses": responses}
 
 
-def apply_retained_review(edition, *, evidence_path, review_path, state_root, isolate_duplicates):
+def apply_retained_review(edition, *, evidence_path, review_path, state_root,
+                          isolate_duplicates, request_cache=None):
     """Reuse the retained draft and return the exact path bound to the receipt."""
-    request_cache = editor.RetainedRequestCache() if isolate_duplicates else None
+    if request_cache is None and isolate_duplicates:
+        request_cache = editor.RetainedRequestCache()
 
     def apply(path):
         return editor.apply_review(

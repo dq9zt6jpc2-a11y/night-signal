@@ -383,6 +383,43 @@ def release_status(current, feedback):
             "confirmed_complete_by_deadline": complete and deadline_met}
 
 
+def verified_coverage_work(root, issue_date, reader_receipt):
+    """Return work to do, not a coverage score, for this reader-verified edition."""
+    from night_signal_coverage_triage import triage
+    if not verified_reader_receipt(reader_receipt, issue_date):
+        return {"status": "unverified_reader"}
+    base = root / "state" / issue_date
+    # The independent publication audit emitted the exact state hashes while
+    # it checked the reader files. Don't diagnose a later or previous edition.
+    chain = reader_receipt.get("edition_chain") or {}
+    binding = chain.get("artifact_binding") or {}
+    try:
+        from hashlib import sha256
+        actual_hash = sha256((base / "issue.json").read_bytes()).hexdigest()
+        if actual_hash != (binding.get("sha256") or {}).get("issue.json"):
+            return {"status": "unbound_reader_edition"}
+        report = triage(base, root / "config" / "night_signal_coverage.json")
+        if (report["issue_sha256"] != actual_hash
+                or report["pending_events"] != reader_receipt.get("pending_editorial_events")):
+            return {"status": "ledger_differs_from_reader"}
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return {"status": "coverage_ledger_unavailable", "error_type": type(exc).__name__}
+    rows = {}
+    for category, row in report["rows"].items():
+        rows[category] = {
+            "candidate_events": row["candidate_events"],
+            "published_details": row["published_details"],
+            "unresolved_query_observations": len(row["unresolved_query_observations"]),
+            "unresolved_collected_body_urls": len(row["unresolved_collected_body_urls"] or []),
+            "editorial_pending": row["editorial_pending"],
+            "pending_work": [{k: w[k] for k in ("request_id", "event_id", "next_action")}
+                             for w in row["pending_work"]],
+        }
+    return {"status": "bound", "issue_sha256": actual_hash,
+            "evidence_sha256": report["evidence_sha256"], "categories": rows,
+            "independent_coverage": "unmeasured"}
+
+
 def publication_audit(issue_date: str) -> tuple[bool, str, dict]:
 
     result = subprocess.run(
@@ -447,6 +484,7 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
         )
         feedback = remote_json(repository, f"night-signal-feedback-{issue_date}", f"cloud-feedback/{issue_date}/status.json")
         result.update(release_status(current_receipt, feedback))
+        result["coverage_work"] = verified_coverage_work(ROOT, issue_date, current_receipt)
         result["published_independent_run_id"] = str((feedback or {}).get("independent_run_id", ""))
         # An interactive correction is not an independent editor checkpoint.
         # Never reuse an old model artifact to undo a reader-verified correction.
