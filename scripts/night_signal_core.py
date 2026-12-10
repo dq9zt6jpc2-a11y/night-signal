@@ -6740,6 +6740,11 @@ def normalize_result(
             for fact, (_, point_ids, _, _) in zip(facts, point_values)
         ]
         category_label = str(category.get("label", ""))
+        required_scope_diagnostics = claim_boundaries.required_reader_scope(
+            category_label, issue_date, title,
+            [(index - 1, point, ids) for index, point, ids, _, _ in indexed_point_values],
+            records_by_id,
+        )
         active_business_scope = category_label == "SoftBank" and issue_date >= business_scope.ACTIVATION_DATE
         softbank_points = [
             index - 1 for index, point, ids, _, _ in indexed_point_values
@@ -6765,6 +6770,7 @@ def normalize_result(
             )),
             ("reported_directive_claim_mismatch",
              bool(directive_point_diagnostics)),
+            (claim_boundaries._SCOPE_REJECTION, bool(required_scope_diagnostics)),
             ("invalid_summary_point", invalid_point_shape),
             ("subject_collision_v2", issue_date >= EDITOR_SCOPE_POLICY_V2_FROM and known_subject_mismatch_v2(str(category.get("label", "")), title)),
             ("subject_collision_v3", not active_business_scope and issue_date >= EDITOR_SCOPE_POLICY_V3_FROM and known_subject_mismatch_v3(
@@ -6895,6 +6901,7 @@ def normalize_result(
                     "unsupported_facts": unsupported_facts,
                     "unsupported_point_indexes": sorted(set(unsupported_point_indexes) | set(softbank_points)),
                     **({"directive_point_diagnostics": directive_point_diagnostics} if directive_point_diagnostics else {}),
+                    **({"required_scope_diagnostics": required_scope_diagnostics} if required_scope_diagnostics else {}),
                     "invalid_summary_points": invalid_summary_points,
                     "invalid_source_fact_ids": sorted(invalid_source_fact_ids),
                     "uncovered_source_fact_ids": sorted(uncovered_source_fact_ids),

@@ -127,5 +127,82 @@ class BoundaryTest(unittest.TestCase):
         self.assertNotIn("must not leak", repr(result))
 
 
+
+class ActualReaderScopeTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sha = "2a838ecebd3df5367766cc0c9a0cbc8e0c2debf6"
+        def read(name):
+            return json.loads(subprocess.check_output(
+                ["git", "show", f"{sha}:state/2026-12-10/{name}.json"]))
+        packet, review, evidence, issue = (read(n) for n in ("editor_packet", "editor_review", "evidence", "issue"))
+        assert packet["evidence_sha256"] == review["evidence_sha256"]
+        cls.packet = {(request["request_id"], event["id"]): event
+                      for request in packet["requests"] for event in request["payload"]["events"]}
+        cls.review = {(request["request_id"], event["event_id"]): event
+                      for request in review["responses"] for event in request["response"]["events"]}
+        cls.records = evidence["categories"]["OpenAI"]["records"]
+        cls.cards = issue["cards"]
+
+    def test_published_incidents_through_real_normalizer_and_scope_only_repair(self):
+        targets = [
+            (("openai-02-b4c29db602585951", "g007"), "india_trial_audience", None),
+            (("openai-04-44b5b8f2bfd351f8", "g010"), "onsite_water_measurement", 2),
+        ]
+        contract = core.configured_category_contracts()["OpenAI"]
+        for key, code, point in targets:
+            with self.subTest(key=key):
+                event = deepcopy(self.review[key])
+                item = event["items"][0]
+                item["event_id"] = key[1]
+                refs = {ref for point in item["summary_points"] for ref in point["evidence_ids"]}
+                entries = [(e["id"], {**next(record for record in self.records
+                            if core.record_public_title(record) == e["title"]), "_editor_event_id": key[1]})
+                           for e in self.packet[key]["evidence"] if e["id"] in refs]
+                def normalized(one):
+                    return core.normalize_result({"items": [one]}, contract, "2026-12-10",
+                        [record for _, record in entries], require_source_fact_coverage=True, evidence_entries=entries)
+                original = normalized(item)
+                self.assertFalse(original["rejected_items"])
+                with patch.object(boundary, "AUDIENCE_MEASUREMENT_SCOPE_FROM", "2026-12-10"):
+                    checked = normalized(item)
+                    rejection, = checked["rejected_items"]
+                    self.assertEqual(rejection["required_scope_diagnostics"],
+                                     [{"code": code, "point_index": point}])
+                    fixed = boundary.repair_required_reader_scope({"events": [event]}, [rejection])
+                    self.assertIsNotNone(fixed)
+                    revised = fixed["events"][0]["items"][0]
+                    self.assertEqual(len(item["summary_points"]), len(revised["summary_points"]))
+                    for old_point, new_point in zip(item["summary_points"], revised["summary_points"]):
+                        self.assertEqual(old_point["source_fact_ids"], new_point["source_fact_ids"])
+                        self.assertEqual(old_point["evidence_ids"], new_point["evidence_ids"])
+                    self.assertFalse(normalized(revised)["rejected_items"], normalized(revised).get("rejected_items"))
+                candidate = deepcopy(rejection)
+                candidate["reasons"].append("unsupported_title")
+                self.assertIsNone(boundary.repair_required_reader_scope({"events": [event]}, [candidate]))
+
+    def test_only_two_of_thirty_seven_reader_cards_are_flagged(self):
+        known = {"auto-20977bc39714-2026-12-10.html", "auto-4e6941e53e8e-2026-12-10.html"}
+        seen = set()
+        self.assertEqual(len(self.cards), 37)
+        for card in self.cards:
+            sources = {str(i): rec for i, rec in enumerate(card["detail"]["sources"])}
+            if boundary.required_reader_scope(card["category"], "2026-12-11", card["title"],
+                                      [(0, card["summary"], list(sources))], sources):
+                seen.add(card["detail"]["slug"])
+        self.assertEqual(seen, known)
+
+    def test_unrelated_source_and_qualifier_controls(self):
+        known = {"a": {"url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"},
+                 "unknown": {"url": "https://example.org/how-much-water-and-electricity-does-ai-use/"},
+                 "regional": {"url": "https://help.openai.com/ja-jp/articles/20001631-chatgpt-go-india-trial-renewals-and-continuation-offers"}}
+        def rule(title, point, ids):
+            return boundary.required_reader_scope("OpenAI", "2026-12-11", title, [(0, point, ids)], known)
+        self.assertFalse(rule("ChatGPT Goの有料更新", "無料期間後は有料", ["unknown"]))
+        self.assertFalse(rule("インドのChatGPT Goの有料更新", "無料期間後は有料", ["regional"]))
+        self.assertFalse(rule("水の調査", "データセンター内で直接消費した水は0.002ミリリットル", ["a"]))
+        self.assertFalse(rule("水の調査", "水は0.002ミリリットル", ["unknown"]))
+        self.assertFalse(rule("水の調査", "水は10.002ミリリットル", ["a"]))
+
 if __name__ == "__main__":
     unittest.main()
