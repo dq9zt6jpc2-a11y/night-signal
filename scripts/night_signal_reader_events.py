@@ -147,6 +147,19 @@ VERIFIED_ORIGINS = (
 _PRIORITY = {"top": 0, "priority": 1, "standard": 2}
 _TRACKING = {"fbclid", "gclid"}
 _ACTIVATION_DATE = "2026-12-04"
+_FACT_PROOF_FROM = "2026-12-11"
+# These are conservative headline distinctions, NOT semantic equivalence rules.
+# Separate a future date, plan, decision, execution, cancellation or correction.
+_HEADLINE_STAGES = tuple(re.compile(x) for x in (
+    r"予定|見通し|計画|へ(?:$|[、。 ]|\s)|見込み|検討|協議|交渉|\bplan(?:s|ned)?\b|\btalks\b",
+    r"発表|公表|発行|告知|\bannounc(?:e|es|ed|ement)\b",
+    r"承認|決定|合意|締結|契約|\bapprov(?:e|es|ed|al)\b|\bagreement\b",
+    r"開始|開設|発売|就任|稼働|着工|着陸|打ち上げ|\blaunch(?:es|ed)?\b|\bstart(?:s|ed)?\b",
+    r"完了|完売|引き渡し|閉幕|決着|\bcomplet(?:e|es|ed|ion)\b|\bclosed\b",
+    r"中止|停止|打ち切|撤回|失敗|延期|辞退|解除|\bcancell?ed\b|\bpostponed\b",
+    r"更新|延長|改定|訂正|追加|修正|変更|再開|\bupdate[sd]?\b|\bextend(?:s|ed)?\b",
+    r"未発表|未決定|見送り|否定|せず|しない|不成立|反対|拒否|異議|\bnot\b|\bdeny|\bdenied\b",
+))
 
 
 def normalize(text):
@@ -217,6 +230,56 @@ def exact_reissue_keys(card):
     return set()
 
 
+def normalize_proven_fact(fact):
+    # Never remove words, ordinal markers, decimal points, signs or units.
+    return re.sub(r"\s+", " ", normalize(fact)).rstrip("。")
+
+
+def bound_fact_reissue_keys(card):
+    """Conservative proof for different titles: same assertions from one common article."""
+    urls = set(article_urls(card))
+    basis = card["detail"].get("summary_basis", {})
+    facts = basis.get("confirmed_facts")
+    bindings = basis.get("fact_sources")
+    title = normalize(card["title"])
+    stages = tuple(i for i, pattern in enumerate(_HEADLINE_STAGES) if pattern.search(title))
+    change = card.get("change_class")
+    if not any(i < 7 for i in stages) or not change or not isinstance(facts, list) or not isinstance(bindings, list):
+        return set()
+    if len(facts) < 2 or len(facts) != len(bindings) or not all(isinstance(f, str) for f in facts):
+        return set()
+    asserted = tuple(normalize_proven_fact(f) for f in facts)
+    if len(set(asserted)) != len(asserted) or any(len(f) < 18 for f in asserted):
+        return set()
+    # Require a nontrivial phrase from the same lead fact in both titles.
+    # Pairs matching only generic action words or only background facts stay separate.
+    plain = lambda v: re.sub(r"[\W_]+", "", v)
+    h, lead = plain(title), plain(asserted[0])
+    anchors = {h[i:i+8] for i in range(max(0, len(h)-7))
+               if h[i:i+8] in lead and sum(c.isalpha() for c in h[i:i+8]) >= 5}
+    if not anchors:
+        return set()
+    # One common article must back *every* assertion on both cards. Never
+    # promote a common background citation or a transitive A→B→C match.
+    expected = set(facts)
+    for item in bindings:
+        if not isinstance(item, dict) or not isinstance(item.get("fact"), str) or item["fact"] not in expected:
+            return set()
+        expected.remove(item["fact"])
+        refs = item.get("source_urls")
+        if not isinstance(refs, list) or not all(isinstance(url, str) for url in refs):
+            return set()
+        urls.intersection_update(article_urls({"detail": {"sources": [{"url": u} for u in refs]}}))
+        if not urls:
+            return set()
+    # Different headline numbers, times or currencies may be a new milestone
+    # even when the two cards share the same background evidence.
+    number_context = tuple(re.findall(r"[+−-]?\d[\d,.]*(?:[%年月日回個件人台万億兆倍]|usd|eur|円|ドル)?|[$¥€£]", title))
+    return {("bound_facts", card["source_published_date"], change, stages,
+             number_context, asserted[0], tuple(sorted(asserted)), url, anchor)
+            for url in urls for anchor in anchors}
+
+
 def lead_rank(card, identity, issue_date=""):
     rule = verified_origin(card, issue_date)
     if rule and rule.key == identity:
@@ -257,6 +320,32 @@ def group_reader_events(issue_date, cards):
             clusters.append({"identity": identity, "keys": keys, "cards": [card]})
             continue
         group["cards"].append(card)
+    if issue_date >= _FACT_PROOF_FROM:
+        # Preserve all existing adjudicated and exact-headline groups. New
+        # evidence-based groups may use only ungrouped cards, so a weaker
+        # match cannot change or bridge a previously verified cluster.
+        merged = []
+        by_fact = {}
+        for group in clusters:
+            if group["identity"] or len(group["cards"]) != 1:
+                merged.append(group)
+                continue
+            card = group["cards"][0]
+            keys = bound_fact_reissue_keys(card)
+            candidates = {i for key in keys for i in by_fact.get(key, ())}
+            if not candidates:
+                idx = len(merged)
+                merged.append({**group, "keys": keys})
+                for key in keys:
+                    by_fact.setdefault(key, set()).add(idx)
+            else:
+                idx = min(candidates)
+                match = merged[idx]
+                for key in match["keys"] - keys:
+                    by_fact[key].discard(idx)
+                match["keys"] &= keys
+                match["cards"].append(card)
+        clusters = merged
     display, audit = [], []
     for group in clusters:
         members = group["cards"]
@@ -277,7 +366,9 @@ def group_reader_events(issue_date, cards):
                         "_reader_related": [card["detail"]["slug"] for card in related],
                         "_reader_event_kind": remark})
         origin_trace = {"verified_origin": rule.origin} if rule else {}
-        audit.append({"rule": identity or "same_date_source_and_headline", **origin_trace,
+        has_exact_title = any(len(key) == 3 for key in group["keys"])
+        generic_rule = "same_date_source_and_headline" if has_exact_title else "same_date_source_and_bound_facts"
+        audit.append({"rule": identity or generic_rule, **origin_trace,
                       "lead": representative["detail"]["slug"],
                       "related": [card["detail"]["slug"] for card in related]})
     return display, audit
