@@ -2,13 +2,13 @@
   "contract": "night-signal-archive-correction-v1",
   "delivery": "next_archive_window",
   "issue_date": "2026-12-10",
-  "source_commit": "c60f0f198ac5f268cd6f4e9d86a1c30e7cf75510",
+  "source_commit": "2d369d6c034249ff17e87f9813d1480b86ccbeb7",
   "patch": {
     "contract": "night-signal-operator-correction-v1",
     "issue_date": "2026-12-10",
     "provenance": "interactive-editorial-audit",
     "base_review_blob": "fd4866dbc68c2c4b0034db7778b2e8f059fd7333",
-    "source_commit": "c60f0f198ac5f268cd6f4e9d86a1c30e7cf75510",
+    "source_commit": "2d369d6c034249ff17e87f9813d1480b86ccbeb7",
     "manual_published_defect_replay": true,
     "changes": [
       {
