@@ -2669,6 +2669,61 @@ def record_evidence_depth(title: str, record: dict[str, Any]) -> str:
     return "none"
 
 
+SPACEX_AVIATION_SCOPE_FROM = "2026-12-11"
+_FALCON_AIRCRAFT_ENTITY = re.compile(
+    r"\bFalcon\s+(?:Technic|Luxe|Aviation(?:\s+Services)?)\b|"
+    r"ファルコン[・\s]*(?:テクニック|リュクス|アビエーション)|"
+    r"\b(?:Dassault\s+Falcon|Falcon\s+(?:2000|900|6X|7X|8X|10X))\b|"
+    r"ダッソー[・\s]*ファルコン",
+    re.I,
+)
+_CIVIL_AIRCRAFT_EVENT = re.compile(
+    r"\b(?:business aviation|business jets?|charter (?:jets?|operators?)|"
+    r"aircraft (?:maintenance|modifications?)|Challenger\s*605|Gogo(?:\s+Galileo)?\s+HDX)\b|"
+    r"チャレンジャー\s*605|ビジネスジェット|機内\s*Wi[-‐ ]?Fi|航空機整備",
+    re.I,
+)
+_FALCON_SPACE_EVENT = re.compile(
+    r"(?<![A-Za-z0-9])(?:SpaceX|Starlink|Starship|Falcon\s*(?:9|Heavy)|Dragon\s+(?:capsule|spacecraft))(?![A-Za-z0-9])|"
+    r"スペース\s*[XＸ]|スターリンク|スターシップ|ファルコン[・\s]*(?:[9９]|ヘビー)|"
+    r"ドラゴン宇宙船",
+    re.I,
+)
+
+
+def spacex_aviation_name_collision(category_label: str, title: str, source_titles: list[str], issue_date: str, source_context: str = "") -> bool:
+    """Reject grounded civil-aviation namesakes, not articles merely missing a watch tag."""
+    if category_label != "SpaceX" or issue_date < SPACEX_AVIATION_SCOPE_FROM:
+        return False
+    title = unicodedata.normalize("NFKC", title)
+    titles = [unicodedata.normalize("NFKC", value) for value in source_titles]
+    if not _FALCON_AIRCRAFT_ENTITY.search(title):
+        return False
+    # Corroborate the civil subject in a single cited headline; a watch-topic label
+    # or an incidental term in another source does not identify the contracting parties.
+    corroborated = [value for value in titles
+                    if _FALCON_AIRCRAFT_ENTITY.search(value) and _CIVIL_AIRCRAFT_EVENT.search(value)]
+    specific_aviation = _CIVIL_AIRCRAFT_EVENT.search(title) or _CIVIL_AIRCRAFT_EVENT.search(source_context)
+    # The original release title may name the parties and venue but omit the aircraft model.
+    known_party = any(_FALCON_AIRCRAFT_ENTITY.search(value) for value in titles)
+    if not (corroborated or (specific_aviation and known_party)):
+        return False
+    # Allow a real business link only when the same source headline or a
+    # single source sentence actually couples the aircraft party to it.
+    source_sentences = re.split(r"[.!?。！？\n]+", source_context)
+    direct_body_link = any(
+        _FALCON_AIRCRAFT_ENTITY.search(value) and _FALCON_SPACE_EVENT.search(value)
+        and re.search(r"\b(?:install\w*|integrat\w*|contract\w*|selected|partner\w*)\b|搭載|設置|契約|提携", value, re.I)
+        for value in source_sentences
+    )
+    if direct_body_link and (title in titles or _FALCON_SPACE_EVENT.search(title)):
+        return False
+    return not (_FALCON_SPACE_EVENT.search(title) and any(
+        _FALCON_AIRCRAFT_ENTITY.search(value) and _FALCON_SPACE_EVENT.search(value)
+        for value in titles
+    ))
+
+
 EDITOR_SCOPE_POLICY_V2_FROM = "2026-12-01"
 
 def known_subject_mismatch_v2(category_label: str, title: str) -> bool:
@@ -2778,6 +2833,7 @@ def publication_evidence_record(
         not title
         or not excerpt
         or (active_business_scope and business_scope.source_reason(title, editor_source_text(record, 2200)))
+        or spacex_aviation_name_collision(category_label, title, [title], issue_date, excerpt)
         or (issue_date >= EDITOR_SCOPE_POLICY_V2_FROM and known_subject_mismatch_v2(category_label, title))
         or (not active_business_scope and issue_date >= EDITOR_SCOPE_POLICY_V3_FROM and known_subject_mismatch_v3(category_label, title))
         or (issue_date >= EDITOR_PUBLISHER_CHROME_V4_FROM and known_subject_mismatch_v4(category_label, title, excerpt))
@@ -6703,6 +6759,10 @@ def normalize_result(
                  str(category.get("label", "")), title, point_texts,
                  [*(record_public_title(record) for record in source_records), *exact_cited_source_facts],
              )),
+            ("spacex_aviation_name_collision", spacex_aviation_name_collision(
+                category_label, title, [record_public_title(record) for record in source_records], issue_date,
+                "\n".join(exact_cited_source_facts),
+            )),
             ("reported_directive_claim_mismatch",
              bool(directive_point_diagnostics)),
             ("invalid_summary_point", invalid_point_shape),
@@ -7132,6 +7192,19 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
 
 
 def self_test() -> None:
+    aviation_release = "Falcon Technic Signs Agreement with Aviation Services Management at MEBAA 2026"
+    aviation_card = "Falcon Technic、ASM Air向けチャレンジャー605改造とGogo HDX Wi-Fi設置契約を締結"
+    assert spacex_aviation_name_collision("SpaceX", aviation_card, [aviation_release], "2026-12-11")
+    assert spacex_aviation_name_collision("SpaceX", aviation_release, [aviation_release], "2026-12-11",
+                                          "ASM selected Falcon Technic to modify its Challenger 605")
+    aviation_search = "Falcon Technic to modify Challenger 605 and install Gogo HDX"
+    assert spacex_aviation_name_collision("SpaceX", aviation_search, [aviation_search], "2026-12-11")
+    assert spacex_aviation_name_collision("SpaceX", aviation_card + "（Starlink）", [aviation_release, "Unrelated SpaceX launches a Starlink mission"], "2026-12-11")
+    assert spacex_aviation_name_collision("SpaceX", "Dassault Falcon 8X business jet maintenance", ["Dassault Falcon 8X business jet maintenance"], "2026-12-11")
+    assert not spacex_aviation_name_collision("SpaceX", "Falcon 9が衛星を打ち上げ", ["Falcon 9 Launch"], "2026-12-11")
+    assert not spacex_aviation_name_collision("SpaceX", "Falcon Technic、機内Starlink設置で契約", ["Falcon Technic signs contract to install Starlink on business jets"], "2026-12-11")
+    assert not spacex_aviation_name_collision("SpaceX", aviation_card, [aviation_release], "2026-12-10")
+    assert not spacex_aviation_name_collision("Honda", aviation_card, [aviation_release], "2026-12-11")
     assert known_subject_mismatch_v2("SpaceX", "FALCON署名方式の量子耐性が完全に証明され、NIST標準化への道が開かれる")
     assert known_subject_mismatch_v3("SpaceX","AWS re:InventでFalcon Cloud Securityのアップグレードを発表")
     assert not known_subject_mismatch_v3("SpaceX","SpaceXとCrowdStrikeがセキュリティ契約を締結")
