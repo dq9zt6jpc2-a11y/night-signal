@@ -1,0 +1,24 @@
+{
+  "contract": "night-signal-archive-correction-v1",
+  "delivery": "next_archive_window",
+  "issue_date": "2026-12-10",
+  "source_commit": "c60f0f198ac5f268cd6f4e9d86a1c30e7cf75510",
+  "patch": {
+    "contract": "night-signal-operator-correction-v1",
+    "issue_date": "2026-12-10",
+    "provenance": "interactive-editorial-audit",
+    "base_review_blob": "fd4866dbc68c2c4b0034db7778b2e8f059fd7333",
+    "source_commit": "c60f0f198ac5f268cd6f4e9d86a1c30e7cf75510",
+    "manual_published_defect_replay": true,
+    "changes": [
+      {
+        "request_id": "spacex-03-e9e1332557c5ff7f",
+        "event_id": "g007",
+        "previous_decision": "publish",
+        "previous_title": "Falcon Technic、ASM Air向けチャレンジャー605改造とGogo HDX Wi-Fi設置契約を締結",
+        "decision": "wrong_entity_or_category",
+        "reason": "原典はFalcon TechnicとAviation Services Management (ASM)によるBombardier Challenger 605改造・Gogo HDX搭載契約で、ASM Airは運航会社。SpaceX、Starship、Starlinkが契約・搭載・機材に関与した根拠はない。事実誤認を別カテゴリへ移さず該当1件だけを掲載対象から除外する。"
+      }
+    ]
+  }
+}
