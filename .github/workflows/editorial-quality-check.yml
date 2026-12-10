@@ -13,6 +13,7 @@ on:
       - 'scripts/night_signal_model_budget.py'
       - 'scripts/test_model_budget.py'
       - 'scripts/test_review_reservation_settlement.py'
+      - 'scripts/test_night_signal_repair_checkpoint.py'
       - 'scripts/test_root_cause_contracts.py'
       - 'scripts/test_night_signal_financial_scales.py'
       - 'scripts/test_editor_project_identity.py'
@@ -251,6 +252,8 @@ jobs:
         run: PYTHONPATH=scripts python3 scripts/test_model_budget.py
       - name: Test editor attempts wait for settled free-budget charges
         run: PYTHONPATH=scripts python3 scripts/test_review_reservation_settlement.py
+      - name: Reuse a narrowly repairable draft after a simulated capacity stop
+        run: PYTHONPATH=scripts python3 scripts/test_night_signal_repair_checkpoint.py
       - name: Replay December 1 verified editorial audit without changing sealed Evidence
         run: |
           PYTHONPATH=scripts python3 - <<'PY'

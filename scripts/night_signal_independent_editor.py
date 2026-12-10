@@ -1191,6 +1191,10 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
 
             def infer_repair(instruction, payload):
                 nonlocal saved_draft
+                # Preserve the bound, still-unvalidated draft before any narrow
+                # repair can be denied or interrupted. A continuation must run
+                # the same validator; this is never an accepted response.
+                save_for_repair(response)
                 try:
                     return infer(instruction, payload)
                 except (TimeoutError, ProviderTransportError, json.JSONDecodeError):
@@ -1241,6 +1245,7 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                     points = items[0]["summary_points"]
                     cited = {ref for point in points for ref in point["evidence_ids"]}
                     titles = [row["title"] for row in source_event["evidence"] if row["id"] in cited]
+                    original_title = items[0]["title"]
                     for title in dict.fromkeys(titles):
                         if not re.search(r"[ぁ-んァ-ヶ一-龯]", title):
                             continue
@@ -1251,6 +1256,8 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                             continue
                         break
                     else:
+                        # Do not checkpoint an alternative that already failed.
+                        items[0]["title"] = original_title
                         if not reserve_segment():
                             raise
                         repair = infer_repair(
