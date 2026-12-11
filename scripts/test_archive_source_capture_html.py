@@ -2,6 +2,7 @@
 """Read-only historical HTML capture, using a simulated opt-in and publisher response."""
 
 import hashlib
+import subprocess
 import tempfile
 import unittest
 from datetime import datetime
@@ -40,8 +41,20 @@ def html(*, body=BODY, date="2026年12月4日", title="Astemo publishes SDV upda
 
 
 def frozen_hashes():
-    return {n: hashlib.sha256((ROOT/"state"/ISSUE/n).read_bytes()).hexdigest()
-            for n in capture.recovery.NAMES}
+    # Archive state can be pruned from HEAD; the immutable source commit is
+    # the fixture and must remain available in the git history.
+    return {
+        name: hashlib.sha256(subprocess.check_output(
+            ["git", "show", f"{FROZEN_COMMIT}:state/{ISSUE}/{name}"], cwd=ROOT
+        )).hexdigest()
+        for name in capture.recovery.NAMES
+    }
+
+
+def checkout_state():
+    paths = [ROOT / ".night-signal-issue-date"]
+    paths.extend(ROOT / "state" / ISSUE / name for name in capture.recovery.NAMES)
+    return {path: path.read_bytes() if path.exists() else None for path in paths}
 
 
 def request():
@@ -54,7 +67,7 @@ def request():
 class ArchiveHtmlCaptureTest(unittest.TestCase):
     def test_readonly_receipt_bound_to_real_frozen_event_with_simulated_transport_and_time(self):
         spec = request()
-        marker = (ROOT/".night-signal-issue-date").read_bytes()
+        before = checkout_state()
         with tempfile.TemporaryDirectory() as tmp, patch.object(
             capture.core, "load_object", return_value=REGISTRY,
         ), patch.object(capture.recovery, "direct_source_bytes", return_value=(html(), MIME, URL)) as transport:
@@ -72,8 +85,7 @@ class ArchiveHtmlCaptureTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "after the original issue date"):
                 capture.capture(ROOT, spec, Path(tmp)/"same-day", now=MOCK_SAME_DAY)
             self.assertEqual(transport.call_count, 1)
-        self.assertEqual(frozen_hashes(), spec["base_sha256"])
-        self.assertEqual((ROOT/".night-signal-issue-date").read_bytes(), marker)
+        self.assertEqual(checkout_state(), before)
 
     def extract(self, raw, *, publisher=PUBLISHER, requested=URL, resolved=URL):
         return capture.extract_historical_html(raw, MIME, requested, resolved, publisher)
