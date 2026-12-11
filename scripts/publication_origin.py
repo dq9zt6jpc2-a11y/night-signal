@@ -10,6 +10,15 @@ def resolve(event, temp):
     run = event["workflow_run"]
     name = run.get("name")
     dates = []
+    path = run.get("path")
+    producer_paths = {
+        ".github/workflows/unattended-collection.yml": "NIGHT SIGNAL Evidence Collection",
+        ".github/workflows/cloud-review-publish.yml": "Publish reviewed NIGHT SIGNAL",
+    }
+    # Actions can expose run-name in workflow_run.name as well as display_title;
+    # the source workflow path, unlike the friendly name, is invariant.
+    if path in producer_paths:
+        name = producer_paths[path]
     artifact = {"NIGHT SIGNAL Evidence Collection": "originating-issue/collection-issue-date",
                 "Publish reviewed NIGHT SIGNAL": "originating-review/reviewed-issue-date"}.get(name)
     if artifact:
@@ -45,6 +54,14 @@ if __name__ == "__main__":
                 try: resolve(event,root)
                 except ValueError: pass
                 else: raise AssertionError("ambiguous origin was accepted")
+            incident = run("Publish reviewed NIGHT SIGNAL main", "Publish reviewed NIGHT SIGNAL main")
+            incident["workflow_run"]["path"] = ".github/workflows/cloud-review-publish.yml"
+            assert resolve(incident, root) == "2026-11-30"
+            conflicting = run("Publish reviewed NIGHT SIGNAL main", "Publish reviewed NIGHT SIGNAL 2026-12-01")
+            conflicting["workflow_run"]["path"] = ".github/workflows/cloud-review-publish.yml"
+            try: resolve(conflicting, root)
+            except ValueError: pass
+            else: raise AssertionError("artifact disagreed with explicit date in a renamed run")
             review.unlink()
             assert resolve(run("Publish reviewed NIGHT SIGNAL","Publish reviewed NIGHT SIGNAL night-signal-review-2026-11-30","night-signal-review-2026-11-30"),root)=="2026-11-30"
             try: resolve(run("Publish reviewed NIGHT SIGNAL","Publish reviewed NIGHT SIGNAL main"),root)
