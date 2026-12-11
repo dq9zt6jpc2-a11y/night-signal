@@ -113,7 +113,8 @@ jobs:
           ${{ steps.initial.outputs.stage == 'evidence_missing' &&
               (github.event_name == 'schedule' ||
                (github.event_name == 'workflow_run' &&
-                github.event.workflow_run.name == 'NIGHT SIGNAL Evidence Collection' &&
+                (github.event.workflow_run.path == '.github/workflows/unattended-collection.yml' ||
+                 github.event.workflow_run.name == 'NIGHT SIGNAL Evidence Collection') &&
                 github.event.workflow_run.head_branch == 'main' &&
                 github.event.workflow_run.conclusion == 'failure')) }}
         env:
@@ -126,9 +127,38 @@ jobs:
           [[ "$ISSUE_DATE" == "$(TZ=Asia/Tokyo date +%F)" ]] || exit 0
           JST_MIDNIGHT="${ISSUE_DATE}T00:00:00+09:00"
           RUNS="$(gh run list --workflow unattended-collection.yml --branch main \
-            --created ">=$JST_MIDNIGHT" --limit 30 --json status,event)"
-          if jq -e 'length >= 30 or any(.[]; .status != "completed" or .event == "workflow_dispatch")' <<< "$RUNS" >/dev/null; then
-            exit 0
+            --created ">=$JST_MIDNIGHT" --limit 30 --json databaseId,status,event,conclusion)"
+          # Unknown/incomplete history never authorizes another collection.
+          jq -e 'type == "array" and length < 30 and
+            all(.[]; (.databaseId | type == "number" and . > 0) and
+              (.event | type == "string" and length > 0) and .status == "completed") and
+            ([.[].databaseId] | unique | length) == length' <<< "$RUNS" >/dev/null || exit 0
+          DISPATCHES="$(jq -c '[.[] | select(.event == "workflow_dispatch")]' <<< "$RUNS")"
+          if [[ "$DISPATCHES" != "[]" ]]; then
+            # At most one further dispatch, and only if the previous one
+            # conclusively failed before the actual source collection began.
+            PRIOR="$(jq -er 'select(length == 1 and .[0].conclusion == "failure") |
+              .[0].databaseId' <<< "$DISPATCHES")" || exit 0
+            REPO="$GITHUB_REPOSITORY"
+            META="$(gh api "repos/$REPO/actions/runs/$PRIOR")" || exit 0
+            jq -e --arg id "$PRIOR" '
+              (.id | tostring) == $id and
+              .path == ".github/workflows/unattended-collection.yml" and
+              .head_branch == "main" and .run_attempt == 1 and
+              .event == "workflow_dispatch" and .status == "completed" and
+              .conclusion == "failure"' <<< "$META" >/dev/null || exit 0
+            JOBS="$(gh api "repos/$REPO/actions/runs/$PRIOR/jobs?per_page=100")" || exit 0
+            jq -e '
+              .total_count as $n |
+              ($n | type == "number" and . > 0 and . < 100) and
+              (.jobs | type == "array" and length == $n) and
+              ([.jobs[] | select(.name == "collect" and .status == "completed")] |
+                length == 1 and (.[0] |
+                   .conclusion == "skipped" or
+                   (.conclusion == "failure" and
+                      ([.steps[]? | select(.name == "Collect complete web Evidence and prepare the Plus review packet")] |
+                        length == 1 and .[0].status == "completed" and .[0].conclusion == "skipped"))))
+            ' <<< "$JOBS" >/dev/null || exit 0
           fi
           # Collection may have finished between the initial audit and the run lookup.
           RECHECK="$RUNNER_TEMP/collection-recovery-recheck.json"
@@ -136,6 +166,14 @@ jobs:
           NOW_JST="$(TZ=Asia/Tokyo date +%H%M)"
           if [[ "$NOW_JST" -ge 1315 && "$NOW_JST" -le 1345 ]] &&
              jq -e '.stage == "evidence_missing"' "$RECHECK" >/dev/null; then
+            FRESH_RUNS="$(gh run list --workflow unattended-collection.yml --branch main \
+              --created ">=$JST_MIDNIGHT" --limit 30 --json databaseId,status,event,conclusion)"
+            FRESH_CANONICAL="$(jq -ceS 'sort_by(.databaseId)' <<< "$FRESH_RUNS")"
+            FIRST_CANONICAL="$(jq -ceS 'sort_by(.databaseId)' <<< "$RUNS")"
+            [[ "$FRESH_CANONICAL" == "$FIRST_CANONICAL" ]] || exit 0
+            NOW_JST="$(TZ=Asia/Tokyo date +%H%M)"
+            [[ "$NOW_JST" -ge 1315 && "$NOW_JST" -le 1345 ]] || exit 0
+            echo "No active collector or sealed Evidence; requesting the bounded collection fallback."
             gh workflow run unattended-collection.yml --ref main -f "issue_date=$ISSUE_DATE"
           fi
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline integration tests of bounded release recovery; never dispatch real workflows."""
 import json
+import hashlib
 import os
 from pathlib import Path
 import shutil
@@ -16,13 +17,13 @@ TREE = "a" * 40
 class RecoveryTest(unittest.TestCase):
     def run_case(self, *, published=False, complete=False, issue=TODAY,
                  committed=False, now="1800", releases=(), pages=(), editors=(),
-                 free=True, api_failure=False, failure="", source_id="", today=TODAY, published_source="", verified_publication="", operator_corrected=False, pages_status="deployment_failed", independent_quality_failed=False, editor_jobs=()):
+                 free=True, api_failure=False, failure="", source_id="", today=TODAY, published_source="", verified_publication="", operator_corrected=False, pages_status="deployment_failed", independent_quality_failed=False, editor_jobs=(), capacity_marker=None, epoch=3700):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
             binpath = path / "bin"
             binpath.mkdir()
             fake = {
-                "date": '#!/bin/bash\ncase "$1" in +%F) echo "$MOCK_DATE";; +%H%M) echo "$MOCK_TIME";; -d) echo "$MOCK_YESTERDAY";; *) exit 1;; esac\n',
+                "date": '#!/bin/bash\ncase "$1" in +%F) echo "$MOCK_DATE";; +%H%M) echo "$MOCK_TIME";; +%s) echo "$MOCK_EPOCH";; -d) echo "$MOCK_YESTERDAY";; *) exit 1;; esac\n',
                 "git": '#!/bin/bash\ncase "$1" in rev-parse) echo "$MOCK_TREE";; fetch) :;; *) exit 1;; esac\n',
                 "gh": '''#!/usr/bin/env python3
 import json, os, sys
@@ -30,6 +31,11 @@ a = sys.argv[1:]
 if a[:2] == ["run","list"]:
     if os.environ["MOCK_API_FAILURE"] == "true": sys.exit(1)
     print(os.environ["MOCK_" + a[a.index("--workflow")+1]])
+elif a[:2] == ["run","download"]:
+    marker = os.environ["MOCK_CAPACITY_MARKER"]
+    if marker == "null": sys.exit(1)
+    from pathlib import Path
+    (Path(a[a.index("--dir")+1]) / "supplement-backoff.json").write_text(marker)
 elif a[:2] == ["run","view"]:
     print(json.dumps({"status":"completed","conclusion":"failure","headSha":"a"*40,"jobs":[{"steps":[{"name":"Deploy manually with the GitHub Pages action","conclusion":"skipped"},{"name":"Deploy to GitHub Pages","conclusion":"failure"}]}]}))
 elif a[:1] == ["api"]:
@@ -61,7 +67,7 @@ else: sys.exit(2)
             log = path / "dispatch.jsonl"
             audit.write_text(json.dumps({"issue_date": issue, "published": published, "edition_complete": complete, "scoped_repair_run_id": failure, "scoped_repair_editor_id": source_id, "published_independent_run_id": published_source, "verified_publication_run_id":verified_publication,"operator_corrected":operator_corrected,"independent_review_quality_failed":independent_quality_failed}))
             env = dict(os.environ, PATH=str(binpath)+os.pathsep+os.environ["PATH"],
-                       MOCK_DATE=today, MOCK_YESTERDAY=TODAY if today == "2026-12-01" else "2026-11-29", MOCK_TIME=now, MOCK_TREE=TREE,
+                       MOCK_DATE=today, MOCK_YESTERDAY=TODAY if today == "2026-12-01" else "2026-11-29", MOCK_TIME=now, MOCK_TREE=TREE, MOCK_EPOCH=str(epoch), MOCK_CAPACITY_MARKER=json.dumps(capacity_marker),
                        MOCK_DISPATCH=str(log), MOCK_API_FAILURE=str(api_failure).lower(), MOCK_PAGES_STATUS=pages_status, GITHUB_REPOSITORY="test/repo",
                        FREE_AI_VERIFIED=str(free).lower(), AUTO_PUBLISH_ENABLED=str(free).lower(), CURRENT_VERIFIED_PUBLICATION_ID=verified_publication)
             env.update({"MOCK_cloud-review-publish.yml": json.dumps(releases),
@@ -82,6 +88,31 @@ else: sys.exit(2)
     def probe(self):
         return {"displayTitle": "Independent editor watchdog probe " + TODAY,
                 "databaseId": 123, "status": "completed", "conclusion": "success"}
+
+    def test_exact_429_supplement_resumes_once_only_after_provider_cooldown(self):
+        probe = self.probe()
+        previous = {**probe, 'displayTitle': 'Independent editor supplement ' + TODAY, 'databaseId': 456}
+        terminal = [{'name': 'publish_review', 'conclusion': 'success', 'steps': [
+            {'name': 'Acknowledge a retained edition without dispatching', 'conclusion': 'success'}]}]
+        marker = {'contract': 'night-signal-bound-supplement-backoff-v1', 'status': 429,
+                  'run_id': '456', 'issue_date': TODAY, 'retry_at': 3700,
+                  'base_issue_sha256': hashlib.sha256(b'{}').hexdigest()}
+        options = dict(published=True, committed=True, editors=[probe, previous],
+                       published_source='123', editor_jobs=terminal, capacity_marker=marker)
+        self.assertEqual(self.run_case(**options, epoch=3699)[0], [])
+        calls, handled = self.run_case(**options, epoch=3700)
+        self.assertTrue(handled)
+        self.assertEqual(calls, [['workflow', 'run', 'independent-editor-trial.yml', '--ref', 'main',
+                                  '-f', 'issue_date='+TODAY, '-f', 'resume_run_id=456', '-f', 'supplement=true']])
+        for key, value in [('run_id', '123'), ('status', 503), ('issue_date', '2026-11-29'),
+                           ('base_issue_sha256', 'f' * 64), ('retry_at', '3700')]:
+            with self.subTest(key=key):
+                self.assertEqual(self.run_case(**{**options, 'capacity_marker': {**marker, key: value}})[0], [])
+        self.assertEqual(self.run_case(**options, now='2045')[0], [])
+        self.assertEqual(self.run_case(**options, now='0430', today='2026-12-01')[0], [])
+        self.assertEqual(self.run_case(**options, epoch=3700, now='0429', today='2026-12-01')[0], calls)
+        self.assertEqual(self.run_case(**{**options, 'editors': [probe, previous, {**previous, 'databaseId': 789}]}
+                                      )[0], [])
 
     def test_dec03_known_independent_gate_failure_is_not_replayed(self):
         failed = {"displayTitle": "Publish reviewed NIGHT SIGNAL " + TODAY,

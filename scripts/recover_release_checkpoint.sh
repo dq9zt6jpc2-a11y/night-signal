@@ -127,6 +127,33 @@ if [[ "$published" == true && "$complete" != true &&
           and any(.steps[]?; .conclusion == "success" and
               (.name == "Acknowledge a retained edition without dispatching" or
                .name == "Dispatch validated publication directly")))' <<< "$jobs" >/dev/null; then
+      # No-op is terminal unless this exact issue/attempt carries a real 429.
+      # A second supplement consumes the entire exception, even if also throttled.
+      if [[ "$previous" == 1 && ( "$same_day" == true && "$now" < "2045" ||
+              "$same_day" != true && "$now" < "0430" ) ]] &&
+         jq -e 'any(.jobs[]; .name == "publish_review" and .conclusion == "success"
+             and any(.steps[]?; .name == "Acknowledge a retained edition without dispatching"
+             and .conclusion == "success"))' <<< "$jobs" >/dev/null; then
+        marker_dir="$(mktemp -d)"
+        if gh run download "$latest" --name independent-editor-supplement-backoff --dir "$marker_dir" >/dev/null 2>&1; then
+          sha="$(sha256sum "state/$issue_date/issue.json" | cut -d' ' -f1)"
+          if retry_at="$(jq -er --arg date "$issue_date" --arg run "$latest" --arg sha "$sha" '
+             select(.contract == "night-signal-bound-supplement-backoff-v1" and
+               .status == 429 and .issue_date == $date and .run_id == $run and .base_issue_sha256 == $sha)
+             | .retry_at | select(type == "number" and . > 0 and . < 4102444800 and . == floor)
+             ' "$marker_dir/supplement-backoff.json")"; then
+            rm -rf -- "$marker_dir"
+            if (( $(date +%s) >= retry_at )); then
+              echo "Provider cooldown elapsed; resuming the exact saved supplement once."
+              gh workflow run independent-editor-trial.yml --ref main -f "issue_date=$issue_date" -f "resume_run_id=$latest" -f supplement=true
+              exit 0
+            fi
+            echo "Provider Retry-After has not elapsed; no new inference."
+            exit 0
+          fi
+        fi
+        rm -rf -- "$marker_dir"
+      fi
       echo "The newest supplement has a completed handoff disposition; no duplicate dispatch."
       exit 0
     fi

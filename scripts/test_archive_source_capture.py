@@ -50,4 +50,24 @@ class CaptureTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 c.capture(ROOT,REQ,root/"wrong-date",now=datetime.fromisoformat("2026-11-28T18:00:00+09:00"))
 
+
+
+class BankOfJapanNoticeDateTest(unittest.TestCase):
+    def test_date_line_not_a_future_release_date_or_inferred_from_filename(self):
+        url = "https://www.boj.or.jp/statistics/outline/notice_2026/not261211a.pdf"
+        text = ("貸出約定平均金利の推移における一部系列の更新取止めについて\n\n"
+                "２０２６ 年 １２ 月 １１ 日\n日本銀行金融機構局\n\n"
+                "2027 年 5 月 25 日公表分をもって更新を取り止めます。\n"
+                "2027 年 5 月 26 日公表分をもって更新を終了します。\n")
+        self.assertEqual(c.pdf_publication_date(text, url).isoformat(), "2026-12-11")
+        for wrong_text, wrong_url in (
+            (text.replace("日本銀行金融機構局", "金融機構局"), url),
+            (text.replace("２０２６ 年 １２ 月 １１ 日", "発行日不明"), url),
+            (text, url.replace("www.boj.or.jp", "example.org")),
+            (text, url.replace("/statistics/outline/", "/unregistered/")),
+        ):
+            with self.subTest(url=wrong_url), self.assertRaises(ValueError):
+                c.pdf_publication_date(wrong_text, wrong_url)
+
+
 if __name__=="__main__": unittest.main()
