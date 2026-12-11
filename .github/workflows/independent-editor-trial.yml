@@ -30,6 +30,10 @@ on:
       resume_run_id:
         description: Optional prior trial run ID with editorial checkpoints
         type: string
+      finalization_only:
+        description: Revalidate the exact unfinished review, without any inference fallback
+        type: boolean
+        default: false
       late_sources:
         description: Safely re-edit same-day late official sources from an exact committed request
         type: boolean
@@ -160,11 +164,24 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           HISTORY_COMMIT: ${{ inputs.history_commit }}
           SAMPLE_ONLY: ${{ inputs.sample }}
+          FINALIZATION_ONLY: ${{ inputs.finalization_only }}
+          WATCHDOG_PROBE: ${{ inputs.watchdog_probe }}
+          QUALITY_REPAIR: ${{ inputs.quality_repair }}
+          SUPPLEMENT: ${{ inputs.supplement }}
+          RESUME_RUN_ID: ${{ inputs.resume_run_id }}
           LATE_SOURCES: ${{ inputs.late_sources }}
           NIGHT_SIGNAL_WORKERS_AI_TOKEN: ${{ secrets.NIGHT_SIGNAL_WORKERS_AI_TOKEN }}
           ISSUE_DATE: ${{ inputs.issue_date }}
         run: |
           args=()
+          if [[ "$FINALIZATION_ONLY" == true ]]; then
+            [[ "$GITHUB_REF_NAME" == main && "$WATCHDOG_PROBE" == true && "$SAMPLE_ONLY" == false &&
+               "$QUALITY_REPAIR" == false && "$SUPPLEMENT" == false && "$LATE_SOURCES" == false &&
+               "$RESUME_RUN_ID" =~ ^[0-9]+$ && -z "$HISTORY_COMMIT" ]]
+            PYTHONPATH=scripts python3 -c 'import sys; from pathlib import Path; import night_signal_independent_editor as e; sys.exit(0 if e.saved_reader_conflict_retry_ready(Path(sys.argv[1]),sys.argv[2],sys.argv[3],Path("state")) else 1)' \
+              "$RUNNER_TEMP/independent-editor-resume" "$ISSUE_DATE" "$RESUME_RUN_ID"
+            args+=(--finalization-only)
+          fi
           if [[ -n "$HISTORY_COMMIT" ]]; then
             [[ "$HISTORY_COMMIT" =~ ^[0-9a-f]{40}$ ]]
             git merge-base --is-ancestor "$HISTORY_COMMIT" origin/main
