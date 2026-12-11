@@ -266,12 +266,16 @@ jobs:
             and (.[0].cards == .[1].cards)
             and ((.[0] | keys_pending) == (.[1] | keys_pending))' "$base" "$result" || exit 0
           sha="$(sha256sum "$base" | cut -d' ' -f1)"
-          jq -e --arg date "$ISSUE_DATE" --arg run "$GITHUB_RUN_ID" --arg sha "$sha" '
+          if ! jq -e --arg date "$ISSUE_DATE" --arg run "$GITHUB_RUN_ID" --arg sha "$sha" '
             select(.status == 429 and (.retry_at | type == "number" and . > 0 and . == floor)) |
             {contract:"night-signal-bound-supplement-backoff-v1",status,retry_at,
-             issue_date:$date,run_id:$run,base_issue_sha256:$sha}' "$marker" > "$RUNNER_TEMP/supplement-backoff.json"
+             issue_date:$date,run_id:$run,base_issue_sha256:$sha}' "$marker" > "$RUNNER_TEMP/supplement-backoff.json"; then
+            echo "Cooldown receipt is unavailable; retain the validated no-op without retry."
+            exit 0
+          fi
           echo "ready=true" >> "$GITHUB_OUTPUT"
       - name: Preserve the validated supplement cooldown
+        continue-on-error: true
         if: steps.supplement_backoff.outputs.ready == 'true'
         uses: actions/upload-artifact@v7.0.1
         with:
