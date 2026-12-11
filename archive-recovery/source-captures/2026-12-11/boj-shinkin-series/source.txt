@@ -1,0 +1,224 @@
+「貸出約定平均金利の推移」における一部系列の更新取止めについて
+
+2026 年 12 月 11 日
+日本銀行金融機構局
+
+現在、本統計公表時に掲載しております、信用金庫・短期金利および長期金利
+（新規およびストック）については、2027 年 5 月 25 日公表分（27 年 3 月計
+数）をもって更新を取り止めます（別紙参照）。
+「時系列統計データ検索サイト」におきましても、2027 年 5 月 26 日公表分
+（27 年 3 月計数）をもって更新を終了いたします。詳細は以下のとおりです。
+▽時系列統計データ検索サイトにおける更新終了系列
+項目
+
+最終更新月
+
+新規／短期／信用金庫
+新規／長期／信用金庫
+ストック／短期／信用金庫
+
+時系列統計データ検索
+サイトの系列コード
+IR04’DLLR2CICR33
+
+27 年 3 月
+
+ストック／長期／信用金庫
+
+IR04’DLLR2CICR34
+IR04’DLLR2CICR31
+IR04’DLLR2CICR32
+
+なお、信用金庫・総合（新規およびストック）および当座貸越（ストックの
+み）については、公表を続けます。
+照会先
+金融機構局金融データ課預貸金統計グループ
+Tel : 03-3277-1581
+
+（別 紙）
+【変更前】
+（2027年３月公表まで）
+
+【変更後】
+（2027年４月公表以降）
+
+1.新規
+New Loans and Discounts
+＜短 期＞ Short-term loans and discounts
+国 内 銀 行
+
+1.新規
+New Loans and Discounts
+＜短 期＞ Short-term loans and discounts
+国 内 銀 行
+
+Domestically licensed banks
+都市銀行
+City banks
+地方銀行
+Regional banks
+第二地方銀行
+Regional banks Ⅱ
+信 用 金 庫
+Shinkin banks
+＜長 期＞ Long-term loans
+国 内 銀 行
+Domestically licensed banks
+都市銀行
+City banks
+地方銀行
+Regional banks
+第二地方銀行
+Regional banks Ⅱ
+信 用 金 庫
+Shinkin banks
+＜総 合＞ Total
+国 内 銀 行
+Domestically licensed banks
+都市銀行
+City banks
+地方銀行
+Regional banks
+第二地方銀行
+Regional banks Ⅱ
+信 用 金 庫
+Shinkin banks
+
+廃止
+
+廃止
+
+１
+
+Domestically licensed banks
+都市銀行
+City banks
+地方銀行
+Regional banks
+第二地方銀行
+Regional banks Ⅱ
+＜長 期＞ Long-term loans
+国 内 銀 行
+Domestically licensed banks
+都市銀行
+City banks
+地方銀行
+Regional banks
+第二地方銀行
+Regional banks Ⅱ
+＜総 合＞ Total
+国 内 銀 行
+Domestically licensed banks
+都市銀行
+City banks
+地方銀行
+Regional banks
+第二地方銀行
+Regional banks Ⅱ
+信 用 金 庫
+Shinkin banks
+
+（別 紙）
+【変更前】
+（2027年３月公表まで）
+
+【変更後】
+（2027年４月公表以降）
+
+2．ストック
+Outstanding Loans and Bills Discounted
+＜短 期＞ Short-term loans and discounts
+国 内 銀 行
+Domestically licensed banks
+都市銀行
+City banks
+地方銀行
+Regional banks
+第二地方銀行
+Regional banks Ⅱ
+信 用 金 庫
+Shinkin banks
+＜長 期＞ Long-term loans
+国 内 銀 行
+Domestically licensed banks
+都市銀行
+City banks
+地方銀行
+Regional banks
+第二地方銀行
+Regional banks Ⅱ
+信 用 金 庫
+Shinkin banks
+＜ 当 貸＞ Overdrafts
+国 内 銀 行
+Domestically licensed banks
+都市銀行
+City banks
+地方銀行
+Regional banks
+第二地方銀行
+Regional banks Ⅱ
+信 用 金 庫
+Shinkin banks
+＜総 合＞ Total
+国 内 銀 行
+Domestically licensed banks
+都市銀行
+City banks
+地方銀行
+Regional banks
+第二地方銀行
+Regional banks Ⅱ
+信 用 金 庫
+Shinkin banks
+
+2．ストック
+Outstanding Loans and Bills Discounted
+＜短 期＞ Short-term loans and discounts
+国 内 銀 行
+Domestically licensed banks
+都市銀行
+City banks
+地方銀行
+Regional banks
+第二地方銀行
+Regional banks Ⅱ
+＜長 期＞ Long-term loans
+国 内 銀 行
+Domestically licensed banks
+都市銀行
+City banks
+地方銀行
+Regional banks
+第二地方銀行
+Regional banks Ⅱ
+＜ 当 貸＞ Overdrafts
+国 内 銀 行
+Domestically licensed banks
+都市銀行
+City banks
+地方銀行
+Regional banks
+第二地方銀行
+Regional banks Ⅱ
+信 用 金 庫
+Shinkin banks
+＜総 合＞ Total
+国 内 銀 行
+Domestically licensed banks
+都市銀行
+City banks
+地方銀行
+Regional banks
+第二地方銀行
+Regional banks Ⅱ
+信 用 金 庫
+Shinkin banks
+
+廃止
+
+廃止
+
+２
+
+

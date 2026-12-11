@@ -1,0 +1,61 @@
+{
+  "contract": "night-signal-archive-supplement-v1",
+  "issue_date": "2026-12-11",
+  "request_id": "japan_economy-01-a7c945b38b6e8ab1",
+  "event_id": "g001",
+  "capture_sha256": "eb14064840b3f564e49d4014c3b26f84834bd77528e07872d7936076cad24dac",
+  "watch_topic_ids": [
+    "prices_wages_boj"
+  ],
+  "publisher_label": "日本銀行",
+  "publisher_url": "https://www.boj.or.jp/en/",
+  "derived_source_title": "日銀、信用金庫の貸出約定平均金利4系列の更新を終了へ",
+  "primary_body_end": "照会先",
+  "sealed_body_views": [],
+  "review": {
+    "events": [
+      {
+        "event_id": "g001",
+        "decision": "publish",
+        "items": [
+          {
+            "title": "日銀、信用金庫の貸出約定平均金利のうち短期・長期4系列の更新を終了へ",
+            "summary_points": [
+              {
+                "text": "日銀は信用金庫の短期・長期の貸出約定平均金利について、新規とストックの4系列を2027年5月25日公表分（2027年3月計数）で更新終了する",
+                "source_fact_ids": [
+                  "e001:f01"
+                ],
+                "evidence_ids": [
+                  "e001"
+                ]
+              },
+              {
+                "text": "時系列統計データ検索サイトでも、2027年5月26日公表分（2027年3月計数）で同4系列の更新を終了する",
+                "source_fact_ids": [
+                  "e001:f02"
+                ],
+                "evidence_ids": [
+                  "e001"
+                ]
+              },
+              {
+                "text": "信用金庫・総合の新規とストック、当座貸越のストックは引き続き公表する",
+                "source_fact_ids": [
+                  "e001:f03"
+                ],
+                "evidence_ids": [
+                  "e001"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "operational_status_change",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
+      }
+    ]
+  }
+}

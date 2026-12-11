@@ -1,0 +1,22 @@
+{
+  "contract": "night-signal-archive-source-capture-v1",
+  "issue_date": "2026-12-11",
+  "source_commit": "5b6350693f9859f25a478ba12648cbdaa2fc2f0a",
+  "request_id": "japan_economy-01-a7c945b38b6e8ab1",
+  "event_id": "g001",
+  "category": "日本経済",
+  "url": "https://www.boj.or.jp/statistics/outline/notice_2026/not261211a.pdf",
+  "published_date": "2026-12-11",
+  "section_start": "「貸出約定平均金利の推移」における一部系列の更新取止めについて",
+  "section_end": "金融機構局金融データ課預貸金統計グループ",
+  "event_anchors": [
+    "貸出約定平均金利の推移",
+    "一部系列の更新取止め"
+  ],
+  "base_sha256": {
+    "evidence.json": "12b6999ef5eeed2d509ea2ae622a15486919535ccb215d4eeceb13d14ea323cf",
+    "editor_packet.json": "77f089d83d403cb70bd4e5de373ca975fc11117d78ce4b939f1f48762053e6cc",
+    "editor_review.json": "32e27315e8304c1425a31e4be48e83cc2fa765d431ab9ab56915679c4305b5fb",
+    "issue.json": "aa26c103261c8f6576facdcbb0c1e580eb1f5017236965147d1ae3b91bd3c471"
+  }
+}

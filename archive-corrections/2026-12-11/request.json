@@ -1,0 +1,33 @@
+{
+  "contract": "night-signal-archive-correction-v1",
+  "delivery": "next_archive_window",
+  "issue_date": "2026-12-11",
+  "source_commit": "5b6350693f9859f25a478ba12648cbdaa2fc2f0a",
+  "patch": {
+    "contract": "night-signal-operator-correction-v1",
+    "issue_date": "2026-12-11",
+    "provenance": "interactive-editorial-audit",
+    "base_review_blob": "256677f3b83941d4fb9d6677ef2ab937081f3d99",
+    "source_commit": "5b6350693f9859f25a478ba12648cbdaa2fc2f0a",
+    "automated_pending_recovery": true,
+    "changes": [
+      {
+        "request_id": "spacex-05-5576c4baaba9a620",
+        "event_id": "g013",
+        "previous_decision": "pending_validation",
+        "decision": "no_material_update",
+        "reason": "原典は交渉打ち切りを既知の出来事として振り返り、両社とも買わないという筆者の投資見解。交渉に関する新たな企業発表・進展はない。"
+      },
+      {
+        "request_id": "spacex-05-5576c4baaba9a620",
+        "event_id": "g015",
+        "previous_decision": "pending_validation",
+        "decision": "no_material_update",
+        "reason": "原典は交渉打ち切りを既知の出来事として振り返り、SpaceXのみ買いという筆者の投資見解。意見が別でも、新しい合併関連ニュースはない。"
+      }
+    ]
+  },
+  "supplements": [
+    "boj-shinkin-series"
+  ]
+}
