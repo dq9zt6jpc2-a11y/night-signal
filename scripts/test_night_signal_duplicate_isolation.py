@@ -214,5 +214,58 @@ class RetainedRequestCacheTest(unittest.TestCase):
         self.assertIsNone(app.restore_finalization_input(resume, edition, key, self.state))
 
 
+class SavedFinalizationRetryTest(unittest.TestCase):
+    def test_bound_collision_eligible_and_mutations_fail_closed(self):
+        import hashlib
+        import json
+        with tempfile.TemporaryDirectory() as d:
+            resume = Path(d)
+            edition = "2026-12-11"
+            state = resume / "state"
+            issue = state / edition
+            issue.mkdir(parents=True)
+            digest = "a" * 64
+            review = {"issue_date": edition, "evidence_sha256": digest, "responses": [
+                {"request_id": "r", "response": {"events": [
+                    {"event_id": eid, "decision": "publish", "items": [{"title": "same"}]}
+                    for eid in ("g013", "g015")]}}]}
+            packet = {"issue_date": edition, "evidence_sha256": digest, "requests": []}
+            conflicts = {"issue_date": edition, "evidence_sha256": digest, "conflicts": [
+                {"reason": "unresolved_duplicate_reader_headline", "occurrences": [
+                    {"detail_slug": "a", "event_keys": ["r:g013"], "isolatable": True},
+                    {"detail_slug": "b", "event_keys": ["r:g015"], "isolatable": True}]}]}
+            raw = json.dumps(review).encode()
+            (resume / app.FINALIZATION_INPUT).write_bytes(raw)
+            app.editor.write_json_atomic(resume / app.FINALIZATION_BINDING,
+                app.finalization_binding(edition, "b" * 64, state, raw))
+            app.editor.write_json_atomic(issue / "editor_packet.json", packet)
+            app.editor.write_json_atomic(issue / "reader_conflicts.json", conflicts)
+            receipt = {"contract": "night-signal-efficiency-v1", "issue_date": edition,
+                       "evidence_sha256": digest, "run_id": "123", "validated_review": False,
+                       "mode": "continuation", "calls_started": 0,
+                       "packet_sha256": hashlib.sha256((issue / "editor_packet.json").read_bytes()).hexdigest()}
+            app.editor.write_json_atomic(resume / "efficiency_receipt.json", receipt)
+            ready = lambda: app.saved_reader_conflict_retry_ready(resume, edition, "123", state)
+            self.assertTrue(ready())
+            for field, value in (("calls_started", 1), ("run_id", "124"),
+                                 ("validated_review", True), ("packet_sha256", "wrong")):
+                with self.subTest(field=field):
+                    app.editor.write_json_atomic(resume / "efficiency_receipt.json", {**receipt, field: value})
+                    self.assertFalse(ready())
+            app.editor.write_json_atomic(resume / "efficiency_receipt.json", receipt)
+            (resume / app.FINALIZATION_INPUT).write_bytes(raw + b" ")
+            self.assertFalse(ready())
+            (resume / app.FINALIZATION_INPUT).write_bytes(raw)
+            (resume / "candidate_review.json").write_text("{}")
+            self.assertFalse(ready())
+
+    def test_finalization_only_never_reads_missing_inputs_or_falls_back(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            with self.assertRaisesRegex(ValueError, "finalization-only requires"):
+                app.run_review(root / "packet", root / "evidence", root / "trial",
+                               lambda *_: self.fail("inference called"), resume=root, finalization_only=True)
+
+
 if __name__ == "__main__":
     unittest.main()
