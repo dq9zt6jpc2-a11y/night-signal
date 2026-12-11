@@ -223,5 +223,28 @@ class OfficialInfrastructureFeedTest(unittest.TestCase):
         self.assertIn("Window/path matched: 20; article bodies verified: 0", rows[0]["evidence"])
 
 
+class F1CrossSubjectTest(unittest.TestCase):
+    def test_dec11_same_gp_is_not_same_event_and_no_other_group_changes(self):
+        commit = "5b6350693f9859f25a478ba12648cbdaa2fc2f0a"
+        day = "2026-12-11"
+        raw = subprocess.check_output(["git", "show", f"{commit}:state/{day}/evidence.json"], cwd=ROOT)
+        records = json.loads(raw)["categories"]["F1"]["records"]
+        category = next(c for c in core.category_contracts() if c["label"] == "F1")
+        people = frozenset(r["url"] for r in records if "f1-presenter-abu-dhabi" in r["url"])
+        hearing = frozenset(r["url"] for r in records if any(x in r["url"] for x in ("1093988", "1094041")))
+        self.assertEqual((len(people), len(hearing)), (1, 2))
+
+        def groups():
+            return {frozenset(record["url"] for record in group)
+                    for group in edition_editor.publication_candidate_groups(category, day, records)}
+
+        before = groups()
+        self.assertIn(people | hearing, before)
+        with patch.object(edition_editor, "_F1_ADJUDICATION_BOUNDARY_FROM", day):
+            after = groups()
+        self.assertEqual(before - after, {people | hearing})
+        self.assertEqual(after - before, {people, hearing})
+
+
 if __name__ == "__main__":
     unittest.main()
