@@ -1,0 +1,22 @@
+{
+  "contract": "night-signal-first-release-recovery-v1",
+  "issue_date": "2026-12-11",
+  "failed_run_id": "48747399199",
+  "source_run_id": "48746985371",
+  "evidence_sha256": "12b6999ef5eeed2d509ea2ae622a15486919535ccb215d4eeceb13d14ea323cf",
+  "original_review_sha256": "962fe44b901e89a691513419bea98718bc06342dbad9a5b88befbd879a40ced4",
+  "corrected_review_sha256": "32e27315e8304c1425a31e4be48e83cc2fa765d431ab9ab56915679c4305b5fb",
+  "changes": [
+    {
+      "request_id": "spacex-03-b7d6ab76c3ab97ce",
+      "event_id": "g006",
+      "decision": "no_material_update"
+    },
+    {
+      "request_id": "north_america-03-ba96821d953c6eba",
+      "event_id": "g003",
+      "decision": "pending_validation",
+      "reason": "一次資料と照合して再編集が必要。取得記事に別のローカル記事一覧が混入し、米CPIの事実と同一出典にできない記述を含む。"
+    }
+  ]
+}
