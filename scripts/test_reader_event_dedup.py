@@ -379,5 +379,118 @@ class December10VerifiedOrigins(unittest.TestCase):
         self.assertIsNone(verified_origin({**launch, "title": launch["title"] + "・新体制発足"}, self.day))
 
 
+
+class GeneralDedupeTests(unittest.TestCase):
+    day = "2026-12-11"
+    a = "https://wire.example/releases/421?edition=global"
+    b = "https://issuer.example/releases/421"
+
+    def card(self, slug, title, urls=None, section="industry", day=None):
+        urls = urls or [self.a]
+        facts = [
+            "Aurora Roboticsは次世代の物流ロボットの量産開始を発表した。",
+            "北部の新工場に専用生産ラインを設置したと公式報告で明らかにした。",
+            "物流会社向けの初回出荷は翌四半期に予定されている。",
+        ]
+        return {"title": title, "section_id": section, "source_published_date": day or self.day,
+                "priority_class": "standard", "change_class": "material_update",
+                "detail": {"slug": slug, "sources": [{"url": u} for u in urls],
+                           "summary_basis": {"confirmed_facts": facts, "fact_sources": [
+                               {"fact": f, "source_urls": list(urls)} for f in facts]}}}
+
+    def pair(self):
+        return (
+            self.card("a.html", "Aurora Robotics、新型物流ロボットの量産開始を発表"),
+            self.card("b.html", "物流ロボットの量産開始、Aurora Roboticsが発表",
+                      [self.a + "&utm_campaign=copy"], section="market"),
+        )
+
+    def test_general_proof_across_categories_no_original_mutation(self):
+        a, b = self.pair()
+        originals = copy.deepcopy([a, b])
+        for order in ([a, b], [b, a]):
+            display, audit = group_reader_events(self.day, order)
+            self.assertEqual([x["detail"]["slug"] for x in display], ["a.html"])
+            self.assertEqual(display[0]["_reader_related"], ["b.html"])
+            self.assertEqual(audit[0]["rule"], "same_date_source_and_bound_facts")
+        self.assertEqual([a, b], originals)
+        self.assertEqual(group_reader_events("2026-12-10", [a,b]), ([a,b], []))
+
+    def test_same_article_with_other_stage_quantity_or_evidence_not_merged(self):
+        a, b = self.pair()
+        variants = []
+        for title in (b["title"].replace("開始", "開始を延期"), b["title"] + "、第2期",
+                      b["title"] + "、量産しない", b["title"].replace("開始", "計画")):
+            variants.append({**b, "title": title})
+        for urls in ([self.a.replace("global", "domestic")], [self.b]):
+            variants.append(self.card("b.html", b["title"], urls))
+        variants.extend([{**b,"source_published_date":"2026-12-10"},{**b,"change_class":"correction"}])
+        c = copy.deepcopy(b)
+        c["detail"]["summary_basis"]["fact_sources"][1]["source_urls"] = [self.b]
+        variants.append(c)
+        c = copy.deepcopy(b)
+        fact = c["detail"]["summary_basis"]["confirmed_facts"][1].replace("北部", "東部")
+        c["detail"]["summary_basis"]["confirmed_facts"][1] = fact
+        c["detail"]["summary_basis"]["fact_sources"][1]["fact"] = fact
+        variants.append(c)
+        for variant in variants:
+            with self.subTest(title=variant["title"], detail=variant["detail"]):
+                self.assertEqual(group_reader_events(self.day, [a, variant]), ([a, variant], []))
+
+    def test_no_transitive_bridge_and_no_category_name_dependency(self):
+        a, b = self.pair()
+        b = self.card("b.html", b["title"], [self.a, self.b], section="world")
+        c = self.card("c.html", "量産開始を発表、Aurora Roboticsの物流ロボット", [self.b], section="regional")
+        display, audit = group_reader_events(self.day, [a, b, c])
+        self.assertEqual(len(display), 2)
+        self.assertEqual(len(audit), 1)
+        self.assertEqual(audit[0]["related"], ["b.html"])
+
+    def test_same_background_with_different_lead_fact_is_not_a_duplicate(self):
+        a, b = self.pair()
+        facts = b["detail"]["summary_basis"]["confirmed_facts"]
+        facts[0], facts[1] = facts[1], facts[0]
+        self.assertEqual(group_reader_events(self.day, [a,b]), ([a,b], []))
+
+
+    def test_verb_tense_changes_stay_separate_even_with_identical_source_facts(self):
+        planned = self.card("future.html", "Aurora Roboticsが物流ロボットを発売する")
+        performed = self.card("actual.html", "Aurora Roboticsが物流ロボットを発売した")
+        self.assertEqual(group_reader_events(self.day, [planned, performed]), ([planned, performed], []))
+        reprint = {**planned, "title": "詳報｜" + planned["title"],
+                   "detail": {**planned["detail"], "slug": "reprint.html"}}
+        self.assertEqual(len(group_reader_events(self.day, [planned, reprint])[0]), 1)
+
+    def test_fourfold_copies_have_one_row_and_no_lost_detail(self):
+        a, _ = self.pair()
+        inputs = [a] + [self.card(f"replica-{i:03}.html", f"{'詳報' * i}｜" + a["title"], section=f"cat-{i}")
+                        for i in range(1, 4)]
+        display, audit = group_reader_events(self.day, inputs)
+        self.assertEqual((len(display), len(audit)), (1, 1))
+        self.assertEqual({display[0]["detail"]["slug"], *display[0]["_reader_related"]},
+                         {c["detail"]["slug"] for c in inputs})
+
+    def test_real_prior_assertions_across_three_sections_without_case_specific_rules(self):
+        from unittest.mock import patch
+        import night_signal_reader_events as reader
+        # Only copy the headline presentation/section. The saved assertions,
+        # source URL bindings and original documents are used verbatim.
+        raw = git("show", "c60f0f198ac5f268cd6f4e9d86a1c30e7cf75510:state/2026-12-10/issue.json")
+        saved = json.loads(raw)["cards"]
+        targets = ("20977bc39714", "3a2bf4c16359", "ca1786e5b590")
+        with patch.object(reader, "_FACT_PROOF_FROM", "2026-12-10"):
+            for key in targets:
+                original = next(c for c in saved if key in c["detail"]["slug"])
+                clone = copy.deepcopy(original)
+                clone["title"] = "詳報｜" + original["title"]
+                clone["section_id"] = "another_section"
+                clone["detail"]["slug"] = "zzz-copy.html"
+                display, audit = group_reader_events("2026-12-10", [original, clone])
+                self.assertEqual((len(display), len(audit)), (1, 1), key)
+                self.assertEqual(audit[0]["rule"], "same_date_source_and_bound_facts")
+                self.assertEqual(display[0]["_reader_related"], ["zzz-copy.html"])
+                self.assertEqual(clone["detail"]["summary_basis"], original["detail"]["summary_basis"])
+
+
 if __name__ == "__main__":
     unittest.main()

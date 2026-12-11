@@ -93,3 +93,22 @@ URLs, original facts and sources, and 95 unresolved candidates are retained.
 The patch changes reader projection only: it neither changes earlier editorial
 queries nor publishes a replacement historical edition. A merge alone is not
 proof of reader deployment or fewer GPT/Codex calls.
+
+## General source-bound duplicate proof (prospective)
+
+Beginning with the December 11 issue, an ungrouped reader card with an alternate
+headline can join another category's row without naming a company, publication,
+or category in a rule. The proof requires the same source publication date,
+change class, normalized lead and complete set of confirmed facts, and one
+shared exact article URL referenced by **every** fact on both cards. A substantial
+shared headline phrase must occur in the common lead fact. Headline stage (including explicit planned/completed verb forms)
+and number signatures must agree. Tracking parameters are removable, edition
+selectors are not. No general similarity threshold is used.
+
+Previously confirmed clusters retain priority. Intersect the whole group's
+proof keys, not the edges of a chain. All article detail links, source
+attribution and pending candidates are preserved. A stage, number, edition,
+lead or other fact disagreement keeps both rows. Paraphrases with no exact
+source-bound proof still require an independent editorial decision; this is
+not a claim of general semantic duplicate recall. No model call or historical
+rewrite is introduced.
