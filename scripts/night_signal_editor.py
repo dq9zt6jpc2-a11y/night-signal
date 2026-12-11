@@ -1043,6 +1043,63 @@ def official_honda_appointment_keys(category, records):
     return keys
 
 
+def official_us_cpi_release_keys(category, records):
+    """Use the signed year-on-year figure, report month and geography, not a shared topic."""
+    if category.get("label") != "北米経済":
+        return {}
+    from datetime import datetime, timedelta
+    anchors = {}
+    for r in records:
+        url = str(r.get("url", ""))
+        if (r.get("official_atom_preformatted_release") is not True
+                or r.get("verification_method") != "direct_fetch"
+                or not re.fullmatch(r"https://www\.bls\.gov/news\.release/archives/cpi_\d{8}\.htm", url)):
+            continue
+        body = str(r.get("excerpt") or "")[:1400]
+        month_text = re.search(r"CONSUMER PRICE INDEX\s*[-–]\s*([A-Za-z]+) (20\d{2})", body, re.I)
+        measure = re.search(r"all items index (increased|decreased) (\d+(?:\.\d+)?) percent before seasonal adjustment", body, re.I)
+        if month_text and measure:
+            try:
+                month = datetime.strptime(month_text.group(1), "%B").month
+                release_day = datetime.fromisoformat(r["published_date"]).date()
+            except (KeyError, TypeError, ValueError):
+                continue
+            year = int(month_text.group(2))
+            direction = 1 if measure.group(1).lower() == "increased" else -1
+            anchors[(year, month, direction, float(measure.group(2)), release_day)] = url
+    keys = {}
+    for r in records:
+        url = str(r.get("url", ""))
+        title = core.reader_facing_text(core.record_public_title(r), 220)
+        lead = re.sub(r"\s+", "", unicodedata.normalize("NFKC", title))
+        event = re.search(r"(?:米国|アメリカ|米)(?:の)?(?:(20\d{2})年)?(\d{1,2})月(?:の)?(?:消費者物価指数|CPI)", lead, re.I)
+        amount = re.search(r"(?:前年同月比|前年比)(?:で)?(\d+(?:\.\d+)?)%?(上昇|低下|下落)", lead)
+        if not url:
+            continue
+        matches = []
+        for key, orig in anchors.items():
+            if url == orig:
+                matches.append(key)
+                continue
+            if not event or not amount or re.search(r"予想|予測|訂正|改定|反応|金価格|株価|ドル円|先物|次回", lead):
+                continue
+            try:
+                reported = datetime.fromisoformat(r["published_date"]).date()
+            except (KeyError, TypeError, ValueError):
+                continue
+            year, month, direction, value, released = key
+            if (released <= reported <= released + timedelta(days=1)
+                    and (event.group(1) is None or int(event.group(1)) == year)
+                    and int(event.group(2)) == month
+                    and float(amount.group(1)) == value
+                    and (1 if amount.group(2) == "上昇" else -1) == direction):
+                matches.append(key)
+        if len(matches) == 1:
+            year, month, _, _, released = matches[0]
+            keys[url] = f"bls-cpi:{year:04d}-{month:02d}:{released.isoformat()}"
+    return keys
+
+
 def publication_candidate_groups(
     category: dict[str, Any],
     issue_date: str,
@@ -1063,9 +1120,10 @@ def publication_candidate_groups(
                                and category.get("label") in {"F1", "宇都宮ブレックス"})
     exact_groups: dict[str | tuple[str, str], list[dict[str, Any]]] = {}
     appointment_keys = official_honda_appointment_keys(category, selected)
+    cpi_keys = official_us_cpi_release_keys(category, selected)
     for record in selected:
         url = str(record.get("url", ""))
-        key = appointment_keys.get(url) or core.record_cluster_key(record) or url
+        key = appointment_keys.get(url) or cpi_keys.get(url) or core.record_cluster_key(record) or url
         if separate_f1_sessions:
             key = (key, f1_session_stage(record, separate_personnel=separate_f1_personnel))
         exact_groups.setdefault(key, []).append(record)
@@ -1090,8 +1148,13 @@ def publication_candidate_groups(
         any(core.record_from_expanded_scope(record) for record in group)
         for group in event_groups
     )
-    semantically_merged = semantically_merge_event_groups(
-        category, event_groups, strict_actions=issue_date >= core.EDITOR_SCOPE_POLICY_V2_FROM,
+    # A market reaction is not an observation in the statistical release.
+    # Keep exact CPI clusters out of heuristic merges; only their proven
+    # members above can contribute facts to the release.
+    anchored = [g for g in event_groups if any(str(r.get("url","")) in cpi_keys for r in g)]
+    independent = [g for g in event_groups if not any(str(r.get("url","")) in cpi_keys for r in g)]
+    semantically_merged = anchored + semantically_merge_event_groups(
+        category, independent, strict_actions=issue_date >= core.EDITOR_SCOPE_POLICY_V2_FROM,
         separate_f1_sessions=separate_f1_sessions,
         separate_f1_personnel=separate_f1_personnel, separate_sports_actions=separate_sports_actions,
     )

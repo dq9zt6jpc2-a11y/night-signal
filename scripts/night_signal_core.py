@@ -3793,6 +3793,36 @@ def fetch_index_articles(source: dict[str, Any], issue_date: str, *, snapshots=N
     return records
 
 
+def official_preformatted_release(raw, content_type, path, *, now=None):
+    """Extract a dated official statistical release, never its page navigation."""
+    filename = re.fullmatch(r"/news\.release/archives/[a-z]+_(\d{8})\.htm", path)
+    if not filename:
+        return None
+    text = decode_http_text(raw, content_type)
+    for pre in re.finditer(r"<pre\b[^>]*>(.*?)</pre\s*>", text, re.I | re.S):
+        body = html.unescape(re.sub(r"<[^>]+>", "", pre.group(1)))
+        embargo = re.search(r"embargoed until\s+(\d{1,2}:\d{2})\s+([ap]\.m\.)\s*"
+                            r"\(ET\)\s+\w+,\s+([A-Za-z]+ \d{1,2}, \d{4})", body, re.I)
+        if not embargo:
+            continue
+        try:
+            hour, meridiem, day = embargo.groups()
+            release = datetime.strptime(f"{day} {hour} {meridiem.replace('.', '').upper()}",
+                                        "%B %d, %Y %I:%M %p").replace(tzinfo=ZoneInfo("America/New_York"))
+        except ValueError:
+            return None
+        if release.strftime("%m%d%Y") != filename.group(1) or release > (now or datetime.now(JST)):
+            return None
+        prose = body[embargo.end():]
+        start = re.search(r"^\s*(?:CONSUMER PRICE INDEX|THE EMPLOYMENT SITUATION)\s*[-–]", prose, re.M)
+        if not start:
+            return None
+        prose = prose[start.start():]
+        stop = re.search(r"^\s*(?:TECHNICAL (?:NOTE|NOTES)|Table [A-Z1])\b", prose, re.M | re.I)
+        return release, compact_text(prose[:stop.start()] if stop else prose, 14000)
+    return None
+
+
 def fetch_official_rss_articles(source: dict[str, Any], issue_date: str, *, snapshots=None) -> list[dict[str, Any]]:
     """Bounded same-origin article discovery from a registered publisher-owned RSS feed."""
     feed_url = str(source["url"])
@@ -3806,23 +3836,32 @@ def fetch_official_rss_articles(source: dict[str, Any], issue_date: str, *, snap
             raise ValueError("official RSS redirected off origin")
         root = ET.fromstring(raw)
         channel = root.find("channel")
+        atom_ns = "{http://www.w3.org/2005/Atom}"
+        preformatted = source.get("official_atom_preformatted_release") is True
+        if preformatted and (origin != "www.bls.gov" or root.tag != atom_ns + "feed"):
+            raise ValueError("unexpected statistical release feed")
         rss_ns = "{http://purl.org/rss/1.0/}"
         rdf_ns = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}"
         dc_date = "{http://purl.org/dc/elements/1.1/}date"
         if root.tag == "rss" and channel is not None:
-            entries = ((item.findtext("link"), item.findtext("pubDate"), False)
+            entries = ((item.findtext("link"), item.findtext("pubDate"), False, None)
                        for item in channel.findall("item"))
         elif root.tag == rdf_ns + "RDF" and root.find(rss_ns + "channel") is not None:
             # RSS 1.0 publishes item nodes beside, not inside, its channel.
-            entries = ((item.findtext(rss_ns + "link"), item.findtext(dc_date), True)
+            entries = ((item.findtext(rss_ns + "link"), item.findtext(dc_date), True, None)
                        for item in root.findall(rss_ns + "item"))
+        elif preformatted:
+            entries = ((link.get("href"), entry.findtext(atom_ns + "published"), True, entry.findtext(atom_ns + "title"))
+                       for entry in root.findall(atom_ns + "entry")
+                       for link in entry.findall(atom_ns + "link")
+                       if link.get("rel", "alternate") == "alternate")
         else:
             raise ValueError("unsupported official RSS structure")
     except (OSError, TimeoutError, urllib.error.URLError, ValueError, ET.ParseError, http.client.HTTPException) as exc:
         return [{**check, "error": f"Official RSS not read: {type(exc).__name__}"}]
 
     candidates = {}
-    for target, published, is_rdf in entries:
+    for target, published, is_rdf, entry_title in entries:
         if is_rdf:
             # A feed's date-only value is safe as a calendar date. A timed
             # value must state its zone so host timezone cannot shift the day.
@@ -3845,20 +3884,32 @@ def fetch_official_rss_articles(source: dict[str, Any], issue_date: str, *, snap
                 and link.path.startswith(prefix) and link.path.rstrip("/") != prefix.rstrip("/")
                 and valid_date(day, issue_date)):
             url = urllib.parse.urlunsplit(("https", origin, link.path, "", ""))
-            candidates.setdefault(url, (day, published))
+            candidates.setdefault(url, (day, published, entry_title))
     records = []
-    for url, (day, published) in sorted(candidates.items(), key=lambda entry: entry[1][0], reverse=True)[:4]:
+    for url, (day, published, entry_title) in sorted(candidates.items(), key=lambda entry: entry[1][0], reverse=True)[:4]:
         try:
             # Official pages can place large inline assets before <article>.
             # Use a bounded complete read; do not treat RSS teaser as article body.
-            raw, content_type, resolved = request_bytes(url, timeout=8, byte_limit=800_000, allow_partial=False)
+            raw, content_type, resolved = request_bytes(
+                url, timeout=8, byte_limit=(2_000_000 if preformatted else 800_000), allow_partial=False)
             parts = urllib.parse.urlsplit(resolved)
             if parts.scheme != "https" or parts.netloc != origin or parts.path != urllib.parse.urlsplit(url).path:
                 continue
             title, _ = page_text(raw, content_type, full=True)
-            article = ArticleContainerParser(full=True)
-            article.feed(decode_http_text(raw, content_type))
-            excerpt = article.text()
+            if preformatted:
+                release = official_preformatted_release(raw, content_type, parts.path)
+                if release is None:
+                    continue
+                actual, excerpt = release
+                label = "米国消費者物価指数" if parts.path.startswith("/news.release/archives/cpi_") else "米国雇用統計"
+                title = f"{label}をBLSが公表: {compact_text(entry_title or title, 160)}"
+                day, published = actual.astimezone(JST).date().isoformat(), actual.isoformat()
+                if not valid_date(day, issue_date):
+                    continue
+            else:
+                article = ArticleContainerParser(full=True)
+                article.feed(decode_http_text(raw, content_type))
+                excerpt = article.text()
             tail = ARTICLE_REQUIRED_FACT_TAIL_RE.search(excerpt)
             if tail:
                 excerpt = excerpt[:tail.start()]
