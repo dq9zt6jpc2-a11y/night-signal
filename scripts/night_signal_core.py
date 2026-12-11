@@ -3811,13 +3811,14 @@ def fetch_index_articles(source: dict[str, Any], issue_date: str, *, snapshots=N
 
 def official_preformatted_release(raw, content_type, path, *, now=None):
     """Extract a dated official statistical release, never its page navigation."""
-    filename = re.fullmatch(r"/news\.release/archives/[a-z]+_(\d{8})\.htm", path)
+    filename = re.fullmatch(r"/news\.release/archives/(cpi|empsit|realer)_(\d{8})\.htm", path)
     if not filename:
         return None
     text = decode_http_text(raw, content_type)
     for pre in re.finditer(r"<pre\b[^>]*>(.*?)</pre\s*>", text, re.I | re.S):
         body = html.unescape(re.sub(r"<[^>]+>", "", pre.group(1)))
-        embargo = re.search(r"embargoed until\s+(\d{1,2}:\d{2})\s+([ap]\.m\.)\s*"
+        # BLS places the release ID either before or after the dated line.
+        embargo = re.search(r"embargoed until\s+(?:USDL-\d{2}-\d+\s+)?(\d{1,2}:\d{2})\s+([ap]\.m\.)\s*"
                             r"\(ET\)\s+\w+,\s+([A-Za-z]+ \d{1,2}, \d{4})", body, re.I)
         if not embargo:
             continue
@@ -3827,10 +3828,12 @@ def official_preformatted_release(raw, content_type, path, *, now=None):
                                         "%B %d, %Y %I:%M %p").replace(tzinfo=ZoneInfo("America/New_York"))
         except ValueError:
             return None
-        if release.strftime("%m%d%Y") != filename.group(1) or release > (now or datetime.now(JST)):
+        if release.strftime("%m%d%Y") != filename.group(2) or release > (now or datetime.now(JST)):
             return None
         prose = body[embargo.end():]
-        start = re.search(r"^\s*(?:CONSUMER PRICE INDEX|THE EMPLOYMENT SITUATION)\s*[-–]", prose, re.M)
+        heading = {"cpi": "CONSUMER PRICE INDEX", "empsit": "THE EMPLOYMENT SITUATION",
+                   "realer": "REAL EARNINGS"}[filename.group(1)]
+        start = re.search(rf"^\s*{heading}\s*[-–—\ufffd]\s*[A-Z]+\s+20\d{{2}}\s*$", prose, re.M)
         if not start:
             return None
         prose = prose[start.start():]
@@ -3917,7 +3920,9 @@ def fetch_official_rss_articles(source: dict[str, Any], issue_date: str, *, snap
                 if release is None:
                     continue
                 actual, excerpt = release
-                label = "米国消費者物価指数" if parts.path.startswith("/news.release/archives/cpi_") else "米国雇用統計"
+                program = parts.path.rsplit("/", 1)[-1].split("_", 1)[0]
+                label = {"cpi": "米国消費者物価指数", "empsit": "米国雇用統計",
+                         "realer": "米国実質賃金統計"}[program]
                 title = f"{label}をBLSが公表: {compact_text(entry_title or title, 160)}"
                 day, published = actual.astimezone(JST).date().isoformat(), actual.isoformat()
                 if not valid_date(day, issue_date):

@@ -127,6 +127,21 @@ class OfficialBlsAtomTest(unittest.TestCase):
         self.assertIsNone(core.official_preformatted_release(self.page,"text/html",path.replace("1210","1211")))
         self.assertIsNone(core.official_preformatted_release(b"<pre>Not an authenticated release.</pre>","text/html",path))
 
+    def test_program_bound_header_accepts_release_id_before_the_clock(self):
+        from datetime import datetime
+        for program, heading in (("empsit", "THE EMPLOYMENT SITUATION"),
+                                 ("realer", "REAL EARNINGS")):
+            page = self.page.replace(b"embargoed until\n", b"embargoed until USDL-26-1766\n")
+            page = page.replace(b"USDL-26-1764", b"")
+            page = page.replace(b"CONSUMER PRICE INDEX - NOVEMBER", (heading + " — NOVEMBER").encode())
+            path = f"/news.release/archives/{program}_12102026.htm"
+            now = datetime.fromisoformat("2026-12-10T08:31:00-05:00")
+            result = core.official_preformatted_release(page, "text/html; charset=utf-8", path, now=now)
+            self.assertIsNotNone(result)
+            self.assertTrue(result[1].startswith(heading))
+            self.assertIsNone(core.official_preformatted_release(
+                page, "text/html; charset=utf-8", "/news.release/archives/cpi_12102026.htm", now=now))
+
     def test_primary_key_separates_related_but_distinct_updates(self):
         release = self.fetch()
         base = {**release, "official_atom_preformatted_release":False,
