@@ -1393,7 +1393,7 @@ def with_isolated_duplicate_conflicts(review, rejected_requests):
 
 
 def with_isolated_reader_conflicts(review, conflicts):
-    """Keep ambiguous cross-request cards out of a provisional publication."""
+    """Keep ambiguous event-scoped cards out of a provisional publication."""
     targets = {}
     for conflict in conflicts:
         if conflict["reason"] != "unresolved_duplicate_reader_headline":
@@ -1404,14 +1404,22 @@ def with_isolated_reader_conflicts(review, conflicts):
             for row in occurrences
         ):
             return None
-        requests = set()
+        event_keys = set()
+        slugs = set()
         for row in occurrences:
             request_id, sep, event_id = row["event_keys"][0].partition(":")
-            if not sep or not request_id or not event_id:
+            slug = row.get("detail_slug")
+            key = (request_id, event_id)
+            if (not sep or not request_id or not event_id
+                    or not isinstance(slug, str) or not slug
+                    or key in event_keys or slug in slugs):
                 return None
-            requests.add(request_id)
+            event_keys.add(key)
+            slugs.add(slug)
             targets.setdefault(request_id, set()).add(event_id)
-        if len(requests) < 2:
+        # Event identity, not transport batching, defines the isolation boundary.
+        # Distinct events in one request are as isolatable as different requests.
+        if len(event_keys) < 2:
             return None
     return with_pending_review_targets(review, targets)
 
