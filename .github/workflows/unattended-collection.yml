@@ -175,6 +175,16 @@ jobs:
           echo "The allowed collection window passed before a valid final Evidence artifact was available." >&2
           exit 1
 
+      - name: Prepare bounded official PDF extraction
+        if: ${{ steps.timing.outputs.action == 'run' && steps.current_publication.outputs.published != 'true' && steps.validated_evidence.outputs.ready != 'true' }}
+        run: |
+          if command -v pdftotext >/dev/null && dpkg -s poppler-data >/dev/null 2>&1; then
+            exit 0
+          fi
+          if ! timeout --kill-after=5s 45s sudo bash -c 'apt-get update -qq && apt-get install -y --no-install-recommends poppler-utils poppler-data'; then
+            echo "::warning::Official PDF extractor unavailable; the remaining collection will continue and the source check will record missing PDF bodies."
+          fi
+
       - name: Collect complete web Evidence and prepare the Plus review packet
         id: packet
         if: ${{ steps.timing.outputs.action == 'run' && steps.current_publication.outputs.published != 'true' && steps.validated_evidence.outputs.ready != 'true' }}

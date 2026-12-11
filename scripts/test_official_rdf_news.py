@@ -172,5 +172,70 @@ class DatedNewsListBoundaryTest(unittest.TestCase):
         self.assertIn("資料として確認した",core.clean_extracted_body_v2(sentence))
 
 
+class OfficialBojPdfTest(unittest.TestCase):
+    day = "2026-12-11"
+    url = "https://www.boj.or.jp/statistics/outline/notice_2026/not261211a.pdf"
+    source = next(r for r in core.load_object(core.SOURCE_CONFIG)["categories"]["日本経済"]
+                  if r.get("official_boj_statistics_pdf"))
+    category = next(r for r in core.category_contracts() if r["label"] == "日本経済")
+    title = "「貸出約定平均金利の推移」における一部系列の更新取止めについて"
+    body = (core.ROOT / "archive-recovery/source-captures/2026-12-11/boj-shinkin-series/source.txt").read_bytes()
+    pdf = b"%PDF-1.7\nfixture\n%%EOF\n"
+
+    def run_feed(self, *, raw=pdf, mime="application/pdf", body=body, failure=None):
+        def item(target):
+            return (f"<item><title>{self.title}</title><link>{target}</link>"
+                    "<pubDate>Fri, 11 Dec 2026 08:50:00 +0900</pubDate>"
+                    "<description>RSS説明は原典ではない</description></item>")
+        feed = ("<rss version='2.0'><channel>" + item(self.url.replace("https:", "http:"))
+                + item(self.url + "?tracking=true")
+                + item(self.url.replace("www.boj.or.jp", "www.boj.or.jp.invalid"))
+                + item(self.url.replace(".pdf", ".html")) + "</channel></rss>").encode()
+        def request(url, **kw):
+            if url == self.source["url"]:
+                return feed, "application/xml", url
+            if url == self.url:
+                return raw, mime, url
+            raise AssertionError(url)
+        with patch.object(core, "request_bytes", side_effect=request) as req, patch.object(
+            core.subprocess, "run", side_effect=failure,
+            return_value=core.subprocess.CompletedProcess([], 0, stdout=body),
+        ) as converter:
+            records = core.fetch_official_rss_articles(self.source, self.day)
+        self.assertEqual([x.args[0] for x in req.call_args_list], [self.source["url"], self.url])
+        return records, converter
+
+    def test_daily_source_captures_the_missed_notice_and_passes_category_gate(self):
+        (status, article), converter = self.run_feed()
+        converter.assert_called_once()
+        self.assertEqual(article["published_date"], self.day)
+        self.assertEqual(article["url"], self.url)
+        self.assertIn("日本銀行金融機構局", article["excerpt"])
+        self.assertIn("ストック", article["excerpt"])
+        self.assertNotIn("RSS説明", article["excerpt"])
+        self.assertTrue(core.publication_evidence_record(self.category, self.day, article))
+        self.assertIn("verified: 1", status["evidence"])
+
+    def test_truncated_or_non_pdf_does_not_call_converter(self):
+        for kwargs in ({"raw": b"%PDF-1.7\n"}, {"mime": "text/html"}, {"raw": self.pdf + b"x" * 800001}):
+            records, converter = self.run_feed(**kwargs)
+            converter.assert_not_called()
+            self.assertEqual(len(records), 1)
+            self.assertIn("ValueError=1", records[0]["evidence"])
+
+    def test_no_unverified_body_on_wrong_date_issuer_or_missing_converter(self):
+        for body in (
+            self.body.replace("2026 年 12 月 11 日".encode(), "2026 年 12 月 10 日".encode(), 1),
+            self.body.replace("日本銀行金融機構局".encode(), "別の機関".encode(), 1),
+            self.body.replace(self.title.encode(), "別の統計公表".encode(), 1),
+        ):
+            records, _ = self.run_feed(body=body)
+            self.assertEqual(len(records), 1)
+            self.assertIn("ValueError=1", records[0]["evidence"])
+        records, _ = self.run_feed(failure=FileNotFoundError())
+        self.assertEqual(len(records), 1)
+        self.assertIn("FileNotFoundError=1", records[0]["evidence"])
+
+
 if __name__ == "__main__":
     unittest.main()

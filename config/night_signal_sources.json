@@ -83,6 +83,7 @@
     ],
     "日本経済": [
       {"label": "Bank of Japan", "url": "https://www.boj.or.jp/en/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "official_scope": "monetary_policy", "depth_topic_ids": ["prices_wages_boj", "investment_policy_markets"]},
+      {"label": "Bank of Japan statistics notices", "url": "https://www.boj.or.jp/rss/statistics.xml", "official_rss_article_prefix": "/statistics/outline/notice_", "official_boj_statistics_pdf": true, "source_role": "primary_or_official", "channel": "web", "source_class": "official", "official_scope": "monetary_policy", "depth_topic_ids": ["prices_wages_boj", "investment_policy_markets"]},
       {"label": "Statistics Bureau of Japan", "url": "https://www.stat.go.jp/english/", "source_role": "primary_or_official", "channel": "web", "source_class": "official_dataset", "official_scope": "national_statistics", "depth_topic_ids": ["prices_wages_boj", "employment_consumption"]},
       {"label": "Ministry of Finance Japan", "url": "https://www.mof.go.jp/english/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "official_scope": "fiscal_trade", "depth_topic_ids": ["investment_policy_markets"]},
       {"label": "MHLW Recent Statistics", "url": "https://www.mhlw.go.jp/toukei/saikin/", "source_role": "primary_or_official", "channel": "web", "source_class": "official_dataset", "official_scope": "employment_wages", "depth_topic_ids": ["prices_wages_boj", "employment_consumption"]},
