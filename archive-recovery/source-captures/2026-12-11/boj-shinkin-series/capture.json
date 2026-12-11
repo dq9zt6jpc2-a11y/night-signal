@@ -1,0 +1,23 @@
+{
+  "contract": "night-signal-archive-source-capture-v1",
+  "issue_date": "2026-12-11",
+  "source_commit": "5b6350693f9859f25a478ba12648cbdaa2fc2f0a",
+  "request_id": "japan_economy-01-a7c945b38b6e8ab1",
+  "event_id": "g001",
+  "category": "日本経済",
+  "base_sha256": {
+    "evidence.json": "12b6999ef5eeed2d509ea2ae622a15486919535ccb215d4eeceb13d14ea323cf",
+    "editor_packet.json": "77f089d83d403cb70bd4e5de373ca975fc11117d78ce4b939f1f48762053e6cc",
+    "editor_review.json": "32e27315e8304c1425a31e4be48e83cc2fa765d431ab9ab56915679c4305b5fb",
+    "issue.json": "aa26c103261c8f6576facdcbb0c1e580eb1f5017236965147d1ae3b91bd3c471"
+  },
+  "source_class": "official",
+  "url": "https://www.boj.or.jp/statistics/outline/notice_2026/not261211a.pdf",
+  "published_date": "2026-12-11",
+  "acquired_at_jst": "2026-12-12T02:26:57.635432+09:00",
+  "raw_sha256": "33023dbb0a8860a10959e9974b130052618b8a4821a785ecc993e9998be0ab6f",
+  "extracted_sha256": "d8795e030b9c441de6df94606c7c0e8fd121be88098515627a885ea4fb2917b1",
+  "section": "「貸出約定平均金利の推移」における一部系列の更新取止めについて2026年12月11日日本銀行金融機構局現在、本統計公表時に掲載しております、信用金庫・短期金利および長期金利(新規およびストック)については、2027年5月25日公表分(27年3月計数)をもって更新を取り止めます(別紙参照)。「時系列統計データ検索サイト」におきましても、2027年5月26日公表分(27年3月計数)をもって更新を終了いたします。詳細は以下のとおりです。▽時系列統計データ検索サイトにおける更新終了系列項目最終更新月新規/短期/信用金庫新規/長期/信用金庫ストック/短期/信用金庫時系列統計データ検索サイトの系列コードIR04’DLLR2CICR3327年3月ストック/長期/信用金庫IR04’DLLR2CICR34IR04’DLLR2CICR31IR04’DLLR2CICR32なお、信用金庫・総合(新規およびストック)および当座貸越(ストックのみ)については、公表を続けます。照会先",
+  "production_changed": false,
+  "reader_publication_verified": false
+}
