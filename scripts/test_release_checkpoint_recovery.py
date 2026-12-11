@@ -16,7 +16,7 @@ TREE = "a" * 40
 class RecoveryTest(unittest.TestCase):
     def run_case(self, *, published=False, complete=False, issue=TODAY,
                  committed=False, now="1800", releases=(), pages=(), editors=(),
-                 free=True, api_failure=False, failure="", source_id="", today=TODAY, published_source="", verified_publication="", operator_corrected=False, pages_status="deployment_failed", independent_quality_failed=False):
+                 free=True, api_failure=False, failure="", source_id="", today=TODAY, published_source="", verified_publication="", operator_corrected=False, pages_status="deployment_failed", independent_quality_failed=False, editor_jobs=()):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
             binpath = path / "bin"
@@ -33,8 +33,12 @@ if a[:2] == ["run","list"]:
 elif a[:2] == ["run","view"]:
     print(json.dumps({"status":"completed","conclusion":"failure","headSha":"a"*40,"jobs":[{"steps":[{"name":"Deploy manually with the GitHub Pages action","conclusion":"skipped"},{"name":"Deploy to GitHub Pages","conclusion":"failure"}]}]}))
 elif a[:1] == ["api"]:
-    if os.environ["MOCK_PAGES_STATUS"] == "transport": sys.exit(1)
-    print(os.environ["MOCK_PAGES_STATUS"])
+    if "/jobs?" in a[1]:
+        if os.environ["MOCK_EDITOR_JOBS"] == "transport": sys.exit(1)
+        print(os.environ["MOCK_EDITOR_JOBS"])
+    else:
+        if os.environ["MOCK_PAGES_STATUS"] == "transport": sys.exit(1)
+        print(os.environ["MOCK_PAGES_STATUS"])
 elif a[:2] == ["workflow","run"]:
     with open(os.environ["MOCK_DISPATCH"],"a") as f: f.write(json.dumps(a)+"\\n")
 else: sys.exit(2)
@@ -62,7 +66,9 @@ else: sys.exit(2)
                        FREE_AI_VERIFIED=str(free).lower(), AUTO_PUBLISH_ENABLED=str(free).lower(), CURRENT_VERIFIED_PUBLICATION_ID=verified_publication)
             env.update({"MOCK_cloud-review-publish.yml": json.dumps(releases),
                         "MOCK_pages.yml": json.dumps(pages),
-                        "MOCK_independent-editor-trial.yml": json.dumps(editors)})
+                        "MOCK_independent-editor-trial.yml": json.dumps(editors),
+                        "MOCK_EDITOR_JOBS": ("transport" if editor_jobs == "transport" else
+                                             json.dumps({"total_count": len(editor_jobs), "jobs": editor_jobs}))})
             result = subprocess.run(["bash", str(SCRIPT), str(audit), str(out)], cwd=path,
                                     env=env, capture_output=True, text=True, timeout=15)
             calls = [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
@@ -232,6 +238,17 @@ else: sys.exit(2)
                 self.assertEqual(self.run_case(**args,free=False)[0], [])
         self.assertEqual(self.run_case(published=True, committed=True, today="2026-12-01",
                          now="0500", editors=[first,second], published_source="456")[0], [])
+
+    def test_successful_noop_or_direct_dispatch_is_not_recovered_again(self):
+        editor = {"displayTitle": "Independent editor supplement " + TODAY,
+                  "databaseId": 789, "status": "completed", "conclusion": "success"}
+        args = dict(published=True, committed=True, editors=[editor], published_source="456")
+        for label in ("Acknowledge a retained edition without dispatching", "Dispatch validated publication directly"):
+            jobs = [{"name": "publish_review", "conclusion": "success", "steps": [
+                {"name": label, "conclusion": "success"}]}]
+            with self.subTest(label=label):
+                self.assertEqual(self.run_case(**args, editor_jobs=jobs), ([], True))
+        self.assertEqual(self.run_case(**args, editor_jobs="transport"), ([], True))
 
     def test_verified_publisher_can_advance_without_scheduler_delay(self):
         running={"databaseId":777,"status":"in_progress"}
