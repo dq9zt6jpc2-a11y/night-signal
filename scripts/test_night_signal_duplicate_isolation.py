@@ -35,6 +35,43 @@ class IsolationTest(unittest.TestCase):
         self.assertEqual(("g002", "pending_validation", []),
                          (event["event_id"], event["decision"], event["items"]))
 
+    def test_prior_detail_copy_isolated_without_hiding_a_material_update(self):
+        prev = "2026-12-10"
+        today = "2026-12-11"
+        def card(date, facts):
+            return {"title": "市内工場の設備投資", "source_published_date": prev,
+                    "detail": {"slug": f"fixture-{date}.html",
+                               "sources": [{"url": "https://example.com/release"}],
+                               "summary_basis": {"confirmed_facts": facts}}}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            previous_path = root / prev / "issue.json"
+            previous_path.parent.mkdir()
+            app.editor.write_json_atomic(previous_path, {
+                "issue_date": prev,
+                "cards": [card(prev, ["市内に、40億円を投資。", "対象企業はカameron社。"])]
+            })
+            keys = {f"fixture-{today}.html": {"r:g002"}}
+            current = card(today, ["市内に40億円を投資", "対象企業はCameron社"])
+            def detect(candidate, bound=keys):
+                return app.editor.previous_issue_detail_conflicts(today, [candidate], bound, root)
+            original = copy.deepcopy(self.review)
+            conflicts = detect(current)
+            self.assertEqual([x["reason"] for x in conflicts], ["suspected_previous_issue_detail_copy"])
+            adjusted = app.with_isolated_reader_conflicts(self.review, conflicts)
+            self.assertEqual(self.review, original)
+            self.assertEqual(adjusted["responses"][0]["response"]["events"][1]["decision"], "pending_validation")
+            self.assertEqual(adjusted["responses"][1], original["responses"][1])
+            self.assertIsNone(app.with_isolated_reader_conflicts(self.review, detect(current, {})))
+            self.assertEqual(detect(card(today, ["市内に41億円を投資", "対象企業はCameron社"])), [])
+            self.assertEqual(detect(card(today, ["市内に40億円を投資しない", "対象企業はCameron社"])), [])
+            updated = copy.deepcopy(current)
+            updated["source_published_date"] = today
+            self.assertEqual(detect(updated), [])
+            updated = copy.deepcopy(current)
+            updated["detail"]["sources"][0]["url"] += "-new"
+            self.assertEqual(detect(updated), [])
+
     def test_ambiguous_fact_or_coverage_failure_is_not_rewritten(self):
         original = copy.deepcopy(self.reject)
         for key, value in (

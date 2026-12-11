@@ -1048,6 +1048,78 @@ def cross_request_reader_conflicts(issue_date, cards, events_by_slug):
     return conflicts
 
 
+def previous_issue_detail_conflicts(issue_date, cards, events_by_slug, state_root):
+    """Bind a near-copy to its event, without declaring a genuine update old."""
+    from collections import Counter
+    from difflib import SequenceMatcher
+
+    prior_paths = editor.previous_issue_paths(state_root, issue_date, history_issues=1)
+    if not prior_paths:
+        return []
+    previous = read_json(prior_paths[0])
+    previous_date = prior_paths[0].parent.name
+    if previous.get("issue_date") != previous_date:
+        return []
+    suffix = f"-{issue_date}.html"
+    previous_cards = {
+        c.get("detail", {}).get("slug"): c for c in previous.get("cards", [])
+        if isinstance(c, dict)
+    }
+    counts = Counter(key for keys in events_by_slug.values() for key in keys)
+    _, grouped = group_reader_events(issue_date, cards)
+    leads = {group["lead"] for group in grouped}
+
+    def facts(card):
+        return card["detail"].get("summary_basis", {}).get("confirmed_facts", [])
+
+    def sources(card):
+        return {item.get("url") for item in card["detail"].get("sources", [])
+                if isinstance(item, dict) and item.get("url")}
+
+    def strip_editorial(text):
+        return re.sub(r"[、。\s]", "", text)
+
+    conflicts = []
+    for card in cards:
+        slug = card.get("detail", {}).get("slug", "")
+        if not slug.endswith(suffix):
+            continue
+        old_slug = slug[:-len(suffix)] + f"-{previous_date}.html"
+        old = previous_cards.get(old_slug)
+        if not old or card.get("title") != old.get("title"):
+            continue
+        published = card.get("source_published_date")
+        if not published or published != old.get("source_published_date") or not (sources(card) and sources(card) == sources(old)):
+            continue
+        before, after = facts(old), facts(card)
+        if not before or len(before) != len(after) or not all(isinstance(t, str) for t in before + after):
+            continue
+        edits = 0
+        for left, right in zip(map(strip_editorial, before), map(strip_editorial, after)):
+            if left == right:
+                continue
+            # A single non-numeric substitution is only a reason to recheck.
+            # An inserted/removed character, changed number, or new claim is not a copy signal.
+            changes = [x for x in SequenceMatcher(None, left, right, autojunk=False).get_opcodes() if x[0] != "equal"]
+            if len(changes) != 1:
+                edits = 2
+                break
+            op, a, b, c, d = changes[0]
+            if op != "replace" or b-a != 1 or d-c != 1 or left[a].isnumeric() or right[c].isnumeric():
+                edits = 2
+                break
+            edits += 1
+        if edits > 1:
+            continue
+        keys = sorted(events_by_slug.get(slug, ()))
+        conflicts.append({"reason": "suspected_previous_issue_detail_copy",
+                          "previous_detail_slug": old_slug, "occurrences": [{
+                              "detail_slug": slug, "event_keys": keys,
+                              "isolatable": len(keys) == 1 and counts[keys[0]] == 1 and slug not in leads,
+                          }]})
+    return conflicts
+
+
 class RetainedRequestCache:
     """Reuse only the immutable inputs of one local recovery invocation."""
 
@@ -1266,6 +1338,8 @@ def apply_review(
     # Preserve event keys when a collision spans requests. Never use the
     # matching title as proof of equivalence or bypass the publication gate.
     affected = cross_request_reader_conflicts(issue_date, cards, events_by_slug)
+    if issue_date >= "2026-12-11":
+        affected.extend(previous_issue_detail_conflicts(issue_date, cards, events_by_slug, state_root))
     if affected:
         write_json_atomic(state_root / issue_date / "reader_conflicts.json", {
             "issue_date": issue_date, "evidence_sha256": evidence_hash,
