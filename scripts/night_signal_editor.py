@@ -890,6 +890,30 @@ _F1_EXPLICIT_PERSONNEL_APPOINTMENT = re.compile(
     r"\b(?:personnel|staff|leadership)\s+appointment\b", re.I)
 
 
+# A shared GP is context, not event identity. Do not attach a broadcaster's
+# job change to a sporting adjudication because circuit and date coincide.
+_F1_ADJUDICATION_BOUNDARY_FROM = "2026-12-12"
+_F1_MEDIA_ROLE = re.compile(
+    r"司会者|実況担当|解説者|プレゼンター|\b(?:presenter|commentator|press conference host|broadcaster)\b", re.I)
+_F1_ADJUDICATION = re.compile(
+    r"再審査|異議申立|処分.{0,20}(?:審理|見直し)|"
+    r"\b(?:right of review|review update|penalty (?:review|appeal|hearing)|"
+    r"(?:launch(?:es)? (?:a )?bid|request(?:s|ed)?|petition(?:s|ed)?).{0,55}\bresult changed)\b", re.I)
+
+
+def f1_subject_family(record: dict[str, Any]) -> str:
+    title = core.record_public_title(record)
+    if _F1_MEDIA_ROLE.search(title) and (_F1_STAFF_EXIT.search(title) or _F1_STAFF_APPOINTMENT.search(title)):
+        return "media_personnel"
+    if _F1_ADJUDICATION.search(title):
+        return "adjudication"
+    return ""
+
+
+def different_explicit_f1_subjects(left, right) -> bool:
+    return {f1_subject_family(left), f1_subject_family(right)} == {"media_personnel", "adjudication"}
+
+
 
 def f1_session_stage(record: dict[str, Any], *, separate_personnel: bool = False) -> str:
     """Use explicit headline scope; do not infer a session from keyword overlap."""
@@ -912,6 +936,7 @@ def semantically_merge_event_groups(
     event_groups: list[list[dict[str, Any]]],
     *, strict_actions: bool = False, separate_f1_sessions: bool = False,
     separate_f1_personnel: bool = False, separate_sports_actions: bool = False,
+    separate_f1_subjects: bool = False,
 ) -> list[list[dict[str, Any]]]:
     """Merge similar events unless corroborated sites or explicit actions oppose."""
     ordered = sorted(
@@ -967,6 +992,9 @@ def semantically_merge_event_groups(
                 and not (race_stages and merged_f1_stages[index] and race_stages.isdisjoint(merged_f1_stages[index]))
                 and (not strict_actions or not any(conflicting_event_actions(record, existing)
                         for record in group for existing in merged[index]))
+                and (not separate_f1_subjects or not any(
+                    different_explicit_f1_subjects(record, existing)
+                    for record in group for existing in merged[index]))
                 and (not separate_sports_actions or not any(
                     different_explicit_sports_actions(record, existing)
                     for record in group for existing in merged[index]))
@@ -1118,7 +1146,8 @@ def publication_candidate_groups(
     separate_f1_personnel = separate_f1_sessions and issue_date >= _F1_PERSONNEL_BOUNDARY_FROM
     separate_sports_actions = (issue_date >= _EXPLICIT_SPORTS_ACTIONS_FROM
                                and category.get("label") in {"F1", "宇都宮ブレックス"})
-    exact_groups: dict[str | tuple[str, str], list[dict[str, Any]]] = {}
+    separate_f1_subjects = separate_f1_sessions and issue_date >= _F1_ADJUDICATION_BOUNDARY_FROM
+    exact_groups: dict[str | tuple[str, ...], list[dict[str, Any]]] = {}
     appointment_keys = official_honda_appointment_keys(category, selected)
     cpi_keys = official_us_cpi_release_keys(category, selected)
     for record in selected:
@@ -1126,6 +1155,8 @@ def publication_candidate_groups(
         key = appointment_keys.get(url) or cpi_keys.get(url) or core.record_cluster_key(record) or url
         if separate_f1_sessions:
             key = (key, f1_session_stage(record, separate_personnel=separate_f1_personnel))
+            if separate_f1_subjects:
+                key = (*key, f1_subject_family(record))
         exact_groups.setdefault(key, []).append(record)
     event_groups = list(exact_groups.values())
     grouped_events = len(event_groups)
@@ -1157,6 +1188,7 @@ def publication_candidate_groups(
         category, independent, strict_actions=issue_date >= core.EDITOR_SCOPE_POLICY_V2_FROM,
         separate_f1_sessions=separate_f1_sessions,
         separate_f1_personnel=separate_f1_personnel, separate_sports_actions=separate_sports_actions,
+        separate_f1_subjects=separate_f1_subjects,
     )
     bounded = bounded_candidate_groups(category, semantically_merged, issue_date=issue_date)
     print(
