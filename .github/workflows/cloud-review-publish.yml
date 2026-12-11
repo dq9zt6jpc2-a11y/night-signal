@@ -9,6 +9,7 @@ on:
       - "main"
     paths:
       - "operator-corrections/**/review_patch.json"
+      - "operator-first-release/**/request.json"
       - "cloud-review/**/editor_review.json"
       - "cloud-preflight/**/editor_draft.json"
       - "cloud-review/**/editor_correction.json"
@@ -72,6 +73,37 @@ jobs:
         run: |
           DRAFT_REF=""
           if [[ "$GITHUB_EVENT_NAME" == "push" && "$GITHUB_REF_NAME" == "main" ]]; then
+            before="$(jq -er .before "$GITHUB_EVENT_PATH")"
+            today="$(TZ=Asia/Tokyo date +%F)"
+            first_request="operator-first-release/$today/request.json"
+            if git diff --name-only "$before" "$GITHUB_SHA" | grep -Fxq "$first_request"; then
+              # The reviewed request must be a standalone main change. Never
+              # replace a current/newer edition or trust a branch-side producer.
+              [[ "$(git diff --name-only "$before" "$GITHUB_SHA")" == "$first_request" ]]
+              [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+              [[ "$today" > "$(<.night-signal-issue-date)" ]]
+              git show "$GITHUB_SHA:$first_request" > "$RUNNER_TEMP/first-release-request.json"
+              source="$(jq -er '.source_run_id | select(test("^[1-9][0-9]*$"))' "$RUNNER_TEMP/first-release-request.json")"
+              run="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$source")"
+              sha="$(jq -er '.head_sha | select(test("^[0-9a-f]{40}$"))' <<< "$run")"
+              jq -e --arg repo "$GITHUB_REPOSITORY" '
+                .path == ".github/workflows/independent-editor-trial.yml" and
+                .event == "workflow_dispatch" and .head_branch == "main" and
+                .status == "completed" and .conclusion == "success" and
+                .head_repository.full_name == $repo
+              ' <<< "$run" >/dev/null
+              git merge-base --is-ancestor "$sha" HEAD
+              gh run download "$source" --name independent-editor-trial --dir "$RUNNER_TEMP/retained-first-release"
+              python3 scripts/night_signal_first_release_recovery.py "$today" \
+                "$RUNNER_TEMP/first-release-request.json" \
+                "$RUNNER_TEMP/retained-first-release/candidate_review.json" "$RUNNER_TEMP/editor_review.json"
+              echo "INDEPENDENT_RUN_ID=$source" >> "$GITHUB_ENV"
+              echo "CORRECTION_PATH=" >> "$GITHUB_ENV"
+              echo "ISSUE_DATE=$today" >> "$GITHUB_ENV"
+              echo "RECOVERY_ATTEMPT=1" >> "$GITHUB_ENV"
+              echo "BASE_SHA=$GITHUB_SHA" >> "$GITHUB_ENV"
+              exit 0
+            fi
             ISSUE_DATE="$(cat .night-signal-issue-date)"
             [[ "$ISSUE_DATE" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]]
             today="$(TZ=Asia/Tokyo date +%F)"

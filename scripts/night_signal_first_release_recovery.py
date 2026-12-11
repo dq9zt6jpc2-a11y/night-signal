@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Apply a protected, negative-only first-release correction to a trusted artifact."""
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+from night_signal_scoped_repair import events, live_feedback
+
+CONTRACT = "night-signal-first-release-recovery-v1"
+HASH = re.compile(r"[0-9a-f]{64}")
+ID = re.compile(r"[1-9][0-9]*")
+REVIEW = "codex-plus-editor-v2"
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def digest(value):
+    return hashlib.sha256(value).hexdigest()
+
+
+def replay(request, feedback, original_bytes, expected_issue):
+    fields = {"contract", "issue_date", "failed_run_id", "source_run_id",
+              "evidence_sha256", "original_review_sha256", "corrected_review_sha256", "changes"}
+    require(set(request) == fields and request["contract"] == CONTRACT, "invalid recovery request contract")
+    require(request["issue_date"] == expected_issue, "recovery request names a different issue")
+    for key in ("failed_run_id", "source_run_id"):
+        require(isinstance(request[key], str) and ID.fullmatch(request[key]), "invalid recovery run ID")
+    for key in ("evidence_sha256", "original_review_sha256", "corrected_review_sha256"):
+        require(isinstance(request[key], str) and HASH.fullmatch(request[key]), "invalid recovery digest")
+    source = json.loads(original_bytes)
+    require(source.get("contract") == REVIEW and source.get("issue_date") == expected_issue
+            and source.get("evidence_sha256") == request["evidence_sha256"]
+            and (source.get("evaluation") or {}).get("provider") == "cloudflare-workers-ai"
+            and digest(original_bytes) == request["original_review_sha256"], "original artifact binding changed")
+    require(feedback.get("status") == "failed"
+            and feedback.get("failed_stage") == "gates"
+            and feedback.get("issue_date") == expected_issue
+            and feedback.get("workflow_run_id") == request["failed_run_id"]
+            and feedback.get("independent_run_id") == request["source_run_id"]
+            and feedback.get("submitted_evidence_sha256") == request["evidence_sha256"]
+            and feedback.get("submitted_review_sha256") == request["original_review_sha256"]
+            and "detail page appears copied from previous day:" in feedback.get("validator_log_tail", ""),
+            "latest trusted failure does not match the known release-gate incident")
+    changes = request["changes"]
+    require(isinstance(changes, list) and 1 <= len(changes) <= 4, "invalid number of event changes")
+    current = events(source)
+    seen = set()
+    for change in changes:
+        kind = change.get("decision")
+        fields = {"request_id", "event_id", "decision"}
+        if kind == "pending_validation":
+            fields.add("reason")
+        require(set(change) == fields and kind in {"pending_validation", "no_material_update"},
+                "only bounded removal or quarantine of published events is permitted")
+        key = (change["request_id"], change["event_id"])
+        require(key not in seen and key in current, "missing or duplicate event target")
+        target = current[key]
+        require(target.get("decision") == "publish" and target.get("items"), "event was not publishable in the original")
+        if kind == "pending_validation":
+            require(isinstance(change["reason"], str) and 1 <= len(change["reason"].strip()) <= 400,
+                    "a concise pending reason is required")
+        replacement = {"event_id": key[1], "decision": kind, "items": []}
+        if kind == "pending_validation":
+            replacement["reason"] = change["reason"]
+        target.clear()
+        target.update(replacement)
+        seen.add(key)
+    out = json.dumps(source, ensure_ascii=False).encode("utf-8")
+    require(digest(out) == request["corrected_review_sha256"], "corrected review does not match the independently checked digest")
+    return out
+
+
+def main():
+    issue, request_file, original, output = sys.argv[1:]
+    request = json.loads(Path(request_file).read_bytes())
+    result = replay(request, live_feedback(issue, request["failed_run_id"], request["source_run_id"]),
+                    Path(original).read_bytes(), issue)
+    Path(output).write_bytes(result)
+
+
+if __name__ == "__main__":
+    main()
