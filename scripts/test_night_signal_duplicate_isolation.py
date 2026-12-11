@@ -103,12 +103,41 @@ class IsolationTest(unittest.TestCase):
         self.assertFalse(conflict["occurrences"][0]["isolatable"])
         self.assertTrue(conflict["occurrences"][1]["isolatable"])
 
-    def test_same_request_is_not_treated_as_cross_request_collision(self):
-        conflict=[{"reason":"unresolved_duplicate_reader_headline","occurrences":[
-            {"event_keys":["r:g1"],"isolatable":True},
-            {"event_keys":["r:g2"],"isolatable":True},
+    def test_dec11_same_request_distinct_events_are_isolated_without_losing_siblings(self):
+        # Exact conflict identifiers from runs 48713471430 and 48714946859.
+        # Synthetic review payload: not a substitute for replaying the real artifact.
+        rid = "spacex-05-5576c4baaba9a620"
+        def card(e):
+            return {"event_id": e, "decision": "publish", "items": [{"title": "same"}]}
+        review = {"responses": [
+            {"request_id": rid, "response": {"events": [card("g013"), card("g014"), card("g015")]}},
+            {"request_id": "other", "response": {"events": [card("g013")]}},
+        ]}
+        before = copy.deepcopy(review)
+        conflict = [{"reason": "unresolved_duplicate_reader_headline", "occurrences": [
+            {"detail_slug": "auto-63b237807ed0-2026-12-11.html", "event_keys": [rid+":g015"], "isolatable": True},
+            {"detail_slug": "auto-63b237807ed0-36d7411da217ee15-2026-12-11.html", "event_keys": [rid+":g013"], "isolatable": True},
         ]}]
-        self.assertIsNone(app.with_isolated_reader_conflicts(self.review,conflict))
+        result = app.with_isolated_reader_conflicts(review, conflict)
+        self.assertEqual(review, before)
+        events = result["responses"][0]["response"]["events"]
+        self.assertEqual([e["event_id"] for e in events], ["g013", "g014", "g015"])
+        self.assertEqual([e["decision"] for e in events], ["pending_validation", "publish", "pending_validation"])
+        self.assertEqual(events[0]["items"], [])
+        self.assertEqual(events[2]["items"], [])
+        self.assertEqual(events[1], before["responses"][0]["response"]["events"][1])
+        self.assertEqual(result["responses"][1], before["responses"][1])
+        # Ambiguous or repeated event identities must still fail closed.
+        for field, value in (
+            ("event_keys", [rid+":g015"]),
+            ("event_keys", [rid+":g013", rid+":g014"]),
+            ("detail_slug", conflict[0]["occurrences"][0]["detail_slug"]),
+            ("isolatable", False),
+        ):
+            with self.subTest(field=field, value=value):
+                invalid = copy.deepcopy(conflict)
+                invalid[0]["occurrences"][1][field] = value
+                self.assertIsNone(app.with_isolated_reader_conflicts(review, invalid))
 
 
 class RetainedRequestCacheTest(unittest.TestCase):
