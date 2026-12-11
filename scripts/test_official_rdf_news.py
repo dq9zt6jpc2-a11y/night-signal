@@ -71,5 +71,106 @@ class OfficialRdfTest(unittest.TestCase):
         self.assertEqual({r["url"] for r in groups[0]}, set(keys))
 
 
+
+class OfficialBlsAtomTest(unittest.TestCase):
+    day = "2026-12-11"
+    source = next(r for r in core.load_object(core.SOURCE_CONFIG)["categories"]["北米経済"]
+                  if r.get("official_atom_preformatted_release"))
+    category = next(r for r in core.category_contracts() if r["label"] == "北米経済")
+    url = "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
+    page = b"""<html><title>Consumer Price Index News Release</title>
+    <nav>Unrelated local headlines and predictions should not be included.</nav>
+    <PRE>Transmission of material in this release is embargoed until
+    8:30 a.m. (ET) Thursday, December 10, 2026          USDL-26-1764
+
+    CONSUMER PRICE INDEX - NOVEMBER 2026
+
+    The Consumer Price Index for All Urban Consumers (CPI-U) decreased 0.1 percent on a seasonally adjusted basis in November.
+    Over the last 12 months, the all items index increased 3.7 percent before seasonal adjustment.
+
+    The index for all items less food and energy rose 0.2 percent in November.
+    The all items less food and energy index rose 2.9 percent over the year.
+
+    Technical Note
+    This page describes the methodology only.
+    </PRE><pre>No official release marker in this second box.</pre></html>"""
+
+    def feed(self):
+        return (f'<feed xmlns="http://www.w3.org/2005/Atom"><entry>'
+                f'<title>CPI for all items decreases 0.1% in November</title>'
+                f'<link href="{self.url}"/><published>2026-12-10T08:00:44.161-05:00</published>'
+                f'<content>Never cite this preview as an article.</content></entry>'
+                f'<entry><title>Offsite</title><link href="https://invalid.example/news.release/archives/cpi_12102026.htm"/>'
+                f'<published>2026-12-10T08:00:44.161-05:00</published></entry>'
+                f'<entry><title>Old</title><link href="https://www.bls.gov/news.release/archives/cpi_11102026.htm"/>'
+                f'<published>2026-11-10T08:00:44.161-05:00</published></entry></feed>').encode()
+
+    def fetch(self):
+        fixtures = {self.source["url"]:self.feed(), self.url:self.page}
+        with patch.object(core, "request_bytes", side_effect=lambda u, **kw: (fixtures[u], "text/html; charset=utf-8", u)) as calls:
+            result = core.fetch_official_rss_articles(self.source, self.day)
+        self.assertEqual([x.args[0] for x in calls.call_args_list], [self.source["url"],self.url])
+        self.assertEqual(len(result), 2)
+        return result[1]
+
+    def test_atom_uses_dated_release_prose_and_embargo_not_summary(self):
+        from datetime import datetime
+        release = self.fetch()
+        self.assertEqual(release["publisher_published_at"], "2026-12-10T08:30:00-05:00")
+        self.assertTrue(core.publication_evidence_record(self.category,self.day,release))
+        for value in ("0.1 percent","3.7 percent","0.2 percent","2.9 percent"):
+            self.assertIn(value,release["excerpt"])
+        for text in ("Unrelated local", "Never cite", "Technical Note","second box"):
+            self.assertNotIn(text,release["excerpt"])
+        path = "/news.release/archives/cpi_12102026.htm"
+        self.assertIsNone(core.official_preformatted_release(self.page,"text/html",path,now=datetime.fromisoformat("2026-12-10T08:29:59-05:00")))
+        self.assertIsNone(core.official_preformatted_release(self.page,"text/html",path.replace("1210","1211")))
+        self.assertIsNone(core.official_preformatted_release(b"<pre>Not an authenticated release.</pre>","text/html",path))
+
+    def test_program_bound_header_accepts_release_id_before_the_clock(self):
+        from datetime import datetime
+        for program, heading in (("empsit", "THE EMPLOYMENT SITUATION"),
+                                 ("realer", "REAL EARNINGS")):
+            page = self.page.replace(b"embargoed until\n", b"embargoed until USDL-26-1766\n")
+            page = page.replace(b"USDL-26-1764", b"")
+            page = page.replace(b"CONSUMER PRICE INDEX - NOVEMBER", (heading + " — NOVEMBER").encode())
+            path = f"/news.release/archives/{program}_12102026.htm"
+            now = datetime.fromisoformat("2026-12-10T08:31:00-05:00")
+            result = core.official_preformatted_release(page, "text/html; charset=utf-8", path, now=now)
+            self.assertIsNotNone(result)
+            self.assertTrue(result[1].startswith(heading))
+            self.assertIsNone(core.official_preformatted_release(
+                page, "text/html; charset=utf-8", "/news.release/archives/cpi_12102026.htm", now=now))
+
+    def test_primary_key_separates_related_but_distinct_updates(self):
+        release = self.fetch()
+        base = {**release, "official_atom_preformatted_release":False,
+                "url":"https://example.invalid/cpi", "title":"米国11月の消費者物価指数 前年同月比3．7％上昇"}
+        def alt(t):
+            return {**base,"url":"https://example.invalid/other","title":t}
+        for other in (
+            alt("米国11月の消費者物価指数 前年同月比3.7%上昇で金価格下落"),
+            alt("米国11月の消費者物価指数 前年同月比3.7%上昇と予想"),
+            alt("米国11月の消費者物価指数 前年同月比3.7%低下"),
+            alt("米国10月の消費者物価指数 前年同月比3.7%上昇"),
+            alt("日本11月の消費者物価指数 前年同月比3.7%上昇"),
+        ):
+            keys=editor.official_us_cpi_release_keys(self.category,[base,other,release])
+            self.assertEqual(set(keys),{self.url,base["url"]})
+            self.assertEqual(keys[self.url],keys[base["url"]])
+        self.assertEqual(editor.official_us_cpi_release_keys(self.category,[base]), {})
+
+class DatedNewsListBoundaryTest(unittest.TestCase):
+    def test_list_is_not_a_fact_and_single_inline_reference_is_not_truncated(self):
+        article = "米国11月の物価を発表。米労働統計局は11月の消費者物価指数が前年同月比3.7％上昇したと伝えた。"
+        chrome = " 長崎の新着一覧 12/11(金) 12:13 港の水産物を紹介 12/11(金) 12:12 別の地域イベントを発表"
+        record = {"title":"米国11月の物価を発表", "excerpt": core.clean_extracted_body_v2(article + chrome)}
+        self.assertEqual(core.article_source_window(record).replace(" ", ""),article)
+        self.assertIn("地域イベント",core.article_source_window({**record,"excerpt":article+chrome}))
+        self.assertNotIn("地域イベント", " ".join(core.editor_article_facts(record)))
+        sentence = article + " 公式サイトの新着一覧 12/11(金) 12:13 の一件を資料として確認した。"
+        self.assertIn("資料として確認した",core.clean_extracted_body_v2(sentence))
+
+
 if __name__ == "__main__":
     unittest.main()
