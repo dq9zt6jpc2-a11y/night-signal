@@ -149,9 +149,41 @@ jobs:
           if jq -e '.reason == "eligible_for_independent_editor" or .reason == "eligible_for_late_recovery"' <<< "$decision" >/dev/null; then
             echo "eligible=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Route saved editorial finalization to a no-inference lane
+        id: lane
+        env:
+          EXPLICIT_FINALIZATION: ${{ inputs.finalization_only }}
+          CAN_RESUME_FINALIZATION: ${{ inputs.resume_run_id != '' && !inputs.sample && !inputs.quality_repair && !inputs.supplement && !inputs.late_sources }}
+        run: |
+          resume="$RUNNER_TEMP/independent-editor-resume"
+          if [[ "$EXPLICIT_FINALIZATION" == true ||
+                ( "$CAN_RESUME_FINALIZATION" == true &&
+                  ( -e "$resume/finalization_input.json" || -e "$resume/candidate_review.unvalidated.json" ) &&
+                  ! -e "$resume/candidate_review.json" ) ]]; then
+            echo "finalization=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "finalization=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Verify an explicitly requested saved-collision recovery
+        if: inputs.finalization_only
+        env:
+          ISSUE_DATE: ${{ inputs.issue_date }}
+          RESUME_RUN_ID: ${{ inputs.resume_run_id }}
+          WATCHDOG_PROBE: ${{ inputs.watchdog_probe }}
+          SAMPLE_ONLY: ${{ inputs.sample }}
+          QUALITY_REPAIR: ${{ inputs.quality_repair }}
+          SUPPLEMENT: ${{ inputs.supplement }}
+          LATE_SOURCES: ${{ inputs.late_sources }}
+          HISTORY_COMMIT: ${{ inputs.history_commit }}
+        run: |
+          [[ "$GITHUB_REF_NAME" == main && "$WATCHDOG_PROBE" == true && "$SAMPLE_ONLY" == false &&
+             "$QUALITY_REPAIR" == false && "$SUPPLEMENT" == false && "$LATE_SOURCES" == false &&
+             "$RESUME_RUN_ID" =~ ^[0-9]+$ && -z "$HISTORY_COMMIT" ]]
+          PYTHONPATH=scripts python3 -c 'import sys; from pathlib import Path; import night_signal_independent_editor as e; sys.exit(0 if e.saved_reader_conflict_retry_ready(Path(sys.argv[1]),sys.argv[2],sys.argv[3],Path("state")) else 1)' \
+            "$RUNNER_TEMP/independent-editor-resume" "$ISSUE_DATE" "$RESUME_RUN_ID"
       - name: Reconcile actual previous inference usage before reserving more
         id: usage
-        if: vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED == 'true' && (!inputs.watchdog_probe || steps.probe_gate.outputs.eligible == 'true')
+        if: steps.lane.outputs.finalization == 'false' && vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED == 'true' && (!inputs.watchdog_probe || steps.probe_gate.outputs.eligible == 'true')
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/night_signal_model_budget.py > "$RUNNER_TEMP/prior-model-usage.json"
@@ -160,28 +192,24 @@ jobs:
         # Inference still has its original internal time/quota guards. This
         # extends only the enclosing deterministic finalization allowance.
         timeout-minutes: 18
-        if: vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED == 'true' && (!inputs.watchdog_probe || steps.probe_gate.outputs.eligible == 'true')
+        if: (steps.lane.outputs.finalization == 'true' || steps.usage.outcome == 'success') && (!inputs.watchdog_probe || steps.probe_gate.outputs.eligible == 'true')
         env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ steps.lane.outputs.finalization == 'false' && vars.CLOUDFLARE_ACCOUNT_ID || '' }}
           HISTORY_COMMIT: ${{ inputs.history_commit }}
           SAMPLE_ONLY: ${{ inputs.sample }}
-          FINALIZATION_ONLY: ${{ inputs.finalization_only }}
+          FINALIZATION_ONLY: ${{ steps.lane.outputs.finalization }}
           WATCHDOG_PROBE: ${{ inputs.watchdog_probe }}
           QUALITY_REPAIR: ${{ inputs.quality_repair }}
           SUPPLEMENT: ${{ inputs.supplement }}
-          RESUME_RUN_ID: ${{ inputs.resume_run_id }}
           LATE_SOURCES: ${{ inputs.late_sources }}
-          NIGHT_SIGNAL_WORKERS_AI_TOKEN: ${{ secrets.NIGHT_SIGNAL_WORKERS_AI_TOKEN }}
+          NIGHT_SIGNAL_WORKERS_AI_TOKEN: ${{ steps.lane.outputs.finalization == 'false' && secrets.NIGHT_SIGNAL_WORKERS_AI_TOKEN || '' }}
           ISSUE_DATE: ${{ inputs.issue_date }}
         run: |
           args=()
           if [[ "$FINALIZATION_ONLY" == true ]]; then
-            [[ "$GITHUB_REF_NAME" == main && "$WATCHDOG_PROBE" == true && "$SAMPLE_ONLY" == false &&
-               "$QUALITY_REPAIR" == false && "$SUPPLEMENT" == false && "$LATE_SOURCES" == false &&
-               "$RESUME_RUN_ID" =~ ^[0-9]+$ && -z "$HISTORY_COMMIT" ]]
-            PYTHONPATH=scripts python3 -c 'import sys; from pathlib import Path; import night_signal_independent_editor as e; sys.exit(0 if e.saved_reader_conflict_retry_ready(Path(sys.argv[1]),sys.argv[2],sys.argv[3],Path("state")) else 1)' \
-              "$RUNNER_TEMP/independent-editor-resume" "$ISSUE_DATE" "$RESUME_RUN_ID"
             args+=(--finalization-only)
+          else
+            args+=(--prior-usage "$RUNNER_TEMP/prior-model-usage.json")
           fi
           if [[ -n "$HISTORY_COMMIT" ]]; then
             [[ "$HISTORY_COMMIT" =~ ^[0-9a-f]{40}$ ]]
@@ -203,7 +231,7 @@ jobs:
           python3 scripts/night_signal_independent_editor.py \
             "$source_dir/editor_packet.json" \
             "$source_dir/evidence.json" \
-            "$RUNNER_TEMP/independent-editor" --prior-usage "$RUNNER_TEMP/prior-model-usage.json" "${args[@]}"
+            "$RUNNER_TEMP/independent-editor" "${args[@]}"
       - name: Stop an unchanged same-Evidence supplement before a second publisher
         id: progress
         if: ${{ inputs.supplement && steps.generate.outcome == 'success' }}
@@ -232,20 +260,20 @@ jobs:
           cp "$revision/state/$ISSUE_DATE/editor_packet.json" "$dest/editor_packet.json"
           jq -e '.pending_events == 0' "$dest/state/$ISSUE_DATE/plus_review_receipt.json"
       - name: Report measured resource use and checkpoint accounting
-        if: always() && steps.generate.outcome != 'skipped' && steps.usage.outcome == 'success'
+        if: always() && steps.generate.outcome != 'skipped' && (steps.usage.outcome == 'success' || steps.lane.outputs.finalization == 'true')
         env:
           ISSUE_DATE: ${{ inputs.issue_date }}
         run: |
           python3 scripts/night_signal_efficiency_receipt.py "$RUNNER_TEMP/independent-editor" "$ISSUE_DATE" "$GITHUB_RUN_ID" "$RUNNER_TEMP/independent-editor/efficiency_receipt.json" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7.0.1
-        if: always() && steps.generate.outcome != 'skipped' && steps.usage.outcome == 'success'
+        if: always() && steps.generate.outcome != 'skipped' && (steps.usage.outcome == 'success' || steps.lane.outputs.finalization == 'true')
         with:
           name: independent-editor-usage
           path: ${{ runner.temp }}/independent-editor/model_usage.json
           if-no-files-found: error
           retention-days: 3
       - name: Require a verified free account
-        if: vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED != 'true'
+        if: steps.lane.outputs.finalization == 'false' && vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED != 'true'
         run: |
           echo "Workers AI Free plan has not been verified for this repository." >&2
           exit 1
