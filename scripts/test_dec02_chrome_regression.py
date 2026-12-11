@@ -38,3 +38,29 @@ assert not core.known_subject_mismatch_v4("日本経済", "韓国の税収低迷
 assert core.known_subject_mismatch_v4("F1", "On This Day: Rosberg retires from F1")
 assert not core.known_subject_mismatch_v4("F1", "On This Day: newly disclosed evidence about Rosberg")
 print(f"Actual frozen Dec 2: {documents} documents; {before_count} -> {after_count} inventory facts, exact source footer removal; not a candidate or token count.")
+
+# Reproduced on seven Dec 11 investing-source records; synthetic body ensures
+# the test distinguishes an explicit solicitation from material financial facts.
+body_a = "SpaceX disclosed a new satellite contract worth $300 million. " * 3
+body_b = "The contract requires delivery of 120 satellites by June 2027."
+cta = "10 stocks we like better than Space Exploration Technologies › "
+footer = " Where to invest $1,000 right now When our analyst team has a stock tip, it can pay to listen. Stock Advisor subscription offer."
+investing = {"url": "https://www.fool.com/investing/example/", "excerpt": body_a + cta + body_b + footer,
+             "evidence": body_a + cta + body_b, "title": "SpaceX satellite contract"}
+cleaned_investing = core.investing_cta_record(investing)
+assert cleaned_investing["excerpt"] == body_a + body_b
+assert cleaned_investing["evidence"] == body_a + body_b
+assert investing["excerpt"].endswith(footer)
+assert core.investing_cta_record({**investing, "url": "https://example.org/report"})["excerpt"] == investing["excerpt"]
+financial = {**investing, "excerpt": body_a + "Stock Advisor disclosed subscription revenue of $10 million."}
+assert core.investing_cta_record(financial)["excerpt"] == financial["excerpt"]
+assert core.EDITOR_INVESTING_CTA_FROM == "2026-12-12"
+old_inventory = core.editor_source_fact_inventory("e", investing, "2026-12-11")
+# The date gate keeps today's frozen fact IDs and previous issue replays intact.
+from unittest.mock import patch
+with patch.object(core, "investing_cta_record", side_effect=AssertionError("sealed inventory modified")):
+    assert core.editor_source_fact_inventory("e", investing, "2026-12-11") == old_inventory
+with patch.object(core, "investing_cta_record", wraps=core.investing_cta_record) as cleaner:
+    core.editor_source_fact_inventory("e", investing, "2026-12-12")
+    cleaner.assert_called_once()
+print("Investing CTA: bounded host-specific removal, financial content preservation, and sealed-date gate passed.")
