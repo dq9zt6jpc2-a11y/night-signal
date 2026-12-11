@@ -1718,6 +1718,22 @@ ARTICLE_EMBEDDED_ENTITY_HISTORY_RE = re.compile(
 )
 
 
+_DATED_NEW_LIST = re.compile(
+    r"(?:^|\s)(?:[一-龥ぁ-んァ-ヶ]{1,14}の)?(?:新着一覧|新着記事一覧|最新ニュース一覧)"
+    r"(?=\s+\d{1,2}/\d{1,2}\s*[(（][月火水木金土日][)）]\s+\d{1,2}:\d{2})"
+)
+_DATED_LIST_ENTRY = re.compile(r"\d{1,2}/\d{1,2}\s*[(（][月火水木金土日][)）]\s+\d{1,2}:\d{2}")
+
+
+def dated_news_list_tail(article_text: str, start: int = 0) -> int | None:
+    """Require a list heading and repeated timestamped rows before trimming."""
+    for heading in _DATED_NEW_LIST.finditer(article_text, min(len(article_text), start + 35)):
+        segment = article_text[heading.end():heading.end() + 500]
+        if len(_DATED_LIST_ENTRY.findall(segment)) >= 2:
+            return heading.start()
+    return None
+
+
 def article_source_window(record: dict[str, Any], *, full=False) -> str:
     """Keep the article body while dropping deterministic page chrome."""
     source = str(record.get("excerpt") or record.get("evidence") or "")
@@ -5054,6 +5070,10 @@ ARTICLE_INLINE_AD_V2 = re.compile(
 def clean_extracted_body_v2(body: str) -> str:
     """Remove specific publisher boilerplate without truncating after inline ads."""
     body = strip_subscription_access_tail(body)
+    # Apply on acquisition, not against previously sealed evidence.
+    chrome = dated_news_list_tail(body)
+    if chrome is not None:
+        body = body[:chrome]
     # Author introductions may precede real article prose, so only treat
     # unmistakable comment/recommendation/donation tails as terminal.
     tail = re.search(

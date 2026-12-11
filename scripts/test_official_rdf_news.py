@@ -145,5 +145,17 @@ class OfficialBlsAtomTest(unittest.TestCase):
             self.assertEqual(keys[self.url],keys[base["url"]])
         self.assertEqual(editor.official_us_cpi_release_keys(self.category,[base]), {})
 
+class DatedNewsListBoundaryTest(unittest.TestCase):
+    def test_list_is_not_a_fact_and_single_inline_reference_is_not_truncated(self):
+        article = "米国11月の物価を発表。米労働統計局は11月の消費者物価指数が前年同月比3.7％上昇したと伝えた。"
+        chrome = " 長崎の新着一覧 12/11(金) 12:13 港の水産物を紹介 12/11(金) 12:12 別の地域イベントを発表"
+        record = {"title":"米国11月の物価を発表", "excerpt": core.clean_extracted_body_v2(article + chrome)}
+        self.assertEqual(core.article_source_window(record).replace(" ", ""),article)
+        self.assertIn("地域イベント",core.article_source_window({**record,"excerpt":article+chrome}))
+        self.assertNotIn("地域イベント", " ".join(core.editor_article_facts(record)))
+        sentence = article + " 公式サイトの新着一覧 12/11(金) 12:13 の一件を資料として確認した。"
+        self.assertIn("資料として確認した",core.clean_extracted_body_v2(sentence))
+
+
 if __name__ == "__main__":
     unittest.main()
