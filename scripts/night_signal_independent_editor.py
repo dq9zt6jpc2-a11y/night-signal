@@ -1458,10 +1458,14 @@ def with_isolated_reader_conflicts(review, conflicts):
     """Keep ambiguous event-scoped cards out of a provisional publication."""
     targets = {}
     for conflict in conflicts:
-        if conflict["reason"] != "unresolved_duplicate_reader_headline":
+        reason = conflict["reason"]
+        prior_copy = reason == "suspected_previous_issue_detail_copy"
+        if reason != "unresolved_duplicate_reader_headline" and not prior_copy:
             return None
         occurrences = conflict["occurrences"]
-        if len(occurrences) < 2 or not all(
+        if prior_copy and (len(occurrences) != 1 or not conflict.get("previous_detail_slug")):
+            return None
+        if len(occurrences) < (1 if prior_copy else 2) or not all(
             row.get("isolatable") is True and len(row.get("event_keys", [])) == 1
             for row in occurrences
         ):
@@ -1481,7 +1485,7 @@ def with_isolated_reader_conflicts(review, conflicts):
             targets.setdefault(request_id, set()).add(event_id)
         # Event identity, not transport batching, defines the isolation boundary.
         # Distinct events in one request are as isolatable as different requests.
-        if len(event_keys) < 2:
+        if len(event_keys) < (1 if prior_copy else 2):
             return None
     return with_pending_review_targets(review, targets)
 
