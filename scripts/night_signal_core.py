@@ -1950,6 +1950,32 @@ def publisher_chrome_v4_record(record: dict[str, Any]) -> dict[str, Any]:
     return revised
 
 
+EDITOR_INVESTING_CTA_FROM = "2026-12-12"
+_INVESTING_CTA_FOOTER_RE = re.compile(
+    r"\bWhere to invest \$[\d,]+ right now\s+When our analyst team has a stock tip\b"
+    r"(?=.{0,240}\bStock Advisor\b)", re.I | re.S,
+)
+_INVESTING_INLINE_CTA_RE = re.compile(
+    r"(?<!\w)\d+ stocks we like better than [^›\n]{1,100}›\s*", re.I,
+)
+
+
+def investing_cta_record(record: dict[str, Any]) -> dict[str, Any]:
+    """Remove reproduced publisher calls to action, not financial reporting."""
+    if urllib.parse.urlparse(str(record.get("url", ""))).hostname not in {"fool.com", "www.fool.com"}:
+        return record
+    revised = dict(record)
+    for name in ("excerpt", "evidence"):
+        if name not in record or not isinstance(record[name], str):
+            continue
+        value = record[name]
+        hit = _INVESTING_CTA_FOOTER_RE.search(value)
+        if hit and hit.start() >= 120:
+            value = value[:hit.start()].rstrip()
+        revised[name] = _INVESTING_INLINE_CTA_RE.sub("", value)
+    return revised
+
+
 def editor_source_fact_inventory(
     evidence_id: str,
     record: dict[str, Any],
@@ -1962,6 +1988,8 @@ def editor_source_fact_inventory(
         record = publisher_chrome_v4_record(record)
     if issue_date >= EDITOR_SUBSCRIPTION_SHELL_FROM:
         record = subscription_access_record(record)
+    if issue_date >= EDITOR_INVESTING_CTA_FROM:
+        record = investing_cta_record(record)
     facts = editor_article_facts(record, full=lossless_fact_policy(issue_date), issue_date=issue_date)
     if lossless_fact_policy(issue_date):
         # Remove explicit chrome only, never discard a fact for its position or rank.
