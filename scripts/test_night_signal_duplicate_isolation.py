@@ -1,5 +1,7 @@
 """Regression tests for the saved-review recovery boundary."""
 import copy
+import json
+import sys
 import tempfile
 from pathlib import Path
 import unittest
@@ -295,6 +297,35 @@ class SavedFinalizationRetryTest(unittest.TestCase):
             (resume / app.FINALIZATION_INPUT).write_bytes(raw)
             (resume / "candidate_review.json").write_text("{}")
             self.assertFalse(ready())
+
+    def test_cli_finalization_needs_neither_provider_credentials_nor_usage_history(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            packet, evidence = root / "packet", root / "evidence"
+            packet.write_text("{}")
+            evidence.write_text("{}")
+            trial = root / "trial"
+            args = [str(packet), str(evidence), str(trial), "--resume", str(root / "resume")]
+            with patch.dict(app.os.environ, {}, clear=True), patch.object(sys, "argv", ["editor", *args]):
+                with self.assertRaises(SystemExit) as rejected:
+                    app.main()
+                self.assertEqual(rejected.exception.code, 2)
+                self.assertFalse(trial.exists())
+            def revalidate(_packet, _evidence, _trial, infer, **kwargs):
+                self.assertTrue(kwargs["finalization_only"])
+                with self.assertRaisesRegex(RuntimeError, "inference prohibited"):
+                    infer("attempt")
+                return {"validated": True}
+            with patch.dict(app.os.environ, {}, clear=True), patch.object(sys, "argv",
+                    ["editor", *args, "--finalization-only", "--prior-usage", str(root / "unreadable")]), patch.object(
+                    app, "cloudflare_inference", side_effect=AssertionError("provider was constructed")), patch.object(
+                    app, "run_review", side_effect=revalidate) as validator:
+                self.assertEqual(app.main(), 0)
+                validator.assert_called_once()
+            use = json.loads((trial / "model_usage.json").read_text())
+            self.assertEqual(use["calls_started"], 0)
+            self.assertEqual(use["charged_upper_estimate_micro_neurons"], 0)
+            self.assertIsNone(use["prior_micro_neurons"])
 
     def test_finalization_only_never_reads_missing_inputs_or_falls_back(self):
         with tempfile.TemporaryDirectory() as d:

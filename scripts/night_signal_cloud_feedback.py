@@ -225,6 +225,18 @@ def retain_reader_verifications(payload: dict[str, Any], previous: dict[str, Any
     if versions:
         payload["first_reader_verification"] = versions[0]
         payload["reader_verifications"] = versions
+        latest = versions[-1]
+        state = ("reader_verified_complete" if latest.get("edition_complete") is True
+                 and type(latest.get("pending_editorial_events")) is int
+                 and latest["pending_editorial_events"] == 0 else "reader_verified_incomplete")
+        # Historical last verification, not an assertion about the current URLs.
+        # The attempt verdict above must still represent the latest attempt.
+        payload["last_verified_release"] = {
+            "verdict": state,
+            "confirmed_at": latest["confirmed_at"],
+            "pending_editorial_events": latest.get("pending_editorial_events"),
+            "root_sha256": latest.get("root_sha256"),
+        }
 
 
 def bind_independent_review(feedback, candidate_path):
@@ -400,6 +412,12 @@ def self_test() -> None:
     retain_reader_verifications(repeated, corrected)
     failure = {"first_reader_verification": None}
     retain_reader_verifications(failure, repeated)
+    if failure["last_verified_release"]["verdict"] != "reader_verified_incomplete" or failure["last_verified_release"]["confirmed_at"] != correction["confirmed_at"]:
+        fail("a failed attempt lost the last verified reader edition")
+    unchanged = {"first_reader_verification": None, "release_verdict": "not_reader_verified"}
+    retain_reader_verifications(unchanged, failure)
+    if unchanged["last_verified_release"] != failure["last_verified_release"] or unchanged["release_verdict"] != "not_reader_verified":
+        fail("a no-op attempt overwrote the distinct reader verification")
     if failure["first_reader_verification"] != first or failure["reader_verifications"] != [first, correction]:
         fail("correction history or first reader verification was lost")
     print("NIGHT SIGNAL CLOUD FEEDBACK SELF-TEST PASSED")

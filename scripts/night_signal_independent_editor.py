@@ -19,7 +19,7 @@ from urllib.request import Request, urlopen
 import night_signal_diagnostics as diagnostics
 import night_signal_plus_editor as editor
 import night_signal_scoped_repair as scoped_repair
-from night_signal_model_budget import Budget, ResourceDeferred, output_limit, utc_day
+from night_signal_model_budget import Budget, ResourceDeferred, atomic, output_limit, utc_day
 
 MODEL = "@cf/zai-org/glm-4.7-flash"
 ROOT = Path(__file__).resolve().parents[1]
@@ -1686,7 +1686,7 @@ def main() -> int:
     parser.add_argument("--repair-manifest", type=Path)
     parser.add_argument("--revision-base", type=Path)
     parser.add_argument("--sample", action="store_true")
-    parser.add_argument("--prior-usage", type=Path, required=True)
+    parser.add_argument("--prior-usage", type=Path)
     parser.add_argument("--history-commit", default="")
     parser.add_argument("--finalization-only", action="store_true")
     args = parser.parse_args()
@@ -1694,14 +1694,29 @@ def main() -> int:
         parser.error("History commit must be a full Git commit SHA")
     if args.trial_directory.exists():
         parser.error("Use a new trial directory")
-    account = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
-    token = os.environ.get("NIGHT_SIGNAL_WORKERS_AI_TOKEN")
-    if not account or not token:
-        parser.error("The Workers AI account ID and scoped inference token are required")
-    prior = json.loads(args.prior_usage.read_text())
-    if prior.get("utc_day") != utc_day():
-        parser.error("prior usage day changed; recheck account usage")
-    budget = Budget(args.trial_directory / "model_usage.json", prior["prior_micro_neurons"], day=prior["utc_day"])
+    usage = args.trial_directory / "model_usage.json"
+    if args.finalization_only:
+        # This process has no inference capability. Record its own known zero
+        # without claiming that the shared account's earlier usage is zero.
+        atomic(usage, {
+            "contract": "night-signal-model-usage-v2", "utc_day": utc_day(),
+            "prior_micro_neurons": None, "local_limit_micro_neurons": None,
+            "spent_micro_neurons": 0, "inflight_micro_neurons": 0,
+            "charged_upper_estimate_micro_neurons": 0, "calls_started": 0,
+            "reported_calls": 0, "prompt_tokens": 0, "completion_tokens": 0,
+            "estimated_calls": 0, "blocked_reason": "inference_disabled_for_finalization",
+        })
+    else:
+        if args.prior_usage is None:
+            parser.error("--prior-usage is required for a review that can call a model")
+        account = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+        token = os.environ.get("NIGHT_SIGNAL_WORKERS_AI_TOKEN")
+        if not account or not token:
+            parser.error("The Workers AI account ID and scoped inference token are required")
+        prior = json.loads(args.prior_usage.read_text())
+        if prior.get("utc_day") != utc_day():
+            parser.error("prior usage day changed; recheck account usage")
+        budget = Budget(usage, prior["prior_micro_neurons"], day=prior["utc_day"])
     measurement = {
         "packet_sha256": hashlib.sha256(args.packet.read_bytes()).hexdigest(),
         "evidence_sha256": hashlib.sha256(args.evidence.read_bytes()).hexdigest(),

@@ -383,6 +383,34 @@ def release_status(current, feedback):
             "confirmed_complete_by_deadline": complete and deadline_met}
 
 
+def published_independent_run_id(current, feedback):
+    """Resume only a producer bound to the review behind the verified page."""
+    issue = current.get("issue_date") if isinstance(current, dict) else None
+    if not isinstance(issue, str) or not verified_reader_receipt(current, issue):
+        return ""
+    chain = current.get("edition_chain")
+    binding = chain.get("artifact_binding") if isinstance(chain, dict) else None
+    hashes = binding.get("sha256") if isinstance(binding, dict) else None
+    if not isinstance(hashes, dict):
+        return ""
+    evidence, review = hashes.get("evidence.json"), hashes.get("editor_review.json")
+    if not all(isinstance(x, str) and re.fullmatch(r"[0-9a-f]{64}", x)
+               for x in (evidence, review)):
+        return ""
+    feedback = feedback if isinstance(feedback, dict) else {}
+    history = feedback.get("release_attempts")
+    rows = [*(history if isinstance(history, list) else []), feedback]
+    ids = {
+        str(row.get("independent_run_id")) for row in rows
+        if isinstance(row, dict) and row.get("status") == "success"
+        and row.get("release_verdict") in {"reader_verified_complete", "reader_verified_incomplete"}
+        and row.get("submitted_evidence_sha256") == evidence
+        and row.get("submitted_review_sha256") == review
+        and re.fullmatch(r"[0-9]+", str(row.get("independent_run_id", "")))
+    }
+    return ids.pop() if len(ids) == 1 else ""
+
+
 def verified_coverage_work(root, issue_date, reader_receipt):
     """Return work to do, not a coverage score, for this reader-verified edition."""
     from night_signal_coverage_triage import triage
@@ -485,7 +513,7 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
         feedback = remote_json(repository, f"night-signal-feedback-{issue_date}", f"cloud-feedback/{issue_date}/status.json")
         result.update(release_status(current_receipt, feedback))
         result["coverage_work"] = verified_coverage_work(ROOT, issue_date, current_receipt)
-        result["published_independent_run_id"] = str((feedback or {}).get("independent_run_id", ""))
+        result["published_independent_run_id"] = published_independent_run_id(current_receipt, feedback)
         # An interactive correction is not an independent editor checkpoint.
         # Never reuse an old model artifact to undo a reader-verified correction.
         review_path = ROOT / "state" / issue_date / "editor_review.json"
@@ -581,6 +609,24 @@ def self_test() -> None:
     assert release_status(late, {"first_reader_verification": early})["confirmed_complete_by_deadline"]
     assert not release_status(partial, {"first_reader_verification": early})["edition_complete"]
     assert not release_status(late, None)["confirmed_complete_by_deadline"]
+    published_review = {**partial, "edition_chain": {"artifact_binding": {"sha256": {
+        "evidence.json": "1" * 64, "editor_review.json": "2" * 64,
+    }}}}
+    verified_attempt = {"status": "success", "release_verdict": "reader_verified_incomplete",
+                        "independent_run_id": "41", "submitted_evidence_sha256": "1" * 64,
+                        "submitted_review_sha256": "2" * 64}
+    unchanged_attempt = {**verified_attempt, "release_verdict": "not_reader_verified",
+                         "independent_run_id": "42"}
+    assert published_independent_run_id(published_review, {
+        **unchanged_attempt, "release_attempts": [verified_attempt],
+    }) == "41"
+    assert not published_independent_run_id(published_review, unchanged_attempt)
+    assert not published_independent_run_id(published_review, {
+        **verified_attempt, "submitted_review_sha256": "3" * 64,
+    })
+    assert not published_independent_run_id(published_review, {
+        **verified_attempt, "release_attempts": [{**verified_attempt, "independent_run_id": "43"}],
+    })
     if not transient_network_error(
         "error connecting to api.github.com; check your internet connection"
     ):
