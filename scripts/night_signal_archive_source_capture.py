@@ -96,14 +96,7 @@ def pdf_publication_date(text, resolved_url):
     url = urlsplit(resolved_url)
     if (url.scheme == "https" and url.hostname == "www.boj.or.jp"
             and re.fullmatch(r"/statistics/outline/notice_20\d{2}/[^/]+\.pdf", url.path)):
-        # The first-page issuer line anchors publication. Dates later in the
-        # PDF describe planned statistics releases, not this notice's date.
-        header = unicodedata.normalize("NFKC", text.partition("\f")[0])
-        first = [line.strip() for line in header.splitlines() if line.strip()][:3]
-        match = re.fullmatch(r"(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日", first[1]) if len(first) == 3 else None
-        if not match or not re.fullmatch(r"日本銀行(?:[\u3400-\u9fff]{1,12}局)?", norm(first[2])):
-            raise ValueError("missing Bank of Japan statistics notice date/issuer header")
-        return date(*map(int, match.groups()))
+        return core.boj_notice_header_date(text, url.path)
     return document_date(text)
 
 

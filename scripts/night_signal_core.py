@@ -13,6 +13,7 @@ import http.client
 import json
 import os
 import re
+import subprocess
 import sys
 import threading
 import unicodedata
@@ -3842,16 +3843,55 @@ def official_preformatted_release(raw, content_type, path, *, now=None):
     return None
 
 
+_BOJ_STAT_NOTICE = re.compile(r"/statistics/outline/notice_(20\d{2})/[^/]+\.pdf")
+
+
+def boj_notice_header_date(text: str, path: str) -> date:
+    """Verify a dated first-page issuer header, not a future date in the text."""
+    match_path = _BOJ_STAT_NOTICE.fullmatch(path)
+    header = unicodedata.normalize("NFKC", text.partition("\f")[0])
+    first = [line.strip() for line in header.splitlines() if line.strip()][:3]
+    match = re.fullmatch(r"(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日", first[1]) if len(first) == 3 else None
+    issuer = re.sub(r"\s+", "", first[2]) if len(first) == 3 else ""
+    if not (match_path and match and match.group(1) == match_path.group(1)
+            and re.fullmatch(r"日本銀行(?:[\u3400-\u9fff]{1,12}局)?", issuer)):
+        raise ValueError("Bank of Japan statistics notice issuer/date mismatch")
+    return date(*map(int, match.groups()))
+
+
+def official_boj_pdf_notice(raw: bytes, content_type: str, path: str, day: str, title: str) -> str:
+    if (content_type.split(";", 1)[0].strip().lower() != "application/pdf"
+            or len(raw) > 800_000 or not raw.startswith(b"%PDF-")
+            or not raw.rstrip().endswith(b"%%EOF")):
+        raise ValueError("invalid or truncated Bank of Japan PDF")
+    result = subprocess.run(
+        ["pdftotext", "-f", "1", "-l", "8", "-enc", "UTF-8", "-", "-"],
+        input=raw, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True, timeout=6,
+    )
+    body = result.stdout.decode("utf-8")
+    if boj_notice_header_date(body, path).isoformat() != day:
+        raise ValueError("publication day does not match Bank of Japan PDF")
+    header = next((line for line in body.partition("\f")[0].splitlines() if line.strip()), "")
+    normalize = lambda value: re.sub(r"\s+", "", unicodedata.normalize("NFKC", value))
+    if not normalize(header) or normalize(header) != normalize(title):
+        raise ValueError("RSS title does not match Bank of Japan PDF")
+    return compact_text(body, 14000)
+
+
 def fetch_official_rss_articles(source: dict[str, Any], issue_date: str, *, snapshots=None) -> list[dict[str, Any]]:
     """Bounded same-origin article discovery from a registered publisher-owned RSS feed."""
     feed_url = str(source["url"])
     origin = urllib.parse.urlsplit(feed_url).netloc
     prefix = str(source["official_rss_article_prefix"])
+    boj_pdf = source.get("official_boj_statistics_pdf") is True
     check = {**source, "observed": False, "verification_method": "unavailable"}
     try:
+        if boj_pdf and feed_url != "https://www.boj.or.jp/rss/statistics.xml":
+            raise ValueError("unregistered Bank of Japan feed")
         acquire = snapshots.request if snapshots is not None else request_bytes
         raw, _, resolved = acquire(feed_url, timeout=8)
-        if urllib.parse.urlsplit(resolved).netloc != origin:
+        if (urllib.parse.urlsplit(resolved).netloc != origin
+                or (boj_pdf and urllib.parse.urlsplit(resolved).scheme != "https")):
             raise ValueError("official RSS redirected off origin")
         root = ET.fromstring(raw)
         channel = root.find("channel")
@@ -3863,7 +3903,7 @@ def fetch_official_rss_articles(source: dict[str, Any], issue_date: str, *, snap
         rdf_ns = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}"
         dc_date = "{http://purl.org/dc/elements/1.1/}date"
         if root.tag == "rss" and channel is not None:
-            entries = ((item.findtext("link"), item.findtext("pubDate"), False, None)
+            entries = ((item.findtext("link"), item.findtext("pubDate"), False, item.findtext("title"))
                        for item in channel.findall("item"))
         elif root.tag == rdf_ns + "RDF" and root.find(rss_ns + "channel") is not None:
             # RSS 1.0 publishes item nodes beside, not inside, its channel.
@@ -3899,22 +3939,31 @@ def fetch_official_rss_articles(source: dict[str, Any], issue_date: str, *, snap
             link = urllib.parse.urlsplit((target or "").strip())
         except ValueError:
             continue
-        if (link.scheme == "https" and link.netloc == origin
+        allowed_target = (_BOJ_STAT_NOTICE.fullmatch(link.path) and link.scheme in {"http", "https"}
+                          if boj_pdf else link.scheme == "https")
+        if (allowed_target and link.netloc == origin
                 and link.path.startswith(prefix) and link.path.rstrip("/") != prefix.rstrip("/")
                 and valid_date(day, issue_date)):
             url = urllib.parse.urlunsplit(("https", origin, link.path, "", ""))
             candidates.setdefault(url, (day, published, entry_title))
     records = []
+    failures: dict[str, int] = {}
     for url, (day, published, entry_title) in sorted(candidates.items(), key=lambda entry: entry[1][0], reverse=True)[:4]:
         try:
             # Official pages can place large inline assets before <article>.
             # Use a bounded complete read; do not treat RSS teaser as article body.
             raw, content_type, resolved = request_bytes(
-                url, timeout=8, byte_limit=(2_000_000 if preformatted else 800_000), allow_partial=False)
+                url, timeout=8, byte_limit=(2_000_000 if preformatted else 800_001 if boj_pdf else 800_000), allow_partial=False)
             parts = urllib.parse.urlsplit(resolved)
             if parts.scheme != "https" or parts.netloc != origin or parts.path != urllib.parse.urlsplit(url).path:
-                continue
-            title, _ = page_text(raw, content_type, full=True)
+                raise ValueError("official article redirect changed origin or path")
+            if boj_pdf:
+                if not entry_title:
+                    raise ValueError("missing Bank of Japan RSS title")
+                title = f"日本銀行：{compact_text(entry_title, 190)}"
+                excerpt = official_boj_pdf_notice(raw, content_type, parts.path, day, entry_title)
+            else:
+                title, _ = page_text(raw, content_type, full=True)
             if preformatted:
                 release = official_preformatted_release(raw, content_type, parts.path)
                 if release is None:
@@ -3927,7 +3976,7 @@ def fetch_official_rss_articles(source: dict[str, Any], issue_date: str, *, snap
                 day, published = actual.astimezone(JST).date().isoformat(), actual.isoformat()
                 if not valid_date(day, issue_date):
                     continue
-            else:
+            elif not boj_pdf:
                 article = ArticleContainerParser(full=True)
                 article.feed(decode_http_text(raw, content_type))
                 excerpt = article.text()
@@ -3940,11 +3989,17 @@ def fetch_official_rss_articles(source: dict[str, Any], issue_date: str, *, snap
             record["excerpt"] = article_source_window(record, full=True)
             if len(record["excerpt"]) >= 120 and record_evidence_depth(title, record) == "body":
                 records.append(record)
-        except (OSError, TimeoutError, urllib.error.URLError, ValueError, http.client.HTTPException):
+            elif boj_pdf:
+                raise ValueError("insufficient body in Bank of Japan PDF")
+        except (OSError, TimeoutError, urllib.error.URLError, ValueError, http.client.HTTPException,
+                subprocess.SubprocessError) as exc:
+            kind = type(exc).__name__
+            failures[kind] = failures.get(kind, 0) + 1
             continue
+    failures_label = ", ".join(f"{kind}={count}" for kind, count in sorted(failures.items())) or "none"
     return [{**check, "observed": True, "verification_method": "direct_fetch",
              "evidence": f"Official RSS checked. Window/path matched: {len(candidates)}; "
-                         f"article bodies verified: {len(records)}."}, *records]
+                         f"article bodies verified: {len(records)}; not attempted past limit: {max(0, len(candidates) - 4)}; fetch/parse errors: {failures_label}."}, *records]
 
 
 def parse_completed_score_cards(
