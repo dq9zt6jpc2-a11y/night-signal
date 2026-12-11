@@ -729,7 +729,66 @@ def restore_finalization_input(resume, edition, checkpoint_id, state_root):
     return raw if marker == finalization_binding(edition, checkpoint_id, state_root, raw) else None
 
 
-def run_review(packet_path: Path, evidence_path: Path, trial: Path, infer, *, sample: bool = False, history_commit: str = "", resume: Path | None = None, revision_base: Path | None = None, repair_manifest: Path | None = None) -> dict:
+def require_saved_finalization(resume, *, sample=False, revision_base=None, repair_manifest=None):
+    """A recovery-only invocation must never fall back to a fresh model review."""
+    if (sample or revision_base is not None or repair_manifest is not None
+            or resume is None or not (resume / FINALIZATION_BINDING).is_file()
+            or not (resume / FINALIZATION_INPUT).is_file()
+            or (resume / "candidate_review.json").exists()):
+        raise ValueError("finalization-only requires an unfinished bound review; no inference was started")
+
+
+def saved_reader_conflict_retry_ready(resume, edition, run_id, current_state_root):
+    """Read-only eligibility for the one changed-code, no-inference recovery.
+
+    This is not publication approval: run_review rebinds the immutable inputs
+    and executes the complete importer again. A failed check permits no dispatch.
+    """
+    try:
+        require_saved_finalization(resume)
+        state_root = resume / "state"
+        raw = (resume / FINALIZATION_INPUT).read_bytes()
+        marker = editor.read_json(resume / FINALIZATION_BINDING)
+        key = marker.get("checkpoint_id", "")
+        if not re.fullmatch(r"[a-f0-9]{64}", key):
+            return False
+        if marker != finalization_binding(edition, key, state_root, raw):
+            return False
+        if marker["history"] != [list(pair) for pair in editor.RetainedRequestCache._history(edition, current_state_root)]:
+            return False
+        review = editor.read_json(resume / FINALIZATION_INPUT)
+        receipt = editor.read_json(resume / "efficiency_receipt.json")
+        packet_path = state_root / edition / "editor_packet.json"
+        packet = editor.read_json(packet_path)
+        conflicts = editor.read_json(state_root / edition / "reader_conflicts.json")
+        digest = review.get("evidence_sha256")
+        if (not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest)
+                or any(obj.get("issue_date") != edition for obj in (review, receipt, packet, conflicts))
+                or any(obj.get("evidence_sha256") != digest for obj in (receipt, packet, conflicts))
+                or receipt.get("contract") != "night-signal-efficiency-v1"
+                or str(receipt.get("run_id")) != str(run_id)
+                or receipt.get("validated_review") is not False
+                or receipt.get("mode") != "continuation"
+                or receipt.get("calls_started") != 0
+                or receipt.get("packet_sha256") != hashlib.sha256(packet_path.read_bytes()).hexdigest()):
+            return False
+        rows = conflicts["conflicts"]
+        # The previous validator's specific defect: multiple distinct events
+        # in the same request. Do not authorize a replay of unrelated failures.
+        same_request = any(
+            len(c["occurrences"]) >= 2
+            and all(len(row.get("event_keys", [])) == 1 for row in c["occurrences"])
+            and len({row["event_keys"][0].partition(":")[0] for row in c["occurrences"]}) == 1
+            for c in rows
+        )
+        return same_request and with_isolated_reader_conflicts(review, rows) is not None
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, SystemExit):
+        return False
+
+
+def run_review(packet_path: Path, evidence_path: Path, trial: Path, infer, *, sample: bool = False, history_commit: str = "", resume: Path | None = None, revision_base: Path | None = None, repair_manifest: Path | None = None, finalization_only: bool = False) -> dict:
+    if finalization_only:
+        require_saved_finalization(resume, sample=sample, revision_base=revision_base, repair_manifest=repair_manifest)
     packet = editor.read_json(packet_path)
     digest = hashlib.sha256(evidence_path.read_bytes()).hexdigest()
     if packet.get("contract") != editor.PACKET_CONTRACT or packet.get("evidence_sha256") != digest:
@@ -901,6 +960,9 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                                  finalization_binding(issue_date, checkpoint_id, state_root, retained))
         print("Resuming exact editorial finalization without inference", flush=True)
         return finalize()
+
+    if finalization_only:
+        raise ValueError("saved finalization cannot be resumed; no inference was started")
 
     # Reuse only the failure classification, never an unchecked draft. The
     # archived packet must exactly match the issue before using even this hint.
@@ -1622,6 +1684,7 @@ def main() -> int:
     parser.add_argument("--sample", action="store_true")
     parser.add_argument("--prior-usage", type=Path, required=True)
     parser.add_argument("--history-commit", default="")
+    parser.add_argument("--finalization-only", action="store_true")
     args = parser.parse_args()
     if args.history_commit and not re.fullmatch(r"[0-9a-f]{40}", args.history_commit):
         parser.error("History commit must be a full Git commit SHA")
@@ -1642,13 +1705,18 @@ def main() -> int:
     }
     started = monotonic()
     try:
-        infer = cloudflare_inference(
-            account, token, throttle_file=args.trial_directory / "provider_backoff.json", budget=budget,
-        )
+        if args.finalization_only:
+            def infer(*_args, **_kwargs):
+                raise RuntimeError("inference prohibited during saved-finalization recovery")
+        else:
+            infer = cloudflare_inference(
+                account, token, throttle_file=args.trial_directory / "provider_backoff.json", budget=budget,
+            )
         receipt = run_review(
             args.packet, args.evidence, args.trial_directory, infer,
             sample=args.sample, history_commit=args.history_commit, resume=args.resume,
             revision_base=args.revision_base, repair_manifest=args.repair_manifest,
+            finalization_only=args.finalization_only,
         )
     finally:
         diagnostics.write(args.trial_directory / "review_measurement.json", {
