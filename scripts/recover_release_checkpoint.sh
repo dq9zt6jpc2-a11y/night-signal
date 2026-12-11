@@ -112,6 +112,24 @@ if [[ "$published" == true && "$complete" != true &&
      jq -en --arg latest "$latest" --arg source "$source" '($latest|tonumber) > ($source|tonumber)' >/dev/null &&
      jq -e --arg id "$latest" 'any(.[]; (.databaseId|tostring) == $id and .conclusion == "success")' <<< "$editors" >/dev/null; then
     mark_handled
+    # A successful producer can have already dispatched or explicitly
+    # acknowledged a retained edition. Either is a terminal handoff, not a
+    # lost publisher request. Unknown job state also fails closed.
+    if ! jobs="$(gh api "repos/${GH_REPO:-$GITHUB_REPOSITORY}/actions/runs/$latest/jobs?per_page=100")"; then
+      echo "Could not verify the supplemental handoff; refusing a duplicate dispatch."
+      exit 0
+    fi
+    if ! jq -e '.total_count | type == "number" and . < 100' <<< "$jobs" >/dev/null; then
+      echo "Supplemental handoff job list is incomplete; refusing a duplicate dispatch."
+      exit 0
+    fi
+    if jq -e 'any(.jobs[]; .name == "publish_review" and .conclusion == "success"
+          and any(.steps[]?; .conclusion == "success" and
+              (.name == "Acknowledge a retained edition without dispatching" or
+               .name == "Dispatch validated publication directly")))' <<< "$jobs" >/dev/null; then
+      echo "The newest supplement has a completed handoff disposition; no duplicate dispatch."
+      exit 0
+    fi
     recovery_title="Publish reviewed NIGHT SIGNAL $issue_date recovery independent $latest"
     if ! jq -e --arg title "$recovery_title" 'any(.[]; .displayTitle == $title)' <<< "$publications" >/dev/null; then
       gh workflow run cloud-review-publish.yml --ref main -f "issue_date=$issue_date" -f "independent_run_id=$latest" -f recovery_attempt=1

@@ -60,7 +60,7 @@ jobs:
           git checkout --detach origin/main
 
       - name: Retrieve the originating collection date
-        if: ${{ github.event.workflow_run.name == 'NIGHT SIGNAL Evidence Collection' }}
+        if: ${{ (github.event.workflow_run.path == '.github/workflows/unattended-collection.yml' || github.event.workflow_run.name == 'NIGHT SIGNAL Evidence Collection') }}
         uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
@@ -70,7 +70,7 @@ jobs:
         continue-on-error: true
 
       - name: Retrieve the originating reviewed-publication date
-        if: ${{ github.event.workflow_run.name == 'Publish reviewed NIGHT SIGNAL' }}
+        if: ${{ (github.event.workflow_run.path == '.github/workflows/cloud-review-publish.yml' || github.event.workflow_run.name == 'Publish reviewed NIGHT SIGNAL') }}
         uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
