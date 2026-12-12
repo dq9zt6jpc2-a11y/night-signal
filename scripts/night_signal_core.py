@@ -1306,9 +1306,11 @@ def cluster_priority(
 
 def exact_fact_subset(record, existing, issue_date):
     """Discard a repeated source only if every retained body fact and title is identical."""
+    if record_public_title(record) != record_public_title(existing):
+        return False
     facts = {f["text"] for f in editor_source_fact_inventory("e", record, issue_date)}
     other = {f["text"] for f in editor_source_fact_inventory("e", existing, issue_date)}
-    return bool(facts) and facts <= other and record_public_title(record) == record_public_title(existing)
+    return bool(facts) and facts <= other
 
 
 def select_clustered_evidence(
@@ -6692,6 +6694,13 @@ def normalize_result(
         evidence_entries = editor_evidence_records(category, issue_date, records)
     records_by_id = dict(evidence_entries)
     required_facts_by_event = editor_required_source_facts(evidence_entries, issue_date)
+    # Classify only original source widgets. An editor cannot drop a required
+    # claim by adding a navigation label to the summary. Keep packet IDs fixed.
+    if issue_date >= "2026-12-12":
+        for event_id, required in required_facts_by_event.items():
+            required_facts_by_event[event_id] = [
+                fact for fact in required if claim_boundaries.clean_navigation_point(issue_date, fact["text"])
+            ]
     source_facts_by_id = {
         fact["id"]: {**fact, "evidence_id": evidence_id}
         for evidence_id, record in evidence_entries

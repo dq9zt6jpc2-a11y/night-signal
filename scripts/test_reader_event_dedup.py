@@ -499,6 +499,12 @@ class EditionRegression(unittest.TestCase):
         self.assertEqual(group_reader_events("2026-12-11", cards)[0], cards)
         for batch in (cards, cards[::-1]):
             rows, audit = group_reader_events("2026-12-12", batch)
+            from night_signal_reader_events import edition_ledger
+            refs = {c["detail"]["slug"]: {str(i)} for i,c in enumerate(batch)}
+            self.assertEqual(len(edition_ledger("2026-12-12", batch, rows, refs)["groups"]), 61)
+            for invalid in (rows[:-1], rows + rows[:1]):
+                with self.assertRaises(ValueError):
+                    edition_ledger("2026-12-12", batch, invalid, refs)
             self.assertEqual(len(rows), 61)
             self.assertEqual(len(audit), 6)
             self.assertCountEqual([c["detail"]["slug"] for c in cards],

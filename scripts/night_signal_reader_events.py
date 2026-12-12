@@ -430,3 +430,33 @@ def group_reader_events(issue_date, cards):
                       "lead": representative["detail"]["slug"],
                       "related": [card["detail"]["slug"] for card in related]})
     return display, audit
+
+
+def edition_ledger(issue_date, cards, rows, events_by_slug):
+    """Bind the rendered groups to retained facts and event IDs. No text duplication."""
+    import hashlib
+    import json
+    by_slug = {c["detail"]["slug"]: c for c in cards}
+    if len(by_slug) != len(cards):
+        raise ValueError("event ledger: duplicate detail slug")
+    seen = set()
+    ledger = []
+    for row in rows:
+        lead = row["detail"]["slug"]
+        members = [lead, *row.get("_reader_related", [])]
+        refs = []
+        for slug in members:
+            if slug not in by_slug or slug in seen or not events_by_slug.get(slug):
+                raise ValueError("event ledger: reused, unknown or unbound detail")
+            seen.add(slug)
+            card = by_slug[slug]
+            basis = card["detail"]["summary_basis"]
+            proof = json.dumps(basis, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+            refs.append({"slug": slug, "events": sorted(events_by_slug[slug]),
+                         "source_date": card["source_published_date"],
+                         "basis_sha256": hashlib.sha256(proof.encode()).hexdigest()})
+        ledger.append({"lead": lead, "identity": confirmed_event_identity(row, issue_date) or None,
+                       "members": refs})
+    if seen != set(by_slug):
+        raise ValueError("event ledger: missing details")
+    return {"schema": "night-signal-event-ledger-v1", "issue_date": issue_date, "groups": ledger}
