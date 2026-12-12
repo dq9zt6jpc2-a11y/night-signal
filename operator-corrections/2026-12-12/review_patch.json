@@ -364,5 +364,6 @@
       "decision": "duplicate_current_issue_event",
       "reason": "同日版で掲載するNROL-53の同一打ち上げに対する別媒体の報道。延期と打ち上げの段階は分けて照合。"
     }
-  ]
+  ],
+  "source_commit": "13629135b0de9c649dc98c27992476419f3c54d5"
 }
