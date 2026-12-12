@@ -1,12 +1,12 @@
 {
   "contract": "night-signal-cloud-feedback-v1",
   "issue_date": "2026-12-12",
-  "recorded_at": "2026-12-12T05:44:01.271458+00:00",
-  "workflow_run_id": "48937479672",
-  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/48937479672",
-  "recovery_attempt": 1,
+  "recorded_at": "2026-12-12T05:47:07.785282+00:00",
+  "workflow_run_id": "48937488992",
+  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/48937488992",
+  "recovery_attempt": 0,
   "status": "success",
-  "release_verdict": "reader_verified_incomplete",
+  "release_verdict": "not_reader_verified",
   "failed_stage": null,
   "first_reader_verification": {
     "issue_date": "2026-12-12",
@@ -192,20 +192,23 @@
   "step_outcomes": {
     "apply": "success",
     "restore": "success",
-    "gates": "success",
-    "base_guard": "success",
-    "commit": "success",
-    "push": "success",
-    "pages": "success",
+    "gates": "skipped",
+    "base_guard": "skipped",
+    "commit": "skipped",
+    "push": "skipped",
+    "pages": "skipped",
     "pages_retry": "skipped",
-    "pages_watch": "success",
-    "verify": "success"
+    "pages_watch": "skipped",
+    "verify": "skipped"
   },
   "validator_log_tail": "",
   "rejected_requests": [],
   "summary_diagnostics": [],
   "recall_risk_categories": [],
   "recovery_contract": "reuse the same Evidence; change only named rejected request/event entries",
+  "independent_run_id": "48937199253",
+  "submitted_evidence_sha256": "47cd406c358e7a106b8e7659d0ce470204d2d6519606c269f623131fa7b98614",
+  "submitted_review_sha256": "ee0de090197afaed5c54dcecb44253229eede64b5452e4b1c5573dc0000cd550",
   "workflow_run_attempt": 1,
   "reader_verifications": [
     {
@@ -799,6 +802,17 @@
       "status": "success",
       "failed_stage": null,
       "recorded_at": "2026-12-12T05:44:01.271458+00:00"
+    },
+    {
+      "workflow_run_id": "48937488992",
+      "workflow_run_attempt": 1,
+      "independent_run_id": "48937199253",
+      "submitted_review_sha256": "ee0de090197afaed5c54dcecb44253229eede64b5452e4b1c5573dc0000cd550",
+      "submitted_evidence_sha256": "47cd406c358e7a106b8e7659d0ce470204d2d6519606c269f623131fa7b98614",
+      "release_verdict": "not_reader_verified",
+      "status": "success",
+      "failed_stage": null,
+      "recorded_at": "2026-12-12T05:47:07.785282+00:00"
     }
   ]
 }
