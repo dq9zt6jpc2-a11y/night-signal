@@ -23,6 +23,22 @@ _SOFTBANK_MATERIAL = re.compile(
     r"株式(?:取得|売却)|出資(?:額|比率|を)|資本(?:政策|提携)|連結(?:業績|決算)", re.I)
 
 
+_PLACE = re.compile(
+    r"(?<![a-z])(?:falcon|starlink|starship|dragon)[ .-]+(?:field|drive|street|boulevard|avenue|road|lane|parkway|airport)(?![a-z])|"
+    r"(?:ファルコン|スターリンク|スターシップ|ドラゴン)[・ ]?(?:フィールド|ドライブ|通り|空港)", re.I)
+_LOCAL_EVENT = re.compile(
+    r"landing fees?|city council|shooting|arrested|police|homicide|着陸料|市議会|銃撃|逮捕|警察|殺人", re.I)
+
+
+def unrelated_place_report(title, points, cited, space_event):
+    """Require both a named place and a local event, corroborated in a single source."""
+    copy = " ".join((title, *points))
+    if not (_LOCAL_EVENT.search(copy) and any(_PLACE.search(s) and _LOCAL_EVENT.search(s) for s in cited)):
+        return False
+    # A place name is not a product reference. Keep genuine service/launch links.
+    return not any(space_event.search(_PLACE.sub(" ", s)) for s in [copy, *cited])
+
+
 def scoped_entity_collision(category, title, point_texts, cited_titles_and_facts):
     copy = " ".join((title, *point_texts))
     cited = " ".join(cited_titles_and_facts)

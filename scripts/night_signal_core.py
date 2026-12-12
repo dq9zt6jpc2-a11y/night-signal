@@ -7049,6 +7049,9 @@ def normalize_result(
                  str(category.get("label", "")), title, point_texts,
                  [*(record_public_title(record) for record in source_records), *exact_cited_source_facts],
              )),
+            ("unrelated_place_report", issue_date >= "2026-12-12" and category_label == "SpaceX"
+             and claim_boundaries.unrelated_place_report(
+                 title, point_texts, [record_public_title(r) for r in source_records] + exact_cited_source_facts, _FALCON_SPACE_EVENT)),
             ("spacex_aviation_name_collision", spacex_aviation_name_collision(
                 category_label, title, [record_public_title(record) for record in source_records], issue_date,
                 "\n".join(exact_cited_source_facts),

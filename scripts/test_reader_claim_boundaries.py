@@ -34,6 +34,17 @@ def cited(packet_event, item):
     return titles, facts, points
 
 
+class PlaceCollisionTest(unittest.TestCase):
+    def test_local_place_without_launch_or_service(self):
+        def reject(title, points, cited):
+            return boundary.unrelated_place_report(title, points, cited, core._FALCON_SPACE_EVENT)
+        self.assertTrue(reject("メサ市議会、空港の着陸料を承認", [], ["Mesa City Council Approves Revised Landing Fees for Falcon Field"]))
+        self.assertTrue(reject("住民を逮捕", [], ["Police investigating shooting on Falcon Drive"]))
+        self.assertFalse(reject("市議会がStarlinkを導入", [], ["City council installs Starlink at Falcon Field"]))
+        self.assertFalse(reject("市議会がFalcon 9の運用に合意", [], ["City council meeting at Falcon Field"]))
+        self.assertFalse(reject("市議会が可決", [], ["Falcon Field", "Unrelated city council"]))
+
+
 class BoundaryTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
