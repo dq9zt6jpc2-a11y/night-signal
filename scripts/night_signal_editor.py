@@ -1500,6 +1500,19 @@ def publication_record_chunks(
                 records=group if issue_date >= SOURCE_HISTORY_START else None,
             )
         ]
+        if category.get("label") == "Honda" and issue_date >= _HONDA_BILINGUAL_APPOINTMENTS_FROM:
+            attached = {(r["date"], r["title"]) for r in matching_previous}
+            for key in set(official_honda_appointment_keys(category, group).values()):
+                person, effective = key.removeprefix("honda-board-appointment:").split(":")
+                for update in previous_updates or []:
+                    title = compact_text(update.get("title") or "", 180)
+                    summary = compact_text(update.get("summary") or "", 700)
+                    day = update.get("date")
+                    if (person in honda_name_form(title) and "社長" in title
+                            and effective in unicodedata.normalize("NFKC", title + summary)
+                            and (day, title) not in attached):
+                        matching_previous.append({"date":day, "title":title, "summary":summary})
+                        attached.add((day,title))
         decorated_group = [
             {
                 **record,

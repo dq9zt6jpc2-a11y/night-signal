@@ -2581,7 +2581,9 @@ def verified_honda_appointment_reader_conflict(category, issue_date, title, poin
     if issue_date < "2026-12-12" or not re.search(r"新社長|次期社長|社長.{0,14}(?:就任|交代|昇格)|グローバルCEO", title):
         return False
     anchors = set()
+    prior = []
     for record in records:
+        prior.extend(record.get("_editor_previous_updates") or [])
         if not official_honda_leadership_notice(category, record_public_title(record), record):
             continue
         body = reader_facing_text(record.get("excerpt") or "", 1400)
@@ -2589,13 +2591,25 @@ def verified_honda_appointment_reader_conflict(category, issue_date, title, poin
                           r"(20\d{2})年(\d{1,2})月(\d{1,2})日付で[^。]{0,24}代表執行役\s*社長に就任", body)
         if match:
             name = (match[1] + match[2]).replace("竃", "竈")
-            anchors.add((name, tuple(map(int, match.groups()[2:]))))
+            anchors.add((name, tuple(map(int, match.groups()[2:])), str(record.get("published_date") or "")))
     if len(anchors) != 1:
         return False
-    name, effective = next(iter(anchors))
+    name, effective, official_day = next(iter(anchors))
     headline = re.sub(r"\s+", "", unicodedata.normalize("NFKC", title)).replace("竃", "竈")
     if name not in headline:
         return True
+    # A genuine later milestone can have a new headline. Do not publish
+    # the already served appointment verbatim as a new development.
+    new_stage = re.search(r"正式就任|就任した|初会見|撤回|延期|辞任|事業計画|戦略を発表|工場.{0,15}(?:開設|建設)|買収|リコール", headline)
+    if official_day and not new_stage:
+        target_day = f"{effective[0]}年{effective[1]}月{effective[2]}日"
+        for row in prior:
+            if not official_day <= str(row.get("date") or "") < issue_date:
+                continue
+            ptitle = re.sub(r"\s+", "", unicodedata.normalize("NFKC", str(row.get("title") or ""))).replace("竃", "竈")
+            context = ptitle + unicodedata.normalize("NFKC", str(row.get("summary") or ""))
+            if (name in ptitle and "社長" in ptitle and target_day in context):
+                return True
     for part in [headline, *points]:
         part = unicodedata.normalize("NFKC", part)
         if re.search(r"臨時株主総会.{0,45}(?:任命|選任|決議|決定)", part):

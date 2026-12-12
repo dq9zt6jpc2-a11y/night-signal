@@ -272,6 +272,18 @@ class HondaReaderNameAndDuplicateTest(unittest.TestCase):
         keys = editor.honda_bilingual_appointment_keys(self.category,self.selected+[different,new])
         self.assertFalse({different["url"],new["url"]} & keys.keys())
 
+    def test_yesterday_same_appointment_is_not_a_new_event(self):
+        before = json.loads(subprocess.check_output(
+            ["git", "show", "5b6350693f9859f25a478ba12648cbdaa2fc2f0a:state/2026-12-10/issue.json"],
+            cwd=core.ROOT))
+        prior = [{"date": "2026-12-10", "title": c["title"], "summary": c["summary"]}
+                 for c in before["cards"] if c["category"] == "Honda"]
+        source = [dict(r, _editor_previous_updates=prior) for r in self.selected]
+        check = core.verified_honda_appointment_reader_conflict
+        c, day = self.category, "2026-12-12"
+        self.assertTrue(check(c,day,"ホンダ、四竈真人氏が2027年4月1日付で新社長に就任",[],source))
+        self.assertFalse(check(c,day,"ホンダ新社長の四竈真人氏、初会見で方針を説明",[],source))
+
     def test_official_name_and_decision_body_must_survive_editing(self):
         check = core.verified_honda_appointment_reader_conflict
         c, day = self.category, "2026-12-12"
