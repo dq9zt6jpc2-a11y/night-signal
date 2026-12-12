@@ -96,7 +96,9 @@ jobs:
       - name: Test SB Energy discovery and subject collisions
         run: PYTHONPATH=scripts python3 scripts/test_sb_energy_regression.py
       - name: Test append-only official source revisions and reject unsafe carry-forward
-        run: PYTHONPATH=scripts python3 scripts/test_late_source_revision.py
+        run: |
+          python3 scripts/test_late_source_revision.py
+          python3 scripts/test_night_signal_v3_revision_reuse.py
       - name: Replay original November 29 issue and verify safe archive installation
         timeout-minutes: 10
         run: |

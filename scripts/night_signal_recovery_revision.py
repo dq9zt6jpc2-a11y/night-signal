@@ -324,20 +324,131 @@ def advances(old, new):
             and (cards(old) < cards(new) or bool(old.get("pending_editorial_events"))))
 
 
+def layout_signature(packet, request, event):
+    """Ignore only transport IDs; preserve ordered evidence and all semantics."""
+    from night_signal_v3_ledger import facts_of
+    try:
+        sources, _ = facts_of(event)
+        if not sources:
+            return None
+        canonical = copy.deepcopy(event)
+        canonical.pop("id")
+        local_to_slot = {}
+        for i, row in enumerate(canonical["evidence"]):
+            local = row.pop("id")
+            if not re.fullmatch(r"e\d+", local):
+                return None
+            slot = f"e{i+1:04}"
+            local_to_slot[local] = slot
+            row["body"] = re.sub(r"\[" + local + r":(f\d+)\]",
+                                 lambda m: "[" + slot + ":" + m[1] + "]",
+                                 row.get("body", ""))
+            if "required_fact_ids" in row:
+                if any(not re.fullmatch(local + r":f\d+", fid) for fid in row["required_fact_ids"]):
+                    return None
+                row["required_fact_ids"] = [
+                    slot + fid[len(local):] for fid in row["required_fact_ids"]]
+        payload = {k: v for k, v in request["payload"].items() if k != "events"}
+        key = json.dumps([packet.get("editor_contract_sha256"), packet.get("policy"),
+                          request["category"], request.get("quality_route"), payload, canonical],
+                         sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+        return key, local_to_slot
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def rebind_positive(response, old_ids, current_ids, event):
+    """Rebind only a positive response whose full provenance still validates."""
+    from night_signal_v3_ledger import facts_of, point_errors
+    if response.get("decision") != "publish" or not response.get("items"):
+        return None
+    row = copy.deepcopy(response)
+    row["event_id"] = event["id"]
+    inverse = {v:k for k,v in current_ids.items()}
+    try:
+        def change(local):
+            return inverse[old_ids[local]]
+
+        for item in row["items"]:
+            for point in item["summary_points"]:
+                point["evidence_ids"] = [change(v) for v in point["evidence_ids"]]
+                point["source_fact_ids"] = [
+                    change(v.split(":", 1)[0]) + ":" + v.split(":", 1)[1]
+                    for v in point["source_fact_ids"]
+                ]
+            if "analysis" in item:
+                item["analysis"]["evidence_ids"] = [
+                    change(v) for v in item["analysis"]["evidence_ids"]
+                ]
+        sources, facts = facts_of(event)
+        return None if point_errors(row, sources, facts) else row
+    except (KeyError, TypeError, ValueError, IndexError, AttributeError):
+        return None
+
+
 def exact_reusable_events(old_packet, old_review, new_packet):
-    """No reused response if an event or its local fact IDs changed."""
+    """Retain verified revision work; changed facts and ambiguous matches stay live."""
+    if (old_packet.get("issue_date") != new_packet.get("issue_date")
+            or old_packet.get("contract") != new_packet.get("contract")
+            or old_packet.get("evidence_sha256") != old_review.get("evidence_sha256")
+            or old_packet.get("issue_date") != old_review.get("issue_date")
+            or old_packet.get("contract") != old_review.get("contract")):
+        return {}
+
     def keys(packet):
-        obj = {}
-        for request in packet["requests"]:
-            for event in request["payload"]["events"]:
-                k = (request["category"], json.dumps(event, ensure_ascii=False, sort_keys=True))
-                obj.setdefault(k, []).append((request["request_id"], event["id"]))
-        return obj
-    old, new = keys(old_packet), keys(new_packet)
-    responses = {(row["request_id"], e["event_id"]): e for row in old_review["responses"]
-                 for e in row["response"]["events"] if e["decision"] != "pending_validation"}
-    return {new[k][0]: responses[old[k][0]] for k in new.keys() & old.keys()
-            if len(new[k]) == len(old[k]) == 1 and old[k][0] in responses}
+        exact, layouts = {}, {}
+        for req in packet["requests"]:
+            for event in req["payload"]["events"]:
+                ref = req["request_id"], event["id"]
+                # Even exact events must share policy and request context.
+                exact_ctx = [packet.get("editor_contract_sha256"), packet.get("policy"), req["category"],
+                             req.get("quality_route"), {k:v for k,v in req["payload"].items() if k != "events"}, event]
+                key = json.dumps(exact_ctx, ensure_ascii=False, sort_keys=True)
+                exact.setdefault(key, []).append(ref)
+                signature = layout_signature(packet, req, event)
+                if signature is not None:
+                    key, slots = signature
+                    layouts.setdefault(key, []).append((ref, slots, event))
+        return exact, layouts
+
+    old_exact, old_layouts = keys(old_packet)
+    new_exact, new_layouts = keys(new_packet)
+    responses = {}
+    for part in old_review["responses"]:
+        for row in part["response"]["events"]:
+            key = part["request_id"], row["event_id"]
+            if key in responses:
+                return {}
+            responses[key] = row
+
+    def settled(key):
+        row = responses.get(key)
+        return row if row and row.get("decision") not in {"pending_validation", "insufficient_evidence", None} else None
+
+    carried = {}
+    used = set()
+    for k in sorted(new_exact.keys() & old_exact.keys()):
+        if len(new_exact[k]) == len(old_exact[k]) == 1:
+            previous = old_exact[k][0]
+            if row := settled(previous):
+                carried[new_exact[k][0]] = row
+                used.add(previous)
+
+    # Work reuse is enabled only for a genuinely bound operational packet.
+    if not all(old_packet.get(k) for k in ("issue_date", "contract", "editor_contract_sha256", "evidence_sha256")):
+        return carried
+    for k in sorted(old_layouts.keys() & new_layouts.keys()):
+        if len(old_layouts[k]) != 1 or len(new_layouts[k]) != 1:
+            continue
+        previous, old_ids, _ = old_layouts[k][0]
+        current, new_ids, event = new_layouts[k][0]
+        if previous in used or current in carried:
+            continue
+        if row := settled(previous):
+            if rebound := rebind_positive(row, old_ids, new_ids, event):
+                carried[current] = rebound
+                used.add(previous)
+    return carried
 
 
 def main():

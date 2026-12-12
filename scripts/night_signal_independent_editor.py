@@ -1002,6 +1002,7 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                         published_events[part["request_id"], event["event_id"]] = event
 
     revision_events = {}
+    revision_reused = set()
     if revision_base is not None:
         import night_signal_recovery_revision as revision
         old_packet = editor.read_json(revision_base / "base_editor_packet.json")
@@ -1013,6 +1014,15 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                 or digest != manifest["revision_sha256"]["evidence.json"]):
             raise ValueError("revision source packet or accepted review changed")
         revision_events = revision.exact_reusable_events(old_packet, old_review, packet)
+        diagnostics.write(trial / "v3_revision_work_plan.json", {
+            "issue_date": issue_date, "evidence_sha256": digest,
+            "packet_sha256": hashlib.sha256(packet_path.read_bytes()).hexdigest(),
+            "planned_revalidation_without_inference": [list(ref) for ref in sorted(revision_events)],
+            "remaining": [list(ref) for ref in sorted(
+                {(request_id, event["id"]) for request_id, event, _ in tasks} - set(revision_events)
+            )],
+            "note": "Candidates reused only after the current per-event validator; not a token measurement.",
+        })
 
     repair = None
     original_review = None
@@ -1109,6 +1119,7 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                 else:
                     entry = {"request_id": request_id, "response": response, "checkpoint_id": checkpoint_id}
                     editor.write_json_atomic(destination, entry)
+                    revision_reused.add(key)
                     print(f"Reused unchanged revision event {request_id}/{event_id}", flush=True)
                     return entry
 
@@ -1412,6 +1423,16 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
         editor.write_json_atomic(trial / FINALIZATION_BINDING, finalization_binding(
             issue_date, checkpoint_id, state_root, review_path.read_bytes()))
     receipt = finalize()
+    if revision_base is not None:
+        validated_rows = scoped_repair.events(editor.read_json(trial / "candidate_review.json"))
+        diagnostics.write(trial / "v3_revision_work_result.json", {
+            "issue_date": issue_date, "evidence_sha256": digest,
+            "packet_sha256": hashlib.sha256(packet_path.read_bytes()).hexdigest(),
+            "revalidated_without_inference": [list(ref) for ref in sorted(revision_reused)],
+            "retained_after_full_validation": [list(ref) for ref in sorted(revision_reused)
+                if ref in validated_rows and validated_rows[ref].get("decision") != "pending_validation"],
+            "reader_delivery": "not_checked_by_editor", "openai_token_savings": None,
+        })
     if repair is not None:
         (trial / "scoped_repair.json").write_bytes(repair_manifest.read_bytes())
     return receipt

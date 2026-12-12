@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -9,14 +10,33 @@ from unittest.mock import patch
 from night_signal_v3_ledger import main, scan, point_errors, facts_of, body_manifest
 
 
-ROOT = Path(__file__).resolve().parents[1] / "state"
+REPO = Path(__file__).resolve().parents[1]
+FROZEN = "41a9986fc5077719c05fca454e1f00ad1f02ffe3"
+
+
+def frozen_file(day, filename):
+    return subprocess.check_output(
+        ["git", "show", f"{FROZEN}:state/{day}/{filename}"], cwd=REPO)
+
 
 
 class V3Ledger(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.root = Path(tmp.name)
+        for day in range(9, 13):
+            name = f"2026-12-{day:02}"
+            folder = cls.root / name
+            folder.mkdir()
+            for filename in ("evidence.json", "editor_packet.json", "editor_review.json", "issue.json"):
+                (folder / filename).write_bytes(frozen_file(name, filename))
+
     def test_actual_frozen_editions(self):
         for day, candidates, pending in [(9, 144, 64), (10, 134, 95), (11, 147, 73), (12, 113, 21)]:
             with self.subTest(day=day):
-                result = scan(ROOT / f"2026-12-{day:02}")
+                result = scan(self.root / f"2026-12-{day:02}")
                 self.assertEqual(len(result["candidates"]), candidates)
                 self.assertEqual(len(result["review_resume_refs"]), pending)
                 self.assertEqual(result["render_input"]["pending"], pending)
@@ -30,7 +50,7 @@ class V3Ledger(unittest.TestCase):
         releases = {"issue_date": "2026-12-12", "releases": [
             {"category":"OpenAI", "url":"https://openai.com/index/introducing-gpt-6-3-astra/"}
         ]}
-        result = scan(ROOT / "2026-12-12", include_editor=False, expectations=releases)
+        result = scan(self.root / "2026-12-12", include_editor=False, expectations=releases)
         diagnostics = result["coverage"]["OpenAI"]["registered_source_checks"]
         self.assertGreater(diagnostics["observed_live"], 0)
         audit = result["independent_coverage"]
@@ -40,7 +60,7 @@ class V3Ledger(unittest.TestCase):
 
     def test_cli_pre_edit_keeps_every_candidate(self):
         out = io.StringIO()
-        with patch("sys.argv", ["v3", str(ROOT / "2026-12-12"), "--collection-only"]):
+        with patch("sys.argv", ["v3", str(self.root / "2026-12-12"), "--collection-only"]):
             with contextlib.redirect_stdout(out):
                 main()
         result = json.loads(out.getvalue())
@@ -53,7 +73,7 @@ class V3Ledger(unittest.TestCase):
             path = Path(tmp) / "2026-12-12"
             path.mkdir()
             for filename in ("evidence.json", "editor_packet.json"):
-                raw = (ROOT / path.name / filename).read_bytes()
+                raw = (self.root / path.name / filename).read_bytes()
                 (path / filename).write_bytes(raw + (b"\n" if filename == "evidence.json" else b""))
             with self.assertRaisesRegex(ValueError, "does not bind"):
                 scan(path)
