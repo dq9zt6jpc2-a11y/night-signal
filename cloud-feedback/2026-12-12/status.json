@@ -1,0 +1,46 @@
+{
+  "contract": "night-signal-cloud-feedback-v1",
+  "issue_date": "2026-12-12",
+  "recorded_at": "2026-12-12T04:40:54.096327+00:00",
+  "workflow_run_id": "48931799665",
+  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/48931799665",
+  "recovery_attempt": 0,
+  "status": "failed",
+  "release_verdict": "unverified_failure",
+  "failed_stage": "gates",
+  "first_reader_verification": null,
+  "step_outcomes": {
+    "apply": "success",
+    "restore": "success",
+    "gates": "failure",
+    "base_guard": "skipped",
+    "commit": "skipped",
+    "push": "skipped",
+    "pages": "skipped",
+    "pages_retry": "skipped",
+    "pages_watch": "skipped",
+    "verify": "skipped"
+  },
+  "validator_log_tail": "+ /usr/bin/python3 scripts/night_signal_state.py --generate-issue /home/runner/work/night-signal/night-signal/state/2026-12-12/issue.json\n+ /usr/bin/python3 scripts/sync_site.py 2026-12-12\n+ /usr/bin/python3 scripts/current_issue_audit.py 2026-12-12\n+ /usr/bin/python3 scripts/coverage_audit.py 2026-12-12\n+ /usr/bin/python3 scripts/quality_gate.py 2026-12-12\nQUALITY GATE FAILED: detail page appears copied from previous day: auto-87a549d6b4fd-2026-12-12.html vs auto-87a549d6b4fd-2026-12-11.html: 98.2%\nNIGHT SIGNAL PUBLISH FAILED: command failed: /usr/bin/python3 scripts/quality_gate.py 2026-12-12\n{\n  \"cards\": 74,\n  \"display_cards\": 74,\n  \"issue_date\": \"2026-12-12\",\n  \"marker_written\": true,\n  \"sample_html\": \"/home/runner/work/night-signal/night-signal/night-brief-web-sample-2026-12-12.html\"\n}\n/home/runner/work/night-signal/night-signal/site/2026-12-12/index.html\n/home/runner/work/night-signal/night-signal/site/index.html\n/home/runner/work/night-signal/night-signal/site/archive.html\nCURRENT ISSUE AUDIT PASSED: 2026-12-12\nCOVERAGE AUDIT PASSED: 2026-12-12, categories=10, cards=74, source_checks=149, discovery_checks=843, observed_urls=1515\n",
+  "rejected_requests": [],
+  "summary_diagnostics": [],
+  "recall_risk_categories": [],
+  "recovery_contract": "reuse the same Evidence; change only named rejected request/event entries",
+  "independent_run_id": "48930842944",
+  "submitted_evidence_sha256": "47cd406c358e7a106b8e7659d0ce470204d2d6519606c269f623131fa7b98614",
+  "submitted_review_sha256": "ce322c979b0fdc660dc6440eee084c48d1cacf08fc12334df1a0ab03301f7366",
+  "workflow_run_attempt": 1,
+  "release_attempts": [
+    {
+      "workflow_run_id": "48931799665",
+      "workflow_run_attempt": 1,
+      "independent_run_id": "48930842944",
+      "submitted_review_sha256": "ce322c979b0fdc660dc6440eee084c48d1cacf08fc12334df1a0ab03301f7366",
+      "submitted_evidence_sha256": "47cd406c358e7a106b8e7659d0ce470204d2d6519606c269f623131fa7b98614",
+      "release_verdict": "unverified_failure",
+      "status": "failed",
+      "failed_stage": "gates",
+      "recorded_at": "2026-12-12T04:40:54.096327+00:00"
+    }
+  ]
+}
