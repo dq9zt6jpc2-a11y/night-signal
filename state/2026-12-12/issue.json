@@ -937,6 +937,92 @@
       }
     },
     {
+      "watch_topic_id": "ipo_financing",
+      "title": "AnthropicとOpenAIが住宅開発促進のための2億4000万ドルの基金に各1億ドルを投資",
+      "summary": "AnthropicとOpenAIは住宅開発促進のための資金の主要出資者となり、各社が1億ドルをコミットした。 Lillian Dickerson 2026年12月11日 5分：Anthropic、OpenAI、その他の組織や個人が、サンフランシスコの住宅開発を促進する2億4000万ドルの基金を支援している。 この基金の最初の投資は、トレジャー・アイランドにある100戸の安価なシニア向け住宅コミュニティである。 バックナーは、このプロジェクトには元ホームレスのシニア向けに33戸の住宅が含まれると述べ、基金がMercy Housing Californiaに3000万ドルの資金提供を行うとした。 基金の20%は安価な住宅に充てられ、残り80%は全所得層向けのプロジェクトに柔軟に使われる。 AI開発者がサンフランシスコでの採用を加速させ始めて以来、地域への急増する雇用と富は、サンフランシスコの住宅市場に大きな影響を与えており、多くの住民はそれを否定的に見ています。 例えば、コスタルによると、サンフランシスコの平均賃貸借価格は9月に1ヶ月あたり約3,800ドルに達し、前年比で13%増加しました。 サンフランシスコの平均賃貸料は、例えば9月にコスタルによると、年間比13%増の月額3,800ドル近くに上昇した。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-12",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-e0744ba534bc-2026-12-12.html",
+        "sources": [
+          {
+            "label": "realestatenews.com",
+            "url": "https://www.realestatenews.com/2026/12/11/anthropic-openai-invest-200m-in-bay-area-housing"
+          }
+        ],
+        "summary": "AnthropicとOpenAIは住宅開発促進のための資金の主要出資者となり、各社が1億ドルをコミットした。 Lillian Dickerson 2026年12月11日 5分：Anthropic、OpenAI、その他の組織や個人が、サンフランシスコの住宅開発を促進する2億4000万ドルの基金を支援している。 この基金の最初の投資は、トレジャー・アイランドにある100戸の安価なシニア向け住宅コミュニティである。 バックナーは、このプロジェクトには元ホームレスのシニア向けに33戸の住宅が含まれると述べ、基金がMercy Housing Californiaに3000万ドルの資金提供を行うとした。 基金の20%は安価な住宅に充てられ、残り80%は全所得層向けのプロジェクトに柔軟に使われる。 AI開発者がサンフランシスコでの採用を加速させ始めて以来、地域への急増する雇用と富は、サンフランシスコの住宅市場に大きな影響を与えており、多くの住民はそれを否定的に見ています。 例えば、コスタルによると、サンフランシスコの平均賃貸借価格は9月に1ヶ月あたり約3,800ドルに達し、前年比で13%増加しました。 サンフランシスコの平均賃貸料は、例えば9月にコスタルによると、年間比13%増の月額3,800ドル近くに上昇した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "AnthropicとOpenAIは住宅開発促進のための資金の主要出資者となり、各社が1億ドルをコミットした。",
+            "Lillian Dickerson 2026年12月11日 5分：Anthropic、OpenAI、その他の組織や個人が、サンフランシスコの住宅開発を促進する2億4000万ドルの基金を支援している。",
+            "この基金の最初の投資は、トレジャー・アイランドにある100戸の安価なシニア向け住宅コミュニティである。",
+            "バックナーは、このプロジェクトには元ホームレスのシニア向けに33戸の住宅が含まれると述べ、基金がMercy Housing Californiaに3000万ドルの資金提供を行うとした。",
+            "基金の20%は安価な住宅に充てられ、残り80%は全所得層向けのプロジェクトに柔軟に使われる。",
+            "AI開発者がサンフランシスコでの採用を加速させ始めて以来、地域への急増する雇用と富は、サンフランシスコの住宅市場に大きな影響を与えており、多くの住民はそれを否定的に見ています。",
+            "例えば、コスタルによると、サンフランシスコの平均賃貸借価格は9月に1ヶ月あたり約3,800ドルに達し、前年比で13%増加しました。",
+            "サンフランシスコの平均賃貸料は、例えば9月にコスタルによると、年間比13%増の月額3,800ドル近くに上昇した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "AnthropicとOpenAIは住宅開発促進のための資金の主要出資者となり、各社が1億ドルをコミットした。",
+              "source_urls": [
+                "https://www.realestatenews.com/2026/12/11/anthropic-openai-invest-200m-in-bay-area-housing"
+              ]
+            },
+            {
+              "fact": "Lillian Dickerson 2026年12月11日 5分：Anthropic、OpenAI、その他の組織や個人が、サンフランシスコの住宅開発を促進する2億4000万ドルの基金を支援している。",
+              "source_urls": [
+                "https://www.realestatenews.com/2026/12/11/anthropic-openai-invest-200m-in-bay-area-housing"
+              ]
+            },
+            {
+              "fact": "この基金の最初の投資は、トレジャー・アイランドにある100戸の安価なシニア向け住宅コミュニティである。",
+              "source_urls": [
+                "https://www.realestatenews.com/2026/12/11/anthropic-openai-invest-200m-in-bay-area-housing"
+              ]
+            },
+            {
+              "fact": "バックナーは、このプロジェクトには元ホームレスのシニア向けに33戸の住宅が含まれると述べ、基金がMercy Housing Californiaに3000万ドルの資金提供を行うとした。",
+              "source_urls": [
+                "https://www.realestatenews.com/2026/12/11/anthropic-openai-invest-200m-in-bay-area-housing"
+              ]
+            },
+            {
+              "fact": "基金の20%は安価な住宅に充てられ、残り80%は全所得層向けのプロジェクトに柔軟に使われる。",
+              "source_urls": [
+                "https://www.realestatenews.com/2026/12/11/anthropic-openai-invest-200m-in-bay-area-housing"
+              ]
+            },
+            {
+              "fact": "AI開発者がサンフランシスコでの採用を加速させ始めて以来、地域への急増する雇用と富は、サンフランシスコの住宅市場に大きな影響を与えており、多くの住民はそれを否定的に見ています。",
+              "source_urls": [
+                "https://www.realestatenews.com/2026/12/11/anthropic-openai-invest-200m-in-bay-area-housing"
+              ]
+            },
+            {
+              "fact": "例えば、コスタルによると、サンフランシスコの平均賃貸借価格は9月に1ヶ月あたり約3,800ドルに達し、前年比で13%増加しました。",
+              "source_urls": [
+                "https://www.realestatenews.com/2026/12/11/anthropic-openai-invest-200m-in-bay-area-housing"
+              ]
+            },
+            {
+              "fact": "サンフランシスコの平均賃貸料は、例えば9月にコスタルによると、年間比13%増の月額3,800ドル近くに上昇した。",
+              "source_urls": [
+                "https://www.realestatenews.com/2026/12/11/anthropic-openai-invest-200m-in-bay-area-housing"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-12"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "enterprise_infrastructure",
       "title": "Zocdoc、OpenAIと提携しChatGPT内でリアルタイムの診療予約を可能に",
       "summary": "ZocdocはOpenAIと提携し、患者がChatGPT内でリアルタイムの診療予約を直接行えるようにした ZocdocはBlue Cross Blue Shield、UnitedHealthcare、Aetna、Cignaを含む10,000以上の保険プランと提携しています この統合は、200,000人以上の医療提供者、200以上の専門分野、10,000以上の保険プランを網羅するZocdocの全国的な医療アクセスインフラを活用しています 通常、予約から24から72時間以内に患者を診療に繋ぎ、Zocdocに既に登録されている医療提供者は別途統合作業なしで自動的に利用可能になります ZocdocはOpenAIと提携し、AIエージェントがその医療アクセスインフラを使用できるよう招待し、Instinctとのパートナーシップを開始する。",
@@ -5312,13 +5398,13 @@
       "category": "OpenAI",
       "request_id": "openai-01-22c7b01c75be3e83",
       "event_id": "g001",
-      "reason": "segmented review: output exceeded the completion limit"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-02-ff2b38991cfd9f92",
       "event_id": "g002",
-      "reason": "each point needs Japanese text and exact source fact IDs"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
@@ -5330,25 +5416,19 @@
       "category": "OpenAI",
       "request_id": "openai-10-8a1058b42aede00e",
       "event_id": "g013",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f03, e001:f04, e001:f05, e001:f17, e001:f20, e001:f21, e001:f23, e002:f02, e002:f04, e002:f05, e002:f12, e002:f15, e002:f17, e002:f18"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-11-95e4d996524ac062",
       "event_id": "g015",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"ChatGPT、専用メールアドレス「@」を提供開始\", \"reasons\": [\"unchanged_previous_issue_copy\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-12-969c5833fa88a36e",
       "event_id": "g018",
       "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-12-969c5833fa88a36e",
-      "event_id": "g017",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g017\": [\"e001:f08\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
     },
     {
       "category": "OpenAI",
@@ -5384,7 +5464,7 @@
       "category": "Honda",
       "request_id": "honda-01-bcb10f2ad62622ce",
       "event_id": "g001",
-      "reason": "segmented review: output exceeded the completion limit"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "Honda",
@@ -5396,19 +5476,19 @@
       "category": "Honda",
       "request_id": "honda-05-909e5f51e14f77ef",
       "event_id": "g007",
-      "reason": "repair source IDs unavailable"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
       "request_id": "f1-03-586e7e441515653d",
       "event_id": "g004",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"FIA、15歳未満のフォーミュラ参戦を3年間スーパーライセンスポイント獲得から除外\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
       "request_id": "f1-05-cbebcce88f36929d",
       "event_id": "g007",
-      "reason": "segmented review: plan omits required source facts: e002:f01, e002:f07"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
@@ -5432,19 +5512,19 @@
       "category": "SpaceX",
       "request_id": "spacex-02-c6acd04318d9a794",
       "event_id": "g002",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g002\": [\"e001:f34\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-06-09aea1f243911eb0",
       "event_id": "g010",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"SpaceX、NRO向けNROL-53ミッションを打ち上げ、ブースターB1097が15回目の飛行で着陸成功\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"SpaceXの拡大する国家安全保障マニフェストの詳細については、最近の9300万ドルの宇宙軍契約授与に関する当社の報道をご覧ください。\"], \"unsupported_point_indexes\": [4], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f23\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-08-2a283ce821ea8bbd",
       "event_id": "g015",
-      "reason": "segmented review: {\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"Mesa City Council Approves Revised Landing Fees for Falcon Field\", \"reasons\": [\"title_copy\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "日本経済",
@@ -5462,31 +5542,31 @@
       "category": "日本経済",
       "request_id": "japan_economy-01-9d509a31f50f8d6e",
       "event_id": "g004",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"日本銀行、信用金庫の貸出統計の公表を2027年5月で終了\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "YOASOBI / 幾田りら",
       "request_id": "yoasobi_ikuta-01-9603d2ba816a493f",
       "event_id": "g001",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f01, e001:f02, e001:f34"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-03-afd6798d603e04df",
       "event_id": "g003",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"OECD、ベトナムの2027年GDP成長率を+8.3％と予測\", \"reasons\": [\"repeated_public_summary_punctuation\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-05-304bc9b4472e9d1b",
       "event_id": "g011",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"米国議会、ASML向け中国向け輸出規制法案「MATCH Act」を否決\", \"reasons\": [\"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [\"米国議会は2026年12月10日の国防予算案投票の核心イベントとして、ASMLの中国向けチップ輸出を制限するMATCH Actを最近の投票で可決しませんでした。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-05-304bc9b4472e9d1b",
       "event_id": "g014",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"米国、NVIDIA Blackwellチップの中国向け輸出禁止を含む国防権限法案に向けた議会審議を開始\", \"reasons\": [\"unsupported_summary_point\", \"unknown_topic_value\"], \"unsupported_facts\": [\"米国議会は2027会計年度国防権限法の上院・下院草案において、12月8日から9日にかけて3つの別個の法案を盛り込んだ。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e005:f03\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
@@ -5498,7 +5578,7 @@
       "category": "アジア経済",
       "request_id": "asia-06-33c45c1b8f6cae66",
       "event_id": "g015",
-      "reason": "segmented review: output exceeded the completion limit"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "北米経済",
@@ -5516,14 +5596,14 @@
       "category": "北米経済",
       "request_id": "north_america-02-631371ad0280cc6c",
       "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"アフィirm、FDIC承認を取得し独自銀行を設立へ\", \"reasons\": [\"invalid_summary_point\", \"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 4, \"text\": \"The Fed on Wednesday raised its benchmark interest rate by a quarter percentage point to a range of 4% to 4.25% and indicated that further increases are likely next year.\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "北米経済",
       "request_id": "north_america-02-631371ad0280cc6c",
       "event_id": "g007",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"米連邦準備制度理事会が金利を四分の1パーセントポイント引き上げた\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 11件、SoftBank 1件、Honda 3件、F1 5件、SpaceX 3件、日本経済 3件、YOASOBI / 幾田りら 1件、アジア経済 5件、北米経済 4件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 10件、SoftBank 1件、Honda 3件、F1 5件、SpaceX 3件、日本経済 3件、YOASOBI / 幾田りら 1件、アジア経済 5件、北米経済 4件。"
 }
