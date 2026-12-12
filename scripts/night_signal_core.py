@@ -1306,9 +1306,11 @@ def cluster_priority(
 
 def exact_fact_subset(record, existing, issue_date):
     """Discard a repeated source only if every retained body fact and title is identical."""
+    if record_public_title(record) != record_public_title(existing):
+        return False
     facts = {f["text"] for f in editor_source_fact_inventory("e", record, issue_date)}
     other = {f["text"] for f in editor_source_fact_inventory("e", existing, issue_date)}
-    return bool(facts) and facts <= other and record_public_title(record) == record_public_title(existing)
+    return bool(facts) and facts <= other
 
 
 def select_clustered_evidence(
@@ -6692,6 +6694,13 @@ def normalize_result(
         evidence_entries = editor_evidence_records(category, issue_date, records)
     records_by_id = dict(evidence_entries)
     required_facts_by_event = editor_required_source_facts(evidence_entries, issue_date)
+    # Classify only original source widgets. An editor cannot drop a required
+    # claim by adding a navigation label to the summary. Keep packet IDs fixed.
+    if issue_date >= "2026-12-12":
+        for event_id, required in required_facts_by_event.items():
+            required_facts_by_event[event_id] = [
+                fact for fact in required if claim_boundaries.clean_navigation_point(issue_date, fact["text"])
+            ]
     source_facts_by_id = {
         fact["id"]: {**fact, "evidence_id": evidence_id}
         for evidence_id, record in evidence_entries
@@ -6735,6 +6744,12 @@ def normalize_result(
                 invalid_point_shape = True
                 continue
             text = compact_text(str(raw_point.get("text", "")), 500)
+            cleaned = claim_boundaries.clean_navigation_point(issue_date, text)
+            if text and not cleaned:
+                print(json.dumps({"phase": "navigation_feed_removed", "point": index,
+                                  "event": item.get("event_id")}), file=sys.stderr)
+                continue
+            text = cleaned
             point_ids = list(
                 dict.fromkeys(
                     str(value)
@@ -6825,7 +6840,8 @@ def normalize_result(
             if issue_date >= claim_boundaries.ACTIVATION_DATE:
                 cited_texts = [entry["text"] for entry in cited_source_facts]
                 exact_cited_source_facts.extend(cited_texts)
-                issues = claim_boundaries.directive_defects(text, cited_texts)
+                issues = list(claim_boundaries.directive_defects(text, cited_texts))
+                issues.extend(claim_boundaries.edition_copy_defects(issue_date, text))
                 if issues:
                     directive_point_diagnostics.append({"point_index": source_index - 1, "codes": issues})
                     unsupported_facts.append(text)
@@ -7019,6 +7035,7 @@ def normalize_result(
         if active_business_scope and business_scope.preferred_topic(title) in valid_topics:
             topic = business_scope.preferred_topic(title)
         rejection_checks = [
+            ("edition_copy_conflict", bool(claim_boundaries.edition_copy_defects(issue_date, title))),
             ("official_appointment_identity_conflict", verified_honda_appointment_reader_conflict(
                 category, issue_date, title, point_texts,
                 (record for evidence_id, record in evidence_entries

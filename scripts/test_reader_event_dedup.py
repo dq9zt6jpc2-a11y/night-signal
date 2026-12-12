@@ -492,5 +492,49 @@ class GeneralDedupeTests(unittest.TestCase):
                 self.assertEqual(clone["detail"]["summary_basis"], original["detail"]["summary_basis"])
 
 
+class EditionRegression(unittest.TestCase):
+    def test_real_issue_and_complete_detail_coverage(self):
+        raw = subprocess.check_output(["git", "show", "bd8b56cdddfd19827d263a8e78bcf4e2cb5b3b89:state/2026-12-11/issue.json"])
+        cards = json.loads(raw)["cards"]
+        self.assertEqual(group_reader_events("2026-12-11", cards)[0], cards)
+        for batch in (cards, cards[::-1]):
+            rows, audit = group_reader_events("2026-12-12", batch)
+            from night_signal_reader_events import edition_ledger
+            refs = {c["detail"]["slug"]: {str(i)} for i,c in enumerate(batch)}
+            self.assertEqual(len(edition_ledger("2026-12-12", batch, rows, refs)["groups"]), 61)
+            for invalid in (rows[:-1], rows + rows[:1]):
+                with self.assertRaises(ValueError):
+                    edition_ledger("2026-12-12", batch, invalid, refs)
+            self.assertEqual(len(rows), 61)
+            self.assertEqual(len(audit), 6)
+            self.assertCountEqual([c["detail"]["slug"] for c in cards],
+                                  [s for c in rows for s in [c["detail"]["slug"], *c.get("_reader_related", [])]])
+            self.assertEqual(len([c for c in rows if "四竈真人" in c["title"]]), 1)
+            self.assertFalse(any("島間" in c["title"] for c in rows))
+
+    def test_same_stage_only(self):
+        from night_signal_reader_events import edition_identity
+        def identity(title):
+            return edition_identity(dict(title=title, section_id="spacex", source_published_date="2026-12-12"), "2026-12-12")
+        self.assertTrue(identity("SpaceXとテスラの統合が破談に"))
+        for title in ("SpaceXとテスラの統合が破談後に再開", "SpaceXがテスラとの統合を発表",
+                      "SpaceXとテスラの統合が破談との報道を否定", "SpaceXとテスラの統合が破談、CFOが協業継続に意欲"):
+            self.assertFalse(identity(title))
+
+    def test_feed_and_real_conditions(self):
+        from night_signal_claim_boundaries import clean_navigation_point
+        clean = lambda t: clean_navigation_point("2026-12-12", t)
+        self.assertEqual(clean("もっと見る この許可は土地利用に限る。"), "この許可は土地利用に限る。")
+        self.assertEqual(clean("もっと見る AWS、発表 Azure、更新 IBM、報告"), "")
+        self.assertEqual(clean("費用は2026年と2027年の比較。"), "費用は2026年と2027年の比較。")
+
+    def test_copy(self):
+        from night_signal_claim_boundaries import edition_copy_defects
+        for title in ("もっと見る この承認は土地利用のみ", "2027年4月の臨時株主総会および取締役会で、新社長を任命した。"):
+            self.assertTrue(edition_copy_defects("2026-12-12", title))
+        for title in ("2027年4月に就任する人事を発表した。", "2026年4月の取締役会で新社長を任命した。"):
+            self.assertFalse(edition_copy_defects("2026-12-12", title))
+
+
 if __name__ == "__main__":
     unittest.main()

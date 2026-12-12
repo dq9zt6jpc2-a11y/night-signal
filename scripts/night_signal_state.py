@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from functools import lru_cache
 import hashlib
 import html
 import json
@@ -713,6 +714,12 @@ def analysis_conclusion(values: list[Any]) -> str:
     return conclusion if score >= 3 else ""
 
 
+@lru_cache(maxsize=2048)
+def _fact_trigrams(signature: str) -> frozenset[str]:
+    return frozenset(signature[i:i + 3] for i in range(len(signature) - 2))
+
+
+@lru_cache(maxsize=16384)
 def materially_same_fact(left: str, right: str) -> bool:
     left_signature = copy_signature(left)
     right_signature = copy_signature(right)
@@ -724,14 +731,8 @@ def materially_same_fact(left: str, right: str) -> bool:
         or right_signature in left_signature
     ):
         return True
-    left_ngrams = {
-        left_signature[index : index + 3]
-        for index in range(max(0, len(left_signature) - 2))
-    }
-    right_ngrams = {
-        right_signature[index : index + 3]
-        for index in range(max(0, len(right_signature) - 2))
-    }
+    left_ngrams = _fact_trigrams(left_signature)
+    right_ngrams = _fact_trigrams(right_signature)
     if not left_ngrams or not right_ngrams:
         return False
     overlap = len(left_ngrams & right_ngrams) / min(len(left_ngrams), len(right_ngrams))

@@ -21,7 +21,7 @@ from typing import Any
 import night_signal_core as core
 import night_signal_editor as editor
 import night_signal_evidence as evidence_store
-from night_signal_reader_events import group_reader_events
+from night_signal_reader_events import group_reader_events, edition_ledger
 from night_signal_edition_chain import binding as edition_binding
 import night_signal_source_health as source_health
 import night_signal_state as state
@@ -1392,6 +1392,8 @@ def apply_review(
             if audit["recall_risk"]
         ],
     }
+    if issue_date >= "2026-12-12":
+        receipt["event_ledger"] = edition_ledger(issue_date, cards, reader_cards, events_by_slug)
     write_json_atomic(state_root / issue_date / "plus_review_receipt.json", receipt)
     return {**receipt, "issue_state": str(issue_path)}
 
