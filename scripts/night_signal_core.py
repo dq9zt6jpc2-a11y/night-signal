@@ -2576,6 +2576,52 @@ def official_honda_leadership_notice(category, title, record):
     )
 
 
+def verified_honda_appointment_reader_conflict(category, issue_date, title, points, records):
+    """Reject an appointment that contradicts the official Japanese release."""
+    if issue_date < "2026-12-12" or not re.search(r"新社長|次期社長|社長.{0,14}(?:就任|交代|昇格)|グローバルCEO", title):
+        return False
+    anchors = set()
+    prior = []
+    for record in records:
+        prior.extend(record.get("_editor_previous_updates") or [])
+        if not official_honda_leadership_notice(category, record_public_title(record), record):
+            continue
+        body = reader_facing_text(record.get("excerpt") or "", 1400)
+        match = re.search(r"([一-龥々]{2,4})\s+([一-龥々]{2,4})[（(][ぁ-ゖ ]{4,24}[）)]が[、,\s]*"
+                          r"(20\d{2})年(\d{1,2})月(\d{1,2})日付で[^。]{0,24}代表執行役\s*社長に就任", body)
+        if match:
+            name = (match[1] + match[2]).replace("竃", "竈")
+            anchors.add((name, tuple(map(int, match.groups()[2:])), str(record.get("published_date") or "")))
+    if len(anchors) != 1:
+        return False
+    name, effective, official_day = next(iter(anchors))
+    headline = re.sub(r"\s+", "", unicodedata.normalize("NFKC", title)).replace("竃", "竈")
+    if name not in headline:
+        return True
+    # A genuine later milestone can have a new headline. Do not publish
+    # the already served appointment verbatim as a new development.
+    new_stage = re.search(r"正式就任|就任した|初会見|撤回|延期|辞任|事業計画|戦略を発表|工場.{0,15}(?:開設|建設)|買収|リコール", headline)
+    if official_day and not new_stage:
+        target_day = f"{effective[0]}年{effective[1]}月{effective[2]}日"
+        for row in prior:
+            if not official_day <= str(row.get("date") or "") < issue_date:
+                continue
+            ptitle = re.sub(r"\s+", "", unicodedata.normalize("NFKC", str(row.get("title") or ""))).replace("竃", "竈")
+            context = ptitle + unicodedata.normalize("NFKC", str(row.get("summary") or ""))
+            if (name in ptitle and "社長" in ptitle and target_day in context):
+                return True
+    for part in [headline, *points]:
+        part = unicodedata.normalize("NFKC", part)
+        if re.search(r"臨時株主総会.{0,45}(?:任命|選任|決議|決定)", part):
+            return True
+        for match in re.finditer(r"(20\d{2})年(\d{1,2})月(\d{1,2})日\s*(?:付|に)\s*(?:で)?"
+                                 r"[^。]{0,12}(?:社長[^。]{0,8})?(?:就任|着任)", part):
+            if tuple(map(int, match.groups())) != effective:
+                return True
+    return False
+
+
+
 def record_title_has_material_change(
     category: dict[str, Any],
     title: str,
@@ -6973,6 +7019,10 @@ def normalize_result(
         if active_business_scope and business_scope.preferred_topic(title) in valid_topics:
             topic = business_scope.preferred_topic(title)
         rejection_checks = [
+            ("official_appointment_identity_conflict", verified_honda_appointment_reader_conflict(
+                category, issue_date, title, point_texts,
+                (record for evidence_id, record in evidence_entries
+                 if str(record.get("_editor_event_id") or evidence_id) == item_event_id))),
             ("softbank_parent_operator_mismatch", active_business_scope and business_scope.corporate_entity_mismatch(
                 title, [record_public_title(record) for record in source_records])),
             (business_scope.SPORT, active_business_scope and bool(business_scope.source_reason(title, " ".join(facts)))),

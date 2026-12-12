@@ -1,4 +1,6 @@
 """Test bounded RSS 1.0 discovery and the official appointment admission."""
+import json
+import subprocess
 import unittest
 from unittest.mock import patch
 
@@ -235,6 +237,62 @@ class OfficialBojPdfTest(unittest.TestCase):
         records, _ = self.run_feed(failure=FileNotFoundError())
         self.assertEqual(len(records), 1)
         self.assertIn("FileNotFoundError=1", records[0]["evidence"])
+
+
+class HondaReaderNameAndDuplicateTest(unittest.TestCase):
+    day = "2026-12-11"
+
+    @classmethod
+    def setUpClass(cls):
+        base = "5b6350693f9859f25a478ba12648cbdaa2fc2f0a"
+        def read(name):
+            return json.loads(subprocess.check_output(
+                ["git", "show", f"{base}:state/{cls.day}/{name}"], cwd=core.ROOT))
+        cls.raw = read("evidence.json")["categories"]["Honda"]["records"]
+        cls.issue = read("issue.json")
+        cls.category = next(c for c in core.category_contracts() if c["label"] == "Honda")
+        cls.selected = [record for _, record in core.editor_evidence_records(cls.category, cls.day, cls.raw)]
+
+    def test_all_four_published_headlines_map_to_one_official_event(self):
+        keys = editor.honda_bilingual_appointment_keys(self.category, self.selected)
+        official = "https://global.honda/jp/news/2026/c261210b.html"
+        cards = [c for c in self.issue["cards"] if c["category"] == "Honda"
+                 and any(name in c["title"] for name in ("島間真人", "四竈真人", "四竃真人", "マヒト・シカマ"))]
+        self.assertEqual(len(cards), 4)
+        for c in cards:
+            matched = {keys[s["url"]] for s in c["detail"]["sources"] if s["url"] in keys}
+            self.assertEqual(matched, {keys[official]}, c["title"])
+
+    def test_different_date_or_new_factory_announcement_is_not_reclassified(self):
+        different = {"url":"https://test.example/later", "title":"Honda appoints Mahito Shikama as CEO",
+                     "excerpt":"Toshihiro Mibe becomes chair. The appointment is effective April 2, 2027.",
+                     "published_date":self.day}
+        new = {**different, "url":"https://test.example/factory",
+               "title":"Honda appoints Mahito Shikama as CEO and announces a new factory"}
+        keys = editor.honda_bilingual_appointment_keys(self.category,self.selected+[different,new])
+        self.assertFalse({different["url"],new["url"]} & keys.keys())
+
+    def test_yesterday_same_appointment_is_not_a_new_event(self):
+        before = json.loads(subprocess.check_output(
+            ["git", "show", "5b6350693f9859f25a478ba12648cbdaa2fc2f0a:state/2026-12-10/issue.json"],
+            cwd=core.ROOT))
+        prior = [{"date": "2026-12-10", "title": c["title"], "summary": c["summary"]}
+                 for c in before["cards"] if c["category"] == "Honda"]
+        source = [dict(r, _editor_previous_updates=prior) for r in self.selected]
+        check = core.verified_honda_appointment_reader_conflict
+        c, day = self.category, "2026-12-12"
+        self.assertTrue(check(c,day,"ホンダ、四竈真人氏が2027年4月1日付で新社長に就任",[],source))
+        self.assertFalse(check(c,day,"ホンダ新社長の四竈真人氏、初会見で方針を説明",[],source))
+
+    def test_official_name_and_decision_body_must_survive_editing(self):
+        check = core.verified_honda_appointment_reader_conflict
+        c, day = self.category, "2026-12-12"
+        right = "ホンダ、四竈真人氏が2027年4月1日付で新社長に就任"
+        self.assertFalse(check(c,day,right,[],self.selected))
+        self.assertTrue(check(c,day,right.replace("四竈","島間"),[],self.selected))
+        self.assertTrue(check(c,day,right.replace("4月1日","4月2日"),[],self.selected))
+        self.assertTrue(check(c,day,right,["臨時株主総会で四竈真人氏を任命した。"],self.selected))
+        self.assertFalse(check(c,self.day,right.replace("四竈","島間"),[],self.selected))
 
 
 if __name__ == "__main__":

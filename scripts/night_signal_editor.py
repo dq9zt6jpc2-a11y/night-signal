@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import copy
 import hashlib
+import calendar
 import json
 import re
 import sys
@@ -1071,6 +1072,101 @@ def official_honda_appointment_keys(category, records):
     return keys
 
 
+_HONDA_BILINGUAL_APPOINTMENTS_FROM = "2026-12-12"
+_HONDA_APPOINTMENT = re.compile(
+    r"新社長|次期社長|社長(?:に|へ|就任|昇格|交代|誕生)|"
+    r"\b(?:appoints?|names?|taps?|announces?|promotes?).{0,100}\b(?:president|ceo)\b", re.I)
+_HONDA_APPOINTMENT_CONFLICT = re.compile(
+    r"候補|観測|噂|誤報|撤回|白紙|否定|訂正|別人|"
+    r"\b(?:rumo[u]r|shortlist|withdraws?|revokes?|denies|correction|considers?)\b", re.I)
+_HONDA_APPOINTMENT_MATERIAL_OTHER = re.compile(
+    r"(?:買収|合併|新工場|価格|生産|発売).{0,15}(?:を発表|を決定|を開始)|"
+    r"\b(?:announces?|launches?|opens?|cancels?)\b.{0,48}\b(?:plant|factory|merger|acquisition|recall)\b", re.I)
+
+
+def honda_name_form(text: str) -> str:
+    text = unicodedata.normalize("NFKC", text).replace("竃", "竈").casefold()
+    text = "".join(chr(ord(ch) - 96) if "ァ" <= ch <= "ヶ" else ch for ch in text)
+    return re.sub(r"[\s·・‐-]+", "", text)
+
+
+def honda_month_day(text, month, day):
+    text = unicodedata.normalize("NFKC", text)
+    numeric = re.findall(rf"(?<!\d){month}\s*月\s*(\d{{1,2}})\s*日\s*(?:付|に(?:就任|発効)|から)", text)
+    numeric += re.findall(rf"(?:effective|from|on|takes? office)\s+{calendar.month_name[month]}\s+(\d{{1,2}})\b", text, re.I)
+    return bool(numeric) and set(map(int, numeric)) == {day}
+
+
+def honda_bilingual_appointment_keys(category, records):
+    """Join a verified appointment across language, distinguishing report angle from action."""
+    keys = official_honda_appointment_keys(category, records)
+    by_url = {str(r.get("url") or ""): r for r in records}
+    anchors = {}
+    # The publisher's matched JP/EN document identifier is the translation
+    # identity. Transliteration is never guessed from arbitrary secondary copy.
+    for url, key in list(keys.items()):
+        japanese = re.fullmatch(r"https://global\.honda/jp/news/(20\d{2})/(c\d+[A-Za-z])\.html", url)
+        if not japanese or not core.official_honda_leadership_notice(
+                category, core.record_public_title(by_url[url]), by_url[url]):
+            continue
+        canonical, effective = key.removeprefix("honda-board-appointment:").split(":")
+        month, day = map(int, re.search(r"年(\d+)月(\d+)日", effective).groups())
+        body = core.reader_facing_text(by_url[url].get("excerpt") or "", 1400)
+        kana = re.search(r"([一-龥々]{2,4})\s+([一-龥々]{2,4})[（(]([ぁ-ゖ ]{4,24})[）)]", body)
+        forms = {canonical}
+        if kana and honda_name_form(kana[1]+kana[2]) == canonical:
+            forms.add(honda_name_form(kana[3]))
+        en_url = f"https://global.honda/en/newsroom/news/{japanese[1]}/{japanese[2]}eng.html"
+        english = by_url.get(en_url)
+        if english and english.get("observed") is True:
+            en = core.reader_facing_text(english.get("excerpt") or "", 1700)
+            person = re.search(r"\b([A-Z][a-z'-]+ [A-Z][a-z'-]+), currently.{0,150}\bwill become Director, President\b", en)
+            if person and honda_month_day(en, month, day):
+                forms.add(honda_name_form(person[1]))
+                keys[en_url] = key
+        slot = anchors.setdefault(key,(set(), month, day, effective, str(by_url[url].get("published_date") or "")))
+        slot[0].update(forms)
+    for url, record in by_url.items():
+        if not url or url in keys:
+            continue
+        title = core.record_public_title(record)
+        if (not _HONDA_APPOINTMENT.search(title)
+                or _HONDA_APPOINTMENT_CONFLICT.search(title)
+                or _HONDA_APPOINTMENT_MATERIAL_OTHER.search(title)
+                or re.search(r"副社長.{0,10}(?:に|を)任命|HRC.{0,16}(?:代表|新体制)", title)
+                or not re.search(r"\bHonda\b|ホンダ|本田(?:技研工業|汽車)", title, re.I)):
+            continue
+        body = core.reader_facing_text(record.get("excerpt") or "", 1500)
+        text = unicodedata.normalize("NFKC", title + " " + body)
+        named = honda_name_form(title + " " + body[:650])
+        matched = []
+        for key, (forms, month, day, effective, decided) in anchors.items():
+            if not any(form in named for form in forms):
+                continue
+            try:
+                near = abs((date.fromisoformat(str(record.get("published_date"))) - date.fromisoformat(decided)).days) <= 2
+            except ValueError:
+                near = False
+            # A more precise contradictory date never collapses into the
+            # same event. Only the original supplies the missing exact day.
+            explicit = re.findall(r"(20\d{2})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日\s*(?:付|に就任)", text)
+            expected_year = int(effective[:4])
+            explicit_short = re.findall(r"(?<!\d)(\d{1,2})\s*月\s*(\d{1,2})\s*日\s*(?:付|に就任)", text)
+            explicit_en = [(i, int(d)) for i in range(1,13)
+                           for d in re.findall(rf"(?:effective|from)\s+{calendar.month_name[i]}\s+(\d{{1,2}})\b", text, re.I)]
+            if (any((int(y),int(m),int(d)) != (expected_year,month,day) for y,m,d in explicit)
+                    or any((int(m),int(d)) != (month,day) for m,d in explicit_short + explicit_en)):
+                continue
+            if (honda_month_day(text, month, day)
+                    or (near and re.search(rf"(?:{expected_year}\s*年|来年)\s*{month}\s*月(?:付|に|就任)|"
+                                          rf"(?:in|from|effective)\s+{calendar.month_name[month]}\s+{expected_year}", text, re.I))
+                    or (near and re.search(r"三部敏宏.{0,220}会長|Toshihiro Mibe.{0,90}chair", text, re.I))):
+                matched.append(key)
+        if len(matched)==1:
+            keys[url] = matched[0]
+    return keys
+
+
 def official_us_cpi_release_keys(category, records):
     """Use the signed year-on-year figure, report month and geography, not a shared topic."""
     if category.get("label") != "北米経済":
@@ -1148,7 +1244,9 @@ def publication_candidate_groups(
                                and category.get("label") in {"F1", "宇都宮ブレックス"})
     separate_f1_subjects = separate_f1_sessions and issue_date >= _F1_ADJUDICATION_BOUNDARY_FROM
     exact_groups: dict[str | tuple[str, ...], list[dict[str, Any]]] = {}
-    appointment_keys = official_honda_appointment_keys(category, selected)
+    appointment_keys = (honda_bilingual_appointment_keys(category, selected)
+                        if issue_date >= _HONDA_BILINGUAL_APPOINTMENTS_FROM
+                        else official_honda_appointment_keys(category, selected))
     cpi_keys = official_us_cpi_release_keys(category, selected)
     for record in selected:
         url = str(record.get("url", ""))
@@ -1182,8 +1280,11 @@ def publication_candidate_groups(
     # A market reaction is not an observation in the statistical release.
     # Keep exact CPI clusters out of heuristic merges; only their proven
     # members above can contribute facts to the release.
-    anchored = [g for g in event_groups if any(str(r.get("url","")) in cpi_keys for r in g)]
-    independent = [g for g in event_groups if not any(str(r.get("url","")) in cpi_keys for r in g)]
+    verified_keys = set(cpi_keys)
+    if issue_date >= _HONDA_BILINGUAL_APPOINTMENTS_FROM:
+        verified_keys.update(appointment_keys)
+    anchored = [g for g in event_groups if any(str(r.get("url","")) in verified_keys for r in g)]
+    independent = [g for g in event_groups if not any(str(r.get("url","")) in verified_keys for r in g)]
     semantically_merged = anchored + semantically_merge_event_groups(
         category, independent, strict_actions=issue_date >= core.EDITOR_SCOPE_POLICY_V2_FROM,
         separate_f1_sessions=separate_f1_sessions,
@@ -1399,6 +1500,19 @@ def publication_record_chunks(
                 records=group if issue_date >= SOURCE_HISTORY_START else None,
             )
         ]
+        if category.get("label") == "Honda" and issue_date >= _HONDA_BILINGUAL_APPOINTMENTS_FROM:
+            attached = {(r["date"], r["title"]) for r in matching_previous}
+            for key in set(official_honda_appointment_keys(category, group).values()):
+                person, effective = key.removeprefix("honda-board-appointment:").split(":")
+                for update in previous_updates or []:
+                    title = compact_text(update.get("title") or "", 180)
+                    summary = compact_text(update.get("summary") or "", 700)
+                    day = update.get("date")
+                    if (person in honda_name_form(title) and "社長" in title
+                            and effective in unicodedata.normalize("NFKC", title + summary)
+                            and (day, title) not in attached):
+                        matching_previous.append({"date":day, "title":title, "summary":summary})
+                        attached.add((day,title))
         decorated_group = [
             {
                 **record,
