@@ -295,5 +295,63 @@ class HondaReaderNameAndDuplicateTest(unittest.TestCase):
         self.assertFalse(check(c,self.day,right.replace("四竈","島間"),[],self.selected))
 
 
+class VerifiedRssBodyTest(unittest.TestCase):
+    source = next(r for r in core.load_object(core.SOURCE_CONFIG)["categories"]["OpenAI"]
+                  if r.get("official_rss_verify_article"))
+    day = "2026-12-12"
+    title = "OpenAI introduces the Relay developer platform"
+    good = "https://openai.com/index/relay"
+    bad = "https://openai.com/index/mismatch"
+    moved = "https://openai.com/index/moved"
+    invalid = "https://other.example/index/relay"
+    article = (
+        "<!doctype html><html><head><title>" + title + " | OpenAI</title></head><body><article>"
+        "<p>OpenAI announced its Relay development platform for teams on December 11. "
+        "A staged launch starts with eligible developer accounts on the API. "
+        "Existing developer accounts continue receiving their current rate limits. "
+        "The initial release adds auditable application traces and supports exporting review reports.</p>"
+        "</article></body></html>"
+    )
+
+    def test_feed_selects_canonical_direct_body_and_rejects_disagreements(self):
+        feed = self.source["url"]
+        rows = "".join(
+            f"<item><title>{self.title}</title><link>{url}</link>"
+            "<pubDate>Fri, 11 Dec 2026 19:00:00 GMT</pubDate></item>"
+            for url in (self.good, self.good+"?utm_source=feed", self.bad, self.moved, self.invalid)
+        )
+        rss = f"<rss><channel>{rows}</channel></rss>"
+        pages = {
+            feed: (rss, feed),
+            self.good: (self.article, self.good+"/"),
+            self.bad: (self.article.replace(self.title, "Unrelated event held at the city hall"), self.bad),
+            self.moved: (self.article, "https://openai.com/index/unrelated"),
+        }
+        with patch.object(core, "request_bytes", side_effect=lambda u, **kw: (pages[u][0].encode(), "text/html; charset=utf-8", pages[u][1])) as requests:
+            check, accepted = core.fetch_official_rss_articles(self.source, self.day)
+        self.assertEqual([r.args[0] for r in requests.call_args_list], [feed, self.good, self.bad, self.moved])
+        self.assertEqual(accepted["url"], self.good+"/")
+        self.assertEqual(accepted["published_date"], self.day)
+        self.assertTrue(core.actual_article_body(accepted))
+        self.assertIn("rate limits", accepted["excerpt"])
+        self.assertIn("ValueError=2", check["evidence"])
+
+    def test_introduction_requires_matching_first_party_body_action(self):
+        cat = next(x for x in core.category_contracts() if x["label"] == "OpenAI")
+        rec = {**self.source, "url": self.good, "publisher_url": self.source["url"],
+               "observed": True, "verification_method": "direct_fetch", "published_date": self.day,
+               "title": "Introducing Relay developer platform | OpenAI",
+               "article_body_policy": core.ARTICLE_BODY_POLICY_V2,
+               "excerpt": ("We’re introducing Relay developer platform today. "
+                           "The OpenAI API includes a staged deployment with trace access for eligible teams. "
+                           "Existing accounts retain their current limits until a separate notice.")}
+        evidence = core.verified_feed_launch_title
+        self.assertTrue(evidence(cat, rec["title"], rec))
+        self.assertFalse(evidence(cat, rec["title"], {**rec, "excerpt":rec["excerpt"].replace(
+            "We’re introducing", "We intend to introduce")}))
+        self.assertFalse(evidence(cat, rec["title"], {**rec, "url":self.invalid}))
+
+
+
 if __name__ == "__main__":
     unittest.main()

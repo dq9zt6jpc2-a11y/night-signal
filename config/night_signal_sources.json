@@ -4,6 +4,7 @@
   "categories": {
     "OpenAI": [
       {"label": "OpenAI News", "url": "https://openai.com/news/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["ipo_financing", "math_research", "product_release", "enterprise_infrastructure", "safety_security_regulation", "strategic_talent_japan_gtm"]},
+      {"label": "OpenAI official releases RSS", "url": "https://openai.com/news/rss.xml", "official_rss_article_prefix": "/index/", "official_rss_verify_article": true, "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["ipo_financing", "math_research", "product_release", "enterprise_infrastructure", "safety_security_regulation", "strategic_talent_japan_gtm"]},
       {"label": "OpenAI API docs changelog", "url": "https://platform.openai.com/docs/changelog", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["product_release", "enterprise_infrastructure", "safety_security_regulation"]},
       {"label": "OpenAI Help Center release notes", "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["product_release", "enterprise_infrastructure"]},
       {"label": "Reuters Technology", "url": "https://www.reuters.com/technology/", "source_role": "independent_media_or_data", "channel": "web", "source_class": "major_media"},

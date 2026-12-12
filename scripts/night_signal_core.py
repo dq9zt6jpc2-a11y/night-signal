@@ -2624,6 +2624,33 @@ def verified_honda_appointment_reader_conflict(category, issue_date, title, poin
 
 
 
+def verified_feed_launch_title(category, title, record):
+    """Accept a first-party launch headline only with the same action in its body."""
+    if (record.get("official_rss_verify_article") is not True
+            or record.get("verification_method") != "direct_fetch"
+            or record.get("source_class") != "official"
+            or record.get("article_body_policy") != ARTICLE_BODY_POLICY_V2
+            or not actual_article_body(record)):
+        return False
+    primary = record.get("publisher_url", "")
+    target = urllib.parse.urlsplit(record.get("url", ""))
+    source = next((row for candidates in configured_official_depth_sources().get(category.get("label"), {}).values()
+                   for row in candidates if row.get("url") == primary and row.get("official_rss_verify_article")), None)
+    if (not source or target.scheme != "https"
+            or target.netloc != urllib.parse.urlsplit(primary).netloc
+            or not target.path.startswith(source["official_rss_article_prefix"])):
+        return False
+    normalize = lambda t: " ".join(unicodedata.normalize("NFKC", t).casefold().split())
+    head = normalize(title).rsplit(" | ", 1)[0]
+    match = re.fullmatch(r"(introducing|announcing|launching) (.{3,125})", head)
+    if not match:
+        return False
+    body = normalize(record["excerpt"][:850])
+    verb, subject = match.groups()
+    return bool(re.search(r"\bwe(?:['’]re| are) " + verb + " " + re.escape(subject)
+                          + r"(?=$|[\s:,.!?])", body))
+
+
 def record_title_has_material_change(
     category: dict[str, Any],
     title: str,
@@ -2645,6 +2672,7 @@ def record_title_has_material_change(
         material_infrastructure_negotiation(category, title, record)
         or official_mexico_minimum_wage_decision(category, title, record)
         or official_honda_leadership_notice(category, title, record)
+        or verified_feed_launch_title(category, title, record)
         or REALIZED_MATERIAL_CHANGE_RE.search(title)
         or ai_control_material_title(title)
         or MATERIAL_RESULT_TITLE_RE.search(title)
@@ -3926,12 +3954,23 @@ def official_boj_pdf_notice(raw: bytes, content_type: str, path: str, day: str, 
     return compact_text(body, 14000)
 
 
+def official_feed_title_matches(entry_title, document_title):
+    """Allow typography and a site suffix, never token-overlap alone."""
+    def match_key(value):
+        normalized = unicodedata.normalize("NFKC", html.unescape(value or ""))
+        return " ".join(normalized.casefold().split())
+    entry = match_key(entry_title)
+    document = match_key(document_title)
+    return bool(entry and entry in {document, document.rsplit(" | ", 1)[0]})
+
+
 def fetch_official_rss_articles(source: dict[str, Any], issue_date: str, *, snapshots=None) -> list[dict[str, Any]]:
     """Bounded same-origin article discovery from a registered publisher-owned RSS feed."""
     feed_url = str(source["url"])
     origin = urllib.parse.urlsplit(feed_url).netloc
     prefix = str(source["official_rss_article_prefix"])
     boj_pdf = source.get("official_boj_statistics_pdf") is True
+    verify_index_body = source.get("official_rss_verify_article") is True
     check = {**source, "observed": False, "verification_method": "unavailable"}
     try:
         if boj_pdf and feed_url != "https://www.boj.or.jp/rss/statistics.xml":
@@ -4003,8 +4042,16 @@ def fetch_official_rss_articles(source: dict[str, Any], issue_date: str, *, snap
             raw, content_type, resolved = request_bytes(
                 url, timeout=8, byte_limit=(2_000_000 if preformatted else 800_001 if boj_pdf else 800_000), allow_partial=False)
             parts = urllib.parse.urlsplit(resolved)
-            if parts.scheme != "https" or parts.netloc != origin or parts.path != urllib.parse.urlsplit(url).path:
+            expected_path = urllib.parse.urlsplit(url).path
+            same_path = parts.path == expected_path or (
+                verify_index_body and not expected_path.endswith("/") and parts.path == expected_path + "/"
+            )
+            if parts.scheme != "https" or parts.netloc != origin or not same_path:
                 raise ValueError("official article redirect changed origin or path")
+            if verify_index_body:
+                if parts.query or parts.fragment:
+                    raise ValueError("official article redirected to a modified URL")
+                url = urllib.parse.urlunsplit(("https", origin, parts.path, "", ""))
             if boj_pdf:
                 if not entry_title:
                     raise ValueError("missing Bank of Japan RSS title")
@@ -4025,18 +4072,30 @@ def fetch_official_rss_articles(source: dict[str, Any], issue_date: str, *, snap
                 if not valid_date(day, issue_date):
                     continue
             elif not boj_pdf:
+                if verify_index_body and (
+                    not official_feed_title_matches(entry_title, title)
+                ):
+                    raise ValueError("official RSS item and document title disagree")
                 article = ArticleContainerParser(full=True)
                 article.feed(decode_http_text(raw, content_type))
                 excerpt = article.text()
+                if verify_index_body:
+                    excerpt = clean_extracted_body_v2(excerpt)
             tail = ARTICLE_REQUIRED_FACT_TAIL_RE.search(excerpt)
             if tail:
                 excerpt = excerpt[:tail.start()]
             record = {**source, "url": url, "publisher_url": feed_url, "title": title,
                       "published_date": day, "publisher_published_at": published,
                       "excerpt": excerpt, "observed": True, "verification_method": "direct_fetch"}
+            if verify_index_body:
+                record["article_body_policy"] = ARTICLE_BODY_POLICY_V2
+                record["body_transport_limit_reached"] = False
             record["excerpt"] = article_source_window(record, full=True)
-            if len(record["excerpt"]) >= 120 and record_evidence_depth(title, record) == "body":
+            if (len(record["excerpt"]) >= 120 and record_evidence_depth(title, record) == "body"
+                    and (not verify_index_body or actual_article_body(record))):
                 records.append(record)
+            elif verify_index_body:
+                raise ValueError("official RSS item has no usable primary body")
             elif boj_pdf:
                 raise ValueError("insufficient body in Bank of Japan PDF")
         except (OSError, TimeoutError, urllib.error.URLError, ValueError, http.client.HTTPException,
