@@ -214,3 +214,16 @@ def edition_copy_defects(issue_date, copy):
     if "島間真人" in text and re.search(r"ホンダ|本田汽車|本田技研", text) and re.search(r"社長|CEO", text):
         findings.append("appointment_name_conflict")
     return findings
+
+
+def clean_navigation_point(issue_date, text):
+    """Remove a feed widget, or only its label if followed by a real sentence."""
+    if issue_date < "2026-12-12":
+        return text
+    label = re.compile(r"^(?:もっと見る|続きを読む|関連記事一覧|Read more)\s+", re.I)
+    timestamps = re.findall(r"20\d{2}(?:/\d{1,2}/\d{1,2}|年\d{1,2}月\d{1,2}日\s+\d{1,2}:\d{2})", text)
+    if len(timestamps) >= 3 and re.search(r"もっと見る|続きを読む|関連記事一覧|\bNEWS\b", text, re.I):
+        return ""
+    if label.match(text) and len(re.findall(r"(?:^|\s)[A-Za-z][\w. -]{1,28}、", text)) >= 3:
+        return ""
+    return label.sub("", text, count=1)

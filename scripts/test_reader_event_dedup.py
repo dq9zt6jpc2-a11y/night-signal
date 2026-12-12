@@ -499,8 +499,8 @@ class EditionRegression(unittest.TestCase):
         self.assertEqual(group_reader_events("2026-12-11", cards)[0], cards)
         for batch in (cards, cards[::-1]):
             rows, audit = group_reader_events("2026-12-12", batch)
-            self.assertEqual(len(rows), 63)
-            self.assertEqual(len(audit), 4)
+            self.assertEqual(len(rows), 61)
+            self.assertEqual(len(audit), 6)
             self.assertCountEqual([c["detail"]["slug"] for c in cards],
                                   [s for c in rows for s in [c["detail"]["slug"], *c.get("_reader_related", [])]])
             self.assertEqual(len([c for c in rows if "四竈真人" in c["title"]]), 1)
@@ -514,6 +514,13 @@ class EditionRegression(unittest.TestCase):
         for title in ("SpaceXとテスラの統合が破談後に再開", "SpaceXがテスラとの統合を発表",
                       "SpaceXとテスラの統合が破談との報道を否定", "SpaceXとテスラの統合が破談、CFOが協業継続に意欲"):
             self.assertFalse(identity(title))
+
+    def test_feed_and_real_conditions(self):
+        from night_signal_claim_boundaries import clean_navigation_point
+        clean = lambda t: clean_navigation_point("2026-12-12", t)
+        self.assertEqual(clean("もっと見る この許可は土地利用に限る。"), "この許可は土地利用に限る。")
+        self.assertEqual(clean("もっと見る AWS、発表 Azure、更新 IBM、報告"), "")
+        self.assertEqual(clean("費用は2026年と2027年の比較。"), "費用は2026年と2027年の比較。")
 
     def test_copy(self):
         from night_signal_claim_boundaries import edition_copy_defects

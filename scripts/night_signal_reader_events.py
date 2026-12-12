@@ -200,6 +200,10 @@ def verified_origin(card, issue_date):
 # Projection only. Never combine reviews or infer identity from a shared topic.
 # Each tuple binds a subject, object and stage. Ambiguous matches stay separate.
 _EDITION_EVENTS = (
+    ("f1-v8-2030-approved", ("f1",), (r"f1", r"2030", r"v8", r"承認"), r"未承認|否決|撤回|延期|条件変更"),
+    ("spacex-colossus3-land-use", ("spacex",), (r"spacex", r"colossus\s*3|スーパーコンピューティングキャンパス",
+     r"cochise|コチセ|アリゾナ", r"用地承認|特別用途許可を承認"), r"着工|稼働|建設許可|異議|訴訟"),
+    ("openai-device-deferral-2027", ("openai",), (r"openai", r"ハードウェア", r"2027年", r"延期"), r"再延期|撤回|否定|中止"),
     ("honda-president-202704", ("honda",), (r"ホンダ|本田", r"社長|グローバルceo",
       r"四[竃竈]真人|マヒト[・ ]?シカマ|島間真人"), r"正式就任|退任|辞任|初会見|取締役会で承認|撤回|延期|就任した|就任済み|就任会見|新体制発足|変更|辞退|再任|候補|工場|戦略発表"),
     ("honda-zrv-rs-202701", ("honda",), (r"zr[-‐–]?v", r"\brs\b|rsを", r"追加", r"2027年1月"),
@@ -211,7 +215,7 @@ _EDITION_EVENTS = (
      r"ウ[ィイ]ートリ[ーィ]?|wheatley", r"チーム代表|team principal", r"就任|起用|任命|発表|appoint|announce"),
      r"退任|辞任|初戦|初会見|撤回|延期|否定|候補|交渉"),
     ("spacex-cleared-airline-launch-data", ("spacex",), (r"spacex|スペースx", r"\bcleared\b|「cleared」",
-     r"航空会社|airline", r"無料|free", r"開始|発表|launch data"), r"有料化|終了|追加|拡大"),
+     r"航空会社|航空機|airline", r"開始|発表|提供|launch data"), r"有料化|終了|追加|拡大"),
 )
 
 
@@ -228,6 +232,13 @@ def edition_identity(card, issue_date):
 
 def confirmed_event_identity(card, issue_date=None):
     """Known event fingerprint, not a topic or fuzzy sentence match."""
+    # Flight identifiers stay distinct through postponement, launch and recovery.
+    if (issue_date or "") >= "2026-12-12" and card["section_id"] == "spacex":
+        flight = normalize(card["title"])
+        missions = re.findall(r"(?<![a-z])nrol[- ]?(\d+)(?!\d)", flight)
+        if (len(missions) == 1 and "打ち上げ" in flight and "成功" in flight
+                and re.search(r"回収|着陸", flight) and not re.search(r"延期|予定|中止|失敗|再検討|予測", flight)):
+            return "nrol-launch-and-landing-" + missions[0]
     edition = edition_identity(card, issue_date or "")
     if edition:
         return edition

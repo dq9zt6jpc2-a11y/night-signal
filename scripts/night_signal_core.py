@@ -6735,6 +6735,12 @@ def normalize_result(
                 invalid_point_shape = True
                 continue
             text = compact_text(str(raw_point.get("text", "")), 500)
+            cleaned = claim_boundaries.clean_navigation_point(issue_date, text)
+            if text and not cleaned:
+                print(json.dumps({"phase": "navigation_feed_removed", "point": index,
+                                  "event": item.get("event_id")}), file=sys.stderr)
+                continue
+            text = cleaned
             point_ids = list(
                 dict.fromkeys(
                     str(value)
