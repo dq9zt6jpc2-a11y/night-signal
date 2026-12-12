@@ -1,7 +1,7 @@
 {
   "contract": "night-signal-operator-correction-v1",
   "issue_date": "2026-12-12",
-  "base_review_blob": "b2ba22a128d813b59b7f3eb89f0fd17475c9e9ca",
+  "base_review_blob": "0d238964e3c156b67559bcb869fdf6f4e2c039a6",
   "provenance": "interactive-editorial-audit",
   "changes": [
     {
@@ -346,9 +346,10 @@
     {
       "request_id": "openai-12-969c5833fa88a36e",
       "event_id": "g017",
-      "previous_decision": "pending_validation",
+      "previous_decision": "publish",
       "decision": "duplicate_previous_event",
-      "reason": "前日掲載のサンフランシスコ住宅基金。総額2.4億ドルと2社の出資計2億ドルは別指標。住宅市場の過去の背景説明で新たな出資ではない。"
+      "reason": "前日掲載のサンフランシスコ住宅基金。総額2.4億ドルと2社の出資計2億ドルは別指標。住宅市場の過去の背景説明で新たな出資ではない。",
+      "previous_title": "AnthropicとOpenAIが住宅開発促進のための2億4000万ドルの基金に各1億ドルを投資"
     },
     {
       "request_id": "north_america-02-631371ad0280cc6c",
@@ -365,5 +366,5 @@
       "reason": "同日版で掲載するNROL-53の同一打ち上げに対する別媒体の報道。延期と打ち上げの段階は分けて照合。"
     }
   ],
-  "source_commit": "13629135b0de9c649dc98c27992476419f3c54d5"
+  "source_commit": "a3ccdf93cef0421eed2f432e5c14a4dd3f158231"
 }
