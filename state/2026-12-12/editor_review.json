@@ -98,57 +98,8 @@
         "events": [
           {
             "event_id": "g005",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "OpenAI、マツダと協業しマルチエージェントAIでCX-5の空気抵抗を9.3%削減",
-                "summary_points": [
-                  {
-                    "text": "OpenAIがマツダと提携し、4つのAIエージェントを「共有掲示板」で協調させ、2017年式マツダCX-5の予測空気抵抗を9.3%削減することに成功した",
-                    "source_fact_ids": [
-                      "e001:f01",
-                      "e001:f02",
-                      "e001:f10",
-                      "e001:f14",
-                      "e001:f15",
-                      "e001:f20"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "マツダの衝突安全チームと協力し、従来の長方形ブロック構造の約2倍のエネルギー吸収効率を持ち、かつ軽量なクラッシュボックス（Crash Can）を設計した",
-                    "source_fact_ids": [
-                      "e001:f05",
-                      "e001:f09",
-                      "e001:f17",
-                      "e001:f25"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "DrivAerMLデータセットに基づき、空気抵抗予測の平均誤差を0.95%まで低減した高速サロゲートモデルを構築し、4時間で1,200種類以上の設計案をスクリーニングした",
-                    "source_fact_ids": [
-                      "e001:f03",
-                      "e001:f04",
-                      "e001:f18",
-                      "e001:f21",
-                      "e001:f22"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "technical_or_product_shift",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "duplicate_previous_event",
+            "items": []
           },
           {
             "event_id": "g004",
@@ -877,9 +828,8 @@
         "events": [
           {
             "event_id": "g013",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "local free-resource reserve exhausted"
+            "decision": "duplicate_previous_event",
+            "items": []
           }
         ]
       }
@@ -968,64 +918,13 @@
           },
           {
             "event_id": "g016",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "OpenAI、AIエージェント向けクライオ電子顕微鏡解析ベンチマーク「CryoAnalysisBench」を公開",
-                "summary_points": [
-                  {
-                    "text": "OpenAIはLigo Biosciencesと共同で100タスクのベンチマーク「CryoAnalysisBench」を公開した",
-                    "source_fact_ids": [
-                      "e003:f01"
-                    ],
-                    "evidence_ids": [
-                      "e003"
-                    ]
-                  },
-                  {
-                    "text": "GPT-6.2 Astraモデルは専用ソフトを使わずに密度マップを再構成し、原子モデルを構築",
-                    "source_fact_ids": [
-                      "e003:f02",
-                      "e003:f14"
-                    ],
-                    "evidence_ids": [
-                      "e003"
-                    ]
-                  },
-                  {
-                    "text": "Astraは独自のGPU高速化コードを書き、一部のデータセットを数時間で完了した",
-                    "source_fact_ids": [
-                      "e003:f03",
-                      "e003:f15",
-                      "e003:f14"
-                    ],
-                    "evidence_ids": [
-                      "e003"
-                    ]
-                  },
-                  {
-                    "text": "Astraは3つの標準試料で登録済み分解能と0.1オングストローム以内の差に収まり、試験した複合体の80%超で専門家の主鎖形状と一致した",
-                    "source_fact_ids": [
-                      "e003:f04",
-                      "e003:f19"
-                    ],
-                    "evidence_ids": [
-                      "e003"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "technical_or_product_shift",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "duplicate_previous_event",
+            "items": []
           },
           {
             "event_id": "g015",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "local free-resource reserve exhausted"
+            "decision": "duplicate_previous_event",
+            "items": []
           }
         ]
       }
@@ -1036,83 +935,8 @@
         "events": [
           {
             "event_id": "g017",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "AnthropicとOpenAIが住宅開発促進のための2億4000万ドルの基金に各1億ドルを投資",
-                "summary_points": [
-                  {
-                    "text": "AnthropicとOpenAIは住宅開発促進のための資金の主要出資者となり、各社が1億ドルをコミットした。",
-                    "source_fact_ids": [
-                      "e001:f20"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "Lillian Dickerson 2026年12月11日 5分：Anthropic、OpenAI、その他の組織や個人が、サンフランシスコの住宅開発を促進する2億4000万ドルの基金を支援している。",
-                    "source_fact_ids": [
-                      "e001:f01",
-                      "e001:f05"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "この基金の最初の投資は、トレジャー・アイランドにある100戸の安価なシニア向け住宅コミュニティである。バックナーは、このプロジェクトには元ホームレスのシニア向けに33戸の住宅が含まれると述べ、基金がMercy Housing Californiaに3000万ドルの資金提供を行うとした。",
-                    "source_fact_ids": [
-                      "e001:f18",
-                      "e001:f19"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "基金の20%は安価な住宅に充てられ、残り80%は全所得層向けのプロジェクトに柔軟に使われる。",
-                    "source_fact_ids": [
-                      "e001:f17"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "AI開発者がサンフランシスコでの採用を加速させ始めて以来、地域への急増する雇用と富は、サンフランシスコの住宅市場に大きな影響を与えており、多くの住民はそれを否定的に見ています。",
-                    "source_fact_ids": [
-                      "e001:f04"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "例えば、コスタルによると、サンフランシスコの平均賃貸借価格は9月に1ヶ月あたり約3,800ドルに達し、前年比で13%増加しました。",
-                    "source_fact_ids": [
-                      "e001:f08"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "サンフランシスコの平均賃貸料は、例えば9月にコスタルによると、年間比13%増の月額3,800ドル近くに上昇した。",
-                    "source_fact_ids": [
-                      "e001:f08"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "decision_or_policy",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "duplicate_previous_event",
+            "items": []
           },
           {
             "event_id": "g019",
@@ -1341,9 +1165,48 @@
           },
           {
             "event_id": "g022",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "local free-resource reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "American Express、米国の対象会員向けにChatGPTでAmex Offersの登録に対応",
+                "summary_points": [
+                  {
+                    "text": "American Expressは2026年12月11日、米国の対象カード会員がChatGPT内で自分向けの特典を探し、登録できるプラグインを発表した。",
+                    "source_fact_ids": [
+                      "e003:f01",
+                      "e003:f02",
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "決済に使うChatGPT Walletは2026年11月にPro向けの提供が始まり、12月にPlus会員にも対象が広がった。",
+                    "source_fact_ids": [
+                      "e003:f18",
+                      "e003:f19"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "Amex Offersへの米国カード会員による登録は2025年に4億6400万件に達した。",
+                    "source_fact_ids": [
+                      "e003:f21"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -1422,15 +1285,60 @@
           },
           {
             "event_id": "g026",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "local free-resource reserve exhausted"
+            "decision": "duplicate_current_issue_event",
+            "items": []
           },
           {
             "event_id": "g024",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "local free-resource reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAIが米Axiosの地域報道を支援、2027年に14都市を追加へ",
+                "summary_points": [
+                  {
+                    "text": "米Axiosは12月9日、OpenAIの資金提供を受けて2027年に地域報道サービス「Axios Local」を米国の新たな14都市に広げると発表した。",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f06"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "対象は計57市場となり、20人超の記者を新たに雇う。",
+                    "source_fact_ids": [
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "両社の提携は2025年に始まり、OpenAIが3年間で支援する地域は計27市場、新たな報道職は32人超となる。",
+                    "source_fact_ids": [
+                      "e002:f03"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ノースウェスタン大学の調査では過去1年間に地方紙170紙が廃刊または統合された。",
+                    "source_fact_ids": [
+                      "e002:f27"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -1524,9 +1432,47 @@
           },
           {
             "event_id": "g027",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "local free-resource reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "AdobeとOpenAI、ChatGPTにマーケティング分析ツールを統合へ",
+                "summary_points": [
+                  {
+                    "text": "AdobeとOpenAIは、Adobeの制作、生産性向上、顧客体験向けツールをChatGPTと統合するために戦略提携を拡大した。",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Adobe CX Enterprise CoworkerをChatGPTのプラグインとして提供し、マーケティング担当者が施策の実績や顧客層の動向を調べられるようにする。",
+                    "source_fact_ids": [
+                      "e002:f03",
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "AdobeはCreative Cloudアプリ向けに、外部のAIエージェントを使うローカルMCP連携を先行公開した。",
+                    "source_fact_ids": [
+                      "e002:f08"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -1537,73 +1483,8 @@
         "events": [
           {
             "event_id": "g001",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "OPPO Find X10シリーズ、SoftBank Free Style向けに12月17日発売",
-                "summary_points": [
-                  {
-                    "text": "OPPO Find X10はグレイシャーブルーとミストグレーの2色で展開します",
-                    "source_fact_ids": [
-                      "e001:f01"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "ミストグレーは数量限定の購入特典としてOPPO Find X10 Quicksand Shimmer Magnetic CaseとOPPO UltraSlim Magnetic Power Bank 5000mAhの限定セットが進呈されます",
-                    "source_fact_ids": [
-                      "e001:f02"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "数量限定のため、なくなり次第終了となります",
-                    "source_fact_ids": [
-                      "e001:f03"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "OPPO Find X10はSIMフリースマートフォン（オープンマーケットモデル）のため、SoftBankスマートフォン向けのアプリはインストールされておらず、Google Play™より別途インストールしてください",
-                    "source_fact_ids": [
-                      "e001:f04",
-                      "e001:f05"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "ソフトバンクでeSIMを契約していてOPPO Find X10にeSIMを移行する場合は機種変更の手数料が発生します",
-                    "source_fact_ids": [
-                      "e001:f08"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "OPPO Find X10 Pro Max（ルナホワイト）もSoftBank Free Styleから12月17日に発売されます",
-                    "source_fact_ids": [
-                      "e002:f01"
-                    ],
-                    "evidence_ids": [
-                      "e002"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "cultural_or_audience_signal",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "wrong_entity_or_category",
+            "items": []
           },
           {
             "event_id": "g003",
@@ -2092,9 +1973,8 @@
           },
           {
             "event_id": "g007",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "local free-resource reserve exhausted"
+            "decision": "duplicate_previous_event",
+            "items": []
           }
         ]
       }
@@ -2423,9 +2303,45 @@
           },
           {
             "event_id": "g004",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "local free-resource reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "FIA、F1スーパーライセンスのポイント規則を改定　15歳未満での参戦に制限",
+                "summary_points": [
+                  {
+                    "text": "FIAは若手ドライバーの安全を守るため、スーパーライセンスポイントの制度改定を決定した。",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "2028年1月1日から、15歳未満でシングルシーターのレースに出場した場合、参戦した年とその後の2年間の計3年間はポイントを獲得できない。",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "2028年以降、14歳でユーロカップ5に参戦する場合も、将来のF1昇格に必要なポイントの獲得に影響する。",
+                    "source_fact_ids": [
+                      "e001:f17"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -2654,38 +2570,8 @@
         "events": [
           {
             "event_id": "g008",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "2027年F1日本GPは4月11日15時決勝、スプリントを10大会に拡大",
-                "summary_points": [
-                  {
-                    "text": "2027年F1は全24戦でスプリントを10戦に拡大",
-                    "source_fact_ids": [
-                      "e001:f03",
-                      "e004:f01"
-                    ],
-                    "evidence_ids": [
-                      "e001",
-                      "e004"
-                    ]
-                  },
-                  {
-                    "text": "第4戦日本GPは4月11日（日）の15時に決勝がスタートするほか、鈴鹿サーキットで初開催となるスプリントは4月10日（土）の11時にスタートする",
-                    "source_fact_ids": [
-                      "e001:f02"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "decision_or_policy",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "duplicate_previous_event",
+            "items": []
           },
           {
             "event_id": "g009",
@@ -3783,9 +3669,8 @@
           },
           {
             "event_id": "g010",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "local free-resource reserve exhausted"
+            "decision": "duplicate_current_issue_event",
+            "items": []
           }
         ]
       }
@@ -4121,9 +4006,8 @@
           },
           {
             "event_id": "g015",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "local free-resource reserve exhausted"
+            "decision": "wrong_entity_or_category",
+            "items": []
           }
         ]
       }
@@ -4441,9 +4325,8 @@
           },
           {
             "event_id": "g001",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+            "decision": "duplicate_current_issue_event",
+            "items": []
           },
           {
             "event_id": "g006",
@@ -4453,9 +4336,47 @@
           },
           {
             "event_id": "g004",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "local free-resource reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "日銀、信用金庫の貸出約定平均金利の一部系列を更新終了へ",
+                "summary_points": [
+                  {
+                    "text": "信用金庫の貸出金利のうち、新規とストックのそれぞれで短期・長期別の系列が更新終了の対象となる。",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "時系列統計データ検索サイトでは、2027年3月分に当たる2027年5月26日の公表を最後に更新を終了する。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "信用金庫の総合は新規・ストックとも公表を継続し、当座貸越もストックの公表を続ける。",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -4466,72 +4387,8 @@
         "events": [
           {
             "event_id": "g007",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "日経平均株価が前日から1000円余り上昇し6万0400円台まで反発、AI・半導体関連株が買い",
-                "summary_points": [
-                  {
-                    "text": "日経平均株価が前日からの上げ幅を1000円あまり広げ、6万0400円台まで水準を切り上げた",
-                    "source_fact_ids": [
-                      "e001:f02"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "米フィラデルフィア半導体株指数（SOX）が3%あまり上昇し、投資家心理が上向いた",
-                    "source_fact_ids": [
-                      "e001:f05"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "人工知能（AI）・半導体関連銘柄に買いが集まり、日経平均を押し上げている",
-                    "source_fact_ids": [
-                      "e001:f04"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "米ブロードコムが2026年8〜10月期決算で売上高などが市場予想を上回り、株価が上げている",
-                    "source_fact_ids": [
-                      "e001:f07"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "米連邦準備理事会（FRB）がFOMCで0.25%の利上げを決定した",
-                    "source_fact_ids": [
-                      "e001:f09"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  },
-                  {
-                    "text": "ソフトバンクグループ（SBG）やアドテスト、キオクシアなどAI・半導体関連銘柄が軒並み買われている",
-                    "source_fact_ids": [
-                      "e001:f08"
-                    ],
-                    "evidence_ids": [
-                      "e001"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "market_or_financial_impact",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "duplicate_previous_event",
+            "items": []
           },
           {
             "event_id": "g008",
@@ -4741,9 +4598,8 @@
         "events": [
           {
             "event_id": "g001",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "local free-resource reserve exhausted"
+            "decision": "duplicate_previous_event",
+            "items": []
           }
         ]
       }
@@ -5557,76 +5413,8 @@
         "events": [
           {
             "event_id": "g005",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "FRB利上げとCPI高止まりで暗号資産全体が下落、OKBは5.25%安",
-                "summary_points": [
-                  {
-                    "text": "米国の11月消費者物価指数は前年同月比3.7%となり、FRBは政策金利を0.25ポイント引き上げて4%とし、2027年までにさらに3回の利上げを予想した",
-                    "source_fact_ids": [
-                      "e002:f03",
-                      "e002:f17"
-                    ],
-                    "evidence_ids": [
-                      "e002"
-                    ]
-                  },
-                  {
-                    "text": "CoinGeckoのデータによると、OKBは2026年12月11日に79.61ドルで取引され、24時間で5.25%下落、出来高は2,070万ドル（約33億円）だった",
-                    "source_fact_ids": [
-                      "e002:f01",
-                      "e002:f23"
-                    ],
-                    "evidence_ids": [
-                      "e002"
-                    ]
-                  },
-                  {
-                    "text": "ビットコインは約6.5%下落し、約5.84億ドル（約940億円）相当の暗号資産ポジションが清算された",
-                    "source_fact_ids": [
-                      "e002:f04",
-                      "e002:f19"
-                    ],
-                    "evidence_ids": [
-                      "e002"
-                    ]
-                  },
-                  {
-                    "text": "暗号資産恐怖・強欲指数は5で「極度の恐怖」を示した",
-                    "source_fact_ids": [
-                      "e002:f05",
-                      "e002:f20"
-                    ],
-                    "evidence_ids": [
-                      "e002"
-                    ]
-                  },
-                  {
-                    "text": "OKX取引所のネイティブトークンであり、X Layerネットワークのガス資産でもあるOKBは、2026年12月11日早朝に79.61ドルで取引され、前24時間比で5.25%下落した",
-                    "source_fact_ids": [
-                      "e002:f07"
-                    ],
-                    "evidence_ids": [
-                      "e002"
-                    ]
-                  },
-                  {
-                    "text": "OKXの現物板では、OKBは24時間で79.31ドルから83.99ドル（約1.4万円）の間で取引された",
-                    "source_fact_ids": [
-                      "e002:f24"
-                    ],
-                    "evidence_ids": [
-                      "e002"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "market_or_financial_impact",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "duplicate_previous_event",
+            "items": []
           },
           {
             "event_id": "g006",
@@ -5642,9 +5430,8 @@
           },
           {
             "event_id": "g007",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "local free-resource reserve exhausted"
+            "decision": "duplicate_previous_event",
+            "items": []
           }
         ]
       }
@@ -5698,5 +5485,375 @@
         ]
       }
     }
-  ]
+  ],
+  "operator_correction": {
+    "contract": "night-signal-operator-correction-v1",
+    "issue_date": "2026-12-12",
+    "base_review_blob": "0d238964e3c156b67559bcb869fdf6f4e2c039a6",
+    "provenance": "interactive-editorial-audit",
+    "changes": [
+      {
+        "request_id": "openai-04-75672141041fb77c",
+        "event_id": "g005",
+        "previous_decision": "publish",
+        "decision": "duplicate_previous_event",
+        "reason": "前日掲載済み。マツダの空力9.3%、軽量部品、予測誤差0.95%、4時間1200案も一致。",
+        "previous_title": "OpenAI、マツダと協業しマルチエージェントAIでCX-5の空気抵抗を9.3%削減"
+      },
+      {
+        "request_id": "openai-11-95e4d996524ac062",
+        "event_id": "g016",
+        "previous_decision": "publish",
+        "decision": "duplicate_previous_event",
+        "reason": "前日掲載済み。100課題、処理時間、分解能と主鎖形状の数値が一致。",
+        "previous_title": "OpenAI、AIエージェント向けクライオ電子顕微鏡解析ベンチマーク「CryoAnalysisBench」を公開"
+      },
+      {
+        "request_id": "f1-05-cbebcce88f36929d",
+        "event_id": "g008",
+        "previous_decision": "publish",
+        "decision": "duplicate_previous_event",
+        "reason": "前日掲載済み。全24戦、スプリント10戦、日本GP決勝とスプリントの日時が同じ。",
+        "previous_title": "2027年F1日本GPは4月11日15時決勝、スプリントを10大会に拡大"
+      },
+      {
+        "request_id": "japan_economy-02-73e9c12011ea0541",
+        "event_id": "g007",
+        "previous_decision": "publish",
+        "decision": "duplicate_previous_event",
+        "reason": "前日掲載済み。日経平均の全6項目を照合し新たな数値なし。",
+        "previous_title": "日経平均株価が前日から1000円余り上昇し6万0400円台まで反発、AI・半導体関連株が買い"
+      },
+      {
+        "request_id": "openai-10-8a1058b42aede00e",
+        "event_id": "g013",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "前日掲載済みのSKAEL連携。公開開始の続報はなく、既掲載と編集記録も一致。"
+      },
+      {
+        "request_id": "yoasobi_ikuta-01-9603d2ba816a493f",
+        "event_id": "g001",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "東京ドームのライブレポートは前日の空飛ぶベッドと同じ公演で、編集記録でも既掲載の事実のみ。"
+      },
+      {
+        "request_id": "north_america-02-631371ad0280cc6c",
+        "event_id": "g005",
+        "previous_decision": "publish",
+        "decision": "duplicate_previous_event",
+        "reason": "同じ原典の同じ10事実を前日掲載済み。市場の新しい計測値なし。",
+        "previous_title": "FRB利上げとCPI高止まりで暗号資産全体が下落、OKBは5.25%安"
+      },
+      {
+        "request_id": "softbank-01-131e10e1c764bf84",
+        "event_id": "g001",
+        "previous_decision": "publish",
+        "decision": "wrong_entity_or_category",
+        "reason": "携帯事業会社のSIMフリー端末の販売案内であり、親会社の投資・経営の更新なし。",
+        "previous_title": "OPPO Find X10シリーズ、SoftBank Free Style向けに12月17日発売"
+      },
+      {
+        "request_id": "openai-13-a3679a5dfa5292a5",
+        "event_id": "g022",
+        "previous_decision": "pending_validation",
+        "decision": "publish",
+        "reason": "封印済みの本文から条件と数値を原文に照合して再編集。",
+        "replacement_items": [
+          {
+            "title": "American Express、米国の対象会員向けにChatGPTでAmex Offersの登録に対応",
+            "summary_points": [
+              {
+                "text": "American Expressは2026年12月11日、米国の対象カード会員がChatGPT内で自分向けの特典を探し、登録できるプラグインを発表した。",
+                "source_fact_ids": [
+                  "e003:f01",
+                  "e003:f02",
+                  "e003:f03"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              },
+              {
+                "text": "決済に使うChatGPT Walletは2026年11月にPro向けの提供が始まり、12月にPlus会員にも対象が広がった。",
+                "source_fact_ids": [
+                  "e003:f18",
+                  "e003:f19"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              },
+              {
+                "text": "Amex Offersへの米国カード会員による登録は2025年に4億6400万件に達した。",
+                "source_fact_ids": [
+                  "e003:f21"
+                ],
+                "evidence_ids": [
+                  "e003"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "technical_or_product_shift",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
+      },
+      {
+        "request_id": "openai-15-495dd29251b33467",
+        "event_id": "g027",
+        "previous_decision": "pending_validation",
+        "decision": "publish",
+        "reason": "封印済みの本文から条件と数値を原文に照合して再編集。",
+        "replacement_items": [
+          {
+            "title": "AdobeとOpenAI、ChatGPTにマーケティング分析ツールを統合へ",
+            "summary_points": [
+              {
+                "text": "AdobeとOpenAIは、Adobeの制作、生産性向上、顧客体験向けツールをChatGPTと統合するために戦略提携を拡大した。",
+                "source_fact_ids": [
+                  "e002:f01",
+                  "e002:f02"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              },
+              {
+                "text": "Adobe CX Enterprise CoworkerをChatGPTのプラグインとして提供し、マーケティング担当者が施策の実績や顧客層の動向を調べられるようにする。",
+                "source_fact_ids": [
+                  "e002:f03",
+                  "e002:f04"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              },
+              {
+                "text": "AdobeはCreative Cloudアプリ向けに、外部のAIエージェントを使うローカルMCP連携を先行公開した。",
+                "source_fact_ids": [
+                  "e002:f08"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "technical_or_product_shift",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
+      },
+      {
+        "request_id": "openai-14-3752b9f1bff7f56d",
+        "event_id": "g026",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_current_issue_event",
+        "reason": "別の候補で掲載するAdobeの提携と前日掲載済みのMillennium提携が同一候補に混在。両社は別々に照合。"
+      },
+      {
+        "request_id": "openai-14-3752b9f1bff7f56d",
+        "event_id": "g024",
+        "previous_decision": "pending_validation",
+        "decision": "publish",
+        "reason": "封印済みの本文から条件と数値を原文に照合して再編集。",
+        "replacement_items": [
+          {
+            "title": "OpenAIが米Axiosの地域報道を支援、2027年に14都市を追加へ",
+            "summary_points": [
+              {
+                "text": "米Axiosは12月9日、OpenAIの資金提供を受けて2027年に地域報道サービス「Axios Local」を米国の新たな14都市に広げると発表した。",
+                "source_fact_ids": [
+                  "e002:f01",
+                  "e002:f06"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              },
+              {
+                "text": "対象は計57市場となり、20人超の記者を新たに雇う。",
+                "source_fact_ids": [
+                  "e002:f02"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              },
+              {
+                "text": "両社の提携は2025年に始まり、OpenAIが3年間で支援する地域は計27市場、新たな報道職は32人超となる。",
+                "source_fact_ids": [
+                  "e002:f03"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              },
+              {
+                "text": "ノースウェスタン大学の調査では過去1年間に地方紙170紙が廃刊または統合された。",
+                "source_fact_ids": [
+                  "e002:f27"
+                ],
+                "evidence_ids": [
+                  "e002"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "technical_or_product_shift",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
+      },
+      {
+        "request_id": "spacex-08-2a283ce821ea8bbd",
+        "event_id": "g015",
+        "previous_decision": "pending_validation",
+        "decision": "wrong_entity_or_category",
+        "reason": "Falcon Fieldはメサ市の空港。着陸料の改定はSpaceXの打上げではない。"
+      },
+      {
+        "request_id": "openai-11-95e4d996524ac062",
+        "event_id": "g015",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "前日掲載のdotsのメール転送とCC機能。照合済みの見出しと本文に差分なし。"
+      },
+      {
+        "request_id": "honda-05-909e5f51e14f77ef",
+        "event_id": "g007",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "12月10日のホンダ次期社長人事と同じ役員・同じ発表。コメントは前日掲載の冒頭と一致。"
+      },
+      {
+        "request_id": "f1-03-586e7e441515653d",
+        "event_id": "g004",
+        "previous_decision": "pending_validation",
+        "decision": "publish",
+        "reason": "封印済みの本文から条件と数値を原文に照合して再編集。",
+        "replacement_items": [
+          {
+            "title": "FIA、F1スーパーライセンスのポイント規則を改定　15歳未満での参戦に制限",
+            "summary_points": [
+              {
+                "text": "FIAは若手ドライバーの安全を守るため、スーパーライセンスポイントの制度改定を決定した。",
+                "source_fact_ids": [
+                  "e001:f03"
+                ],
+                "evidence_ids": [
+                  "e001"
+                ]
+              },
+              {
+                "text": "2028年1月1日から、15歳未満でシングルシーターのレースに出場した場合、参戦した年とその後の2年間の計3年間はポイントを獲得できない。",
+                "source_fact_ids": [
+                  "e001:f01"
+                ],
+                "evidence_ids": [
+                  "e001"
+                ]
+              },
+              {
+                "text": "2028年以降、14歳でユーロカップ5に参戦する場合も、将来のF1昇格に必要なポイントの獲得に影響する。",
+                "source_fact_ids": [
+                  "e001:f17"
+                ],
+                "evidence_ids": [
+                  "e001"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "decision_or_policy",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
+      },
+      {
+        "request_id": "japan_economy-01-9d509a31f50f8d6e",
+        "event_id": "g004",
+        "previous_decision": "pending_validation",
+        "decision": "publish",
+        "reason": "封印済みの本文から条件と数値を原文に照合して再編集。",
+        "replacement_items": [
+          {
+            "title": "日銀、信用金庫の貸出約定平均金利の一部系列を更新終了へ",
+            "summary_points": [
+              {
+                "text": "信用金庫の貸出金利のうち、新規とストックのそれぞれで短期・長期別の系列が更新終了の対象となる。",
+                "source_fact_ids": [
+                  "e001:f02",
+                  "e001:f03"
+                ],
+                "evidence_ids": [
+                  "e001"
+                ]
+              },
+              {
+                "text": "時系列統計データ検索サイトでは、2027年3月分に当たる2027年5月26日の公表を最後に更新を終了する。",
+                "source_fact_ids": [
+                  "e001:f01",
+                  "e001:f02"
+                ],
+                "evidence_ids": [
+                  "e001"
+                ]
+              },
+              {
+                "text": "信用金庫の総合は新規・ストックとも公表を継続し、当座貸越もストックの公表を続ける。",
+                "source_fact_ids": [
+                  "e001:f02"
+                ],
+                "evidence_ids": [
+                  "e001"
+                ]
+              }
+            ],
+            "information_complete": true,
+            "topic_value_class": "decision_or_policy",
+            "priority_class": "standard",
+            "change_class": "new_event"
+          }
+        ]
+      },
+      {
+        "request_id": "japan_economy-01-9d509a31f50f8d6e",
+        "event_id": "g001",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_current_issue_event",
+        "reason": "同日付の日本銀行による貸出約定平均金利の系列変更。本文のある日銀原典に統合。"
+      },
+      {
+        "request_id": "openai-12-969c5833fa88a36e",
+        "event_id": "g017",
+        "previous_decision": "publish",
+        "decision": "duplicate_previous_event",
+        "reason": "前日掲載のサンフランシスコ住宅基金。総額2.4億ドルと2社の出資計2億ドルは別指標。住宅市場の過去の背景説明で新たな出資ではない。",
+        "previous_title": "AnthropicとOpenAIが住宅開発促進のための2億4000万ドルの基金に各1億ドルを投資"
+      },
+      {
+        "request_id": "north_america-02-631371ad0280cc6c",
+        "event_id": "g007",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "前日掲載のFRBによる0.25ポイントの利上げと物価上昇率3.7%。家計への助言は新たな政策決定ではない。"
+      },
+      {
+        "request_id": "spacex-06-09aea1f243911eb0",
+        "event_id": "g010",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_current_issue_event",
+        "reason": "同日版で掲載するNROL-53の同一打ち上げに対する別媒体の報道。延期と打ち上げの段階は分けて照合。"
+      }
+    ],
+    "source_commit": "a3ccdf93cef0421eed2f432e5c14a4dd3f158231"
+  }
 }
