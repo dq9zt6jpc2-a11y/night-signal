@@ -26,6 +26,18 @@ class V3Ledger(unittest.TestCase):
                 self.assertEqual(result["reader_delivery"]["status"], "unverified")
                 self.assertFalse(result["complete"])
 
+    def test_independent_official_release_missing_despite_observed_news_index(self):
+        releases = {"issue_date": "2026-12-12", "releases": [
+            {"category":"OpenAI", "url":"https://openai.com/index/introducing-gpt-6-3-astra/"}
+        ]}
+        result = scan(ROOT / "2026-12-12", include_editor=False, expectations=releases)
+        diagnostics = result["coverage"]["OpenAI"]["registered_source_checks"]
+        self.assertGreater(diagnostics["observed_live"], 0)
+        audit = result["independent_coverage"]
+        self.assertEqual(audit["status"], "cross_checked_not_exhaustive")
+        self.assertEqual(audit["releases"][0]["acquisition"], "url_absent_from_category")
+        self.assertFalse(result["complete"])
+
     def test_cli_pre_edit_keeps_every_candidate(self):
         out = io.StringIO()
         with patch("sys.argv", ["v3", str(ROOT / "2026-12-12"), "--collection-only"]):

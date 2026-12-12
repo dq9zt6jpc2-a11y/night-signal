@@ -132,7 +132,43 @@ def review_by_id(review):
     return result
 
 
-def scan(folder, include_editor=True):
+def compare_primary_expectations(evidence, expectations, issue_date):
+    """Cross-check an independently assembled release list against acquisition.
+
+    This checks correspondence only, not who gathered the list, whether it is
+    exhaustive, or whether the acquired body supports the editorial claims.
+    """
+    if expectations is None:
+        return {"status": "unmeasured"}
+    check_date(expectations, issue_date, "independent audit input")
+    rows = expectations.get("releases")
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("independent audit requires explicit release records")
+    observed = defaultdict(list)
+    for category, section in evidence["categories"].items():
+        for r in section["records"]:
+            for value in {r.get("publisher_url"), r.get("resolved_url"), r.get("url")}:
+                if public_url(value):
+                    observed[(category, value)].append(r)
+    results = []
+    checked = set()
+    for row in rows:
+        category, url = row["category"], row["url"]
+        key = (category, url)
+        if category not in evidence["categories"] or not public_url(url) or key in checked:
+            raise ValueError("invalid or duplicate independent release record")
+        checked.add(key)
+        records = observed.get(key, [])
+        status = "url_absent_from_category"
+        if records:
+            status = "url_present_body_unverified"
+            if all(r.get("observed") is not True for r in records):
+                status = "attempted_not_observed"
+        results.append({"category": category, "url": url, "acquisition": status})
+    return {"status": "cross_checked_not_exhaustive", "releases": results}
+
+
+def scan(folder, include_editor=True, expectations=None):
     issue_date = date.fromisoformat(folder.name).isoformat()
     evidence, evidence_hash = load(folder / "evidence.json")
     packet, packet_hash = load(folder / "editor_packet.json")
@@ -195,7 +231,7 @@ def scan(folder, include_editor=True):
         "candidates": candidates,
         "exact_work_groups": [{"key": key, "refs": refs}
                               for key, refs in sorted(work_groups.items()) if len(refs) > 1],
-        "independent_coverage": {"status": "unmeasured"},
+        "independent_coverage": compare_primary_expectations(evidence, expectations, issue_date),
         "reader_delivery": {"status": "unverified"},
         "openai_token_usage": {"status": "unmeasured"},
         "quality": {"source_fact_binding_errors": sum(bool(row["binding_errors"]) for row in candidates),
@@ -211,8 +247,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--collection-only", action="store_true")
+    parser.add_argument("--expected-primary", type=Path, help="independently assembled release URL inventory")
     args = parser.parse_args()
-    print(json.dumps(scan(args.folder, include_editor=not args.collection_only),
+    expectations = load(args.expected_primary)[0] if args.expected_primary else None
+    print(json.dumps(scan(args.folder, include_editor=not args.collection_only, expectations=expectations),
                      ensure_ascii=False, indent=2, sort_keys=True))
 
 
