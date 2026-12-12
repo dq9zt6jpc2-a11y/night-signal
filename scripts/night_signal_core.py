@@ -6825,7 +6825,8 @@ def normalize_result(
             if issue_date >= claim_boundaries.ACTIVATION_DATE:
                 cited_texts = [entry["text"] for entry in cited_source_facts]
                 exact_cited_source_facts.extend(cited_texts)
-                issues = claim_boundaries.directive_defects(text, cited_texts)
+                issues = list(claim_boundaries.directive_defects(text, cited_texts))
+                issues.extend(claim_boundaries.edition_copy_defects(issue_date, text))
                 if issues:
                     directive_point_diagnostics.append({"point_index": source_index - 1, "codes": issues})
                     unsupported_facts.append(text)
@@ -7019,6 +7020,7 @@ def normalize_result(
         if active_business_scope and business_scope.preferred_topic(title) in valid_topics:
             topic = business_scope.preferred_topic(title)
         rejection_checks = [
+            ("edition_copy_conflict", bool(claim_boundaries.edition_copy_defects(issue_date, title))),
             ("official_appointment_identity_conflict", verified_honda_appointment_reader_conflict(
                 category, issue_date, title, point_texts,
                 (record for evidence_id, record in evidence_entries

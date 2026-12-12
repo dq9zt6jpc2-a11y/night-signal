@@ -197,8 +197,40 @@ def verified_origin(card, issue_date):
     return None
 
 
+# Projection only. Never combine reviews or infer identity from a shared topic.
+# Each tuple binds a subject, object and stage. Ambiguous matches stay separate.
+_EDITION_EVENTS = (
+    ("honda-president-202704", ("honda",), (r"ホンダ|本田", r"社長|グローバルceo",
+      r"四[竃竈]真人|マヒト[・ ]?シカマ|島間真人"), r"正式就任|退任|辞任|初会見|取締役会で承認|撤回|延期|就任した|就任済み|就任会見|新体制発足|変更|辞退|再任|候補|工場|戦略発表"),
+    ("honda-zrv-rs-202701", ("honda",), (r"zr[-‐–]?v", r"\brs\b|rsを", r"追加", r"2027年1月"),
+     r"発売開始|発売した|受注|価格改定|延期"),
+    ("tesla-spacex-merger-ended", ("spacex",), (r"tesla|テスラ", r"spacex|スペースx",
+     r"(?:合併|統合)(?:交渉)?(?:が|は|を|に|の|価格で|条件で|交渉){0,4}(?:破談|決裂|不成立|打ち切り|中止)"),
+     r"再開|再交渉|再提案|株価|訴訟|否定|cfo|発言|意欲"),
+    ("aston-martin-wheatley-principal", ("honda","f1"), (r"アストン[・ ]?マーティン|aston martin",
+     r"ウ[ィイ]ートリ[ーィ]?|wheatley", r"チーム代表|team principal", r"就任|起用|任命|発表|appoint|announce"),
+     r"退任|辞任|初戦|初会見|撤回|延期|否定|候補|交渉"),
+    ("spacex-cleared-airline-launch-data", ("spacex",), (r"spacex|スペースx", r"\bcleared\b|「cleared」",
+     r"航空会社|airline", r"無料|free", r"開始|発表|launch data"), r"有料化|終了|追加|拡大"),
+)
+
+
+def edition_identity(card, issue_date):
+    day = card["source_published_date"]
+    if not ("2026-12-12" <= issue_date <= "2026-12-14" and "2026-12-09" <= day <= issue_date):
+        return ""
+    title = normalize(card["title"])
+    matches = [key for key, sections, required, veto in _EDITION_EVENTS
+               if card["section_id"] in sections and not re.search(veto, title)
+               and all(re.search(pattern, title) for pattern in required)]
+    return matches[0] if len(matches) == 1 else ""
+
+
 def confirmed_event_identity(card, issue_date=None):
     """Known event fingerprint, not a topic or fuzzy sentence match."""
+    edition = edition_identity(card, issue_date or "")
+    if edition:
+        return edition
     rule = verified_origin(card, issue_date or "")
     if rule:
         return rule.key
@@ -292,6 +324,8 @@ def lead_rank(card, identity, issue_date=""):
         return (1, 0, card["detail"]["slug"])
     title = normalize(card["title"])
     key = card["detail"]["slug"]
+    if identity == "honda-president-202704":
+        return ("四竈真人" not in title, "島間" in title, key)
     if identity.startswith("openai-spacex-"):
         return (card["section_id"] != "openai", "grok build" not in title,
                 "spacexsi" in title, -len(card["detail"]["summary_basis"]["confirmed_facts"]), key)
@@ -311,6 +345,15 @@ def group_reader_events(issue_date, cards):
     for card in cards:
         identity = confirmed_event_identity(card, issue_date)
         keys = exact_reissue_keys(card)
+        if issue_date >= "2026-12-12" and keys:
+            # Independent syndications: identical dated headline AND lead claim.
+            # Keep numbers, signs and punctuation (9.3 and 93 must never collide).
+            head = normalize(card["title"])
+            facts = card["detail"].get("summary_basis", {}).get("confirmed_facts") or []
+            if len(head) >= 16 and isinstance(facts, list) and facts and isinstance(facts[0], str):
+                lead = normalize(facts[0])
+                if len(lead) >= 24 and lead != head and card.get("change_class"):
+                    keys.add(("syndicated", card["source_published_date"], head, lead, card["change_class"]))
         for group in clusters:
             if identity and group["identity"] == identity:
                 break
@@ -367,9 +410,11 @@ def group_reader_events(issue_date, cards):
         display.append({**representative, "priority_class": priority,
                         "_reader_related": [card["detail"]["slug"] for card in related],
                         "_reader_event_kind": remark})
-        origin_trace = {"verified_origin": rule.origin} if rule else {}
+        origin_trace = {"verified_origin": rule.origin} if rule and rule.key == identity else {}
         has_exact_title = any(len(key) == 3 for key in group["keys"])
         generic_rule = "same_date_source_and_headline" if has_exact_title else "same_date_source_and_bound_facts"
+        if any(key[0] == "syndicated" for key in group["keys"]):
+            generic_rule = "same_day_headline_and_lead_claim"
         audit.append({"rule": identity or generic_rule, **origin_trace,
                       "lead": representative["detail"]["slug"],
                       "related": [card["detail"]["slug"] for card in related]})

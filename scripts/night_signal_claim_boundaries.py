@@ -196,3 +196,21 @@ def repair_required_reader_scope(response, rejected):
         else:
             return None
     return updated
+
+
+def edition_copy_defects(issue_date, copy):
+    """Fail only explicit contradictions. A future effective date may be announced today."""
+    if issue_date < "2026-12-12":
+        return []
+    text = unicodedata.normalize("NFKC", copy)
+    findings = []
+    if re.search(r"(?:^|[。！？\n])\s*(?:もっと見る|続きを読む|関連記事一覧|Read more)(?:\s|$|[、。])", text, re.I):
+        findings.append("navigation_text")
+    for m in re.finditer(r"(20\d\d)年(\d{1,2})月(?:(\d{1,2})日)?(?:の|に)(?:臨時|定時)?(?:株主総会|取締役会)"
+                         r"(?:および取締役会)?で[^。！？]{0,48}(?:決議|選任|任命|承認)した(?:。|$)", text):
+        day = f"{m[1]}-{int(m[2]):02d}-{int(m[3] or 1):02d}"
+        if day > issue_date:
+            findings.append("future_meeting_reported_as_completed")
+    if "島間真人" in text and re.search(r"ホンダ|本田汽車|本田技研", text) and re.search(r"社長|CEO", text):
+        findings.append("appointment_name_conflict")
+    return findings
