@@ -1,0 +1,73 @@
+import contextlib
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from night_signal_v3_ledger import main, scan, point_errors, facts_of, body_manifest
+
+
+ROOT = Path(__file__).resolve().parents[1] / "state"
+
+
+class V3Ledger(unittest.TestCase):
+    def test_actual_frozen_editions(self):
+        for day, candidates, pending in [(9, 144, 64), (10, 134, 95), (11, 147, 73), (12, 113, 21)]:
+            with self.subTest(day=day):
+                result = scan(ROOT / f"2026-12-{day:02}")
+                self.assertEqual(len(result["candidates"]), candidates)
+                self.assertEqual(len(result["review_resume_refs"]), pending)
+                self.assertEqual(result["render_input"]["pending"], pending)
+                self.assertEqual(len(result["exact_work_groups"]), 0)
+                self.assertEqual(result["openai_token_usage"]["status"], "unmeasured")
+                self.assertEqual(result["independent_coverage"]["status"], "unmeasured")
+                self.assertEqual(result["reader_delivery"]["status"], "unverified")
+                self.assertFalse(result["complete"])
+
+    def test_cli_pre_edit_keeps_every_candidate(self):
+        out = io.StringIO()
+        with patch("sys.argv", ["v3", str(ROOT / "2026-12-12"), "--collection-only"]):
+            with contextlib.redirect_stdout(out):
+                main()
+        result = json.loads(out.getvalue())
+        self.assertIsNone(result["bind"]["review_sha256"])
+        self.assertEqual(len(result["review_resume_refs"]), 113)
+        self.assertEqual(result["quality"]["semantic_entailment"], "unverified")
+
+    def test_mutating_sealed_input_is_detected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "2026-12-12"
+            path.mkdir()
+            for filename in ("evidence.json", "editor_packet.json"):
+                raw = (ROOT / path.name / filename).read_bytes()
+                (path / filename).write_bytes(raw + (b"\n" if filename == "evidence.json" else b""))
+            with self.assertRaisesRegex(ValueError, "does not bind"):
+                scan(path)
+
+    def test_unbound_fact_cannot_become_a_published_fact(self):
+        src, facts = facts_of({"evidence": [
+            {"id":"e001","body":"[e001:f01] Regulator announced a proposal."},
+            {"id":"e002","body":"[e002:f01] Issuer published earnings."},
+        ]})
+        item = {"information_complete": True, "summary_points": [
+            {"text":"The issuer published earnings.", "source_fact_ids":["e002:f01"], "evidence_ids":["e001"]}
+        ]}
+        self.assertEqual(point_errors({"decision":"publish","items":[item]}, src, facts),
+                         ["unbound_fact_reference"])
+        item["summary_points"][0]["evidence_ids"] = ["e002"]
+        self.assertEqual(point_errors({"decision":"publish","items":[item]}, src, facts), [])
+
+    def test_keep_changed_url_version_and_category_lineage(self):
+        rec = {"url":"https://example.com/release","excerpt":"announced","observed":True}
+        evidence = {"categories":{"A":{"records":[rec, {**rec,"excerpt":"implemented"}]},
+                                  "B":{"records":[rec]}}}
+        versions, _ = body_manifest(evidence)
+        self.assertEqual(len(versions), 2)
+        self.assertIn(["A", "B"], [version["categories"] for version in versions])
+        self.assertIn(["A"], [version["categories"] for version in versions])
+
+
+if __name__ == "__main__":
+    unittest.main()
