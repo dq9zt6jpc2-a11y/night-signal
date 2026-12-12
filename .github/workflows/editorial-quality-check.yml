@@ -3,6 +3,8 @@ name: Check NIGHT SIGNAL editorial quality
 on:
   pull_request:
     paths:
+      - 'scripts/night_signal_v3_ledger.py'
+      - 'scripts/test_night_signal_v3_ledger.py'
       - 'scripts/night_signal_core.py'
       - 'scripts/night_signal_editor.py'
       - 'scripts/test_previous_source_context.py'
@@ -46,6 +48,8 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+      - name: Replay v3 shadow ledger on four sealed historical editions
+        run: PYTHONPATH=scripts python3 scripts/test_night_signal_v3_ledger.py
       - name: Validate source registry and core regression tests
         run: |
           PYTHONPATH=scripts python3 -c 'import night_signal_core as c; import night_signal_evidence as e; e.validate_source_configuration(c.load_object(c.COVERAGE_CONFIG), c.load_object(c.SOURCE_CONFIG)); c.self_test(); import night_signal_plus_editor as p; p.self_test()'
