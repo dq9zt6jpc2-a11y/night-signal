@@ -1,0 +1,31 @@
+{
+  "contract": "night-signal-first-release-recovery-v1",
+  "issue_date": "2026-12-12",
+  "failed_run_id": "48931799665",
+  "source_run_id": "48930842944",
+  "evidence_sha256": "47cd406c358e7a106b8e7659d0ce470204d2d6519606c269f623131fa7b98614",
+  "original_review_sha256": "ce322c979b0fdc660dc6440eee084c48d1cacf08fc12334df1a0ab03301f7366",
+  "changes": [
+    {
+      "request_id": "honda-05-909e5f51e14f77ef",
+      "event_id": "g006",
+      "decision": "no_material_update"
+    },
+    {
+      "request_id": "f1-07-56195b78d210d973",
+      "event_id": "g012",
+      "decision": "no_material_update"
+    },
+    {
+      "request_id": "f1-07-56195b78d210d973",
+      "event_id": "g013",
+      "decision": "no_material_update"
+    },
+    {
+      "request_id": "spacex-08-2a283ce821ea8bbd",
+      "event_id": "g018",
+      "decision": "no_material_update"
+    }
+  ],
+  "corrected_review_sha256": "f5063838a2c82512e2fdcd0808a77d7b7481f1fa087e2147b9e2184c39c631ec"
+}
