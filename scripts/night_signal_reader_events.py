@@ -232,6 +232,11 @@ def edition_identity(card, issue_date):
 
 def confirmed_event_identity(card, issue_date=None):
     """Known event fingerprint, not a topic or fuzzy sentence match."""
+    from night_signal_subject_scope import START, agreement_key
+    if (issue_date or "") >= START:
+        agreement = agreement_key(card)
+        if agreement:
+            return agreement
     # Flight identifiers stay distinct through postponement, launch and recovery.
     if (issue_date or "") >= "2026-12-12" and card["section_id"] == "spacex":
         flight = normalize(card["title"])

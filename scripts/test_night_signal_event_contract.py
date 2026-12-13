@@ -120,5 +120,44 @@ class EventContractTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             verified_adapter_key("topic-cpi-us-latest")
 
+class SubjectScopeTest(unittest.TestCase):
+    def test_company_and_artist(self):
+        from night_signal_subject_scope import corporate_only
+        self.assertTrue(corporate_only(["Nova"],"Novaが新サービス","株式会社Novaが発表"))
+        self.assertFalse(corporate_only(["Nova"],"歌手Novaが出演","株式会社Novaが協賛"))
+        self.assertFalse(corporate_only(["Nova"],"Nova出演","株式会社Novation"))
+
+    def test_trade_scope(self):
+        from night_signal_subject_scope import agreement_key
+        card = dict(title="フランスとブラジル、自由貿易協定で合意",
+                    summary="貿易の90%以上で関税を撤廃することで合意した。",
+                    source_published_date="2026-12-14")
+        key = agreement_key(card)
+        self.assertTrue(key)
+        self.assertEqual(key,agreement_key(dict(card,title="ブラジルとフランス、関税削減で合意")))
+        for change in [dict(title="ブラジルとドイツ、関税削減で合意"),
+                       dict(title="フランスとブラジル、合意に署名"),
+                       dict(summary=card["summary"].replace("90","80")),
+                       dict(source_published_date="2026-12-15")]:
+            self.assertNotEqual(key,agreement_key(dict(card,**change)))
+
+    def test_frozen_subjects_and_detail_links(self):
+        from night_signal_subject_scope import routed_records
+        from night_signal_reader_events import group_reader_events
+        def load(name):
+            return json.loads(subprocess.check_output(["git","show",
+                "9b813f6ed08eb1eb473167cb1c6329ed08c4eb30:state/2026-12-13/"+name+".json"],cwd=ROOT))
+        categories = load("evidence")["categories"]
+        routed = routed_records(categories,editor.core.category_contracts(),"2026-12-14")
+        self.assertFalse(any("shibuya-san" in r.get("title","") for r in routed["YOASOBI / 幾田りら"]))
+        self.assertEqual([label for label,rows in routed.items() for r in rows
+                          if "33.1兆" in r.get("title","")],["北米経済"])
+        cards = [c for c in load("issue")["cards"] if "カナダとインド" in c["title"]]
+        self.assertEqual(len(cards),2)
+        view, audit = group_reader_events("2026-12-14", cards)
+        self.assertEqual(len(view),1)
+        self.assertEqual({audit[0]["lead"],*audit[0]["related"]},{c["detail"]["slug"] for c in cards})
+        self.assertEqual(len(group_reader_events("2026-12-13",cards)[0]),2)
+
 if __name__=="__main__":
     unittest.main()
