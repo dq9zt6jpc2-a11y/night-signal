@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 
 from night_signal_archive_backlog_audit import reconcile
+from night_signal_independent_coverage import from_sealed as independent_index_audit
 from night_signal_operational_audit import remote_json
 from night_signal_review_artifact import artifact_run_ids
 from publication_timing import ROOT
@@ -181,6 +182,7 @@ def daily(root, audit, repo):
         "independent_editor": exact_review_metrics(repo, issue, digest, editor_id) if digest else None,
         "historical_backlog": backlog,
         "independent_material_coverage": "separate_external_audit_required",
+        "independent_official_index": independent_index_audit(root, issue, digest),
         "paired_token_comparison": "requires_matched_measured_receipts",
     }
 

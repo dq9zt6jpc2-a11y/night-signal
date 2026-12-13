@@ -54,7 +54,9 @@ jobs:
       - name: Test incident diagnostics without source or model requests
         run: python3 scripts/test_incident_diagnostics.py
       - name: Check matched production measurement rules without inference
-        run: python3 scripts/test_vision_measurement.py
+        run: |
+          python3 scripts/test_vision_measurement.py
+          python3 scripts/test_night_signal_independent_coverage.py
       - name: Test owner lease and measured usage receipt
         run: PYTHONPATH=scripts python3 scripts/test_vision_guard.py
       - name: Verify gross OpenAI tokens only from complete matched scope exports
