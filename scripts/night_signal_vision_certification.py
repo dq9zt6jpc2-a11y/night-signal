@@ -82,7 +82,8 @@ def certify_day(issue, receipts, *, evaluated_at, scope_plan_sha, trusted_attest
             counts=evidence.get("counts")
             if not isinstance(counts,dict):
                 continue
-            known=[k for k in COUNTS if type(counts.get(k)) is int and counts[k]>0]
+            known=[k for k in COUNTS if k!="mandatory_routes_unchecked"
+                   and type(counts.get(k)) is int and counts[k]>0]
             if known:
                 decisive.append((audit_at,"FAIL",known,None,evidence["proof_sha256"]))
                 continue
@@ -102,8 +103,11 @@ def certify_day(issue, receipts, *, evaluated_at, scope_plan_sha, trusted_attest
         issues=[]
         if type(first.get("pending_editorial_events")) is int and first["pending_editorial_events"]>0:
             issues.append("unresolved_editorial_events")
-        if isinstance(internal,dict) and internal.get("state")=="known_gaps":
-            issues.append("known_internal_coverage_gaps")
+        categories=internal.get("categories") if isinstance(internal,dict) else None
+        if isinstance(categories,dict) and any(isinstance(row,dict)
+                and type(row.get("missing_official_results")) is int and row["missing_official_results"]>0
+                for row in categories.values()):
+            issues.append("known_unreported_official_results")
         failures=[d for d in decisive if d[1]=="FAIL"]
         passes=[d for d in decisive if d[1]=="PASS"]
         choice=min(passes,key=lambda d:d[3]) if passes else None

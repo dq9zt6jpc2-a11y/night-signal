@@ -60,10 +60,10 @@ class AcceptanceTest(unittest.TestCase):
 
     def test_pending_zero_and_internal_gaps_is_not_final_complete(self):
         current=receipt("18:00:00")
-        current["edition_chain"]["coverage"]["state"]="known_gaps"
+        current["edition_chain"]["coverage"]={"state":"known_gaps","categories":{"A":{"missing_official_results":1}}}
         outcome=vision_acceptance(current,release_status(current,None))
         self.assertEqual(outcome["state"],"failed")
-        self.assertIn("known_internal_coverage_gaps",outcome["failed"])
+        self.assertIn("known_unreported_official_results",outcome["failed"])
         self.assertFalse(outcome["accepted"])
 
     def test_pending_zero_and_no_internal_gaps_still_requires_independent_proof(self):
@@ -150,6 +150,9 @@ class SpecAcceptance(unittest.TestCase):
         a=receipt("18:59:00")
         missing=self.proof(a)|{"independent_scope":"unavailable"}
         self.assertEqual(self.certify([a],[missing])["active_content"],"UNKNOWN")
+        missing_route=self.proof(a,mandatory_routes_unchecked=1)
+        a["edition_chain"]["coverage"]={"state":"known_gaps","categories":{"A":{"unchecked_topics":1}}}
+        self.assertEqual(self.certify([a],[missing_route])["active_content"],"UNKNOWN")
         empty=self.proof(a,release_count=0)
         self.assertTrue(self.certify([a],[empty])["versions"][0]["scope_confirmed"])
         correction=self.proof(a,release_count=0,material_misstatements=1)|{"audited_at":ISSUE+"T20:30:00+09:00","proof_sha256":"7"*64}

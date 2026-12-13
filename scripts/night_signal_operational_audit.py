@@ -438,7 +438,12 @@ def vision_acceptance(current, status, coverage_work=None):
     elif status["pending_editorial_events"] != 0:
         failed.append("unresolved_editorial_events")
     if coverage_state=="known_gaps":
-        failed.append("known_internal_coverage_gaps")
+        categories=coverage.get("categories")
+        if isinstance(categories,dict) and any(isinstance(row,dict)
+                and type(row.get("missing_official_results")) is int and row["missing_official_results"]>0
+                for row in categories.values()):
+            failed.append("known_unreported_official_results")
+        unknown.append("internal_theme_coverage")
     elif coverage_state!="no_internal_gaps_reported":
         unknown.append("internal_theme_coverage")
     if isinstance(coverage_work,dict) and coverage_work.get("status")=="bound":
@@ -446,7 +451,7 @@ def vision_acceptance(current, status, coverage_work=None):
         if isinstance(categories,dict) and any(isinstance(row,dict) and
                 (row.get("unresolved_query_observations") or row.get("unresolved_collected_body_urls"))
                 for row in categories.values()):
-            failed.append("open_collection_or_body_work")
+            unknown.append("open_collection_or_body_work")
     if chain.get("artifact_state")!="bound":
         unknown.append("exact_edition_binding")
     issue = chain.get("issue_date")
