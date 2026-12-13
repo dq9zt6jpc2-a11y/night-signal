@@ -68,6 +68,36 @@ class IndependentCoverageTest(unittest.TestCase):
         self.assertEqual([x["url"].split("/")[-2] for x in result["routes"][0]["releases"]],
                          ["on-final-cutoff"])
 
+    def test_postseal_window_reuses_index_and_preserves_deadline_boundary(self):
+        self.write([])
+        urls = []
+        listing = markup(link("/index/on-seal/", DAY+"T13:23:01+09:00"),
+                         link("/index/after-seal/", DAY+"T13:23:02+09:00"),
+                         link("/index/on-deadline/", DAY+"T19:00:00+09:00"),
+                         link("/index/after-deadline/", DAY+"T19:00:01+09:00"))
+        digest = hashlib.sha256(self.sealed.read_bytes()).hexdigest()
+        result = from_sealed(self.root, DAY, digest,
+            fetch_index=lambda url: (urls.append(url) or listing),
+            now=lambda: instant(DAY+"T19:15:00+09:00"))
+        self.assertEqual(urls,[INDEX])
+        self.assertTrue(result["routes"][0]["releases"][0]["url"].endswith("on-seal/"))
+        post = result["post_seal_through_deadline"]
+        self.assertEqual(post["candidate_and_reader_matching"],"not_measured")
+        self.assertEqual({x["url"].split("/")[-2] for x in post["routes"][0]["releases"]},
+                         {"after-seal","on-deadline"})
+        self.assertEqual(result["routes"][0]["index_sha256"],post["routes"][0]["index_sha256"])
+
+    def test_before_deadline_never_claims_future_postseal_observation(self):
+        self.write([])
+        listing = markup(link("/index/on-seal/", DAY+"T13:23:01+09:00"),
+                         link("/index/not-yet/", DAY+"T18:00:01+09:00"))
+        digest = hashlib.sha256(self.sealed.read_bytes()).hexdigest()
+        result = from_sealed(self.root, DAY, digest, fetch_index=lambda _:listing,
+            now=lambda: instant(DAY+"T18:00:00+09:00"))
+        row = result["post_seal_through_deadline"]["routes"][0]
+        self.assertEqual((row["status"],row["gaps"],row["releases"]),
+            ("partial_index",["observed_before_deadline"],[]))
+
     def test_date_only_inside_window_is_not_a_missing_article_claim(self):
         self.write([])
         result = self.run_audit(markup(
