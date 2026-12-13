@@ -7,6 +7,8 @@ import json
 import re
 from pathlib import Path
 
+from night_signal_candidate_inventory import inventory
+
 BINDING_SCHEMA = "night-signal-edition-binding-v1"
 ARTIFACT_NAMES = ("evidence.json", "editor_packet.json", "editor_review.json", "issue.json")
 COVERAGE_FIELDS = ("watch_topics_unverified", "coverage_limit_reasons",
@@ -50,7 +52,7 @@ def _edition_receipt(base, issue_date):
     named = {name: base / name for name in (*ARTIFACT_NAMES, "plus_review_receipt.json")}
     missing = [name for name, path in named.items() if not path.is_file()]
     if missing:
-        return ("missing", missing, None, None, None, None)
+        return ("missing", missing, None, None, None, None, None)
     try:
         # Hash exactly the bytes we parsed. Never reopen an input after checking
         # it: replacement during verification must not bind parsed A to hash B.
@@ -59,27 +61,32 @@ def _edition_receipt(base, issue_date):
         current = {"schema": BINDING_SCHEMA, "issue_date": issue_date,
                    "sha256": {name: hashlib.sha256(raw[name]).hexdigest() for name in ARTIFACT_NAMES}}
     except (OSError, ValueError):
-        return ("invalid", ["malformed_artifact"], None, None, None, None)
+        return ("invalid", ["malformed_artifact"], None, None, None, None, None)
     if any(value.get("issue_date") != issue_date for value in (evidence, packet, review, issue, receipt)):
-        return ("invalid", ["date_mismatch"], current, None, None, None)
+        return ("invalid", ["date_mismatch"], current, None, None, None, None)
     actual_evidence = current["sha256"]["evidence.json"]
     manifest = issue.get("coverage_manifest")
     if (not isinstance(manifest, dict) or manifest.get("evidence_sha256") != actual_evidence
             or any(row.get("evidence_sha256") != actual_evidence for row in (packet, review, receipt))):
-        return ("invalid", ["evidence_hash_mismatch"], current, None, None, None)
+        return ("invalid", ["evidence_hash_mismatch"], current, None, None, None, None)
 
     # Reuse, rather than reimplement, the authoritative exact request/event ledger.
     from publication_audit import reconciled_pending
     pending = reconciled_pending(issue_date, issue, review, receipt, packet)
     if pending is None:
-        return ("invalid", ["candidate_ledger_mismatch"], current, None, None, None)
+        return ("invalid", ["candidate_ledger_mismatch"], current, None, None, None, None)
+
+    try:
+        candidate_inventory = inventory(packet)
+    except (KeyError, TypeError, ValueError):
+        candidate_inventory = None  # A diagnostic must not change the existing release verdict.
 
     stored = receipt.get("artifact_binding")
     if stored is None:
-        return ("legacy_unbound", ["receipt_has_no_exact_artifact_binding"], current, pending, receipt, evidence)
+        return ("legacy_unbound", ["receipt_has_no_exact_artifact_binding"], current, pending, receipt, evidence, candidate_inventory)
     if stored != current:
-        return ("invalid", ["artifact_binding_mismatch"], current, None, None, None)
-    return ("bound", [], current, pending, receipt, evidence)
+        return ("invalid", ["artifact_binding_mismatch"], current, None, None, None, None)
+    return ("bound", [], current, pending, receipt, evidence, candidate_inventory)
 
 
 def _coverage(receipt, evidence):
@@ -115,7 +122,7 @@ def _coverage(receipt, evidence):
 
 def report(base: Path, issue_date: str, *, verified_files=None):
     """Use existing artifacts; an explicit transport or reader failure is not invented."""
-    status, reasons, current, pending, receipt, evidence = _edition_receipt(base, issue_date)
+    status, reasons, current, pending, receipt, evidence, candidate_inventory = _edition_receipt(base, issue_date)
     coverage = _coverage(receipt, evidence)
     files = verified_files if isinstance(verified_files, dict) else {}
     reader = all(_hash(files.get(name)) for name in ("index.html", f"{issue_date}/index.html"))
@@ -125,7 +132,8 @@ def report(base: Path, issue_date: str, *, verified_files=None):
     return {
         "schema": "night-signal-edition-chain-v1", "issue_date": issue_date,
         "artifact_state": status, "artifact_reasons": reasons,
-        "artifact_binding": current, "pending_editorial_events": pending,
+        "artifact_binding": current,
+        "candidate_inventory": candidate_inventory, "pending_editorial_events": pending,
         "editorial_state": ("unknown" if pending is None else "complete" if pending == 0 else "pending"),
         "coverage": coverage,
         "reader_state": reader_state,

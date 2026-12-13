@@ -15,6 +15,8 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
+from night_signal_candidate_inventory import inventory
+
 
 def unique_object(pairs):
     result = {}
@@ -226,6 +228,7 @@ def scan(folder, include_editor=True, expectations=None):
         "issue_date": issue_date, "mode": "shadow_only",
         "bind": {"evidence_sha256": evidence_hash, "packet_sha256": packet_hash,
                  "review_sha256": review_hash, "issue_sha256": issue_hash},
+        "candidate_inventory": inventory(packet),
         "source_versions": versions,
         "coverage": coverage,
         "candidates": candidates,
@@ -247,11 +250,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--collection-only", action="store_true")
+    parser.add_argument("--compact", action="store_true", help="omit source URLs and item-level diagnostics")
     parser.add_argument("--expected-primary", type=Path, help="independently assembled release URL inventory")
     args = parser.parse_args()
     expectations = load(args.expected_primary)[0] if args.expected_primary else None
-    print(json.dumps(scan(args.folder, include_editor=not args.collection_only, expectations=expectations),
-                     ensure_ascii=False, indent=2, sort_keys=True))
+    report = scan(args.folder, include_editor=not args.collection_only, expectations=expectations)
+    if args.compact:
+        for field in ("source_versions", "candidates", "exact_work_groups", "review_resume_refs"):
+            report[field + "_count"] = len(report.pop(field))
+    print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
