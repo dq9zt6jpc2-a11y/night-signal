@@ -121,7 +121,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           NOW_JST="$(TZ=Asia/Tokyo date +%H%M)"
-          if [[ "$NOW_JST" -lt 1315 || "$NOW_JST" -gt 1345 ]]; then
+          # Allow a delayed scheduled heartbeat to rescue a completely missed start.
+          # Keep the ordinary retry limit for collectors that have already run.
+          LIMIT=1345
+          if [[ "$GITHUB_EVENT_NAME" == schedule && "$NOW_JST" > 1345 ]]; then
+            LIMIT="$(PYTHONPATH=scripts python3 - <<'PYTIME'
+          import json
+          from datetime import datetime, timedelta
+          from publication_timing import load_policy
+          p = load_policy()
+          trial = json.load(open("config/night_signal_operations.json"))["independent_editor_trial_budget_minutes"]
+          deadline = datetime.combine(datetime.today(), p.publication_deadline)
+          print((deadline - timedelta(minutes=p.runtime_budget_minutes + p.deadline_safety_margin_minutes + trial)).strftime("%H%M"))
+          PYTIME
+          )"
+          fi
+          if [[ "$NOW_JST" < 1315 || "$NOW_JST" > "$LIMIT" ]]; then
             exit 0
           fi
           [[ "$ISSUE_DATE" == "$(TZ=Asia/Tokyo date +%F)" ]] || exit 0
@@ -134,6 +149,18 @@ jobs:
               (.event | type == "string" and length > 0) and .status == "completed") and
             ([.[].databaseId] | unique | length) == length' <<< "$RUNS" >/dev/null || exit 0
           DISPATCHES="$(jq -c '[.[] | select(.event == "workflow_dispatch")]' <<< "$RUNS")"
+          if [[ "$LIMIT" > 1345 ]]; then
+            [[ "$DISPATCHES" == "[]" ]] || exit 0
+            for id in $(jq -r '.[].databaseId' <<< "$RUNS"); do
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs?filter=all&per_page=100" |
+                jq -e '.total_count == (.jobs|length) and .total_count < 100 and
+                  ([.jobs[] | select(.name=="collect")] |
+                    length > 0 and all(.[]; .status=="completed" and
+                      (.conclusion=="skipped" or
+                       ([.steps[]? | select(.name=="Collect complete web Evidence and prepare the Plus review packet")] |
+                        length==1 and .[0].conclusion=="skipped"))))' >/dev/null || exit 0
+            done
+          fi
           if [[ "$DISPATCHES" != "[]" ]]; then
             # At most one further dispatch, and only if the previous one
             # conclusively failed before the actual source collection began.
@@ -164,7 +191,7 @@ jobs:
           RECHECK="$RUNNER_TEMP/collection-recovery-recheck.json"
           python3 scripts/night_signal_operational_audit.py "$ISSUE_DATE" --report-only > "$RECHECK"
           NOW_JST="$(TZ=Asia/Tokyo date +%H%M)"
-          if [[ "$NOW_JST" -ge 1315 && "$NOW_JST" -le 1345 ]] &&
+          if [[ "$NOW_JST" -ge 1315 && "$NOW_JST" -le "$LIMIT" ]] &&
              jq -e '.stage == "evidence_missing"' "$RECHECK" >/dev/null; then
             FRESH_RUNS="$(gh run list --workflow unattended-collection.yml --branch main \
               --created ">=$JST_MIDNIGHT" --limit 30 --json databaseId,status,event,conclusion)"
@@ -172,7 +199,7 @@ jobs:
             FIRST_CANONICAL="$(jq -ceS 'sort_by(.databaseId)' <<< "$RUNS")"
             [[ "$FRESH_CANONICAL" == "$FIRST_CANONICAL" ]] || exit 0
             NOW_JST="$(TZ=Asia/Tokyo date +%H%M)"
-            [[ "$NOW_JST" -ge 1315 && "$NOW_JST" -le 1345 ]] || exit 0
+            [[ "$NOW_JST" -ge 1315 && "$NOW_JST" -le "$LIMIT" ]] || exit 0
             echo "No active collector or sealed Evidence; requesting the bounded collection fallback."
             gh workflow run unattended-collection.yml --ref main -f "issue_date=$ISSUE_DATE"
           fi
