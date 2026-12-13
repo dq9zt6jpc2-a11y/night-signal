@@ -52,6 +52,7 @@ jobs:
           cmp "$RUNNER_TEMP/trigger-changes" "$RUNNER_TEMP/trigger-added"
           ISSUE_DATE="$(python3 scripts/publication_collection_trigger.py "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/trigger-changes")"
           echo "issue_date=$ISSUE_DATE" >> "$GITHUB_OUTPUT"
+          echo "collector_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Guard against a queued duplicate collector
         id: guard
@@ -78,6 +79,8 @@ jobs:
     outputs:
       issue_date: ${{ steps.handoff.outputs.issue_date }}
       sealed: ${{ steps.handoff.outcome == 'success' }}
+      newly_sealed: ${{ steps.final_packet.outputs.ready == 'true' }}
+      collector_commit: ${{ steps.handoff.outputs.collector_commit }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -257,6 +260,7 @@ jobs:
         run: |
           python3 scripts/night_signal_cloud_handoff.py "$ISSUE_DATE" --publish
           echo "issue_date=$ISSUE_DATE" >> "$GITHUB_OUTPUT"
+          echo "collector_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Record editor handoff separately from deadline outcome
         if: ${{ always() && steps.handoff.outcome == 'success' }}
@@ -328,3 +332,45 @@ jobs:
           [[ "$ISSUE_DATE" == "$(TZ=Asia/Tokyo date +%F)" ]] || exit 0
           # The completion event and scheduled checks remain independent fallbacks.
           gh workflow run publication-watchdog.yml --ref main -f "issue_date=$ISSUE_DATE"
+
+
+  prepublication_source_audit:
+    needs: collect
+    continue-on-error: true
+    if: ${{ always() && needs.collect.outputs.sealed == 'true' && needs.collect.outputs.newly_sealed == 'true' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+    env:
+      ISSUE_DATE: ${{ needs.collect.outputs.issue_date }}
+    steps:
+      - name: Check out the exact collector revision
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.collect.outputs.collector_commit }}
+          persist-credentials: false
+
+      - name: Use the same run's immutable final Evidence and packet
+        uses: actions/download-artifact@v5
+        with:
+          name: night-signal-state-${{ env.ISSUE_DATE }}
+          path: ${{ runner.temp }}/prepublication-sealed
+
+      - name: Qualify independently detected source gaps without changing the editor lane
+        run: |
+          set -euo pipefail
+          [[ "$ISSUE_DATE" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]]
+          timeout 40s python3 scripts/night_signal_prepublication_recovery.py "$ISSUE_DATE" \
+            --state-root state --sealed-dir "$RUNNER_TEMP/prepublication-sealed" \
+            > "$RUNNER_TEMP/prepublication-recovery.json.tmp"
+          mv "$RUNNER_TEMP/prepublication-recovery.json.tmp" "$RUNNER_TEMP/prepublication-recovery.json"
+
+      - name: Preserve the independently qualified recovery receipt
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: night-signal-prepublication-recovery-${{ env.ISSUE_DATE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/prepublication-recovery.json
+          if-no-files-found: error
+          retention-days: 14
