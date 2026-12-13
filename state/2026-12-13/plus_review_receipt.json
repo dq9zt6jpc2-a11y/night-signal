@@ -4,16 +4,20 @@
   "evidence_sha256": "34719bcab7e5d10045c485455870827bdc3b21e3c0f69fabe1d2574e859175b1",
   "requests": 44,
   "candidate_events": 106,
-  "published_cards": 65,
-  "reader_update_cards": 63,
+  "published_cards": 70,
+  "reader_update_cards": 67,
   "reader_duplicate_groups": [
     {
       "rule": "honda-president-202704",
-      "lead": "auto-2c081a416bb3-2026-12-13.html",
+      "lead": "auto-2a4ad8d050e4-2026-12-13.html",
       "related": [
+        "auto-2c081a416bb3-2026-12-13.html",
         "auto-4a65e252ff8d-2026-12-13.html"
       ],
       "events_by_slug": {
+        "auto-2a4ad8d050e4-2026-12-13.html": [
+          "honda-02-2c6f291c08a1e424:g004"
+        ],
         "auto-2c081a416bb3-2026-12-13.html": [
           "honda-04-fa505af3fdd7b752:g007"
         ],
@@ -38,15 +42,15 @@
       }
     }
   ],
-  "pending_events": 36,
+  "pending_events": 31,
   "artifact_binding": {
     "schema": "night-signal-edition-binding-v1",
     "issue_date": "2026-12-13",
     "sha256": {
       "evidence.json": "34719bcab7e5d10045c485455870827bdc3b21e3c0f69fabe1d2574e859175b1",
       "editor_packet.json": "5a8aa12f66266f50bff2d539ccecc30611c34be1236fa526ffa3467b1ea466bd",
-      "editor_review.json": "ea3e3755d3f64cb70d2040946a60c00ec1a4d5776de5a5c122417e04bef8eea5",
-      "issue.json": "593931fb7a62e8e3e663814d71558024143050cf914089b3b6f4c40361548ea6"
+      "editor_review.json": "5561ea96e768e21b9e55a5e5278e3367267c8446a2797aa2adfd06b59e2b0940",
+      "issue.json": "9885b786943883c7b827fa3b595dff20a78e9c548081118ca789c35e354d5d8b"
     }
   },
   "excluded_events": 5,
@@ -114,10 +118,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 1,
       "decisions": {
-        "pending_validation": 6,
-        "publish": 14
+        "pending_validation": 5,
+        "publish": 15
       },
-      "final_cards": 14,
+      "final_cards": 15,
       "source_checks": 13,
       "unavailable_sources": 1,
       "resolved_searches": 51,
@@ -166,7 +170,7 @@
       "depth_recovery_targeted_queries": 12,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 12,
-      "pending_validation": 6,
+      "pending_validation": 5,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -317,10 +321,9 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 0,
       "decisions": {
-        "publish": 8,
-        "pending_validation": 2
+        "publish": 10
       },
-      "final_cards": 8,
+      "final_cards": 10,
       "source_checks": 14,
       "unavailable_sources": 5,
       "resolved_searches": 29,
@@ -347,8 +350,8 @@
       "depth_recovery_targeted_queries": 12,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 8,
-      "pending_validation": 2,
-      "low_count_status": "pending_validation",
+      "pending_validation": 0,
+      "low_count_status": "limited_evidence",
       "recall_risk": false,
       "unreported_official_result_urls": [],
       "strategic_coverage": [],
@@ -390,11 +393,11 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 1,
       "decisions": {
-        "publish": 8,
-        "pending_validation": 5,
+        "publish": 9,
+        "pending_validation": 4,
         "no_material_update": 1
       },
-      "final_cards": 8,
+      "final_cards": 9,
       "source_checks": 12,
       "unavailable_sources": 5,
       "resolved_searches": 31,
@@ -426,7 +429,7 @@
       "depth_recovery_targeted_queries": 6,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 5,
+      "pending_validation": 4,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -770,10 +773,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 1,
       "decisions": {
-        "publish": 6,
-        "pending_validation": 12
+        "publish": 7,
+        "pending_validation": 11
       },
-      "final_cards": 6,
+      "final_cards": 7,
       "source_checks": 21,
       "unavailable_sources": 9,
       "resolved_searches": 14,
@@ -809,7 +812,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 10,
-      "pending_validation": 12,
+      "pending_validation": 11,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -904,11 +907,11 @@
           "titles": [
             "China Pledges Response to U.S. Bills Restricting Nvidia AI Chips"
           ],
-          "decision": "pending_validation",
+          "decision": "publish",
           "body_source_count": 1,
           "primary_body_available": false,
           "primary_body_cited": false,
-          "published": false,
+          "published": true,
           "analysis_published": false,
           "had_previous_updates": false
         },
@@ -1276,6 +1279,20 @@
         ]
       },
       {
+        "lead": "auto-e1dc67bbf012-2026-12-13.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-e1dc67bbf012-2026-12-13.html",
+            "events": [
+              "openai-08-ec47d2ff8e42517a:g014"
+            ],
+            "source_date": "2026-12-12",
+            "basis_sha256": "864e6694a9af132d407684d96865bcb058394922a309e9b862dbc895c17aa04a"
+          }
+        ]
+      },
+      {
         "lead": "auto-9f2e593e77fb-2026-12-13.html",
         "identity": null,
         "members": [
@@ -1388,9 +1405,17 @@
         ]
       },
       {
-        "lead": "auto-2c081a416bb3-2026-12-13.html",
+        "lead": "auto-2a4ad8d050e4-2026-12-13.html",
         "identity": "honda-president-202704",
         "members": [
+          {
+            "slug": "auto-2a4ad8d050e4-2026-12-13.html",
+            "events": [
+              "honda-02-2c6f291c08a1e424:g004"
+            ],
+            "source_date": "2026-12-12",
+            "basis_sha256": "4e3c37278debb83eaf0b1bfbc1f33826a7d03e122e2dbae5c57d7cf48c38c849"
+          },
           {
             "slug": "auto-2c081a416bb3-2026-12-13.html",
             "events": [
@@ -1406,6 +1431,20 @@
             ],
             "source_date": "2026-12-13",
             "basis_sha256": "5e97a3f37ff66e56dcb9018e7130c26dda7b1ae86e500ce5b4a6c216adb44e1f"
+          }
+        ]
+      },
+      {
+        "lead": "auto-2908475b0569-2026-12-13.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-2908475b0569-2026-12-13.html",
+            "events": [
+              "honda-03-f88a1d323a7e09cc:g006"
+            ],
+            "source_date": "2026-12-11",
+            "basis_sha256": "501b982974a60da755160602ac01845f51ffe4582dbbc8d0aa7c5858873a67a0"
           }
         ]
       },
@@ -1490,6 +1529,20 @@
             ],
             "source_date": "2026-12-13",
             "basis_sha256": "0850b8da3a96ac3732b32719eaea698406eb27956b360ac7e31797c24ff1f6ea"
+          }
+        ]
+      },
+      {
+        "lead": "auto-0e84fecf1f2a-2026-12-13.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-0e84fecf1f2a-2026-12-13.html",
+            "events": [
+              "f1-02-1e9435e254bb9596:g005"
+            ],
+            "source_date": "2026-12-11",
+            "basis_sha256": "6be887027854ddefb07a37decb324df2affe443f19fef2ea734ce4ba796a5e56"
           }
         ]
       },
@@ -1960,6 +2013,20 @@
             ],
             "source_date": "2026-12-12",
             "basis_sha256": "1e7a47282121ae6daa117e147743296dc778b06e5050078cdd0442feeceb7b48"
+          }
+        ]
+      },
+      {
+        "lead": "auto-ee8392aaff57-2026-12-13.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-ee8392aaff57-2026-12-13.html",
+            "events": [
+              "asia-03-a96cec0c76221d08:g016"
+            ],
+            "source_date": "2026-12-11",
+            "basis_sha256": "d29ded92597e2bb35ad6bb28c9fba4cb7a5999f45bbb383254bbf6087d4a922c"
           }
         ]
       },

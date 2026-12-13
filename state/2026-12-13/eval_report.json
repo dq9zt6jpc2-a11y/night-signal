@@ -1,6 +1,6 @@
 {
   "issue_date": "2026-12-13",
-  "evaluated_at_jst": "2026-12-13T18:06:38+09:00",
+  "evaluated_at_jst": "2026-12-13T18:15:30+09:00",
   "passed": true,
   "checks": {
     "all_categories_collected": true,
@@ -58,21 +58,21 @@
     "observed_urls": 1198,
     "unavailable_urls": 45,
     "evidence_hosts": 410,
-    "published_updates": 65,
-    "confirmed_facts": 320,
-    "facts_with_sources": 320,
-    "summary_characters": 20684,
+    "published_updates": 70,
+    "confirmed_facts": 355,
+    "facts_with_sources": 355,
+    "summary_characters": 23204,
     "one_fact_updates": 4,
-    "facts_per_update_milli": 4923,
-    "summary_chars_per_update_milli": 318215,
-    "one_fact_update_ratio_milli": 61,
+    "facts_per_update_milli": 5071,
+    "summary_chars_per_update_milli": 331485,
+    "one_fact_update_ratio_milli": 57,
     "body_evidence_records": 860,
     "trusted_body_evidence_records": 151,
     "specialist_body_evidence_records": 22,
-    "multi_source_updates": 12,
-    "specialist_source_updates": 2,
+    "multi_source_updates": 14,
+    "specialist_source_updates": 3,
     "analysis_updates": 0,
-    "body_backed_cited_urls": 95,
+    "body_backed_cited_urls": 104,
     "non_body_cited_urls": 0,
     "local_horizon_queries": 8,
     "local_horizon_relevant_results": 23,
@@ -259,7 +259,7 @@
         }
       ],
       "unavailable_web_seeds": 1,
-      "published_updates": 14,
+      "published_updates": 15,
       "published_citation_hosts": [
         "appbank.net",
         "brandequity.economictimes.indiatimes.com",
@@ -277,6 +277,7 @@
         "marksmendaily.com",
         "news.infoseek.co.jp",
         "prtimes.jp",
+        "realestatenews.com",
         "shattered.io",
         "smallbiztrends.com",
         "socialsamosa.com",
@@ -609,30 +610,34 @@
         }
       ],
       "unavailable_web_seeds": 2,
-      "published_updates": 8,
+      "published_updates": 10,
       "published_citation_hosts": [
         "autocar.jp",
+        "demokratis.co.id",
         "electrive.com",
+        "f1-gate.com",
         "intensive911.com",
         "kuruma-news.jp",
+        "motorsport.com",
+        "news.yahoo.co.jp",
         "nishinippon.co.jp",
         "planetf1.com",
         "prtimes.jp",
         "topics.smt.docomo.ne.jp",
+        "topnews.jp",
         "wisevoter.com"
       ],
       "published_source_classes": [
-        "discovered_media"
+        "discovered_media",
+        "specialist_media"
       ],
       "causes": [
         "material_topic_without_trusted_body",
-        "web_seed_unavailable",
-        "published_without_specialist_corroboration"
+        "web_seed_unavailable"
       ],
       "actions": [
         "topic_targeted_specialist_depth_recovery",
-        "bounded_reader_and_source_search_fallback",
-        "retain_specialist_corroboration_priority"
+        "bounded_reader_and_source_search_fallback"
       ]
     },
     "F1": {
@@ -726,7 +731,7 @@
         }
       ],
       "unavailable_web_seeds": 0,
-      "published_updates": 8,
+      "published_updates": 9,
       "published_citation_hosts": [
         "as-web.jp",
         "beritajejaring.co.id",
@@ -1326,13 +1331,14 @@
         }
       ],
       "unavailable_web_seeds": 7,
-      "published_updates": 6,
+      "published_updates": 7,
       "published_citation_hosts": [
         "briefs.co",
         "digitaltoday.co.kr",
         "news.livedoor.com",
         "news.yahoo.co.jp",
         "nikkei.com",
+        "tokenpost.com",
         "vietnam.vn"
       ],
       "published_source_classes": [
@@ -6341,7 +6347,7 @@
     "discovery_checks": -81,
     "material_candidates": -235,
     "resolved_candidates": -229,
-    "published_updates": -4,
+    "published_updates": 1,
     "unavailable_urls": 4,
     "review_requests": -6,
     "review_events": -7,
@@ -6353,19 +6359,19 @@
     "scoped_official_sources_observed": -1,
     "expanded_evidence_records": -5,
     "expanded_published_updates": 0,
-    "confirmed_facts": -46,
-    "summary_characters": -4988,
+    "confirmed_facts": -11,
+    "summary_characters": -2468,
     "one_fact_updates": 0,
-    "facts_per_update_milli": -381,
-    "summary_chars_per_update_milli": -53842,
-    "one_fact_update_ratio_milli": 4,
+    "facts_per_update_milli": -233,
+    "summary_chars_per_update_milli": -40572,
+    "one_fact_update_ratio_milli": 0,
     "body_evidence_records": -236,
     "trusted_body_evidence_records": -43,
     "specialist_body_evidence_records": -12,
-    "multi_source_updates": -3,
-    "specialist_source_updates": -4,
+    "multi_source_updates": -1,
+    "specialist_source_updates": -3,
     "analysis_updates": 0,
-    "body_backed_cited_urls": -59,
+    "body_backed_cited_urls": -50,
     "non_body_cited_urls": 0,
     "editor_coverage_gap_count": 0,
     "unattempted_editor_coverage_gap_count": 0,
@@ -6374,7 +6380,6 @@
     "depth_fallback_queries": -1
   },
   "improvement_signals": [
-    "multi_source_synthesis_gap",
     "unresolved_source_depth_gap",
     "recurring_source_depth_gap"
   ],
@@ -6393,10 +6398,6 @@
       {
         "category": "Honda",
         "cause": "material_topic_without_trusted_body"
-      },
-      {
-        "category": "Honda",
-        "cause": "published_without_specialist_corroboration"
       },
       {
         "category": "Honda",
@@ -6488,11 +6489,6 @@
       {
         "category": "Honda",
         "cause": "material_topic_without_trusted_body",
-        "days": 2
-      },
-      {
-        "category": "Honda",
-        "cause": "published_without_specialist_corroboration",
         "days": 2
       },
       {
@@ -6618,8 +6614,7 @@
       ],
       "Honda": [
         "topic_targeted_specialist_depth_recovery",
-        "bounded_reader_and_source_search_fallback",
-        "retain_specialist_corroboration_priority"
+        "bounded_reader_and_source_search_fallback"
       ],
       "F1": [
         "topic_targeted_specialist_depth_recovery",

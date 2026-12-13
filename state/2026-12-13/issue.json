@@ -584,6 +584,78 @@
       }
     },
     {
+      "watch_topic_id": "ipo_financing",
+      "title": "OpenAI、Anthropic、2億4000万ドルのサンフランシスコ住宅基金を設立",
+      "summary": "OpenAIとAnthropicはサンフランシスコ住宅基金のアンカー投資家として各1億ドルを提供し、合計2億4000万ドルの住宅建設支援資金を設立した。 同基金は最初の投資としてTreasure Islandの100戸のシニア向け安価住宅プロジェクトに3000万ドルを提供する。 同基金は建設を最も早く開始できるプロジェクトを優先し、少なくとも20%を安価な住宅に充てる。 AI開発者がサンフランシスコでの採用を本格化して以来、地域への急増する雇用と富は、サンフランシスコの住宅市場に大きな影響を与えており、多くの住民はそれを否定的に見ています。 例えば、コスタルによると、サンフランシスコの平均賃貸借価格は9月に1ヶ月あたり約3,800ドルに上昇し、前年比で13%増加しました。 サンフランシスコの平均賃貸料は、例えば9月にコスタルによると、年間比13%増の月額3,800ドル近くまで上昇した。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-12",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-e1dc67bbf012-2026-12-13.html",
+        "sources": [
+          {
+            "label": "realestatenews.com",
+            "url": "https://www.realestatenews.com/2026/12/11/anthropic-openai-invest-200m-in-bay-area-housing"
+          }
+        ],
+        "summary": "OpenAIとAnthropicはサンフランシスコ住宅基金のアンカー投資家として各1億ドルを提供し、合計2億4000万ドルの住宅建設支援資金を設立した。 同基金は最初の投資としてTreasure Islandの100戸のシニア向け安価住宅プロジェクトに3000万ドルを提供する。 同基金は建設を最も早く開始できるプロジェクトを優先し、少なくとも20%を安価な住宅に充てる。 AI開発者がサンフランシスコでの採用を本格化して以来、地域への急増する雇用と富は、サンフランシスコの住宅市場に大きな影響を与えており、多くの住民はそれを否定的に見ています。 例えば、コスタルによると、サンフランシスコの平均賃貸借価格は9月に1ヶ月あたり約3,800ドルに上昇し、前年比で13%増加しました。 サンフランシスコの平均賃貸料は、例えば9月にコスタルによると、年間比13%増の月額3,800ドル近くまで上昇した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIとAnthropicはサンフランシスコ住宅基金のアンカー投資家として各1億ドルを提供し、合計2億4000万ドルの住宅建設支援資金を設立した。",
+            "同基金は最初の投資としてTreasure Islandの100戸のシニア向け安価住宅プロジェクトに3000万ドルを提供する。",
+            "同基金は建設を最も早く開始できるプロジェクトを優先し、少なくとも20%を安価な住宅に充てる。",
+            "AI開発者がサンフランシスコでの採用を本格化して以来、地域への急増する雇用と富は、サンフランシスコの住宅市場に大きな影響を与えており、多くの住民はそれを否定的に見ています。",
+            "例えば、コスタルによると、サンフランシスコの平均賃貸借価格は9月に1ヶ月あたり約3,800ドルに上昇し、前年比で13%増加しました。",
+            "サンフランシスコの平均賃貸料は、例えば9月にコスタルによると、年間比13%増の月額3,800ドル近くまで上昇した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIとAnthropicはサンフランシスコ住宅基金のアンカー投資家として各1億ドルを提供し、合計2億4000万ドルの住宅建設支援資金を設立した。",
+              "source_urls": [
+                "https://www.realestatenews.com/2026/12/11/anthropic-openai-invest-200m-in-bay-area-housing"
+              ]
+            },
+            {
+              "fact": "同基金は最初の投資としてTreasure Islandの100戸のシニア向け安価住宅プロジェクトに3000万ドルを提供する。",
+              "source_urls": [
+                "https://www.realestatenews.com/2026/12/11/anthropic-openai-invest-200m-in-bay-area-housing"
+              ]
+            },
+            {
+              "fact": "同基金は建設を最も早く開始できるプロジェクトを優先し、少なくとも20%を安価な住宅に充てる。",
+              "source_urls": [
+                "https://www.realestatenews.com/2026/12/11/anthropic-openai-invest-200m-in-bay-area-housing"
+              ]
+            },
+            {
+              "fact": "AI開発者がサンフランシスコでの採用を本格化して以来、地域への急増する雇用と富は、サンフランシスコの住宅市場に大きな影響を与えており、多くの住民はそれを否定的に見ています。",
+              "source_urls": [
+                "https://www.realestatenews.com/2026/12/11/anthropic-openai-invest-200m-in-bay-area-housing"
+              ]
+            },
+            {
+              "fact": "例えば、コスタルによると、サンフランシスコの平均賃貸借価格は9月に1ヶ月あたり約3,800ドルに上昇し、前年比で13%増加しました。",
+              "source_urls": [
+                "https://www.realestatenews.com/2026/12/11/anthropic-openai-invest-200m-in-bay-area-housing"
+              ]
+            },
+            {
+              "fact": "サンフランシスコの平均賃貸料は、例えば9月にコスタルによると、年間比13%増の月額3,800ドル近くまで上昇した。",
+              "source_urls": [
+                "https://www.realestatenews.com/2026/12/11/anthropic-openai-invest-200m-in-bay-area-housing"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-12"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "strategic_talent_japan_gtm",
       "title": "OpenAI、元UberのGeorgie Jeffreysを最高マーケティング責任者（CMO）に任命",
       "summary": "OpenAIは元UberのGeorgie Jeffreysを最高マーケティング責任者（CMO）に任命した Georgie JeffreysはUberで11年以上の経験を持ち、グローバルなマーケティング責任者を務めた Georgie Jeffreysは最高コンプライアンス責任者（COCA）のJill Hazelbakerに報告する Georgie JeffreysはKate Rouchの後任としてCMOに就任し、Kate Rouchは2025年4月に癌の回復に集中するため退任した OpenAIはUberの幹部Georgie Jeffreysをマーケティング責任者に任命。 Hazelbakerは、Uberから12月に加入し、同社のコミュニケーション、企業の評判、そして公衆の信頼を強化する取り組みを監督している。 出典：Exchange4media 見解：1,081 関連トピック：注目のトピック 次へ：メルセデス・ベンツがOlaf Schickを最高財務責任者に任命 Don't Miss Aashirwad BomboriyaがIndusInd Bankを退職し、HT Digital Streamsのリーダーシップチームに参加。",
@@ -1083,6 +1155,234 @@
               "fact": "ZR-Vは2023年の発売以降、X・Z（e:HEVのみ）と特別仕様車の構成で、RSグレードは設定されていなかったが、今回が初となる。",
               "source_urls": [
                 "https://www.autocar.jp/post/1304482"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-11"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "china_sales",
+      "title": "ホンダ、2027年4月1日付で四竈真人氏を新社長に任命",
+      "summary": "ホンダは2026年12月10日、2027年4月1日付で現社長の三部敏宏氏が取締役会長に就任し、四竈真人氏が取締役代表執行役社長に就任すると発表した。 本田技研工業 ただし、これまでの人事を振り返ると、今年3月期ではホンダの次世代EV『0（ゼロ）シリーズ』の中核であった『サルーン』、『SUV』、そして アキュラ 『RSX』の開発と販売を中止。 ウィートリーとカルディレはともにニューウェイの直属となり、ホンダとのワークス提携2年目を迎える2027年に向けて新たな経営体制が構築される。 ホンダとのワークス提携初年度となった2026年に厳しい戦いを強いられたアストンマーティンにとって、ニューウェイが技術開発に専念できる環境を整えることは、2027年以降の競争力向上に向けた重要な組織改革となる。 ウィートリー新代表就任でニューウェイとの黄金コンビ復活、2027年の新体制が完成 12/12(土) 12:05 配信 2027年の新体制（主要幹部）図、アストンマーティン・ホンダ(C)（TopNews） アストンマーティン・ホンダは、2027年シーズンの新チーム代表にジョナサン・ウィートリーが就任することを正式発表した。 ●【F1ライブ結果速報】F1アブダビGPも全セッションライブでお届け レッドブルF1のスポーティングディレクターやアウディF1のチーム代表を歴任したウィートリーは、2027年1月1日付で正式に就任する。 「必要以上に長くこのポジションにとどまるつもりはありませんでした」 ■2027年型F1マシンはプルロッド式フロントサスペンション採用か 一方、ニューウェイが手がける2027年型F1マシンでは、2026年型のプッシュロッド式フロントサスペンションから、ニューウェイがかつてレッドブルでも採用したプルロッド式に変更されると報じられている。 2027年1月1日付で就任へ ・ニューウェイは暫定代表を離れ、技術統括と長期戦略に専念。",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-12-12",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-2a4ad8d050e4-2026-12-13.html",
+        "sources": [
+          {
+            "label": "autocar.jp",
+            "url": "https://www.autocar.jp/post/1303753"
+          },
+          {
+            "label": "f1-gate.com",
+            "url": "https://f1-gate.com/astonmartin/235863.html"
+          },
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/6d872869877b2acc44062508c7a5db4d47418360"
+          },
+          {
+            "label": "topnews.jp",
+            "url": "https://topnews.jp/2026/12/12/news/f1/f1teams/astonmartinf1/266824.html"
+          }
+        ],
+        "summary": "ホンダは2026年12月10日、2027年4月1日付で現社長の三部敏宏氏が取締役会長に就任し、四竈真人氏が取締役代表執行役社長に就任すると発表した。 本田技研工業 ただし、これまでの人事を振り返ると、今年3月期ではホンダの次世代EV『0（ゼロ）シリーズ』の中核であった『サルーン』、『SUV』、そして アキュラ 『RSX』の開発と販売を中止。 ウィートリーとカルディレはともにニューウェイの直属となり、ホンダとのワークス提携2年目を迎える2027年に向けて新たな経営体制が構築される。 ホンダとのワークス提携初年度となった2026年に厳しい戦いを強いられたアストンマーティンにとって、ニューウェイが技術開発に専念できる環境を整えることは、2027年以降の競争力向上に向けた重要な組織改革となる。 ウィートリー新代表就任でニューウェイとの黄金コンビ復活、2027年の新体制が完成 12/12(土) 12:05 配信 2027年の新体制（主要幹部）図、アストンマーティン・ホンダ(C)（TopNews） アストンマーティン・ホンダは、2027年シーズンの新チーム代表にジョナサン・ウィートリーが就任することを正式発表した。 ●【F1ライブ結果速報】F1アブダビGPも全セッションライブでお届け レッドブルF1のスポーティングディレクターやアウディF1のチーム代表を歴任したウィートリーは、2027年1月1日付で正式に就任する。 「必要以上に長くこのポジションにとどまるつもりはありませんでした」 ■2027年型F1マシンはプルロッド式フロントサスペンション採用か 一方、ニューウェイが手がける2027年型F1マシンでは、2026年型のプッシュロッド式フロントサスペンションから、ニューウェイがかつてレッドブルでも採用したプルロッド式に変更されると報じられている。 2027年1月1日付で就任へ ・ニューウェイは暫定代表を離れ、技術統括と長期戦略に専念。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ホンダは2026年12月10日、2027年4月1日付で現社長の三部敏宏氏が取締役会長に就任し、四竈真人氏が取締役代表執行役社長に就任すると発表した。",
+            "本田技研工業 ただし、これまでの人事を振り返ると、今年3月期ではホンダの次世代EV『0（ゼロ）シリーズ』の中核であった『サルーン』、『SUV』、そして アキュラ 『RSX』の開発と販売を中止。",
+            "ウィートリーとカルディレはともにニューウェイの直属となり、ホンダとのワークス提携2年目を迎える2027年に向けて新たな経営体制が構築される。",
+            "ホンダとのワークス提携初年度となった2026年に厳しい戦いを強いられたアストンマーティンにとって、ニューウェイが技術開発に専念できる環境を整えることは、2027年以降の競争力向上に向けた重要な組織改革となる。",
+            "ウィートリー新代表就任でニューウェイとの黄金コンビ復活、2027年の新体制が完成 12/12(土) 12:05 配信 2027年の新体制（主要幹部）図、アストンマーティン・ホンダ(C)（TopNews） アストンマーティン・ホンダは、2027年シーズンの新チーム代表にジョナサン・ウィートリーが就任することを正式発表した。",
+            "●【F1ライブ結果速報】F1アブダビGPも全セッションライブでお届け レッドブルF1のスポーティングディレクターやアウディF1のチーム代表を歴任したウィートリーは、2027年1月1日付で正式に就任する。",
+            "「必要以上に長くこのポジションにとどまるつもりはありませんでした」 ■2027年型F1マシンはプルロッド式フロントサスペンション採用か 一方、ニューウェイが手がける2027年型F1マシンでは、2026年型のプッシュロッド式フロントサスペンションから、ニューウェイがかつてレッドブルでも採用したプルロッド式に変更されると報じられている。",
+            "2027年1月1日付で就任へ ・ニューウェイは暫定代表を離れ、技術統括と長期戦略に専念。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ホンダは2026年12月10日、2027年4月1日付で現社長の三部敏宏氏が取締役会長に就任し、四竈真人氏が取締役代表執行役社長に就任すると発表した。",
+              "source_urls": [
+                "https://www.autocar.jp/post/1303753"
+              ]
+            },
+            {
+              "fact": "本田技研工業 ただし、これまでの人事を振り返ると、今年3月期ではホンダの次世代EV『0（ゼロ）シリーズ』の中核であった『サルーン』、『SUV』、そして アキュラ 『RSX』の開発と販売を中止。",
+              "source_urls": [
+                "https://www.autocar.jp/post/1303753"
+              ]
+            },
+            {
+              "fact": "ウィートリーとカルディレはともにニューウェイの直属となり、ホンダとのワークス提携2年目を迎える2027年に向けて新たな経営体制が構築される。",
+              "source_urls": [
+                "https://f1-gate.com/astonmartin/235863.html"
+              ]
+            },
+            {
+              "fact": "ホンダとのワークス提携初年度となった2026年に厳しい戦いを強いられたアストンマーティンにとって、ニューウェイが技術開発に専念できる環境を整えることは、2027年以降の競争力向上に向けた重要な組織改革となる。",
+              "source_urls": [
+                "https://f1-gate.com/astonmartin/235863.html"
+              ]
+            },
+            {
+              "fact": "ウィートリー新代表就任でニューウェイとの黄金コンビ復活、2027年の新体制が完成 12/12(土) 12:05 配信 2027年の新体制（主要幹部）図、アストンマーティン・ホンダ(C)（TopNews） アストンマーティン・ホンダは、2027年シーズンの新チーム代表にジョナサン・ウィートリーが就任することを正式発表した。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/6d872869877b2acc44062508c7a5db4d47418360"
+              ]
+            },
+            {
+              "fact": "●【F1ライブ結果速報】F1アブダビGPも全セッションライブでお届け レッドブルF1のスポーティングディレクターやアウディF1のチーム代表を歴任したウィートリーは、2027年1月1日付で正式に就任する。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/6d872869877b2acc44062508c7a5db4d47418360"
+              ]
+            },
+            {
+              "fact": "「必要以上に長くこのポジションにとどまるつもりはありませんでした」 ■2027年型F1マシンはプルロッド式フロントサスペンション採用か 一方、ニューウェイが手がける2027年型F1マシンでは、2026年型のプッシュロッド式フロントサスペンションから、ニューウェイがかつてレッドブルでも採用したプルロッド式に変更されると報じられている。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/6d872869877b2acc44062508c7a5db4d47418360"
+              ]
+            },
+            {
+              "fact": "2027年1月1日付で就任へ ・ニューウェイは暫定代表を離れ、技術統括と長期戦略に専念。",
+              "source_urls": [
+                "https://topnews.jp/2026/12/12/news/f1/f1teams/astonmartinf1/266824.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-11",
+            "2026-12-12"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "market_price_reaction",
+      "title": "アストン・マーティン、2027年シーズンにジョナサン・ウィリアムズをチーム代表に任命",
+      "summary": "アストン・マーティンは2027年シーズンにジョナサン・ウィリアムズをチーム代表に任命し、アドリアン・ニューウェイが技術責任に集中できる体制を構築する。 ウィリアムズは2027年1月1日付でチーム代表に就任し、ニューウェイに報告する。 ウィリアムズは2026年3月に退社したばかりのアウディのF1チーム代表であり、以前はレッドブルで約18年間スポーティングディレクターを務めていた。 アストン・マーティンはエンリコ・カルディーレをパフォーマンス＆テクニカルのマネージングディレクターに昇格させ、ニューウェイに報告する体制を導入する。 ウィリアムズの就任は、チームの長期的な成功を目指す新工場や風洞の建設と併せて、チームの構造改革の重要な一歩となる。 Wheatleyの就任は、Krackの最近の退社決定の要因の一つでした。 Wheatleyは以前、チームのスポーティングディレクターを務めていました。 Neweyは、Sebastian VettelとMax（Max Verstappen）とのチャンピオンシップ獲得キャンペーン中に、チームの技術および空気力学的開発をリードしました。 Silverstone拠点の組織に加わる機会を歓迎しました。 Wheatleyは、チームの現在の困難を認めつつ、その人材と長期的な野心に対して自信を示しました。 「チームは困難な時期を乗り越えていますが、組織の力、人材の才能、そしてビジネス全体に貫かれる野心が、私に将来への大きな自信を与えています。 これは、Aston Martinが発表した1月の就任日と、Wheatleyが実際に働き始められる時期との間に潜在的なギャップが生まれる可能性があることを意味します。 一方、Neweyはマネージング・テクニカル・パートナーの責任を維持し、特にAston Martinの2027年車の改善とチームの技術組織の強化に注力します。",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-12-11",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-2908475b0569-2026-12-13.html",
+        "sources": [
+          {
+            "label": "motorsport.com",
+            "url": "https://www.motorsport.com/f1/news/official-aston-martin-announces-jonathan-wheatley-as-new-f1-team-principal/10882045/"
+          },
+          {
+            "label": "demokratis.co.id",
+            "url": "https://demokratis.co.id/en/wheatley-aston-martin-team-principal"
+          }
+        ],
+        "summary": "アストン・マーティンは2027年シーズンにジョナサン・ウィリアムズをチーム代表に任命し、アドリアン・ニューウェイが技術責任に集中できる体制を構築する。 ウィリアムズは2027年1月1日付でチーム代表に就任し、ニューウェイに報告する。 ウィリアムズは2026年3月に退社したばかりのアウディのF1チーム代表であり、以前はレッドブルで約18年間スポーティングディレクターを務めていた。 アストン・マーティンはエンリコ・カルディーレをパフォーマンス＆テクニカルのマネージングディレクターに昇格させ、ニューウェイに報告する体制を導入する。 ウィリアムズの就任は、チームの長期的な成功を目指す新工場や風洞の建設と併せて、チームの構造改革の重要な一歩となる。 Wheatleyの就任は、Krackの最近の退社決定の要因の一つでした。 Wheatleyは以前、チームのスポーティングディレクターを務めていました。 Neweyは、Sebastian VettelとMax（Max Verstappen）とのチャンピオンシップ獲得キャンペーン中に、チームの技術および空気力学的開発をリードしました。 Silverstone拠点の組織に加わる機会を歓迎しました。 Wheatleyは、チームの現在の困難を認めつつ、その人材と長期的な野心に対して自信を示しました。 「チームは困難な時期を乗り越えていますが、組織の力、人材の才能、そしてビジネス全体に貫かれる野心が、私に将来への大きな自信を与えています。 これは、Aston Martinが発表した1月の就任日と、Wheatleyが実際に働き始められる時期との間に潜在的なギャップが生まれる可能性があることを意味します。 一方、Neweyはマネージング・テクニカル・パートナーの責任を維持し、特にAston Martinの2027年車の改善とチームの技術組織の強化に注力します。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "アストン・マーティンは2027年シーズンにジョナサン・ウィリアムズをチーム代表に任命し、アドリアン・ニューウェイが技術責任に集中できる体制を構築する。",
+            "ウィリアムズは2027年1月1日付でチーム代表に就任し、ニューウェイに報告する。",
+            "ウィリアムズは2026年3月に退社したばかりのアウディのF1チーム代表であり、以前はレッドブルで約18年間スポーティングディレクターを務めていた。",
+            "アストン・マーティンはエンリコ・カルディーレをパフォーマンス＆テクニカルのマネージングディレクターに昇格させ、ニューウェイに報告する体制を導入する。",
+            "ウィリアムズの就任は、チームの長期的な成功を目指す新工場や風洞の建設と併せて、チームの構造改革の重要な一歩となる。",
+            "Wheatleyの就任は、Krackの最近の退社決定の要因の一つでした。",
+            "Wheatleyは以前、チームのスポーティングディレクターを務めていました。",
+            "Neweyは、Sebastian VettelとMax（Max Verstappen）とのチャンピオンシップ獲得キャンペーン中に、チームの技術および空気力学的開発をリードしました。",
+            "Silverstone拠点の組織に加わる機会を歓迎しました。",
+            "Wheatleyは、チームの現在の困難を認めつつ、その人材と長期的な野心に対して自信を示しました。",
+            "「チームは困難な時期を乗り越えていますが、組織の力、人材の才能、そしてビジネス全体に貫かれる野心が、私に将来への大きな自信を与えています。",
+            "これは、Aston Martinが発表した1月の就任日と、Wheatleyが実際に働き始められる時期との間に潜在的なギャップが生まれる可能性があることを意味します。",
+            "一方、Neweyはマネージング・テクニカル・パートナーの責任を維持し、特にAston Martinの2027年車の改善とチームの技術組織の強化に注力します。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "アストン・マーティンは2027年シーズンにジョナサン・ウィリアムズをチーム代表に任命し、アドリアン・ニューウェイが技術責任に集中できる体制を構築する。",
+              "source_urls": [
+                "https://www.motorsport.com/f1/news/official-aston-martin-announces-jonathan-wheatley-as-new-f1-team-principal/10882045/",
+                "https://demokratis.co.id/en/wheatley-aston-martin-team-principal"
+              ]
+            },
+            {
+              "fact": "ウィリアムズは2027年1月1日付でチーム代表に就任し、ニューウェイに報告する。",
+              "source_urls": [
+                "https://www.motorsport.com/f1/news/official-aston-martin-announces-jonathan-wheatley-as-new-f1-team-principal/10882045/",
+                "https://demokratis.co.id/en/wheatley-aston-martin-team-principal"
+              ]
+            },
+            {
+              "fact": "ウィリアムズは2026年3月に退社したばかりのアウディのF1チーム代表であり、以前はレッドブルで約18年間スポーティングディレクターを務めていた。",
+              "source_urls": [
+                "https://www.motorsport.com/f1/news/official-aston-martin-announces-jonathan-wheatley-as-new-f1-team-principal/10882045/",
+                "https://demokratis.co.id/en/wheatley-aston-martin-team-principal"
+              ]
+            },
+            {
+              "fact": "アストン・マーティンはエンリコ・カルディーレをパフォーマンス＆テクニカルのマネージングディレクターに昇格させ、ニューウェイに報告する体制を導入する。",
+              "source_urls": [
+                "https://www.motorsport.com/f1/news/official-aston-martin-announces-jonathan-wheatley-as-new-f1-team-principal/10882045/",
+                "https://demokratis.co.id/en/wheatley-aston-martin-team-principal"
+              ]
+            },
+            {
+              "fact": "ウィリアムズの就任は、チームの長期的な成功を目指す新工場や風洞の建設と併せて、チームの構造改革の重要な一歩となる。",
+              "source_urls": [
+                "https://www.motorsport.com/f1/news/official-aston-martin-announces-jonathan-wheatley-as-new-f1-team-principal/10882045/"
+              ]
+            },
+            {
+              "fact": "Wheatleyの就任は、Krackの最近の退社決定の要因の一つでした。",
+              "source_urls": [
+                "https://www.motorsport.com/f1/news/official-aston-martin-announces-jonathan-wheatley-as-new-f1-team-principal/10882045/"
+              ]
+            },
+            {
+              "fact": "Wheatleyは以前、チームのスポーティングディレクターを務めていました。",
+              "source_urls": [
+                "https://demokratis.co.id/en/wheatley-aston-martin-team-principal"
+              ]
+            },
+            {
+              "fact": "Neweyは、Sebastian VettelとMax（Max Verstappen）とのチャンピオンシップ獲得キャンペーン中に、チームの技術および空気力学的開発をリードしました。",
+              "source_urls": [
+                "https://demokratis.co.id/en/wheatley-aston-martin-team-principal"
+              ]
+            },
+            {
+              "fact": "Silverstone拠点の組織に加わる機会を歓迎しました。",
+              "source_urls": [
+                "https://demokratis.co.id/en/wheatley-aston-martin-team-principal"
+              ]
+            },
+            {
+              "fact": "Wheatleyは、チームの現在の困難を認めつつ、その人材と長期的な野心に対して自信を示しました。",
+              "source_urls": [
+                "https://demokratis.co.id/en/wheatley-aston-martin-team-principal"
+              ]
+            },
+            {
+              "fact": "「チームは困難な時期を乗り越えていますが、組織の力、人材の才能、そしてビジネス全体に貫かれる野心が、私に将来への大きな自信を与えています。",
+              "source_urls": [
+                "https://demokratis.co.id/en/wheatley-aston-martin-team-principal"
+              ]
+            },
+            {
+              "fact": "これは、Aston Martinが発表した1月の就任日と、Wheatleyが実際に働き始められる時期との間に潜在的なギャップが生まれる可能性があることを意味します。",
+              "source_urls": [
+                "https://demokratis.co.id/en/wheatley-aston-martin-team-principal"
+              ]
+            },
+            {
+              "fact": "一方、Neweyはマネージング・テクニカル・パートナーの責任を維持し、特にAston Martinの2027年車の改善とチームの技術組織の強化に注力します。",
+              "source_urls": [
+                "https://demokratis.co.id/en/wheatley-aston-martin-team-principal"
               ]
             }
           ],
@@ -1664,6 +1964,71 @@
           ],
           "source_dates": [
             "2026-12-13"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "race_schedule_results",
+      "title": "メルセデスF1、山本耀司とY-3、ジェフ・ハミルトンによる世界999着限定のチャンピオンジャケットを発売",
+      "summary": "メルセデスF1は山本耀司とアディダスによるY-3、およびアメリカのジャケットデザイナーのジェフ・ハミルトンとのコラボレーションにより、世界999着限定の特別なチャンピオンジャケットを製作した。 この限定ジャケットはブラックを基調とし、メルセデスの伝統的なシルバーカラーを想起させる銀色の刺繍を大胆に取り入れたデザインが特徴で、フロントには胸元から裾にかけて広がる刺繍が施され、両袖には月桂樹を思わせるモチーフが配置されている。 背面にはメルセデスのチームロゴと山本耀司のシグネチャーに加え、「2026 WORLD CHAMPIONS」の文字が刻まれている。 メルセデスF1は同コラボレーションによるチャンピオン記念キャップも合わせて発売する。 2014年から2021年までの8連覇に続き、チーム史上9度目となるタイトル獲得を成し遂げた。",
+      "section_id": "f1",
+      "category": "F1",
+      "source_published_date": "2026-12-11",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-0e84fecf1f2a-2026-12-13.html",
+        "sources": [
+          {
+            "label": "f1-gate.com",
+            "url": "https://f1-gate.com/mercedes-benz/235976.html"
+          }
+        ],
+        "summary": "メルセデスF1は山本耀司とアディダスによるY-3、およびアメリカのジャケットデザイナーのジェフ・ハミルトンとのコラボレーションにより、世界999着限定の特別なチャンピオンジャケットを製作した。 この限定ジャケットはブラックを基調とし、メルセデスの伝統的なシルバーカラーを想起させる銀色の刺繍を大胆に取り入れたデザインが特徴で、フロントには胸元から裾にかけて広がる刺繍が施され、両袖には月桂樹を思わせるモチーフが配置されている。 背面にはメルセデスのチームロゴと山本耀司のシグネチャーに加え、「2026 WORLD CHAMPIONS」の文字が刻まれている。 メルセデスF1は同コラボレーションによるチャンピオン記念キャップも合わせて発売する。 2014年から2021年までの8連覇に続き、チーム史上9度目となるタイトル獲得を成し遂げた。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "メルセデスF1は山本耀司とアディダスによるY-3、およびアメリカのジャケットデザイナーのジェフ・ハミルトンとのコラボレーションにより、世界999着限定の特別なチャンピオンジャケットを製作した。",
+            "この限定ジャケットはブラックを基調とし、メルセデスの伝統的なシルバーカラーを想起させる銀色の刺繍を大胆に取り入れたデザインが特徴で、フロントには胸元から裾にかけて広がる刺繍が施され、両袖には月桂樹を思わせるモチーフが配置されている。",
+            "背面にはメルセデスのチームロゴと山本耀司のシグネチャーに加え、「2026 WORLD CHAMPIONS」の文字が刻まれている。",
+            "メルセデスF1は同コラボレーションによるチャンピオン記念キャップも合わせて発売する。",
+            "2014年から2021年までの8連覇に続き、チーム史上9度目となるタイトル獲得を成し遂げた。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "メルセデスF1は山本耀司とアディダスによるY-3、およびアメリカのジャケットデザイナーのジェフ・ハミルトンとのコラボレーションにより、世界999着限定の特別なチャンピオンジャケットを製作した。",
+              "source_urls": [
+                "https://f1-gate.com/mercedes-benz/235976.html"
+              ]
+            },
+            {
+              "fact": "この限定ジャケットはブラックを基調とし、メルセデスの伝統的なシルバーカラーを想起させる銀色の刺繍を大胆に取り入れたデザインが特徴で、フロントには胸元から裾にかけて広がる刺繍が施され、両袖には月桂樹を思わせるモチーフが配置されている。",
+              "source_urls": [
+                "https://f1-gate.com/mercedes-benz/235976.html"
+              ]
+            },
+            {
+              "fact": "背面にはメルセデスのチームロゴと山本耀司のシグネチャーに加え、「2026 WORLD CHAMPIONS」の文字が刻まれている。",
+              "source_urls": [
+                "https://f1-gate.com/mercedes-benz/235976.html"
+              ]
+            },
+            {
+              "fact": "メルセデスF1は同コラボレーションによるチャンピオン記念キャップも合わせて発売する。",
+              "source_urls": [
+                "https://f1-gate.com/mercedes-benz/235976.html"
+              ]
+            },
+            {
+              "fact": "2014年から2021年までの8連覇に続き、チーム史上9度目となるタイトル獲得を成し遂げた。",
+              "source_urls": [
+                "https://f1-gate.com/mercedes-benz/235976.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-11"
           ]
         }
       }
@@ -4045,6 +4410,57 @@
       }
     },
     {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "米国、NVIDIA Blackwellチップの中国向け輸出禁止を含む国防権限法案に向けた議会審議を開始",
+      "summary": "中国はNVIDIA AIチップを制限する米国の法案に対し、応答を約束する。 同法案はNVIDIAのBlackwellクラスチップの中国向け輸出を18ヶ月間禁止する。 中国はこれらの規制に「強く反対」しており、技術アクセスをめぐる緊張が高まる可能性がある。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-11",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-ee8392aaff57-2026-12-13.html",
+        "sources": [
+          {
+            "label": "tokenpost.com",
+            "url": "https://www.tokenpost.com/news/regulation/72527"
+          }
+        ],
+        "summary": "中国はNVIDIA AIチップを制限する米国の法案に対し、応答を約束する。 同法案はNVIDIAのBlackwellクラスチップの中国向け輸出を18ヶ月間禁止する。 中国はこれらの規制に「強く反対」しており、技術アクセスをめぐる緊張が高まる可能性がある。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "中国はNVIDIA AIチップを制限する米国の法案に対し、応答を約束する。",
+            "同法案はNVIDIAのBlackwellクラスチップの中国向け輸出を18ヶ月間禁止する。",
+            "中国はこれらの規制に「強く反対」しており、技術アクセスをめぐる緊張が高まる可能性がある。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "中国はNVIDIA AIチップを制限する米国の法案に対し、応答を約束する。",
+              "source_urls": [
+                "https://www.tokenpost.com/news/regulation/72527"
+              ]
+            },
+            {
+              "fact": "同法案はNVIDIAのBlackwellクラスチップの中国向け輸出を18ヶ月間禁止する。",
+              "source_urls": [
+                "https://www.tokenpost.com/news/regulation/72527"
+              ]
+            },
+            {
+              "fact": "中国はこれらの規制に「強く反対」しており、技術アクセスをめぐる緊張が高まる可能性がある。",
+              "source_urls": [
+                "https://www.tokenpost.com/news/regulation/72527"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-11"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "us_prices_jobs_fed",
       "title": "米加貿易交渉、G20で合意見送り、米国は2027年初頭まで合意見送りと表明",
       "summary": "米国は2027年初頭までに米加貿易協定を結ばない見通しを示しており、国務長官のマルコ・ルビオが「少なくとも2027年初頭までは合意は見込めない」と述べた。 米国はカナダ向けの鋼材に50％、自動車および部品に25％の関税を課しており、交渉では米国が鋼材・アルミニウムの関税を50％から25％に、自動車の関税を25％から15％に引き下げる意向を示している。 カナダは報復関税をすべて撤廃し、米国のアルコールを州立酒販店に戻し、州政府の入札から米国企業の参加を禁止しない合意を求めている。 米国は8月に実施したカナダの中小企業を対象とした50％の関税を撤廃し、鋼材・アルミニウム・自動車・ソフトウッド材の関税を引き下げる意向を示している。 トランプ大統領は、8月の貿易交渉が決裂した後、カナダとの貿易協定がない場合、1月1日にカナダの車両や部品に対する関税を50％に引き上げると脅した。 これは貿易戦争における次の可能性のある激化である。 首相は、トランプ政権が合意を守るとの信頼が欠けていたとし、合意へのアメリカの署名が鉛筆で書かれたものになるだろうと感じたとして、その合意から離れた。",
@@ -4420,7 +4836,7 @@
       "category": "OpenAI",
       "request_id": "openai-01-a7a889f4f917ae30",
       "event_id": "g001",
-      "reason": "The read operation timed out"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
@@ -4438,37 +4854,13 @@
       "category": "OpenAI",
       "request_id": "openai-05-cc14c6cba41a9940",
       "event_id": "g007",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f01, e001:f05, e001:f08, e001:f09, e001:f10, e001:f18, e001:f19, e001:f20, e001:f21, e001:f22, e001:f24, e001:f25, e001:f27, e001:f29, e001:f30, e004:f01, e004:f03, e004:f04, e004:f05"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-08-ec47d2ff8e42517a",
-      "event_id": "g014",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g014\": [\"e002:f08\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-09-5d692d6d8757051d",
       "event_id": "g016",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"OpenAI、数理問題の解決を発表\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "Honda",
-      "request_id": "honda-02-2c6f291c08a1e424",
-      "event_id": "g004",
-      "reason": "別件のF1人事と告知文の混入。事象分離後に再検証"
-    },
-    {
-      "category": "Honda",
-      "request_id": "honda-03-f88a1d323a7e09cc",
-      "event_id": "g006",
-      "reason": "チーム代表氏名が前号・他原典と不一致。原典再検証待ち"
-    },
-    {
-      "category": "F1",
-      "request_id": "f1-02-1e9435e254bb9596",
-      "event_id": "g005",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f01, e001:f02, e001:f03, e001:f05, e001:f07, e001:f08, e001:f09, e001:f10"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
@@ -4480,13 +4872,13 @@
       "category": "F1",
       "request_id": "f1-04-ed3d3da4379d5270",
       "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"FIA公式記者会見司会のトム・クラークソンが2026年限りで退任\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f14\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
       "request_id": "f1-05-13e425cb749618d2",
       "event_id": "g011",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"マクラーレン、ノリスへの5秒ペナルティ再審査請求がFIAによって棄却された\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
@@ -4498,31 +4890,31 @@
       "category": "SpaceX",
       "request_id": "spacex-01-6b9bad769682c863",
       "event_id": "g001",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"Cochise郡、SpaceXのColossus 3 AIデータセンターの用地承認を7対2で可決\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"Cochise County Planning Commissionのこの女性は、$500億のSpaceXデータセンターに反対するリベラルな狂信者たちを、核兵器のように激しく鎮圧して黙らせた。\", \"County applicationでは合計額は言及されていないが、SpaceXの投資額は会社の声明によると$500億を超えると評価されている。\"], \"unsupported_point_indexes\": [8, 9], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"Cochise郡、SpaceXのColossus 3 AIデータセンターの用地承認を7対2で可決\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"Cochise郡計画委員会のこの女性は、50億ドルのSpaceXデータセンターに反対するリベラルな狂信者たちに対し、核攻撃のように激しく反論し、彼らを黙らせました。\"], \"unsupported_point_indexes\": [10], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f23\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-02-78bf373f0ab63c00",
       "event_id": "g003",
-      "reason": "each point needs Japanese text and exact source fact IDs"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-06-4ab2d6e00f30bc9b",
       "event_id": "g009",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"Cochise郡、SpaceXのColossus 3 AIデータセンターの用地承認を可決\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"SpaceXは、提案中の50億ドルのColossus 3人工知能スーパーコンピュータセンターが数千の建設職と1,000人の恒久的な職を創出し、州および地方の税収に数億ドルまたは数十億ドルをもたらすと述べている。\", \"郡の計画担当者は、許可証を12月9日に検討する。\"], \"unsupported_point_indexes\": [1, 4], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f02\", \"e001:f51\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-10-1c3a72c9811e580a",
-      "event_id": "g014",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"SpaceXの株価はIPO後14%以上下落している\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"高マージンの継続的な接続収益は10年間で年間100億ドルを超えて拡大し、早期のIPO後の資本集約性を持続可能な運営キャッシュフローと強力な投下資本利益率に変える。\"], \"unsupported_point_indexes\": [4], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f22\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-10-1c3a72c9811e580a",
       "event_id": "g017",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g017\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g017\", \"title\": \"テキサス州公園局がスペースXの発射頻度増加と土地取得計画に反対\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\"], \"unsupported_facts\": [\"同社はその数を4倍にして年間100回にし、最終的には年間最大456回の打ち上げを行うことを望んでいる。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f07\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-10-1c3a72c9811e580a",
+      "event_id": "g014",
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
@@ -4540,43 +4932,43 @@
       "category": "日本経済",
       "request_id": "japan_economy-01-f9791c6431e25661",
       "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"27年度の家計負担増は1人1.8万円に 消費税減税で物価上昇率は1.39％へ減速\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e006:f12\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"27年度の家計負担増は1人1.8万円に 消費税減税で物価上昇率は1.39％へ減速\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e006:f11\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-01-2233dd1b7a44c6c1",
       "event_id": "g001",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"北方華創、850億元の受注残を背景に西側規制の壁を内側から突破\", \"reasons\": [\"macro_subject_relevance\", \"summary_repetition\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e006:f01\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"北方華創、850億元の受注残を背景に西側規制の壁を内側から突破\", \"reasons\": [\"macro_subject_relevance\", \"summary_repetition\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-01-2233dd1b7a44c6c1",
       "event_id": "g002",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"アブダビはエネルギー、製造、テクノロジー、金融サービス分野における対中二方向投資の機会を拡大するとみなしている\", \"reasons\": [\"unsupported_title\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-02-fee129a726593d14",
       "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"米国、電池関連製品に対する国家安全保障調査を開始\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-02-fee129a726593d14",
       "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"カナダとインド、包括的経済連携協定（CEPA）を締結\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-02-fee129a726593d14",
       "event_id": "g009",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"米中貿易休戦が1月10日を超えて延長される\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 7, \"text\": \"Textiles ABB sees 30% energy saving potential for Indian textile mills Textiles Germany's Mayer & Cie unveils four machine lines at ITMA Asia 2026 Press Release Letter to Editor RSS Feed Search Companies Submit your press release on editorial@ Letter To Editor Search Companies Type Name Search Editor’s Pick Textiles India, Canada conclude CEPA talks, target $50.2 bn trade by 2030 Dec 13, 2026 3 min read Textiles US textile & apparel imports volume down 6.3% in Jan-Oct Dec 13, 2026 2 min read Tex\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-03-a96cec0c76221d08",
       "event_id": "g015",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"華為技術、米国規制下で昇騰AIチップ出荷を5年で10倍に増やす計画\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_summary_point\"], \"unsupported_facts\": [\"2025年にHuaweiは880億元以上の収益を記録した。\", \"これは、米国が収益の高い携帯電話や国際事業に初めて制裁を課した2020年に設定されたHuaweiの前の収益記録である891億元を上回るものである。\"], \"unsupported_point_indexes\": [1, 2], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f02\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
@@ -4587,20 +4979,14 @@
     {
       "category": "アジア経済",
       "request_id": "asia-03-a96cec0c76221d08",
-      "event_id": "g016",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"米国、NVIDIA Blackwellチップの中国向け輸出禁止を含む国防権限法案に向けた議会審議を開始\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"米国議会は2027会計年度国防権限法の上院・下院草案において、12月8日から9日にかけて3つの別個の法案を盛り込んだ。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e006:f03\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "アジア経済",
-      "request_id": "asia-03-a96cec0c76221d08",
       "event_id": "g011",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f01, e001:f02, e001:f03"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-03-a96cec0c76221d08",
       "event_id": "g010",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"EU理事会、インドとのFTA承認。水素バレー協力やシップリサイクル施設認定も\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
@@ -4612,7 +4998,7 @@
       "category": "アジア経済",
       "request_id": "asia-04-08f139564ba916f8",
       "event_id": "g017",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g017\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g017\", \"title\": \"米国、AIチップの遠隔利用規制を強化、中国向け海外データセンターの計算能力に上限を設定\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "北米経済",
@@ -4624,14 +5010,14 @@
       "category": "北米経済",
       "request_id": "north_america-02-1f0583c8ada2798c",
       "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"Affirm、FDICの承認を得て独自銀行を設立へ\", \"reasons\": [\"invalid_summary_point\", \"macro_subject_relevance\", \"unsupported_summary_point\"], \"unsupported_facts\": [\"連邦準備制度理事会は水曜日、基準金利を0.25%引き上げ、4%から4.25%の範囲に設定し、来年はさらに引き上げる可能性があることを示唆した。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [{\"point\": 5, \"text\": \"FDICの承認は条件付きである。\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f03\", \"e001:f11\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "宇都宮ブレックス",
       "request_id": "brex-01-60bcb68e0b06fbaf",
       "event_id": "g001",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"宇都宮ブレックス、12月12日の試合で「わくわくX'masプレミアムくじ」を開催\", \"reasons\": [\"unchanged_previous_issue_copy\"]}], \"unpublishable_items\": []}"
+      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f01, e001:f10, e001:f11"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 6件、Honda 2件、F1 5件、SpaceX 6件、日本経済 2件、アジア経済 12件、北米経済 2件、宇都宮ブレックス 1件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 5件、F1 4件、SpaceX 6件、日本経済 2件、アジア経済 11件、北米経済 2件、宇都宮ブレックス 1件。"
 }
