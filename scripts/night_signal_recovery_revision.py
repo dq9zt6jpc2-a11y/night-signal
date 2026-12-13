@@ -99,6 +99,43 @@ def direct_source_bytes(category, url, registry, limit=2_000_000):
             return raw, response.headers.get("Content-Type",""), resolved
 
 
+LISTING_DATE_CONTRACT = "night-signal-publisher-listing-date-v1"
+
+
+def publisher_listing_date(category, row, resolved, document_digest, now):
+    """Use a declared issuer's current listing only if URL, title, time, and bytes agree."""
+    # Import on use: the independent reader also reuses direct_source_bytes.
+    from night_signal_prepublication_recovery import CATEGORY, INDEX, ReleaseRows
+    from night_signal_independent_coverage import canonical, fetch, instant
+
+    proof = row.get("publisher_listing_date_proof")
+    if (not isinstance(proof,dict) or proof.get("contract")!=LISTING_DATE_CONTRACT
+            or category!=CATEGORY or proof.get("index_url")!=INDEX
+            or proof.get("document_sha256")!=document_digest
+            or set(proof)!={"contract","index_url","document_sha256","published_at"}):
+        raise ValueError("invalid publisher listing date proof")
+    key=canonical(row["url"])
+    if not key or canonical(resolved)!=key:
+        raise ValueError("publisher listing url and captured document do not match")
+    try:
+        at=instant(proof["published_at"])
+    except (ValueError,OverflowError) as exc:
+        raise ValueError("publisher listing requires an exact dated timestamp") from exc
+    if (now.tzinfo is None or at>now or at.date().isoformat()!=row["published_date"]):
+        raise ValueError("publisher listing timestamp is future or does not match the requested date")
+    index=fetch(INDEX)
+    parser=ReleaseRows()
+    parser.feed(index.decode("utf-8"))
+    parser.close()
+    observed={(title, stamp) for url, title, stamp in parser.rows if canonical(url)==key}
+    if observed!={(row["title"],proof["published_at"])}:
+        raise ValueError("publisher listing does not independently bind title and publication time")
+    return at.date(), {"contract":LISTING_DATE_CONTRACT,"index_url":INDEX,
+                       "index_sha256":hashlib.sha256(index).hexdigest(),
+                       "document_sha256":document_digest,"published_at":proof["published_at"],
+                       "revalidated_at_jst":now.astimezone(JST).isoformat()}
+
+
 def acquire(category, row, registry, issue, now):
     url = row["url"]
     publisher = source_for(category, url, registry)
@@ -108,6 +145,17 @@ def acquire(category, row, registry, issue, now):
     title, body = core.page_text(raw, content_type, full=True)
     body = core.clean_extracted_body_v2(body)
     published = core.embedded_document_date(raw.decode("utf-8", errors="ignore"))
+    document_digest = hashlib.sha256(raw).hexdigest()
+    listing = None
+    if "publisher_listing_date_proof" in row:
+        document_title = re.sub(r"\s*[|｜]\s*OpenAI\s*$", "", title or "", flags=re.I).strip()
+        if (core.normalized_ocr_digits(document_title).casefold()
+                != core.normalized_ocr_digits(row["title"]).casefold()):
+            raise ValueError("official document title differs from the independently listed title")
+        listing_day, listing = publisher_listing_date(category, row, resolved, document_digest, now)
+        if published and published != listing_day:
+            raise ValueError("document and publisher listing publication dates disagree")
+        published = listing_day
     if not published or published.isoformat() != row["published_date"]:
         raise ValueError("official publication date must be extractable and match the request")
     issue_day = date.fromisoformat(issue)
@@ -124,8 +172,10 @@ def acquire(category, row, registry, issue, now):
         "article_body_policy": core.ARTICLE_BODY_POLICY_V2,
         "body_transport_limit_reached": False, "watch_topic_ids": row["watch_topic_ids"],
         "late_acquired_at_jst": now.isoformat(),
-        "late_document_sha256": hashlib.sha256(raw).hexdigest(),
+        "late_document_sha256": document_digest,
     }
+    if listing is not None:
+        record["late_publisher_listing_date_proof"] = listing
     if (not core.actual_article_body(record) or
             not core.category_identity_ok(category, title, body)):
         raise ValueError("unusable or irrelevant official source body")
@@ -190,6 +240,18 @@ def verify_delta(base, revised, issue, base_sha):
             not core.actual_article_body(record)):
             raise ValueError("late primary document is not a complete body with provenance")
         source_for(category, record["url"], core.load_object(core.SOURCE_CONFIG))
+        listing = record.get("late_publisher_listing_date_proof")
+        if listing is not None:
+            from night_signal_prepublication_recovery import CATEGORY, INDEX
+            from night_signal_independent_coverage import instant
+            if (not isinstance(listing,dict) or category!=CATEGORY or listing.get("index_url")!=INDEX
+                    or listing.get("contract")!=LISTING_DATE_CONTRACT
+                    or listing.get("document_sha256")!=digest
+                    or not re.fullmatch(r"[0-9a-f]{64}", str(listing.get("index_sha256")))
+                    or instant(listing["published_at"]).date().isoformat()!=record["published_date"]
+                    or listing.get("revalidated_at_jst")!=metadata["acquired_at_jst"]
+                    or instant(listing["published_at"])>instant(listing["revalidated_at_jst"])):
+                raise ValueError("publisher listing proof does not bind the captured document version")
         published = date.fromisoformat(record["published_date"])
         issue_day = date.fromisoformat(issue)
         if not issue_day - timedelta(days=1) <= published <= issue_day:
