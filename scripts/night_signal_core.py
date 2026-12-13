@@ -2626,20 +2626,24 @@ def verified_honda_appointment_reader_conflict(category, issue_date, title, poin
 
 def verified_feed_launch_title(category, title, record):
     """Accept a first-party launch headline only with the same action in its body."""
-    if (record.get("official_rss_verify_article") is not True
-            or record.get("verification_method") != "direct_fetch"
+    if (record.get("verification_method") != "direct_fetch"
             or record.get("source_class") != "official"
             or record.get("article_body_policy") != ARTICLE_BODY_POLICY_V2
             or not actual_article_body(record)):
         return False
-    primary = record.get("publisher_url", "")
-    target = urllib.parse.urlsplit(record.get("url", ""))
-    source = next((row for candidates in configured_official_depth_sources().get(category.get("label"), {}).values()
-                   for row in candidates if row.get("url") == primary and row.get("official_rss_verify_article")), None)
-    if (not source or target.scheme != "https"
-            or target.netloc != urllib.parse.urlsplit(primary).netloc
-            or not target.path.startswith(source["official_rss_article_prefix"])):
-        return False
+    if record.get("official_rss_verify_article") is True:
+        primary = record.get("publisher_url", "")
+        target = urllib.parse.urlsplit(record.get("url", ""))
+        source = next((row for candidates in configured_official_depth_sources().get(category.get("label"), {}).values()
+                       for row in candidates if row.get("url") == primary and row.get("official_rss_verify_article")), None)
+        if (not source or target.scheme != "https"
+                or target.netloc != urllib.parse.urlsplit(primary).netloc
+                or not target.path.startswith(source["official_rss_article_prefix"])):
+            return False
+    else:
+        from night_signal_release_routes import allowed_listing_record
+        if not allowed_listing_record(category.get("label"), record):
+            return False
     normalize = lambda t: " ".join(unicodedata.normalize("NFKC", t).casefold().split())
     head = normalize(title).rsplit(" | ", 1)[0]
     match = re.fullmatch(r"(introducing|announcing|launching) (.{3,125})", head)

@@ -99,7 +99,7 @@ def direct_source_bytes(category, url, registry, limit=2_000_000):
             return raw, response.headers.get("Content-Type",""), resolved
 
 
-LISTING_DATE_CONTRACT = "night-signal-publisher-listing-date-v1"
+from night_signal_release_routes import LISTING_DATE_CONTRACT
 
 
 def publisher_listing_date(category, row, resolved, document_digest, now):

@@ -353,5 +353,33 @@ class VerifiedRssBodyTest(unittest.TestCase):
 
 
 
+class IndependentListingAdmission(unittest.TestCase):
+    def test_body_confirmed_meets_same_material_gate_without_relabeling_as_rss(self):
+        from night_signal_release_routes import LISTING_DATE_CONTRACT,RESEARCH_RELEASE_INDEX
+        category=next(x for x in core.category_contracts() if x["label"]=="OpenAI")
+        day="2026-12-13"
+        checked=day+"T13:30:00+09:00"
+        rec={"source_class":"official","url":"https://openai.com/index/relay-platform/",
+             "observed":True,"verification_method":"direct_fetch","published_date":day,
+             "title":"Introducing Relay developer platform | OpenAI",
+             "article_body_policy":core.ARTICLE_BODY_POLICY_V2,
+             "excerpt":("We’re introducing Relay developer platform today. "
+                         "The OpenAI API includes a staged deployment with trace access for eligible teams. "
+                         "Existing accounts retain their current limits until a separate notice."),
+             "late_document_sha256":"a"*64,"late_acquired_at_jst":checked,
+             "late_publisher_listing_date_proof":{"contract":LISTING_DATE_CONTRACT,
+                 "index_url":RESEARCH_RELEASE_INDEX,"document_sha256":"a"*64,
+                 "index_sha256":"b"*64,"published_at":day+"T01:00:00Z","revalidated_at_jst":checked}}
+        self.assertTrue(core.verified_feed_launch_title(category,rec["title"],rec))
+        self.assertNotIn("official_rss_verify_article",rec)
+        for patch in ({"document_sha256":"f"*64},{"index_url":"https://other.example/list/"},
+                      {"published_at":None},{"published_at":day+"T18:00:00Z"}):
+            changed=rec|{"late_publisher_listing_date_proof":rec["late_publisher_listing_date_proof"]|patch}
+            self.assertFalse(core.verified_feed_launch_title(category,rec["title"],changed))
+        rumor=rec|{"excerpt":rec["excerpt"].replace("We’re introducing","We are considering")}
+        self.assertFalse(core.verified_feed_launch_title(category,rec["title"],rumor))
+        wrong_origin=rec|{"url":"https://other.example/index/relay-platform/"}
+        self.assertFalse(core.verified_feed_launch_title(category,rec["title"],wrong_origin))
+
 if __name__ == "__main__":
     unittest.main()
