@@ -19,10 +19,11 @@ from zoneinfo import ZoneInfo
 import night_signal_core as core
 from night_signal_independent_coverage import canonical, fetch, instant
 from night_signal_recovery_revision import direct_source_bytes
+from night_signal_release_routes import RESEARCH_RELEASE_INDEX
 from night_signal_v3_ledger import load, check_date
 
 JST = ZoneInfo("Asia/Tokyo")
-INDEX = "https://openai.com/research/index/release/"
+INDEX = RESEARCH_RELEASE_INDEX
 CATEGORY = "OpenAI"
 MAX_CAPTURE = 2
 SCHEMA = "night-signal-prepublication-recovery-v1"
