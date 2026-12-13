@@ -17,6 +17,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from night_signal_core import record_evidence_depth, record_public_title
 from night_signal_calendar_coverage import bls_expected
+from publication_timing import load_policy
 
 ROUTES = (
     ("openai-product", "OpenAI", "https://openai.com/news/product-releases/?display=list", "/index/"),
@@ -161,7 +162,7 @@ def acquisition(key, by_key):
     return "release_present_material_body"
 
 
-def from_sealed(root, issue, expected_digest, *, fetch_index=fetch):
+def from_sealed(root, issue, expected_digest, *, fetch_index=fetch, now=None):
     base = {"issue_date": issue, "scope": "configured_official_index_only",
             "independent_web_coverage": "not_proven", "candidate_and_reader_matching": "not_measured"}
     if not re.fullmatch(r"20\d{2}-\d{2}-\d{2}", str(issue)):
@@ -185,19 +186,33 @@ def from_sealed(root, issue, expected_digest, *, fetch_index=fetch):
     except (OSError, TypeError, ValueError, KeyError, OverflowError):
         return {**base, "status":"unverified_collection_window"}
 
+    policy = load_policy()
+    deadline = datetime.combine(issue_day, policy.publication_deadline, ZoneInfo(policy.timezone))
+    clock = now or (lambda: datetime.now(timezone.utc))
+    post_seal = {"start_exclusive":end.isoformat(), "deadline_inclusive":deadline.isoformat(),
+                 "scope":"configured_official_indexes_only",
+                 "candidate_and_reader_matching":"not_measured",
+                 "independent_web_coverage":"not_proven", "routes":[]}
     outcomes = []
     for route, category, index, prefix in ROUTES:
         row = {"route": route, "category": category, "index_url": index}
         section = evidence.get("categories", {}).get(category)
+        post = {**row, "status":"not_measured", "releases":None}
+        post_seal["routes"].append(post)
         if not isinstance(section, dict) or not isinstance(section.get("records"), list):
             outcomes.append({**row, "status":"unverified_category", "releases":None})
+            post["status"] = "unverified_category"
             continue
         try:
             index_bytes = fetch_index(index)
+            observed = clock()
+            if observed.utcoffset() is None:
+                raise ValueError("unverified_index_observation_time")
             hits, gaps, dates_count, hits_count = pick_releases(index_bytes, index, prefix, start, end)
         except (URLError, OSError, ValueError, OverflowError) as exc:
             outcomes.append({**row, "status":"index_unavailable", "error_type":type(exc).__name__,
                              "http_status":getattr(exc, "code", None), "releases":None})
+            post.update(status="index_unavailable", http_status=getattr(exc,"code",None))
             continue
         records = acquisition_index(section["records"])
         results = [{"url":url, "released_at":when.isoformat(), "acquisition":acquisition(key, records)}
@@ -205,12 +220,37 @@ def from_sealed(root, issue, expected_digest, *, fetch_index=fetch):
         outcomes.append({**row, "status":"partial_index" if gaps else "checked_index_only",
                          "gaps":gaps, "dated_rows": dates_count, "in_window_rows":hits_count,
                          "index_sha256":sha256(index_bytes).hexdigest(),
-                         "index_read_at":datetime.now(timezone.utc).isoformat(), "releases":results})
+                         "index_read_at":observed.isoformat(), "releases":results})
+        post.update(index_sha256=outcomes[-1]["index_sha256"], index_read_at=observed.isoformat())
+        if end > deadline:
+            post["status"] = "seal_after_deadline"
+        elif end == deadline:
+            post["status"] = "empty_time_window"
+        elif observed <= end:
+            post["status"] = "window_not_yet_observable"
+        else:
+            # Reuse the same bytes, never perform an extra website request.
+            upper = min(deadline, observed)
+            late, late_gaps, _, late_count = pick_releases(index_bytes, index, prefix, end, upper)
+            if observed < deadline:
+                late_gaps.append("observed_before_deadline")
+            post.update(status="partial_index" if late_gaps else "checked_index_only",
+                        observed_through=upper.isoformat(), gaps=late_gaps,
+                        in_window_rows=late_count,
+                        releases=[{"url":url, "released_at":when.isoformat(),
+                                   "acquisition_in_sealed_evidence":acquisition(key,records)}
+                                  for key,url,when in late])
     north_america = evidence.get("categories", {}).get("北米経済")
     if isinstance(north_america, dict) and isinstance(north_america.get("records"), list):
         bls_records = acquisition_index(north_america["records"])
-        outcomes.extend(bls_expected(start, end, fetch_index, lambda url: acquisition(canonical(url), bls_records)))
+        bls_rows = bls_expected(start, end, fetch_index, lambda url: acquisition(canonical(url), bls_records))
+        outcomes.extend(bls_rows)
+        # Verification of later BLS documents would require extra network work.
+        # Do not imply that the pre-seal calendar coverage extends to 19:00.
+        post_seal["routes"].extend({"route": row["route"], "category":row["category"],
+                                    "index_url":row["index_url"], "status":"not_measured", "releases":None}
+                                   for row in bls_rows)
     return {**base, "status":"scope_limited_audit", "evidence_sha256":actual,
             "previous_seal_sha256":sha256(raw_prior).hexdigest(),
             "window_start_exclusive":start.isoformat(), "window_end_inclusive":end.isoformat(),
-            "routes":outcomes}
+            "routes":outcomes, "post_seal_through_deadline":post_seal}
