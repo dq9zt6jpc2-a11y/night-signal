@@ -366,21 +366,106 @@ def ontime_reader_receipt(row, issue):
     return observed <= datetime.combine(day, policy.publication_deadline, zone)
 
 
+def reader_version(row, issue):
+    """An early receipt is not interchangeable with another reader/editor revision."""
+    if not verified_reader_receipt(row, issue):
+        return None
+    files = row["verified_files_sha256"]
+    if any(not isinstance(k,str) or not isinstance(v,str) or not re.fullmatch(r"[0-9a-f]{64}",v)
+           for k,v in files.items()):
+        return None
+    physical = tuple(sorted(files.items()))
+    chain = row.get("edition_chain")
+    if chain is None:
+        # Only legacy-to-legacy physical equality; never upgrade it to a
+        # proof for a modern bound edition or a Vision-complete result.
+        return ("legacy_reader_files",physical)
+    if (not isinstance(chain,dict) or chain.get("issue_date")!=issue
+            or chain.get("artifact_state")!="bound"):
+        return None
+    names = {"evidence.json","editor_packet.json","editor_review.json","issue.json"}
+    binding = chain.get("artifact_binding")
+    hashes = binding.get("sha256") if isinstance(binding,dict) else None
+    if (not isinstance(hashes,dict) or binding.get("issue_date")!=issue or set(hashes)!=names
+            or any(not isinstance(v,str) or not re.fullmatch(r"[0-9a-f]{64}",v) for v in hashes.values())):
+        return None
+    return ("bound_edition",physical,tuple(sorted(hashes.items())))
+
+
+def _earliest(rows, issue, predicate):
+    candidates = [datetime.fromisoformat(row["confirmed_at"]) for row in rows if predicate(row,issue)]
+    return min(candidates).isoformat() if candidates else None
+
+
 def release_status(current, feedback):
-    """A later audit must never turn a missed deadline or provisional edition into success."""
-    issue = current.get("issue_date") if isinstance(current, dict) else None
-    if not isinstance(issue, str) or not verified_reader_receipt(current, issue):
-        return {"edition_complete": False, "pending_editorial_events": None,
-                "confirmed_complete_by_deadline": False}
-    complete = complete_reader_receipt(current, issue)
-    history = (feedback or {}).get("reader_verifications", [])
-    if not isinstance(history, list):
-        history = []
-    candidates = [current, (feedback or {}).get("first_reader_verification"), *history]
-    deadline_met = any(ontime_reader_receipt(row, issue) for row in candidates)
-    return {"edition_complete": complete,
-            "pending_editorial_events": current.get("pending_editorial_events"),
-            "confirmed_complete_by_deadline": complete and deadline_met}
+    """Distinguish first observation, current exact-version timing and editorial status."""
+    issue = current.get("issue_date") if isinstance(current,dict) else None
+    if not isinstance(issue,str) or not verified_reader_receipt(current,issue):
+        return {"edition_complete":False,"pending_editorial_events":None,
+                "confirmed_complete_by_deadline":False,"editor_current_version_ontime":False,"first_reader_seen_at":None,
+                "first_editor_resolved_reader_seen_at":None}
+    complete = complete_reader_receipt(current,issue)
+    feedback = feedback if isinstance(feedback,dict) else {}
+    history = feedback.get("reader_verifications")
+    rows = [current,feedback.get("first_reader_verification"),*(history if isinstance(history,list) else [])]
+    legacy_deadline_met=any(ontime_reader_receipt(row,issue) for row in rows)
+    current_observed=datetime.fromisoformat(current["confirmed_at"])
+    rows=[row for row in rows if verified_reader_receipt(row,issue)
+          and datetime.fromisoformat(row["confirmed_at"])<=current_observed]
+    version = reader_version(current,issue)
+    current_revision_ontime = version is not None and any(
+        ontime_reader_receipt(row,issue) and reader_version(row,issue)==version
+        for row in rows
+    )
+    return {"edition_complete":complete,"pending_editorial_events":current.get("pending_editorial_events"),
+            # Preserve existing control semantics until the advisory contract
+            # earns a separate, authorized production cutover.
+            "confirmed_complete_by_deadline":complete and legacy_deadline_met,
+            "editor_current_version_ontime":complete and current_revision_ontime,
+            "first_reader_seen_at":_earliest(rows,issue,verified_reader_receipt),
+            "first_editor_resolved_reader_seen_at":_earliest(rows,issue,complete_reader_receipt)}
+
+
+def vision_acceptance(current, status, coverage_work=None):
+    """Already-proven deficits and unmeasured dimensions are never a pass."""
+    chain = current.get("edition_chain") if isinstance(current,dict) else None
+    chain = chain if isinstance(chain,dict) else {}
+    coverage = chain.get("coverage")
+    coverage_state = coverage.get("state") if isinstance(coverage,dict) else None
+    failed, unknown = [], []
+    if status.get("pending_editorial_events") is None:
+        unknown.append("candidate_reconciliation")
+    elif status["pending_editorial_events"] != 0:
+        failed.append("unresolved_editorial_events")
+    if coverage_state=="known_gaps":
+        categories=coverage.get("categories")
+        if isinstance(categories,dict) and any(isinstance(row,dict)
+                and type(row.get("missing_official_results")) is int and row["missing_official_results"]>0
+                for row in categories.values()):
+            failed.append("known_unreported_official_results")
+        unknown.append("internal_theme_coverage")
+    elif coverage_state!="no_internal_gaps_reported":
+        unknown.append("internal_theme_coverage")
+    if isinstance(coverage_work,dict) and coverage_work.get("status")=="bound":
+        categories=coverage_work.get("categories")
+        if isinstance(categories,dict) and any(isinstance(row,dict) and
+                (row.get("unresolved_query_observations") or row.get("unresolved_collected_body_urls"))
+                for row in categories.values()):
+            unknown.append("open_collection_or_body_work")
+    if chain.get("artifact_state")!="bound":
+        unknown.append("exact_edition_binding")
+    issue = chain.get("issue_date")
+    if not isinstance(issue,str) or not reader_version(current,issue):
+        unknown.append("same_version_reader_receipt")
+    if status.get("editor_current_version_ontime") is not True:
+        unknown.append("editor_resolved_same_version_by_deadline")
+    # No matching production attestation yet covers all official sources,
+    # actual reader card provenance, and meaning-level quality for this issue.
+    # A scoped independent comparison or a green publisher is not that proof.
+    unknown.extend(("independent_all_mandatory_themes_and_results","semantic_accuracy_and_event_dedup"))
+    return {"schema":"night-signal-vision-acceptance-v1",
+            "state":"failed" if failed else "unverified",
+            "accepted":False,"failed":failed,"unverified":unknown}
 
 
 def published_independent_run_id(current, feedback):
@@ -513,6 +598,15 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
         feedback = remote_json(repository, f"night-signal-feedback-{issue_date}", f"cloud-feedback/{issue_date}/status.json")
         result.update(release_status(current_receipt, feedback))
         result["coverage_work"] = verified_coverage_work(ROOT, issue_date, current_receipt)
+        result["vision_acceptance"] = vision_acceptance(current_receipt, result, result["coverage_work"])
+        from night_signal_vision_certification import certify_day
+        history = (feedback or {}).get("vision_reader_verifications")
+        if not isinstance(history,list):
+            history = (feedback or {}).get("reader_verifications")
+        result["vision_certification"] = certify_day(issue_date,
+            [current_receipt,(feedback or {}).get("first_reader_verification"),
+             *(history if isinstance(history,list) else [])],
+            evaluated_at=datetime.now(ZoneInfo("Asia/Tokyo")),scope_plan_sha=None)
         result["published_independent_run_id"] = published_independent_run_id(current_receipt, feedback)
         # An interactive correction is not an independent editor checkpoint.
         # Never reuse an old model artifact to undo a reader-verified correction.
@@ -564,6 +658,10 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
         }
     )
     result.update(release_status({}, None))
+    result["vision_acceptance"] = vision_acceptance({}, result)
+    from night_signal_vision_certification import certify_day
+    result["vision_certification"] = certify_day(issue_date,[],
+        evaluated_at=datetime.now(ZoneInfo("Asia/Tokyo")),scope_plan_sha=None)
     from night_signal_edition_chain import report as edition_chain_report
     result["edition_chain"] = (current_receipt.get("edition_chain")
                                or edition_chain_report(ROOT / "state" / issue_date, issue_date))

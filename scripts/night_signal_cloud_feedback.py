@@ -212,15 +212,26 @@ def retain_reader_verifications(payload: dict[str, Any], previous: dict[str, Any
         previous.get("first_reader_verification"),
         payload.get("first_reader_verification"),
     ]
+    exact = []
+    def identity(row):
+        chain = row.get("edition_chain")
+        binding = chain.get("artifact_binding") if isinstance(chain,dict) else None
+        return (row["verified_files_sha256"],binding,row.get("edition_complete"),
+                row.get("pending_editorial_events"))
+
+    ordered = sorted((entry for entry in candidates if entry),
+                     key=lambda entry: datetime.fromisoformat(entry["confirmed_at"]))
+    older_exact=previous.get("vision_reader_verifications")
+    exact_candidates=sorted(ordered+([row for row in older_exact if row] if isinstance(older_exact,list) else []),
+                            key=lambda entry: datetime.fromisoformat(entry["confirmed_at"]))
+    for entry in exact_candidates:
+        if not any(identity(saved)==identity(entry) for saved in exact):
+            exact.append(entry)
+    if exact:
+        payload["vision_reader_verifications"]=exact
     versions = []
-    for entry in sorted(
-        (entry for entry in candidates if entry),
-        key=lambda entry: datetime.fromisoformat(entry["confirmed_at"]),
-    ):
-        if not any(
-            saved["verified_files_sha256"] == entry["verified_files_sha256"]
-            for saved in versions
-        ):
+    for entry in ordered:
+        if not any(saved["verified_files_sha256"]==entry["verified_files_sha256"] for saved in versions):
             versions.append(entry)
     if versions:
         payload["first_reader_verification"] = versions[0]
