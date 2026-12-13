@@ -213,13 +213,18 @@ def retain_reader_verifications(payload: dict[str, Any], previous: dict[str, Any
         payload.get("first_reader_verification"),
     ]
     versions = []
+    def identity(row):
+        chain = row.get("edition_chain")
+        binding = chain.get("artifact_binding") if isinstance(chain,dict) else None
+        return (row["verified_files_sha256"],binding,row.get("edition_complete"),
+                row.get("pending_editorial_events"))
+
     for entry in sorted(
         (entry for entry in candidates if entry),
         key=lambda entry: datetime.fromisoformat(entry["confirmed_at"]),
     ):
         if not any(
-            saved["verified_files_sha256"] == entry["verified_files_sha256"]
-            for saved in versions
+            identity(saved) == identity(entry) for saved in versions
         ):
             versions.append(entry)
     if versions:

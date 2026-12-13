@@ -37,6 +37,7 @@ jobs:
         run: |
           bash -n scripts/recover_release_checkpoint.sh
           python3 scripts/night_signal_operational_audit.py --self-test
+          python3 scripts/test_night_signal_vision_acceptance.py
           python3 scripts/publication_origin.py --self-test
           python3 scripts/publication_collection_trigger.py --self-test
           python3 scripts/night_signal_run_guard.py --self-test
