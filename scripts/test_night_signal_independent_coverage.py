@@ -9,6 +9,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 
 from night_signal_independent_coverage import from_sealed, pick_releases, ROUTES, instant
+from night_signal_calendar_coverage import bls_expected, anchored_release
 
 DAY = "2026-12-12"
 PRIOR = "2026-12-11"
@@ -128,6 +129,62 @@ class IndependentCoverageTest(unittest.TestCase):
         self.assertIn("index_does_not_reach_start_of_window",row["gaps"])
         self.assertEqual(len(row["releases"]),50)
         self.assertEqual(row["in_window_rows"],51)
+
+class BLSCategoryTest(unittest.TestCase):
+    def setUp(self):
+        self.start = instant("2026-12-10T20:15:15+09:00")
+        self.end = instant("2026-12-11T13:26:28+09:00")
+        self.day = "Thursday, December 10, 2026"
+        self.calendar = (
+            '<tr><td class="date-cell">' + self.day + '</td><td class="time-cell">08:30 AM</td>'
+            '<td class="desc-cell"><strong>Consumer Price Index</strong> for November 2026</td></tr>'
+            '<tr><td class="date-cell">' + self.day + '</td><td class="time-cell">08:30 AM</td>'
+            '<td class="desc-cell"><strong>Real Earnings</strong> for November 2026</td></tr>'
+        ).encode()
+
+    def release(self, name, clock="8:30", reverse=False):
+        leader = "USDL-26-1764 " if reverse else ""
+        trailer = "" if reverse else " USDL-26-1764"
+        return (f"<h1>{name} News Release</h1><PRE>Transmission embargoed until {leader}"
+                f"{clock} a.m. (ET) {self.day}{trailer}\n</PRE>").encode() + bytes([150])
+
+    def test_actual_header_order_variants_and_non_utf8_after_header(self):
+        when = instant("2026-12-10T08:30:00-05:00")
+        self.assertTrue(anchored_release(self.release("Consumer Price Index"), "Consumer Price Index", when))
+        self.assertTrue(anchored_release(self.release("Real Earnings", reverse=True), "Real Earnings", when))
+        self.assertFalse(anchored_release(self.release("Real Earnings"), "Consumer Price Index", when))
+        self.assertFalse(anchored_release(self.release("Consumer Price Index", "9:30"), "Consumer Price Index", when))
+
+    def test_calendar_needs_document_before_calling_it_missing(self):
+        seen = []
+        def fetch(url):
+            seen.append(url)
+            if "/schedule/" in url:
+                return self.calendar
+            if "/cpi_" in url:
+                return self.release("Consumer Price Index")
+            raise HTTPError(url, 404, "not yet available", None, None)
+        rows = bls_expected(self.start, self.end, fetch, lambda _: "release_url_absent")
+        self.assertEqual(len(seen), 3)
+        self.assertEqual(rows[0]["status"], "partial_index")
+        self.assertEqual(rows[0]["releases"][0]["acquisition"], "release_url_absent")
+        self.assertEqual(rows[0]["releases"][1]["acquisition"], "unverified_release")
+
+    def test_nonmatching_header_or_published_date_never_becomes_proof(self):
+        found = bls_expected(self.start, self.end,
+                             lambda url:self.calendar if "/schedule/" in url else self.release("Consumer Price Index","9:30"),
+                             lambda _: self.fail("do not compare an unverified release"))
+        self.assertTrue(all(r["acquisition"]=="unverified_release" for r in found[0]["releases"]))
+
+    def test_calendar_only_examines_releases_before_the_exact_cutoff(self):
+        count = []
+        def fetch(url):
+            count.append(url)
+            return self.calendar
+        before_east = instant("2026-12-10T22:29:59+09:00")
+        rows = bls_expected(self.start, before_east, fetch, lambda _: self.fail("too late"))
+        self.assertEqual(len(count), 1)
+        self.assertEqual(rows[0]["releases"], [])
 
 if __name__ == "__main__":
     unittest.main()

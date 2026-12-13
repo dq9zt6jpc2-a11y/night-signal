@@ -16,6 +16,7 @@ from urllib.parse import urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from night_signal_core import record_evidence_depth, record_public_title
+from night_signal_calendar_coverage import bls_expected
 
 ROUTES = (
     ("openai-product", "OpenAI", "https://openai.com/news/product-releases/?display=list", "/index/"),
@@ -139,6 +140,27 @@ def pick_releases(raw, index, prefix, start, end):
     return hits[:MAX_RESULTS], gaps, len(dates), len(hits)
 
 
+def acquisition_index(records):
+    by_key = {}
+    for record in records:
+        for field in ("url", "resolved_url", "publisher_url"):
+            if key := canonical(record.get(field)):
+                by_key.setdefault(key, []).append(record)
+    return by_key
+
+
+def acquisition(key, by_key):
+    matched = by_key.get(key, ())
+    observed = [r for r in matched if r.get("observed") is True]
+    if not matched:
+        return "release_url_absent"
+    if not observed:
+        return "release_attempted_not_observed"
+    if not any(record_evidence_depth(record_public_title(r), r) == "body" for r in observed):
+        return "release_present_no_material_body"
+    return "release_present_material_body"
+
+
 def from_sealed(root, issue, expected_digest, *, fetch_index=fetch):
     base = {"issue_date": issue, "scope": "configured_official_index_only",
             "independent_web_coverage": "not_proven", "candidate_and_reader_matching": "not_measured"}
@@ -177,28 +199,17 @@ def from_sealed(root, issue, expected_digest, *, fetch_index=fetch):
             outcomes.append({**row, "status":"index_unavailable", "error_type":type(exc).__name__,
                              "http_status":getattr(exc, "code", None), "releases":None})
             continue
-        records = {}
-        for record in section["records"]:
-            for field in ("url", "resolved_url", "publisher_url"):
-                if key := canonical(record.get(field)):
-                    records.setdefault(key, []).append(record)
-        results = []
-        for key, url, when in hits:
-            matched = records.get(key, ())
-            observed = [r for r in matched if r.get("observed") is True]
-            if not matched:
-                result = "release_url_absent"
-            elif not observed:
-                result = "release_attempted_not_observed"
-            elif not any(record_evidence_depth(record_public_title(r), r) == "body" for r in observed):
-                result = "release_present_no_material_body"
-            else:
-                result = "release_present_material_body"
-            results.append({"url":url, "released_at":when.isoformat(), "acquisition":result})
+        records = acquisition_index(section["records"])
+        results = [{"url":url, "released_at":when.isoformat(), "acquisition":acquisition(key, records)}
+                   for key, url, when in hits]
         outcomes.append({**row, "status":"partial_index" if gaps else "checked_index_only",
                          "gaps":gaps, "dated_rows": dates_count, "in_window_rows":hits_count,
                          "index_sha256":sha256(index_bytes).hexdigest(),
                          "index_read_at":datetime.now(timezone.utc).isoformat(), "releases":results})
+    north_america = evidence.get("categories", {}).get("北米経済")
+    if isinstance(north_america, dict) and isinstance(north_america.get("records"), list):
+        bls_records = acquisition_index(north_america["records"])
+        outcomes.extend(bls_expected(start, end, fetch_index, lambda url: acquisition(canonical(url), bls_records)))
     return {**base, "status":"scope_limited_audit", "evidence_sha256":actual,
             "previous_seal_sha256":sha256(raw_prior).hexdigest(),
             "window_start_exclusive":start.isoformat(), "window_end_inclusive":end.isoformat(),
