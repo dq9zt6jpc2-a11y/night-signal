@@ -126,12 +126,20 @@ def review_requests(
     categories = evidence.get("categories")
     if not isinstance(categories, dict):
         fail("Evidence categories must be an object")
-    for category in core.category_contracts():
+    from night_signal_subject_scope import START, routed_records
+    contracts = list(core.category_contracts())
+    routed = None
+    if issue_date >= START and all(isinstance(categories.get(c["label"]), dict)
+            and isinstance(categories[c["label"]].get("records"),list) for c in contracts):
+        routed = routed_records(categories, contracts, issue_date)
+    for category in contracts:
         label = str(category["label"])
         entry = categories.get(label)
         if not isinstance(entry, dict) or not isinstance(entry.get("records"), list):
             fail(f"Evidence records are missing: {label}")
         records = [record for record in entry["records"] if isinstance(record, dict)]
+        if routed is not None:
+            records = routed[label]
         previous_updates = editor.previous_category_updates(
             state_root,
             issue_date,
