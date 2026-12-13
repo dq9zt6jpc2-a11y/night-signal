@@ -253,17 +253,40 @@ def split_fact_windows(event, byte_target=18000):
     return windows
 
 
+def selection_batches(original, event, cache):
+    """Pack only uncached, distinct sources of one event, preserving order."""
+    def payload(rows):
+        return {**original, "payload": {**original["payload"], "events": [{**event, "evidence": rows}]}}
+    rows = []
+    for window in split_fact_windows(event):
+        row = window["evidence"][0]
+        if not re.search(r"\[e\d+:f\d+\]", row.get("body", "")):
+            continue
+        one = payload([row])
+        legacy = hashlib.sha256(json.dumps(one, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+        cached = cache is not None and (cache / f"{legacy}.json").is_file()
+        if rows and (cached or len(rows) >= 4 or any(r["id"] == row["id"] for r in rows)
+                     or len(json.dumps(payload(rows + [row]), ensure_ascii=False,
+                                       separators=(",", ":")).encode()) > 18000):
+            yield payload(rows)
+            rows = []
+        if cached:
+            yield one
+        else:
+            rows.append(row)
+    if rows:
+        yield payload(rows)
+
+
 def select_large_event(infer,message,event, *, cache=None):
     """Review every window once; only selected facts travel to consolidation."""
     original=json.loads(message)
     selected=set()
     required={ref for row in event["evidence"] for ref in row.get("required_fact_ids",[])}
-    for window in split_fact_windows(event):
-        row=window["evidence"][0]
-        ids=set(re.findall(r"\[(e\d+:f\d+)\]",row.get("body","")))
-        if not ids:
-            continue
-        payload={**original,"payload":{**original["payload"],"events":[window]}}
+    for payload in selection_batches(original, event, cache):
+        rows = payload["payload"]["events"][0]["evidence"]
+        by_source = [set(re.findall(r"\[(e\d+:f\d+)\]", row["body"])) for row in rows]
+        ids = set().union(*by_source)
         key=hashlib.sha256(json.dumps(payload,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
         saved=cache / f"{key}.json" if cache is not None else None
         result=None
@@ -271,12 +294,16 @@ def select_large_event(infer,message,event, *, cache=None):
             try: result=json.loads(saved.read_text())
             except (OSError,ValueError): pass
         if result is None:
-            result=infer('Return {"ids":[...]} only. Select every source fact material to a new decision, execution, result, number, condition, cause, counterevidence or essential context in this event. Compare previous_updates; do not select ads, navigation or mere old repeats. If unsure retain the fact. Never translate or summarize. Use only exact IDs in this window.',json.dumps(payload,ensure_ascii=False,separators=(",",":")))
+            result=infer('Return {"ids":[...]} only. Select every source fact material to a new decision, execution, result, number, condition, cause, counterevidence or essential context in this event. Compare previous_updates; do not select ads, navigation or mere old repeats. If unsure retain the fact. Never translate or summarize. Use only exact IDs in this window.' + (' Inspect every source independently and preserve each distinct update with its original IDs.' if len(rows)>1 else ''),json.dumps(payload,ensure_ascii=False,separators=(",",":")))
         refs=result.get("ids") if isinstance(result,dict) else None
         if not isinstance(refs,list) or any(not isinstance(ref,str) or ref not in ids for ref in refs):
             # An invalid selector is not an editorial decision. Preserve the
             # entire window for the final validator instead of abandoning the
             # event or calling the selector again. Do not cache invalid output.
+            selected.update(ids)
+            continue
+        if len(rows) > 1 and any(not group.intersection(refs) for group in by_source):
+            # A partial response must never silently erase an entire source.
             selected.update(ids)
             continue
         if saved is not None:

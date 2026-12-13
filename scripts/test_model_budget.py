@@ -163,6 +163,26 @@ class ResourceTest(unittest.TestCase):
         raw=("OpenAI official deployment report. "+"Deployment scope and evidence. "*700+" Final material condition applies on 2027-03-01.").encode()
         self.assertNotIn("Final material condition",c.page_text(raw,"text/plain")[1])
         self.assertIn("Final material condition",c.page_text(raw,"text/plain",full=True)[1])
+    def test_batched_selection_integrity(self):
+        rows = [{"id": x, "body": f"[{x}:f01] First. [{x}:f02] Second.",
+                 "required_fact_ids": [x+":f02"]} for x in ("e001","e002","e003","e004","e005")]
+        event = {"id":"g001","evidence":rows}
+        msg = json.dumps({"policy":{}, "payload":{"events":[event]}})
+        calls = []
+        def select(_, raw):
+            batch = json.loads(raw)["payload"]["events"][0]["evidence"]
+            calls.append(len(batch))
+            return {"ids":[r["id"]+":f01" for r in batch]}
+        with tempfile.TemporaryDirectory() as tmp:
+            for _ in range(2):
+                result = e.select_large_event(select,msg,event,cache=Path(tmp))
+                self.assertEqual(json.loads(result)["payload"]["events"][0],event)
+            self.assertEqual(calls,[4,1])
+        result = e.select_large_event(lambda *_: {"ids":["e001:f01"]},msg,event)
+        self.assertEqual(json.loads(result)["payload"]["events"][0],event)
+        large = [dict(r,body=r["body"]+"名"*4000) for r in rows]
+        self.assertEqual(len(list(e.selection_batches(json.loads(msg), dict(event,evidence=large),None))),5)
+
     def test_malformed_selector_preserves_uncertain_facts(self):
         row={"id":"e001","body":"[e001:f01] One. [e001:f02] Two.", "required_fact_ids":["e001:f01"]}
         evt={"id":"g001","evidence":[row],"previous_updates":[]}
