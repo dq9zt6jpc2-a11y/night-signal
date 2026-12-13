@@ -6091,10 +6091,18 @@ def finalize_discovery_checks(
     return checks
 
 
-def discovery_gaps(specs, results):
+def discovery_gaps(specs, results, required_locales=()):
     """Retry one query per uncovered topic and channel, sharing overlapping retries."""
     def slots(spec):
-        return {(topic, spec.get("channel") or "web") for topic in spec.get("watch_topic_ids", [])}
+        keys = {(topic, spec.get("channel") or "web") for topic in spec.get("watch_topic_ids", [])}
+        if spec.get("purpose") == "horizon":
+            # Horizon queries intentionally carry no watch topic. Mirror the
+            # final evidence checks for any horizon and each required locale.
+            keys.add(("horizon", None, None))
+            locale = (spec.get("locale") or {}).get("id")
+            if locale and locale in required_locales:
+                keys.add(("horizon", "local", locale))
+        return keys
 
     covered = set()
     for index, _, check in results:
@@ -6180,7 +6188,7 @@ def fetch_news(category: dict[str, Any], issue_date: str) -> dict[str, Any]:
     observations = {} if lossless_fact_policy(issue_date) else None
     specs = discovery_queries(category, issue_date)
     results = execute_discovery_specs(category, issue_date, specs)
-    failed_indices = discovery_gaps(specs, results)
+    failed_indices = discovery_gaps(specs, results, category.get("required_local_horizon_locales", []))
     if failed_indices:
         retries = execute_discovery_specs(category, issue_date, [specs[index] for index in failed_indices])
         recovered = {
@@ -7550,6 +7558,15 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
 
 
 def self_test() -> None:
+    horizons = [{"purpose": "horizon", "watch_topic_ids": [], "locale": {"id": lang}}
+                for lang in ("en-US", "ko-KR", "ko-KR", "vi-VN")]
+    outcomes = [(i, [], {"slot_state": "search_unavailable" if i else "checked"})
+                for i in range(4)]
+    assert discovery_gaps(horizons, outcomes, ["ko-KR", "vi-VN"]) == [1, 3]
+    outcomes[2][2]["slot_state"] = "checked"
+    assert discovery_gaps(horizons, outcomes, ["ko-KR"]) == []
+    assert discovery_gaps(horizons, outcomes, ["vi-VN"]) == [3]
+
     aviation_release = "Falcon Technic Signs Agreement with Aviation Services Management at MEBAA 2026"
     aviation_card = "Falcon Technic、ASM Air向けチャレンジャー605改造とGogo HDX Wi-Fi設置契約を締結"
     assert spacex_aviation_name_collision("SpaceX", aviation_card, [aviation_release], "2026-12-11")
