@@ -20,6 +20,7 @@ from urllib.parse import urlsplit
 import night_signal_evidence as evidence_store
 import night_signal_state as state
 import night_signal_core as core
+from night_signal_event_contract import verified_adapter_key
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1243,14 +1244,25 @@ def publication_candidate_groups(
     separate_sports_actions = (issue_date >= _EXPLICIT_SPORTS_ACTIONS_FROM
                                and category.get("label") in {"F1", "宇都宮ブレックス"})
     separate_f1_subjects = separate_f1_sessions and issue_date >= _F1_ADJUDICATION_BOUNDARY_FROM
-    exact_groups: dict[str | tuple[str, ...], list[dict[str, Any]]] = {}
+    exact_groups: dict[object, list[dict[str, Any]]] = {}
     appointment_keys = (honda_bilingual_appointment_keys(category, selected)
                         if issue_date >= _HONDA_BILINGUAL_APPOINTMENTS_FROM
                         else official_honda_appointment_keys(category, selected))
     cpi_keys = official_us_cpi_release_keys(category, selected)
     for record in selected:
         url = str(record.get("url", ""))
-        key = appointment_keys.get(url) or cpi_keys.get(url) or core.record_cluster_key(record) or url
+        verified = appointment_keys.get(url) or cpi_keys.get(url)
+        # Keep older frozen editions byte-compatible. New validated decisions
+        # have a separate typed identity namespace from title/topic heuristics.
+        key: object = verified or core.record_cluster_key(record) or url
+        if verified and issue_date >= "2026-12-13":
+            try:
+                key = verified_adapter_key(verified)
+            except ValueError:
+                # Never let a malformed adapter value stop other events or
+                # gain a verified identity. Keep that record independent.
+                key = ("unverified-event-identity", url)
+
         if separate_f1_sessions:
             key = (key, f1_session_stage(record, separate_personnel=separate_f1_personnel))
             if separate_f1_subjects:
