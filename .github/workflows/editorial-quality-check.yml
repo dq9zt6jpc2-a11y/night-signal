@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'scripts/night_signal_v3_ledger.py'
+      - 'scripts/night_signal_candidate_inventory.py'
+      - 'scripts/night_signal_edition_chain.py'
       - 'scripts/test_night_signal_v3_ledger.py'
       - 'scripts/night_signal_core.py'
       - 'scripts/night_signal_editor.py'

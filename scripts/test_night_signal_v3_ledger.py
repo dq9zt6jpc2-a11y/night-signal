@@ -8,6 +8,8 @@ import unittest
 from unittest.mock import patch
 
 from night_signal_v3_ledger import main, scan, point_errors, facts_of, body_manifest
+from night_signal_candidate_inventory import inventory
+from night_signal_edition_chain import report as edition_report
 
 
 REPO = Path(__file__).resolve().parents[1]
@@ -45,6 +47,46 @@ class V3Ledger(unittest.TestCase):
                 self.assertEqual(result["independent_coverage"]["status"], "unmeasured")
                 self.assertEqual(result["reader_delivery"]["status"], "unverified")
                 self.assertFalse(result["complete"])
+
+    def test_real_collection_and_reader_preparation_share_exact_candidate_set(self):
+        label = "2026-12-12"
+        folder = self.root / label
+        (folder / "plus_review_receipt.json").write_bytes(frozen_file(label, "plus_review_receipt.json"))
+        collect = scan(folder, include_editor=False)
+        release = edition_report(folder, label)
+        self.assertEqual(release["artifact_state"], "bound")
+        self.assertEqual(release["candidate_inventory"], collect["candidate_inventory"])
+        self.assertEqual(release["candidate_inventory"]["candidates"], 113)
+        self.assertEqual(release["artifact_binding"]["sha256"]["editor_packet.json"],
+                         collect["bind"]["packet_sha256"])
+        self.assertEqual(release["pending_editorial_events"], 21)
+        self.assertEqual(release["reader_state"], "not_verified")
+
+    def test_candidate_identity_rejects_duplicates_and_detects_same_count_substitution(self):
+        packet = {"requests": [{"category": "A", "request_id": "r",
+                               "payload": {"events": [{"id": "x"}, {"id": "y"}]}}]}
+        baseline = inventory(packet)
+        events = packet["requests"][0]["payload"]["events"]
+        events.reverse()
+        self.assertEqual(inventory(packet), baseline)
+        events[0]["id"] = "z"
+        self.assertEqual(inventory(packet)["candidates"], baseline["candidates"])
+        self.assertNotEqual(inventory(packet)["sha256"], baseline["sha256"])
+        events[0]["id"] = "x"
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            inventory(packet)
+
+    def test_scheduled_compact_receipt_omits_item_level_data(self):
+        out = io.StringIO()
+        with patch("sys.argv", ["v3", str(self.root / "2026-12-12"), "--collection-only", "--compact"]):
+            with contextlib.redirect_stdout(out):
+                main()
+        result = json.loads(out.getvalue())
+        self.assertNotIn("source_versions", result)
+        self.assertNotIn("candidates", result)
+        self.assertEqual(result["candidates_count"], 113)
+        self.assertEqual(result["candidate_inventory"]["candidates"], 113)
+        self.assertFalse(result["complete"])
 
     def test_independent_official_release_missing_despite_observed_news_index(self):
         releases = {"issue_date": "2026-12-12", "releases": [

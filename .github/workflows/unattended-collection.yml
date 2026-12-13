@@ -286,6 +286,29 @@ jobs:
             python3 scripts/publication_audit.py "$ISSUE_DATE"
           fi
 
+      - name: Record the v3 inventory for newly sealed Evidence
+        id: v3_inventory
+        if: ${{ always() && steps.final_packet.outputs.ready == 'true' }}
+        continue-on-error: true
+        run: |
+          dest="$RUNNER_TEMP/v3-collection-inventory.json"
+          tmp="$(mktemp "$RUNNER_TEMP/v3-inventory.XXXXXX")"
+          trap 'rm -f "$tmp"' EXIT
+          timeout 15s python3 scripts/night_signal_v3_ledger.py "state/$ISSUE_DATE" --collection-only --compact > "$tmp"
+          mv "$tmp" "$dest"
+
+      - name: Retain the sealed inventory without changing the editor handoff
+        timeout-minutes: 1
+        if: ${{ always() && steps.v3_inventory.outcome == 'success' }}
+        uses: actions/upload-artifact@v7.0.1
+        continue-on-error: true
+        with:
+          name: night-signal-v3-collection-${{ env.ISSUE_DATE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/v3-collection-inventory.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 6
+
   wake_editor:
     needs: collect
     if: ${{ always() && needs.collect.outputs.sealed == 'true' && github.ref == 'refs/heads/main' }}
