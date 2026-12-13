@@ -1,0 +1,28 @@
+{
+  "contract": "night-signal-first-release-recovery-v1",
+  "issue_date": "2026-12-13",
+  "failed_run_id": "49089801197",
+  "source_run_id": "49088691766",
+  "evidence_sha256": "34719bcab7e5d10045c485455870827bdc3b21e3c0f69fabe1d2574e859175b1",
+  "original_review_sha256": "6252011cbf9b60d2f368f3a1b8bf23f6b4f1994cebb6e8500d40388e3afa8ec4",
+  "changes": [
+    {
+      "request_id": "f1-05-13e425cb749618d2",
+      "event_id": "g009",
+      "decision": "no_material_update"
+    },
+    {
+      "request_id": "honda-02-2c6f291c08a1e424",
+      "event_id": "g004",
+      "decision": "pending_validation",
+      "reason": "\u5225\u4ef6\u306eF1\u4eba\u4e8b\u3068\u544a\u77e5\u6587\u306e\u6df7\u5165\u3002\u4e8b\u8c61\u5206\u96e2\u5f8c\u306b\u518d\u691c\u8a3c"
+    },
+    {
+      "request_id": "honda-03-f88a1d323a7e09cc",
+      "event_id": "g006",
+      "decision": "pending_validation",
+      "reason": "\u30c1\u30fc\u30e0\u4ee3\u8868\u6c0f\u540d\u304c\u524d\u53f7\u30fb\u4ed6\u539f\u5178\u3068\u4e0d\u4e00\u81f4\u3002\u539f\u5178\u518d\u691c\u8a3c\u5f85\u3061"
+    }
+  ],
+  "corrected_review_sha256": "ea3e3755d3f64cb70d2040946a60c00ec1a4d5776de5a5c122417e04bef8eea5"
+}
