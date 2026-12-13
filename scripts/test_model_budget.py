@@ -35,6 +35,26 @@ class ResourceTest(unittest.TestCase):
             self.assertEqual(b.used,cost(50,10))
             ticks[0]=101
             with self.assertRaises(ResourceDeferred): b.reserve("a","b",768)
+    def test_denial_distinguishes_settlement_from_actual_local_shortfall(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"model_usage.json"
+            b=Budget(p,LOCAL_DAILY-20_000_000,clock=lambda:0,day_clock=lambda:"2026-12-12")
+            ticket=b.reserve("a","b",384)
+            with self.assertRaisesRegex(ResourceDeferred,"local free"):
+                b.reserve("a","b",384)
+            window=json.loads(p.read_text())["admission_denials"]["local_free_resource_reserve"]
+            self.assertEqual((window["attempts"],window["fits_without_inflight_attempts"]),(1,1))
+            self.assertEqual(window["last"]["required_micro_neurons"],cost(258,384))
+            b.finish(ticket,{"prompt_tokens":1,"completion_tokens":1})
+            with self.assertRaisesRegex(ResourceDeferred,"local free"):
+                b.reserve("a","b",768)
+            window=json.loads(p.read_text())["admission_denials"]["local_free_resource_reserve"]
+            self.assertEqual((window["attempts"],window["fits_without_inflight_attempts"]),(2,1))
+            self.assertEqual(window["last"]["remaining_micro_neurons"],20_000_000-cost(1,1))
+            self.assertEqual(window["last"]["inflight_micro_neurons"],0)
+            self.assertEqual(window["last"]["seconds_to_deadline"],780)
+            self.assertIsInstance(b.reserve("a","b",384),int)
+
     def test_policy_matches_accounting(self):
         from night_signal_model_budget import FREE_DAILY
         cfg=json.loads((e.ROOT/"config/night_signal_ai.json").read_text())["resource_management"]

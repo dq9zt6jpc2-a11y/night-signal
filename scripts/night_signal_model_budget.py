@@ -68,6 +68,7 @@ class Budget:
         self.prompt = self.completion = 0
         self.estimated = 0
         self.blocked = ""
+        self.admission_denials = {}
         self.save()
 
     def save(self):
@@ -77,7 +78,8 @@ class Budget:
             "charged_upper_estimate_micro_neurons":self.used + sum(self.reserved.values()),
             "calls_started":self.counter,"reported_calls":self.reported,
             "prompt_tokens":self.prompt,"completion_tokens":self.completion,
-            "estimated_calls":self.estimated,"blocked_reason":self.blocked})
+            "estimated_calls":self.estimated,"blocked_reason":self.blocked,
+            "admission_denials": self.admission_denials})
 
     def reserve(self, instructions, payload, cap):
         # UTF-8 bytes plus message overhead are a conservative estimate, not a
@@ -85,14 +87,29 @@ class Budget:
         estimate = cost(len(instructions.encode("utf-8")) + len(payload.encode("utf-8")) + 256, cap)
         with self.lock:
             reason = reason_code = ""
-            if self.day_clock() != self.day:
+            utc_now = self.day_clock()
+            clock_now = self.clock()
+            in_flight = sum(self.reserved.values())
+            remaining = LOCAL_DAILY - self.prior - self.used - in_flight
+            if utc_now != self.day:
                 reason, reason_code = "UTC quota reset during run", "quota_day_changed"
-            elif self.clock() + 100 > self.deadline:
+            elif clock_now + 100 > self.deadline:
                 reason, reason_code = "inference time reserve exhausted", "inference_time_reserve"
-            elif self.prior + self.used + sum(self.reserved.values()) + estimate > LOCAL_DAILY:
+            elif estimate > remaining:
                 reason, reason_code = "local free-resource reserve exhausted", "local_free_resource_reserve"
             if reason:
                 self.blocked = reason
+                window = self.admission_denials.setdefault(reason_code, {"attempts":0,
+                    "fits_without_inflight_attempts":0})
+                window["attempts"] += 1
+                if reason_code == "local_free_resource_reserve" and estimate <= remaining + in_flight:
+                    window["fits_without_inflight_attempts"] += 1
+                # This is a bounded scalar snapshot, not an event count or a
+                # provider usage assertion. A settlement recheck is another attempt.
+                window["last"] = {"required_micro_neurons":estimate,
+                    "remaining_micro_neurons":remaining, "inflight_micro_neurons":in_flight,
+                    "seconds_to_deadline":round(self.deadline - clock_now,3),
+                    "observed_utc_day":utc_now}
                 self.save()
                 raise ResourceDeferred(reason, reason_code=reason_code)
             self.counter += 1
