@@ -61,6 +61,7 @@ jobs:
           python3 scripts/test_vision_measurement.py
           python3 scripts/test_night_signal_independent_coverage.py
           python3 scripts/test_night_signal_prepublication_recovery.py
+          python3 scripts/test_night_signal_audit_handoff.py
           python3 scripts/test_late_publisher_listing_date.py
       - name: Test owner lease and measured usage receipt
         run: PYTHONPATH=scripts python3 scripts/test_vision_guard.py
