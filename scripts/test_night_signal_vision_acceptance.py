@@ -23,7 +23,8 @@ def receipt(at, *, root="a", dated="b", detail="c", review="d", pending=0, bound
         source["edition_chain"]={"issue_date":ISSUE,"artifact_state":"bound",
             "artifact_binding":{"issue_date":ISSUE,"sha256":{"evidence.json":"e"*64,
                 "editor_packet.json":"f"*64,"editor_review.json":review*64,"issue.json":"1"*64}},
-            "coverage":{"state":"no_internal_gaps_reported"}}
+            "coverage":{"state":"no_internal_gaps_reported"},
+            "candidate_inventory":{"sha256":"8"*64}}
     return source
 
 
@@ -33,13 +34,13 @@ class AcceptanceTest(unittest.TestCase):
         for changed in ({"root":"1"},{"dated":"1"},{"detail":"1"},{"review":"1"},{"bound":False}):
             late=receipt("19:05:00",**changed)
             result=release_status(late,{"first_reader_verification":early})
-            self.assertFalse(result["confirmed_complete_by_deadline"])
+            self.assertFalse(result["editor_current_version_ontime"])
             self.assertEqual(result["first_editor_resolved_reader_seen_at"],early["confirmed_at"])
 
     def test_existing_same_exact_version_keeps_actual_early_observation(self):
         earlier=receipt("18:55:00")
         later=receipt("19:05:00")
-        self.assertTrue(release_status(later,{"reader_verifications":[earlier]})["confirmed_complete_by_deadline"])
+        self.assertTrue(release_status(later,{"reader_verifications":[earlier]})["editor_current_version_ontime"])
 
     def test_provisional_first_is_distinct_from_first_resolved(self):
         early=receipt("14:30:00",pending=21)
@@ -47,7 +48,7 @@ class AcceptanceTest(unittest.TestCase):
         result=release_status(late,{"first_reader_verification":early})
         self.assertEqual(result["first_reader_seen_at"],early["confirmed_at"])
         self.assertEqual(result["first_editor_resolved_reader_seen_at"],late["confirmed_at"])
-        self.assertFalse(result["confirmed_complete_by_deadline"])
+        self.assertFalse(result["editor_current_version_ontime"])
 
     def test_unverified_or_future_feedback_cannot_supply_ontime_credit(self):
         current=receipt("18:45:00")
@@ -55,7 +56,7 @@ class AcceptanceTest(unittest.TestCase):
         future=receipt("18:55:00")
         bad=receipt("18:35:00")
         bad["edition_chain"]["artifact_binding"]["sha256"].pop("issue.json")
-        self.assertFalse(release_status(current,{"reader_verifications":[future,bad]})["confirmed_complete_by_deadline"])
+        self.assertFalse(release_status(current,{"reader_verifications":[future,bad]})["editor_current_version_ontime"])
 
     def test_pending_zero_and_internal_gaps_is_not_final_complete(self):
         current=receipt("18:00:00")
@@ -77,8 +78,10 @@ class AcceptanceTest(unittest.TestCase):
         late=receipt("19:05:00",review="7")
         payload={"first_reader_verification":late}
         retain_reader_verifications(payload,{"first_reader_verification":early})
-        self.assertEqual(payload["reader_verifications"],[early,late])
-        self.assertFalse(release_status(late,payload)["confirmed_complete_by_deadline"])
+        self.assertEqual(payload["reader_verifications"],[early])
+        self.assertEqual(payload["vision_reader_verifications"],[early,late])
+        self.assertFalse(release_status(late,payload)["editor_current_version_ontime"])
+        self.assertTrue(release_status(late,payload)["confirmed_complete_by_deadline"])
 
     def test_frozen_december_12_has_pending_and_cannot_pass_vision(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -94,6 +97,67 @@ class AcceptanceTest(unittest.TestCase):
                              hashlib.sha256((base/"issue.json").read_bytes()).hexdigest())
             self.assertIn("unresolved_editorial_events",outcome["failed"])
             self.assertFalse(outcome["accepted"])
+
+class SpecAcceptance(unittest.TestCase):
+    def certify(self,rows,attestations=()):
+        from night_signal_vision_certification import certify_day
+        from datetime import datetime
+        return certify_day(ISSUE,rows,evaluated_at=datetime.fromisoformat(ISSUE+"T21:00:00+09:00"),
+                           scope_plan_sha="5"*64,trusted_attestations=attestations)
+
+    def proof(self,row,*,release_count=1,**changes):
+        from night_signal_vision_certification import COUNTS,SCHEMA,version_id
+        counts={k:0 for k in COUNTS}
+        counts.update(changes)
+        return {"schema":SCHEMA,"issue_date":ISSUE,"reader_version_sha256":version_id(row,ISSUE),
+                "candidate_inventory_sha256":"8"*64,"scope_plan_sha256":"5"*64,"proof_sha256":"6"*64,
+                "proof_observed_at":row["confirmed_at"],"audited_at":ISSUE+"T19:20:00+09:00",
+                "independent_scope":"verified" if release_count else "verified_no_release",
+                "important_changes_expected":release_count,"counts":counts}
+
+    def test_T01_zero_pending_without_independent_proof_is_unknown(self):
+        a=receipt("18:59:00")
+        self.assertTrue(release_status(a,None)["edition_complete"])
+        self.assertEqual(self.certify([a])["active_content"],"UNKNOWN")
+        self.assertEqual(self.certify([a])["deadline_status"],"UNKNOWN")
+
+    def test_T02_known_early_omission_and_late_complete_does_not_make_deadline(self):
+        a,b=receipt("18:59:00"),receipt("19:01:00",review="7")
+        out=self.certify([a,b],[self.proof(a,important_omissions=1),self.proof(b)])
+        self.assertEqual([r["content"] for r in out["versions"]],["FAIL","PASS"])
+        self.assertEqual(out["deadline_status"],"FAIL")
+        self.assertEqual(out["first_certified_reader_seen_at"],b["confirmed_at"])
+
+    def test_T03_true_early_pass_survives_later_optional_addition(self):
+        a,b=receipt("18:59:00"),receipt("19:01:00",review="7")
+        out=self.certify([a,b],[self.proof(a),self.proof(b)])
+        self.assertEqual(out["deadline_status"],"PASS")
+        self.assertEqual(out["first_certified_reader_seen_at"],a["confirmed_at"])
+        self.assertEqual(out["versions"][-1]["reader_first_seen_at"],b["confirmed_at"])
+
+    def test_T04_same_count_other_candidates_other_audit_wrong_detail_and_missing_primary(self):
+        a=receipt("18:59:00")
+        proof=self.proof(a)
+        cases=((a,proof|{"candidate_inventory_sha256":"9"*64}),
+               (a,self.proof(receipt("18:59:00",review="7"))),
+               (receipt("18:59:00",detail="7"),proof),
+               (a,self.proof(a,missing_primary_source_traces=1)))
+        for row,attestation in cases:
+            with self.subTest(attestation=attestation):
+                self.assertNotEqual(self.certify([row],[attestation])["active_content"],"PASS")
+
+    def test_T05_unavailable_verified_empty_and_revocation_have_distinct_results(self):
+        a=receipt("18:59:00")
+        missing=self.proof(a)|{"independent_scope":"unavailable"}
+        self.assertEqual(self.certify([a],[missing])["active_content"],"UNKNOWN")
+        empty=self.proof(a,release_count=0)
+        self.assertTrue(self.certify([a],[empty])["versions"][0]["scope_confirmed"])
+        correction=self.proof(a,release_count=0,material_misstatements=1)|{"audited_at":ISSUE+"T20:30:00+09:00","proof_sha256":"7"*64}
+        out=self.certify([a],[empty,correction])
+        self.assertEqual(out["active_content"],"FAIL")
+        self.assertTrue(out["versions"][0]["revoked"])
+        self.assertEqual(len(out["versions"][0]["proofs"]),2)
+        self.assertIsNone(out["first_certified_reader_seen_at"])
 
 if __name__=="__main__":
     unittest.main()

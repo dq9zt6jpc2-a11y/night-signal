@@ -402,12 +402,13 @@ def release_status(current, feedback):
     issue = current.get("issue_date") if isinstance(current,dict) else None
     if not isinstance(issue,str) or not verified_reader_receipt(current,issue):
         return {"edition_complete":False,"pending_editorial_events":None,
-                "confirmed_complete_by_deadline":False,"first_reader_seen_at":None,
+                "confirmed_complete_by_deadline":False,"editor_current_version_ontime":False,"first_reader_seen_at":None,
                 "first_editor_resolved_reader_seen_at":None}
     complete = complete_reader_receipt(current,issue)
     feedback = feedback if isinstance(feedback,dict) else {}
     history = feedback.get("reader_verifications")
     rows = [current,feedback.get("first_reader_verification"),*(history if isinstance(history,list) else [])]
+    legacy_deadline_met=any(ontime_reader_receipt(row,issue) for row in rows)
     current_observed=datetime.fromisoformat(current["confirmed_at"])
     rows=[row for row in rows if verified_reader_receipt(row,issue)
           and datetime.fromisoformat(row["confirmed_at"])<=current_observed]
@@ -417,7 +418,10 @@ def release_status(current, feedback):
         for row in rows
     )
     return {"edition_complete":complete,"pending_editorial_events":current.get("pending_editorial_events"),
-            "confirmed_complete_by_deadline":complete and current_revision_ontime,
+            # Preserve existing control semantics until the advisory contract
+            # earns a separate, authorized production cutover.
+            "confirmed_complete_by_deadline":complete and legacy_deadline_met,
+            "editor_current_version_ontime":complete and current_revision_ontime,
             "first_reader_seen_at":_earliest(rows,issue,verified_reader_receipt),
             "first_editor_resolved_reader_seen_at":_earliest(rows,issue,complete_reader_receipt)}
 
@@ -448,7 +452,7 @@ def vision_acceptance(current, status, coverage_work=None):
     issue = chain.get("issue_date")
     if not isinstance(issue,str) or not reader_version(current,issue):
         unknown.append("same_version_reader_receipt")
-    if status.get("confirmed_complete_by_deadline") is not True:
+    if status.get("editor_current_version_ontime") is not True:
         unknown.append("editor_resolved_same_version_by_deadline")
     # No matching production attestation yet covers all official sources,
     # actual reader card provenance, and meaning-level quality for this issue.
@@ -590,6 +594,14 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
         result.update(release_status(current_receipt, feedback))
         result["coverage_work"] = verified_coverage_work(ROOT, issue_date, current_receipt)
         result["vision_acceptance"] = vision_acceptance(current_receipt, result, result["coverage_work"])
+        from night_signal_vision_certification import certify_day
+        history = (feedback or {}).get("vision_reader_verifications")
+        if not isinstance(history,list):
+            history = (feedback or {}).get("reader_verifications")
+        result["vision_certification"] = certify_day(issue_date,
+            [current_receipt,(feedback or {}).get("first_reader_verification"),
+             *(history if isinstance(history,list) else [])],
+            evaluated_at=datetime.now(ZoneInfo("Asia/Tokyo")),scope_plan_sha=None)
         result["published_independent_run_id"] = published_independent_run_id(current_receipt, feedback)
         # An interactive correction is not an independent editor checkpoint.
         # Never reuse an old model artifact to undo a reader-verified correction.
@@ -642,6 +654,9 @@ def audit(issue_date: str, repository: str) -> dict[str, Any]:
     )
     result.update(release_status({}, None))
     result["vision_acceptance"] = vision_acceptance({}, result)
+    from night_signal_vision_certification import certify_day
+    result["vision_certification"] = certify_day(issue_date,[],
+        evaluated_at=datetime.now(ZoneInfo("Asia/Tokyo")),scope_plan_sha=None)
     from night_signal_edition_chain import report as edition_chain_report
     result["edition_chain"] = (current_receipt.get("edition_chain")
                                or edition_chain_report(ROOT / "state" / issue_date, issue_date))

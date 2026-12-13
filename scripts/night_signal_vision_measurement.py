@@ -179,6 +179,7 @@ def daily(root, audit, repo):
         "first_reader_seen_at": audit.get("first_reader_seen_at"),
         "first_editor_resolved_reader_seen_at": audit.get("first_editor_resolved_reader_seen_at"),
         "vision_acceptance": audit.get("vision_acceptance"),
+        "vision_certification": audit.get("vision_certification"),
         "confirmed_complete_by_deadline": audit.get("confirmed_complete_by_deadline") is True,
         "reader_receipt": audit.get("reader_receipt"),
         "pending_editorial_events": audit.get("pending_editorial_events"),
