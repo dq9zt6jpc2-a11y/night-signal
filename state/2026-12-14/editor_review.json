@@ -15,7 +15,7 @@
             "event_id": "g001",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: plan omits required source facts: e002:f23, e004:f02, e004:f23, e004:f33, e004:f98, e006:f02, e006:f05, e006:f16, e006:f20, e006:f39, e006:f46, e006:f52, e006:f54, e007:f07, e007:f13, e007:f19, e007:f22, e007:f24, e007:f25, e007:f31, e007:f35, e007:f37, e007:f39, e007:f41, e007:f63, e007:f67, e007:f68, e007:f87, e008:f01, e008:f58, e009:f02, e009:f05, e009:f09, e009:f27, e010:f23, e011:f15, e011:f17, e011:f22, e011:f39, e011:f41, e011:f46, e012:f03, e012:f36, e013:f06, e013:f11, e014:f06, e014:f09, e014:f13, e014:f20, e015:f04, e015:f11, e015:f16, e017:f01, e017:f03, e018:f04"
+            "reason": "segmented review: output exceeded the completion limit"
           }
         ]
       }
@@ -511,16 +511,66 @@
             ]
           },
           {
+            "event_id": "g010",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、Telangana向けAIインフラ投資ロードマップ策定へ、Davosで合意",
+                "summary_points": [
+                  {
+                    "text": "OpenAIはTelangana向けAIインフラ投資ロードマップを策定する",
+                    "source_fact_ids": [
+                      "e004:f10",
+                      "e006:f03"
+                    ],
+                    "evidence_ids": [
+                      "e004",
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIはTelangana向けAI計算およびデータセンターインフラへの投資ロードマップを策定する",
+                    "source_fact_ids": [
+                      "e004:f10",
+                      "e006:f03"
+                    ],
+                    "evidence_ids": [
+                      "e004",
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "次回の公式会合は2027年1月18日から22日までのDavosでの世界経済フォーラムで行われる",
+                    "source_fact_ids": [
+                      "e004:f02",
+                      "e004:f16"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "彼は2025年7月にOpenAIに入社し、2026年7月にコンピューティングの最高技術責任者に就任した。",
+                    "source_fact_ids": [
+                      "e004:f12"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "cultural_or_audience_signal",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g009",
             "decision": "pending_validation",
             "items": [],
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-          },
-          {
-            "event_id": "g010",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -529,6 +579,120 @@
       "request_id": "openai-07-b9d8dd6d610006ac",
       "response": {
         "events": [
+          {
+            "event_id": "g015",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAIの投資家が2040年までの世界変化を予測",
+                "summary_points": [
+                  {
+                    "text": "OpenAIの投資家が2040年までの世界の変化を予測",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "平和だったため、2020年の革命は失敗した。",
+                    "source_fact_ids": [
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "タコグラフの導入後、ベルラーシア人がヨーロッパでバンを運転して稼ぐ金額と労働条件がどのように変化したか。",
+                    "source_fact_ids": [
+                      "e002:f10"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "リブニッツ賞を受賞したベルラーシア人物理学者。",
+                    "source_fact_ids": [
+                      "e002:f16"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g012",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI初ハードウェア、2026年内の公開を見送り",
+                "summary_points": [
+                  {
+                    "text": "OpenAIの初ハードウェア製品の公開は2026年内には行われない。",
+                    "source_fact_ids": [
+                      "e003:f01",
+                      "e003:f02",
+                      "e003:f06"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "OpenAI CEOのSam Altmanは、デバイスの最初の公開展示を2026年内には行わないと明言した。",
+                    "source_fact_ids": [
+                      "e003:f04",
+                      "e003:f06"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "このデバイスはJony Iveとの共同開発であり、2025年5月にOpenAIがIveの会社（LoveFrom）を買収した成果として注目されている。",
+                    "source_fact_ids": [
+                      "e003:f23"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "販売目標は2027年とされており、販売スケジュールは変更されていない。",
+                    "source_fact_ids": [
+                      "e003:f24"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "12月12日、Digital Trendsが「OpenAI's first gadget skips its big reveal this year, with no explanation offered」と題した記事を公開した。",
+                    "source_fact_ids": [
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
           {
             "event_id": "g013",
             "decision": "duplicate_previous_event",
@@ -550,19 +714,7 @@
             "event_id": "g014",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"OpenAI、画面のないAI端末の発表を2027年に延期\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\"]}], \"unpublishable_items\": []}"
-          },
-          {
-            "event_id": "g015",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g012",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"OpenAI、画面のないAI端末の発表を2027年に延期\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\", \"e001:f02\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -572,34 +724,166 @@
       "response": {
         "events": [
           {
-            "event_id": "g018",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
             "event_id": "g019",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、数論の未解決問題「シャネル予想」の証明を提示",
+                "summary_points": [
+                  {
+                    "text": "OpenAIは2026年12月12日、数論における重要な未解決問題の一つであるシャネル予想の証明を提示する論文を発表した。",
+                    "source_fact_ids": [
+                      "e003:f05",
+                      "e003:f07",
+                      "e003:f12",
+                      "e003:f13",
+                      "e003:f16",
+                      "e003:f18",
+                      "e003:f25",
+                      "e003:f28",
+                      "e003:f29"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "この証明は、円周率（π）とオイラー定数（e）の代数的独立性に関する疑問に答えるものである。",
+                    "source_fact_ids": [
+                      "e003:f06",
+                      "e003:f12",
+                      "e003:f13",
+                      "e003:f14",
+                      "e003:f15"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "同社は、シャネル予想に加えてabc予想や拡張リーマン予想に関する証明も提供している。",
+                    "source_fact_ids": [
+                      "e003:f18",
+                      "e003:f20",
+                      "e003:f21"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "これらの研究は、OpenAIの内部AIモデルを用いて行われたもので、Leanという形式検証システムを用いて妥当性が検証された。",
+                    "source_fact_ids": [
+                      "e003:f07",
+                      "e003:f08",
+                      "e003:f25",
+                      "e003:f26",
+                      "e003:f27",
+                      "e003:f29"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "一部の研究成果は欠陥が発見されたため、OpenAIはそれらを撤回している。",
+                    "source_fact_ids": [
+                      "e003:f28",
+                      "e003:f29"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g022",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、健康診断データと予約機能を統合",
+                "summary_points": [
+                  {
+                    "text": "OpenAIは、米国の大手血液検査会社2社とFunction Health、Zocdocと連携し、健康診断データの閲覧と医師の予約機能をChatGPTに統合した",
+                    "source_fact_ids": [
+                      "e004:f03",
+                      "e004:f02",
+                      "e004:f06",
+                      "e004:f13",
+                      "e004:f15"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIは、これらの連携を通じてデータをモデル学習に使用しないと明記している",
+                    "source_fact_ids": [
+                      "e004:f04"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "これらの機能はOpenAIが1月に健康スペースを発表し、7月に拡大した取り組みの延長である",
+                    "source_fact_ids": [
+                      "e004:f05",
+                      "e004:f06"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g021",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、数理研究の新たな論文12編を発表",
+                "summary_points": [
+                  {
+                    "text": "OpenAIが数理研究の新たな論文12編を発表し、数十年間科学界が挑戦してきた数理仮説の解決を提案した",
+                    "source_fact_ids": [
+                      "e005:f01"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g020",
+            "decision": "duplicate_previous_event",
+            "items": []
+          },
+          {
+            "event_id": "g018",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g018\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g018\", \"title\": \"OpenAI、数理問題の解決を発表\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -610,15 +894,33 @@
         "events": [
           {
             "event_id": "g024",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "Fireworks、サイバー防御向けに強化学習したモデル「Forge-cyber-1」を公開",
+                "summary_points": [
+                  {
+                    "text": "Fireworksが「DeepSeek-V4.1-Flash」に追加学習を施したモデル「Forge-cyber-1 preview」を開発したことを明らかにした",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g023",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "The read operation timed out"
           }
         ]
       }
@@ -838,6 +1140,83 @@
             ]
           },
           {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ホンダ、コンパクトSUV「ZR-V」に「e:HEV RS」グレードを追加 2027年1月発売へ",
+                "summary_points": [
+                  {
+                    "text": "ホンダが2026年12月10日、コンパクトSUV「ZR-V」に新グレード「e:HEV RS」の情報を公式ホームページで先行公開した",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "先行予約は2026年12月7日から全国のHonda Carsで受付を開始している",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "新グレードは2.0L直噴エンジンとハイブリッドユニットを組み合わせた「スポーツe:HEV」を搭載し、ハイブリッド制御技術「Honda S+ Shift」を採用する",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "ZR-Vは2023年の発売以降、X・Z（e:HEVのみ）と特別仕様車の構成で、RSグレードは設定されていなかったが、今回が初となる",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "ウィートリー新代表就任でニューウェイとの黄金コンビ復活、2027年の新体制が完成](https:// ###。",
+                    "source_fact_ids": [
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "2027年1月1日付で就任へ ・ニューウェイは暫定代表を離れ、技術統括と長期戦略に専念。",
+                    "source_fact_ids": [
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g007",
             "decision": "publish",
             "items": [
@@ -866,12 +1245,6 @@
             "decision": "pending_validation",
             "items": [],
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-          },
-          {
-            "event_id": "g005",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "each point needs Japanese text and exact source fact IDs"
           }
         ]
       }
@@ -1211,16 +1584,16 @@
       "response": {
         "events": [
           {
-            "event_id": "g006",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"FIA、2030年V8エンジン導入の最終決定権を確保\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f10\"]}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g007",
             "decision": "pending_validation",
             "items": [],
-            "reason": "each point needs Japanese text and exact source fact IDs"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"FIAが2030年以降のV8エンジン規則の枠組みを確定、詳細交渉の際のFIAの決定権を明記\", \"reasons\": [\"f1_subject_or_importance\", \"summary_repetition\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g006",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"FIA、2030年V8エンジン導入の最終決定権を確保\", \"reasons\": [\"f1_subject_or_importance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f10\", \"e002:f32\", \"e002:f33\", \"e002:f34\", \"e002:f35\", \"e002:f36\", \"e002:f37\", \"e002:f38\", \"e002:f39\", \"e002:f42\", \"e002:f43\", \"e002:f44\", \"e002:f45\", \"e002:f46\", \"e002:f47\", \"e002:f48\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1295,13 +1668,13 @@
             "event_id": "g010",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"マクラーレン、ノリスへの5秒ペナルティに関する再審査請求がFIAによって棄却された\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"マクラーレン、ノリスへの5秒ペナルティに関する再審査請求がFIAによって棄却された\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f05\"]}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g009",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"FIA、2030年からV8エンジン復活を承認\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"FIA、2030年からV8エンジン復活を承認\", \"reasons\": [\"f1_subject_or_importance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1554,7 +1927,7 @@
             "event_id": "g005",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"SpaceX、アリゾナ州Cochise郡でColossus 3 AIデータセンターの用地承認を取得\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"スペースXの$500億のColossus 3データセンターの近くのWillcoxで、Cochise Countyの委員会は先週、特別使用許可を検討した。\", \"スペースXの$500億のColossus 3データセンターの近くのWillcoxは、12月9日にCochise CountyのPlanning and Zoning Commissionに提出される。\"], \"unsupported_point_indexes\": [0, 6], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f05\", \"e001:f13\", \"e001:f42\", \"e001:f43\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"SpaceX、アリゾナ州Cochise郡でColossus 3 AIデータセンターの用地承認を取得\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"スペースXの$500億のColossus 3データセンター近くのWillcoxで、Cochise Countyの委員会は先週、特別使用許可を検討した。\", \"スペースXの$500億のColossus 3データセンター近くのWillcoxは、12月9日にCochise CountyのPlanning and Zoning Commissionに提出される。\"], \"unsupported_point_indexes\": [0, 6], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f05\", \"e001:f13\", \"e001:f42\", \"e001:f43\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1567,7 +1940,7 @@
             "event_id": "g006",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"テスラとスペースX、合併交渉の打ち切りを発表\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f09\", \"e002:f02\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"テスラとスペースX、合併交渉の打ち切りを発表\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f09\", \"e002:f02\", \"e002:f13\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1753,6 +2126,76 @@
             ]
           },
           {
+            "event_id": "g010",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceX、Falcon 9でNROの秘密ミッションNROL-53を打ち上げ成功、ブースター回収",
+                "summary_points": [
+                  {
+                    "text": "Falcon 9はカリフォルニアからNROL-53偵察ペイロードを軌道へと運びました。NROは衛星の目的や軌道を公開していません。",
+                    "source_fact_ids": [
+                      "e002:f15",
+                      "e002:f16"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Falcon 9の第1段ブースターは着陸成功し、バンデンバーグへ帰還型（RTLS）で着陸した",
+                    "source_fact_ids": [
+                      "e002:f15"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Falcon 9はカリフォルニアからNROL-53偵察ペイロードを軌道へと運びました。NROは衛星の目的や軌道を公開していません。",
+                    "source_fact_ids": [
+                      "e002:f15"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Falcon 9はカリフォルニアからNROL-53偵察ペイロードを軌道へと運びました。NROは衛星の目的や軌道を公開していません。",
+                    "source_fact_ids": [
+                      "e002:f15"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "衛星の総数は13,122機の打ち上げ、11,171機が軌道上にあり、11,156機が稼働中である。",
+                    "source_fact_ids": [
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは日曜日の夕方、Vandenberg Space Force BaseからFalcon 9ロケットを打ち上げる準備をしている。",
+                    "source_fact_ids": [
+                      "e004:f01"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g008",
             "decision": "publish",
             "items": [
@@ -1820,12 +2263,6 @@
                 "change_class": "new_event"
               }
             ]
-          },
-          {
-            "event_id": "g010",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
           }
         ]
       }
@@ -1835,16 +2272,73 @@
       "response": {
         "events": [
           {
+            "event_id": "g012",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceX株の10年後の価値は、Starlinkのスケール、Starshipの再利用、宇宙AIの実現に依存する。IPO後の早期の資本集約性は運用キャッシュフローと強力な投下資本利益率へと変わり、株価は260ドルから370ドルになり、年率8%から12%のリターンとなる。",
+                "summary_points": [
+                  {
+                    "text": "SpaceX株は2026年6月のIPO以来、14%以上下落している",
+                    "source_fact_ids": [
+                      "e003:f05"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXの10年間の価値は、Starlinkがどれだけ急速にスケールするか、Starshipが急速な完全再利用を実現するか、そして宇宙ベースの人工知能（AI）計算が現実になるか、あるいはSFのままかによって依存する。既に株式は巨額の数十年の期待を割高な売上倍率で反映しているため、今後10年間の結果は停滞から世代を超える複利まで幅広い。",
+                    "source_fact_ids": [
+                      "e003:f09",
+                      "e003:f10"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "高マージンの継続的な接続収益は10年間で年間1000億ドルを超えてスケールし、IPO後の早期の資本集約性を堅牢な運用キャッシュフローと強力な投下資本利益率へと変える。株式数の成長を modest と仮定すると、株価は2倍以上、約260ドルから370ドルになり、現在の水準から8%から12%の年率リターンを表す。これは株価の平均目標価格が253ドルであるため、最も可能性が高いシナリオと見なされる。",
+                    "source_fact_ids": [
+                      "e003:f22",
+                      "e003:f24",
+                      "e003:f25"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "投資家向けサービス「Stock Advisor」は、過去の平均リターンが756%であると主張している",
+                    "source_fact_ids": [
+                      "e003:f31"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "彼らは、Stock Advisorに加入すると今すぐ購入できる投資家向けの10銘柄を発表した。",
+                    "source_fact_ids": [
+                      "e003:f31"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_analysis_of_existing_fact"
+              }
+            ]
+          },
+          {
             "event_id": "g011",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g012",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "segmented review: output exceeded the completion limit"
           }
         ]
       }
@@ -1855,9 +2349,105 @@
         "events": [
           {
             "event_id": "g013",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "Cochise郡、SpaceXのColossus 3 AIデータセンターの用地承認を可決",
+                "summary_points": [
+                  {
+                    "text": "Cochise郡計画・区画委員会がSpaceXのColossus 3プロジェクトの土地使用許可を7対2で可決した",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXはColossus 3プロジェクトに最大5,500人の建設職と1,000人の恒久的な雇用を創出すると試算している",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXはアリゾナ州電力協同組合（AEPCO）向けに約36億ドルの送電網アップグレードと24ギガワット時のバッテリー貯蔵を提案している",
+                    "source_fact_ids": [
+                      "e001:f04",
+                      "e001:f38",
+                      "e001:f39"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは乾式冷却を採用し、工業用地下水の使用を避けると表明している",
+                    "source_fact_ids": [
+                      "e001:f28",
+                      "e001:f43"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは開発許可を得る前にCochise郡監督委員会の承認を得る開発契約を締結する必要がある",
+                    "source_fact_ids": [
+                      "e001:f54"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "アリゾナ州検事総長Kris Mayesは用地承認に続き、電力インフラの資金調達、地下水保護、地盤沈下、緊急対応、野生生物、地域雇用、施設の廃止に関する追加質問をSpaceXに提出した",
+                    "source_fact_ids": [
+                      "e001:f45",
+                      "e001:f46",
+                      "e001:f51"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "これら2人の住民は、計画を支持するために満員のジムで発言しました。住民1：「計画は非常に詳細で、非常に… — Sawyer Merritt (@SawyerMerritt) 2026年12月4日 もう一人の住民は、町の集会で、会社が提案する開発と周辺コミュニティへの配慮に対して自信を示しました。",
+                    "source_fact_ids": [
+                      "e001:f18"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Cochise郡計画委員会のこの女性は、500億ドルのSpaceXデータセンターに反対するリベラルな狂信者たちに対し、核兵器のように激しく反論し、彼らを黙らせました。",
+                    "source_fact_ids": [
+                      "e001:f23"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは、提案された電力供給契約により、Sulphur Springs Valley Electric Cooperativeの住宅メンバーの電気料金が10%から40%削減される見込みです。",
+                    "source_fact_ids": [
+                      "e001:f41"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -1870,7 +2460,7 @@
             "event_id": "g014",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"テスラ株主の関心がスペースXに移りつつある\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1881,27 +2471,188 @@
         "events": [
           {
             "event_id": "g018",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceX、フロリダ州ケネディ宇宙センターへスーパーヘビーブースター24を搬入",
+                "summary_points": [
+                  {
+                    "text": "SpaceXは世界最大のロケットであるスーパーヘビーブースター24をフロリダ州ケネディ宇宙センターへ搬入した",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f03",
+                      "e001:f06"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXはケネディ宇宙センターで初期検査を行い、エンジンを取り付け、39A発射複合施設へ移動する計画です。同社は着陸テストを含む地上テストを実施し、巨大なロケットがフロリダ州のブースター24に適しているかを確認します。これにより、発射に向けて車両と地上システムを完全に検査できます。施設間での移動は自動的に打ち上げ準備完了を意味しないため、これらの検査は重要です。SpaceXは、初期検査と地上テストを通じて、車両と打ち上げインフラが連携できることを確認する必要があります。ブースターはSpaceXのフロリダ拠点であるGigabay施設を通過する予定です。Space UpCloseのKremer氏は、この到着をフロリダ準備が進行中の証拠と見ています。「彼らは確実に進めており、いつか打ち上げるつもりだ」と述べています。ポートカナベラへの到着は進捗の目に見える証拠ですが、フロリダで初めてのスターシップ打ち上げを見る前に、ロケットはまだ重要なテストをいくつかクリアする必要があります。",
+                    "source_fact_ids": [
+                      "e001:f03",
+                      "e001:f04",
+                      "e001:f13",
+                      "e001:f14",
+                      "e001:f15",
+                      "e001:f23"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXはフロリダでの初のスターシップ打ち上げに向けて、上段をテキサスからフロリダへ移動させる準備を進めている",
+                    "source_fact_ids": [
+                      "e001:f10",
+                      "e001:f11",
+                      "e001:f12",
+                      "e001:f21"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXのStarshipブースターは、フロリダでの初打ち上げに先立ち、フロリダに到着した。彼はWESH 2に対し、『最初の四半期』だと語った。Starshipの将来にとってフロリダの打ち上げは重要な事項である。SpaceXの独自の打ち上げスケジュールにとどまらず、フロリダでのデビューはそれ以上の影響を及ぼす可能性がある。",
+                    "source_fact_ids": [
+                      "e001:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "別の打ち上げサイトを確立することは、将来のために車両を開発する際、SpaceXにより大きな柔軟性を与える可能性がある。また、SpaceXはフロリダでのデビューを利用して、Starlinkインターネットネットワーク向けのアップグレードされたV3衛星を展開する計画も持っている。",
+                    "source_fact_ids": [
+                      "e001:f20"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g015",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "FAA、Starshipの年間打ち上げ・着陸枠を最大100回・200回へ引き上げる環境影響評価を開始",
+                "summary_points": [
+                  {
+                    "text": "米連邦航空局（FAA）は、StarshipとSuper Heavyの年間打ち上げ枠を現行の25回から最大100回へ引き上げるフェーズ1、および最大456回へ引き上げるフェーズ2を評価している",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e002:f12",
+                      "e002:f14"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "同時に、着陸枠を現行の50回から最大200回（フェーズ1）および912回（フェーズ2）へ引き上げる計画も評価している",
+                    "source_fact_ids": [
+                      "e002:f03",
+                      "e002:f14"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "FAAは2026年10月14日の通知において、現行の25回の打ち上げと50回の着陸の枠を定めており、今回の枠引き上げは環境影響評価の一環であり、運用認可ではない",
+                    "source_fact_ids": [
+                      "e002:f12",
+                      "e002:f15"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "公衆意見収集期間は2026年12月7日に終了し、FAAはプログラム的環境影響評価書（PEIS）のドラフトを公表して意見を求めるとしている",
+                    "source_fact_ids": [
+                      "e002:f04",
+                      "e002:f16",
+                      "e002:f17"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g017",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceXはボカチカ州立公園の約1300エーカーを購入し、年間発射回数を25回から100回に増やす計画を提案",
+                "summary_points": [
+                  {
+                    "text": "SpaceXはボカチカ州立公園の約1300エーカーを購入する提案を行い、年間発射回数を現在の25回から100回に増やす計画である",
+                    "source_fact_ids": [
+                      "e003:f06",
+                      "e003:f08"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "テキサス州公園委員会はSpaceXの土地購入提案について公的な通知とコメントプロセスを開始するよう指示した",
+                    "source_fact_ids": [
+                      "e003:f06"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "米国連邦航空局（FAA）はSpaceXの拡張提案を審査中である",
+                    "source_fact_ids": [
+                      "e003:f09"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは年間100回に増やすことを目指し、最終的には年間最大456回の打ち上げを行うことを望んでいる。",
+                    "source_fact_ids": [
+                      "e003:f08"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
           },
           {
             "event_id": "g016",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"SpaceX株価、AIセクターの売り崩しでIPO以来の下落局面\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"2024年6月の上場直後、$US150 ($230)で上場し、$US135のIPO価格から最大67%上昇した後、数日で$US225を超えたが、今年の人工知能セクターでの激しい売り崩しにより、現在は1株あたり約$US145で取引されている。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -2159,6 +2910,66 @@
       "response": {
         "events": [
           {
+            "event_id": "g009",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "2027年日本の景気見通し：実質成長率は0.8％強、AI投資と高市政権の成長投資が下支え",
+                "summary_points": [
+                  {
+                    "text": "2027年の日本の景気は、エコノミスト10人に展望を聞いた。",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "実質経済成長率予想の平均は0.8％強で、伸びは鈍化するものの、AI関連投資が下支えする。",
+                    "source_fact_ids": [
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "2年連続の減速で実質経済成長率1％割れというのが2027年の日本経済の姿となりそうだ。",
+                    "source_fact_ids": [
+                      "e002:f06"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "景気に対するプラス要因として10人中8人がAI関連需要を挙げている。",
+                    "source_fact_ids": [
+                      "e002:f10"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "景気のプラス要因として10人中6人が高市政権の成長投資を挙げている。",
+                    "source_fact_ids": [
+                      "e002:f14"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g008",
             "decision": "publish",
             "items": [
@@ -2273,13 +3084,7 @@
             "event_id": "g006",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"2027年度の家計負担増は1人1.8万円に見込まれる\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f11\", \"e004:f12\"]}], \"unpublishable_items\": []}"
-          },
-          {
-            "event_id": "g009",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "each point needs Japanese text and exact source fact IDs"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"27年度の家計負担増は1人1.8万円に見込まれる\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f11\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -2466,7 +3271,7 @@
             "event_id": "g006",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"米国のAIアクセス規制拡大とハイパーコンピューティング需要の高まり\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_summary_point\", \"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [\"Eric Xu Zhijun氏は、同社のイントラネットに先週金曜日に掲載された最近のスピーチで、同社は今年1兆元以上（約150億米ドル）の年間収益を計上する見通しであり、\\\"最も厳しい試練を乗り越えた\\\"と述べている。\"], \"unsupported_point_indexes\": [2], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"Huawei、Ascend AIチップの出荷を5年間で10倍に増やす見通し\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_summary_point\", \"category_identity\"], \"unsupported_facts\": [\"Huaweiは米国の制限にもかかわらずAscend AIチップの出荷量を10倍に増やすと予測しており、これは2020年に米国が収益の高い携帯電話や国際事業に制裁を課した後に設定された891億元の前回の収益記録を上回る。\", \"2025年、Huaweiは880億元以上の収益を記録した。\"], \"unsupported_point_indexes\": [1], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }

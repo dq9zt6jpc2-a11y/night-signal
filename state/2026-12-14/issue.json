@@ -481,6 +481,375 @@
       }
     },
     {
+      "watch_topic_id": "enterprise_infrastructure",
+      "title": "OpenAI、Telangana向けAIインフラ投資ロードマップ策定へ、Davosで合意",
+      "summary": "OpenAIはTelangana向けAIインフラ投資ロードマップを策定する 次回の公式会合は2027年1月18日から22日までのDavosでの世界経済フォーラムで行われる 彼は2025年7月にOpenAIに入社し、2026年7月にコンピューティングの最高技術責任者に就任した。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-14",
+      "topic_value_class": "cultural_or_audience_signal",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-362ed2d3df2e-2026-12-14.html",
+        "sources": [
+          {
+            "label": "english.hindusthansamachar.in",
+            "url": "https://english.hindusthansamachar.in/Encyc/2026/12/12/OPENAI-TELANGANA-AI-INFRASTRUCTURE-INVESTMENT-ROAD.php"
+          },
+          {
+            "label": "timesofindia.indiatimes.com",
+            "url": "https://timesofindia.indiatimes.com/technology/aiq/openai-eyes-telangana-investments-in-ai-computing-data-centres-davos-meeting-planned/articleshow/136714933.cms"
+          }
+        ],
+        "summary": "OpenAIはTelangana向けAIインフラ投資ロードマップを策定する 次回の公式会合は2027年1月18日から22日までのDavosでの世界経済フォーラムで行われる 彼は2025年7月にOpenAIに入社し、2026年7月にコンピューティングの最高技術責任者に就任した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIはTelangana向けAIインフラ投資ロードマップを策定する",
+            "次回の公式会合は2027年1月18日から22日までのDavosでの世界経済フォーラムで行われる",
+            "彼は2025年7月にOpenAIに入社し、2026年7月にコンピューティングの最高技術責任者に就任した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIはTelangana向けAIインフラ投資ロードマップを策定する",
+              "source_urls": [
+                "https://english.hindusthansamachar.in/Encyc/2026/12/12/OPENAI-TELANGANA-AI-INFRASTRUCTURE-INVESTMENT-ROAD.php",
+                "https://timesofindia.indiatimes.com/technology/aiq/openai-eyes-telangana-investments-in-ai-computing-data-centres-davos-meeting-planned/articleshow/136714933.cms"
+              ]
+            },
+            {
+              "fact": "次回の公式会合は2027年1月18日から22日までのDavosでの世界経済フォーラムで行われる",
+              "source_urls": [
+                "https://english.hindusthansamachar.in/Encyc/2026/12/12/OPENAI-TELANGANA-AI-INFRASTRUCTURE-INVESTMENT-ROAD.php"
+              ]
+            },
+            {
+              "fact": "彼は2025年7月にOpenAIに入社し、2026年7月にコンピューティングの最高技術責任者に就任した。",
+              "source_urls": [
+                "https://english.hindusthansamachar.in/Encyc/2026/12/12/OPENAI-TELANGANA-AI-INFRASTRUCTURE-INVESTMENT-ROAD.php"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-14"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ipo_financing",
+      "title": "OpenAIの投資家が2040年までの世界変化を予測",
+      "summary": "OpenAIの投資家が2040年までの世界の変化を予測 平和だったため、2020年の革命は失敗した。 タコグラフの導入後、ベルラーシア人がヨーロッパでバンを運転して稼ぐ金額と労働条件がどのように変化したか。 リブニッツ賞を受賞したベルラーシア人物理学者。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-14",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-c987d108b30f-2026-12-14.html",
+        "sources": [
+          {
+            "label": "nashaniva.com",
+            "url": "https://nashaniva.com/en/411545"
+          }
+        ],
+        "summary": "OpenAIの投資家が2040年までの世界の変化を予測 平和だったため、2020年の革命は失敗した。 タコグラフの導入後、ベルラーシア人がヨーロッパでバンを運転して稼ぐ金額と労働条件がどのように変化したか。 リブニッツ賞を受賞したベルラーシア人物理学者。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIの投資家が2040年までの世界の変化を予測",
+            "平和だったため、2020年の革命は失敗した。",
+            "タコグラフの導入後、ベルラーシア人がヨーロッパでバンを運転して稼ぐ金額と労働条件がどのように変化したか。",
+            "リブニッツ賞を受賞したベルラーシア人物理学者。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIの投資家が2040年までの世界の変化を予測",
+              "source_urls": [
+                "https://nashaniva.com/en/411545"
+              ]
+            },
+            {
+              "fact": "平和だったため、2020年の革命は失敗した。",
+              "source_urls": [
+                "https://nashaniva.com/en/411545"
+              ]
+            },
+            {
+              "fact": "タコグラフの導入後、ベルラーシア人がヨーロッパでバンを運転して稼ぐ金額と労働条件がどのように変化したか。",
+              "source_urls": [
+                "https://nashaniva.com/en/411545"
+              ]
+            },
+            {
+              "fact": "リブニッツ賞を受賞したベルラーシア人物理学者。",
+              "source_urls": [
+                "https://nashaniva.com/en/411545"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-14"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ipo_financing",
+      "title": "OpenAI初ハードウェア、2026年内の公開を見送り",
+      "summary": "OpenAIの初ハードウェア製品の公開は2026年内には行われない。 OpenAI CEOのSam Altmanは、デバイスの最初の公開展示を2026年内には行わないと明言した。 このデバイスはJony Iveとの共同開発であり、2025年5月にOpenAIがIveの会社（LoveFrom）を買収した成果として注目されている。 販売目標は2027年とされており、販売スケジュールは変更されていない。 12月12日、Digital Trendsが「OpenAI's first gadget skips its big reveal this year, with no explanation offered」と題した記事を公開した。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-14",
+      "topic_value_class": "technical_or_product_shift",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-0012e13d5ba8-2026-12-14.html",
+        "sources": [
+          {
+            "label": "ai.freelance-job.com",
+            "url": "https://ai.freelance-job.com/article/6b1f1d2701fd2761cd8f3692"
+          }
+        ],
+        "summary": "OpenAIの初ハードウェア製品の公開は2026年内には行われない。 OpenAI CEOのSam Altmanは、デバイスの最初の公開展示を2026年内には行わないと明言した。 このデバイスはJony Iveとの共同開発であり、2025年5月にOpenAIがIveの会社（LoveFrom）を買収した成果として注目されている。 販売目標は2027年とされており、販売スケジュールは変更されていない。 12月12日、Digital Trendsが「OpenAI's first gadget skips its big reveal this year, with no explanation offered」と題した記事を公開した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIの初ハードウェア製品の公開は2026年内には行われない。",
+            "OpenAI CEOのSam Altmanは、デバイスの最初の公開展示を2026年内には行わないと明言した。",
+            "このデバイスはJony Iveとの共同開発であり、2025年5月にOpenAIがIveの会社（LoveFrom）を買収した成果として注目されている。",
+            "販売目標は2027年とされており、販売スケジュールは変更されていない。",
+            "12月12日、Digital Trendsが「OpenAI's first gadget skips its big reveal this year, with no explanation offered」と題した記事を公開した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIの初ハードウェア製品の公開は2026年内には行われない。",
+              "source_urls": [
+                "https://ai.freelance-job.com/article/6b1f1d2701fd2761cd8f3692"
+              ]
+            },
+            {
+              "fact": "OpenAI CEOのSam Altmanは、デバイスの最初の公開展示を2026年内には行わないと明言した。",
+              "source_urls": [
+                "https://ai.freelance-job.com/article/6b1f1d2701fd2761cd8f3692"
+              ]
+            },
+            {
+              "fact": "このデバイスはJony Iveとの共同開発であり、2025年5月にOpenAIがIveの会社（LoveFrom）を買収した成果として注目されている。",
+              "source_urls": [
+                "https://ai.freelance-job.com/article/6b1f1d2701fd2761cd8f3692"
+              ]
+            },
+            {
+              "fact": "販売目標は2027年とされており、販売スケジュールは変更されていない。",
+              "source_urls": [
+                "https://ai.freelance-job.com/article/6b1f1d2701fd2761cd8f3692"
+              ]
+            },
+            {
+              "fact": "12月12日、Digital Trendsが「OpenAI's first gadget skips its big reveal this year, with no explanation offered」と題した記事を公開した。",
+              "source_urls": [
+                "https://ai.freelance-job.com/article/6b1f1d2701fd2761cd8f3692"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-14"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "math_research",
+      "title": "OpenAI、数論の未解決問題「シャネル予想」の証明を提示",
+      "summary": "OpenAIは2026年12月12日、数論における重要な未解決問題の一つであるシャネル予想の証明を提示する論文を発表した。 この証明は、円周率（π）とオイラー定数（e）の代数的独立性に関する疑問に答えるものである。 同社は、シャネル予想に加えてabc予想や拡張リーマン予想に関する証明も提供している。 これらの研究は、OpenAIの内部AIモデルを用いて行われたもので、Leanという形式検証システムを用いて妥当性が検証された。 一部の研究成果は欠陥が発見されたため、OpenAIはそれらを撤回している。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-14",
+      "topic_value_class": "technical_or_product_shift",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-2d51ccc19b94-2026-12-14.html",
+        "sources": [
+          {
+            "label": "vietnam.vn",
+            "url": "https://www.vietnam.vn/ja/openai-cong-bo-them-hang-loat-dot-pha-toan-hoc"
+          }
+        ],
+        "summary": "OpenAIは2026年12月12日、数論における重要な未解決問題の一つであるシャネル予想の証明を提示する論文を発表した。 この証明は、円周率（π）とオイラー定数（e）の代数的独立性に関する疑問に答えるものである。 同社は、シャネル予想に加えてabc予想や拡張リーマン予想に関する証明も提供している。 これらの研究は、OpenAIの内部AIモデルを用いて行われたもので、Leanという形式検証システムを用いて妥当性が検証された。 一部の研究成果は欠陥が発見されたため、OpenAIはそれらを撤回している。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIは2026年12月12日、数論における重要な未解決問題の一つであるシャネル予想の証明を提示する論文を発表した。",
+            "この証明は、円周率（π）とオイラー定数（e）の代数的独立性に関する疑問に答えるものである。",
+            "同社は、シャネル予想に加えてabc予想や拡張リーマン予想に関する証明も提供している。",
+            "これらの研究は、OpenAIの内部AIモデルを用いて行われたもので、Leanという形式検証システムを用いて妥当性が検証された。",
+            "一部の研究成果は欠陥が発見されたため、OpenAIはそれらを撤回している。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIは2026年12月12日、数論における重要な未解決問題の一つであるシャネル予想の証明を提示する論文を発表した。",
+              "source_urls": [
+                "https://www.vietnam.vn/ja/openai-cong-bo-them-hang-loat-dot-pha-toan-hoc"
+              ]
+            },
+            {
+              "fact": "この証明は、円周率（π）とオイラー定数（e）の代数的独立性に関する疑問に答えるものである。",
+              "source_urls": [
+                "https://www.vietnam.vn/ja/openai-cong-bo-them-hang-loat-dot-pha-toan-hoc"
+              ]
+            },
+            {
+              "fact": "同社は、シャネル予想に加えてabc予想や拡張リーマン予想に関する証明も提供している。",
+              "source_urls": [
+                "https://www.vietnam.vn/ja/openai-cong-bo-them-hang-loat-dot-pha-toan-hoc"
+              ]
+            },
+            {
+              "fact": "これらの研究は、OpenAIの内部AIモデルを用いて行われたもので、Leanという形式検証システムを用いて妥当性が検証された。",
+              "source_urls": [
+                "https://www.vietnam.vn/ja/openai-cong-bo-them-hang-loat-dot-pha-toan-hoc"
+              ]
+            },
+            {
+              "fact": "一部の研究成果は欠陥が発見されたため、OpenAIはそれらを撤回している。",
+              "source_urls": [
+                "https://www.vietnam.vn/ja/openai-cong-bo-them-hang-loat-dot-pha-toan-hoc"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-14"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "enterprise_infrastructure",
+      "title": "OpenAI、健康診断データと予約機能を統合",
+      "summary": "OpenAIは、米国の大手血液検査会社2社とFunction Health、Zocdocと連携し、健康診断データの閲覧と医師の予約機能をChatGPTに統合した OpenAIは、これらの連携を通じてデータをモデル学習に使用しないと明記している これらの機能はOpenAIが1月に健康スペースを発表し、7月に拡大した取り組みの延長である",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-12",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-d0536795ac5d-2026-12-14.html",
+        "sources": [
+          {
+            "label": "healthcare-brew.com",
+            "url": "https://www.healthcare-brew.com/stories/chatgpt-expands-health-offerings-test-results-appointment-scheduling"
+          }
+        ],
+        "summary": "OpenAIは、米国の大手血液検査会社2社とFunction Health、Zocdocと連携し、健康診断データの閲覧と医師の予約機能をChatGPTに統合した OpenAIは、これらの連携を通じてデータをモデル学習に使用しないと明記している これらの機能はOpenAIが1月に健康スペースを発表し、7月に拡大した取り組みの延長である",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIは、米国の大手血液検査会社2社とFunction Health、Zocdocと連携し、健康診断データの閲覧と医師の予約機能をChatGPTに統合した",
+            "OpenAIは、これらの連携を通じてデータをモデル学習に使用しないと明記している",
+            "これらの機能はOpenAIが1月に健康スペースを発表し、7月に拡大した取り組みの延長である"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIは、米国の大手血液検査会社2社とFunction Health、Zocdocと連携し、健康診断データの閲覧と医師の予約機能をChatGPTに統合した",
+              "source_urls": [
+                "https://www.healthcare-brew.com/stories/chatgpt-expands-health-offerings-test-results-appointment-scheduling"
+              ]
+            },
+            {
+              "fact": "OpenAIは、これらの連携を通じてデータをモデル学習に使用しないと明記している",
+              "source_urls": [
+                "https://www.healthcare-brew.com/stories/chatgpt-expands-health-offerings-test-results-appointment-scheduling"
+              ]
+            },
+            {
+              "fact": "これらの機能はOpenAIが1月に健康スペースを発表し、7月に拡大した取り組みの延長である",
+              "source_urls": [
+                "https://www.healthcare-brew.com/stories/chatgpt-expands-health-offerings-test-results-appointment-scheduling"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-12"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "math_research",
+      "title": "OpenAI、数理研究の新たな論文12編を発表",
+      "summary": "OpenAIが数理研究の新たな論文12編を発表し、数十年間科学界が挑戦してきた数理仮説の解決を提案した",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-12",
+      "topic_value_class": "technical_or_product_shift",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-9ea6b9fc58bf-2026-12-14.html",
+        "sources": [
+          {
+            "label": "vietnam.vn",
+            "url": "https://www.vietnam.vn/en/openai-cong-bo-them-hang-loat-dot-pha-toan-hoc"
+          }
+        ],
+        "summary": "OpenAIが数理研究の新たな論文12編を発表し、数十年間科学界が挑戦してきた数理仮説の解決を提案した",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIが数理研究の新たな論文12編を発表し、数十年間科学界が挑戦してきた数理仮説の解決を提案した"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIが数理研究の新たな論文12編を発表し、数十年間科学界が挑戦してきた数理仮説の解決を提案した",
+              "source_urls": [
+                "https://www.vietnam.vn/en/openai-cong-bo-them-hang-loat-dot-pha-toan-hoc"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-12"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "safety_security_regulation",
+      "title": "Fireworks、サイバー防御向けに強化学習したモデル「Forge-cyber-1」を公開",
+      "summary": "Fireworksが「DeepSeek-V4.1-Flash」に追加学習を施したモデル「Forge-cyber-1 preview」を開発したことを明らかにした",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-14",
+      "topic_value_class": "technical_or_product_shift",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-3438fc52f2a2-2026-12-14.html",
+        "sources": [
+          {
+            "label": "gigazine.net",
+            "url": "https://gigazine.net/news/20261214-forge-cyber-1/"
+          }
+        ],
+        "summary": "Fireworksが「DeepSeek-V4.1-Flash」に追加学習を施したモデル「Forge-cyber-1 preview」を開発したことを明らかにした",
+        "summary_basis": {
+          "confirmed_facts": [
+            "Fireworksが「DeepSeek-V4.1-Flash」に追加学習を施したモデル「Forge-cyber-1 preview」を開発したことを明らかにした"
+          ],
+          "fact_sources": [
+            {
+              "fact": "Fireworksが「DeepSeek-V4.1-Flash」に追加学習を施したモデル「Forge-cyber-1 preview」を開発したことを明らかにした",
+              "source_urls": [
+                "https://gigazine.net/news/20261214-forge-cyber-1/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-14"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "official_product_demand",
       "title": "本田技術研究所「Super-ONE」がモビリティのカラーデザインコンテスト「オートカラーアウォード2026」のグランプリを受賞",
       "summary": "本田技術研究所の「Super-ONE」が、一般社団法人 日本流行色協会（JAFCA）が主催するモビリティのカラーデザインコンテスト「オートカラーアウォード2026」のグランプリに選ばれました。 「Super-ONE」のエクステリアカラーは「ブーストバイオレット・パール＆ブラック」、インテリアは「ダークグレー」です。 常識にとらわれない大胆なパープルが、この車の持つ勢いを加速させている点や、デジタルネイティブ世代の感性に響く時代を象徴する色である点が高く評価されました。 「ユカイ・ツウカイ・メイカイ」をコンセプトに、その想いをカタチにしたクルマです。",
@@ -724,6 +1093,90 @@
           ],
           "source_dates": [
             "2026-12-13"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "hybrid_ev_strategy",
+      "title": "ホンダ、コンパクトSUV「ZR-V」に「e:HEV RS」グレードを追加 2027年1月発売へ",
+      "summary": "ホンダが2026年12月10日、コンパクトSUV「ZR-V」に新グレード「e:HEV RS」の情報を公式ホームページで先行公開した 先行予約は2026年12月7日から全国のHonda Carsで受付を開始している 新グレードは2.0L直噴エンジンとハイブリッドユニットを組み合わせた「スポーツe:HEV」を搭載し、ハイブリッド制御技術「Honda S+ Shift」を採用する ZR-Vは2023年の発売以降、X・Z（e:HEVのみ）と特別仕様車の構成で、RSグレードは設定されていなかったが、今回が初となる ウィートリー新代表就任でニューウェイとの黄金コンビ復活、2027年の新体制が完成](https:// ###。 2027年1月1日付で就任へ ・ニューウェイは暫定代表を離れ、技術統括と長期戦略に専念。",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-12-12",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-29c6195d1d53-2026-12-14.html",
+        "sources": [
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/6d872869877b2acc44062508c7a5db4d47418360/images/000"
+          },
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/6d872869877b2acc44062508c7a5db4d47418360"
+          },
+          {
+            "label": "topnews.jp",
+            "url": "https://topnews.jp/2026/12/12/news/f1/f1teams/astonmartinf1/266824.html"
+          }
+        ],
+        "summary": "ホンダが2026年12月10日、コンパクトSUV「ZR-V」に新グレード「e:HEV RS」の情報を公式ホームページで先行公開した 先行予約は2026年12月7日から全国のHonda Carsで受付を開始している 新グレードは2.0L直噴エンジンとハイブリッドユニットを組み合わせた「スポーツe:HEV」を搭載し、ハイブリッド制御技術「Honda S+ Shift」を採用する ZR-Vは2023年の発売以降、X・Z（e:HEVのみ）と特別仕様車の構成で、RSグレードは設定されていなかったが、今回が初となる ウィートリー新代表就任でニューウェイとの黄金コンビ復活、2027年の新体制が完成](https:// ###。 2027年1月1日付で就任へ ・ニューウェイは暫定代表を離れ、技術統括と長期戦略に専念。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ホンダが2026年12月10日、コンパクトSUV「ZR-V」に新グレード「e:HEV RS」の情報を公式ホームページで先行公開した",
+            "先行予約は2026年12月7日から全国のHonda Carsで受付を開始している",
+            "新グレードは2.0L直噴エンジンとハイブリッドユニットを組み合わせた「スポーツe:HEV」を搭載し、ハイブリッド制御技術「Honda S+ Shift」を採用する",
+            "ZR-Vは2023年の発売以降、X・Z（e:HEVのみ）と特別仕様車の構成で、RSグレードは設定されていなかったが、今回が初となる",
+            "ウィートリー新代表就任でニューウェイとの黄金コンビ復活、2027年の新体制が完成](https:// ###。",
+            "2027年1月1日付で就任へ ・ニューウェイは暫定代表を離れ、技術統括と長期戦略に専念。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ホンダが2026年12月10日、コンパクトSUV「ZR-V」に新グレード「e:HEV RS」の情報を公式ホームページで先行公開した",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/6d872869877b2acc44062508c7a5db4d47418360/images/000",
+                "https://news.yahoo.co.jp/articles/6d872869877b2acc44062508c7a5db4d47418360"
+              ]
+            },
+            {
+              "fact": "先行予約は2026年12月7日から全国のHonda Carsで受付を開始している",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/6d872869877b2acc44062508c7a5db4d47418360/images/000",
+                "https://news.yahoo.co.jp/articles/6d872869877b2acc44062508c7a5db4d47418360"
+              ]
+            },
+            {
+              "fact": "新グレードは2.0L直噴エンジンとハイブリッドユニットを組み合わせた「スポーツe:HEV」を搭載し、ハイブリッド制御技術「Honda S+ Shift」を採用する",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/6d872869877b2acc44062508c7a5db4d47418360/images/000",
+                "https://news.yahoo.co.jp/articles/6d872869877b2acc44062508c7a5db4d47418360"
+              ]
+            },
+            {
+              "fact": "ZR-Vは2023年の発売以降、X・Z（e:HEVのみ）と特別仕様車の構成で、RSグレードは設定されていなかったが、今回が初となる",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/6d872869877b2acc44062508c7a5db4d47418360/images/000",
+                "https://news.yahoo.co.jp/articles/6d872869877b2acc44062508c7a5db4d47418360"
+              ]
+            },
+            {
+              "fact": "ウィートリー新代表就任でニューウェイとの黄金コンビ復活、2027年の新体制が完成](https:// ###。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/6d872869877b2acc44062508c7a5db4d47418360/images/000"
+              ]
+            },
+            {
+              "fact": "2027年1月1日付で就任へ ・ニューウェイは暫定代表を離れ、技術統括と長期戦略に専念。",
+              "source_urls": [
+                "https://topnews.jp/2026/12/12/news/f1/f1teams/astonmartinf1/266824.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-12"
           ]
         }
       }
@@ -1644,6 +2097,76 @@
       }
     },
     {
+      "watch_topic_id": "official_launch_manifest",
+      "title": "SpaceX、Falcon 9でNROの秘密ミッションNROL-53を打ち上げ成功、ブースター回収",
+      "summary": "Falcon 9はカリフォルニアからNROL-53偵察ペイロードを軌道へと運びました。 NROは衛星の目的や軌道を公開していません。 Falcon 9の第1段ブースターは着陸成功し、バンデンバーグへ帰還型（RTLS）で着陸した 衛星の総数は13,122機の打ち上げ、11,171機が軌道上にあり、11,156機が稼働中である。 SpaceXは日曜日の夕方、Vandenberg Space Force BaseからFalcon 9ロケットを打ち上げる準備をしている。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-13",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-9ee6a8d3061a-2026-12-14.html",
+        "sources": [
+          {
+            "label": "keeptrack.space",
+            "url": "https://keeptrack.space/x-report/spacex-brief-2026-12-12"
+          },
+          {
+            "label": "ksby.com",
+            "url": "https://www.ksby.com/news/launch-tracker/spacex-targets-sunday-for-falcon-9-launch-from-vsfb"
+          }
+        ],
+        "summary": "Falcon 9はカリフォルニアからNROL-53偵察ペイロードを軌道へと運びました。 NROは衛星の目的や軌道を公開していません。 Falcon 9の第1段ブースターは着陸成功し、バンデンバーグへ帰還型（RTLS）で着陸した 衛星の総数は13,122機の打ち上げ、11,171機が軌道上にあり、11,156機が稼働中である。 SpaceXは日曜日の夕方、Vandenberg Space Force BaseからFalcon 9ロケットを打ち上げる準備をしている。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "Falcon 9はカリフォルニアからNROL-53偵察ペイロードを軌道へと運びました。",
+            "NROは衛星の目的や軌道を公開していません。",
+            "Falcon 9の第1段ブースターは着陸成功し、バンデンバーグへ帰還型（RTLS）で着陸した",
+            "衛星の総数は13,122機の打ち上げ、11,171機が軌道上にあり、11,156機が稼働中である。",
+            "SpaceXは日曜日の夕方、Vandenberg Space Force BaseからFalcon 9ロケットを打ち上げる準備をしている。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "Falcon 9はカリフォルニアからNROL-53偵察ペイロードを軌道へと運びました。",
+              "source_urls": [
+                "https://keeptrack.space/x-report/spacex-brief-2026-12-12"
+              ]
+            },
+            {
+              "fact": "NROは衛星の目的や軌道を公開していません。",
+              "source_urls": [
+                "https://keeptrack.space/x-report/spacex-brief-2026-12-12"
+              ]
+            },
+            {
+              "fact": "Falcon 9の第1段ブースターは着陸成功し、バンデンバーグへ帰還型（RTLS）で着陸した",
+              "source_urls": [
+                "https://keeptrack.space/x-report/spacex-brief-2026-12-12"
+              ]
+            },
+            {
+              "fact": "衛星の総数は13,122機の打ち上げ、11,171機が軌道上にあり、11,156機が稼働中である。",
+              "source_urls": [
+                "https://keeptrack.space/x-report/spacex-brief-2026-12-12"
+              ]
+            },
+            {
+              "fact": "SpaceXは日曜日の夕方、Vandenberg Space Force BaseからFalcon 9ロケットを打ち上げる準備をしている。",
+              "source_urls": [
+                "https://www.ksby.com/news/launch-tracker/spacex-targets-sunday-for-falcon-9-launch-from-vsfb"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-12",
+            "2026-12-13"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "starship_status",
       "title": "SpaceXとTeslaの合併協議、発表寸前で見送られ再協議の可能性も示唆",
       "summary": "SpaceXとTeslaの合併協議が発表寸前で見送られた。 企業価値の調整が難航し、株主構成の違いも障害となったためだ。 市場では、SpaceXがTeslaを事実上取り込む形の統合案も取り沙汰されていた。 今後、合併協議が再び動き出す可能性は残る。 ただ現時点では、Teslaの自動車販売やロボタクシー、Optimus開発が従来計画通りに進むかどうかが、再協議に向けた前提条件になるとみられている。 Teslaはかつて自動車部門で19〜20％台の利益率を記録していたが、競争激化と値下げの影響で採算は大きく低下した。",
@@ -1699,6 +2222,457 @@
               "fact": "Teslaはかつて自動車部門で19〜20％台の利益率を記録していたが、競争激化と値下げの影響で採算は大きく低下した。",
               "source_urls": [
                 "https://www.digitaltoday.co.kr/jp/view/138570/spacex-tesla-merger-collapses-what-could-revive-talks"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-13"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "business_contracts",
+      "title": "SpaceX株の10年後の価値は、Starlinkのスケール、Starshipの再利用、宇宙AIの実現に依存する。IPO後の早期の資本集約性は運用キャッシュフローと強力な投下資本利益率へと変わり、株価は260ドルから370ドルになり、年率8%から12%のリターンとなる",
+      "summary": "SpaceX株は2026年6月のIPO以来、14%以上下落している SpaceXの10年間の価値は、Starlinkがどれだけ急速にスケールするか、Starshipが急速な完全再利用を実現するか、そして宇宙ベースの人工知能（AI）計算が現実になるか、あるいはSFのままかによって依存する。 既に株式は巨額の数十年の期待を割高な売上倍率で反映しているため、今後10年間の結果は停滞から世代を超える複利まで幅広い。 高マージンの継続的な接続収益は10年間で年間1000億ドルを超えてスケールし、IPO後の早期の資本集約性を堅牢な運用キャッシュフローと強力な投下資本利益率へと変える。 株式数の成長を modest と仮定すると、株価は2倍以上、約260ドルから370ドルになり、現在の水準から8%から12%の年率リターンを表す。 これは株価の平均目標価格が253ドルであるため、最も可能性が高いシナリオと見なされる。 投資家向けサービス「Stock Advisor」は、過去の平均リターンが756%であると主張している 彼らは、Stock Advisorに加入すると今すぐ購入できる投資家向けの10銘柄を発表した。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-13",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_analysis_of_existing_fact",
+      "detail": {
+        "slug": "auto-53004ea1d3f4-2026-12-14.html",
+        "sources": [
+          {
+            "label": "fool.com",
+            "url": "https://www.fool.com/investing/2026/12/12/prediction-100-a-week-invested-in-spacex-stock-will-be-worth-this-much-in-10-years/"
+          }
+        ],
+        "summary": "SpaceX株は2026年6月のIPO以来、14%以上下落している SpaceXの10年間の価値は、Starlinkがどれだけ急速にスケールするか、Starshipが急速な完全再利用を実現するか、そして宇宙ベースの人工知能（AI）計算が現実になるか、あるいはSFのままかによって依存する。 既に株式は巨額の数十年の期待を割高な売上倍率で反映しているため、今後10年間の結果は停滞から世代を超える複利まで幅広い。 高マージンの継続的な接続収益は10年間で年間1000億ドルを超えてスケールし、IPO後の早期の資本集約性を堅牢な運用キャッシュフローと強力な投下資本利益率へと変える。 株式数の成長を modest と仮定すると、株価は2倍以上、約260ドルから370ドルになり、現在の水準から8%から12%の年率リターンを表す。 これは株価の平均目標価格が253ドルであるため、最も可能性が高いシナリオと見なされる。 投資家向けサービス「Stock Advisor」は、過去の平均リターンが756%であると主張している 彼らは、Stock Advisorに加入すると今すぐ購入できる投資家向けの10銘柄を発表した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "SpaceX株は2026年6月のIPO以来、14%以上下落している",
+            "SpaceXの10年間の価値は、Starlinkがどれだけ急速にスケールするか、Starshipが急速な完全再利用を実現するか、そして宇宙ベースの人工知能（AI）計算が現実になるか、あるいはSFのままかによって依存する。",
+            "既に株式は巨額の数十年の期待を割高な売上倍率で反映しているため、今後10年間の結果は停滞から世代を超える複利まで幅広い。",
+            "高マージンの継続的な接続収益は10年間で年間1000億ドルを超えてスケールし、IPO後の早期の資本集約性を堅牢な運用キャッシュフローと強力な投下資本利益率へと変える。",
+            "株式数の成長を modest と仮定すると、株価は2倍以上、約260ドルから370ドルになり、現在の水準から8%から12%の年率リターンを表す。",
+            "これは株価の平均目標価格が253ドルであるため、最も可能性が高いシナリオと見なされる。",
+            "投資家向けサービス「Stock Advisor」は、過去の平均リターンが756%であると主張している",
+            "彼らは、Stock Advisorに加入すると今すぐ購入できる投資家向けの10銘柄を発表した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "SpaceX株は2026年6月のIPO以来、14%以上下落している",
+              "source_urls": [
+                "https://www.fool.com/investing/2026/12/12/prediction-100-a-week-invested-in-spacex-stock-will-be-worth-this-much-in-10-years/"
+              ]
+            },
+            {
+              "fact": "SpaceXの10年間の価値は、Starlinkがどれだけ急速にスケールするか、Starshipが急速な完全再利用を実現するか、そして宇宙ベースの人工知能（AI）計算が現実になるか、あるいはSFのままかによって依存する。",
+              "source_urls": [
+                "https://www.fool.com/investing/2026/12/12/prediction-100-a-week-invested-in-spacex-stock-will-be-worth-this-much-in-10-years/"
+              ]
+            },
+            {
+              "fact": "既に株式は巨額の数十年の期待を割高な売上倍率で反映しているため、今後10年間の結果は停滞から世代を超える複利まで幅広い。",
+              "source_urls": [
+                "https://www.fool.com/investing/2026/12/12/prediction-100-a-week-invested-in-spacex-stock-will-be-worth-this-much-in-10-years/"
+              ]
+            },
+            {
+              "fact": "高マージンの継続的な接続収益は10年間で年間1000億ドルを超えてスケールし、IPO後の早期の資本集約性を堅牢な運用キャッシュフローと強力な投下資本利益率へと変える。",
+              "source_urls": [
+                "https://www.fool.com/investing/2026/12/12/prediction-100-a-week-invested-in-spacex-stock-will-be-worth-this-much-in-10-years/"
+              ]
+            },
+            {
+              "fact": "株式数の成長を modest と仮定すると、株価は2倍以上、約260ドルから370ドルになり、現在の水準から8%から12%の年率リターンを表す。",
+              "source_urls": [
+                "https://www.fool.com/investing/2026/12/12/prediction-100-a-week-invested-in-spacex-stock-will-be-worth-this-much-in-10-years/"
+              ]
+            },
+            {
+              "fact": "これは株価の平均目標価格が253ドルであるため、最も可能性が高いシナリオと見なされる。",
+              "source_urls": [
+                "https://www.fool.com/investing/2026/12/12/prediction-100-a-week-invested-in-spacex-stock-will-be-worth-this-much-in-10-years/"
+              ]
+            },
+            {
+              "fact": "投資家向けサービス「Stock Advisor」は、過去の平均リターンが756%であると主張している",
+              "source_urls": [
+                "https://www.fool.com/investing/2026/12/12/prediction-100-a-week-invested-in-spacex-stock-will-be-worth-this-much-in-10-years/"
+              ]
+            },
+            {
+              "fact": "彼らは、Stock Advisorに加入すると今すぐ購入できる投資家向けの10銘柄を発表した。",
+              "source_urls": [
+                "https://www.fool.com/investing/2026/12/12/prediction-100-a-week-invested-in-spacex-stock-will-be-worth-this-much-in-10-years/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-13"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_mna_compute",
+      "title": "Cochise郡、SpaceXのColossus 3 AIデータセンターの用地承認を可決",
+      "summary": "Cochise郡計画・区画委員会がSpaceXのColossus 3プロジェクトの土地使用許可を7対2で可決した SpaceXはColossus 3プロジェクトに最大5,500人の建設職と1,000人の恒久的な雇用を創出すると試算している SpaceXはアリゾナ州電力協同組合（AEPCO）向けに約36億ドルの送電網アップグレードと24ギガワット時のバッテリー貯蔵を提案している SpaceXは乾式冷却を採用し、工業用地下水の使用を避けると表明している SpaceXは開発許可を得る前にCochise郡監督委員会の承認を得る開発契約を締結する必要がある アリゾナ州検事総長Kris Mayesは用地承認に続き、電力インフラの資金調達、地下水保護、地盤沈下、緊急対応、野生生物、地域雇用、施設の廃止に関する追加質問をSpaceXに提出した これら2人の住民は、計画を支持するために満員のジムで発言しました。 住民1：「計画は非常に詳細で、非常に… — Sawyer Merritt (@SawyerMerritt) 2026年12月4日 もう一人の住民は、町の集会で、会社が提案する開発と周辺コミュニティへの配慮に対して自信を示しました。 Cochise郡計画委員会のこの女性は、500億ドルのSpaceXデータセンターに反対するリベラルな狂信者たちに対し、核兵器のように激しく反論し、彼らを黙らせました。 SpaceXは、提案された電力供給契約により、Sulphur Springs Valley Electric Cooperativeの住宅メンバーの電気料金が10%から40%削減される見込みです。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-12",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-22eec59b96bd-2026-12-14.html",
+        "sources": [
+          {
+            "label": "azfreenews.com",
+            "url": "https://azfreenews.com/2026/12/cochise-county-approves-land-use-for-spacexs-proposed-50-billion-ai-campus/"
+          }
+        ],
+        "summary": "Cochise郡計画・区画委員会がSpaceXのColossus 3プロジェクトの土地使用許可を7対2で可決した SpaceXはColossus 3プロジェクトに最大5,500人の建設職と1,000人の恒久的な雇用を創出すると試算している SpaceXはアリゾナ州電力協同組合（AEPCO）向けに約36億ドルの送電網アップグレードと24ギガワット時のバッテリー貯蔵を提案している SpaceXは乾式冷却を採用し、工業用地下水の使用を避けると表明している SpaceXは開発許可を得る前にCochise郡監督委員会の承認を得る開発契約を締結する必要がある アリゾナ州検事総長Kris Mayesは用地承認に続き、電力インフラの資金調達、地下水保護、地盤沈下、緊急対応、野生生物、地域雇用、施設の廃止に関する追加質問をSpaceXに提出した これら2人の住民は、計画を支持するために満員のジムで発言しました。 住民1：「計画は非常に詳細で、非常に… — Sawyer Merritt (@SawyerMerritt) 2026年12月4日 もう一人の住民は、町の集会で、会社が提案する開発と周辺コミュニティへの配慮に対して自信を示しました。 Cochise郡計画委員会のこの女性は、500億ドルのSpaceXデータセンターに反対するリベラルな狂信者たちに対し、核兵器のように激しく反論し、彼らを黙らせました。 SpaceXは、提案された電力供給契約により、Sulphur Springs Valley Electric Cooperativeの住宅メンバーの電気料金が10%から40%削減される見込みです。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "Cochise郡計画・区画委員会がSpaceXのColossus 3プロジェクトの土地使用許可を7対2で可決した",
+            "SpaceXはColossus 3プロジェクトに最大5,500人の建設職と1,000人の恒久的な雇用を創出すると試算している",
+            "SpaceXはアリゾナ州電力協同組合（AEPCO）向けに約36億ドルの送電網アップグレードと24ギガワット時のバッテリー貯蔵を提案している",
+            "SpaceXは乾式冷却を採用し、工業用地下水の使用を避けると表明している",
+            "SpaceXは開発許可を得る前にCochise郡監督委員会の承認を得る開発契約を締結する必要がある",
+            "アリゾナ州検事総長Kris Mayesは用地承認に続き、電力インフラの資金調達、地下水保護、地盤沈下、緊急対応、野生生物、地域雇用、施設の廃止に関する追加質問をSpaceXに提出した",
+            "これら2人の住民は、計画を支持するために満員のジムで発言しました。",
+            "住民1：「計画は非常に詳細で、非常に… — Sawyer Merritt (@SawyerMerritt) 2026年12月4日 もう一人の住民は、町の集会で、会社が提案する開発と周辺コミュニティへの配慮に対して自信を示しました。",
+            "Cochise郡計画委員会のこの女性は、500億ドルのSpaceXデータセンターに反対するリベラルな狂信者たちに対し、核兵器のように激しく反論し、彼らを黙らせました。",
+            "SpaceXは、提案された電力供給契約により、Sulphur Springs Valley Electric Cooperativeの住宅メンバーの電気料金が10%から40%削減される見込みです。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "Cochise郡計画・区画委員会がSpaceXのColossus 3プロジェクトの土地使用許可を7対2で可決した",
+              "source_urls": [
+                "https://azfreenews.com/2026/12/cochise-county-approves-land-use-for-spacexs-proposed-50-billion-ai-campus/"
+              ]
+            },
+            {
+              "fact": "SpaceXはColossus 3プロジェクトに最大5,500人の建設職と1,000人の恒久的な雇用を創出すると試算している",
+              "source_urls": [
+                "https://azfreenews.com/2026/12/cochise-county-approves-land-use-for-spacexs-proposed-50-billion-ai-campus/"
+              ]
+            },
+            {
+              "fact": "SpaceXはアリゾナ州電力協同組合（AEPCO）向けに約36億ドルの送電網アップグレードと24ギガワット時のバッテリー貯蔵を提案している",
+              "source_urls": [
+                "https://azfreenews.com/2026/12/cochise-county-approves-land-use-for-spacexs-proposed-50-billion-ai-campus/"
+              ]
+            },
+            {
+              "fact": "SpaceXは乾式冷却を採用し、工業用地下水の使用を避けると表明している",
+              "source_urls": [
+                "https://azfreenews.com/2026/12/cochise-county-approves-land-use-for-spacexs-proposed-50-billion-ai-campus/"
+              ]
+            },
+            {
+              "fact": "SpaceXは開発許可を得る前にCochise郡監督委員会の承認を得る開発契約を締結する必要がある",
+              "source_urls": [
+                "https://azfreenews.com/2026/12/cochise-county-approves-land-use-for-spacexs-proposed-50-billion-ai-campus/"
+              ]
+            },
+            {
+              "fact": "アリゾナ州検事総長Kris Mayesは用地承認に続き、電力インフラの資金調達、地下水保護、地盤沈下、緊急対応、野生生物、地域雇用、施設の廃止に関する追加質問をSpaceXに提出した",
+              "source_urls": [
+                "https://azfreenews.com/2026/12/cochise-county-approves-land-use-for-spacexs-proposed-50-billion-ai-campus/"
+              ]
+            },
+            {
+              "fact": "これら2人の住民は、計画を支持するために満員のジムで発言しました。",
+              "source_urls": [
+                "https://azfreenews.com/2026/12/cochise-county-approves-land-use-for-spacexs-proposed-50-billion-ai-campus/"
+              ]
+            },
+            {
+              "fact": "住民1：「計画は非常に詳細で、非常に… — Sawyer Merritt (@SawyerMerritt) 2026年12月4日 もう一人の住民は、町の集会で、会社が提案する開発と周辺コミュニティへの配慮に対して自信を示しました。",
+              "source_urls": [
+                "https://azfreenews.com/2026/12/cochise-county-approves-land-use-for-spacexs-proposed-50-billion-ai-campus/"
+              ]
+            },
+            {
+              "fact": "Cochise郡計画委員会のこの女性は、500億ドルのSpaceXデータセンターに反対するリベラルな狂信者たちに対し、核兵器のように激しく反論し、彼らを黙らせました。",
+              "source_urls": [
+                "https://azfreenews.com/2026/12/cochise-county-approves-land-use-for-spacexs-proposed-50-billion-ai-campus/"
+              ]
+            },
+            {
+              "fact": "SpaceXは、提案された電力供給契約により、Sulphur Springs Valley Electric Cooperativeの住宅メンバーの電気料金が10%から40%削減される見込みです。",
+              "source_urls": [
+                "https://azfreenews.com/2026/12/cochise-county-approves-land-use-for-spacexs-proposed-50-billion-ai-campus/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-12"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "starship_status",
+      "title": "SpaceX、フロリダ州ケネディ宇宙センターへスーパーヘビーブースター24を搬入",
+      "summary": "SpaceXは世界最大のロケットであるスーパーヘビーブースター24をフロリダ州ケネディ宇宙センターへ搬入した SpaceXはケネディ宇宙センターで初期検査を行い、エンジンを取り付け、39A発射複合施設へ移動する計画です。 同社は着陸テストを含む地上テストを実施し、巨大なロケットがフロリダ州のブースター24に適しているかを確認します。 これにより、発射に向けて車両と地上システムを完全に検査できます。 施設間での移動は自動的に打ち上げ準備完了を意味しないため、これらの検査は重要です。 SpaceXは、初期検査と地上テストを通じて、車両と打ち上げインフラが連携できることを確認する必要があります。 ブースターはSpaceXのフロリダ拠点であるGigabay施設を通過する予定です。 Space UpCloseのKremer氏は、この到着をフロリダ準備が進行中の証拠と見ています。 「彼らは確実に進めており、いつか打ち上げるつもりだ」と述べています。 ポートカナベラへの到着は進捗の目に見える証拠ですが、フロリダで初めてのスターシップ打ち上げを見る前に、ロケットはまだ重要なテストをいくつかクリアする必要があります。 SpaceXはフロリダでの初のスターシップ打ち上げに向けて、上段をテキサスからフロリダへ移動させる準備を進めている SpaceXのStarshipブースターは、フロリダでの初打ち上げに先立ち、フロリダに到着した。 彼はWESH 2に対し、『最初の四半期』だと語った。 Starshipの将来にとってフロリダの打ち上げは重要な事項である。 SpaceXの独自の打ち上げスケジュールにとどまらず、フロリダでのデビューはそれ以上の影響を及ぼす可能性がある。 別の打ち上げサイトを確立することは、将来のために車両を開発する際、SpaceXにより大きな柔軟性を与える可能性がある。 また、SpaceXはフロリダでのデビューを利用して、Starlinkインターネットネットワーク向けのアップグレードされたV3衛星を展開する計画も持っている。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-14",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-198cdb975e47-2026-12-14.html",
+        "sources": [
+          {
+            "label": "interestingengineering.com",
+            "url": "https://interestingengineering.com/space/starship-booster-arrives-florida"
+          }
+        ],
+        "summary": "SpaceXは世界最大のロケットであるスーパーヘビーブースター24をフロリダ州ケネディ宇宙センターへ搬入した SpaceXはケネディ宇宙センターで初期検査を行い、エンジンを取り付け、39A発射複合施設へ移動する計画です。 同社は着陸テストを含む地上テストを実施し、巨大なロケットがフロリダ州のブースター24に適しているかを確認します。 これにより、発射に向けて車両と地上システムを完全に検査できます。 施設間での移動は自動的に打ち上げ準備完了を意味しないため、これらの検査は重要です。 SpaceXは、初期検査と地上テストを通じて、車両と打ち上げインフラが連携できることを確認する必要があります。 ブースターはSpaceXのフロリダ拠点であるGigabay施設を通過する予定です。 Space UpCloseのKremer氏は、この到着をフロリダ準備が進行中の証拠と見ています。 「彼らは確実に進めており、いつか打ち上げるつもりだ」と述べています。 ポートカナベラへの到着は進捗の目に見える証拠ですが、フロリダで初めてのスターシップ打ち上げを見る前に、ロケットはまだ重要なテストをいくつかクリアする必要があります。 SpaceXはフロリダでの初のスターシップ打ち上げに向けて、上段をテキサスからフロリダへ移動させる準備を進めている SpaceXのStarshipブースターは、フロリダでの初打ち上げに先立ち、フロリダに到着した。 彼はWESH 2に対し、『最初の四半期』だと語った。 Starshipの将来にとってフロリダの打ち上げは重要な事項である。 SpaceXの独自の打ち上げスケジュールにとどまらず、フロリダでのデビューはそれ以上の影響を及ぼす可能性がある。 別の打ち上げサイトを確立することは、将来のために車両を開発する際、SpaceXにより大きな柔軟性を与える可能性がある。 また、SpaceXはフロリダでのデビューを利用して、Starlinkインターネットネットワーク向けのアップグレードされたV3衛星を展開する計画も持っている。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "SpaceXは世界最大のロケットであるスーパーヘビーブースター24をフロリダ州ケネディ宇宙センターへ搬入した",
+            "SpaceXはケネディ宇宙センターで初期検査を行い、エンジンを取り付け、39A発射複合施設へ移動する計画です。",
+            "同社は着陸テストを含む地上テストを実施し、巨大なロケットがフロリダ州のブースター24に適しているかを確認します。",
+            "これにより、発射に向けて車両と地上システムを完全に検査できます。",
+            "施設間での移動は自動的に打ち上げ準備完了を意味しないため、これらの検査は重要です。",
+            "SpaceXは、初期検査と地上テストを通じて、車両と打ち上げインフラが連携できることを確認する必要があります。",
+            "ブースターはSpaceXのフロリダ拠点であるGigabay施設を通過する予定です。",
+            "Space UpCloseのKremer氏は、この到着をフロリダ準備が進行中の証拠と見ています。",
+            "「彼らは確実に進めており、いつか打ち上げるつもりだ」と述べています。",
+            "ポートカナベラへの到着は進捗の目に見える証拠ですが、フロリダで初めてのスターシップ打ち上げを見る前に、ロケットはまだ重要なテストをいくつかクリアする必要があります。",
+            "SpaceXはフロリダでの初のスターシップ打ち上げに向けて、上段をテキサスからフロリダへ移動させる準備を進めている",
+            "SpaceXのStarshipブースターは、フロリダでの初打ち上げに先立ち、フロリダに到着した。",
+            "彼はWESH 2に対し、『最初の四半期』だと語った。",
+            "Starshipの将来にとってフロリダの打ち上げは重要な事項である。",
+            "SpaceXの独自の打ち上げスケジュールにとどまらず、フロリダでのデビューはそれ以上の影響を及ぼす可能性がある。",
+            "別の打ち上げサイトを確立することは、将来のために車両を開発する際、SpaceXにより大きな柔軟性を与える可能性がある。",
+            "また、SpaceXはフロリダでのデビューを利用して、Starlinkインターネットネットワーク向けのアップグレードされたV3衛星を展開する計画も持っている。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "SpaceXは世界最大のロケットであるスーパーヘビーブースター24をフロリダ州ケネディ宇宙センターへ搬入した",
+              "source_urls": [
+                "https://interestingengineering.com/space/starship-booster-arrives-florida"
+              ]
+            },
+            {
+              "fact": "SpaceXはケネディ宇宙センターで初期検査を行い、エンジンを取り付け、39A発射複合施設へ移動する計画です。",
+              "source_urls": [
+                "https://interestingengineering.com/space/starship-booster-arrives-florida"
+              ]
+            },
+            {
+              "fact": "同社は着陸テストを含む地上テストを実施し、巨大なロケットがフロリダ州のブースター24に適しているかを確認します。",
+              "source_urls": [
+                "https://interestingengineering.com/space/starship-booster-arrives-florida"
+              ]
+            },
+            {
+              "fact": "これにより、発射に向けて車両と地上システムを完全に検査できます。",
+              "source_urls": [
+                "https://interestingengineering.com/space/starship-booster-arrives-florida"
+              ]
+            },
+            {
+              "fact": "施設間での移動は自動的に打ち上げ準備完了を意味しないため、これらの検査は重要です。",
+              "source_urls": [
+                "https://interestingengineering.com/space/starship-booster-arrives-florida"
+              ]
+            },
+            {
+              "fact": "SpaceXは、初期検査と地上テストを通じて、車両と打ち上げインフラが連携できることを確認する必要があります。",
+              "source_urls": [
+                "https://interestingengineering.com/space/starship-booster-arrives-florida"
+              ]
+            },
+            {
+              "fact": "ブースターはSpaceXのフロリダ拠点であるGigabay施設を通過する予定です。",
+              "source_urls": [
+                "https://interestingengineering.com/space/starship-booster-arrives-florida"
+              ]
+            },
+            {
+              "fact": "Space UpCloseのKremer氏は、この到着をフロリダ準備が進行中の証拠と見ています。",
+              "source_urls": [
+                "https://interestingengineering.com/space/starship-booster-arrives-florida"
+              ]
+            },
+            {
+              "fact": "「彼らは確実に進めており、いつか打ち上げるつもりだ」と述べています。",
+              "source_urls": [
+                "https://interestingengineering.com/space/starship-booster-arrives-florida"
+              ]
+            },
+            {
+              "fact": "ポートカナベラへの到着は進捗の目に見える証拠ですが、フロリダで初めてのスターシップ打ち上げを見る前に、ロケットはまだ重要なテストをいくつかクリアする必要があります。",
+              "source_urls": [
+                "https://interestingengineering.com/space/starship-booster-arrives-florida"
+              ]
+            },
+            {
+              "fact": "SpaceXはフロリダでの初のスターシップ打ち上げに向けて、上段をテキサスからフロリダへ移動させる準備を進めている",
+              "source_urls": [
+                "https://interestingengineering.com/space/starship-booster-arrives-florida"
+              ]
+            },
+            {
+              "fact": "SpaceXのStarshipブースターは、フロリダでの初打ち上げに先立ち、フロリダに到着した。",
+              "source_urls": [
+                "https://interestingengineering.com/space/starship-booster-arrives-florida"
+              ]
+            },
+            {
+              "fact": "彼はWESH 2に対し、『最初の四半期』だと語った。",
+              "source_urls": [
+                "https://interestingengineering.com/space/starship-booster-arrives-florida"
+              ]
+            },
+            {
+              "fact": "Starshipの将来にとってフロリダの打ち上げは重要な事項である。",
+              "source_urls": [
+                "https://interestingengineering.com/space/starship-booster-arrives-florida"
+              ]
+            },
+            {
+              "fact": "SpaceXの独自の打ち上げスケジュールにとどまらず、フロリダでのデビューはそれ以上の影響を及ぼす可能性がある。",
+              "source_urls": [
+                "https://interestingengineering.com/space/starship-booster-arrives-florida"
+              ]
+            },
+            {
+              "fact": "別の打ち上げサイトを確立することは、将来のために車両を開発する際、SpaceXにより大きな柔軟性を与える可能性がある。",
+              "source_urls": [
+                "https://interestingengineering.com/space/starship-booster-arrives-florida"
+              ]
+            },
+            {
+              "fact": "また、SpaceXはフロリダでのデビューを利用して、Starlinkインターネットネットワーク向けのアップグレードされたV3衛星を展開する計画も持っている。",
+              "source_urls": [
+                "https://interestingengineering.com/space/starship-booster-arrives-florida"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-14"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "starship_status",
+      "title": "FAA、Starshipの年間打ち上げ・着陸枠を最大100回・200回へ引き上げる環境影響評価を開始",
+      "summary": "米連邦航空局（FAA）は、StarshipとSuper Heavyの年間打ち上げ枠を現行の25回から最大100回へ引き上げるフェーズ1、および最大456回へ引き上げるフェーズ2を評価している 同時に、着陸枠を現行の50回から最大200回（フェーズ1）および912回（フェーズ2）へ引き上げる計画も評価している FAAは2026年10月14日の通知において、現行の25回の打ち上げと50回の着陸の枠を定めており、今回の枠引き上げは環境影響評価の一環であり、運用認可ではない 公衆意見収集期間は2026年12月7日に終了し、FAAはプログラム的環境影響評価書（PEIS）のドラフトを公表して意見を求めるとしている",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-13",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-a3760e134892-2026-12-14.html",
+        "sources": [
+          {
+            "label": "neoteo.com",
+            "url": "https://www.neoteo.com/en/texas-parks-chair-directed-land-process-as-faa-weighs-starship-launch-increase-report-says"
+          }
+        ],
+        "summary": "米連邦航空局（FAA）は、StarshipとSuper Heavyの年間打ち上げ枠を現行の25回から最大100回へ引き上げるフェーズ1、および最大456回へ引き上げるフェーズ2を評価している 同時に、着陸枠を現行の50回から最大200回（フェーズ1）および912回（フェーズ2）へ引き上げる計画も評価している FAAは2026年10月14日の通知において、現行の25回の打ち上げと50回の着陸の枠を定めており、今回の枠引き上げは環境影響評価の一環であり、運用認可ではない 公衆意見収集期間は2026年12月7日に終了し、FAAはプログラム的環境影響評価書（PEIS）のドラフトを公表して意見を求めるとしている",
+        "summary_basis": {
+          "confirmed_facts": [
+            "米連邦航空局（FAA）は、StarshipとSuper Heavyの年間打ち上げ枠を現行の25回から最大100回へ引き上げるフェーズ1、および最大456回へ引き上げるフェーズ2を評価している",
+            "同時に、着陸枠を現行の50回から最大200回（フェーズ1）および912回（フェーズ2）へ引き上げる計画も評価している",
+            "FAAは2026年10月14日の通知において、現行の25回の打ち上げと50回の着陸の枠を定めており、今回の枠引き上げは環境影響評価の一環であり、運用認可ではない",
+            "公衆意見収集期間は2026年12月7日に終了し、FAAはプログラム的環境影響評価書（PEIS）のドラフトを公表して意見を求めるとしている"
+          ],
+          "fact_sources": [
+            {
+              "fact": "米連邦航空局（FAA）は、StarshipとSuper Heavyの年間打ち上げ枠を現行の25回から最大100回へ引き上げるフェーズ1、および最大456回へ引き上げるフェーズ2を評価している",
+              "source_urls": [
+                "https://www.neoteo.com/en/texas-parks-chair-directed-land-process-as-faa-weighs-starship-launch-increase-report-says"
+              ]
+            },
+            {
+              "fact": "同時に、着陸枠を現行の50回から最大200回（フェーズ1）および912回（フェーズ2）へ引き上げる計画も評価している",
+              "source_urls": [
+                "https://www.neoteo.com/en/texas-parks-chair-directed-land-process-as-faa-weighs-starship-launch-increase-report-says"
+              ]
+            },
+            {
+              "fact": "FAAは2026年10月14日の通知において、現行の25回の打ち上げと50回の着陸の枠を定めており、今回の枠引き上げは環境影響評価の一環であり、運用認可ではない",
+              "source_urls": [
+                "https://www.neoteo.com/en/texas-parks-chair-directed-land-process-as-faa-weighs-starship-launch-increase-report-says"
+              ]
+            },
+            {
+              "fact": "公衆意見収集期間は2026年12月7日に終了し、FAAはプログラム的環境影響評価書（PEIS）のドラフトを公表して意見を求めるとしている",
+              "source_urls": [
+                "https://www.neoteo.com/en/texas-parks-chair-directed-land-process-as-faa-weighs-starship-launch-increase-report-says"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-13"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "starship_status",
+      "title": "SpaceXはボカチカ州立公園の約1300エーカーを購入し、年間発射回数を25回から100回に増やす計画を提案",
+      "summary": "SpaceXはボカチカ州立公園の約1300エーカーを購入する提案を行い、年間発射回数を現在の25回から100回に増やす計画である テキサス州公園委員会はSpaceXの土地購入提案について公的な通知とコメントプロセスを開始するよう指示した 米国連邦航空局（FAA）はSpaceXの拡張提案を審査中である SpaceXは年間100回に増やすことを目指し、最終的には年間最大456回の打ち上げを行うことを望んでいる。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-13",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-caddde9c9883-2026-12-14.html",
+        "sources": [
+          {
+            "label": "foxsanantonio.com",
+            "url": "https://foxsanantonio.com/news/local/spacex-seeking-to-quadruple-launches-as-park-officials-struggle-to-protect-wildlife-starbase-rockets-texas-boca-chica-state-park-elon-musk-faa"
+          }
+        ],
+        "summary": "SpaceXはボカチカ州立公園の約1300エーカーを購入する提案を行い、年間発射回数を現在の25回から100回に増やす計画である テキサス州公園委員会はSpaceXの土地購入提案について公的な通知とコメントプロセスを開始するよう指示した 米国連邦航空局（FAA）はSpaceXの拡張提案を審査中である SpaceXは年間100回に増やすことを目指し、最終的には年間最大456回の打ち上げを行うことを望んでいる。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "SpaceXはボカチカ州立公園の約1300エーカーを購入する提案を行い、年間発射回数を現在の25回から100回に増やす計画である",
+            "テキサス州公園委員会はSpaceXの土地購入提案について公的な通知とコメントプロセスを開始するよう指示した",
+            "米国連邦航空局（FAA）はSpaceXの拡張提案を審査中である",
+            "SpaceXは年間100回に増やすことを目指し、最終的には年間最大456回の打ち上げを行うことを望んでいる。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "SpaceXはボカチカ州立公園の約1300エーカーを購入する提案を行い、年間発射回数を現在の25回から100回に増やす計画である",
+              "source_urls": [
+                "https://foxsanantonio.com/news/local/spacex-seeking-to-quadruple-launches-as-park-officials-struggle-to-protect-wildlife-starbase-rockets-texas-boca-chica-state-park-elon-musk-faa"
+              ]
+            },
+            {
+              "fact": "テキサス州公園委員会はSpaceXの土地購入提案について公的な通知とコメントプロセスを開始するよう指示した",
+              "source_urls": [
+                "https://foxsanantonio.com/news/local/spacex-seeking-to-quadruple-launches-as-park-officials-struggle-to-protect-wildlife-starbase-rockets-texas-boca-chica-state-park-elon-musk-faa"
+              ]
+            },
+            {
+              "fact": "米国連邦航空局（FAA）はSpaceXの拡張提案を審査中である",
+              "source_urls": [
+                "https://foxsanantonio.com/news/local/spacex-seeking-to-quadruple-launches-as-park-officials-struggle-to-protect-wildlife-starbase-rockets-texas-boca-chica-state-park-elon-musk-faa"
+              ]
+            },
+            {
+              "fact": "SpaceXは年間100回に増やすことを目指し、最終的には年間最大456回の打ち上げを行うことを望んでいる。",
+              "source_urls": [
+                "https://foxsanantonio.com/news/local/spacex-seeking-to-quadruple-launches-as-park-officials-struggle-to-protect-wildlife-starbase-rockets-texas-boca-chica-state-park-elon-musk-faa"
               ]
             }
           ],
@@ -1958,6 +2932,71 @@
           ],
           "source_dates": [
             "2026-12-14"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "investment_policy_markets",
+      "title": "2027年日本の景気見通し：実質成長率は0.8％強、AI投資と高市政権の成長投資が下支え",
+      "summary": "2027年の日本の景気は、エコノミスト10人に展望を聞いた。 実質経済成長率予想の平均は0.8％強で、伸びは鈍化するものの、AI関連投資が下支えする。 2年連続の減速で実質経済成長率1％割れというのが2027年の日本経済の姿となりそうだ。 景気に対するプラス要因として10人中8人がAI関連需要を挙げている。 景気のプラス要因として10人中6人が高市政権の成長投資を挙げている。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-12-12",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-cbdf0f104f99-2026-12-14.html",
+        "sources": [
+          {
+            "label": "diamond.jp",
+            "url": "https://diamond.jp/articles/-/404867"
+          }
+        ],
+        "summary": "2027年の日本の景気は、エコノミスト10人に展望を聞いた。 実質経済成長率予想の平均は0.8％強で、伸びは鈍化するものの、AI関連投資が下支えする。 2年連続の減速で実質経済成長率1％割れというのが2027年の日本経済の姿となりそうだ。 景気に対するプラス要因として10人中8人がAI関連需要を挙げている。 景気のプラス要因として10人中6人が高市政権の成長投資を挙げている。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "2027年の日本の景気は、エコノミスト10人に展望を聞いた。",
+            "実質経済成長率予想の平均は0.8％強で、伸びは鈍化するものの、AI関連投資が下支えする。",
+            "2年連続の減速で実質経済成長率1％割れというのが2027年の日本経済の姿となりそうだ。",
+            "景気に対するプラス要因として10人中8人がAI関連需要を挙げている。",
+            "景気のプラス要因として10人中6人が高市政権の成長投資を挙げている。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "2027年の日本の景気は、エコノミスト10人に展望を聞いた。",
+              "source_urls": [
+                "https://diamond.jp/articles/-/404867"
+              ]
+            },
+            {
+              "fact": "実質経済成長率予想の平均は0.8％強で、伸びは鈍化するものの、AI関連投資が下支えする。",
+              "source_urls": [
+                "https://diamond.jp/articles/-/404867"
+              ]
+            },
+            {
+              "fact": "2年連続の減速で実質経済成長率1％割れというのが2027年の日本経済の姿となりそうだ。",
+              "source_urls": [
+                "https://diamond.jp/articles/-/404867"
+              ]
+            },
+            {
+              "fact": "景気に対するプラス要因として10人中8人がAI関連需要を挙げている。",
+              "source_urls": [
+                "https://diamond.jp/articles/-/404867"
+              ]
+            },
+            {
+              "fact": "景気のプラス要因として10人中6人が高市政権の成長投資を挙げている。",
+              "source_urls": [
+                "https://diamond.jp/articles/-/404867"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-12"
           ]
         }
       }
@@ -2569,7 +3608,7 @@
       "category": "OpenAI",
       "request_id": "openai-01-4c5cc9f604c523e5",
       "event_id": "g001",
-      "reason": "segmented review: plan omits required source facts: e002:f23, e004:f02, e004:f23, e004:f33, e004:f98, e006:f02, e006:f05, e006:f16, e006:f20, e006:f39, e006:f46, e006:f52, e006:f54, e007:f07, e007:f13, e007:f19, e007:f22, e007:f24, e007:f25, e007:f31, e007:f35, e007:f37, e007:f39, e007:f41, e007:f63, e007:f67, e007:f68, e007:f87, e008:f01, e008:f58, e009:f02, e009:f05, e009:f09, e009:f27, e010:f23, e011:f15, e011:f17, e011:f22, e011:f39, e011:f41, e011:f46, e012:f03, e012:f36, e013:f06, e013:f11, e014:f06, e014:f09, e014:f13, e014:f20, e015:f04, e015:f11, e015:f16, e017:f01, e017:f03, e018:f04"
+      "reason": "segmented review: output exceeded the completion limit"
     },
     {
       "category": "OpenAI",
@@ -2597,12 +3636,6 @@
     },
     {
       "category": "OpenAI",
-      "request_id": "openai-06-a636b7481d2db701",
-      "event_id": "g010",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
       "request_id": "openai-07-b9d8dd6d610006ac",
       "event_id": "g017",
       "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
@@ -2617,73 +3650,25 @@
       "category": "OpenAI",
       "request_id": "openai-07-b9d8dd6d610006ac",
       "event_id": "g014",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"OpenAI、画面のないAI端末の発表を2027年に延期\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-07-b9d8dd6d610006ac",
-      "event_id": "g015",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-07-b9d8dd6d610006ac",
-      "event_id": "g012",
-      "reason": "inference time reserve exhausted"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"OpenAI、画面のないAI端末の発表を2027年に延期\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\", \"e001:f02\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-08-715197baae984b24",
       "event_id": "g018",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-08-715197baae984b24",
-      "event_id": "g019",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-08-715197baae984b24",
-      "event_id": "g022",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-08-715197baae984b24",
-      "event_id": "g021",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-08-715197baae984b24",
-      "event_id": "g020",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-09-d26911281a6b8e5c",
-      "event_id": "g024",
-      "reason": "inference time reserve exhausted"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g018\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g018\", \"title\": \"OpenAI、数理問題の解決を発表\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-09-d26911281a6b8e5c",
       "event_id": "g023",
-      "reason": "inference time reserve exhausted"
+      "reason": "The read operation timed out"
     },
     {
       "category": "Honda",
       "request_id": "honda-02-f9acfe919842ceab",
       "event_id": "g008",
       "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-    },
-    {
-      "category": "Honda",
-      "request_id": "honda-02-f9acfe919842ceab",
-      "event_id": "g005",
-      "reason": "each point needs Japanese text and exact source fact IDs"
     },
     {
       "category": "F1",
@@ -2700,26 +3685,26 @@
     {
       "category": "F1",
       "request_id": "f1-03-c27a377f272db44b",
-      "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"FIA、2030年V8エンジン導入の最終決定権を確保\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f10\"]}], \"unpublishable_items\": []}"
+      "event_id": "g007",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"FIAが2030年以降のV8エンジン規則の枠組みを確定、詳細交渉の際のFIAの決定権を明記\", \"reasons\": [\"f1_subject_or_importance\", \"summary_repetition\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "F1",
       "request_id": "f1-03-c27a377f272db44b",
-      "event_id": "g007",
-      "reason": "each point needs Japanese text and exact source fact IDs"
+      "event_id": "g006",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"FIA、2030年V8エンジン導入の最終決定権を確保\", \"reasons\": [\"f1_subject_or_importance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f10\", \"e002:f32\", \"e002:f33\", \"e002:f34\", \"e002:f35\", \"e002:f36\", \"e002:f37\", \"e002:f38\", \"e002:f39\", \"e002:f42\", \"e002:f43\", \"e002:f44\", \"e002:f45\", \"e002:f46\", \"e002:f47\", \"e002:f48\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "F1",
       "request_id": "f1-04-2ed5bbc506436b6a",
       "event_id": "g010",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"マクラーレン、ノリスへの5秒ペナルティに関する再審査請求がFIAによって棄却された\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"マクラーレン、ノリスへの5秒ペナルティに関する再審査請求がFIAによって棄却された\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f05\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "F1",
       "request_id": "f1-04-2ed5bbc506436b6a",
       "event_id": "g009",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"FIA、2030年からV8エンジン復活を承認\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"FIA、2030年からV8エンジン復活を承認\", \"reasons\": [\"f1_subject_or_importance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
@@ -2731,67 +3716,31 @@
       "category": "SpaceX",
       "request_id": "spacex-04-f212cf6e47c39fd5",
       "event_id": "g005",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"SpaceX、アリゾナ州Cochise郡でColossus 3 AIデータセンターの用地承認を取得\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"スペースXの$500億のColossus 3データセンターの近くのWillcoxで、Cochise Countyの委員会は先週、特別使用許可を検討した。\", \"スペースXの$500億のColossus 3データセンターの近くのWillcoxは、12月9日にCochise CountyのPlanning and Zoning Commissionに提出される。\"], \"unsupported_point_indexes\": [0, 6], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f05\", \"e001:f13\", \"e001:f42\", \"e001:f43\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"SpaceX、アリゾナ州Cochise郡でColossus 3 AIデータセンターの用地承認を取得\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"スペースXの$500億のColossus 3データセンター近くのWillcoxで、Cochise Countyの委員会は先週、特別使用許可を検討した。\", \"スペースXの$500億のColossus 3データセンター近くのWillcoxは、12月9日にCochise CountyのPlanning and Zoning Commissionに提出される。\"], \"unsupported_point_indexes\": [0, 6], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f05\", \"e001:f13\", \"e001:f42\", \"e001:f43\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-05-cce39a4ebec543d3",
       "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"テスラとスペースX、合併交渉の打ち切りを発表\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f09\", \"e002:f02\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-07-b0fb56a20b44e525",
-      "event_id": "g010",
-      "reason": "inference time reserve exhausted"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"テスラとスペースX、合併交渉の打ち切りを発表\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f09\", \"e002:f02\", \"e002:f13\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-08-c6c54957e721ba05",
       "event_id": "g011",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-08-c6c54957e721ba05",
-      "event_id": "g012",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-09-9a1275c4fecbc9dc",
-      "event_id": "g013",
-      "reason": "inference time reserve exhausted"
+      "reason": "segmented review: output exceeded the completion limit"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-10-1198f0564104f4ad",
       "event_id": "g014",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-11-0ecd5547451139f4",
-      "event_id": "g018",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-11-0ecd5547451139f4",
-      "event_id": "g015",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-11-0ecd5547451139f4",
-      "event_id": "g017",
-      "reason": "inference time reserve exhausted"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"テスラ株主の関心がスペースXに移りつつある\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-11-0ecd5547451139f4",
       "event_id": "g016",
-      "reason": "inference time reserve exhausted"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"SpaceX株価、AIセクターの売り崩しでIPO以来の下落局面\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"2024年6月の上場直後、$US150 ($230)で上場し、$US135のIPO価格から最大67%上昇した後、数日で$US225を超えたが、今年の人工知能セクターでの激しい売り崩しにより、現在は1株あたり約$US145で取引されている。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "日本経済",
@@ -2803,13 +3752,7 @@
       "category": "日本経済",
       "request_id": "japan_economy-02-35abe5ec7e26e349",
       "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"2027年度の家計負担増は1人1.8万円に見込まれる\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f11\", \"e004:f12\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "日本経済",
-      "request_id": "japan_economy-02-35abe5ec7e26e349",
-      "event_id": "g009",
-      "reason": "each point needs Japanese text and exact source fact IDs"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"27年度の家計負担増は1人1.8万円に見込まれる\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f11\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
@@ -2827,7 +3770,7 @@
       "category": "アジア経済",
       "request_id": "asia-01-e87b8c762f3b1667",
       "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"米国のAIアクセス規制拡大とハイパーコンピューティング需要の高まり\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_summary_point\", \"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [\"Eric Xu Zhijun氏は、同社のイントラネットに先週金曜日に掲載された最近のスピーチで、同社は今年1兆元以上（約150億米ドル）の年間収益を計上する見通しであり、\\\"最も厳しい試練を乗り越えた\\\"と述べている。\"], \"unsupported_point_indexes\": [2], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"Huawei、Ascend AIチップの出荷を5年間で10倍に増やす見通し\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_summary_point\", \"category_identity\"], \"unsupported_facts\": [\"Huaweiは米国の制限にもかかわらずAscend AIチップの出荷量を10倍に増やすと予測しており、これは2020年に米国が収益の高い携帯電話や国際事業に制裁を課した後に設定された891億元の前回の収益記録を上回る。\", \"2025年、Huaweiは880億元以上の収益を記録した。\"], \"unsupported_point_indexes\": [1], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "北米経済",
@@ -2854,5 +3797,5 @@
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"カーマン氏、長期保有を「怠惰な戦略」と批判、インデックスファンド推奨\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 18件、Honda 2件、F1 6件、SpaceX 12件、日本経済 3件、アジア経済 3件、北米経済 4件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 10件、Honda 1件、F1 6件、SpaceX 6件、日本経済 2件、アジア経済 3件、北米経済 4件。"
 }

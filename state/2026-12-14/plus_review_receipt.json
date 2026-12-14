@@ -4,21 +4,21 @@
   "evidence_sha256": "460b5f478e95d8a895d80e833a7d230424d30e1b797f77c6088e6cb182cb68fa",
   "requests": 32,
   "candidate_events": 85,
-  "published_cards": 35,
-  "reader_update_cards": 35,
+  "published_cards": 50,
+  "reader_update_cards": 50,
   "reader_duplicate_groups": [],
-  "pending_events": 48,
+  "pending_events": 32,
   "artifact_binding": {
     "schema": "night-signal-edition-binding-v1",
     "issue_date": "2026-12-14",
     "sha256": {
       "evidence.json": "460b5f478e95d8a895d80e833a7d230424d30e1b797f77c6088e6cb182cb68fa",
       "editor_packet.json": "1c300d0f28ebd7d930f746b95d523fd8dcc87f913d920d0981e58c4d33809ee5",
-      "editor_review.json": "2c10ee570e21b4da0e40d8843bd13fa725dc85ec17c417112d65ca114c818075",
-      "issue.json": "32c8ffef31521d98124bfca382a8d9431d799843c51e2da0741f2dd4a04d1ce8"
+      "editor_review.json": "c0eab7a12fb12f31084b312ba7ed06c8e4bc8b27ecc2e959a2a4172f66e6382f",
+      "issue.json": "c94bf58a23ad12de5c05e9fa77129c78900c4741072e870aea772dd7f62fcc53"
     }
   },
-  "excluded_events": 2,
+  "excluded_events": 3,
   "model_requests_from_repository": 0,
   "additional_paid_api_requests": 0,
   "category_audit": [
@@ -83,11 +83,11 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 3,
       "decisions": {
-        "pending_validation": 18,
-        "publish": 5,
-        "duplicate_previous_event": 1
+        "pending_validation": 10,
+        "publish": 12,
+        "duplicate_previous_event": 2
       },
-      "final_cards": 5,
+      "final_cards": 12,
       "source_checks": 13,
       "unavailable_sources": 1,
       "resolved_searches": 51,
@@ -138,7 +138,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 5,
-      "pending_validation": 18,
+      "pending_validation": 10,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -290,10 +290,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 1,
       "decisions": {
-        "publish": 6,
-        "pending_validation": 2
+        "publish": 7,
+        "pending_validation": 1
       },
-      "final_cards": 6,
+      "final_cards": 7,
       "source_checks": 14,
       "unavailable_sources": 6,
       "resolved_searches": 28,
@@ -322,7 +322,7 @@
       "depth_recovery_targeted_queries": 12,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 8,
-      "pending_validation": 2,
+      "pending_validation": 1,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -482,10 +482,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 0,
       "decisions": {
-        "publish": 6,
-        "pending_validation": 12
+        "publish": 12,
+        "pending_validation": 6
       },
-      "final_cards": 6,
+      "final_cards": 12,
       "source_checks": 14,
       "unavailable_sources": 1,
       "resolved_searches": 27,
@@ -528,7 +528,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 12,
+      "pending_validation": 6,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -571,10 +571,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 1,
       "decisions": {
-        "publish": 6,
-        "pending_validation": 3
+        "publish": 7,
+        "pending_validation": 2
       },
-      "final_cards": 6,
+      "final_cards": 7,
       "source_checks": 12,
       "unavailable_sources": 3,
       "resolved_searches": 21,
@@ -625,7 +625,7 @@
       "depth_recovery_targeted_queries": 6,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 3,
+      "pending_validation": 2,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -1114,6 +1114,104 @@
         ]
       },
       {
+        "lead": "auto-362ed2d3df2e-2026-12-14.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-362ed2d3df2e-2026-12-14.html",
+            "events": [
+              "openai-06-a636b7481d2db701:g010"
+            ],
+            "source_date": "2026-12-14",
+            "basis_sha256": "713d0dbfffec8d875b243028f7269193049e5e685b2da33fe6e44d5655a1801d"
+          }
+        ]
+      },
+      {
+        "lead": "auto-c987d108b30f-2026-12-14.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-c987d108b30f-2026-12-14.html",
+            "events": [
+              "openai-07-b9d8dd6d610006ac:g015"
+            ],
+            "source_date": "2026-12-14",
+            "basis_sha256": "b8be982fb4a6ff74cc7ce7e0bab781f8014042b77d70ddf027e4fa438cdc17cc"
+          }
+        ]
+      },
+      {
+        "lead": "auto-0012e13d5ba8-2026-12-14.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-0012e13d5ba8-2026-12-14.html",
+            "events": [
+              "openai-07-b9d8dd6d610006ac:g012"
+            ],
+            "source_date": "2026-12-14",
+            "basis_sha256": "5d0d59cd94ee3f630efe15f6144cc4139b656d2251e351d87f08d820bc9ff4b5"
+          }
+        ]
+      },
+      {
+        "lead": "auto-2d51ccc19b94-2026-12-14.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-2d51ccc19b94-2026-12-14.html",
+            "events": [
+              "openai-08-715197baae984b24:g019"
+            ],
+            "source_date": "2026-12-14",
+            "basis_sha256": "cfc673a74a1eecfb181e9d2a24ea31ddee4c8e17f1ffce9d7d7d7de020415dc8"
+          }
+        ]
+      },
+      {
+        "lead": "auto-d0536795ac5d-2026-12-14.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-d0536795ac5d-2026-12-14.html",
+            "events": [
+              "openai-08-715197baae984b24:g022"
+            ],
+            "source_date": "2026-12-12",
+            "basis_sha256": "90c7f2711c32f8c4ae1fc8ccbcc9e8f193a3eaf3bd4bb5b8c961aa5406b4c318"
+          }
+        ]
+      },
+      {
+        "lead": "auto-9ea6b9fc58bf-2026-12-14.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-9ea6b9fc58bf-2026-12-14.html",
+            "events": [
+              "openai-08-715197baae984b24:g021"
+            ],
+            "source_date": "2026-12-12",
+            "basis_sha256": "d91e7279a75e9bf7471336828fb21d3161d04c3bcea81a23ce677b4e2379f7e7"
+          }
+        ]
+      },
+      {
+        "lead": "auto-3438fc52f2a2-2026-12-14.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-3438fc52f2a2-2026-12-14.html",
+            "events": [
+              "openai-09-d26911281a6b8e5c:g024"
+            ],
+            "source_date": "2026-12-14",
+            "basis_sha256": "0c31a2fd40b37dd61652e92578836fbe34c8304108b12b282debc133924f71f5"
+          }
+        ]
+      },
+      {
         "lead": "auto-53058ca6c8e9-2026-12-14.html",
         "identity": null,
         "members": [
@@ -1180,6 +1278,20 @@
             ],
             "source_date": "2026-12-13",
             "basis_sha256": "a58e1e2c39b57aa6a7f3201d18e5997634ce0d9ac1a5544e297e2d9e8cdc483b"
+          }
+        ]
+      },
+      {
+        "lead": "auto-29c6195d1d53-2026-12-14.html",
+        "identity": "honda-zrv-rs-202701",
+        "members": [
+          {
+            "slug": "auto-29c6195d1d53-2026-12-14.html",
+            "events": [
+              "honda-02-f9acfe919842ceab:g005"
+            ],
+            "source_date": "2026-12-12",
+            "basis_sha256": "11cc363ebfd248d31c39b4fbc23bebaaf926fdbdbf6d293b25210368a58fdc46"
           }
         ]
       },
@@ -1324,6 +1436,20 @@
         ]
       },
       {
+        "lead": "auto-9ee6a8d3061a-2026-12-14.html",
+        "identity": "nrol-launch-and-landing-53",
+        "members": [
+          {
+            "slug": "auto-9ee6a8d3061a-2026-12-14.html",
+            "events": [
+              "spacex-07-b0fb56a20b44e525:g010"
+            ],
+            "source_date": "2026-12-13",
+            "basis_sha256": "51c5030c2d2a6705adc9dddbb1e826f0b95e6fb61ac82fa1b69e38583a863d80"
+          }
+        ]
+      },
+      {
         "lead": "auto-71d3c7dec765-2026-12-14.html",
         "identity": null,
         "members": [
@@ -1334,6 +1460,76 @@
             ],
             "source_date": "2026-12-13",
             "basis_sha256": "46d7445d566c2f249c25375e2a1f21e8bfe5e0786379a9a5aea75eb297f08e4e"
+          }
+        ]
+      },
+      {
+        "lead": "auto-53004ea1d3f4-2026-12-14.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-53004ea1d3f4-2026-12-14.html",
+            "events": [
+              "spacex-08-c6c54957e721ba05:g012"
+            ],
+            "source_date": "2026-12-13",
+            "basis_sha256": "73bbab271c98550fc262549936e6bdc7a0b390ca57a79f788c06c604dfef76a4"
+          }
+        ]
+      },
+      {
+        "lead": "auto-22eec59b96bd-2026-12-14.html",
+        "identity": "spacex-colossus3-land-use",
+        "members": [
+          {
+            "slug": "auto-22eec59b96bd-2026-12-14.html",
+            "events": [
+              "spacex-09-9a1275c4fecbc9dc:g013"
+            ],
+            "source_date": "2026-12-12",
+            "basis_sha256": "4d9e952338b9cfcac825509d0449c085176fa847c408e04431775fedb062fdd8"
+          }
+        ]
+      },
+      {
+        "lead": "auto-198cdb975e47-2026-12-14.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-198cdb975e47-2026-12-14.html",
+            "events": [
+              "spacex-11-0ecd5547451139f4:g018"
+            ],
+            "source_date": "2026-12-14",
+            "basis_sha256": "db0b6555c62bde2e70dbdf9e873b96933c54f34b59d4fedf3775ca0393e399e1"
+          }
+        ]
+      },
+      {
+        "lead": "auto-a3760e134892-2026-12-14.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-a3760e134892-2026-12-14.html",
+            "events": [
+              "spacex-11-0ecd5547451139f4:g015"
+            ],
+            "source_date": "2026-12-13",
+            "basis_sha256": "17fa37702e9125cf76ff407aa1d05b0893e8e28b115728eec5f3a7199b9c49b9"
+          }
+        ]
+      },
+      {
+        "lead": "auto-caddde9c9883-2026-12-14.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-caddde9c9883-2026-12-14.html",
+            "events": [
+              "spacex-11-0ecd5547451139f4:g017"
+            ],
+            "source_date": "2026-12-13",
+            "basis_sha256": "8f673a7e33a5de01ae95d761365626b29ffce5808be383f6d30f8c7638e37872"
           }
         ]
       },
@@ -1390,6 +1586,20 @@
             ],
             "source_date": "2026-12-14",
             "basis_sha256": "c6c5dfb8a78a86ef71c2048384d0b032e30068820bb522c21a699991b93ac7bc"
+          }
+        ]
+      },
+      {
+        "lead": "auto-cbdf0f104f99-2026-12-14.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-cbdf0f104f99-2026-12-14.html",
+            "events": [
+              "japan_economy-02-35abe5ec7e26e349:g009"
+            ],
+            "source_date": "2026-12-12",
+            "basis_sha256": "5e6248cf02799f2486c8776bf2599b5666448ee3f05e54b64a36025b2de07ca1"
           }
         ]
       },
