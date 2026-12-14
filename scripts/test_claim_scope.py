@@ -1,5 +1,5 @@
 import unittest
-from night_signal_claim_scope import claim_defect, transaction_key
+from night_signal_reader_claim_binding_v1 import claim_defect, transaction_key
 
 class ReaderTest(unittest.TestCase):
     def test_entity(self):

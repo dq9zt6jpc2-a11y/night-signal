@@ -569,7 +569,7 @@ def cards_from_response(
             if issue_date >= EARLY_READER_GATES_FROM:
                 event_id = str(item.get("event_id", ""))
                 defect = sealed_reader_defect(card, prior_by_id.get(event_id, []))
-                from night_signal_claim_scope import START, claim_defect
+                from night_signal_reader_claim_binding_v1 import START, claim_defect
                 if not defect and issue_date >= START:
                     defect = claim_defect(card, records)
                 if defect:

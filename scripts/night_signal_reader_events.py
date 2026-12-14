@@ -233,7 +233,7 @@ def edition_identity(card, issue_date):
 def confirmed_event_identity(card, issue_date=None):
     """Known event fingerprint, not a topic or fuzzy sentence match."""
     from night_signal_subject_scope import START, agreement_key
-    from night_signal_claim_scope import START as CLAIM_START, transaction_key
+    from night_signal_reader_claim_binding_v1 import START as CLAIM_START, transaction_key
     if (issue_date or "") >= CLAIM_START:
         transaction = transaction_key(card)
         if transaction:
