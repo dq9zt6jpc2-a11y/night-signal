@@ -6183,6 +6183,54 @@ def candidate_source_recovery_specs(category, issue_date, records, checks, *, al
     return specs
 
 
+def coverage_tail_specs(category, issue_date, records, checks):
+    """One bounded independent probe per unresolved topic, never proof of recovery."""
+    if issue_date < "2026-12-15":
+        return []
+    topics = {t["id"]: t for t in category.get("watch_topics", []) if t.get("id")}
+    profiles = configured_official_depth_sources().get(category["label"], {})
+    covered = body_resolution_index(records)
+    by_url = {r[k]: r for r in records for k in ("url","original_discovery_url") if r.get(k)}
+    attempts = {c.get("query_id") for c in checks}
+    queries = {c.get("query") for c in checks}
+    gaps = {}
+    for c in checks:
+        for url in c.get("material_urls", []):
+            if url in covered or url not in by_url:
+                continue
+            for tid in c.get("watch_topic_ids", []):
+                if tid in topics:
+                    gaps.setdefault(tid, set()).add(url)
+    specs = []
+    for tid, urls in sorted(gaps.items()):
+        qid = "coverage-tail:" + tid
+        if qid in attempts:
+            continue
+        hosts = sorted({normalized_source_host(s.get("url")) for s in profiles.get(tid, [])
+                        if normalized_source_host(s.get("url"))})
+        terms = [t for t in topics[tid].get("terms", []) if t]
+        identity = next(iter(category.get("identity_terms", [])), "")
+        filing = next((m for u in sorted(urls) if (m := re.match(
+            r"^Form\s+(4|3|5)\s+([A-Za-z0-9 .&'-]{2,75}):\s*([A-Za-z0-9 .&'-]{2,75})\s*\(",
+            record_public_title(by_url[u]), re.I))), None)
+        if filing:
+            # Reporting owner and issuer can belong to different watch universes.
+            hosts = ["sec.gov"]
+            query = f'site:sec.gov/Archives/edgar/data "{filing[2].strip()}" "{filing[3].strip()}" when:3d'
+        elif hosts and terms and identity:
+            sites = " OR ".join("site:" + h for h in hosts)
+            query = f'({sites}) "{identity}" ({" OR ".join(terms[:6])}) (announcement OR update OR release) when:3d'
+        else:
+            continue
+        if query in queries:
+            continue
+        queries.add(query)
+        specs.append(dict(query_id=qid, purpose="watch_topic", watch_topic_ids=[tid],
+                          query=query, provider="bing_rss", channel="web", allowed_hosts=hosts,
+                          coverage_gap_urls=sorted(urls)))
+    return specs
+
+
 def fetch_news(category: dict[str, Any], issue_date: str) -> dict[str, Any]:
     records_by_url: dict[str, dict[str, Any]] = {}
     observations = {} if lossless_fact_policy(issue_date) else None
@@ -6232,6 +6280,27 @@ def fetch_news(category: dict[str, Any], issue_date: str) -> dict[str, Any]:
                 checks.extend(merge_discovery_results(records_by_url,execute_discovery_specs(category,issue_date,recovery_specs,start_deadline=until)))
                 records=enrich_discovered_records(category,issue_date,list(records_by_url.values()),start_deadline=until,observations=observations)
                 refresh_enriched_records(records_by_url,records)
+        # Never reactivate an exhausted budget or re-enrich every old failure.
+        until = started + 180
+        if monotonic() + 15 < until:
+            tail = coverage_tail_specs(category, issue_date, records, checks)
+            if tail:
+                found = {}
+                checks.extend(merge_discovery_results(found, execute_discovery_specs(
+                    category, issue_date, tail, start_deadline=until)))
+                existing = {r.get("url"):r for r in records}
+                existing.update(records_by_url)
+                known = set(existing)
+                for u in known.intersection(found):
+                    for field in ("discovery_query_ids","watch_topic_ids"):
+                        existing[u][field] = list(dict.fromkeys(
+                            [*existing[u].get(field, []), *found[u].get(field, [])]))
+                fresh = [r for u, r in found.items() if u not in known]
+                if fresh:
+                    records.extend(enrich_discovered_records(category, issue_date, fresh,
+                                   start_deadline=until, observations=observations))
+                    records_by_url.update({r["url"]: r for r in fresh})
+                    refresh_enriched_records(records_by_url, records)
     checks = finalize_discovery_checks(checks, records, issue_date=issue_date)
     traces = source_observation_rows(records_by_url, records, checks, observations)
     return {"records": records, "discovery_checks": checks, "source_observations": traces}
