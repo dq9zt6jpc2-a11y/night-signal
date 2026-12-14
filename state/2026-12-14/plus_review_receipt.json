@@ -4,21 +4,21 @@
   "evidence_sha256": "460b5f478e95d8a895d80e833a7d230424d30e1b797f77c6088e6cb182cb68fa",
   "requests": 32,
   "candidate_events": 85,
-  "published_cards": 50,
-  "reader_update_cards": 50,
+  "published_cards": 44,
+  "reader_update_cards": 44,
   "reader_duplicate_groups": [],
-  "pending_events": 32,
+  "pending_events": 25,
   "artifact_binding": {
     "schema": "night-signal-edition-binding-v1",
     "issue_date": "2026-12-14",
     "sha256": {
       "evidence.json": "460b5f478e95d8a895d80e833a7d230424d30e1b797f77c6088e6cb182cb68fa",
       "editor_packet.json": "1c300d0f28ebd7d930f746b95d523fd8dcc87f913d920d0981e58c4d33809ee5",
-      "editor_review.json": "c0eab7a12fb12f31084b312ba7ed06c8e4bc8b27ecc2e959a2a4172f66e6382f",
-      "issue.json": "c94bf58a23ad12de5c05e9fa77129c78900c4741072e870aea772dd7f62fcc53"
+      "editor_review.json": "b7fbcf9d0da189c727837729b0f94cf73af92de1cd5cc5d25582d28379c2e03d",
+      "issue.json": "4820b47b8e5827cab2589fbad8686b21c2f09e41f155e7e59d3e723c4962cbcc"
     }
   },
-  "excluded_events": 3,
+  "excluded_events": 16,
   "model_requests_from_repository": 0,
   "additional_paid_api_requests": 0,
   "category_audit": [
@@ -83,11 +83,14 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 3,
       "decisions": {
-        "pending_validation": 10,
-        "publish": 12,
-        "duplicate_previous_event": 2
+        "pending_validation": 8,
+        "publish": 10,
+        "duplicate_previous_event": 2,
+        "wrong_entity_or_category": 2,
+        "background_or_navigation": 1,
+        "duplicate_current_issue_event": 1
       },
-      "final_cards": 12,
+      "final_cards": 10,
       "source_checks": 13,
       "unavailable_sources": 1,
       "resolved_searches": 51,
@@ -138,7 +141,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 5,
-      "pending_validation": 10,
+      "pending_validation": 8,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -290,10 +293,12 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 1,
       "decisions": {
-        "publish": 7,
-        "pending_validation": 1
+        "publish": 4,
+        "wrong_entity_or_category": 2,
+        "pending_validation": 1,
+        "duplicate_current_issue_event": 1
       },
-      "final_cards": 7,
+      "final_cards": 4,
       "source_checks": 14,
       "unavailable_sources": 6,
       "resolved_searches": 28,
@@ -362,11 +367,13 @@
       "watch_topics_unverified": [],
       "body_events": 10,
       "body_events_without_previous_updates": 2,
-      "no_material_body_events_without_previous_updates": 0,
+      "no_material_body_events_without_previous_updates": 1,
       "headline_only_events": 0,
       "decisions": {
         "publish": 4,
-        "pending_validation": 6
+        "duplicate_previous_event": 1,
+        "no_material_update": 2,
+        "pending_validation": 3
       },
       "final_cards": 4,
       "source_checks": 12,
@@ -395,7 +402,7 @@
       "depth_recovery_targeted_queries": 6,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 6,
+      "pending_validation": 3,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -571,10 +578,11 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 1,
       "decisions": {
-        "publish": 7,
-        "pending_validation": 2
+        "publish": 6,
+        "wrong_entity_or_category": 2,
+        "pending_validation": 1
       },
-      "final_cards": 7,
+      "final_cards": 6,
       "source_checks": 12,
       "unavailable_sources": 3,
       "resolved_searches": 21,
@@ -625,7 +633,7 @@
       "depth_recovery_targeted_queries": 6,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 2,
+      "pending_validation": 1,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -893,7 +901,8 @@
       "decisions": {
         "publish": 4,
         "duplicate_previous_event": 1,
-        "pending_validation": 4
+        "pending_validation": 3,
+        "wrong_entity_or_category": 1
       },
       "final_cards": 4,
       "source_checks": 23,
@@ -930,7 +939,7 @@
       "depth_recovery_targeted_queries": 6,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 4,
+      "pending_validation": 3,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -1184,34 +1193,6 @@
         ]
       },
       {
-        "lead": "auto-9ea6b9fc58bf-2026-12-14.html",
-        "identity": null,
-        "members": [
-          {
-            "slug": "auto-9ea6b9fc58bf-2026-12-14.html",
-            "events": [
-              "openai-08-715197baae984b24:g021"
-            ],
-            "source_date": "2026-12-12",
-            "basis_sha256": "d91e7279a75e9bf7471336828fb21d3161d04c3bcea81a23ce677b4e2379f7e7"
-          }
-        ]
-      },
-      {
-        "lead": "auto-3438fc52f2a2-2026-12-14.html",
-        "identity": null,
-        "members": [
-          {
-            "slug": "auto-3438fc52f2a2-2026-12-14.html",
-            "events": [
-              "openai-09-d26911281a6b8e5c:g024"
-            ],
-            "source_date": "2026-12-14",
-            "basis_sha256": "0c31a2fd40b37dd61652e92578836fbe34c8304108b12b282debc133924f71f5"
-          }
-        ]
-      },
-      {
         "lead": "auto-53058ca6c8e9-2026-12-14.html",
         "identity": null,
         "members": [
@@ -1222,34 +1203,6 @@
             ],
             "source_date": "2026-12-12",
             "basis_sha256": "9ab04d222708e929cf15f865c6191873cb858c8680206075e4d362bfd1fa7d92"
-          }
-        ]
-      },
-      {
-        "lead": "auto-f14a70b3db3b-2026-12-14.html",
-        "identity": null,
-        "members": [
-          {
-            "slug": "auto-f14a70b3db3b-2026-12-14.html",
-            "events": [
-              "honda-01-c0c3db9264ace599:g004"
-            ],
-            "source_date": "2026-12-14",
-            "basis_sha256": "ce0de8e8d32242a728b53de7c4190bff222b36855e16c4b501b3d40f375f5a61"
-          }
-        ]
-      },
-      {
-        "lead": "auto-7512f152477d-2026-12-14.html",
-        "identity": null,
-        "members": [
-          {
-            "slug": "auto-7512f152477d-2026-12-14.html",
-            "events": [
-              "honda-01-c0c3db9264ace599:g001"
-            ],
-            "source_date": "2026-12-13",
-            "basis_sha256": "0fb1c0726fc4b563f26fb4457e08e7ed21e6e087f7a3ad8798a9b7df2846208a"
           }
         ]
       },
@@ -1292,20 +1245,6 @@
             ],
             "source_date": "2026-12-12",
             "basis_sha256": "11cc363ebfd248d31c39b4fbc23bebaaf926fdbdbf6d293b25210368a58fdc46"
-          }
-        ]
-      },
-      {
-        "lead": "auto-ce253045b813-2026-12-14.html",
-        "identity": null,
-        "members": [
-          {
-            "slug": "auto-ce253045b813-2026-12-14.html",
-            "events": [
-              "honda-02-f9acfe919842ceab:g007"
-            ],
-            "source_date": "2026-12-12",
-            "basis_sha256": "507db79c5a2e9e437db2b8365515636f26a16b42bd62b986fa63caf733379902"
           }
         ]
       },
@@ -1614,20 +1553,6 @@
             ],
             "source_date": "2026-12-14",
             "basis_sha256": "e9b04829bc33c62f5e42e1fca3291b7827021bd2a818d8df71b27de58a288db8"
-          }
-        ]
-      },
-      {
-        "lead": "auto-ef448b1cc97b-2026-12-14.html",
-        "identity": null,
-        "members": [
-          {
-            "slug": "auto-ef448b1cc97b-2026-12-14.html",
-            "events": [
-              "japan_economy-02-35abe5ec7e26e349:g007"
-            ],
-            "source_date": "2026-12-14",
-            "basis_sha256": "79dbd0b1cae5d9668d14e70abf5a95b983db613f26b281c73906e556d01d2901"
           }
         ]
       },

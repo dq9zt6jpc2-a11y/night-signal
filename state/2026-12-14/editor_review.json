@@ -700,9 +700,8 @@
           },
           {
             "event_id": "g017",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+            "decision": "wrong_entity_or_category",
+            "items": []
           },
           {
             "event_id": "g016",
@@ -712,9 +711,8 @@
           },
           {
             "event_id": "g014",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"OpenAI、画面のないAI端末の発表を2027年に延期\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\", \"e001:f02\"]}], \"unpublishable_items\": []}"
+            "decision": "background_or_navigation",
+            "items": []
           }
         ]
       }
@@ -852,27 +850,8 @@
           },
           {
             "event_id": "g021",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "OpenAI、数理研究の新たな論文12編を発表",
-                "summary_points": [
-                  {
-                    "text": "OpenAIが数理研究の新たな論文12編を発表し、数十年間科学界が挑戦してきた数理仮説の解決を提案した",
-                    "source_fact_ids": [
-                      "e005:f01"
-                    ],
-                    "evidence_ids": [
-                      "e005"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "technical_or_product_shift",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "duplicate_current_issue_event",
+            "items": []
           },
           {
             "event_id": "g020",
@@ -894,27 +873,8 @@
         "events": [
           {
             "event_id": "g024",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "Fireworks、サイバー防御向けに強化学習したモデル「Forge-cyber-1」を公開",
-                "summary_points": [
-                  {
-                    "text": "Fireworksが「DeepSeek-V4.1-Flash」に追加学習を施したモデル「Forge-cyber-1 preview」を開発したことを明らかにした",
-                    "source_fact_ids": [
-                      "e002:f01"
-                    ],
-                    "evidence_ids": [
-                      "e002"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "technical_or_product_shift",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "wrong_entity_or_category",
+            "items": []
           },
           {
             "event_id": "g023",
@@ -983,78 +943,14 @@
           },
           {
             "event_id": "g004",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "アストン・マーティン、Ondasとのパートナーシップを直ちに終了",
-                "summary_points": [
-                  {
-                    "text": "アストン・マーティン・アラムコF1チームは、Ondasとの関係を直ちに終了することを決定した",
-                    "source_fact_ids": [
-                      "e002:f02"
-                    ],
-                    "evidence_ids": [
-                      "e002"
-                    ]
-                  },
-                  {
-                    "text": "この決定は2026年12月13日に行われた",
-                    "source_fact_ids": [
-                      "e002:f03"
-                    ],
-                    "evidence_ids": [
-                      "e002"
-                    ]
-                  },
-                  {
-                    "text": "Ondasとのパートナーシップは、11月18日の発表から1ヶ月も経たないうちに終了した",
-                    "source_fact_ids": [
-                      "e002:f01"
-                    ],
-                    "evidence_ids": [
-                      "e002"
-                    ]
-                  },
-                  {
-                    "text": "Aston Martinの決定はスタッフの辞職報道に続くものであり、発表は12月13日日曜日に、The Guardianがパートナーシップの内部影響に関する調査を公開したのと同日に行われた。",
-                    "source_fact_ids": [
-                      "e002:f03"
-                    ],
-                    "evidence_ids": [
-                      "e002"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "decision_or_policy",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "wrong_entity_or_category",
+            "items": []
           },
           {
             "event_id": "g001",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "ホンダ、インド向け二輪累計生産5億台を達成し大型投資を継続",
-                "summary_points": [
-                  {
-                    "text": "ホンダはインド向け二輪累計生産台数5億台を達成した",
-                    "source_fact_ids": [
-                      "e003:f01"
-                    ],
-                    "evidence_ids": [
-                      "e003"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "operational_status_change",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "写真説明e003:f01はインド工場での式典。全世界の生産実績をインド向けとしたため撤回。Hondaの2025年5月22日公式発表で世界累計を確認。"
           },
           {
             "event_id": "g003",
@@ -1218,33 +1114,13 @@
           },
           {
             "event_id": "g007",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "Cygames、本田真凜と宇野昌磨のアイスダンスチームを支援企業に就任",
-                "summary_points": [
-                  {
-                    "text": "Cygamesはフィギュアスケーターの本田真凜選手と宇野昌磨選手によるアイスダンスチームのサポート企業に就任した",
-                    "source_fact_ids": [
-                      "e005:f01"
-                    ],
-                    "evidence_ids": [
-                      "e005"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "cultural_or_audience_signal",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "wrong_entity_or_category",
+            "items": []
           },
           {
             "event_id": "g008",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+            "decision": "duplicate_current_issue_event",
+            "items": []
           }
         ]
       }
@@ -1566,15 +1442,13 @@
           },
           {
             "event_id": "g002",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f01, e001:f03, e001:f04, e001:f05, e001:f16, e001:f17, e001:f18, e001:f22"
+            "decision": "duplicate_previous_event",
+            "items": []
           },
           {
             "event_id": "g004",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"中野信治氏が岩佐歩夢のトヨタ／GR陣営移籍と日本人ドライバーの挑戦を分析\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "decision": "no_material_update",
+            "items": []
           }
         ]
       }
@@ -1672,9 +1546,8 @@
           },
           {
             "event_id": "g009",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"FIA、2030年からV8エンジン復活を承認\", \"reasons\": [\"f1_subject_or_importance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "decision": "no_material_update",
+            "items": []
           }
         ]
       }
@@ -2898,9 +2771,8 @@
           },
           {
             "event_id": "g004",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+            "decision": "wrong_entity_or_category",
+            "items": []
           }
         ]
       }
@@ -3040,45 +2912,8 @@
           },
           {
             "event_id": "g007",
-            "decision": "publish",
-            "items": [
-              {
-                "title": "TOKAI、4期連続増配と50億円の自己株式取得で株主還元を強化",
-                "summary_points": [
-                  {
-                    "text": "連結配当性向の目安を従来の40～50%から45%以上に変更し、安定的かつ継続的な配当を実施すること、また成長に向けたM&Aの機会を見極めつつ、2029年3月期までの3期間累計で100億円以上の自己株式取得を実施する方針を明らかにした",
-                    "source_fact_ids": [
-                      "e005:f01"
-                    ],
-                    "evidence_ids": [
-                      "e005"
-                    ]
-                  },
-                  {
-                    "text": "2027年3月期の1株当たり配当金は前期比2.0円増配となる38.0円（配当性向45.0%）と4期連続の増配を予定している",
-                    "source_fact_ids": [
-                      "e005:f02"
-                    ],
-                    "evidence_ids": [
-                      "e005"
-                    ]
-                  },
-                  {
-                    "text": "配当金と株主優待をあわせた単元当たりの年間利回りを現在の株価水準（2026年11月25日終値1,316円）で試算すると3.6～6.2%となる",
-                    "source_fact_ids": [
-                      "e005:f06"
-                    ],
-                    "evidence_ids": [
-                      "e005"
-                    ]
-                  }
-                ],
-                "information_complete": true,
-                "topic_value_class": "market_or_financial_impact",
-                "priority_class": "standard",
-                "change_class": "new_event"
-              }
-            ]
+            "decision": "wrong_entity_or_category",
+            "items": []
           },
           {
             "event_id": "g006",
@@ -3531,9 +3366,8 @@
           },
           {
             "event_id": "g008",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"カーマン氏、長期保有を「怠惰な戦略」と批判、インデックスファンド推奨\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "decision": "wrong_entity_or_category",
+            "items": []
           }
         ]
       }
@@ -3578,5 +3412,118 @@
         ]
       }
     }
-  ]
+  ],
+  "operator_correction": {
+    "contract": "night-signal-operator-correction-v1",
+    "issue_date": "2026-12-14",
+    "source_commit": "83f04f7cee6453926bbf1c397a6bc193a7c0b0e8",
+    "base_review_blob": "91ad43964b8864b53dfbd2ecad0f5d3f6a05d141",
+    "provenance": "interactive-editorial-audit",
+    "changes": [
+      {
+        "request_id": "openai-07-b9d8dd6d610006ac",
+        "event_id": "g014",
+        "previous_decision": "pending_validation",
+        "decision": "background_or_navigation",
+        "reason": "e001:f01–19は画像と執筆者欄、f20–30は投資免責と広告で端末発表の本文ではない。同件はOpenAI g004で掲載。"
+      },
+      {
+        "request_id": "openai-07-b9d8dd6d610006ac",
+        "event_id": "g017",
+        "previous_decision": "pending_validation",
+        "decision": "wrong_entity_or_category",
+        "reason": "主題はKLA株の過去収益。ChatGPT公開は比較の起点でOpenAIの変化ではない。"
+      },
+      {
+        "request_id": "openai-08-715197baae984b24",
+        "event_id": "g021",
+        "previous_decision": "publish",
+        "previous_title": "OpenAI、数理研究の新たな論文12編を発表",
+        "decision": "duplicate_current_issue_event",
+        "reason": "同号OpenAI g002の12論文一括公開と同じ。単一の掲載事実に追加点なし。"
+      },
+      {
+        "request_id": "openai-09-d26911281a6b8e5c",
+        "event_id": "g024",
+        "previous_decision": "publish",
+        "previous_title": "Fireworks、サイバー防御向けに強化学習したモデル「Forge-cyber-1」を公開",
+        "decision": "wrong_entity_or_category",
+        "reason": "採用事実はFireworksによるDeepSeekモデル追加学習。OpenAIの活動ではない。"
+      },
+      {
+        "request_id": "honda-01-c0c3db9264ace599",
+        "event_id": "g004",
+        "previous_decision": "publish",
+        "previous_title": "アストン・マーティン、Ondasとのパートナーシップを直ちに終了",
+        "decision": "wrong_entity_or_category",
+        "reason": "F1チームとOndasの提携終了。Hondaの関与なし。F1欄に提携解消を含む記事を保持。"
+      },
+      {
+        "request_id": "honda-01-c0c3db9264ace599",
+        "event_id": "g001",
+        "previous_decision": "publish",
+        "previous_title": "ホンダ、インド向け二輪累計生産5億台を達成し大型投資を継続",
+        "decision": "pending_validation",
+        "reason": "写真説明e003:f01はインド工場での式典。全世界の生産実績をインド向けとしたため撤回。Hondaの2025年5月22日公式発表で世界累計を確認。"
+      },
+      {
+        "request_id": "honda-02-f9acfe919842ceab",
+        "event_id": "g007",
+        "previous_decision": "publish",
+        "previous_title": "Cygames、本田真凜と宇野昌磨のアイスダンスチームを支援企業に就任",
+        "decision": "wrong_entity_or_category",
+        "reason": "Cygamesが支援する本田選手の姓を企業名と誤認。自動車会社の関与なし。"
+      },
+      {
+        "request_id": "honda-02-f9acfe919842ceab",
+        "event_id": "g008",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_current_issue_event",
+        "reason": "四竈氏の社長就任と三部氏の会長就任は同号Hondaの掲載本文で確認済み。見出しのSDV経験は略歴。"
+      },
+      {
+        "request_id": "f1-02-437a45b1922cdd94",
+        "event_id": "g002",
+        "previous_decision": "pending_validation",
+        "decision": "duplicate_previous_event",
+        "reason": "MCL41落札。過去号と全提出事実の一致記録および過去の落札額を照合済み。"
+      },
+      {
+        "request_id": "f1-02-437a45b1922cdd94",
+        "event_id": "g004",
+        "previous_decision": "pending_validation",
+        "decision": "no_material_update",
+        "reason": "e005:f01–02は終了済みレースと寄稿のテーマ紹介。新たな規則・移籍決定や分析内容を含まない。"
+      },
+      {
+        "request_id": "f1-04-2ed5bbc506436b6a",
+        "event_id": "g009",
+        "previous_decision": "pending_validation",
+        "decision": "no_material_update",
+        "reason": "既報のV8承認直後の記念品贈呈。技術・規則・競争条件に新しい変更なし。"
+      },
+      {
+        "request_id": "japan_economy-01-06d914b0c1f2cf8b",
+        "event_id": "g004",
+        "previous_decision": "pending_validation",
+        "decision": "wrong_entity_or_category",
+        "reason": "サンケン電気の個社決算説明会。見出しで確認できるのは単独の営業損失で、日本のマクロ統計や政策ではない。"
+      },
+      {
+        "request_id": "japan_economy-02-35abe5ec7e26e349",
+        "event_id": "g007",
+        "previous_decision": "publish",
+        "previous_title": "TOKAI、4期連続増配と50億円の自己株式取得で株主還元を強化",
+        "decision": "wrong_entity_or_category",
+        "reason": "TOKAIの配当と自社株買い方針で、日本全体の物価・消費・資金フローを示す証拠がない。"
+      },
+      {
+        "request_id": "north_america-02-83ae9eceadd44502",
+        "event_id": "g008",
+        "previous_decision": "pending_validation",
+        "decision": "wrong_entity_or_category",
+        "reason": "投資家の売買方針と投信の過去成績の解説。北米の景気や政策の新事実なし。"
+      }
+    ]
+  }
 }

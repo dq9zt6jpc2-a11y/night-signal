@@ -776,80 +776,6 @@
       }
     },
     {
-      "watch_topic_id": "math_research",
-      "title": "OpenAI、数理研究の新たな論文12編を発表",
-      "summary": "OpenAIが数理研究の新たな論文12編を発表し、数十年間科学界が挑戦してきた数理仮説の解決を提案した",
-      "section_id": "openai",
-      "category": "OpenAI",
-      "source_published_date": "2026-12-12",
-      "topic_value_class": "technical_or_product_shift",
-      "priority_class": "standard",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-9ea6b9fc58bf-2026-12-14.html",
-        "sources": [
-          {
-            "label": "vietnam.vn",
-            "url": "https://www.vietnam.vn/en/openai-cong-bo-them-hang-loat-dot-pha-toan-hoc"
-          }
-        ],
-        "summary": "OpenAIが数理研究の新たな論文12編を発表し、数十年間科学界が挑戦してきた数理仮説の解決を提案した",
-        "summary_basis": {
-          "confirmed_facts": [
-            "OpenAIが数理研究の新たな論文12編を発表し、数十年間科学界が挑戦してきた数理仮説の解決を提案した"
-          ],
-          "fact_sources": [
-            {
-              "fact": "OpenAIが数理研究の新たな論文12編を発表し、数十年間科学界が挑戦してきた数理仮説の解決を提案した",
-              "source_urls": [
-                "https://www.vietnam.vn/en/openai-cong-bo-them-hang-loat-dot-pha-toan-hoc"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-12-12"
-          ]
-        }
-      }
-    },
-    {
-      "watch_topic_id": "safety_security_regulation",
-      "title": "Fireworks、サイバー防御向けに強化学習したモデル「Forge-cyber-1」を公開",
-      "summary": "Fireworksが「DeepSeek-V4.1-Flash」に追加学習を施したモデル「Forge-cyber-1 preview」を開発したことを明らかにした",
-      "section_id": "openai",
-      "category": "OpenAI",
-      "source_published_date": "2026-12-14",
-      "topic_value_class": "technical_or_product_shift",
-      "priority_class": "standard",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-3438fc52f2a2-2026-12-14.html",
-        "sources": [
-          {
-            "label": "gigazine.net",
-            "url": "https://gigazine.net/news/20261214-forge-cyber-1/"
-          }
-        ],
-        "summary": "Fireworksが「DeepSeek-V4.1-Flash」に追加学習を施したモデル「Forge-cyber-1 preview」を開発したことを明らかにした",
-        "summary_basis": {
-          "confirmed_facts": [
-            "Fireworksが「DeepSeek-V4.1-Flash」に追加学習を施したモデル「Forge-cyber-1 preview」を開発したことを明らかにした"
-          ],
-          "fact_sources": [
-            {
-              "fact": "Fireworksが「DeepSeek-V4.1-Flash」に追加学習を施したモデル「Forge-cyber-1 preview」を開発したことを明らかにした",
-              "source_urls": [
-                "https://gigazine.net/news/20261214-forge-cyber-1/"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-12-14"
-          ]
-        }
-      }
-    },
-    {
       "watch_topic_id": "official_product_demand",
       "title": "本田技術研究所「Super-ONE」がモビリティのカラーデザインコンテスト「オートカラーアウォード2026」のグランプリを受賞",
       "summary": "本田技術研究所の「Super-ONE」が、一般社団法人 日本流行色協会（JAFCA）が主催するモビリティのカラーデザインコンテスト「オートカラーアウォード2026」のグランプリに選ばれました。 「Super-ONE」のエクステリアカラーは「ブーストバイオレット・パール＆ブラック」、インテリアは「ダークグレー」です。 常識にとらわれない大胆なパープルが、この車の持つ勢いを加速させている点や、デジタルネイティブ世代の感性に響く時代を象徴する色である点が高く評価されました。 「ユカイ・ツウカイ・メイカイ」をコンセプトに、その想いをカタチにしたクルマです。",
@@ -903,101 +829,6 @@
           ],
           "source_dates": [
             "2026-12-12"
-          ]
-        }
-      }
-    },
-    {
-      "watch_topic_id": "market_price_reaction",
-      "title": "アストン・マーティン、Ondasとのパートナーシップを直ちに終了",
-      "summary": "アストン・マーティン・アラムコF1チームは、Ondasとの関係を直ちに終了することを決定した この決定は2026年12月13日に行われた Ondasとのパートナーシップは、11月18日の発表から1ヶ月も経たないうちに終了した Aston Martinの決定はスタッフの辞職報道に続くものであり、発表は12月13日日曜日に、The Guardianがパートナーシップの内部影響に関する調査を公開したのと同日に行われた。",
-      "section_id": "honda",
-      "category": "Honda",
-      "source_published_date": "2026-12-14",
-      "topic_value_class": "decision_or_policy",
-      "priority_class": "standard",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-f14a70b3db3b-2026-12-14.html",
-        "sources": [
-          {
-            "label": "paddocknews24.com",
-            "url": "https://www.paddocknews24.com/en/news-f1/aston-martin-ends-ondas-partnership-immediately-after-staff-resignation-claims/"
-          }
-        ],
-        "summary": "アストン・マーティン・アラムコF1チームは、Ondasとの関係を直ちに終了することを決定した この決定は2026年12月13日に行われた Ondasとのパートナーシップは、11月18日の発表から1ヶ月も経たないうちに終了した Aston Martinの決定はスタッフの辞職報道に続くものであり、発表は12月13日日曜日に、The Guardianがパートナーシップの内部影響に関する調査を公開したのと同日に行われた。",
-        "summary_basis": {
-          "confirmed_facts": [
-            "アストン・マーティン・アラムコF1チームは、Ondasとの関係を直ちに終了することを決定した",
-            "この決定は2026年12月13日に行われた",
-            "Ondasとのパートナーシップは、11月18日の発表から1ヶ月も経たないうちに終了した",
-            "Aston Martinの決定はスタッフの辞職報道に続くものであり、発表は12月13日日曜日に、The Guardianがパートナーシップの内部影響に関する調査を公開したのと同日に行われた。"
-          ],
-          "fact_sources": [
-            {
-              "fact": "アストン・マーティン・アラムコF1チームは、Ondasとの関係を直ちに終了することを決定した",
-              "source_urls": [
-                "https://www.paddocknews24.com/en/news-f1/aston-martin-ends-ondas-partnership-immediately-after-staff-resignation-claims/"
-              ]
-            },
-            {
-              "fact": "この決定は2026年12月13日に行われた",
-              "source_urls": [
-                "https://www.paddocknews24.com/en/news-f1/aston-martin-ends-ondas-partnership-immediately-after-staff-resignation-claims/"
-              ]
-            },
-            {
-              "fact": "Ondasとのパートナーシップは、11月18日の発表から1ヶ月も経たないうちに終了した",
-              "source_urls": [
-                "https://www.paddocknews24.com/en/news-f1/aston-martin-ends-ondas-partnership-immediately-after-staff-resignation-claims/"
-              ]
-            },
-            {
-              "fact": "Aston Martinの決定はスタッフの辞職報道に続くものであり、発表は12月13日日曜日に、The Guardianがパートナーシップの内部影響に関する調査を公開したのと同日に行われた。",
-              "source_urls": [
-                "https://www.paddocknews24.com/en/news-f1/aston-martin-ends-ondas-partnership-immediately-after-staff-resignation-claims/"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-12-14"
-          ]
-        }
-      }
-    },
-    {
-      "watch_topic_id": "regional_production",
-      "title": "ホンダ、インド向け二輪累計生産5億台を達成し大型投資を継続",
-      "summary": "ホンダはインド向け二輪累計生産台数5億台を達成した",
-      "section_id": "honda",
-      "category": "Honda",
-      "source_published_date": "2026-12-13",
-      "topic_value_class": "operational_status_change",
-      "priority_class": "standard",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-7512f152477d-2026-12-14.html",
-        "sources": [
-          {
-            "label": "motor-fan.jp",
-            "url": "https://motor-fan.jp/headline/1664693/3-576/"
-          }
-        ],
-        "summary": "ホンダはインド向け二輪累計生産台数5億台を達成した",
-        "summary_basis": {
-          "confirmed_facts": [
-            "ホンダはインド向け二輪累計生産台数5億台を達成した"
-          ],
-          "fact_sources": [
-            {
-              "fact": "ホンダはインド向け二輪累計生産台数5億台を達成した",
-              "source_urls": [
-                "https://motor-fan.jp/headline/1664693/3-576/"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-12-13"
           ]
         }
       }
@@ -1172,43 +1003,6 @@
               "fact": "2027年1月1日付で就任へ ・ニューウェイは暫定代表を離れ、技術統括と長期戦略に専念。",
               "source_urls": [
                 "https://topnews.jp/2026/12/12/news/f1/f1teams/astonmartinf1/266824.html"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-12-12"
-          ]
-        }
-      }
-    },
-    {
-      "watch_topic_id": "market_price_reaction",
-      "title": "Cygames、本田真凜と宇野昌磨のアイスダンスチームを支援企業に就任",
-      "summary": "Cygamesはフィギュアスケーターの本田真凜選手と宇野昌磨選手によるアイスダンスチームのサポート企業に就任した",
-      "section_id": "honda",
-      "category": "Honda",
-      "source_published_date": "2026-12-12",
-      "topic_value_class": "cultural_or_audience_signal",
-      "priority_class": "standard",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-ce253045b813-2026-12-14.html",
-        "sources": [
-          {
-            "label": "news.dellows.jp",
-            "url": "https://news.dellows.jp/576845/?from=recommend_list"
-          }
-        ],
-        "summary": "Cygamesはフィギュアスケーターの本田真凜選手と宇野昌磨選手によるアイスダンスチームのサポート企業に就任した",
-        "summary_basis": {
-          "confirmed_facts": [
-            "Cygamesはフィギュアスケーターの本田真凜選手と宇野昌磨選手によるアイスダンスチームのサポート企業に就任した"
-          ],
-          "fact_sources": [
-            {
-              "fact": "Cygamesはフィギュアスケーターの本田真凜選手と宇野昌磨選手によるアイスダンスチームのサポート企業に就任した",
-              "source_urls": [
-                "https://news.dellows.jp/576845/?from=recommend_list"
               ]
             }
           ],
@@ -3074,57 +2868,6 @@
       }
     },
     {
-      "watch_topic_id": "investment_policy_markets",
-      "title": "TOKAI、4期連続増配と50億円の自己株式取得で株主還元を強化",
-      "summary": "連結配当性向の目安を従来の40～50%から45%以上に変更し、安定的かつ継続的な配当を実施すること、また成長に向けたM&Aの機会を見極めつつ、2029年3月期までの3期間累計で100億円以上の自己株式取得を実施する方針を明らかにした 2027年3月期の1株当たり配当金は前期比2.0円増配となる38.0円（配当性向45.0%）と4期連続の増配を予定している 配当金と株主優待をあわせた単元当たりの年間利回りを現在の株価水準（2026年11月25日終値1,316円）で試算すると3.6～6.2%となる",
-      "section_id": "japan_economy",
-      "category": "日本経済",
-      "source_published_date": "2026-12-14",
-      "topic_value_class": "market_or_financial_impact",
-      "priority_class": "standard",
-      "change_class": "new_event",
-      "detail": {
-        "slug": "auto-ef448b1cc97b-2026-12-14.html",
-        "sources": [
-          {
-            "label": "finance.yahoo.co.jp",
-            "url": "https://finance.yahoo.co.jp/news/detail/d7e40ef415da71e24e95585f1255e494136e3624"
-          }
-        ],
-        "summary": "連結配当性向の目安を従来の40～50%から45%以上に変更し、安定的かつ継続的な配当を実施すること、また成長に向けたM&Aの機会を見極めつつ、2029年3月期までの3期間累計で100億円以上の自己株式取得を実施する方針を明らかにした 2027年3月期の1株当たり配当金は前期比2.0円増配となる38.0円（配当性向45.0%）と4期連続の増配を予定している 配当金と株主優待をあわせた単元当たりの年間利回りを現在の株価水準（2026年11月25日終値1,316円）で試算すると3.6～6.2%となる",
-        "summary_basis": {
-          "confirmed_facts": [
-            "連結配当性向の目安を従来の40～50%から45%以上に変更し、安定的かつ継続的な配当を実施すること、また成長に向けたM&Aの機会を見極めつつ、2029年3月期までの3期間累計で100億円以上の自己株式取得を実施する方針を明らかにした",
-            "2027年3月期の1株当たり配当金は前期比2.0円増配となる38.0円（配当性向45.0%）と4期連続の増配を予定している",
-            "配当金と株主優待をあわせた単元当たりの年間利回りを現在の株価水準（2026年11月25日終値1,316円）で試算すると3.6～6.2%となる"
-          ],
-          "fact_sources": [
-            {
-              "fact": "連結配当性向の目安を従来の40～50%から45%以上に変更し、安定的かつ継続的な配当を実施すること、また成長に向けたM&Aの機会を見極めつつ、2029年3月期までの3期間累計で100億円以上の自己株式取得を実施する方針を明らかにした",
-              "source_urls": [
-                "https://finance.yahoo.co.jp/news/detail/d7e40ef415da71e24e95585f1255e494136e3624"
-              ]
-            },
-            {
-              "fact": "2027年3月期の1株当たり配当金は前期比2.0円増配となる38.0円（配当性向45.0%）と4期連続の増配を予定している",
-              "source_urls": [
-                "https://finance.yahoo.co.jp/news/detail/d7e40ef415da71e24e95585f1255e494136e3624"
-              ]
-            },
-            {
-              "fact": "配当金と株主優待をあわせた単元当たりの年間利回りを現在の株価水準（2026年11月25日終値1,316円）で試算すると3.6～6.2%となる",
-              "source_urls": [
-                "https://finance.yahoo.co.jp/news/detail/d7e40ef415da71e24e95585f1255e494136e3624"
-              ]
-            }
-          ],
-          "source_dates": [
-            "2026-12-14"
-          ]
-        }
-      }
-    },
-    {
       "watch_topic_id": "ai_compute_semiconductor_controls",
       "title": "オランダ、G20で米国に半導体製造装置の対中輸出規制の拡大を求めないよう要請",
       "summary": "オランダはG20サミットに合わせ、米国に半導体製造装置の対中輸出規制を拡大しないよう求める 規制強化がかえって中国の半導体供給網の自立を加速させると主張する オランダのイェッテン首相が14日から米フロリダ州で開くG20サミットでトランプ米大統領に訴える予定だ TSMCやラピダス、キオクシアなどのメーカーの動向や供給不足、シェア推移など関連業界や市場の最新ニュース・解説をタイムリーに発信します",
@@ -3637,20 +3380,8 @@
     {
       "category": "OpenAI",
       "request_id": "openai-07-b9d8dd6d610006ac",
-      "event_id": "g017",
-      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-07-b9d8dd6d610006ac",
       "event_id": "g016",
       "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-07-b9d8dd6d610006ac",
-      "event_id": "g014",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"OpenAI、画面のないAI端末の発表を2027年に延期\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\", \"e001:f02\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "OpenAI",
@@ -3666,21 +3397,9 @@
     },
     {
       "category": "Honda",
-      "request_id": "honda-02-f9acfe919842ceab",
-      "event_id": "g008",
-      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-    },
-    {
-      "category": "F1",
-      "request_id": "f1-02-437a45b1922cdd94",
-      "event_id": "g002",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f01, e001:f03, e001:f04, e001:f05, e001:f16, e001:f17, e001:f18, e001:f22"
-    },
-    {
-      "category": "F1",
-      "request_id": "f1-02-437a45b1922cdd94",
-      "event_id": "g004",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"中野信治氏が岩佐歩夢のトヨタ／GR陣営移籍と日本人ドライバーの挑戦を分析\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "request_id": "honda-01-c0c3db9264ace599",
+      "event_id": "g001",
+      "reason": "写真説明e003:f01はインド工場での式典。全世界の生産実績をインド向けとしたため撤回。Hondaの2025年5月22日公式発表で世界累計を確認。"
     },
     {
       "category": "F1",
@@ -3699,12 +3418,6 @@
       "request_id": "f1-04-2ed5bbc506436b6a",
       "event_id": "g010",
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"マクラーレン、ノリスへの5秒ペナルティに関する再審査請求がFIAによって棄却された\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f05\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "F1",
-      "request_id": "f1-04-2ed5bbc506436b6a",
-      "event_id": "g009",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"FIA、2030年からV8エンジン復活を承認\", \"reasons\": [\"f1_subject_or_importance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
@@ -3741,12 +3454,6 @@
       "request_id": "spacex-11-0ecd5547451139f4",
       "event_id": "g016",
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"SpaceX株価、AIセクターの売り崩しでIPO以来の下落局面\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"2024年6月の上場直後、$US150 ($230)で上場し、$US135のIPO価格から最大67%上昇した後、数日で$US225を超えたが、今年の人工知能セクターでの激しい売り崩しにより、現在は1株あたり約$US145で取引されている。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "日本経済",
-      "request_id": "japan_economy-01-06d914b0c1f2cf8b",
-      "event_id": "g004",
-      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
     },
     {
       "category": "日本経済",
@@ -3789,13 +3496,7 @@
       "request_id": "north_america-01-99c59e3ef806bfcc",
       "event_id": "g002",
       "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-    },
-    {
-      "category": "北米経済",
-      "request_id": "north_america-02-83ae9eceadd44502",
-      "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"カーマン氏、長期保有を「怠惰な戦略」と批判、インデックスファンド推奨\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 10件、Honda 1件、F1 6件、SpaceX 6件、日本経済 2件、アジア経済 3件、北米経済 4件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 8件、Honda 1件、F1 3件、SpaceX 6件、日本経済 1件、アジア経済 3件、北米経済 3件。"
 }
