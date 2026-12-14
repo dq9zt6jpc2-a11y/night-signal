@@ -1,113 +1,109 @@
 {
   "contract": "night-signal-operator-correction-v1",
   "issue_date": "2026-12-14",
-  "source_commit": "83f04f7cee6453926bbf1c397a6bc193a7c0b0e8",
-  "base_review_blob": "91ad43964b8864b53dfbd2ecad0f5d3f6a05d141",
+  "source_commit": "51465fda455a215a2641baf797e3052d3837abd8",
+  "base_review_blob": "b65f72ec4b42e1add8b38ed9cd165ca13d9ea51a",
   "provenance": "interactive-editorial-audit",
   "changes": [
     {
       "request_id": "openai-07-b9d8dd6d610006ac",
-      "event_id": "g014",
-      "previous_decision": "pending_validation",
-      "decision": "background_or_navigation",
-      "reason": "e001:f01–19は画像と執筆者欄、f20–30は投資免責と広告で端末発表の本文ではない。同件はOpenAI g004で掲載。"
-    },
-    {
-      "request_id": "openai-07-b9d8dd6d610006ac",
-      "event_id": "g017",
-      "previous_decision": "pending_validation",
-      "decision": "wrong_entity_or_category",
-      "reason": "主題はKLA株の過去収益。ChatGPT公開は比較の起点でOpenAIの変化ではない。"
-    },
-    {
-      "request_id": "openai-08-715197baae984b24",
-      "event_id": "g021",
+      "event_id": "g012",
       "previous_decision": "publish",
-      "previous_title": "OpenAI、数理研究の新たな論文12編を発表",
+      "previous_title": "OpenAI初ハードウェア、2026年内の公開を見送り",
       "decision": "duplicate_current_issue_event",
-      "reason": "同号OpenAI g002の12論文一括公開と同じ。単一の掲載事実に追加点なし。"
+      "reason": "初公開延期は同号のIve氏との共同開発記事に掲載。LoveFrom買収という記載はOpenAI公式発表と矛盾。統合はioでありLoveFromは独立。"
     },
     {
-      "request_id": "openai-09-d26911281a6b8e5c",
-      "event_id": "g024",
+      "request_id": "openai-06-a636b7481d2db701",
+      "event_id": "g010",
       "previous_decision": "publish",
-      "previous_title": "Fireworks、サイバー防御向けに強化学習したモデル「Forge-cyber-1」を公開",
-      "decision": "wrong_entity_or_category",
-      "reason": "採用事実はFireworksによるDeepSeekモデル追加学習。OpenAIの活動ではない。"
+      "previous_title": "OpenAI、Telangana向けAIインフラ投資ロードマップ策定へ、Davosで合意",
+      "decision": "duplicate_current_issue_event",
+      "reason": "テランガナ州との原則合意、インフラ計画、ダボス再会合は掲載済み。人物経歴は背景。"
     },
     {
-      "request_id": "honda-01-c0c3db9264ace599",
-      "event_id": "g004",
+      "request_id": "spacex-06-2f03053cc005384d",
+      "event_id": "g007",
       "previous_decision": "publish",
-      "previous_title": "アストン・マーティン、Ondasとのパートナーシップを直ちに終了",
-      "decision": "wrong_entity_or_category",
-      "reason": "F1チームとOndasの提携終了。Hondaの関与なし。F1欄に提携解消を含む記事を保持。"
+      "previous_title": "SpaceXとテスラの合併交渉が決裂",
+      "decision": "duplicate_current_issue_event",
+      "reason": "合併交渉決裂と評価額調整難は同号の合併見送り記事と同一事象。車両シート等の無関係な説明を除く。"
     },
     {
       "request_id": "honda-01-c0c3db9264ace599",
       "event_id": "g001",
-      "previous_decision": "publish",
-      "previous_title": "ホンダ、インド向け二輪累計生産5億台を達成し大型投資を継続",
-      "decision": "pending_validation",
-      "reason": "写真説明e003:f01はインド工場での式典。全世界の生産実績をインド向けとしたため撤回。Hondaの2025年5月22日公式発表で世界累計を確認。"
+      "previous_decision": "pending_validation",
+      "decision": "background_or_navigation",
+      "reason": "インド工場の写真説明と車種一覧だけであり、本文に販売数の新事実はない。世界累計の記念式典は2025年の既報。"
     },
     {
-      "request_id": "honda-02-f9acfe919842ceab",
-      "event_id": "g007",
-      "previous_decision": "publish",
-      "previous_title": "Cygames、本田真凜と宇野昌磨のアイスダンスチームを支援企業に就任",
-      "decision": "wrong_entity_or_category",
-      "reason": "Cygamesが支援する本田選手の姓を企業名と誤認。自動車会社の関与なし。"
+      "request_id": "openai-04-22982f0202ae8935",
+      "event_id": "g005",
+      "previous_decision": "pending_validation",
+      "decision": "no_material_update",
+      "reason": "売上目標未達とIPOの二次投稿まとめ。掲載済みの報道に対する追加の裏付けなし。採用構成は投稿者の解釈のみ。"
     },
     {
-      "request_id": "honda-02-f9acfe919842ceab",
-      "event_id": "g008",
+      "request_id": "openai-08-715197baae984b24",
+      "event_id": "g018",
       "previous_decision": "pending_validation",
       "decision": "duplicate_current_issue_event",
-      "reason": "四竈氏の社長就任と三部氏の会長就任は同号Hondaの掲載本文で確認済み。見出しのSDV経験は略歴。"
+      "reason": "数学論文公開と拡張リーマン予想は掲載済み。同じ発表の再投稿で新たな独立検証ではない。"
     },
     {
-      "request_id": "f1-02-437a45b1922cdd94",
-      "event_id": "g002",
+      "request_id": "asia-01-e87b8c762f3b1667",
+      "event_id": "g005",
       "previous_decision": "pending_validation",
-      "decision": "duplicate_previous_event",
-      "reason": "MCL41落札。過去号と全提出事実の一致記録および過去の落札額を照合済み。"
-    },
-    {
-      "request_id": "f1-02-437a45b1922cdd94",
-      "event_id": "g004",
-      "previous_decision": "pending_validation",
-      "decision": "no_material_update",
-      "reason": "e005:f01–02は終了済みレースと寄稿のテーマ紹介。新たな規則・移籍決定や分析内容を含まない。"
-    },
-    {
-      "request_id": "f1-04-2ed5bbc506436b6a",
-      "event_id": "g009",
-      "previous_decision": "pending_validation",
-      "decision": "no_material_update",
-      "reason": "既報のV8承認直後の記念品贈呈。技術・規則・競争条件に新しい変更なし。"
-    },
-    {
-      "request_id": "japan_economy-01-06d914b0c1f2cf8b",
-      "event_id": "g004",
-      "previous_decision": "pending_validation",
-      "decision": "wrong_entity_or_category",
-      "reason": "サンケン電気の個社決算説明会。見出しで確認できるのは単独の営業損失で、日本のマクロ統計や政策ではない。"
-    },
-    {
-      "request_id": "japan_economy-02-35abe5ec7e26e349",
-      "event_id": "g007",
-      "previous_decision": "publish",
-      "previous_title": "TOKAI、4期連続増配と50億円の自己株式取得で株主還元を強化",
-      "decision": "wrong_entity_or_category",
-      "reason": "TOKAIの配当と自社株買い方針で、日本全体の物価・消費・資金フローを示す証拠がない。"
-    },
-    {
-      "request_id": "north_america-02-83ae9eceadd44502",
-      "event_id": "g008",
-      "previous_decision": "pending_validation",
-      "decision": "wrong_entity_or_category",
-      "reason": "投資家の売買方針と投信の過去成績の解説。北米の景気や政策の新事実なし。"
+      "decision": "publish",
+      "reason": "米中AI対話停滞を報道ベースで明記。輸出管理の影響は関係者証言に限定。",
+      "replacement_items": [
+        {
+          "title": "米中のAI対話が停滞、米国の半導体輸出規制が影響とFT報道",
+          "summary_points": [
+            {
+              "text": "9月に始まった米中のAI対話が3カ月で停滞したと報じられた。",
+              "evidence_ids": [
+                "e002"
+              ],
+              "source_fact_ids": [
+                "e002:f01"
+              ]
+            },
+            {
+              "text": "英FTが関係者3人の話として報じたところでは、両国はマイアミのG20首脳会議に合わせて正式協議を予定していたが、米国の新たな半導体規制などで実現しなかった。",
+              "evidence_ids": [
+                "e002"
+              ],
+              "source_fact_ids": [
+                "e002:f02"
+              ]
+            },
+            {
+              "text": "両国はAI関連事故の報告制度などを話し合うことで合意していたが、前月の深圳でのAPEC首脳会議直前にも協議を開けなかった。",
+              "evidence_ids": [
+                "e002"
+              ],
+              "source_fact_ids": [
+                "e002:f05"
+              ]
+            },
+            {
+              "text": "米商務省は海外のクラウド経由で中国企業が先端半導体にアクセスすることを制限する規則を前月に公表した。",
+              "evidence_ids": [
+                "e002"
+              ],
+              "source_fact_ids": [
+                "e002:f07"
+              ]
+            }
+          ],
+          "information_complete": true,
+          "topic_value_class": "decision_or_policy",
+          "priority_class": "standard",
+          "change_class": "new_event"
+        }
+      ]
     }
-  ]
+  ],
+  "validator_commit": "83f04f7cee6453926bbf1c397a6bc193a7c0b0e8"
 }
