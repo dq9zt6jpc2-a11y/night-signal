@@ -1,0 +1,113 @@
+{
+  "contract": "night-signal-operator-correction-v1",
+  "issue_date": "2026-12-14",
+  "source_commit": "83f04f7cee6453926bbf1c397a6bc193a7c0b0e8",
+  "base_review_blob": "91ad43964b8864b53dfbd2ecad0f5d3f6a05d141",
+  "provenance": "interactive-editorial-audit",
+  "changes": [
+    {
+      "request_id": "openai-07-b9d8dd6d610006ac",
+      "event_id": "g014",
+      "previous_decision": "pending_validation",
+      "decision": "background_or_navigation",
+      "reason": "e001:f01–19は画像と執筆者欄、f20–30は投資免責と広告で端末発表の本文ではない。同件はOpenAI g004で掲載。"
+    },
+    {
+      "request_id": "openai-07-b9d8dd6d610006ac",
+      "event_id": "g017",
+      "previous_decision": "pending_validation",
+      "decision": "wrong_entity_or_category",
+      "reason": "主題はKLA株の過去収益。ChatGPT公開は比較の起点でOpenAIの変化ではない。"
+    },
+    {
+      "request_id": "openai-08-715197baae984b24",
+      "event_id": "g021",
+      "previous_decision": "publish",
+      "previous_title": "OpenAI、数理研究の新たな論文12編を発表",
+      "decision": "duplicate_current_issue_event",
+      "reason": "同号OpenAI g002の12論文一括公開と同じ。単一の掲載事実に追加点なし。"
+    },
+    {
+      "request_id": "openai-09-d26911281a6b8e5c",
+      "event_id": "g024",
+      "previous_decision": "publish",
+      "previous_title": "Fireworks、サイバー防御向けに強化学習したモデル「Forge-cyber-1」を公開",
+      "decision": "wrong_entity_or_category",
+      "reason": "採用事実はFireworksによるDeepSeekモデル追加学習。OpenAIの活動ではない。"
+    },
+    {
+      "request_id": "honda-01-c0c3db9264ace599",
+      "event_id": "g004",
+      "previous_decision": "publish",
+      "previous_title": "アストン・マーティン、Ondasとのパートナーシップを直ちに終了",
+      "decision": "wrong_entity_or_category",
+      "reason": "F1チームとOndasの提携終了。Hondaの関与なし。F1欄に提携解消を含む記事を保持。"
+    },
+    {
+      "request_id": "honda-01-c0c3db9264ace599",
+      "event_id": "g001",
+      "previous_decision": "publish",
+      "previous_title": "ホンダ、インド向け二輪累計生産5億台を達成し大型投資を継続",
+      "decision": "pending_validation",
+      "reason": "写真説明e003:f01はインド工場での式典。全世界の生産実績をインド向けとしたため撤回。Hondaの2025年5月22日公式発表で世界累計を確認。"
+    },
+    {
+      "request_id": "honda-02-f9acfe919842ceab",
+      "event_id": "g007",
+      "previous_decision": "publish",
+      "previous_title": "Cygames、本田真凜と宇野昌磨のアイスダンスチームを支援企業に就任",
+      "decision": "wrong_entity_or_category",
+      "reason": "Cygamesが支援する本田選手の姓を企業名と誤認。自動車会社の関与なし。"
+    },
+    {
+      "request_id": "honda-02-f9acfe919842ceab",
+      "event_id": "g008",
+      "previous_decision": "pending_validation",
+      "decision": "duplicate_current_issue_event",
+      "reason": "四竈氏の社長就任と三部氏の会長就任は同号Hondaの掲載本文で確認済み。見出しのSDV経験は略歴。"
+    },
+    {
+      "request_id": "f1-02-437a45b1922cdd94",
+      "event_id": "g002",
+      "previous_decision": "pending_validation",
+      "decision": "duplicate_previous_event",
+      "reason": "MCL41落札。過去号と全提出事実の一致記録および過去の落札額を照合済み。"
+    },
+    {
+      "request_id": "f1-02-437a45b1922cdd94",
+      "event_id": "g004",
+      "previous_decision": "pending_validation",
+      "decision": "no_material_update",
+      "reason": "e005:f01–02は終了済みレースと寄稿のテーマ紹介。新たな規則・移籍決定や分析内容を含まない。"
+    },
+    {
+      "request_id": "f1-04-2ed5bbc506436b6a",
+      "event_id": "g009",
+      "previous_decision": "pending_validation",
+      "decision": "no_material_update",
+      "reason": "既報のV8承認直後の記念品贈呈。技術・規則・競争条件に新しい変更なし。"
+    },
+    {
+      "request_id": "japan_economy-01-06d914b0c1f2cf8b",
+      "event_id": "g004",
+      "previous_decision": "pending_validation",
+      "decision": "wrong_entity_or_category",
+      "reason": "サンケン電気の個社決算説明会。見出しで確認できるのは単独の営業損失で、日本のマクロ統計や政策ではない。"
+    },
+    {
+      "request_id": "japan_economy-02-35abe5ec7e26e349",
+      "event_id": "g007",
+      "previous_decision": "publish",
+      "previous_title": "TOKAI、4期連続増配と50億円の自己株式取得で株主還元を強化",
+      "decision": "wrong_entity_or_category",
+      "reason": "TOKAIの配当と自社株買い方針で、日本全体の物価・消費・資金フローを示す証拠がない。"
+    },
+    {
+      "request_id": "north_america-02-83ae9eceadd44502",
+      "event_id": "g008",
+      "previous_decision": "pending_validation",
+      "decision": "wrong_entity_or_category",
+      "reason": "投資家の売買方針と投信の過去成績の解説。北米の景気や政策の新事実なし。"
+    }
+  ]
+}
