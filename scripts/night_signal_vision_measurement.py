@@ -205,5 +205,13 @@ if __name__ == "__main__":
         result = comparison(*(load(path) for path in args.compare))
     else:
         result = daily(ROOT, load(args.audit), os.environ["GITHUB_REPOSITORY"])
+        try:
+            from night_signal_theme_review import review
+            doc = load(ROOT / "state" / result["issue_date"] / "issue.json")
+            if doc["issue_date"] != result["issue_date"]:
+                raise ValueError("date mismatch")
+            result["theme_review"] = review(doc)
+        except Exception as exc:
+            result["theme_review"] = {"certifies_coverage": False, "error": type(exc).__name__}
 
     print(json.dumps(result, ensure_ascii=False, indent=2))
