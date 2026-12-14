@@ -1,13 +1,13 @@
 {
   "contract": "night-signal-cloud-feedback-v1",
   "issue_date": "2026-12-14",
-  "recorded_at": "2026-12-14T16:25:19.129500+00:00",
-  "workflow_run_id": "49333895947",
-  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/49333895947",
+  "recorded_at": "2026-12-14T16:37:54.789084+00:00",
+  "workflow_run_id": "49336882597",
+  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/49336882597",
   "recovery_attempt": 1,
-  "status": "success",
-  "release_verdict": "reader_verified_incomplete",
-  "failed_stage": null,
+  "status": "failed",
+  "release_verdict": "unverified_failure",
+  "failed_stage": "base_guard",
   "first_reader_verification": {
     "issue_date": "2026-12-14",
     "edition_chain": {
@@ -174,13 +174,13 @@
     "apply": "success",
     "restore": "success",
     "gates": "success",
-    "base_guard": "success",
-    "commit": "success",
-    "push": "success",
-    "pages": "success",
+    "base_guard": "failure",
+    "commit": "skipped",
+    "push": "skipped",
+    "pages": "skipped",
     "pages_retry": "skipped",
-    "pages_watch": "success",
-    "verify": "success"
+    "pages_watch": "skipped",
+    "verify": "skipped"
   },
   "validator_log_tail": "",
   "rejected_requests": [],
@@ -1248,6 +1248,14 @@
       "status": "success",
       "failed_stage": null,
       "recorded_at": "2026-12-14T16:25:19.129500+00:00"
+    },
+    {
+      "workflow_run_id": "49336882597",
+      "workflow_run_attempt": 1,
+      "release_verdict": "unverified_failure",
+      "status": "failed",
+      "failed_stage": "base_guard",
+      "recorded_at": "2026-12-14T16:37:54.789084+00:00"
     }
   ]
 }
