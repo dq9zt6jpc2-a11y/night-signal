@@ -37,6 +37,8 @@ def replay(request, feedback, original_bytes, expected_issue):
             and source.get("evidence_sha256") == request["evidence_sha256"]
             and (source.get("evaluation") or {}).get("provider") == "cloudflare-workers-ai"
             and digest(original_bytes) == request["original_review_sha256"], "original artifact binding changed")
+    log = feedback.get("validator_log_tail", "")
+    repeated = "QUALITY GATE FAILED: root page card summary repeats the same sentence" in log.splitlines()
     require(feedback.get("status") == "failed"
             and feedback.get("failed_stage") == "gates"
             and feedback.get("issue_date") == expected_issue
@@ -44,7 +46,7 @@ def replay(request, feedback, original_bytes, expected_issue):
             and feedback.get("independent_run_id") == request["source_run_id"]
             and feedback.get("submitted_evidence_sha256") == request["evidence_sha256"]
             and feedback.get("submitted_review_sha256") == request["original_review_sha256"]
-            and "detail page appears copied from previous day:" in feedback.get("validator_log_tail", ""),
+            and (repeated or "detail page appears copied from previous day:" in log),
             "latest trusted failure does not match the known release-gate incident")
     changes = request["changes"]
     require(isinstance(changes, list) and 1 <= len(changes) <= 4, "invalid number of event changes")
@@ -53,6 +55,30 @@ def replay(request, feedback, original_bytes, expected_issue):
     for change in changes:
         kind = change.get("decision")
         fields = {"request_id", "event_id", "decision"}
+        if repeated:
+            require(set(change) == fields and kind == "remove_exact_repeat", "only exact repeat removal permitted")
+            key = (change["request_id"], change["event_id"])
+            require(key in current and key not in seen, "missing or duplicate event target")
+            target = current[key]
+            require(target.get("decision") == "publish", "not published")
+            removed = 0
+            for item in target["items"]:
+                prior = set()
+                for point in item["summary_points"]:
+                    # Keep every point and source binding. Only drop a
+                    # complete repeat ignoring Japanese commas, retaining nonempty points.
+                    kept = []
+                    for sentence in re.split(r"(?<=[。！？])", point["text"]):
+                        if sentence.replace('、', '') in prior and sentence.endswith(("。", "！", "？")):
+                            removed += 1
+                            continue
+                        kept.append(sentence)
+                        prior.add(sentence.replace('、', ''))
+                    point["text"] = "".join(kept)
+                    require(point["text"].strip(), "would remove an entire point")
+            require(removed == 1, "expected one exact repeat per event")
+            seen.add(key)
+            continue
         if kind == "pending_validation":
             fields.add("reason")
         require(set(change) == fields and kind in {"pending_validation", "no_material_update"},
