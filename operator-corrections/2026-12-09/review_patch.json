@@ -1,0 +1,116 @@
+{
+  "contract": "night-signal-operator-correction-v1",
+  "issue_date": "2026-12-09",
+  "base_review_blob": "5e977ab1db9cdf87fddd6ddfeb5f6c368f4852ea",
+  "provenance": "interactive-editorial-audit",
+  "source_commit": "ce9e35b3cd8de2b12938f8fc173f2d1d0f5000bb",
+  "changes": [
+    {
+      "request_id": "north_america-03-a3a4f3a4da53ccd4",
+      "event_id": "g006",
+      "previous_decision": "publish",
+      "previous_title": "米連邦準備制度理事会、3回連続の利上げを控え、インフレ抑制の見通しに不透明さ",
+      "decision": "pending_validation",
+      "reason": "10月28日の公式声明は据え置きで、Cook・Hammackの反対票も同会合。12月の声明は9日号の発行時点で未公表。CookはFRB理事。会合・役職を取り違えた記述は修正まで保留。"
+    },
+    {
+      "request_id": "japan_economy-02-6a4d6d8c56df559a",
+      "event_id": "g006",
+      "previous_decision": "publish",
+      "previous_title": "米雇用統計、非農業部門雇用者数が前月比6,000人減と予想外に悪化",
+      "decision": "duplicate_previous_event",
+      "reason": "米BLSの12月4日発表。北米欄の12月5日公開記事 auto-b72384fcab97-2026-12-05.html で雇用者数6千人減・失業率4.0%を読者側確認済み。再掲された市場反応も同発表時のため、12月9日の新規の国内ニュースとしては出さない。"
+    },
+    {
+      "request_id": "yoasobi_ikuta-01-4039c22ffa57e0a7",
+      "event_id": "g001",
+      "previous_decision": "publish",
+      "previous_title": "渋谷の観光支援施設「shibuya-san」で多言語AIによる観光案内「Chat with shibuya-san」の実証を開始",
+      "decision": "wrong_entity_or_category",
+      "reason": "株式会社ikuraは幾田りらと同一主体ではない。観光施設の11月の実証はYOASOBI・幾田りらの動向ではない。"
+    },
+    {
+      "request_id": "brex-01-18f19fbda57b5796",
+      "event_id": "g002",
+      "previous_decision": "publish",
+      "previous_title": "宇都宮ブレックス、石川裕大の期限付き移籍を12月27日まで延長",
+      "decision": "duplicate_current_issue_event",
+      "reason": "移籍延長は同日のクラブ公式g001（12月27日まで）と同一。混入していたムックの発売は独立したg003を残す。"
+    },
+    {
+      "request_id": "openai-02-95d497142c79b233",
+      "event_id": "g004",
+      "previous_decision": "publish",
+      "previous_title": "MillenniumとOpenAI、エンタープライズAI提携を拡大",
+      "decision": "publish",
+      "reason": "金融業界でのモデル普及は背景。公式原文の既存利用と応用AIエンジニアの今後の協業を契約本文と分け、配置・導入を断定しない。",
+      "replacement_title": "Millennium、OpenAIとのAI活用協力を拡大",
+      "replacement_summary_points": [
+        {
+          "text": "Millenniumは以前からOpenAIのモデルを採用しており、投資・技術・運用の各チームが調査や分析に活用してきた。",
+          "source_fact_ids": [
+            "e002:f02"
+          ],
+          "evidence_ids": [
+            "e002"
+          ]
+        },
+        {
+          "text": "拡大後もOpenAIの応用AIエンジニアがMillenniumの技術・事業責任者と協力し、製品やモデルを活用できる業務を探る。",
+          "source_fact_ids": [
+            "e002:f04"
+          ],
+          "evidence_ids": [
+            "e002"
+          ]
+        },
+        {
+          "text": "OpenAIは発表の背景として、銀行やヘッジファンドなどでGPT-6 AstraやGPT-6.2 Solの利用が広がっていると説明した。",
+          "source_fact_ids": [
+            "e002:f01"
+          ],
+          "evidence_ids": [
+            "e002"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "openai-06-836494d4bb35889b",
+      "event_id": "g015",
+      "previous_decision": "publish",
+      "previous_title": "ミレニアム、OpenAIと複数年契約を締結、エンジニアをチームに配置",
+      "decision": "duplicate_current_issue_event",
+      "reason": "同じ12月8日の契約。一次資料のあるg004に統合し、配置や個別モデル導入の断定は移植しない。"
+    },
+    {
+      "request_id": "brex-01-18f19fbda57b5796",
+      "event_id": "g001",
+      "previous_decision": "publish",
+      "previous_title": "石川裕大選手の期限付移籍期間を2026年12月27日まで延長",
+      "decision": "publish",
+      "reason": "クラブ公式の期間と所属・移籍先を同じ記事に明記する。別の出版告知はg003を維持する。",
+      "replacement_title": "ブレックスの石川裕大、東京Zへの期限付き移籍を延長",
+      "replacement_summary_points": [
+        {
+          "text": "宇都宮ブレックスの発表によると、移籍期間は2026年12月27日までとなる。",
+          "source_fact_ids": [
+            "e001:f01"
+          ],
+          "evidence_ids": [
+            "e001"
+          ]
+        },
+        {
+          "text": "石川裕大は宇都宮ブレックスのU22枠に所属し、アースフレンズ東京Zへ期限付きで移籍している。",
+          "source_fact_ids": [
+            "e001:f02"
+          ],
+          "evidence_ids": [
+            "e001"
+          ]
+        }
+      ]
+    }
+  ]
+}

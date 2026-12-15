@@ -9,6 +9,24 @@ ALLOWED = {"duplicate_previous_event", "duplicate_current_issue_event",
            "background_or_navigation", "wrong_entity_or_category", "no_material_update",
            "pending_validation", "publish"}
 
+def bound_summary_refs(points):
+    if not isinstance(points, list) or not points:
+        raise ValueError("invalid replacement summary points")
+    refs = set()
+    for point in points:
+        if (not isinstance(point, dict) or set(point) != {"text", "source_fact_ids", "evidence_ids"}
+                or not isinstance(point["text"], str) or not point["text"].strip()
+                or not isinstance(point["source_fact_ids"], list) or not point["source_fact_ids"]
+                or not isinstance(point["evidence_ids"], list) or not point["evidence_ids"]
+                or any(not isinstance(ref, str) or not ref for ref in point["source_fact_ids"] + point["evidence_ids"])):
+            raise ValueError("invalid replacement summary point")
+        if ({ref.split(":", 1)[0] for ref in point["source_fact_ids"]} != set(point["evidence_ids"])
+                or any(":" not in ref for ref in point["source_fact_ids"])):
+            raise ValueError("replacement facts do not bind to their sources")
+        refs.update(point["source_fact_ids"])
+    return refs
+
+
 def corrected_review(raw, patch, issue):
     if patch.get("contract") != "night-signal-operator-correction-v1" or patch.get("issue_date") != issue or patch.get("provenance") != "interactive-editorial-audit":
         raise ValueError("wrong correction contract, provenance or date")
@@ -36,6 +54,11 @@ def corrected_review(raw, patch, issue):
             or row.get("previous_decision") not in {"pending_validation", "publish"}
             or old.get("decision") != row["previous_decision"]):
             raise ValueError("invalid, stale or duplicate correction: " + repr(key))
+        if "replacement_summary_points" in row and (
+            automated or row["previous_decision"] != "publish" or row["decision"] != "publish"
+            or not isinstance(patch.get("source_commit"), str) or len(patch["source_commit"]) != 40
+        ):
+            raise ValueError("summary substitutions require a manual, pinned published correction")
         if old["decision"] == "publish" and [i.get("title") for i in old["items"]] != [row.get("previous_title")]:
             raise ValueError("published title does not match the reviewed target")
         if automated and (row["previous_decision"] != "pending_validation" or row["decision"] == "pending_validation"):
@@ -51,10 +74,16 @@ def corrected_review(raw, patch, issue):
                 old.clear()
                 old.update(event_id=key[1], decision="publish", items=items)
             else:
-                # A headline-only correction may not alter already accepted facts or IDs.
+                # A scoped correction can rephrase but must preserve the original fact IDs.
                 title = row.get("replacement_title")
                 if not isinstance(title,str) or not title.strip() or title==row["previous_title"]:
                     raise ValueError("invalid headline-only correction")
+                if "replacement_summary_points" in row:
+                    item = old["items"][0]
+                    points = row["replacement_summary_points"]
+                    if bound_summary_refs(points) != bound_summary_refs(item["summary_points"]):
+                        raise ValueError("replacement changed accepted fact IDs")
+                    item["summary_points"] = points
                 old["items"][0]["title"] = title
         elif row["decision"] == "pending_validation":
             # A published defect with real new evidence must stay visible in the
