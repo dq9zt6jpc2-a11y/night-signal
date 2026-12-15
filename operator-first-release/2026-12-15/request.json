@@ -1,16 +1,35 @@
 {
   "contract": "night-signal-first-release-recovery-v1",
   "issue_date": "2026-12-15",
-  "failed_run_id": "49553695373",
+  "failed_run_id": "49554198659",
   "source_run_id": "49467848445",
   "evidence_sha256": "8a9392ba3e156650573cf0efe86f12bd9d6ea3d61f745e69bd4cb8399ce02061",
   "original_review_sha256": "903d452c7627588cb9cfd60ab2247c27340d63756a5b0a10a2d8c5cb4c06429c",
-  "corrected_review_sha256": "a7b9382b6fcea6e978b96a31b4897e18ae9de084cabe4a2d1daf417394539894",
+  "corrected_review_sha256": "381283a6ac29482e92bbc78b8ac2c0d1741e7da08dbbde8d21f0136dfdedaf29",
   "changes": [
     {
-      "request_id": "spacex-08-7f734e6ec7685cfe",
-      "event_id": "g015",
-      "decision": "remove_exact_repeat"
+      "request_id": "openai-08-771867edb77d4dc5",
+      "event_id": "g014",
+      "decision": "pending_validation",
+      "reason": "\u540c\u4e00\u4f1a\u8ac7\u306e\u91cd\u8907\u3002\u5408\u610f\u6642\u70b9\u3068\u5f79\u8077\u306e\u7167\u5408\u5f85\u3061"
+    },
+    {
+      "request_id": "openai-11-f9d80977f8bcdb81",
+      "event_id": "g024",
+      "decision": "pending_validation",
+      "reason": "\u540c\u4e00\u4f1a\u8ac7\u306e\u91cd\u8907\u3002\u5408\u610f\u6642\u70b9\u3068\u5f79\u8077\u306e\u7167\u5408\u5f85\u3061"
+    },
+    {
+      "request_id": "openai-09-6dc9186bc83a0594",
+      "event_id": "g017",
+      "decision": "pending_validation",
+      "reason": "\u540c\u3058Skydive\u767a\u8868\u306e\u91cd\u8907\u5019\u88dc\u3002\u72ec\u81ea\u306e\u8ffd\u52a0\u4e8b\u5b9f\u3092\u7167\u5408\u5f85\u3061"
+    },
+    {
+      "request_id": "openai-11-f9d80977f8bcdb81",
+      "event_id": "g022",
+      "decision": "pending_validation",
+      "reason": "\u540c\u3058Skydive\u767a\u8868\u306e\u91cd\u8907\u5019\u88dc\u3002\u72ec\u81ea\u306e\u8ffd\u52a0\u4e8b\u5b9f\u3092\u7167\u5408\u5f85\u3061"
     }
   ]
 }
