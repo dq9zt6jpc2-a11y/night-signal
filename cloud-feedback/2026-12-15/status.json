@@ -1,18 +1,18 @@
 {
   "contract": "night-signal-cloud-feedback-v1",
   "issue_date": "2026-12-15",
-  "recorded_at": "2026-12-15T05:16:07.557274+00:00",
-  "workflow_run_id": "49469344706",
-  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/49469344706",
-  "recovery_attempt": 0,
+  "recorded_at": "2026-12-15T13:42:56.844585+00:00",
+  "workflow_run_id": "49553695373",
+  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/49553695373",
+  "recovery_attempt": 1,
   "status": "failed",
   "release_verdict": "unverified_failure",
-  "failed_stage": "gates",
+  "failed_stage": "apply",
   "first_reader_verification": null,
   "step_outcomes": {
-    "apply": "success",
+    "apply": "failure",
     "restore": "success",
-    "gates": "failure",
+    "gates": "skipped",
     "base_guard": "skipped",
     "commit": "skipped",
     "push": "skipped",
@@ -21,14 +21,76 @@
     "pages_watch": "skipped",
     "verify": "skipped"
   },
-  "validator_log_tail": "+ /usr/bin/python3 scripts/night_signal_state.py --generate-issue /home/runner/work/night-signal/night-signal/state/2026-12-15/issue.json\n+ /usr/bin/python3 scripts/sync_site.py 2026-12-15\n+ /usr/bin/python3 scripts/current_issue_audit.py 2026-12-15\n+ /usr/bin/python3 scripts/coverage_audit.py 2026-12-15\n+ /usr/bin/python3 scripts/quality_gate.py 2026-12-15\nQUALITY GATE FAILED: root page card summary repeats the same sentence\nNIGHT SIGNAL PUBLISH FAILED: command failed: /usr/bin/python3 scripts/quality_gate.py 2026-12-15\n{\n  \"cards\": 67,\n  \"display_cards\": 67,\n  \"issue_date\": \"2026-12-15\",\n  \"marker_written\": true,\n  \"sample_html\": \"/home/runner/work/night-signal/night-signal/night-brief-web-sample-2026-12-15.html\"\n}\n/home/runner/work/night-signal/night-signal/site/2026-12-15/index.html\n/home/runner/work/night-signal/night-signal/site/index.html\n/home/runner/work/night-signal/night-signal/site/archive.html\nCURRENT ISSUE AUDIT PASSED: 2026-12-15\nCOVERAGE AUDIT PASSED: 2026-12-15, categories=10, cards=67, source_checks=150, discovery_checks=796, observed_urls=1284\n",
-  "rejected_requests": [],
-  "summary_diagnostics": [],
+  "validator_log_tail": "{\"phase\": \"deterministic_candidate_filter\", \"category\": \"OpenAI\", \"expanded_input_records\": 0, \"expanded_evidence_records\": 0, \"expanded_grouped_events\": 0, \"expanded_novel_events\": 0, \"expanded_model_candidates\": 0, \"evidence_records\": 99, \"grouped_events\": 93, \"publishable_source_events\": 93, \"novel_events\": 83, \"semantic_dedup_pool\": 83, \"model_candidates\": 30}\n{\"phase\": \"deterministic_candidate_filter\", \"category\": \"SoftBank\", \"expanded_input_records\": 12, \"expanded_evidence_records\": 0, \"expanded_grouped_events\": 0, \"expanded_novel_events\": 0, \"expanded_model_candidates\": 0, \"evidence_records\": 1, \"grouped_events\": 1, \"publishable_source_events\": 1, \"novel_events\": 1, \"semantic_dedup_pool\": 1, \"model_candidates\": 1}\n{\"phase\": \"deterministic_candidate_filter\", \"category\": \"Honda\", \"expanded_input_records\": 17, \"expanded_evidence_records\": 0, \"expanded_grouped_events\": 0, \"expanded_novel_events\": 0, \"expanded_model_candidates\": 0, \"evidence_records\": 10, \"grouped_events\": 9, \"publishable_source_events\": 9, \"novel_events\": 5, \"semantic_dedup_pool\": 5, \"model_candidates\": 5}\n{\"phase\": \"deterministic_candidate_filter\", \"category\": \"F1\", \"expanded_input_records\": 1, \"expanded_evidence_records\": 0, \"expanded_grouped_events\": 0, \"expanded_novel_events\": 0, \"expanded_model_candidates\": 0, \"evidence_records\": 50, \"grouped_events\": 43, \"publishable_source_events\": 43, \"novel_events\": 41, \"semantic_dedup_pool\": 41, \"model_candidates\": 12}\n{\"phase\": \"deterministic_candidate_filter\", \"category\": \"SpaceX\", \"expanded_input_records\": 0, \"expanded_evidence_records\": 0, \"expanded_grouped_events\": 0, \"expanded_novel_events\": 0, \"expanded_model_candidates\": 0, \"evidence_records\": 33, \"grouped_events\": 29, \"publishable_source_events\": 29, \"novel_events\": 28, \"semantic_dedup_pool\": 28, \"model_candidates\": 16}\n{\"phase\": \"deterministic_candidate_filter\", \"category\": \"日本経済\", \"expanded_input_records\": 7, \"expanded_evidence_records\": 0, \"expanded_grouped_events\": 0, \"expanded_novel_events\": 0, \"expanded_model_candidates\": 0, \"evidence_records\": 12, \"grouped_events\": 11, \"publishable_source_events\": 11, \"novel_events\": 10, \"semantic_dedup_pool\": 10, \"model_candidates\": 10}\n{\"phase\": \"deterministic_candidate_filter\", \"category\": \"YOASOBI / 幾田りら\", \"expanded_input_records\": 0, \"expanded_evidence_records\": 0, \"expanded_grouped_events\": 0, \"expanded_novel_events\": 0, \"expanded_model_candidates\": 0, \"evidence_records\": 3, \"grouped_events\": 3, \"publishable_source_events\": 3, \"novel_events\": 2, \"semantic_dedup_pool\": 2, \"model_candidates\": 1}\n{\"phase\": \"deterministic_candidate_filter\", \"category\": \"アジア経済\", \"expanded_input_records\": 9, \"expanded_evidence_records\": 0, \"expanded_grouped_events\": 0, \"expanded_novel_events\": 0, \"expanded_model_candidates\": 0, \"evidence_records\": 34, \"grouped_events\": 29, \"publishable_source_events\": 29, \"novel_events\": 28, \"semantic_dedup_pool\": 28, \"model_candidates\": 20}\n{\"phase\": \"deterministic_candidate_filter\", \"category\": \"北米経済\", \"expanded_input_records\": 52, \"expanded_evidence_records\": 0, \"expanded_grouped_events\": 0, \"expanded_novel_events\": 0, \"expanded_model_candidates\": 0, \"evidence_records\": 20, \"grouped_events\": 17, \"publishable_source_events\": 17, \"novel_events\": 17, \"semantic_dedup_pool\": 17, \"model_candidates\": 13}\n{\"phase\": \"deterministic_candidate_filter\", \"category\": \"宇都宮ブレックス\", \"expanded_input_records\": 0, \"expanded_evidence_records\": 0, \"expanded_grouped_events\": 0, \"expanded_novel_events\": 0, \"expanded_model_candidates\": 0, \"evidence_records\": 1, \"grouped_events\": 1, \"publishable_source_events\": 1, \"novel_events\": 1, \"semantic_dedup_pool\": 1, \"model_candidates\": 1}\n{\"phase\": \"invalid_summary_points_rejected\", \"category\": \"SpaceX\", \"title\": \"Contrivian、建設・太陽光発電現場向けのStarlink統合管理ソフト「NorthStar」を更新\", \"points\": [{\"point\": 6, \"text\": \"最新版では、注文状況、請求書、カード決済、サポートチケットなどの管理機能が同じシステム内に追加され、各サイトはより完全な運用記録を保持します。\", \"reason\": \"no_material_fact_after_normalization\"}]}\n{\"phase\": \"normalized_item_rejected\", \"category\": \"SpaceX\", \"title\": \"Contrivian、建設・太陽光発電現場向けのStarlink統合管理ソフト「NorthStar」を更新\", \"reasons\": [\"invalid_summary_point\"], \"fact_count\": 8}\nNIGHT SIGNAL PLUS REVIEW FAILED: review responses failed deterministic validation: {\"rejected_requests\":[{\"request_id\":\"spacex-08-7f734e6ec7685cfe\",\"event_response\":{\"missing_event_ids\":[],\"duplicate_event_ids\":[],\"unknown_event_ids\":[],\"cross_event_evidence_ids\":[],\"cross_event_source_fact_ids\":[],\"unknown_source_fact_ids\":[],\"invalid_event_decisions\":{},\"malformed_event_results\":0},\"missing_event_ids\":[\"g015\"],\"conflicting_event_ids\":[],\"missing_source_fact_ids_by_event\":{},\"rejected_items\":[{\"event_id\":\"g015\",\"title\":\"Contrivian、建設・太陽光発電現場向けのStarlink統合管理ソフト「NorthStar」を更新\",\"reasons\":[\"invalid_summary_point\"],\"unsupported_facts\":[],\"unsupported_point_indexes\":[],\"invalid_summary_points\":[{\"point\":6,\"text\":\"最新版では、注文状況、請求書、カード決済、サポートチケットなどの管理機能が同じシステム内に追加され、各サイトはより完全な運用記録を保持します。\",\"reason\":\"no_material_fact_after_normalization\"}],\"invalid_source_fact_ids\":[],\"uncovered_source_fact_ids\":[]}],\"unpublishable_items\":[]}]}\n",
+  "rejected_requests": [
+    {
+      "request_id": "spacex-08-7f734e6ec7685cfe",
+      "event_response": {
+        "missing_event_ids": [],
+        "duplicate_event_ids": [],
+        "unknown_event_ids": [],
+        "cross_event_evidence_ids": [],
+        "cross_event_source_fact_ids": [],
+        "unknown_source_fact_ids": [],
+        "invalid_event_decisions": {},
+        "malformed_event_results": 0
+      },
+      "missing_event_ids": [
+        "g015"
+      ],
+      "conflicting_event_ids": [],
+      "missing_source_fact_ids_by_event": {},
+      "rejected_items": [
+        {
+          "event_id": "g015",
+          "title": "Contrivian、建設・太陽光発電現場向けのStarlink統合管理ソフト「NorthStar」を更新",
+          "reasons": [
+            "invalid_summary_point"
+          ],
+          "unsupported_facts": [],
+          "unsupported_point_indexes": [],
+          "invalid_summary_points": [
+            {
+              "point": 6,
+              "text": "最新版では、注文状況、請求書、カード決済、サポートチケットなどの管理機能が同じシステム内に追加され、各サイトはより完全な運用記録を保持します。",
+              "reason": "no_material_fact_after_normalization"
+            }
+          ],
+          "invalid_source_fact_ids": [],
+          "uncovered_source_fact_ids": []
+        }
+      ],
+      "unpublishable_items": []
+    }
+  ],
+  "summary_diagnostics": [
+    {
+      "phase": "invalid_summary_points_rejected",
+      "category": "SpaceX",
+      "title": "Contrivian、建設・太陽光発電現場向けのStarlink統合管理ソフト「NorthStar」を更新",
+      "points": [
+        {
+          "point": 6,
+          "text": "最新版では、注文状況、請求書、カード決済、サポートチケットなどの管理機能が同じシステム内に追加され、各サイトはより完全な運用記録を保持します。",
+          "reason": "no_material_fact_after_normalization"
+        }
+      ]
+    },
+    {
+      "phase": "normalized_item_rejected",
+      "category": "SpaceX",
+      "title": "Contrivian、建設・太陽光発電現場向けのStarlink統合管理ソフト「NorthStar」を更新",
+      "reasons": [
+        "invalid_summary_point"
+      ],
+      "fact_count": 8
+    }
+  ],
   "recall_risk_categories": [],
   "recovery_contract": "reuse the same Evidence; change only named rejected request/event entries",
   "independent_run_id": "49467848445",
   "submitted_evidence_sha256": "8a9392ba3e156650573cf0efe86f12bd9d6ea3d61f745e69bd4cb8399ce02061",
-  "submitted_review_sha256": "903d452c7627588cb9cfd60ab2247c27340d63756a5b0a10a2d8c5cb4c06429c",
+  "submitted_review_sha256": "22197416c79a361ab40038228b6f15fdd3e2e516359007497967faa9103b20f5",
   "workflow_run_attempt": 1,
   "release_attempts": [
     {
@@ -41,6 +103,17 @@
       "status": "failed",
       "failed_stage": "gates",
       "recorded_at": "2026-12-15T05:16:07.557274+00:00"
+    },
+    {
+      "workflow_run_id": "49553695373",
+      "workflow_run_attempt": 1,
+      "independent_run_id": "49467848445",
+      "submitted_review_sha256": "22197416c79a361ab40038228b6f15fdd3e2e516359007497967faa9103b20f5",
+      "submitted_evidence_sha256": "8a9392ba3e156650573cf0efe86f12bd9d6ea3d61f745e69bd4cb8399ce02061",
+      "release_verdict": "unverified_failure",
+      "status": "failed",
+      "failed_stage": "apply",
+      "recorded_at": "2026-12-15T13:42:56.844585+00:00"
     }
   ]
 }
