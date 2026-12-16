@@ -1,0 +1,46 @@
+{
+  "contract": "night-signal-cloud-feedback-v1",
+  "issue_date": "2026-12-16",
+  "recorded_at": "2026-12-16T04:30:58.021987+00:00",
+  "workflow_run_id": "49718640603",
+  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/49718640603",
+  "recovery_attempt": 0,
+  "status": "failed",
+  "release_verdict": "unverified_failure",
+  "failed_stage": "gates",
+  "first_reader_verification": null,
+  "step_outcomes": {
+    "apply": "success",
+    "restore": "success",
+    "gates": "failure",
+    "base_guard": "skipped",
+    "commit": "skipped",
+    "push": "skipped",
+    "pages": "skipped",
+    "pages_retry": "skipped",
+    "pages_watch": "skipped",
+    "verify": "skipped"
+  },
+  "validator_log_tail": "+ /usr/bin/python3 scripts/night_signal_state.py --generate-issue /home/runner/work/night-signal/night-signal/state/2026-12-16/issue.json\n+ /usr/bin/python3 scripts/sync_site.py 2026-12-16\n+ /usr/bin/python3 scripts/current_issue_audit.py 2026-12-16\n+ /usr/bin/python3 scripts/coverage_audit.py 2026-12-16\n+ /usr/bin/python3 scripts/quality_gate.py 2026-12-16\nQUALITY GATE FAILED: root page duplicate displayed news clusters: OpenAI、Telangana向けAIインフラ投資ロードマップ策定へ、Davosで合意 / OpenAI、Telangana向けAIインフラ投資ロードマップ策定へ\nNIGHT SIGNAL PUBLISH FAILED: command failed: /usr/bin/python3 scripts/quality_gate.py 2026-12-16\n{\n  \"cards\": 63,\n  \"display_cards\": 63,\n  \"issue_date\": \"2026-12-16\",\n  \"marker_written\": true,\n  \"sample_html\": \"/home/runner/work/night-signal/night-signal/night-brief-web-sample-2026-12-16.html\"\n}\n/home/runner/work/night-signal/night-signal/site/2026-12-16/index.html\n/home/runner/work/night-signal/night-signal/site/index.html\n/home/runner/work/night-signal/night-signal/site/archive.html\nCURRENT ISSUE AUDIT PASSED: 2026-12-16\nCOVERAGE AUDIT PASSED: 2026-12-16, categories=10, cards=63, source_checks=150, discovery_checks=823, observed_urls=1251\n",
+  "rejected_requests": [],
+  "summary_diagnostics": [],
+  "recall_risk_categories": [],
+  "recovery_contract": "reuse the same Evidence; change only named rejected request/event entries",
+  "independent_run_id": "49717730211",
+  "submitted_evidence_sha256": "0831e29af918cb94ce64f206add52528ec135e7f038e54413e1bb8b67fbed30f",
+  "submitted_review_sha256": "54c280bbd916178a72f6afd78134206497701dec854e54ae50a4e8b542f81ca1",
+  "workflow_run_attempt": 1,
+  "release_attempts": [
+    {
+      "workflow_run_id": "49718640603",
+      "workflow_run_attempt": 1,
+      "independent_run_id": "49717730211",
+      "submitted_review_sha256": "54c280bbd916178a72f6afd78134206497701dec854e54ae50a4e8b542f81ca1",
+      "submitted_evidence_sha256": "0831e29af918cb94ce64f206add52528ec135e7f038e54413e1bb8b67fbed30f",
+      "release_verdict": "unverified_failure",
+      "status": "failed",
+      "failed_stage": "gates",
+      "recorded_at": "2026-12-16T04:30:58.021987+00:00"
+    }
+  ]
+}
