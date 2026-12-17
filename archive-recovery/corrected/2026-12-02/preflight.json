@@ -1,0 +1,12 @@
+{
+  "previous_pending": 60,
+  "remaining_pending": 49,
+  "previous_cards": 44,
+  "corrected_cards": 40,
+  "explicit_published_defects": 4,
+  "archive_render_verified": true,
+  "issue_date": "2026-12-02",
+  "source_commit": "59f60c59dded18559666d566c8a274ca53b5d353",
+  "reader_publication_verified": false,
+  "production_changed": false
+}
