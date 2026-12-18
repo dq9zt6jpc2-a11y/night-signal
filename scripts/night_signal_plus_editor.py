@@ -1030,15 +1030,21 @@ def cross_request_reader_conflicts(issue_date, cards, events_by_slug):
     """Locate ambiguous display collisions without changing the editorial state."""
     from collections import defaultdict
 
-    titles = [str(card.get("title")) for card in cards]
-    if len(titles) == len(set(titles)):
-        return []
+    from html import escape
+    from quality_gate import card_cluster_key, seen_card_cluster
+
     reader_cards, verified_groups = group_reader_events(issue_date, cards)
     grouped_leads = {group['lead'] for group in verified_groups}
     groups = defaultdict(list)
+    seen = {}
     for card in reader_cards:
         slug = card["detail"]["slug"]
-        groups[str(card.get("title"))].append({
+        title = str(card.get("title"))
+        key = card_cluster_key("<h3>" + escape(title) + "</h3>")
+        lead = seen_card_cluster(seen, key)
+        if key and lead is None:
+            seen[key] = title
+        groups[lead if lead is not None else title].append({
             "detail_slug": slug, "event_keys": sorted(events_by_slug.get(slug, set())),
         })
     conflicts = [{"reason": "unresolved_duplicate_reader_headline", "occurrences": entries}
@@ -1057,6 +1063,28 @@ def cross_request_reader_conflicts(issue_date, cards, events_by_slug):
                 and by_event[keys[0]] == {row["detail_slug"]}
             )
     return conflicts
+
+
+def rendered_detail_conflict(card, issue_date, previous_date, old_slug):
+    """Compare against the published artifact using the final gate's threshold."""
+    import quality_gate as gate
+    from difflib import SequenceMatcher
+
+    if Path(old_slug).name != old_slug or gate.previous_issue_date(issue_date) != previous_date:
+        return False
+    path = gate.SITE_ROOT / previous_date / "details" / old_slug
+    if not path.is_file():
+        path = gate.ROOT / "details" / old_slug
+    if not path.is_file():
+        return False
+    detail = dict(card["detail"])
+    for field, value in (("issue_date", issue_date), ("section_id", card["section_id"]),
+                         ("kicker", card["category"]), ("title", card["title"]),
+                         ("h1", card["title"]), ("summary", card["summary"])):
+        detail.setdefault(field, value)
+    current = gate.normalize_for_similarity(state.render_detail_html(detail))
+    prior = gate.normalize_for_similarity(gate.read(path))
+    return SequenceMatcher(None, current, prior).ratio() > gate.MAX_DETAIL_SIMILARITY_VS_PREVIOUS
 
 
 def previous_issue_detail_conflicts(issue_date, cards, events_by_slug, state_root):
@@ -1097,6 +1125,14 @@ def previous_issue_detail_conflicts(issue_date, cards, events_by_slug, state_roo
             continue
         old_slug = slug[:-len(suffix)] + f"-{previous_date}.html"
         old = previous_cards.get(old_slug)
+        if old and rendered_detail_conflict(card, issue_date, previous_date, old_slug):
+            keys = sorted(events_by_slug.get(slug, ()))
+            conflicts.append({"reason": "suspected_previous_issue_detail_copy",
+                              "previous_detail_slug": old_slug, "occurrences": [{
+                                  "detail_slug": slug, "event_keys": keys,
+                                  "isolatable": len(keys) == 1 and counts[keys[0]] == 1 and slug not in leads,
+                              }]})
+            continue
         if not old or card.get("title") != old.get("title"):
             continue
         published = card.get("source_published_date")
@@ -1410,6 +1446,18 @@ def apply_review(
 
 
 def self_test() -> None:
+    # The last gate also matches normalized prefixes. Keep event provenance.
+    headline = "OpenAI、Telangana向けAIインフラ投資ロードマップ策定へ"
+    sample = [{"title": title, "detail": {"slug": slug, "sources": []},
+               "category": "OpenAI", "section_id": "openai", "summary": title,
+               "source_published_date": "2026-12-16"}
+              for slug, title in (("a", headline), ("b", headline + "、Davosで合意"),
+                                  ("c", "別件の研究成果を公表"))]
+    matches = cross_request_reader_conflicts("2026-12-16", sample,
+                                              {k: {"r:" + k} for k in "abc"})
+    assert len(matches) == 1
+    assert [x["detail_slug"] for x in matches[0]["occurrences"]] == ["a", "b"]
+    assert all(x["isolatable"] for x in matches[0]["occurrences"])
     coverage = topic_discovery_audit({"watch_topics": [{"id": "a"}, {"id": "b"}]}, [
         {"query_id": "topic:a:vision-leading:en", "slot_state": "searched_unresolved", "resolved_candidate_count": 0}
     ])
