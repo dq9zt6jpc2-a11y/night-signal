@@ -34,6 +34,19 @@ class PriorFactAuditTest(unittest.TestCase):
         self.assertEqual([], repeated_prior_facts(snapshot("2030-02-03", [revised["e001:f01"]]), old))
         self.assertEqual([], repeated_prior_facts(snapshot("2030-02-03", p.values()), old))
 
+    def test_prior_multi_source_card_and_subset_of_unchanged_facts(self):
+        prior = source_bank("e001")
+        today = source_bank("e003")
+        other = ("https://other.example/announcement", DAY, "other-revision", "other-fact")
+        historical = snapshot("2030-02-02", [*prior.values(), other])
+        result = repeated_prior_facts(snapshot("2030-02-03", [today["e003:f01"]]), historical)
+        self.assertEqual(1, len(result))
+        self.assertEqual(1, result[0]["source_facts_reused"])
+        # A new source, new fact, or changed revision is not a replay.
+        self.assertEqual([], repeated_prior_facts(snapshot("2030-02-03", [today["e003:f01"], other]), historical))
+        self.assertEqual([], repeated_prior_facts(snapshot("2030-02-03", [source_bank("e004", second="New outcome.")["e004:f01"]]), historical))
+        self.assertEqual([], repeated_prior_facts(snapshot("2030-02-03", today.values()), snapshot("2030-02-02", [prior["e001:f01"], other])))
+
     def test_headline_and_partial_evidence_are_ineligible(self):
         self.assertEqual({}, source_bank("e001", evidence_depth="headline"))
         self.assertEqual({}, source_bank("e001", source_fact_overflow_count=1))

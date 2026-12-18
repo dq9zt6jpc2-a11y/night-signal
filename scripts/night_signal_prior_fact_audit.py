@@ -106,7 +106,9 @@ def scan(directory):
                 continue
             tokens = {bank[i] for i in ids}
             direct_urls = {s.get("url") for s in cards[(category, title)]["detail"]["sources"]}
-            if direct_urls != {t[0] for t in tokens} or len(direct_urls) != 1:
+            # Retain multi-source historical cards too. The comparison below
+            # still requires a single current article and exact source revision.
+            if direct_urls != {t[0] for t in tokens} or not direct_urls:
                 continue
             result.append((key, category, title, tokens))
     return issue_date, result
@@ -119,12 +121,20 @@ def repeated_prior_facts(current, previous):
         raise ValueError("comparison issue must be earlier")
     index = defaultdict(list)
     for k, category, title, tokens in historical:
-        index[(category, tuple(sorted({t[:3] for t in tokens})))].append((k, title, tokens))
+        for source_revision in {t[:3] for t in tokens}:
+            source_tokens = {t for t in tokens if t[:3] == source_revision}
+            index[(category, source_revision)].append((k, title, source_tokens))
     result = []
     for key, category, title, tokens in candidates:
-        match = index.get((category, tuple(sorted({t[:3] for t in tokens}))), [])
-        # Multiple prior possibilities are deliberately not marked.
-        if len(match) == 1 and tokens == match[0][2]:
+        revisions = {t[:3] for t in tokens}
+        if len(revisions) != 1:
+            continue
+        match = index.get((category, next(iter(revisions))), [])
+        # Only suggest review of a unique prior card. All current assertions
+        # must already have been cited from the exact unchanged article,
+        # even if the prior card also cited other articles or additional facts.
+        # This is advisory: it never suppresses a new event automatically.
+        if len(match) == 1 and tokens <= match[0][2]:
             result.append({"request_id": key[0], "event_id": key[1],
                            "category": category, "title": title,
                            "previous_date": prior_day, "previous_request_id": match[0][0][0],
