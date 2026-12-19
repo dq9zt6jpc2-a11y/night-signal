@@ -4,18 +4,18 @@
   "evidence_sha256": "e8c7303ad3cb800bab1b7985cda42620723bdf1c13de04aa49f148df3f950dfb",
   "requests": 56,
   "candidate_events": 166,
-  "published_cards": 96,
-  "reader_update_cards": 96,
+  "published_cards": 99,
+  "reader_update_cards": 99,
   "reader_duplicate_groups": [],
-  "pending_events": 65,
+  "pending_events": 62,
   "artifact_binding": {
     "schema": "night-signal-edition-binding-v1",
     "issue_date": "2026-12-19",
     "sha256": {
       "evidence.json": "e8c7303ad3cb800bab1b7985cda42620723bdf1c13de04aa49f148df3f950dfb",
       "editor_packet.json": "344a0b1e09342b5ab17b201b5a155af01999058fcfa5c6f6318509538e9a0e10",
-      "editor_review.json": "16d668638663e4fef2dd2109815d0a958851eb86964007294bd05d4cfdaa33c3",
-      "issue.json": "9ee524e738d648c82f34b1e8e43facded466687a6f2bde169550944d49c41e15"
+      "editor_review.json": "d6c540fc2e2a607e4a9056e97ac44f8485bd3087cd64d021b3d9da0c64f5b9ef",
+      "issue.json": "06916758250b980dea4abf3609b53c44c7e508e833d948243fa8bd7db81cd459"
     }
   },
   "excluded_events": 5,
@@ -81,11 +81,11 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 9,
       "decisions": {
-        "pending_validation": 19,
-        "publish": 30,
+        "pending_validation": 17,
+        "publish": 32,
         "duplicate_previous_event": 1
       },
-      "final_cards": 30,
+      "final_cards": 32,
       "source_checks": 13,
       "unavailable_sources": 4,
       "resolved_searches": 35,
@@ -138,7 +138,7 @@
       "depth_recovery_targeted_queries": 12,
       "depth_recovery_specialist_resolved_candidates": 1,
       "depth_recovery_fallback_queries": 12,
-      "pending_validation": 19,
+      "pending_validation": 17,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -386,11 +386,11 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 2,
       "decisions": {
-        "publish": 11,
-        "pending_validation": 9,
+        "publish": 12,
+        "pending_validation": 8,
         "duplicate_previous_event": 1
       },
-      "final_cards": 11,
+      "final_cards": 12,
       "source_checks": 12,
       "unavailable_sources": 3,
       "resolved_searches": 35,
@@ -423,7 +423,7 @@
       "depth_recovery_targeted_queries": 4,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 3,
-      "pending_validation": 9,
+      "pending_validation": 8,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -1311,6 +1311,20 @@
         ]
       },
       {
+        "lead": "auto-bd3a795b2223-2026-12-19.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-bd3a795b2223-2026-12-19.html",
+            "events": [
+              "openai-10-f0bf90075e8ac055:g016"
+            ],
+            "source_date": "2026-12-18",
+            "basis_sha256": "5bc1b052bad74ca5145218e51a2cb3b6f4eaa7aa6ca6da37d3ea7a359df8675d"
+          }
+        ]
+      },
+      {
         "lead": "auto-0c0158ab1e4c-2026-12-19.html",
         "identity": null,
         "members": [
@@ -1503,6 +1517,20 @@
             ],
             "source_date": "2026-12-17",
             "basis_sha256": "2eb48dd853f46558144dc951862ecd77a1873d37833faf9c813cf77b8d03676e"
+          }
+        ]
+      },
+      {
+        "lead": "auto-2437602f3cf9-2026-12-19.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-2437602f3cf9-2026-12-19.html",
+            "events": [
+              "openai-18-e51d561215214adb:g038"
+            ],
+            "source_date": "2026-12-17",
+            "basis_sha256": "dcfda3c86173723a51996599d8fd17d2e683e3c86767d9602a68af2ec714ea25"
           }
         ]
       },
@@ -1825,6 +1853,20 @@
             ],
             "source_date": "2026-12-17",
             "basis_sha256": "36d7619752e7cc15eac7cd78551769b63263e432bb0c8a42a90d92eef7e00f14"
+          }
+        ]
+      },
+      {
+        "lead": "auto-59010c6a23b1-2026-12-19.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-59010c6a23b1-2026-12-19.html",
+            "events": [
+              "f1-03-65d8d2882906e177:g010"
+            ],
+            "source_date": "2026-12-18",
+            "basis_sha256": "0d9580627c396d265b0564975979ab42493d96f3411debbe0bc72a3d36eb36e9"
           }
         ]
       },
