@@ -6129,6 +6129,90 @@
     },
     {
       "watch_topic_id": "us_prices_jobs_fed",
+      "title": "FRB、銀行規制の20件以上の固定金額閾値を5年ごとに自動調整する案を公表",
+      "summary": "FRBは銀行規制における20件以上の固定ドルの閾値を更新する案を公表した この提案は閾値と米国経済活動との比例関係を維持し、5年ごとに自動調整する仕組みを確立する FRBは規制を設定するための単純かつ透明性の高いメカニズムを提供する固定ドルの閾値を含む多くの規制を策定している FRBは規制要件の当初意図された厳格さを回復するために、定期的な更新を重視している FRBは小規模・地域銀行が大規模銀行向けの要件に適合するよう設計された要件に従うようになったと指摘し、規制の適切なスケーリングを維持する持続可能な枠組みを確立する FRBは本提案に関するコメントを連邦官報に掲載されてから60日後に提出期限としている FRBは本件の最終更新日を2026年12月17日としている",
+      "section_id": "north_america",
+      "category": "北米経済",
+      "source_published_date": "2026-12-18",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-ea1ca74188b5-2026-12-19.html",
+        "sources": [
+          {
+            "label": "federalreserve.gov",
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm"
+          },
+          {
+            "label": "federalreserve.gov",
+            "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm"
+          }
+        ],
+        "summary": "FRBは銀行規制における20件以上の固定ドルの閾値を更新する案を公表した この提案は閾値と米国経済活動との比例関係を維持し、5年ごとに自動調整する仕組みを確立する FRBは規制を設定するための単純かつ透明性の高いメカニズムを提供する固定ドルの閾値を含む多くの規制を策定している FRBは規制要件の当初意図された厳格さを回復するために、定期的な更新を重視している FRBは小規模・地域銀行が大規模銀行向けの要件に適合するよう設計された要件に従うようになったと指摘し、規制の適切なスケーリングを維持する持続可能な枠組みを確立する FRBは本提案に関するコメントを連邦官報に掲載されてから60日後に提出期限としている FRBは本件の最終更新日を2026年12月17日としている",
+        "summary_basis": {
+          "confirmed_facts": [
+            "FRBは銀行規制における20件以上の固定ドルの閾値を更新する案を公表した",
+            "この提案は閾値と米国経済活動との比例関係を維持し、5年ごとに自動調整する仕組みを確立する",
+            "FRBは規制を設定するための単純かつ透明性の高いメカニズムを提供する固定ドルの閾値を含む多くの規制を策定している",
+            "FRBは規制要件の当初意図された厳格さを回復するために、定期的な更新を重視している",
+            "FRBは小規模・地域銀行が大規模銀行向けの要件に適合するよう設計された要件に従うようになったと指摘し、規制の適切なスケーリングを維持する持続可能な枠組みを確立する",
+            "FRBは本提案に関するコメントを連邦官報に掲載されてから60日後に提出期限としている",
+            "FRBは本件の最終更新日を2026年12月17日としている"
+          ],
+          "fact_sources": [
+            {
+              "fact": "FRBは銀行規制における20件以上の固定ドルの閾値を更新する案を公表した",
+              "source_urls": [
+                "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm"
+              ]
+            },
+            {
+              "fact": "この提案は閾値と米国経済活動との比例関係を維持し、5年ごとに自動調整する仕組みを確立する",
+              "source_urls": [
+                "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm"
+              ]
+            },
+            {
+              "fact": "FRBは規制を設定するための単純かつ透明性の高いメカニズムを提供する固定ドルの閾値を含む多くの規制を策定している",
+              "source_urls": [
+                "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm"
+              ]
+            },
+            {
+              "fact": "FRBは規制要件の当初意図された厳格さを回復するために、定期的な更新を重視している",
+              "source_urls": [
+                "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm"
+              ]
+            },
+            {
+              "fact": "FRBは小規模・地域銀行が大規模銀行向けの要件に適合するよう設計された要件に従うようになったと指摘し、規制の適切なスケーリングを維持する持続可能な枠組みを確立する",
+              "source_urls": [
+                "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm"
+              ]
+            },
+            {
+              "fact": "FRBは本提案に関するコメントを連邦官報に掲載されてから60日後に提出期限としている",
+              "source_urls": [
+                "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm"
+              ]
+            },
+            {
+              "fact": "FRBは本件の最終更新日を2026年12月17日としている",
+              "source_urls": [
+                "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+                "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-18"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "us_prices_jobs_fed",
       "title": "米国議会が中国製自動車の輸入禁止措置を強化し、2027年1月1日から施行へ",
       "summary": "米国議会は、2027年1月1日から少なくとも2042年まで中国製自動車の輸入、販売、生産を禁止する法律を可決した この法律はトランプ大統領の署名を待っている",
       "section_id": "north_america",
@@ -6403,13 +6487,13 @@
       "category": "OpenAI",
       "request_id": "openai-01-8ecc6af2790f36e7",
       "event_id": "g001",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"OpenAI、小口投資家向けIR役を募集、2027年IPO準備を強化\", \"reasons\": [\"unsupported_summary_point\", \"unknown_topic_value\"], \"unsupported_facts\": [\"同社は、投資家関係、企業財務、または関連する金融分野で少なくとも12年の経験を有する候補者を求めている。\"], \"unsupported_point_indexes\": [1], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-04-f0f5974a30e727d2",
       "event_id": "g005",
-      "reason": "segmented review: every submitted fact repeats a previous issue; already considered source fact IDs: e002:f02, e002:f04, e002:f10"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
@@ -6420,14 +6504,14 @@
     {
       "category": "OpenAI",
       "request_id": "openai-06-bde0a420e68c0ec4",
-      "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"GPT-6.3 Astraの使用量メータリング不具合と公式対応の遅れ\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"Engazan 2026年12月17日 21:14、5件同じ昨日 - 138.8百万トークン = 週間使用量の10% 今日 1000万トークン = 週間使用量の100% VeitB 2026年12月17日 21:15、6件 こんにちは！\"], \"unsupported_point_indexes\": [2], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f03\"]}], \"unpublishable_items\": []}"
+      "event_id": "g009",
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-06-bde0a420e68c0ec4",
-      "event_id": "g009",
-      "reason": "segmented review: invalid planned source reference"
+      "event_id": "g008",
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
@@ -6487,7 +6571,7 @@
       "category": "OpenAI",
       "request_id": "openai-21-ca0d7814a6cab55d",
       "event_id": "g044",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e004:f01, e004:f02, e004:f04, e004:f05, e004:f06, e004:f10"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
@@ -6499,7 +6583,7 @@
       "category": "OpenAI",
       "request_id": "openai-22-9c2385ed9043fc0e",
       "event_id": "g049",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g049\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g049\", \"title\": \"OpenAI、銀行が信用供与枠の拡大に懸念を示す\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"同枠は7月時点で約52億ドルに増加している。\", \"OpenAIのライバルであるAnthropicは、11月のIPOに先立ち9月に150億ドルのリボルビング信用供与枠を確保したと報じられており、参加銀行の一部は記録的な取引のアンダーライターも務めている。\", \"OpenAIは11月に約110億ドルを調達し、1.25兆ドルの評価額を得たが、ChatGPTの親会社は、最先端技術が急速に拡大する中、AIモデルのトレーニングと実行に必要な人材、計算能力、インフラに多額を投じており、収益性の懸念が存在する。\"], \"unsupported_point_indexes\": [1, 2, 3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SoftBank",
@@ -6540,26 +6624,26 @@
     {
       "category": "Honda",
       "request_id": "honda-05-b7fddcabd7f5facb",
-      "event_id": "g015",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"ホンダ、最年少の社長に三瓶俊博を任命、中国販売急落とEV投資削減を背景にハイブリッド戦略へ\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [\"49歳の人物が2027年4月1日にToshihiro Mibeの後任となり、50年以上で最年少のHondaの社長となる。\", \"Hondaは2025年5月、電動化への投資計画を1兆円から7兆円に削減した。\", \"グループの収益は回復傾向にあるが、自動車部門は2026年9月までの6か月間でさらに5.7億円の営業損失を記録した。\"], \"unsupported_point_indexes\": [0, 1, 3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f04\", \"e001:f29\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "Honda",
-      "request_id": "honda-05-b7fddcabd7f5facb",
       "event_id": "g016",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e002:f01, e002:f04, e002:f19, e002:f31"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "Honda",
       "request_id": "honda-05-b7fddcabd7f5facb",
       "event_id": "g018",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g018\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g018\", \"title\": \"ホンダ、二輪累計生産台数5億台を達成\", \"reasons\": [\"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "Honda",
       "request_id": "honda-05-b7fddcabd7f5facb",
       "event_id": "g019",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g019\", \"title\": \"ホンダ、国内生産が2桁増、世界生産は3カ月連続減\", \"reasons\": [\"repeated_public_summary_punctuation\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "Honda",
+      "request_id": "honda-05-b7fddcabd7f5facb",
+      "event_id": "g015",
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
@@ -6583,7 +6667,7 @@
       "category": "F1",
       "request_id": "f1-02-5f637d98c4021903",
       "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"マクラーレン、本田の後輩マツシマをテストドライバーに迎える\", \"reasons\": [\"f1_subject_or_importance\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
@@ -6595,25 +6679,25 @@
       "category": "F1",
       "request_id": "f1-06-3d555d7d0712b4e6",
       "event_id": "g013",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g013\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g013\", \"title\": \"FIA、低価格カート「FIA Global Kart」を2027年に導入 価格は3,000～4,000ユーロ\", \"reasons\": [\"f1_subject_or_importance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\", \"e001:f05\", \"e001:f07\", \"e001:f08\", \"e001:f09\", \"e001:f10\", \"e001:f12\", \"e001:f13\", \"e001:f14\", \"e001:f15\", \"e001:f16\", \"e001:f17\", \"e001:f18\", \"e001:f19\", \"e001:f20\", \"e001:f22\", \"e001:f23\", \"e001:f24\", \"e001:f26\", \"e001:f27\", \"e001:f28\", \"e001:f29\", \"e001:f31\", \"e001:f34\", \"e001:f35\", \"e001:f36\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
       "request_id": "f1-06-3d555d7d0712b4e6",
       "event_id": "g014",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"FIA、2027年から常勤スチュワード制度を段階的に導入 AI審議支援ツールの開発も含む\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
       "request_id": "f1-07-85f2ed32bac4f54a",
       "event_id": "g020",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g020\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g020\", \"title\": \"アウディ、FREC王者エマヌエーレ・オリヴィエリをドライバー育成プログラムに加入\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-01-e9f3e34a49bb3002",
       "event_id": "g001",
-      "reason": "segmented review: output exceeded the completion limit"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
@@ -6625,13 +6709,13 @@
       "category": "SpaceX",
       "request_id": "spacex-02-699bb315dbab27b2",
       "event_id": "g002",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g002\": [\"e003:f02\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-04-1c0fb4b54181fff9",
       "event_id": "g010",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"SpaceX、米空軍向けSDNバックボーン衛星をFalcon 9で打ち上げ、ブースター回収\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"UPDATE: フェアリング9ロケットは12月16日水曜日の午後10時19分過ぎに打ち上げられました。\", \"Wednesday night. —-ORIGINAL STORY: SpaceXは12月の水曜日にヴァンデンバーグ宇宙軍基地からフェアリング9ロケットを打ち上げる準備をしています。\", \"必要であれば、12月17日木曜日の6時07分にバックアップの機会があります。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
@@ -6649,31 +6733,31 @@
       "category": "日本経済",
       "request_id": "japan_economy-03-301fcdb5a983db60",
       "event_id": "g004",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"高年齢者雇用の65歳まで確保措置の実施率99.9％、70歳までの就業確保措置は36.7％\", \"reasons\": [\"category_identity\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "日本経済",
       "request_id": "japan_economy-06-fba24a85b7275818",
       "event_id": "g014",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"AI投資の持続性懸念で株価調整、企業業績は底堅い\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f04\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "日本経済",
       "request_id": "japan_economy-06-fba24a85b7275818",
       "event_id": "g013",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g013\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g013\", \"title\": \"防衛費をGDPの3%に引き上げる方針を維持\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e006:f01\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "日本経済",
       "request_id": "japan_economy-06-fba24a85b7275818",
       "event_id": "g017",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g017\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g017\", \"title\": \"マイクロン、売上高4.7倍の大幅増を予測\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "日本経済",
       "request_id": "japan_economy-07-f7f44acf18388905",
       "event_id": "g021",
-      "reason": "segmented review: plan omits required source facts: e001:f30"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "YOASOBI / 幾田りら",
@@ -6685,13 +6769,13 @@
       "category": "YOASOBI / 幾田りら",
       "request_id": "yoasobi_ikuta-02-56be99c43e457692",
       "event_id": "g005",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f02, e001:f04, e001:f08, e001:f15, e001:f16"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "YOASOBI / 幾田りら",
       "request_id": "yoasobi_ikuta-02-56be99c43e457692",
       "event_id": "g004",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e005:f01, e005:f02, e005:f03"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
@@ -6709,31 +6793,31 @@
       "category": "アジア経済",
       "request_id": "asia-01-e3e21214b2f17348",
       "event_id": "g002",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"タイ：知財担保法の草案提出とインテンブル経済への転換\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-02-e53ae7dd72d2fba1",
       "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"フィリピンは中国の製造投資を呼び込み、現地産業を中国のサプライチェーンに統合すべき\", \"reasons\": [\"unsupported_title\", \"summary_repetition\", \"insufficient_facts\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-03-838f7e2d8ede4fb2",
       "event_id": "g008",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"米国、Nvidia H200の中国向け販売を承認、出荷量の50%制限とセキュリティ要件を課す\", \"reasons\": [\"macro_subject_relevance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f48\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-04-555d77d5e5f0e15c",
       "event_id": "g011",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"中国、米国の量子・半導体向け輸出規制に対し報復措置を示唆\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-04-555d77d5e5f0e15c",
       "event_id": "g010",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"トランプ氏、G20で習近平氏と会談し半導体分野での協力を示唆\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "北米経済",
@@ -6744,26 +6828,20 @@
     {
       "category": "北米経済",
       "request_id": "north_america-01-06de3afed4eba313",
-      "event_id": "g001",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g001\": [\"e001:f09\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "北米経済",
-      "request_id": "north_america-01-06de3afed4eba313",
       "event_id": "g003",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"サウジアラビア株価が4日連続の下落を止め、アル・ラジヒ銀行とサウジアムクルズが上昇\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "北米経済",
       "request_id": "north_america-01-06de3afed4eba313",
       "event_id": "g004",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {\"g004\": \"body_evidence_cannot_be_insufficient\"}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"米国株価指数ETFの急騰と注目のトレンド\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e005:f01\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "北米経済",
       "request_id": "north_america-01-06de3afed4eba313",
       "event_id": "g007",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"インドネシア証券取引所、ナスダックと不正取引検知技術を共有し、資本市場改革を強化\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "宇都宮ブレックス",
@@ -6772,5 +6850,5 @@
       "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 17件、SoftBank 2件、Honda 8件、F1 8件、SpaceX 5件、日本経済 6件、YOASOBI / 幾田りら 3件、アジア経済 7件、北米経済 5件、宇都宮ブレックス 1件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 17件、SoftBank 2件、Honda 8件、F1 8件、SpaceX 5件、日本経済 6件、YOASOBI / 幾田りら 3件、アジア経済 7件、北米経済 4件、宇都宮ブレックス 1件。"
 }

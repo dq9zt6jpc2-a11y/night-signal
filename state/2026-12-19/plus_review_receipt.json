@@ -4,18 +4,18 @@
   "evidence_sha256": "e8c7303ad3cb800bab1b7985cda42620723bdf1c13de04aa49f148df3f950dfb",
   "requests": 56,
   "candidate_events": 166,
-  "published_cards": 99,
-  "reader_update_cards": 99,
+  "published_cards": 100,
+  "reader_update_cards": 100,
   "reader_duplicate_groups": [],
-  "pending_events": 62,
+  "pending_events": 61,
   "artifact_binding": {
     "schema": "night-signal-edition-binding-v1",
     "issue_date": "2026-12-19",
     "sha256": {
       "evidence.json": "e8c7303ad3cb800bab1b7985cda42620723bdf1c13de04aa49f148df3f950dfb",
       "editor_packet.json": "344a0b1e09342b5ab17b201b5a155af01999058fcfa5c6f6318509538e9a0e10",
-      "editor_review.json": "d6c540fc2e2a607e4a9056e97ac44f8485bd3087cd64d021b3d9da0c64f5b9ef",
-      "issue.json": "06916758250b980dea4abf3609b53c44c7e508e833d948243fa8bd7db81cd459"
+      "editor_review.json": "88056a4ce45689adeb19369303a2bf954ce252551534a1bc799d856fc4c2fd87",
+      "issue.json": "48fe40df7d79ee281356a541303705333537ae872faff9adb55b4a4159e0fa56"
     }
   },
   "excluded_events": 5,
@@ -1007,10 +1007,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 1,
       "decisions": {
-        "publish": 2,
-        "pending_validation": 5
+        "publish": 3,
+        "pending_validation": 4
       },
-      "final_cards": 2,
+      "final_cards": 3,
       "source_checks": 23,
       "unavailable_sources": 7,
       "resolved_searches": 30,
@@ -1050,7 +1050,7 @@
       "depth_recovery_targeted_queries": 6,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 5,
+      "pending_validation": 4,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -2483,6 +2483,20 @@
             ],
             "source_date": "2026-12-17",
             "basis_sha256": "a4caef6d32b41a26f98a090e067ac41899f1a3dd2e14e65e301cc235cba7d8ba"
+          }
+        ]
+      },
+      {
+        "lead": "auto-ea1ca74188b5-2026-12-19.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-ea1ca74188b5-2026-12-19.html",
+            "events": [
+              "north_america-01-06de3afed4eba313:g001"
+            ],
+            "source_date": "2026-12-18",
+            "basis_sha256": "d7cd6ea6e4cfff7b73d5c1ec980937ac95800b1fbf4fe86122d1395be51c9932"
           }
         ]
       },
