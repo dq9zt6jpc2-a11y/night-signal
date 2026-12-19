@@ -1,0 +1,10 @@
+{
+  "contract": "night-signal-archive-installed-v1",
+  "issue_date": "2026-12-10",
+  "trigger_sha": "a5ea4ae58f5078d98159308c5e890a5ac94cce7d",
+  "install_run_id": "50421151948",
+  "latest_issue": "2026-12-18",
+  "request_sha256": "626b53c015694721f596f679eaeac3d5201bcdd192d7fd58e2ef08a2bb58a41c",
+  "issue_sha256": "3c3ef660c3f4abb7d3ca6c0d03f38d969ee1f8eed309aa08cf3e8bcd37bfe538",
+  "site_tree": "4b2266afd0877d74d00711e42d53faf59e60c9e8"
+}
