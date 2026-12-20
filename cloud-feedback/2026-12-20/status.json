@@ -1,0 +1,592 @@
+{
+  "contract": "night-signal-cloud-feedback-v1",
+  "issue_date": "2026-12-20",
+  "recorded_at": "2026-12-20T04:37:59.768426+00:00",
+  "workflow_run_id": "50581490566",
+  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/50581490566",
+  "recovery_attempt": 0,
+  "status": "success",
+  "release_verdict": "reader_verified_incomplete",
+  "failed_stage": null,
+  "first_reader_verification": {
+    "issue_date": "2026-12-20",
+    "edition_chain": {
+      "schema": "night-signal-edition-chain-v1",
+      "issue_date": "2026-12-20",
+      "artifact_state": "bound",
+      "artifact_reasons": [],
+      "artifact_binding": {
+        "schema": "night-signal-edition-binding-v1",
+        "issue_date": "2026-12-20",
+        "sha256": {
+          "evidence.json": "b16ee4a9901368e7eb16793b645bfa73f35693c425217f174b0665f72e2e951e",
+          "editor_packet.json": "8f3034efe04e1b13b56e74b0745b718d39b5fc4644689d81ac5168d712e75e73",
+          "editor_review.json": "581422fd3a81ebe77ddd418a6797a8073a227e38cb880eac415659b0e45bcb22",
+          "issue.json": "f724f1ea3682f05ab69ea6fa356ff10c1ebeecb7d0ad32c14eebe70a72bed15b"
+        }
+      },
+      "candidate_inventory": {
+        "schema": "night-signal-candidate-inventory-v1",
+        "sha256": "69884bb35b2fb9b594c01861160e98df0a1769bb4ca9f2985f36839239d79141",
+        "requests": 41,
+        "candidates": 109,
+        "by_category": {
+          "F1": 22,
+          "Honda": 13,
+          "OpenAI": 30,
+          "SoftBank": 2,
+          "SpaceX": 10,
+          "YOASOBI / 幾田りら": 3,
+          "アジア経済": 6,
+          "北米経済": 7,
+          "宇都宮ブレックス": 1,
+          "日本経済": 15
+        }
+      },
+      "pending_editorial_events": 53,
+      "editorial_state": "pending",
+      "coverage": {
+        "state": "known_gaps",
+        "categories": {
+          "OpenAI": {
+            "unchecked_topics": 0,
+            "source_limit_reasons": 3,
+            "missing_official_results": 0,
+            "recall_risk": false,
+            "strategic_follow_up": false
+          },
+          "SoftBank": {
+            "unchecked_topics": 0,
+            "source_limit_reasons": 3,
+            "missing_official_results": 0,
+            "recall_risk": false,
+            "strategic_follow_up": false
+          },
+          "Honda": {
+            "unchecked_topics": 0,
+            "source_limit_reasons": 3,
+            "missing_official_results": 0,
+            "recall_risk": false,
+            "strategic_follow_up": false
+          },
+          "F1": {
+            "unchecked_topics": 0,
+            "source_limit_reasons": 3,
+            "missing_official_results": 0,
+            "recall_risk": false,
+            "strategic_follow_up": false
+          },
+          "SpaceX": {
+            "unchecked_topics": 4,
+            "source_limit_reasons": 3,
+            "missing_official_results": 0,
+            "recall_risk": false,
+            "strategic_follow_up": false
+          },
+          "日本経済": {
+            "unchecked_topics": 0,
+            "source_limit_reasons": 3,
+            "missing_official_results": 0,
+            "recall_risk": false,
+            "strategic_follow_up": true
+          },
+          "YOASOBI / 幾田りら": {
+            "unchecked_topics": 0,
+            "source_limit_reasons": 3,
+            "missing_official_results": 0,
+            "recall_risk": false,
+            "strategic_follow_up": false
+          },
+          "アジア経済": {
+            "unchecked_topics": 0,
+            "source_limit_reasons": 4,
+            "missing_official_results": 0,
+            "recall_risk": false,
+            "strategic_follow_up": true
+          },
+          "北米経済": {
+            "unchecked_topics": 0,
+            "source_limit_reasons": 3,
+            "missing_official_results": 0,
+            "recall_risk": false,
+            "strategic_follow_up": false
+          },
+          "宇都宮ブレックス": {
+            "unchecked_topics": 0,
+            "source_limit_reasons": 3,
+            "missing_official_results": 0,
+            "recall_risk": false,
+            "strategic_follow_up": false
+          }
+        }
+      },
+      "reader_state": "verified",
+      "independent_coverage_state": "not_attested",
+      "vision_complete": null
+    },
+    "pending_editorial_events": 53,
+    "edition_complete": false,
+    "confirmed_complete_by_deadline": false,
+    "confirmed_at": "2026-12-20T13:37:58.645088+09:00",
+    "deadline": "2026-12-20T19:00:00+09:00",
+    "confirmed_by_deadline": true,
+    "root_sha256": "f363a98927ad6bbba43c6e2cda995a0f7abdcc2726e82af8c9e4f1f4e8159b5a",
+    "verified_files_sha256": {
+      "index.html": "f363a98927ad6bbba43c6e2cda995a0f7abdcc2726e82af8c9e4f1f4e8159b5a",
+      "2026-12-20/index.html": "c4f678b5ebea5266f258425134b9d2ab45157be0d0bfc9914fc39f692ecd6594",
+      "2026-12-20/details/auto-088a8e59fbde-2026-12-20.html": "3ee0b0a143ff0bcb7f3c13ab399e59248fe359945885d755c4d19d09d947bd8b",
+      "2026-12-20/details/auto-0cb2a4c619c7-2026-12-20.html": "b322c7937628e00d0f0389f52480bbf4767bc0ecc468af230c7416bdcab89dcd",
+      "2026-12-20/details/auto-18bb201ea518-2026-12-20.html": "c3108c6ca5321e01e5d37c06378c264dba72256f4d237dfadca1d2c2068ac78c",
+      "2026-12-20/details/auto-1a7c0e4eca5f-2026-12-20.html": "51b84bb7258584c857e3b4b511d56428dd9d0146b3b8e91c896dcc11d4f304ad",
+      "2026-12-20/details/auto-22089c80ab65-2026-12-20.html": "13f556f1d5829fb22cf6f8d73ce509715aabfb347fdb7f77bed36a09817f8e94",
+      "2026-12-20/details/auto-22463da688a1-2026-12-20.html": "a38b4280120aed5ca0d7b5884d769272bcc8dcbdcd37e6d839983b2f9218c791",
+      "2026-12-20/details/auto-296ab817b3ce-2026-12-20.html": "658c95f809e9124b1865949147c482e80682711f40f4e9fe57de1b47da143c6d",
+      "2026-12-20/details/auto-2a24f29fa7eb-2026-12-20.html": "c0744f87c06e95ae06b55bed57146665e20a8926bff21b91e2263afd141654ac",
+      "2026-12-20/details/auto-2c282f51282b-2026-12-20.html": "48476e4879c513953cff6b4eaf47e30bd1b351b644bc4bdeaa2e64562fb6be86",
+      "2026-12-20/details/auto-39af6cdf7d1a-2026-12-20.html": "e9366a6ba838da8d36163365f157ecd308b5431a899b128f7218de97e44ce6c4",
+      "2026-12-20/details/auto-40460e1d7b1c-2026-12-20.html": "cd604ccc671ead239d93d30e980fa26c10993a27d2cf0e58961b285892810b66",
+      "2026-12-20/details/auto-43576252702c-2026-12-20.html": "a4bb233c726eb0ca89a1e828dd5f4bdd06710c49e7cf67f2e1759a68d5b1b392",
+      "2026-12-20/details/auto-45cc6ed5a2e9-2026-12-20.html": "2e1ad0ff9dc5a545cd383551d7d8d0ef1f75242e808a5dfa180a0aa913e2c0bb",
+      "2026-12-20/details/auto-4abd1c954748-2026-12-20.html": "bc1a46fd5fd03950ea6f7703492c58514cea799cbd67c8fa46df5a26d693ddd4",
+      "2026-12-20/details/auto-4dc63bd93ced-2026-12-20.html": "552a3de0e66f15f959042de93369bea823c9b15178359e3596cd1c411eea6f86",
+      "2026-12-20/details/auto-542d7f1d976a-2026-12-20.html": "f1782055e568d1fbdd27530e98b13e7d056f41afcc9408572e729f28f09fc32e",
+      "2026-12-20/details/auto-56ed69c5826d-2026-12-20.html": "8ae50817efce72adb816bcec55b9e59aafbde58fb8bd1b21b6e3eae6d77025dc",
+      "2026-12-20/details/auto-5a51dc36829a-2026-12-20.html": "f30b408f2fbaffe3382d1c8c3765be70dc271ad47be19b8eae9f39c417bb94e1",
+      "2026-12-20/details/auto-5c0032467add-2026-12-20.html": "1a0ca1782bf54fc18fe68a6729b01bc704e3f11b7aa304d1d85bf667ccbb310b",
+      "2026-12-20/details/auto-60d6c9b78417-2026-12-20.html": "787ddb9e55b4e1f93ecb9c8e0944279323775947178c2c52eefa50275c3515d2",
+      "2026-12-20/details/auto-64041e0f1cf3-2026-12-20.html": "d7208e2c4b45ff3c920ad68fd374a5b7e061c64d11e731a0afccef0dcd0c2297",
+      "2026-12-20/details/auto-6b0fc89d382e-2026-12-20.html": "d4c59245f11d73279b7592122ebbf493fec5106e2de9baddbc95718df2fdadff",
+      "2026-12-20/details/auto-6dea1c13997e-2026-12-20.html": "c4c66e4c42311d3fa43c0e4b7aa42b976ca8b37a94a6fbf28fd34636a776a2f3",
+      "2026-12-20/details/auto-7139012924f5-2026-12-20.html": "c3a0c4807ad80dc923ce0b67ab21d39c423088d5766ca2978d7ed2e936ae78c9",
+      "2026-12-20/details/auto-75ef56dd4429-2026-12-20.html": "110da78d1654df591a84184d43c88c2446d39520c6bec401f3fec0669a51835c",
+      "2026-12-20/details/auto-7a37059df8c8-2026-12-20.html": "ba58bc4d19d51480880ed56af03c90b65ffb3e6f4512c4c8e651a78b70d0afc2",
+      "2026-12-20/details/auto-7ed5b4c1c2fb-2026-12-20.html": "43d3340645e8ac6d35a07b4ca36d7dd83a6dae92650357f919f861f9b7c42e8c",
+      "2026-12-20/details/auto-7ee20d2a66cb-2026-12-20.html": "34e9d3b0af53c095be1e98c0ececd81f8c03d56eae6d33b0442acf346fcfa50e",
+      "2026-12-20/details/auto-828b5b54fd3a-2026-12-20.html": "f4566729981c43001dd9b96761b55082e381a256ee5a934709433e9edf4c574c",
+      "2026-12-20/details/auto-86b6fcffd8bf-2026-12-20.html": "98cde98b926df49d2589cd31b09818a8120e044540624b86e77d43599ed091b6",
+      "2026-12-20/details/auto-8a75c56a8447-2026-12-20.html": "572a3ac0e24d5fc164384dd72d398b73318aa6f04884a06a5e1e0d2a941c39bb",
+      "2026-12-20/details/auto-8c7e0a79622c-2026-12-20.html": "f55216af867d1ded20c8ebc9cba70b21bc20dcfc82ee102058d637e511912dfe",
+      "2026-12-20/details/auto-9144c439bdd3-2026-12-20.html": "ccf1223af3a29fb2cf84734fbcedc54567551758dbf9658ef79b4c1631c706d5",
+      "2026-12-20/details/auto-93057e6319ed-2026-12-20.html": "5c85969b760ea4c0e4eca604783e92b4da7d1680ce02091802d6beb13521c860",
+      "2026-12-20/details/auto-987f48b6bd14-2026-12-20.html": "e0e54bdb9ffa212d8af5a25bc9b40159ac18067f64c085e055cebad4ba6452e4",
+      "2026-12-20/details/auto-9f9c61028b92-2026-12-20.html": "d2ef3ca197949b93bbbabf903f41afb14a370db21ed650f59f79392f98d00094",
+      "2026-12-20/details/auto-a61f275bc09e-2026-12-20.html": "2117077c2f1c272d9ef354ac187c2bba294097cfbc814892e1864e3fe794dd54",
+      "2026-12-20/details/auto-a8938108782d-2026-12-20.html": "294ad105181151926b5c68cc59512b7e8b59ade590a6395a9f6d537f7b83b007",
+      "2026-12-20/details/auto-a97e1765c6d3-2026-12-20.html": "6164095244dbcd167f1a09e2e42e1c9f9e1ab7cd157b50994c059c03bf85aae4",
+      "2026-12-20/details/auto-b82d9290f62b-2026-12-20.html": "25c710fa850cd30f15cd3d2e82aa8bba09712dc414070ff4c49f429735f439a9",
+      "2026-12-20/details/auto-c34131403203-2026-12-20.html": "f6bff8fd3e7e4486a1a0e9c1947126e0639de41ea29dcb26c901f952d74f758f",
+      "2026-12-20/details/auto-c8a09b3b2b37-2026-12-20.html": "9fba45166c1f02b6e0032ef5f281320055e8ea6e9dd9958b9d63989d539eb622",
+      "2026-12-20/details/auto-c8e647786c3f-2026-12-20.html": "f85a9686a6183c1f9c6eb66e02840d448b94c05d1000042ef24b8d1033f035e2",
+      "2026-12-20/details/auto-d88365340ac7-2026-12-20.html": "9e131c502c6322f300f0f5a2655bc80588f54471bd96a587510d1f0812f26f59",
+      "2026-12-20/details/auto-e9f5b4c19bbc-2026-12-20.html": "8fa394a0ca4ccf76814154693014344d5249141853930699b6de92fcb8134742",
+      "2026-12-20/details/auto-ec2a097e45af-2026-12-20.html": "dd2de2e4d7913708d4ac1b64b7fcd2afc27faf4d3d473b85365bb8e5ac9bf0e2",
+      "2026-12-20/details/auto-efa42f1cca9d-2026-12-20.html": "bde1d484859b5924988ae8362a93477cc93288eda360c4d43ac1b0ebafdb6255",
+      "2026-12-20/details/auto-f6a12714622f-2026-12-20.html": "1b24f20ec1de7832308d0a3e429a4f71fcac0c559c40c82a685fac597ae13a0c",
+      "2026-12-20/details/auto-f865ce28c839-2026-12-20.html": "8c2d6221979308b9ebe749415fa02b1c4a51aa222fd28d75368b25754e573e16",
+      "2026-12-20/details/auto-fc66dcd35c3c-2026-12-20.html": "1c6c294d0a633d7be13059cd92dac10f5938fdd28c50fa4332a68214df1d2e9f",
+      "2026-12-20/details/policy.html": "3220ec152593c5370d9312ea23092b3073e9490af0fae08d266fa33cf4ce03fe"
+    }
+  },
+  "step_outcomes": {
+    "apply": "success",
+    "restore": "success",
+    "gates": "success",
+    "base_guard": "success",
+    "commit": "success",
+    "push": "success",
+    "pages": "success",
+    "pages_retry": "skipped",
+    "pages_watch": "success",
+    "verify": "success"
+  },
+  "validator_log_tail": "",
+  "rejected_requests": [],
+  "summary_diagnostics": [],
+  "recall_risk_categories": [],
+  "recovery_contract": "reuse the same Evidence; change only named rejected request/event entries",
+  "independent_run_id": "50581041094",
+  "submitted_evidence_sha256": "b16ee4a9901368e7eb16793b645bfa73f35693c425217f174b0665f72e2e951e",
+  "submitted_review_sha256": "581422fd3a81ebe77ddd418a6797a8073a227e38cb880eac415659b0e45bcb22",
+  "workflow_run_attempt": 1,
+  "vision_reader_verifications": [
+    {
+      "issue_date": "2026-12-20",
+      "edition_chain": {
+        "schema": "night-signal-edition-chain-v1",
+        "issue_date": "2026-12-20",
+        "artifact_state": "bound",
+        "artifact_reasons": [],
+        "artifact_binding": {
+          "schema": "night-signal-edition-binding-v1",
+          "issue_date": "2026-12-20",
+          "sha256": {
+            "evidence.json": "b16ee4a9901368e7eb16793b645bfa73f35693c425217f174b0665f72e2e951e",
+            "editor_packet.json": "8f3034efe04e1b13b56e74b0745b718d39b5fc4644689d81ac5168d712e75e73",
+            "editor_review.json": "581422fd3a81ebe77ddd418a6797a8073a227e38cb880eac415659b0e45bcb22",
+            "issue.json": "f724f1ea3682f05ab69ea6fa356ff10c1ebeecb7d0ad32c14eebe70a72bed15b"
+          }
+        },
+        "candidate_inventory": {
+          "schema": "night-signal-candidate-inventory-v1",
+          "sha256": "69884bb35b2fb9b594c01861160e98df0a1769bb4ca9f2985f36839239d79141",
+          "requests": 41,
+          "candidates": 109,
+          "by_category": {
+            "F1": 22,
+            "Honda": 13,
+            "OpenAI": 30,
+            "SoftBank": 2,
+            "SpaceX": 10,
+            "YOASOBI / 幾田りら": 3,
+            "アジア経済": 6,
+            "北米経済": 7,
+            "宇都宮ブレックス": 1,
+            "日本経済": 15
+          }
+        },
+        "pending_editorial_events": 53,
+        "editorial_state": "pending",
+        "coverage": {
+          "state": "known_gaps",
+          "categories": {
+            "OpenAI": {
+              "unchecked_topics": 0,
+              "source_limit_reasons": 3,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": false
+            },
+            "SoftBank": {
+              "unchecked_topics": 0,
+              "source_limit_reasons": 3,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": false
+            },
+            "Honda": {
+              "unchecked_topics": 0,
+              "source_limit_reasons": 3,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": false
+            },
+            "F1": {
+              "unchecked_topics": 0,
+              "source_limit_reasons": 3,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": false
+            },
+            "SpaceX": {
+              "unchecked_topics": 4,
+              "source_limit_reasons": 3,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": false
+            },
+            "日本経済": {
+              "unchecked_topics": 0,
+              "source_limit_reasons": 3,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": true
+            },
+            "YOASOBI / 幾田りら": {
+              "unchecked_topics": 0,
+              "source_limit_reasons": 3,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": false
+            },
+            "アジア経済": {
+              "unchecked_topics": 0,
+              "source_limit_reasons": 4,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": true
+            },
+            "北米経済": {
+              "unchecked_topics": 0,
+              "source_limit_reasons": 3,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": false
+            },
+            "宇都宮ブレックス": {
+              "unchecked_topics": 0,
+              "source_limit_reasons": 3,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": false
+            }
+          }
+        },
+        "reader_state": "verified",
+        "independent_coverage_state": "not_attested",
+        "vision_complete": null
+      },
+      "pending_editorial_events": 53,
+      "edition_complete": false,
+      "confirmed_complete_by_deadline": false,
+      "confirmed_at": "2026-12-20T13:37:58.645088+09:00",
+      "deadline": "2026-12-20T19:00:00+09:00",
+      "confirmed_by_deadline": true,
+      "root_sha256": "f363a98927ad6bbba43c6e2cda995a0f7abdcc2726e82af8c9e4f1f4e8159b5a",
+      "verified_files_sha256": {
+        "index.html": "f363a98927ad6bbba43c6e2cda995a0f7abdcc2726e82af8c9e4f1f4e8159b5a",
+        "2026-12-20/index.html": "c4f678b5ebea5266f258425134b9d2ab45157be0d0bfc9914fc39f692ecd6594",
+        "2026-12-20/details/auto-088a8e59fbde-2026-12-20.html": "3ee0b0a143ff0bcb7f3c13ab399e59248fe359945885d755c4d19d09d947bd8b",
+        "2026-12-20/details/auto-0cb2a4c619c7-2026-12-20.html": "b322c7937628e00d0f0389f52480bbf4767bc0ecc468af230c7416bdcab89dcd",
+        "2026-12-20/details/auto-18bb201ea518-2026-12-20.html": "c3108c6ca5321e01e5d37c06378c264dba72256f4d237dfadca1d2c2068ac78c",
+        "2026-12-20/details/auto-1a7c0e4eca5f-2026-12-20.html": "51b84bb7258584c857e3b4b511d56428dd9d0146b3b8e91c896dcc11d4f304ad",
+        "2026-12-20/details/auto-22089c80ab65-2026-12-20.html": "13f556f1d5829fb22cf6f8d73ce509715aabfb347fdb7f77bed36a09817f8e94",
+        "2026-12-20/details/auto-22463da688a1-2026-12-20.html": "a38b4280120aed5ca0d7b5884d769272bcc8dcbdcd37e6d839983b2f9218c791",
+        "2026-12-20/details/auto-296ab817b3ce-2026-12-20.html": "658c95f809e9124b1865949147c482e80682711f40f4e9fe57de1b47da143c6d",
+        "2026-12-20/details/auto-2a24f29fa7eb-2026-12-20.html": "c0744f87c06e95ae06b55bed57146665e20a8926bff21b91e2263afd141654ac",
+        "2026-12-20/details/auto-2c282f51282b-2026-12-20.html": "48476e4879c513953cff6b4eaf47e30bd1b351b644bc4bdeaa2e64562fb6be86",
+        "2026-12-20/details/auto-39af6cdf7d1a-2026-12-20.html": "e9366a6ba838da8d36163365f157ecd308b5431a899b128f7218de97e44ce6c4",
+        "2026-12-20/details/auto-40460e1d7b1c-2026-12-20.html": "cd604ccc671ead239d93d30e980fa26c10993a27d2cf0e58961b285892810b66",
+        "2026-12-20/details/auto-43576252702c-2026-12-20.html": "a4bb233c726eb0ca89a1e828dd5f4bdd06710c49e7cf67f2e1759a68d5b1b392",
+        "2026-12-20/details/auto-45cc6ed5a2e9-2026-12-20.html": "2e1ad0ff9dc5a545cd383551d7d8d0ef1f75242e808a5dfa180a0aa913e2c0bb",
+        "2026-12-20/details/auto-4abd1c954748-2026-12-20.html": "bc1a46fd5fd03950ea6f7703492c58514cea799cbd67c8fa46df5a26d693ddd4",
+        "2026-12-20/details/auto-4dc63bd93ced-2026-12-20.html": "552a3de0e66f15f959042de93369bea823c9b15178359e3596cd1c411eea6f86",
+        "2026-12-20/details/auto-542d7f1d976a-2026-12-20.html": "f1782055e568d1fbdd27530e98b13e7d056f41afcc9408572e729f28f09fc32e",
+        "2026-12-20/details/auto-56ed69c5826d-2026-12-20.html": "8ae50817efce72adb816bcec55b9e59aafbde58fb8bd1b21b6e3eae6d77025dc",
+        "2026-12-20/details/auto-5a51dc36829a-2026-12-20.html": "f30b408f2fbaffe3382d1c8c3765be70dc271ad47be19b8eae9f39c417bb94e1",
+        "2026-12-20/details/auto-5c0032467add-2026-12-20.html": "1a0ca1782bf54fc18fe68a6729b01bc704e3f11b7aa304d1d85bf667ccbb310b",
+        "2026-12-20/details/auto-60d6c9b78417-2026-12-20.html": "787ddb9e55b4e1f93ecb9c8e0944279323775947178c2c52eefa50275c3515d2",
+        "2026-12-20/details/auto-64041e0f1cf3-2026-12-20.html": "d7208e2c4b45ff3c920ad68fd374a5b7e061c64d11e731a0afccef0dcd0c2297",
+        "2026-12-20/details/auto-6b0fc89d382e-2026-12-20.html": "d4c59245f11d73279b7592122ebbf493fec5106e2de9baddbc95718df2fdadff",
+        "2026-12-20/details/auto-6dea1c13997e-2026-12-20.html": "c4c66e4c42311d3fa43c0e4b7aa42b976ca8b37a94a6fbf28fd34636a776a2f3",
+        "2026-12-20/details/auto-7139012924f5-2026-12-20.html": "c3a0c4807ad80dc923ce0b67ab21d39c423088d5766ca2978d7ed2e936ae78c9",
+        "2026-12-20/details/auto-75ef56dd4429-2026-12-20.html": "110da78d1654df591a84184d43c88c2446d39520c6bec401f3fec0669a51835c",
+        "2026-12-20/details/auto-7a37059df8c8-2026-12-20.html": "ba58bc4d19d51480880ed56af03c90b65ffb3e6f4512c4c8e651a78b70d0afc2",
+        "2026-12-20/details/auto-7ed5b4c1c2fb-2026-12-20.html": "43d3340645e8ac6d35a07b4ca36d7dd83a6dae92650357f919f861f9b7c42e8c",
+        "2026-12-20/details/auto-7ee20d2a66cb-2026-12-20.html": "34e9d3b0af53c095be1e98c0ececd81f8c03d56eae6d33b0442acf346fcfa50e",
+        "2026-12-20/details/auto-828b5b54fd3a-2026-12-20.html": "f4566729981c43001dd9b96761b55082e381a256ee5a934709433e9edf4c574c",
+        "2026-12-20/details/auto-86b6fcffd8bf-2026-12-20.html": "98cde98b926df49d2589cd31b09818a8120e044540624b86e77d43599ed091b6",
+        "2026-12-20/details/auto-8a75c56a8447-2026-12-20.html": "572a3ac0e24d5fc164384dd72d398b73318aa6f04884a06a5e1e0d2a941c39bb",
+        "2026-12-20/details/auto-8c7e0a79622c-2026-12-20.html": "f55216af867d1ded20c8ebc9cba70b21bc20dcfc82ee102058d637e511912dfe",
+        "2026-12-20/details/auto-9144c439bdd3-2026-12-20.html": "ccf1223af3a29fb2cf84734fbcedc54567551758dbf9658ef79b4c1631c706d5",
+        "2026-12-20/details/auto-93057e6319ed-2026-12-20.html": "5c85969b760ea4c0e4eca604783e92b4da7d1680ce02091802d6beb13521c860",
+        "2026-12-20/details/auto-987f48b6bd14-2026-12-20.html": "e0e54bdb9ffa212d8af5a25bc9b40159ac18067f64c085e055cebad4ba6452e4",
+        "2026-12-20/details/auto-9f9c61028b92-2026-12-20.html": "d2ef3ca197949b93bbbabf903f41afb14a370db21ed650f59f79392f98d00094",
+        "2026-12-20/details/auto-a61f275bc09e-2026-12-20.html": "2117077c2f1c272d9ef354ac187c2bba294097cfbc814892e1864e3fe794dd54",
+        "2026-12-20/details/auto-a8938108782d-2026-12-20.html": "294ad105181151926b5c68cc59512b7e8b59ade590a6395a9f6d537f7b83b007",
+        "2026-12-20/details/auto-a97e1765c6d3-2026-12-20.html": "6164095244dbcd167f1a09e2e42e1c9f9e1ab7cd157b50994c059c03bf85aae4",
+        "2026-12-20/details/auto-b82d9290f62b-2026-12-20.html": "25c710fa850cd30f15cd3d2e82aa8bba09712dc414070ff4c49f429735f439a9",
+        "2026-12-20/details/auto-c34131403203-2026-12-20.html": "f6bff8fd3e7e4486a1a0e9c1947126e0639de41ea29dcb26c901f952d74f758f",
+        "2026-12-20/details/auto-c8a09b3b2b37-2026-12-20.html": "9fba45166c1f02b6e0032ef5f281320055e8ea6e9dd9958b9d63989d539eb622",
+        "2026-12-20/details/auto-c8e647786c3f-2026-12-20.html": "f85a9686a6183c1f9c6eb66e02840d448b94c05d1000042ef24b8d1033f035e2",
+        "2026-12-20/details/auto-d88365340ac7-2026-12-20.html": "9e131c502c6322f300f0f5a2655bc80588f54471bd96a587510d1f0812f26f59",
+        "2026-12-20/details/auto-e9f5b4c19bbc-2026-12-20.html": "8fa394a0ca4ccf76814154693014344d5249141853930699b6de92fcb8134742",
+        "2026-12-20/details/auto-ec2a097e45af-2026-12-20.html": "dd2de2e4d7913708d4ac1b64b7fcd2afc27faf4d3d473b85365bb8e5ac9bf0e2",
+        "2026-12-20/details/auto-efa42f1cca9d-2026-12-20.html": "bde1d484859b5924988ae8362a93477cc93288eda360c4d43ac1b0ebafdb6255",
+        "2026-12-20/details/auto-f6a12714622f-2026-12-20.html": "1b24f20ec1de7832308d0a3e429a4f71fcac0c559c40c82a685fac597ae13a0c",
+        "2026-12-20/details/auto-f865ce28c839-2026-12-20.html": "8c2d6221979308b9ebe749415fa02b1c4a51aa222fd28d75368b25754e573e16",
+        "2026-12-20/details/auto-fc66dcd35c3c-2026-12-20.html": "1c6c294d0a633d7be13059cd92dac10f5938fdd28c50fa4332a68214df1d2e9f",
+        "2026-12-20/details/policy.html": "3220ec152593c5370d9312ea23092b3073e9490af0fae08d266fa33cf4ce03fe"
+      }
+    }
+  ],
+  "reader_verifications": [
+    {
+      "issue_date": "2026-12-20",
+      "edition_chain": {
+        "schema": "night-signal-edition-chain-v1",
+        "issue_date": "2026-12-20",
+        "artifact_state": "bound",
+        "artifact_reasons": [],
+        "artifact_binding": {
+          "schema": "night-signal-edition-binding-v1",
+          "issue_date": "2026-12-20",
+          "sha256": {
+            "evidence.json": "b16ee4a9901368e7eb16793b645bfa73f35693c425217f174b0665f72e2e951e",
+            "editor_packet.json": "8f3034efe04e1b13b56e74b0745b718d39b5fc4644689d81ac5168d712e75e73",
+            "editor_review.json": "581422fd3a81ebe77ddd418a6797a8073a227e38cb880eac415659b0e45bcb22",
+            "issue.json": "f724f1ea3682f05ab69ea6fa356ff10c1ebeecb7d0ad32c14eebe70a72bed15b"
+          }
+        },
+        "candidate_inventory": {
+          "schema": "night-signal-candidate-inventory-v1",
+          "sha256": "69884bb35b2fb9b594c01861160e98df0a1769bb4ca9f2985f36839239d79141",
+          "requests": 41,
+          "candidates": 109,
+          "by_category": {
+            "F1": 22,
+            "Honda": 13,
+            "OpenAI": 30,
+            "SoftBank": 2,
+            "SpaceX": 10,
+            "YOASOBI / 幾田りら": 3,
+            "アジア経済": 6,
+            "北米経済": 7,
+            "宇都宮ブレックス": 1,
+            "日本経済": 15
+          }
+        },
+        "pending_editorial_events": 53,
+        "editorial_state": "pending",
+        "coverage": {
+          "state": "known_gaps",
+          "categories": {
+            "OpenAI": {
+              "unchecked_topics": 0,
+              "source_limit_reasons": 3,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": false
+            },
+            "SoftBank": {
+              "unchecked_topics": 0,
+              "source_limit_reasons": 3,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": false
+            },
+            "Honda": {
+              "unchecked_topics": 0,
+              "source_limit_reasons": 3,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": false
+            },
+            "F1": {
+              "unchecked_topics": 0,
+              "source_limit_reasons": 3,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": false
+            },
+            "SpaceX": {
+              "unchecked_topics": 4,
+              "source_limit_reasons": 3,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": false
+            },
+            "日本経済": {
+              "unchecked_topics": 0,
+              "source_limit_reasons": 3,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": true
+            },
+            "YOASOBI / 幾田りら": {
+              "unchecked_topics": 0,
+              "source_limit_reasons": 3,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": false
+            },
+            "アジア経済": {
+              "unchecked_topics": 0,
+              "source_limit_reasons": 4,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": true
+            },
+            "北米経済": {
+              "unchecked_topics": 0,
+              "source_limit_reasons": 3,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": false
+            },
+            "宇都宮ブレックス": {
+              "unchecked_topics": 0,
+              "source_limit_reasons": 3,
+              "missing_official_results": 0,
+              "recall_risk": false,
+              "strategic_follow_up": false
+            }
+          }
+        },
+        "reader_state": "verified",
+        "independent_coverage_state": "not_attested",
+        "vision_complete": null
+      },
+      "pending_editorial_events": 53,
+      "edition_complete": false,
+      "confirmed_complete_by_deadline": false,
+      "confirmed_at": "2026-12-20T13:37:58.645088+09:00",
+      "deadline": "2026-12-20T19:00:00+09:00",
+      "confirmed_by_deadline": true,
+      "root_sha256": "f363a98927ad6bbba43c6e2cda995a0f7abdcc2726e82af8c9e4f1f4e8159b5a",
+      "verified_files_sha256": {
+        "index.html": "f363a98927ad6bbba43c6e2cda995a0f7abdcc2726e82af8c9e4f1f4e8159b5a",
+        "2026-12-20/index.html": "c4f678b5ebea5266f258425134b9d2ab45157be0d0bfc9914fc39f692ecd6594",
+        "2026-12-20/details/auto-088a8e59fbde-2026-12-20.html": "3ee0b0a143ff0bcb7f3c13ab399e59248fe359945885d755c4d19d09d947bd8b",
+        "2026-12-20/details/auto-0cb2a4c619c7-2026-12-20.html": "b322c7937628e00d0f0389f52480bbf4767bc0ecc468af230c7416bdcab89dcd",
+        "2026-12-20/details/auto-18bb201ea518-2026-12-20.html": "c3108c6ca5321e01e5d37c06378c264dba72256f4d237dfadca1d2c2068ac78c",
+        "2026-12-20/details/auto-1a7c0e4eca5f-2026-12-20.html": "51b84bb7258584c857e3b4b511d56428dd9d0146b3b8e91c896dcc11d4f304ad",
+        "2026-12-20/details/auto-22089c80ab65-2026-12-20.html": "13f556f1d5829fb22cf6f8d73ce509715aabfb347fdb7f77bed36a09817f8e94",
+        "2026-12-20/details/auto-22463da688a1-2026-12-20.html": "a38b4280120aed5ca0d7b5884d769272bcc8dcbdcd37e6d839983b2f9218c791",
+        "2026-12-20/details/auto-296ab817b3ce-2026-12-20.html": "658c95f809e9124b1865949147c482e80682711f40f4e9fe57de1b47da143c6d",
+        "2026-12-20/details/auto-2a24f29fa7eb-2026-12-20.html": "c0744f87c06e95ae06b55bed57146665e20a8926bff21b91e2263afd141654ac",
+        "2026-12-20/details/auto-2c282f51282b-2026-12-20.html": "48476e4879c513953cff6b4eaf47e30bd1b351b644bc4bdeaa2e64562fb6be86",
+        "2026-12-20/details/auto-39af6cdf7d1a-2026-12-20.html": "e9366a6ba838da8d36163365f157ecd308b5431a899b128f7218de97e44ce6c4",
+        "2026-12-20/details/auto-40460e1d7b1c-2026-12-20.html": "cd604ccc671ead239d93d30e980fa26c10993a27d2cf0e58961b285892810b66",
+        "2026-12-20/details/auto-43576252702c-2026-12-20.html": "a4bb233c726eb0ca89a1e828dd5f4bdd06710c49e7cf67f2e1759a68d5b1b392",
+        "2026-12-20/details/auto-45cc6ed5a2e9-2026-12-20.html": "2e1ad0ff9dc5a545cd383551d7d8d0ef1f75242e808a5dfa180a0aa913e2c0bb",
+        "2026-12-20/details/auto-4abd1c954748-2026-12-20.html": "bc1a46fd5fd03950ea6f7703492c58514cea799cbd67c8fa46df5a26d693ddd4",
+        "2026-12-20/details/auto-4dc63bd93ced-2026-12-20.html": "552a3de0e66f15f959042de93369bea823c9b15178359e3596cd1c411eea6f86",
+        "2026-12-20/details/auto-542d7f1d976a-2026-12-20.html": "f1782055e568d1fbdd27530e98b13e7d056f41afcc9408572e729f28f09fc32e",
+        "2026-12-20/details/auto-56ed69c5826d-2026-12-20.html": "8ae50817efce72adb816bcec55b9e59aafbde58fb8bd1b21b6e3eae6d77025dc",
+        "2026-12-20/details/auto-5a51dc36829a-2026-12-20.html": "f30b408f2fbaffe3382d1c8c3765be70dc271ad47be19b8eae9f39c417bb94e1",
+        "2026-12-20/details/auto-5c0032467add-2026-12-20.html": "1a0ca1782bf54fc18fe68a6729b01bc704e3f11b7aa304d1d85bf667ccbb310b",
+        "2026-12-20/details/auto-60d6c9b78417-2026-12-20.html": "787ddb9e55b4e1f93ecb9c8e0944279323775947178c2c52eefa50275c3515d2",
+        "2026-12-20/details/auto-64041e0f1cf3-2026-12-20.html": "d7208e2c4b45ff3c920ad68fd374a5b7e061c64d11e731a0afccef0dcd0c2297",
+        "2026-12-20/details/auto-6b0fc89d382e-2026-12-20.html": "d4c59245f11d73279b7592122ebbf493fec5106e2de9baddbc95718df2fdadff",
+        "2026-12-20/details/auto-6dea1c13997e-2026-12-20.html": "c4c66e4c42311d3fa43c0e4b7aa42b976ca8b37a94a6fbf28fd34636a776a2f3",
+        "2026-12-20/details/auto-7139012924f5-2026-12-20.html": "c3a0c4807ad80dc923ce0b67ab21d39c423088d5766ca2978d7ed2e936ae78c9",
+        "2026-12-20/details/auto-75ef56dd4429-2026-12-20.html": "110da78d1654df591a84184d43c88c2446d39520c6bec401f3fec0669a51835c",
+        "2026-12-20/details/auto-7a37059df8c8-2026-12-20.html": "ba58bc4d19d51480880ed56af03c90b65ffb3e6f4512c4c8e651a78b70d0afc2",
+        "2026-12-20/details/auto-7ed5b4c1c2fb-2026-12-20.html": "43d3340645e8ac6d35a07b4ca36d7dd83a6dae92650357f919f861f9b7c42e8c",
+        "2026-12-20/details/auto-7ee20d2a66cb-2026-12-20.html": "34e9d3b0af53c095be1e98c0ececd81f8c03d56eae6d33b0442acf346fcfa50e",
+        "2026-12-20/details/auto-828b5b54fd3a-2026-12-20.html": "f4566729981c43001dd9b96761b55082e381a256ee5a934709433e9edf4c574c",
+        "2026-12-20/details/auto-86b6fcffd8bf-2026-12-20.html": "98cde98b926df49d2589cd31b09818a8120e044540624b86e77d43599ed091b6",
+        "2026-12-20/details/auto-8a75c56a8447-2026-12-20.html": "572a3ac0e24d5fc164384dd72d398b73318aa6f04884a06a5e1e0d2a941c39bb",
+        "2026-12-20/details/auto-8c7e0a79622c-2026-12-20.html": "f55216af867d1ded20c8ebc9cba70b21bc20dcfc82ee102058d637e511912dfe",
+        "2026-12-20/details/auto-9144c439bdd3-2026-12-20.html": "ccf1223af3a29fb2cf84734fbcedc54567551758dbf9658ef79b4c1631c706d5",
+        "2026-12-20/details/auto-93057e6319ed-2026-12-20.html": "5c85969b760ea4c0e4eca604783e92b4da7d1680ce02091802d6beb13521c860",
+        "2026-12-20/details/auto-987f48b6bd14-2026-12-20.html": "e0e54bdb9ffa212d8af5a25bc9b40159ac18067f64c085e055cebad4ba6452e4",
+        "2026-12-20/details/auto-9f9c61028b92-2026-12-20.html": "d2ef3ca197949b93bbbabf903f41afb14a370db21ed650f59f79392f98d00094",
+        "2026-12-20/details/auto-a61f275bc09e-2026-12-20.html": "2117077c2f1c272d9ef354ac187c2bba294097cfbc814892e1864e3fe794dd54",
+        "2026-12-20/details/auto-a8938108782d-2026-12-20.html": "294ad105181151926b5c68cc59512b7e8b59ade590a6395a9f6d537f7b83b007",
+        "2026-12-20/details/auto-a97e1765c6d3-2026-12-20.html": "6164095244dbcd167f1a09e2e42e1c9f9e1ab7cd157b50994c059c03bf85aae4",
+        "2026-12-20/details/auto-b82d9290f62b-2026-12-20.html": "25c710fa850cd30f15cd3d2e82aa8bba09712dc414070ff4c49f429735f439a9",
+        "2026-12-20/details/auto-c34131403203-2026-12-20.html": "f6bff8fd3e7e4486a1a0e9c1947126e0639de41ea29dcb26c901f952d74f758f",
+        "2026-12-20/details/auto-c8a09b3b2b37-2026-12-20.html": "9fba45166c1f02b6e0032ef5f281320055e8ea6e9dd9958b9d63989d539eb622",
+        "2026-12-20/details/auto-c8e647786c3f-2026-12-20.html": "f85a9686a6183c1f9c6eb66e02840d448b94c05d1000042ef24b8d1033f035e2",
+        "2026-12-20/details/auto-d88365340ac7-2026-12-20.html": "9e131c502c6322f300f0f5a2655bc80588f54471bd96a587510d1f0812f26f59",
+        "2026-12-20/details/auto-e9f5b4c19bbc-2026-12-20.html": "8fa394a0ca4ccf76814154693014344d5249141853930699b6de92fcb8134742",
+        "2026-12-20/details/auto-ec2a097e45af-2026-12-20.html": "dd2de2e4d7913708d4ac1b64b7fcd2afc27faf4d3d473b85365bb8e5ac9bf0e2",
+        "2026-12-20/details/auto-efa42f1cca9d-2026-12-20.html": "bde1d484859b5924988ae8362a93477cc93288eda360c4d43ac1b0ebafdb6255",
+        "2026-12-20/details/auto-f6a12714622f-2026-12-20.html": "1b24f20ec1de7832308d0a3e429a4f71fcac0c559c40c82a685fac597ae13a0c",
+        "2026-12-20/details/auto-f865ce28c839-2026-12-20.html": "8c2d6221979308b9ebe749415fa02b1c4a51aa222fd28d75368b25754e573e16",
+        "2026-12-20/details/auto-fc66dcd35c3c-2026-12-20.html": "1c6c294d0a633d7be13059cd92dac10f5938fdd28c50fa4332a68214df1d2e9f",
+        "2026-12-20/details/policy.html": "3220ec152593c5370d9312ea23092b3073e9490af0fae08d266fa33cf4ce03fe"
+      }
+    }
+  ],
+  "last_verified_release": {
+    "verdict": "reader_verified_incomplete",
+    "confirmed_at": "2026-12-20T13:37:58.645088+09:00",
+    "pending_editorial_events": 53,
+    "root_sha256": "f363a98927ad6bbba43c6e2cda995a0f7abdcc2726e82af8c9e4f1f4e8159b5a"
+  },
+  "release_attempts": [
+    {
+      "workflow_run_id": "50581490566",
+      "workflow_run_attempt": 1,
+      "independent_run_id": "50581041094",
+      "submitted_review_sha256": "581422fd3a81ebe77ddd418a6797a8073a227e38cb880eac415659b0e45bcb22",
+      "submitted_evidence_sha256": "b16ee4a9901368e7eb16793b645bfa73f35693c425217f174b0665f72e2e951e",
+      "release_verdict": "reader_verified_incomplete",
+      "status": "success",
+      "failed_stage": null,
+      "recorded_at": "2026-12-20T04:37:59.768426+00:00"
+    }
+  ]
+}
