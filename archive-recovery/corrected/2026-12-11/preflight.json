@@ -1,0 +1,14 @@
+{
+  "previous_pending": 73,
+  "remaining_pending": 70,
+  "previous_cards": 69,
+  "corrected_cards": 70,
+  "historical_source_supplements": [
+    "boj-shinkin-series"
+  ],
+  "archive_render_verified": true,
+  "issue_date": "2026-12-11",
+  "source_commit": "5b6350693f9859f25a478ba12648cbdaa2fc2f0a",
+  "reader_publication_verified": false,
+  "production_changed": false
+}
