@@ -1,6 +1,6 @@
 {
   "issue_date": "2026-12-21",
-  "evaluated_at_jst": "2026-12-21T13:36:09+09:00",
+  "evaluated_at_jst": "2026-12-21T13:44:06+09:00",
   "passed": true,
   "checks": {
     "all_categories_collected": true,
@@ -84,21 +84,21 @@
     "observed_urls": 1092,
     "unavailable_urls": 44,
     "evidence_hosts": 366,
-    "published_updates": 58,
-    "confirmed_facts": 301,
-    "facts_with_sources": 301,
-    "summary_characters": 18910,
+    "published_updates": 60,
+    "confirmed_facts": 309,
+    "facts_with_sources": 309,
+    "summary_characters": 19467,
     "one_fact_updates": 3,
-    "facts_per_update_milli": 5189,
-    "summary_chars_per_update_milli": 326034,
-    "one_fact_update_ratio_milli": 51,
+    "facts_per_update_milli": 5150,
+    "summary_chars_per_update_milli": 324450,
+    "one_fact_update_ratio_milli": 50,
     "body_evidence_records": 789,
     "trusted_body_evidence_records": 163,
     "specialist_body_evidence_records": 24,
-    "multi_source_updates": 16,
-    "specialist_source_updates": 3,
+    "multi_source_updates": 17,
+    "specialist_source_updates": 4,
     "analysis_updates": 0,
-    "body_backed_cited_urls": 91,
+    "body_backed_cited_urls": 104,
     "non_body_cited_urls": 0,
     "local_horizon_queries": 8,
     "local_horizon_relevant_results": 36,
@@ -283,43 +283,55 @@
         }
       ],
       "unavailable_web_seeds": 1,
-      "published_updates": 16,
+      "published_updates": 18,
       "published_citation_hosts": [
+        "adgully.com",
         "ai.freelance-job.com",
         "beinsure.com",
         "community.openai.com",
+        "corriente.jp",
         "digg.com",
         "entarabi.com",
         "finance.biggo.com",
         "finance.biggo.jp",
+        "indiatoday.in",
+        "itmedia.co.jp",
         "itvoice.in",
         "news.dxable.com",
         "news.livedoor.com",
         "news.ssbcrack.com",
+        "news.vocofm.com",
         "openai.com",
         "panewslab.com",
+        "root-nation.com",
         "sankei.com",
         "sumahodigest.com",
+        "techgig.com",
+        "techjuice.pk",
         "technosports.co.in",
+        "testingcatalog.com",
+        "the-decoder.com",
         "thekeyword.co",
         "tikr.com",
+        "timesofindia.indiatimes.com",
+        "topics.smt.docomo.ne.jp",
         "tradingview.com",
         "uk.finance.yahoo.com",
-        "unite.ai"
+        "unite.ai",
+        "xenospectrum.com"
       ],
       "published_source_classes": [
         "discovered_media",
-        "official"
+        "official",
+        "specialist_media"
       ],
       "causes": [
         "material_topic_without_trusted_body",
-        "web_seed_unavailable",
-        "published_without_specialist_corroboration"
+        "web_seed_unavailable"
       ],
       "actions": [
         "topic_targeted_specialist_depth_recovery",
-        "bounded_reader_and_source_search_fallback",
-        "retain_specialist_corroboration_priority"
+        "bounded_reader_and_source_search_fallback"
       ]
     },
     "SoftBank": {
@@ -6389,7 +6401,7 @@
     "discovery_checks": -79,
     "material_candidates": -15,
     "resolved_candidates": -59,
-    "published_updates": 8,
+    "published_updates": 10,
     "unavailable_urls": -4,
     "review_requests": -2,
     "review_events": -7,
@@ -6401,19 +6413,19 @@
     "scoped_official_sources_observed": -1,
     "expanded_evidence_records": -27,
     "expanded_published_updates": 0,
-    "confirmed_facts": 41,
-    "summary_characters": 2094,
+    "confirmed_facts": 49,
+    "summary_characters": 2651,
     "one_fact_updates": -1,
-    "facts_per_update_milli": -11,
-    "summary_chars_per_update_milli": -10286,
-    "one_fact_update_ratio_milli": -29,
+    "facts_per_update_milli": -50,
+    "summary_chars_per_update_milli": -11870,
+    "one_fact_update_ratio_milli": -30,
     "body_evidence_records": -50,
     "trusted_body_evidence_records": -7,
     "specialist_body_evidence_records": 0,
-    "multi_source_updates": 7,
-    "specialist_source_updates": 1,
+    "multi_source_updates": 8,
+    "specialist_source_updates": 2,
     "analysis_updates": 0,
-    "body_backed_cited_urls": 26,
+    "body_backed_cited_urls": 39,
     "non_body_cited_urls": 0,
     "editor_coverage_gap_count": 0,
     "unattempted_editor_coverage_gap_count": 0,
@@ -6444,10 +6456,6 @@
       {
         "category": "OpenAI",
         "cause": "material_topic_without_trusted_body"
-      },
-      {
-        "category": "OpenAI",
-        "cause": "published_without_specialist_corroboration"
       },
       {
         "category": "OpenAI",
@@ -6549,11 +6557,6 @@
         "category": "OpenAI",
         "cause": "material_topic_without_trusted_body",
         "days": 4
-      },
-      {
-        "category": "OpenAI",
-        "cause": "published_without_specialist_corroboration",
-        "days": 2
       },
       {
         "category": "OpenAI",
@@ -6666,8 +6669,7 @@
     "applied_or_recommended_actions": {
       "OpenAI": [
         "topic_targeted_specialist_depth_recovery",
-        "bounded_reader_and_source_search_fallback",
-        "retain_specialist_corroboration_priority"
+        "bounded_reader_and_source_search_fallback"
       ],
       "SoftBank": [
         "topic_targeted_specialist_depth_recovery",

@@ -410,9 +410,278 @@
         "events": [
           {
             "event_id": "g005",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "segmented review: output exceeded the completion limit"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "GPT-Live-1.2のリリースと機能拡張",
+                "summary_points": [
+                  {
+                    "text": "OpenAIは、聞き取りと発話に加え、リアルタイムの映像認識も同時に行う全二重音声AIモデル「GPT-Live-1.2」を発表した。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02",
+                      "e001:f03",
+                      "e003:f01",
+                      "e003:f02",
+                      "e003:f03",
+                      "e003:f04",
+                      "e003:f05",
+                      "e003:f06",
+                      "e003:f07",
+                      "e003:f08",
+                      "e003:f09",
+                      "e003:f10",
+                      "e003:f11",
+                      "e003:f12",
+                      "e004:f01",
+                      "e004:f04",
+                      "e004:f07",
+                      "e004:f12",
+                      "e004:f15",
+                      "e004:f17",
+                      "e006:f01",
+                      "e006:f02",
+                      "e006:f03",
+                      "e006:f04",
+                      "e006:f05",
+                      "e006:f06",
+                      "e006:f07",
+                      "e006:f08",
+                      "e006:f09",
+                      "e006:f10",
+                      "e006:f11",
+                      "e006:f12",
+                      "e006:f13",
+                      "e006:f14",
+                      "e006:f15",
+                      "e006:f16",
+                      "e006:f17",
+                      "e006:f18",
+                      "e006:f19",
+                      "e006:f20",
+                      "e006:f21",
+                      "e006:f22",
+                      "e006:f23",
+                      "e006:f24",
+                      "e006:f25",
+                      "e006:f26",
+                      "e006:f27",
+                      "e006:f28",
+                      "e006:f29",
+                      "e006:f30",
+                      "e006:f31",
+                      "e006:f32",
+                      "e006:f33",
+                      "e006:f34",
+                      "e006:f35",
+                      "e006:f36",
+                      "e006:f37",
+                      "e006:f38",
+                      "e006:f39",
+                      "e006:f40",
+                      "e006:f41",
+                      "e006:f42",
+                      "e006:f43",
+                      "e007:f01",
+                      "e007:f02",
+                      "e007:f03",
+                      "e007:f04",
+                      "e007:f05",
+                      "e007:f06",
+                      "e007:f07",
+                      "e007:f08",
+                      "e007:f09",
+                      "e007:f10",
+                      "e007:f11",
+                      "e007:f12",
+                      "e007:f13",
+                      "e007:f14",
+                      "e007:f15",
+                      "e007:f16",
+                      "e007:f17",
+                      "e007:f18",
+                      "e007:f19",
+                      "e007:f20",
+                      "e007:f21",
+                      "e007:f22",
+                      "e007:f23",
+                      "e007:f24",
+                      "e007:f25",
+                      "e007:f26",
+                      "e007:f27",
+                      "e007:f28",
+                      "e007:f29",
+                      "e007:f30",
+                      "e007:f31",
+                      "e007:f32",
+                      "e007:f33",
+                      "e007:f34",
+                      "e007:f35",
+                      "e007:f36",
+                      "e007:f37",
+                      "e007:f38",
+                      "e007:f39",
+                      "e007:f40",
+                      "e007:f41",
+                      "e007:f42",
+                      "e007:f43",
+                      "e007:f44",
+                      "e007:f45",
+                      "e007:f46",
+                      "e007:f47",
+                      "e007:f48",
+                      "e007:f49",
+                      "e007:f50",
+                      "e007:f51",
+                      "e007:f52",
+                      "e007:f53",
+                      "e007:f54",
+                      "e007:f55",
+                      "e007:f56",
+                      "e007:f57",
+                      "e007:f58",
+                      "e007:f59",
+                      "e007:f60",
+                      "e007:f61",
+                      "e007:f62",
+                      "e008:f02",
+                      "e008:f03",
+                      "e008:f04",
+                      "e008:f05",
+                      "e008:f06",
+                      "e008:f07",
+                      "e008:f08",
+                      "e008:f09",
+                      "e008:f10",
+                      "e008:f11",
+                      "e008:f12",
+                      "e008:f13",
+                      "e008:f14",
+                      "e008:f15",
+                      "e008:f16",
+                      "e008:f17",
+                      "e008:f19",
+                      "e008:f22",
+                      "e009:f01",
+                      "e009:f02",
+                      "e009:f03",
+                      "e009:f04",
+                      "e009:f05",
+                      "e009:f06",
+                      "e009:f07",
+                      "e009:f08",
+                      "e009:f09",
+                      "e009:f10",
+                      "e009:f11",
+                      "e009:f12",
+                      "e009:f13",
+                      "e009:f14",
+                      "e009:f15",
+                      "e009:f16",
+                      "e009:f17",
+                      "e009:f18",
+                      "e010:f01",
+                      "e010:f02",
+                      "e010:f03",
+                      "e010:f04",
+                      "e010:f05",
+                      "e010:f06",
+                      "e010:f07",
+                      "e010:f08",
+                      "e010:f09",
+                      "e010:f10",
+                      "e010:f11",
+                      "e010:f12",
+                      "e010:f13",
+                      "e010:f14",
+                      "e010:f15",
+                      "e010:f16",
+                      "e010:f17",
+                      "e010:f18",
+                      "e010:f19",
+                      "e010:f20",
+                      "e010:f21",
+                      "e010:f22",
+                      "e010:f23",
+                      "e010:f24",
+                      "e010:f25",
+                      "e011:f01",
+                      "e011:f02",
+                      "e011:f03",
+                      "e011:f04",
+                      "e011:f05",
+                      "e011:f06",
+                      "e011:f07",
+                      "e011:f08",
+                      "e011:f09",
+                      "e011:f10",
+                      "e011:f11",
+                      "e011:f12",
+                      "e011:f13",
+                      "e012:f01",
+                      "e012:f02",
+                      "e012:f03",
+                      "e012:f04",
+                      "e012:f05",
+                      "e012:f06",
+                      "e012:f07",
+                      "e012:f08",
+                      "e012:f09",
+                      "e012:f10",
+                      "e012:f11",
+                      "e012:f12",
+                      "e012:f13",
+                      "e012:f14",
+                      "e012:f15",
+                      "e013:f01",
+                      "e013:f02",
+                      "e013:f03",
+                      "e013:f04",
+                      "e013:f05",
+                      "e013:f06",
+                      "e013:f07",
+                      "e014:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e003",
+                      "e004",
+                      "e006",
+                      "e007",
+                      "e008",
+                      "e009",
+                      "e010",
+                      "e011",
+                      "e012",
+                      "e013",
+                      "e014"
+                    ]
+                  },
+                  {
+                    "text": "この判定は、複雑な推論を上位モデルに委ねず、GPT-Live-1.2単独で処理した場合の能力に基づいている。",
+                    "source_fact_ids": [
+                      "e007:f47"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "映像の安全性は向上も、カメラにしか映らない危険には対応できない場合も 映像を使った安全性評価では、上位モデルへの処理の委託を有効にしたGPT-Live-1.2で、安全と判定された応答の割合が 93.8% に達した。",
+                    "source_fact_ids": [
+                      "e007:f53"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "cultural_or_audience_signal",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -928,7 +1197,7 @@
             "event_id": "g013",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: output exceeded the completion limit"
+            "reason": "segmented review: invalid segmented summary group IDs"
           }
         ]
       }
@@ -1295,6 +1564,58 @@
             ]
           },
           {
+            "event_id": "g029",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、PC操作を音声・テキストで制御する「Skydive」をリリース",
+                "summary_points": [
+                  {
+                    "text": "OpenAIはPC操作をリアルタイムで制御するインターフェース「Skydive」をリリースし、画面認識、ポインター操作、クリック、入力、アプリ切り替えを可能にする",
+                    "source_fact_ids": [
+                      "e002:f04",
+                      "e002:f05"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "SkydiveはWindowsとmacOSで利用可能で、ChatGPT PlusおよびBusiness Standardのサブスクライバーは2026年1月2日まで無料で試用でき、週1時間まで使用可能",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ユーザーは各操作の過程を監視、介入、または指示の方向転換が可能",
+                    "source_fact_ids": [
+                      "e002:f06"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "OpenAI launches Skydive to let ChatGPT control computers via live video\n月額プランを選択。初年度はベストバリューで年間冬季セール15%オフ、$84.15。$99で終了。1月6日午後6時。",
+                    "source_fact_ids": [
+                      "e002:f08"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g026",
             "decision": "publish",
             "items": [
@@ -1356,12 +1677,6 @@
             "decision": "pending_validation",
             "items": [],
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-          },
-          {
-            "event_id": "g029",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g029\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g029\", \"title\": \"OpenAI、PC操作を音声・テキストで制御する「Skydive」をリリース\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 3, \"text\": \"OpenAI launches Skydive to let ChatGPT control computers via live video\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -2319,7 +2634,7 @@
             "event_id": "g004",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"Blue Cloud Softech、SpaceX向け150万ドルのサービス契約を開始実行\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [\"Blue Cloud Softech Solutionsは、SpaceX International Ltd.から受注した150万ドルのサービス契約の執行を開始しました。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f02\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"Blue Cloud Softech、SpaceX向け150万ドルのサービス契約の執行を開始\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [\"Blue Cloud Softech Solutionsは、SpaceX International Ltd.から受注した150万ドルのサービス契約の執行を開始しました。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f02\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -2451,7 +2766,7 @@
             "event_id": "g006",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [], \"unpublishable_items\": [\"model summary violates the canonical content contract: SpaceX、Starshipフライト16の打ち上げを推進、燃料漏れで延期\"]}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"SpaceX、Starshipフライト16の打ち上げを推進、燃料漏れで延期\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"2024年12月20日時点の情報では、フロリダ州のフライトについて、確実な打ち上げ日もミッションペイロードも発表されていない。\"], \"unsupported_point_indexes\": [6], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f06\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -3735,7 +4050,7 @@
             "event_id": "g005",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"米AI半導体輸出規制強化法案、上院で可決\", \"reasons\": [\"category_identity\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"米AI半導体輸出規制強化法案、上院で可決\", \"reasons\": [\"category_identity\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f06\"]}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g010",
@@ -3747,7 +4062,7 @@
             "event_id": "g004",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"NVIDIA RTX 3070 Tiが中国市場に復帰、GA102在庫チップの再配分で供給制限\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f03\", \"e003:f09\", \"e003:f13\", \"e003:f28\", \"e003:f30\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"NVIDIA RTX 3070 Tiが中国市場に復帰、GA102在庫チップの再配分で供給制限\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -3889,7 +4204,7 @@
             "event_id": "g012",
             "decision": "pending_validation",
             "items": [],
-            "reason": "output exceeded the completion limit"
+            "reason": "segmented review: output exceeded the completion limit"
           }
         ]
       }
@@ -4283,13 +4598,13 @@
             "event_id": "g002",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"Anthropic、ナスダック100追加でインデックスファンドの買い需要が確定\", \"reasons\": [\"invalid_summary_point\", \"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 4, \"text\": \"By September 30, Anthropic counted more than 11,900 customers generating $100,000 or more in trailing 12-month revenue.\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f10\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"Anthropic、ナスダック100追加でインデックスファンドの買い需要が確定\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f08\", \"e001:f10\", \"e001:f14\"]}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g005",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"来週、金・銀価格はボラティリティを伴い続け、投資家が米インフレデータ、FRB政策の示唆、ドルの動向を評価する中で圧力が続く見通し\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"来週、金・銀価格はボラティリティを伴い続け、投資家が米インフレデータ、FRB政策の示唆、ドルの動向を評価する中で圧力が続く見通し\", \"reasons\": [\"unsupported_title\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
