@@ -1,13 +1,13 @@
 {
   "contract": "night-signal-cloud-feedback-v1",
   "issue_date": "2026-12-23",
-  "recorded_at": "2026-12-23T07:08:27.245901+00:00",
-  "workflow_run_id": "51272282579",
-  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/51272282579",
+  "recorded_at": "2026-12-23T07:17:30.273596+00:00",
+  "workflow_run_id": "51273599643",
+  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/51273599643",
   "recovery_attempt": 0,
-  "status": "success",
-  "release_verdict": "reader_verified_incomplete",
-  "failed_stage": null,
+  "status": "failed",
+  "release_verdict": "unverified_failure",
+  "failed_stage": "verify",
   "first_reader_verification": {
     "issue_date": "2026-12-23",
     "edition_chain": {
@@ -235,16 +235,16 @@
     "pages": "success",
     "pages_retry": "skipped",
     "pages_watch": "success",
-    "verify": "success"
+    "verify": "failure"
   },
-  "validator_log_tail": "",
+  "validator_log_tail": "HEAD is now at d1f7de09 Publish NIGHT SIGNAL for 2026-12-23\npublisher_checkpoint=d1f7de098d318f9b032becadfda55edec124ae71 site_tree=d35ef27c11dfa169ef8d102cd8a0e567526c9a75\nPUBLICATION AUDIT FAILED: cannot read public URL https://dq9zt6jpc2-a11y.github.io/night-signal/2026-12-23/details/auto-2e5d2fe901e6-2026-12-23.html: HTTP Error 503: Service Unavailable\n",
   "rejected_requests": [],
   "summary_diagnostics": [],
   "recall_risk_categories": [],
   "recovery_contract": "reuse the same Evidence; change only named rejected request/event entries",
-  "independent_run_id": "51270205440",
+  "independent_run_id": "51272833207",
   "submitted_evidence_sha256": "13c348892f78f7aa2e5bdc18ece217e3f3deb800fdba304b6173fc8a7c271842",
-  "submitted_review_sha256": "147dddc30c035e46ccb47804bb37ddf882c0b27cc5f00c5646efa45ddedfa680",
+  "submitted_review_sha256": "a4e2b4fcf01172eb6a28aa8420d37e3b24aef5d7a01e29c8b675985dba663fef",
   "workflow_run_attempt": 1,
   "vision_reader_verifications": [
     {
@@ -701,6 +701,17 @@
       "status": "success",
       "failed_stage": null,
       "recorded_at": "2026-12-23T07:08:27.245901+00:00"
+    },
+    {
+      "workflow_run_id": "51273599643",
+      "workflow_run_attempt": 1,
+      "independent_run_id": "51272833207",
+      "submitted_review_sha256": "a4e2b4fcf01172eb6a28aa8420d37e3b24aef5d7a01e29c8b675985dba663fef",
+      "submitted_evidence_sha256": "13c348892f78f7aa2e5bdc18ece217e3f3deb800fdba304b6173fc8a7c271842",
+      "release_verdict": "unverified_failure",
+      "status": "failed",
+      "failed_stage": "verify",
+      "recorded_at": "2026-12-23T07:17:30.273596+00:00"
     }
   ]
 }
