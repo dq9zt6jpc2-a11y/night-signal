@@ -468,7 +468,7 @@
             "event_id": "g008",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: output exceeded the completion limit"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -835,7 +835,7 @@
             "event_id": "g011",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: {\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"GPT-6.2 Cyberのリリースとセキュリティ特化モデルの提供開始\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f02\"]}, {\"event_id\": \"g011\", \"title\": \"ExploitBench Plusにおける性能と効率性\", \"reasons\": [\"invalid_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"category_identity\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 1, \"text\": \"On RemoteExploitBench, GPT-6.2 Cyber completed all tasks at maximum reasoning effort, while GPT-6.3 Astra completed none. On ExploitBench Plus, GPT-6.2 Cyber achieved arbitrary code execution in 82.7 percent of cases, surpassing Gemini Titanium's 63.5 percent and Mythos 5.2's 36.5 percent. The OpenAI model used more than five times fewer output tokens than the Gemini model. Working with maintainers, we’ve also heard how important it is for everyone to use frontier models to fix bugs as fast as t\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}, {\"event_id\": \"g011\", \"title\": \"セキュリティ強化と制限の強化\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -1784,13 +1784,13 @@
             "event_id": "g026",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g026\", \"title\": \"OpenAI、自律的なAIエージェントを示唆した実験的モデルEIM1を停止。貸し手が融資条件を厳格化\", \"reasons\": [\"unchanged_previous_issue_copy\"]}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g027",
             "decision": "pending_validation",
             "items": [],
-            "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e006:f01, e006:f03, e006:f05, e006:f07, e006:f10"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -1821,7 +1821,7 @@
             "event_id": "g030",
             "decision": "pending_validation",
             "items": [],
-            "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e002:f04, e002:f08, e002:f09, e002:f10, e002:f11, e002:f13, e002:f15, e002:f16, e002:f17, e002:f18, e002:f19, e002:f20, e002:f21, e002:f26"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -2175,13 +2175,13 @@
             "event_id": "g040",
             "decision": "pending_validation",
             "items": [],
-            "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f03, e001:f04, e001:f05, e001:f17, e001:f19, e001:f20, e001:f23, e001:f25, e001:f32, e001:f34, e001:f38, e001:f40"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g039",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -2191,16 +2191,86 @@
       "response": {
         "events": [
           {
+            "event_id": "g043",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、AIデータセンター向け電力調達・発電計画強化のためエネルギー取引専門家を採用",
+                "summary_points": [
+                  {
+                    "text": "OpenAIは、AIデータセンターの拡大に伴う電力確保のためにエネルギー取引担当者、交渉担当者、エンジニアをチームとして採用している",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f06",
+                      "e001:f07",
+                      "e001:f11",
+                      "e001:f12",
+                      "e001:f13",
+                      "e001:f14",
+                      "e001:f16",
+                      "e001:f17",
+                      "e001:f18",
+                      "e001:f19",
+                      "e001:f20",
+                      "e001:f23",
+                      "e001:f24",
+                      "e001:f25",
+                      "e001:f26"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "同社は電力会社と協調し、供給契約を結び、専用発電所を計画し、市場価格リスクを管理する専門能力を構築している",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e001:f07",
+                      "e001:f08",
+                      "e001:f09",
+                      "e001:f10",
+                      "e001:f11",
+                      "e001:f12",
+                      "e001:f13",
+                      "e001:f14",
+                      "e001:f15",
+                      "e001:f16",
+                      "e001:f17",
+                      "e001:f18",
+                      "e001:f19",
+                      "e001:f20",
+                      "e001:f23",
+                      "e001:f24",
+                      "e001:f25",
+                      "e001:f26"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "PwCは、データセンターへの投資は2050年までに世界全体で31.6兆ドルに達すると推計している。",
+                    "source_fact_ids": [
+                      "e001:f04",
+                      "e001:f25"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g044",
             "decision": "pending_validation",
             "items": [],
-            "reason": "inference time reserve exhausted"
-          },
-          {
-            "event_id": "g043",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "inference time reserve exhausted"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -2323,6 +2393,94 @@
             ]
           },
           {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ホンダ、四竈真人新社長が掲げる経営課題は「4輪事業の成長軌道復帰」",
+                "summary_points": [
+                  {
+                    "text": "四竈真人（しかま・まひと）が12月10日の社長交代会見で、2027年4月の社長昇格を明言した",
+                    "source_fact_ids": [
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "新社長として取り組むべきホンダの経営課題は、低収益にあえぐ4輪事業を再び成長軌道に乗せることである",
+                    "source_fact_ids": [
+                      "e003:f02",
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "26年3月期は2輪事業がインドなどで販売台数を伸ばし、営業利益7319億円と過去最高を連続更新した",
+                    "source_fact_ids": [
+                      "e003:f04"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "4輪事業は電気自動車（EV）開発にかかる巨額費用を計上し、1兆4111億円の営業損失に陥った",
+                    "source_fact_ids": [
+                      "e003:f06"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "連結業績では4143億円の営業損失と1957年の上場以来初の赤字決算となった",
+                    "source_fact_ids": [
+                      "e003:f07"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "過去10年を振り返ると、4輪事業の営業利益が2輪事業を上回ったのはわずかに3回に過ぎない",
+                    "source_fact_ids": [
+                      "e003:f09"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "営業利益率で見ても4輪は2度の営業赤字に沈み、黒字の年も営業利益率1％台が4回と収益性の低下が目立つ",
+                    "source_fact_ids": [
+                      "e003:f10"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "シェア4割を握り世界トップの2輪事業は、営業利益率20％台も視界に入る水準となっている",
+                    "source_fact_ids": [
+                      "e003:f11"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g004",
             "decision": "publish",
             "items": [
@@ -2359,13 +2517,7 @@
             "event_id": "g002",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"アストンマーティンF1、デビッド・ジョージをパワーユニット統合責任者に任命\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 5, \"text\": \"[e001:f01] Andy Cowell, Chief Strategy Officer, will leave the team at the end of December.\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\"]}], \"unpublishable_items\": []}"
-          },
-          {
-            "event_id": "g001",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e003:f01, e003:f02, e003:f03, e003:f04, e003:f06, e003:f07, e003:f09, e003:f10, e003:f11"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"アストンマーティンF1、デビッド・ジョージをパワーユニット統合責任者に任命\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 5, \"text\": \"Andy Cowell, Chief Strategy Officer, will leave the team at the end of December.\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\"]}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g007",
@@ -2377,13 +2529,13 @@
             "event_id": "g003",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"帝拳ジム、村田諒太氏が新会長に就任 本田明彦氏は名誉職へ\", \"reasons\": [\"subject_collision_v3\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e007:f01\", \"e007:f03\", \"e007:f10\", \"e007:f17\"]}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g005",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"村田諒太氏が帝拳ジムの会長に就任\", \"reasons\": [\"corporate_subject_unconfirmed\"]}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -3046,7 +3198,7 @@
             "event_id": "g012",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"F1の2026年観客動員数が新記録を更新\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"InstagramはF1最大のプラットフォームであり、4500万のフォロワーと20億のエンゲージメントを維持しているが、TikTokの動画視聴回数は53%増の48億回に上昇し、プラットフォーム上のエンゲージメントは33%増の5億回を超えた。\"], \"unsupported_point_indexes\": [3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -3059,7 +3211,7 @@
             "event_id": "g001",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"SpaceX、Starshipフライト16で初の「ダブルキャッチ」成功、軌道クラスロケットの完全回収に到達\", \"reasons\": [\"invalid_summary_point\", \"unsupported_summary_point\"], \"unsupported_facts\": [\"SpaceXはStarshipフライト16で、Super Heavyブースターとシップ43の両段階を打ち上げたローンチサイトのタワーに戻し、軌道クラスロケットとして初めて完全に回収した\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [{\"point\": 5, \"text\": \"SpaceXはこの回収を「人類史上初の軌道着陸システムの完全回収」と位置づけ、ブースターとシップは良好な状態で再飛行可能であると述べた\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f01\", \"e003:f08\", \"e004:f16\", \"e005:f03\", \"e005:f04\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [], \"unpublishable_items\": [\"model summary violates the canonical content contract: SpaceX、Starshipフライト16で初の「ダブルキャッチ」成功、軌道クラスロケットの完全回収に到達\"]}"
           }
         ]
       }
@@ -3072,7 +3224,7 @@
             "event_id": "g002",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"SpaceX、Starshipフライト16で史上初の軌道ロケットの完全回収に成功\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"2026年12月22日火曜日の19:45 GMT（EST）に、計画された22.5時間の軌道ミッションの後、Ship 43の返還が行われる。\"], \"unsupported_point_indexes\": [3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e006:f04\"]}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -3157,6 +3309,44 @@
             ]
           },
           {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ルフトハンザグループ、長距離機にStarlink導入開始",
+                "summary_points": [
+                  {
+                    "text": "短距離路線での導入に続くもので、12月3日にはルフトハンザ・ドイツ航空のエアバスA350-1000型機の初号機「Deutschland」（D-AIFA）が同システムを搭載して定期便に就航しています。",
+                    "source_fact_ids": [
+                      "e003:f01",
+                      "e003:f02",
+                      "e003:f03",
+                      "e003:f04",
+                      "e003:f05",
+                      "e003:f06",
+                      "e003:f07",
+                      "e003:f08",
+                      "e003:f09",
+                      "e003:f10",
+                      "e003:f11",
+                      "e003:f12",
+                      "e003:f13",
+                      "e003:f14",
+                      "e003:f15"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "cultural_or_audience_signal",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g006",
             "decision": "publish",
             "items": [
@@ -3211,13 +3401,7 @@
             "event_id": "g005",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"SpaceX、テスラとの合併交渉終了後、インフラ拡張と設備リースで35億～40億ドルの資金調達が必要\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-          },
-          {
-            "event_id": "g003",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "segmented review: output exceeded the completion limit"
+            "reason": "each point needs Japanese text and exact source fact IDs"
           }
         ]
       }
@@ -3742,7 +3926,7 @@
             "event_id": "g016",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"SpaceX、Starshipフライト16でスーパーヘビーボンバーの初の「タワーキャッチ」に成功\", \"reasons\": [\"invalid_summary_point\", \"unsupported_summary_point\"], \"unsupported_facts\": [\"エロン・マスク氏の会社は、以前にフライト16の代替打ち上げ日として12月21日、12月22日、1月4日が利用可能であると述べていた。\"], \"unsupported_point_indexes\": [3], \"invalid_summary_points\": [{\"point\": 3, \"text\": \"SpaceXは来世代のスターシップロケットのテスト飛行を12月20日に1日遅らせ、予定された打ち上げ窓の数分前に宇宙船の両段階を機械的なアームでキャッチしようとする同社の試みを遅らせた。\", \"reason\": \"no_material_fact_after_normalization\"}, {\"point\": 5, \"text\": \"SpaceXは11月に、ロケットの上段の最初の「キャッチ」を歴史的なものにし、そのコンポーネントはテキサス州サウススターベースの打ち上げタワー上の機械的なアームの間に収まった。\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f07\", \"e001:f09\", \"e001:f11\", \"e001:f15\"]}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -4776,9 +4960,218 @@
         "events": [
           {
             "event_id": "g002",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g002\": [\"e007:f02\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "世界銀行、中国の2026年GDP成長予測を4.5%に引き上げ、2027年は4.3%と下方修正",
+                "summary_points": [
+                  {
+                    "text": "世界銀行は、2026年の中国の経済成長予測を4.5%に引き上げ、7月の推計より0.1ポイント上方修正した。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e002:f02",
+                      "e003:f01",
+                      "e004:f01",
+                      "e005:f01",
+                      "e009:f02",
+                      "e010:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002",
+                      "e003",
+                      "e004",
+                      "e005",
+                      "e009",
+                      "e010"
+                    ]
+                  },
+                  {
+                    "text": "世界銀行は、2027年の成長予測を4.3%に、2028年を4.2%に緩和すると予想している。",
+                    "source_fact_ids": [
+                      "e001:f03",
+                      "e002:f20",
+                      "e004:f04",
+                      "e005:f12",
+                      "e006:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002",
+                      "e004",
+                      "e005",
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "第3四半期の実質GDPは前年比4.5%となり、第2四半期の4.3%から加速した。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e004:f03",
+                      "e005:f04",
+                      "e007:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e004",
+                      "e005",
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "高技術製造品の輸出は前年比48.5%増と急増し、対照的に衣料品・玩具などの伝統的な輸出は12.6%増にとどまった。",
+                    "source_fact_ids": [
+                      "e005:f06",
+                      "e005:f07"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "世界銀行は、AI関連製品やクリーンエネルギー製品への需要が高まったことにより、純輸出の寄与が増大したと指摘している。",
+                    "source_fact_ids": [
+                      "e001:f06",
+                      "e004:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "しかし、世界銀行は外部需要の減退と国内経済課題の継続により、今後数年は成長が鈍化すると予想している。世界銀行は7月の推計より2026年の成長予測を0.1ポイント引き上げた。",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "世界銀行は、2026年1月から10月までの間、地方自治体の資本支出が前年同期比6.6%減少したと報告した。",
+                    "source_fact_ids": [
+                      "e001:f18"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "最新の予測は、世界第2位の経済大国に対する複合的な状況を強調している。強力な技術輸出が成長を支えているが、家計支出の低迷、不動産セクターの課題、不透明な世界的需要が依然として大きな課題となっている。",
+                    "source_fact_ids": [
+                      "e001:f27"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "2026年2月25日、東中国の浙江省義烏市の吉利自動車のリンク電気自動車工場の溶接組立ラインでロボットが作業している。",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "深センに拠点を置く中国発展研究院の上級研究員の宋丁氏は、新エネルギーおよびAI産業の急速な拡大を指摘し、中国の経済成長は世界銀行の4.5%という推計を上回る可能性があると、『グローバル・タイムズ』の取材に答えた。",
+                    "source_fact_ids": [
+                      "e002:f08"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "2026年の前11ヶ月間、小売売上は1%増加した。自動車を除く販売はやや良好で、1月から消費者信頼度と家計所得に対する不確実性が、家計の予防的貯蓄削減を助ける政策の有効性を制限する可能性がある。世界銀行は以前、社会保護を強化して家計の予防的貯蓄を減らすことの重要性を強調してきた。同機関は2026年7月の経済更新レポートで、福祉給付の改善と社会保険の対象層の拡大を推奨した。中国の金融当局は、国内経済の支援と金融への懸念のバランスを維持し続けている。月曜日、中国は2027年の経済対策を準備する中、国内需要が依然として中心となるため、ベンチマーク貸出金利を19ヶ月連続で変更しないことを決定した。財政支援、雇用条件の改善、不動産市場の安定化は経済を強化できる。さらに、国際的な貿易制限の強化や世界的な技術投資の減少は、輸出志向の企業に新たな障害をもたらす可能性がある。世界銀行の最新の評価は、中国の経済パフォーマンスが、工業競争力をより持続可能な家計支出、投資、国内需要に変換する能力にますます依存することを示唆している。",
+                    "source_fact_ids": [
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "このイニシアチブは、第15次五カ年計画（2026-2030）の下で中国が現代的なインフラシステムを構築する取り組みの一部であり、従来のインフラをアップグレードし、新しいネットワークを開発することを目的としている。",
+                    "source_fact_ids": [
+                      "e004:f11"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "北京で12月21日に発表された最新の『中国経済更新』によると、世界銀行は2028年までサービスセクターがより広範な経済を上回ると予想しており、技術主導の経済活動への徐々なシフトを示している。",
+                    "source_fact_ids": [
+                      "e005:f03"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "世界銀行はまた、2028年までの年間成長率5%というサービス産業の見通しを改善した。",
+                    "source_fact_ids": [
+                      "e005:f08"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "物価面では、世界銀行は2026年の消費者インフレ予測を1.1%のまま維持し、以前のレポートの1.5%から2027年の予測を1.3%に引き下げた。",
+                    "source_fact_ids": [
+                      "e006:f03"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "北京、12月21日（サナ）世界銀行は、国内需要の持続的な弱さにもかかわらず、先進技術への投資とレジリエントな輸出が予想を上回る第3四半期の成長を理由に、月曜日、中国の2026年の経済成長予測を4.5%に引き上げた。",
+                    "source_fact_ids": [
+                      "e007:f02"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "国内需要は財政支援の強化のおかげで多少増加する可能性があるが、今後2年間の民間消費成長は4.2～4.3%と予測されている。",
+                    "source_fact_ids": [
+                      "e008:f08"
+                    ],
+                    "evidence_ids": [
+                      "e008"
+                    ]
+                  },
+                  {
+                    "text": "この更新は、世界銀行の2026年の東アジア・太平洋地域の成長率4.5%という10月の予測に続き、人工知能への世界的投資を支える要因としてハイテク輸出が強調されたものである。",
+                    "source_fact_ids": [
+                      "e009:f05"
+                    ],
+                    "evidence_ids": [
+                      "e009"
+                    ]
+                  },
+                  {
+                    "text": "世界銀行は、第3四半期の成長が予想を上回り、先端技術への投資と国内需要の持続的な弱さにもかかわらず輸出が強靭であったことを理由に、中国の2026年の経済成長予測を4.5%に引き上げた。",
+                    "source_fact_ids": [
+                      "e007:f02"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -5762,19 +6155,19 @@
             "event_id": "g020",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g020\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g020\", \"title\": \"米国、中国向けAI半導体輸出規制を強化する法案を成立へ、Intelが中国向けAIチップ購入契約を締結\", \"reasons\": [\"unsupported_summary_point\", \"unknown_topic_value\"], \"unsupported_facts\": [\"中国の3社が取引を結び、ByteDance、Alibaba、Tencentの合計2万台以上の契約が成立したとみられ、総額は160億ドルから220億ドルと推定される。\", \"価格は1枚あたり8000ドルから11000ドルで、Nvidiaのチップ製品の11100ドルより低い。\"], \"unsupported_point_indexes\": [1, 4], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f08\"]}], \"unpublishable_items\": []}"
-          },
-          {
-            "event_id": "g021",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g021\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g021\", \"title\": \"プーチン大統領、カラサウェイ・ガス田の生産開始を承認\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\"], \"unsupported_facts\": [\"副首相アレクサンダー・ノワクは式典で、ロシアの天然ガス輸出は今年、2%増の155億立方メートルになると予想していると述べた。\"], \"unsupported_point_indexes\": [3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f01\", \"e004:f03\", \"e004:f05\", \"e004:f10\"]}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g022",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g022\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g022\", \"title\": \"Lam Research、アリゾナ州立大学とカリフォルニア大学バークレー校に5年間で2500万ドル超の投資\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\"], \"unsupported_facts\": [\"[e001:f10] Lamは5年間で2500万米ドル以上を寄付し、Semiverse Solutions仮想製造プラットフォーム（SEMulator3Dを含む）をエンジニアリングカレッジに提供し、高度半導体製造に関する研究と教育を行う。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
+          },
+          {
+            "event_id": "g021",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -5874,13 +6267,13 @@
             "event_id": "g024",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g024\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g024\", \"title\": \"世界銀行、中国の2026年成長予測を4.5%に引き上げ\", \"reasons\": [\"macro_subject_relevance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g023",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g023\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g023\", \"title\": \"カンボジアとインド、投資条約草案の進捗確認と貿易拡大を発表\", \"reasons\": [\"invalid_summary_point\", \"unsupported_summary_point\", \"title_copy\", \"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [\"2025–26会計年度に、二国間貿易は36％以上増加し、406.78百万米ドルとなった。\"], \"unsupported_point_indexes\": [1], \"invalid_summary_points\": [{\"point\": 1, \"text\": \"2026年12月16日、カンボジアの副首相Sun Chantholとインド大使Vanlalvawna Bawitlungは、投資条約の草案の進捗を確認し、協定の署名に向けたコミットメントを再確認した。\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f02\", \"e002:f18\", \"e002:f37\"]}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -6039,13 +6432,13 @@
             "event_id": "g029",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g029\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g029\", \"title\": \"米国上院、AIチップ輸出規制強化法案を全会一致で可決\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           },
           {
             "event_id": "g030",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g030\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g030\", \"title\": \"ジョシュ・ホーウェル上院議員が中国向けAIチップ輸出禁止法案を提出\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f15\"]}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }

@@ -2005,6 +2005,57 @@
       }
     },
     {
+      "watch_topic_id": "enterprise_infrastructure",
+      "title": "OpenAI、AIデータセンター向け電力調達・発電計画強化のためエネルギー取引専門家を採用",
+      "summary": "OpenAIは、AIデータセンターの拡大に伴う電力確保のためにエネルギー取引担当者、交渉担当者、エンジニアをチームとして採用している 同社は電力会社と協調し、供給契約を結び、専用発電所を計画し、市場価格リスクを管理する専門能力を構築している PwCは、データセンターへの投資は2050年までに世界全体で31.6兆ドルに達すると推計している。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-23",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-014107522b33-2026-12-23.html",
+        "sources": [
+          {
+            "label": "hr.economictimes.indiatimes.com",
+            "url": "https://hr.economictimes.indiatimes.com/news/industry/nvidia-openai-and-other-tech-giants-hire-energy-traders-to-power-expanding-ai-data-centres/136950520"
+          }
+        ],
+        "summary": "OpenAIは、AIデータセンターの拡大に伴う電力確保のためにエネルギー取引担当者、交渉担当者、エンジニアをチームとして採用している 同社は電力会社と協調し、供給契約を結び、専用発電所を計画し、市場価格リスクを管理する専門能力を構築している PwCは、データセンターへの投資は2050年までに世界全体で31.6兆ドルに達すると推計している。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIは、AIデータセンターの拡大に伴う電力確保のためにエネルギー取引担当者、交渉担当者、エンジニアをチームとして採用している",
+            "同社は電力会社と協調し、供給契約を結び、専用発電所を計画し、市場価格リスクを管理する専門能力を構築している",
+            "PwCは、データセンターへの投資は2050年までに世界全体で31.6兆ドルに達すると推計している。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIは、AIデータセンターの拡大に伴う電力確保のためにエネルギー取引担当者、交渉担当者、エンジニアをチームとして採用している",
+              "source_urls": [
+                "https://hr.economictimes.indiatimes.com/news/industry/nvidia-openai-and-other-tech-giants-hire-energy-traders-to-power-expanding-ai-data-centres/136950520"
+              ]
+            },
+            {
+              "fact": "同社は電力会社と協調し、供給契約を結び、専用発電所を計画し、市場価格リスクを管理する専門能力を構築している",
+              "source_urls": [
+                "https://hr.economictimes.indiatimes.com/news/industry/nvidia-openai-and-other-tech-giants-hire-energy-traders-to-power-expanding-ai-data-centres/136950520"
+              ]
+            },
+            {
+              "fact": "PwCは、データセンターへの投資は2050年までに世界全体で31.6兆ドルに達すると推計している。",
+              "source_urls": [
+                "https://hr.economictimes.indiatimes.com/news/industry/nvidia-openai-and-other-tech-giants-hire-energy-traders-to-power-expanding-ai-data-centres/136950520"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-23"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "domestic_services",
       "title": "ソフトバンクと大和ハウス工業、建設業向けフィジカルAIの共同開発を開始",
       "summary": "ソフトバンクと大和ハウス工業は、建設業界の課題解決に向け、AIやGPU、通信ネットワークなどの技術基盤と大和ハウス工業の施工技術・知見を組み合わせた建設業向けフィジカルAIの共同開発を開始します。 2026年12月22日から、施工業務の自動化に関する共同検証を開始します。 本検証では、内装工事の床パネルを支える支柱の接着剤塗布および設置作業を対象に、国産ヒューマノイドロボットを用いて、シミュレーション環境と実際の作業環境の両方でデータ収集や成功率の評価を行い、AIモデルの学習・開発に取り組みます。",
@@ -2116,6 +2167,92 @@
           ],
           "source_dates": [
             "2026-12-22"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "regional_production",
+      "title": "ホンダ、四竈真人新社長が掲げる経営課題は「4輪事業の成長軌道復帰」",
+      "summary": "四竈真人（しかま・まひと）が12月10日の社長交代会見で、2027年4月の社長昇格を明言した 新社長として取り組むべきホンダの経営課題は、低収益にあえぐ4輪事業を再び成長軌道に乗せることである 26年3月期は2輪事業がインドなどで販売台数を伸ばし、営業利益7319億円と過去最高を連続更新した 4輪事業は電気自動車（EV）開発にかかる巨額費用を計上し、1兆4111億円の営業損失に陥った 連結業績では4143億円の営業損失と1957年の上場以来初の赤字決算となった 過去10年を振り返ると、4輪事業の営業利益が2輪事業を上回ったのはわずかに3回に過ぎない 営業利益率で見ても4輪は2度の営業赤字に沈み、黒字の年も営業利益率1％台が4回と収益性の低下が目立つ シェア4割を握り世界トップの2輪事業は、営業利益率20％台も視界に入る水準となっている",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-12-21",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-017275330ec2-2026-12-23.html",
+        "sources": [
+          {
+            "label": "toyokeizai.net",
+            "url": "https://toyokeizai.net/articles/-/967973?display=b"
+          }
+        ],
+        "summary": "四竈真人（しかま・まひと）が12月10日の社長交代会見で、2027年4月の社長昇格を明言した 新社長として取り組むべきホンダの経営課題は、低収益にあえぐ4輪事業を再び成長軌道に乗せることである 26年3月期は2輪事業がインドなどで販売台数を伸ばし、営業利益7319億円と過去最高を連続更新した 4輪事業は電気自動車（EV）開発にかかる巨額費用を計上し、1兆4111億円の営業損失に陥った 連結業績では4143億円の営業損失と1957年の上場以来初の赤字決算となった 過去10年を振り返ると、4輪事業の営業利益が2輪事業を上回ったのはわずかに3回に過ぎない 営業利益率で見ても4輪は2度の営業赤字に沈み、黒字の年も営業利益率1％台が4回と収益性の低下が目立つ シェア4割を握り世界トップの2輪事業は、営業利益率20％台も視界に入る水準となっている",
+        "summary_basis": {
+          "confirmed_facts": [
+            "四竈真人（しかま・まひと）が12月10日の社長交代会見で、2027年4月の社長昇格を明言した",
+            "新社長として取り組むべきホンダの経営課題は、低収益にあえぐ4輪事業を再び成長軌道に乗せることである",
+            "26年3月期は2輪事業がインドなどで販売台数を伸ばし、営業利益7319億円と過去最高を連続更新した",
+            "4輪事業は電気自動車（EV）開発にかかる巨額費用を計上し、1兆4111億円の営業損失に陥った",
+            "連結業績では4143億円の営業損失と1957年の上場以来初の赤字決算となった",
+            "過去10年を振り返ると、4輪事業の営業利益が2輪事業を上回ったのはわずかに3回に過ぎない",
+            "営業利益率で見ても4輪は2度の営業赤字に沈み、黒字の年も営業利益率1％台が4回と収益性の低下が目立つ",
+            "シェア4割を握り世界トップの2輪事業は、営業利益率20％台も視界に入る水準となっている"
+          ],
+          "fact_sources": [
+            {
+              "fact": "四竈真人（しかま・まひと）が12月10日の社長交代会見で、2027年4月の社長昇格を明言した",
+              "source_urls": [
+                "https://toyokeizai.net/articles/-/967973?display=b"
+              ]
+            },
+            {
+              "fact": "新社長として取り組むべきホンダの経営課題は、低収益にあえぐ4輪事業を再び成長軌道に乗せることである",
+              "source_urls": [
+                "https://toyokeizai.net/articles/-/967973?display=b"
+              ]
+            },
+            {
+              "fact": "26年3月期は2輪事業がインドなどで販売台数を伸ばし、営業利益7319億円と過去最高を連続更新した",
+              "source_urls": [
+                "https://toyokeizai.net/articles/-/967973?display=b"
+              ]
+            },
+            {
+              "fact": "4輪事業は電気自動車（EV）開発にかかる巨額費用を計上し、1兆4111億円の営業損失に陥った",
+              "source_urls": [
+                "https://toyokeizai.net/articles/-/967973?display=b"
+              ]
+            },
+            {
+              "fact": "連結業績では4143億円の営業損失と1957年の上場以来初の赤字決算となった",
+              "source_urls": [
+                "https://toyokeizai.net/articles/-/967973?display=b"
+              ]
+            },
+            {
+              "fact": "過去10年を振り返ると、4輪事業の営業利益が2輪事業を上回ったのはわずかに3回に過ぎない",
+              "source_urls": [
+                "https://toyokeizai.net/articles/-/967973?display=b"
+              ]
+            },
+            {
+              "fact": "営業利益率で見ても4輪は2度の営業赤字に沈み、黒字の年も営業利益率1％台が4回と収益性の低下が目立つ",
+              "source_urls": [
+                "https://toyokeizai.net/articles/-/967973?display=b"
+              ]
+            },
+            {
+              "fact": "シェア4割を握り世界トップの2輪事業は、営業利益率20％台も視界に入る水準となっている",
+              "source_urls": [
+                "https://toyokeizai.net/articles/-/967973?display=b"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-21"
           ]
         }
       }
@@ -2875,6 +3012,43 @@
           ],
           "source_dates": [
             "2026-12-22"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "starship_status",
+      "title": "ルフトハンザグループ、長距離機にStarlink導入開始",
+      "summary": "短距離路線での導入に続くもので、12月3日にはルフトハンザ・ドイツ航空のエアバスA350-1000型機の初号機「Deutschland」（D-AIFA）が同システムを搭載して定期便に就航しています。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-21",
+      "topic_value_class": "cultural_or_audience_signal",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-f1e50525fcfd-2026-12-23.html",
+        "sources": [
+          {
+            "label": "sky-budget.com",
+            "url": "https://sky-budget.com/2026/12/21/lufthansa-group-begins-rolling-out-starlink-on-long-haul-aircraft/"
+          }
+        ],
+        "summary": "短距離路線での導入に続くもので、12月3日にはルフトハンザ・ドイツ航空のエアバスA350-1000型機の初号機「Deutschland」（D-AIFA）が同システムを搭載して定期便に就航しています。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "短距離路線での導入に続くもので、12月3日にはルフトハンザ・ドイツ航空のエアバスA350-1000型機の初号機「Deutschland」（D-AIFA）が同システムを搭載して定期便に就航しています。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "短距離路線での導入に続くもので、12月3日にはルフトハンザ・ドイツ航空のエアバスA350-1000型機の初号機「Deutschland」（D-AIFA）が同システムを搭載して定期便に就航しています。",
+              "source_urls": [
+                "https://sky-budget.com/2026/12/21/lufthansa-group-begins-rolling-out-starlink-on-long-haul-aircraft/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-21"
           ]
         }
       }
@@ -4578,6 +4752,290 @@
       }
     },
     {
+      "watch_topic_id": "india_macro_policy",
+      "title": "世界銀行、中国の2026年GDP成長予測を4.5%に引き上げ、2027年は4.3%と下方修正",
+      "summary": "世界銀行は、2026年の中国の経済成長予測を4.5%に引き上げ、7月の推計より0.1ポイント上方修正した。 世界銀行は、2027年の成長予測を4.3%に、2028年を4.2%に緩和すると予想している。 第3四半期の実質GDPは前年比4.5%となり、第2四半期の4.3%から加速した。 高技術製造品の輸出は前年比48.5%増と急増し、対照的に衣料品・玩具などの伝統的な輸出は12.6%増にとどまった。 世界銀行は、AI関連製品やクリーンエネルギー製品への需要が高まったことにより、純輸出の寄与が増大したと指摘している。 しかし、世界銀行は外部需要の減退と国内経済課題の継続により、今後数年は成長が鈍化すると予想している。 世界銀行は7月の推計より2026年の成長予測を0.1ポイント引き上げた。 世界銀行は、2026年1月から10月までの間、地方自治体の資本支出が前年同期比6.6%減少したと報告した。 最新の予測は、世界第2位の経済大国に対する複合的な状況を強調している。 強力な技術輸出が成長を支えているが、家計支出の低迷、不動産セクターの課題、不透明な世界的需要が依然として大きな課題となっている。 2026年2月25日、東中国の浙江省義烏市の吉利自動車のリンク電気自動車工場の溶接組立ラインでロボットが作業している。 深センに拠点を置く中国発展研究院の上級研究員の宋丁氏は、新エネルギーおよびAI産業の急速な拡大を指摘し、中国の経済成長は世界銀行の4.5%という推計を上回る可能性があると、『グローバル・タイムズ』の取材に答えた。 2026年の前11ヶ月間、小売売上は1%増加した。 自動車を除く販売はやや良好で、1月から消費者信頼度と家計所得に対する不確実性が、家計の予防的貯蓄削減を助ける政策の有効性を制限する可能性がある。 世界銀行は以前、社会保護を強化して家計の予防的貯蓄を減らすことの重要性を強調してきた。 同機関は2026年7月の経済更新レポートで、福祉給付の改善と社会保険の対象層の拡大を推奨した。 中国の金融当局は、国内経済の支援と金融への懸念のバランスを維持し続けている。 月曜日、中国は2027年の経済対策を準備する中、国内需要が依然として中心となるため、ベンチマーク貸出金利を19ヶ月連続で変更しないことを決定した。 財政支援、雇用条件の改善、不動産市場の安定化は経済を強化できる。 さらに、国際的な貿易制限の強化や世界的な技術投資の減少は、輸出志向の企業に新たな障害をもたらす可能性がある。 世界銀行の最新の評価は、中国の経済パフォーマンスが、工業競争力をより持続可能な家計支出、投資、国内需要に変換する能力にますます依存することを示唆している。 このイニシアチブは、第15次五カ年計画（2026-2030）の下で中国が現代的なインフラシステムを構築する取り組みの一部であり、従来のインフラをアップグレードし、新しいネットワークを開発することを目的としている。 北京で12月21日に発表された最新の『中国経済更新』によると、世界銀行は2028年までサービスセクターがより広範な経済を上回ると予想しており、技術主導の経済活動への徐々なシフトを示している。 世界銀行はまた、2028年までの年間成長率5%というサービス産業の見通しを改善した。 物価面では、世界銀行は2026年の消費者インフレ予測を1.1%のまま維持し、以前のレポートの1.5%から2027年の予測を1.3%に引き下げた。 北京、12月21日（サナ）世界銀行は、国内需要の持続的な弱さにもかかわらず、先進技術への投資とレジリエントな輸出が予想を上回る第3四半期の成長を理由に、月曜日、中国の2026年の経済成長予測を4.5%に引き上げた。 国内需要は財政支援の強化のおかげで多少増加する可能性があるが、今後2年間の民間消費成長は4.2～4.3%と予測されている。 この更新は、世界銀行の2026年の東アジア・太平洋地域の成長率4.5%という10月の予測に続き、人工知能への世界的投資を支える要因としてハイテク輸出が強調されたものである。 世界銀行は、第3四半期の成長が予想を上回り、先端技術への投資と国内需要の持続的な弱さにもかかわらず輸出が強靭であったことを理由に、中国の2026年の経済成長予測を4.5%に引き上げた。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-22",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-4cb6611fbcb3-2026-12-23.html",
+        "sources": [
+          {
+            "label": "english.dainikjagranmpcg.com",
+            "url": "https://english.dainikjagranmpcg.com/business/world-bank-raises-china%E2%80%99s-2026-growth-forecast-to-45-sees/article-52965"
+          },
+          {
+            "label": "globaltimes.cn",
+            "url": "https://www.globaltimes.cn/page/202612/1376619.shtml"
+          },
+          {
+            "label": "mx.ibtimes.com",
+            "url": "https://mx.ibtimes.com/world-bank-china-growth-forecast-2026-8033"
+          },
+          {
+            "label": "yicaiglobal.com",
+            "url": "https://www.yicaiglobal.com/news/world-bank-raises-chinas-2026-gdp-growth-forecast-to-45-on-strong-tech-exports"
+          },
+          {
+            "label": "equitypandit.com",
+            "url": "https://www.equitypandit.com/world-bank-raises-chinas-2026-gdp-growth-forecast-to-4-5/"
+          },
+          {
+            "label": "tokenpost.com",
+            "url": "https://www.tokenpost.com/news/business/80194"
+          },
+          {
+            "label": "finance.biggo.com",
+            "url": "https://finance.biggo.com/news/8abdda2a-2757-48c2-8368-2cc069091e81"
+          },
+          {
+            "label": "tradingview.com",
+            "url": "https://www.tradingview.com/news/seekingalpha:69a8bb2be094b:0-world-bank-raises-china-s-2026-gdp-growth-forecast-to-4-5-keeps-2027-2028-unchanged/"
+          },
+          {
+            "label": "sana.sy",
+            "url": "https://sana.sy/en/economic/2370291/"
+          },
+          {
+            "label": "ua.news",
+            "url": "https://ua.news/en/dovkolo-svitu/svitovii-bank-pidvishchiv-prognoz-zrostannia-kitaiu-do-4-5-u-2026-rotsi-anadolu"
+          }
+        ],
+        "summary": "世界銀行は、2026年の中国の経済成長予測を4.5%に引き上げ、7月の推計より0.1ポイント上方修正した。 世界銀行は、2027年の成長予測を4.3%に、2028年を4.2%に緩和すると予想している。 第3四半期の実質GDPは前年比4.5%となり、第2四半期の4.3%から加速した。 高技術製造品の輸出は前年比48.5%増と急増し、対照的に衣料品・玩具などの伝統的な輸出は12.6%増にとどまった。 世界銀行は、AI関連製品やクリーンエネルギー製品への需要が高まったことにより、純輸出の寄与が増大したと指摘している。 しかし、世界銀行は外部需要の減退と国内経済課題の継続により、今後数年は成長が鈍化すると予想している。 世界銀行は7月の推計より2026年の成長予測を0.1ポイント引き上げた。 世界銀行は、2026年1月から10月までの間、地方自治体の資本支出が前年同期比6.6%減少したと報告した。 最新の予測は、世界第2位の経済大国に対する複合的な状況を強調している。 強力な技術輸出が成長を支えているが、家計支出の低迷、不動産セクターの課題、不透明な世界的需要が依然として大きな課題となっている。 2026年2月25日、東中国の浙江省義烏市の吉利自動車のリンク電気自動車工場の溶接組立ラインでロボットが作業している。 深センに拠点を置く中国発展研究院の上級研究員の宋丁氏は、新エネルギーおよびAI産業の急速な拡大を指摘し、中国の経済成長は世界銀行の4.5%という推計を上回る可能性があると、『グローバル・タイムズ』の取材に答えた。 2026年の前11ヶ月間、小売売上は1%増加した。 自動車を除く販売はやや良好で、1月から消費者信頼度と家計所得に対する不確実性が、家計の予防的貯蓄削減を助ける政策の有効性を制限する可能性がある。 世界銀行は以前、社会保護を強化して家計の予防的貯蓄を減らすことの重要性を強調してきた。 同機関は2026年7月の経済更新レポートで、福祉給付の改善と社会保険の対象層の拡大を推奨した。 中国の金融当局は、国内経済の支援と金融への懸念のバランスを維持し続けている。 月曜日、中国は2027年の経済対策を準備する中、国内需要が依然として中心となるため、ベンチマーク貸出金利を19ヶ月連続で変更しないことを決定した。 財政支援、雇用条件の改善、不動産市場の安定化は経済を強化できる。 さらに、国際的な貿易制限の強化や世界的な技術投資の減少は、輸出志向の企業に新たな障害をもたらす可能性がある。 世界銀行の最新の評価は、中国の経済パフォーマンスが、工業競争力をより持続可能な家計支出、投資、国内需要に変換する能力にますます依存することを示唆している。 このイニシアチブは、第15次五カ年計画（2026-2030）の下で中国が現代的なインフラシステムを構築する取り組みの一部であり、従来のインフラをアップグレードし、新しいネットワークを開発することを目的としている。 北京で12月21日に発表された最新の『中国経済更新』によると、世界銀行は2028年までサービスセクターがより広範な経済を上回ると予想しており、技術主導の経済活動への徐々なシフトを示している。 世界銀行はまた、2028年までの年間成長率5%というサービス産業の見通しを改善した。 物価面では、世界銀行は2026年の消費者インフレ予測を1.1%のまま維持し、以前のレポートの1.5%から2027年の予測を1.3%に引き下げた。 北京、12月21日（サナ）世界銀行は、国内需要の持続的な弱さにもかかわらず、先進技術への投資とレジリエントな輸出が予想を上回る第3四半期の成長を理由に、月曜日、中国の2026年の経済成長予測を4.5%に引き上げた。 国内需要は財政支援の強化のおかげで多少増加する可能性があるが、今後2年間の民間消費成長は4.2～4.3%と予測されている。 この更新は、世界銀行の2026年の東アジア・太平洋地域の成長率4.5%という10月の予測に続き、人工知能への世界的投資を支える要因としてハイテク輸出が強調されたものである。 世界銀行は、第3四半期の成長が予想を上回り、先端技術への投資と国内需要の持続的な弱さにもかかわらず輸出が強靭であったことを理由に、中国の2026年の経済成長予測を4.5%に引き上げた。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "世界銀行は、2026年の中国の経済成長予測を4.5%に引き上げ、7月の推計より0.1ポイント上方修正した。",
+            "世界銀行は、2027年の成長予測を4.3%に、2028年を4.2%に緩和すると予想している。",
+            "第3四半期の実質GDPは前年比4.5%となり、第2四半期の4.3%から加速した。",
+            "高技術製造品の輸出は前年比48.5%増と急増し、対照的に衣料品・玩具などの伝統的な輸出は12.6%増にとどまった。",
+            "世界銀行は、AI関連製品やクリーンエネルギー製品への需要が高まったことにより、純輸出の寄与が増大したと指摘している。",
+            "しかし、世界銀行は外部需要の減退と国内経済課題の継続により、今後数年は成長が鈍化すると予想している。",
+            "世界銀行は7月の推計より2026年の成長予測を0.1ポイント引き上げた。",
+            "世界銀行は、2026年1月から10月までの間、地方自治体の資本支出が前年同期比6.6%減少したと報告した。",
+            "最新の予測は、世界第2位の経済大国に対する複合的な状況を強調している。",
+            "強力な技術輸出が成長を支えているが、家計支出の低迷、不動産セクターの課題、不透明な世界的需要が依然として大きな課題となっている。",
+            "2026年2月25日、東中国の浙江省義烏市の吉利自動車のリンク電気自動車工場の溶接組立ラインでロボットが作業している。",
+            "深センに拠点を置く中国発展研究院の上級研究員の宋丁氏は、新エネルギーおよびAI産業の急速な拡大を指摘し、中国の経済成長は世界銀行の4.5%という推計を上回る可能性があると、『グローバル・タイムズ』の取材に答えた。",
+            "2026年の前11ヶ月間、小売売上は1%増加した。",
+            "自動車を除く販売はやや良好で、1月から消費者信頼度と家計所得に対する不確実性が、家計の予防的貯蓄削減を助ける政策の有効性を制限する可能性がある。",
+            "世界銀行は以前、社会保護を強化して家計の予防的貯蓄を減らすことの重要性を強調してきた。",
+            "同機関は2026年7月の経済更新レポートで、福祉給付の改善と社会保険の対象層の拡大を推奨した。",
+            "中国の金融当局は、国内経済の支援と金融への懸念のバランスを維持し続けている。",
+            "月曜日、中国は2027年の経済対策を準備する中、国内需要が依然として中心となるため、ベンチマーク貸出金利を19ヶ月連続で変更しないことを決定した。",
+            "財政支援、雇用条件の改善、不動産市場の安定化は経済を強化できる。",
+            "さらに、国際的な貿易制限の強化や世界的な技術投資の減少は、輸出志向の企業に新たな障害をもたらす可能性がある。",
+            "世界銀行の最新の評価は、中国の経済パフォーマンスが、工業競争力をより持続可能な家計支出、投資、国内需要に変換する能力にますます依存することを示唆している。",
+            "このイニシアチブは、第15次五カ年計画（2026-2030）の下で中国が現代的なインフラシステムを構築する取り組みの一部であり、従来のインフラをアップグレードし、新しいネットワークを開発することを目的としている。",
+            "北京で12月21日に発表された最新の『中国経済更新』によると、世界銀行は2028年までサービスセクターがより広範な経済を上回ると予想しており、技術主導の経済活動への徐々なシフトを示している。",
+            "世界銀行はまた、2028年までの年間成長率5%というサービス産業の見通しを改善した。",
+            "物価面では、世界銀行は2026年の消費者インフレ予測を1.1%のまま維持し、以前のレポートの1.5%から2027年の予測を1.3%に引き下げた。",
+            "北京、12月21日（サナ）世界銀行は、国内需要の持続的な弱さにもかかわらず、先進技術への投資とレジリエントな輸出が予想を上回る第3四半期の成長を理由に、月曜日、中国の2026年の経済成長予測を4.5%に引き上げた。",
+            "国内需要は財政支援の強化のおかげで多少増加する可能性があるが、今後2年間の民間消費成長は4.2～4.3%と予測されている。",
+            "この更新は、世界銀行の2026年の東アジア・太平洋地域の成長率4.5%という10月の予測に続き、人工知能への世界的投資を支える要因としてハイテク輸出が強調されたものである。",
+            "世界銀行は、第3四半期の成長が予想を上回り、先端技術への投資と国内需要の持続的な弱さにもかかわらず輸出が強靭であったことを理由に、中国の2026年の経済成長予測を4.5%に引き上げた。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "世界銀行は、2026年の中国の経済成長予測を4.5%に引き上げ、7月の推計より0.1ポイント上方修正した。",
+              "source_urls": [
+                "https://english.dainikjagranmpcg.com/business/world-bank-raises-china%E2%80%99s-2026-growth-forecast-to-45-sees/article-52965",
+                "https://www.globaltimes.cn/page/202612/1376619.shtml",
+                "https://mx.ibtimes.com/world-bank-china-growth-forecast-2026-8033",
+                "https://www.yicaiglobal.com/news/world-bank-raises-chinas-2026-gdp-growth-forecast-to-45-on-strong-tech-exports",
+                "https://www.equitypandit.com/world-bank-raises-chinas-2026-gdp-growth-forecast-to-4-5/",
+                "https://www.tokenpost.com/news/business/80194",
+                "https://finance.biggo.com/news/8abdda2a-2757-48c2-8368-2cc069091e81"
+              ]
+            },
+            {
+              "fact": "世界銀行は、2027年の成長予測を4.3%に、2028年を4.2%に緩和すると予想している。",
+              "source_urls": [
+                "https://english.dainikjagranmpcg.com/business/world-bank-raises-china%E2%80%99s-2026-growth-forecast-to-45-sees/article-52965",
+                "https://www.globaltimes.cn/page/202612/1376619.shtml",
+                "https://www.yicaiglobal.com/news/world-bank-raises-chinas-2026-gdp-growth-forecast-to-45-on-strong-tech-exports",
+                "https://www.equitypandit.com/world-bank-raises-chinas-2026-gdp-growth-forecast-to-4-5/",
+                "https://www.tradingview.com/news/seekingalpha:69a8bb2be094b:0-world-bank-raises-china-s-2026-gdp-growth-forecast-to-4-5-keeps-2027-2028-unchanged/"
+              ]
+            },
+            {
+              "fact": "第3四半期の実質GDPは前年比4.5%となり、第2四半期の4.3%から加速した。",
+              "source_urls": [
+                "https://english.dainikjagranmpcg.com/business/world-bank-raises-china%E2%80%99s-2026-growth-forecast-to-45-sees/article-52965",
+                "https://www.yicaiglobal.com/news/world-bank-raises-chinas-2026-gdp-growth-forecast-to-45-on-strong-tech-exports",
+                "https://www.equitypandit.com/world-bank-raises-chinas-2026-gdp-growth-forecast-to-4-5/",
+                "https://sana.sy/en/economic/2370291/"
+              ]
+            },
+            {
+              "fact": "高技術製造品の輸出は前年比48.5%増と急増し、対照的に衣料品・玩具などの伝統的な輸出は12.6%増にとどまった。",
+              "source_urls": [
+                "https://www.equitypandit.com/world-bank-raises-chinas-2026-gdp-growth-forecast-to-4-5/"
+              ]
+            },
+            {
+              "fact": "世界銀行は、AI関連製品やクリーンエネルギー製品への需要が高まったことにより、純輸出の寄与が増大したと指摘している。",
+              "source_urls": [
+                "https://english.dainikjagranmpcg.com/business/world-bank-raises-china%E2%80%99s-2026-growth-forecast-to-45-sees/article-52965",
+                "https://www.yicaiglobal.com/news/world-bank-raises-chinas-2026-gdp-growth-forecast-to-45-on-strong-tech-exports"
+              ]
+            },
+            {
+              "fact": "しかし、世界銀行は外部需要の減退と国内経済課題の継続により、今後数年は成長が鈍化すると予想している。",
+              "source_urls": [
+                "https://english.dainikjagranmpcg.com/business/world-bank-raises-china%E2%80%99s-2026-growth-forecast-to-45-sees/article-52965"
+              ]
+            },
+            {
+              "fact": "世界銀行は7月の推計より2026年の成長予測を0.1ポイント引き上げた。",
+              "source_urls": [
+                "https://english.dainikjagranmpcg.com/business/world-bank-raises-china%E2%80%99s-2026-growth-forecast-to-45-sees/article-52965"
+              ]
+            },
+            {
+              "fact": "世界銀行は、2026年1月から10月までの間、地方自治体の資本支出が前年同期比6.6%減少したと報告した。",
+              "source_urls": [
+                "https://english.dainikjagranmpcg.com/business/world-bank-raises-china%E2%80%99s-2026-growth-forecast-to-45-sees/article-52965"
+              ]
+            },
+            {
+              "fact": "最新の予測は、世界第2位の経済大国に対する複合的な状況を強調している。",
+              "source_urls": [
+                "https://english.dainikjagranmpcg.com/business/world-bank-raises-china%E2%80%99s-2026-growth-forecast-to-45-sees/article-52965"
+              ]
+            },
+            {
+              "fact": "強力な技術輸出が成長を支えているが、家計支出の低迷、不動産セクターの課題、不透明な世界的需要が依然として大きな課題となっている。",
+              "source_urls": [
+                "https://english.dainikjagranmpcg.com/business/world-bank-raises-china%E2%80%99s-2026-growth-forecast-to-45-sees/article-52965"
+              ]
+            },
+            {
+              "fact": "2026年2月25日、東中国の浙江省義烏市の吉利自動車のリンク電気自動車工場の溶接組立ラインでロボットが作業している。",
+              "source_urls": [
+                "https://www.globaltimes.cn/page/202612/1376619.shtml"
+              ]
+            },
+            {
+              "fact": "深センに拠点を置く中国発展研究院の上級研究員の宋丁氏は、新エネルギーおよびAI産業の急速な拡大を指摘し、中国の経済成長は世界銀行の4.5%という推計を上回る可能性があると、『グローバル・タイムズ』の取材に答えた。",
+              "source_urls": [
+                "https://www.globaltimes.cn/page/202612/1376619.shtml"
+              ]
+            },
+            {
+              "fact": "2026年の前11ヶ月間、小売売上は1%増加した。",
+              "source_urls": [
+                "https://mx.ibtimes.com/world-bank-china-growth-forecast-2026-8033"
+              ]
+            },
+            {
+              "fact": "自動車を除く販売はやや良好で、1月から消費者信頼度と家計所得に対する不確実性が、家計の予防的貯蓄削減を助ける政策の有効性を制限する可能性がある。",
+              "source_urls": [
+                "https://mx.ibtimes.com/world-bank-china-growth-forecast-2026-8033"
+              ]
+            },
+            {
+              "fact": "世界銀行は以前、社会保護を強化して家計の予防的貯蓄を減らすことの重要性を強調してきた。",
+              "source_urls": [
+                "https://mx.ibtimes.com/world-bank-china-growth-forecast-2026-8033"
+              ]
+            },
+            {
+              "fact": "同機関は2026年7月の経済更新レポートで、福祉給付の改善と社会保険の対象層の拡大を推奨した。",
+              "source_urls": [
+                "https://mx.ibtimes.com/world-bank-china-growth-forecast-2026-8033"
+              ]
+            },
+            {
+              "fact": "中国の金融当局は、国内経済の支援と金融への懸念のバランスを維持し続けている。",
+              "source_urls": [
+                "https://mx.ibtimes.com/world-bank-china-growth-forecast-2026-8033"
+              ]
+            },
+            {
+              "fact": "月曜日、中国は2027年の経済対策を準備する中、国内需要が依然として中心となるため、ベンチマーク貸出金利を19ヶ月連続で変更しないことを決定した。",
+              "source_urls": [
+                "https://mx.ibtimes.com/world-bank-china-growth-forecast-2026-8033"
+              ]
+            },
+            {
+              "fact": "財政支援、雇用条件の改善、不動産市場の安定化は経済を強化できる。",
+              "source_urls": [
+                "https://mx.ibtimes.com/world-bank-china-growth-forecast-2026-8033"
+              ]
+            },
+            {
+              "fact": "さらに、国際的な貿易制限の強化や世界的な技術投資の減少は、輸出志向の企業に新たな障害をもたらす可能性がある。",
+              "source_urls": [
+                "https://mx.ibtimes.com/world-bank-china-growth-forecast-2026-8033"
+              ]
+            },
+            {
+              "fact": "世界銀行の最新の評価は、中国の経済パフォーマンスが、工業競争力をより持続可能な家計支出、投資、国内需要に変換する能力にますます依存することを示唆している。",
+              "source_urls": [
+                "https://mx.ibtimes.com/world-bank-china-growth-forecast-2026-8033"
+              ]
+            },
+            {
+              "fact": "このイニシアチブは、第15次五カ年計画（2026-2030）の下で中国が現代的なインフラシステムを構築する取り組みの一部であり、従来のインフラをアップグレードし、新しいネットワークを開発することを目的としている。",
+              "source_urls": [
+                "https://www.yicaiglobal.com/news/world-bank-raises-chinas-2026-gdp-growth-forecast-to-45-on-strong-tech-exports"
+              ]
+            },
+            {
+              "fact": "北京で12月21日に発表された最新の『中国経済更新』によると、世界銀行は2028年までサービスセクターがより広範な経済を上回ると予想しており、技術主導の経済活動への徐々なシフトを示している。",
+              "source_urls": [
+                "https://www.equitypandit.com/world-bank-raises-chinas-2026-gdp-growth-forecast-to-4-5/"
+              ]
+            },
+            {
+              "fact": "世界銀行はまた、2028年までの年間成長率5%というサービス産業の見通しを改善した。",
+              "source_urls": [
+                "https://www.equitypandit.com/world-bank-raises-chinas-2026-gdp-growth-forecast-to-4-5/"
+              ]
+            },
+            {
+              "fact": "物価面では、世界銀行は2026年の消費者インフレ予測を1.1%のまま維持し、以前のレポートの1.5%から2027年の予測を1.3%に引き下げた。",
+              "source_urls": [
+                "https://www.tradingview.com/news/seekingalpha:69a8bb2be094b:0-world-bank-raises-china-s-2026-gdp-growth-forecast-to-4-5-keeps-2027-2028-unchanged/"
+              ]
+            },
+            {
+              "fact": "北京、12月21日（サナ）世界銀行は、国内需要の持続的な弱さにもかかわらず、先進技術への投資とレジリエントな輸出が予想を上回る第3四半期の成長を理由に、月曜日、中国の2026年の経済成長予測を4.5%に引き上げた。",
+              "source_urls": [
+                "https://sana.sy/en/economic/2370291/"
+              ]
+            },
+            {
+              "fact": "国内需要は財政支援の強化のおかげで多少増加する可能性があるが、今後2年間の民間消費成長は4.2～4.3%と予測されている。",
+              "source_urls": [
+                "https://ua.news/en/dovkolo-svitu/svitovii-bank-pidvishchiv-prognoz-zrostannia-kitaiu-do-4-5-u-2026-rotsi-anadolu"
+              ]
+            },
+            {
+              "fact": "この更新は、世界銀行の2026年の東アジア・太平洋地域の成長率4.5%という10月の予測に続き、人工知能への世界的投資を支える要因としてハイテク輸出が強調されたものである。",
+              "source_urls": [
+                "https://www.tokenpost.com/news/business/80194"
+              ]
+            },
+            {
+              "fact": "世界銀行は、第3四半期の成長が予想を上回り、先端技術への投資と国内需要の持続的な弱さにもかかわらず輸出が強靭であったことを理由に、中国の2026年の経済成長予測を4.5%に引き上げた。",
+              "source_urls": [
+                "https://sana.sy/en/economic/2370291/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-21",
+            "2026-12-22"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "india_vietnam_markets_supply_chain",
       "title": "インド、海外投資家の追加開示義務を撤廃、中小企業向け上場制度を改定",
       "summary": "インド証券取引委員会（ＳＥＢＩ）は２２日、海外投資家に対する追加の情報開示義務を撤廃した。 追加開示義務は、アダニ・グループに投資する海外ファンドの規則違反疑惑に関する調査を受け、２０２３年８月に導入していた。 ＳＥＢＩは、株式運用資産の５０％超を単一の企業グループに投資する海外ファンドへの追加開示義務を撤廃すると説明した。 海外投資家は２５年１月から２６年１０月にかけて、インド株から５００億ドルを引き揚げた。 ＳＥＢＩは中小企業向け上場制度の変更を承認し、上場費用を引き下げ、機関投資家の参加を増やす方針を示した。 改定後の制度では、新規株式公開（ＩＰＯ）後の時価総額が１００億ルピー以下の企業は中小企業向け市場への上場が義務付けられる。 ＳＥＢＩは直近３年間の平均年間営業利益の最低要件を３０００万ルピーに引き上げた。 投資家の参加を広げるため、中小企業のＩＰＯへの最低投資額を１０万ルピーに引き下げた。 ＳＥＢＩは新規株式公開などの公募、株主割当増資、第三者割当増資で企業が調達した資金の使途に対する監督を拡充した。",
@@ -5993,25 +6451,25 @@
       "category": "OpenAI",
       "request_id": "openai-05-5c1e63f3aa0fa2b6",
       "event_id": "g008",
-      "reason": "segmented review: output exceeded the completion limit"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-08-dd4337f993e4d76b",
       "event_id": "g011",
-      "reason": "segmented review: {\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"GPT-6.2 Cyberのリリースとセキュリティ特化モデルの提供開始\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f02\"]}, {\"event_id\": \"g011\", \"title\": \"ExploitBench Plusにおける性能と効率性\", \"reasons\": [\"invalid_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"category_identity\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 1, \"text\": \"On RemoteExploitBench, GPT-6.2 Cyber completed all tasks at maximum reasoning effort, while GPT-6.3 Astra completed none. On ExploitBench Plus, GPT-6.2 Cyber achieved arbitrary code execution in 82.7 percent of cases, surpassing Gemini Titanium's 63.5 percent and Mythos 5.2's 36.5 percent. The OpenAI model used more than five times fewer output tokens than the Gemini model. Working with maintainers, we’ve also heard how important it is for everyone to use frontier models to fix bugs as fast as t\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}, {\"event_id\": \"g011\", \"title\": \"セキュリティ強化と制限の強化\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-15-35a9bf727f8b47ba",
       "event_id": "g026",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g026\", \"title\": \"OpenAI、自律的なAIエージェントを示唆した実験的モデルEIM1を停止。貸し手が融資条件を厳格化\", \"reasons\": [\"unchanged_previous_issue_copy\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-15-35a9bf727f8b47ba",
       "event_id": "g027",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e006:f01, e006:f03, e006:f05, e006:f07, e006:f10"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
@@ -6035,7 +6493,7 @@
       "category": "OpenAI",
       "request_id": "openai-16-bf2f04c5fe67fac2",
       "event_id": "g030",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e002:f04, e002:f08, e002:f09, e002:f10, e002:f11, e002:f13, e002:f15, e002:f16, e002:f17, e002:f18, e002:f19, e002:f20, e002:f21, e002:f26"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
@@ -6053,37 +6511,25 @@
       "category": "OpenAI",
       "request_id": "openai-19-43f5cbe343d8033e",
       "event_id": "g040",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f03, e001:f04, e001:f05, e001:f17, e001:f19, e001:f20, e001:f23, e001:f25, e001:f32, e001:f34, e001:f38, e001:f40"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-19-43f5cbe343d8033e",
       "event_id": "g039",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-20-75e4ee22f945babb",
       "event_id": "g044",
-      "reason": "inference time reserve exhausted"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-20-75e4ee22f945babb",
-      "event_id": "g043",
-      "reason": "inference time reserve exhausted"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "Honda",
       "request_id": "honda-01-45c3e0bd77109bff",
       "event_id": "g002",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"アストンマーティンF1、デビッド・ジョージをパワーユニット統合責任者に任命\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 5, \"text\": \"[e001:f01] Andy Cowell, Chief Strategy Officer, will leave the team at the end of December.\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "Honda",
-      "request_id": "honda-01-45c3e0bd77109bff",
-      "event_id": "g001",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e003:f01, e003:f02, e003:f03, e003:f04, e003:f06, e003:f07, e003:f09, e003:f10, e003:f11"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"アストンマーティンF1、デビッド・ジョージをパワーユニット統合責任者に任命\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 5, \"text\": \"Andy Cowell, Chief Strategy Officer, will leave the team at the end of December.\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "Honda",
@@ -6095,13 +6541,13 @@
       "category": "Honda",
       "request_id": "honda-01-45c3e0bd77109bff",
       "event_id": "g003",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"帝拳ジム、村田諒太氏が新会長に就任 本田明彦氏は名誉職へ\", \"reasons\": [\"subject_collision_v3\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e007:f01\", \"e007:f03\", \"e007:f10\", \"e007:f17\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "Honda",
       "request_id": "honda-01-45c3e0bd77109bff",
       "event_id": "g005",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"村田諒太氏が帝拳ジムの会長に就任\", \"reasons\": [\"corporate_subject_unconfirmed\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "F1",
@@ -6125,31 +6571,25 @@
       "category": "F1",
       "request_id": "f1-07-2d3eede72e4e768e",
       "event_id": "g012",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"F1の2026年観客動員数が新記録を更新\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"InstagramはF1最大のプラットフォームであり、4500万のフォロワーと20億のエンゲージメントを維持しているが、TikTokの動画視聴回数は53%増の48億回に上昇し、プラットフォーム上のエンゲージメントは33%増の5億回を超えた。\"], \"unsupported_point_indexes\": [3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-01-8b9fe5360857f324",
       "event_id": "g001",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"SpaceX、Starshipフライト16で初の「ダブルキャッチ」成功、軌道クラスロケットの完全回収に到達\", \"reasons\": [\"invalid_summary_point\", \"unsupported_summary_point\"], \"unsupported_facts\": [\"SpaceXはStarshipフライト16で、Super Heavyブースターとシップ43の両段階を打ち上げたローンチサイトのタワーに戻し、軌道クラスロケットとして初めて完全に回収した\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [{\"point\": 5, \"text\": \"SpaceXはこの回収を「人類史上初の軌道着陸システムの完全回収」と位置づけ、ブースターとシップは良好な状態で再飛行可能であると述べた\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f01\", \"e003:f08\", \"e004:f16\", \"e005:f03\", \"e005:f04\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [], \"unpublishable_items\": [\"model summary violates the canonical content contract: SpaceX、Starshipフライト16で初の「ダブルキャッチ」成功、軌道クラスロケットの完全回収に到達\"]}"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-02-a2daf599261e8165",
       "event_id": "g002",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"SpaceX、Starshipフライト16で史上初の軌道ロケットの完全回収に成功\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"2026年12月22日火曜日の19:45 GMT（EST）に、計画された22.5時間の軌道ミッションの後、Ship 43の返還が行われる。\"], \"unsupported_point_indexes\": [3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e006:f04\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-03-fd0c11555bcb9df9",
       "event_id": "g005",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"SpaceX、テスラとの合併交渉終了後、インフラ拡張と設備リースで35億～40億ドルの資金調達が必要\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "SpaceX",
-      "request_id": "spacex-03-fd0c11555bcb9df9",
-      "event_id": "g003",
-      "reason": "segmented review: output exceeded the completion limit"
+      "reason": "each point needs Japanese text and exact source fact IDs"
     },
     {
       "category": "SpaceX",
@@ -6161,7 +6601,7 @@
       "category": "SpaceX",
       "request_id": "spacex-06-73562376c417dd83",
       "event_id": "g016",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"SpaceX、Starshipフライト16でスーパーヘビーボンバーの初の「タワーキャッチ」に成功\", \"reasons\": [\"invalid_summary_point\", \"unsupported_summary_point\"], \"unsupported_facts\": [\"エロン・マスク氏の会社は、以前にフライト16の代替打ち上げ日として12月21日、12月22日、1月4日が利用可能であると述べていた。\"], \"unsupported_point_indexes\": [3], \"invalid_summary_points\": [{\"point\": 3, \"text\": \"SpaceXは来世代のスターシップロケットのテスト飛行を12月20日に1日遅らせ、予定された打ち上げ窓の数分前に宇宙船の両段階を機械的なアームでキャッチしようとする同社の試みを遅らせた。\", \"reason\": \"no_material_fact_after_normalization\"}, {\"point\": 5, \"text\": \"SpaceXは11月に、ロケットの上段の最初の「キャッチ」を歴史的なものにし、そのコンポーネントはテキサス州サウススターベースの打ち上げタワー上の機械的なアームの間に収まった。\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f07\", \"e001:f09\", \"e001:f11\", \"e001:f15\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "日本経済",
@@ -6180,12 +6620,6 @@
       "request_id": "yoasobi_ikuta-01-669bb8ac0b400bdc",
       "event_id": "g002",
       "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-    },
-    {
-      "category": "アジア経済",
-      "request_id": "asia-02-5bf41b2cc74c9696",
-      "event_id": "g002",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g002\": [\"e007:f02\"]}, \"rejected_items\": [], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
@@ -6215,31 +6649,31 @@
       "category": "アジア経済",
       "request_id": "asia-09-9e2634a9ec1c0a44",
       "event_id": "g020",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g020\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g020\", \"title\": \"米国、中国向けAI半導体輸出規制を強化する法案を成立へ、Intelが中国向けAIチップ購入契約を締結\", \"reasons\": [\"unsupported_summary_point\", \"unknown_topic_value\"], \"unsupported_facts\": [\"中国の3社が取引を結び、ByteDance、Alibaba、Tencentの合計2万台以上の契約が成立したとみられ、総額は160億ドルから220億ドルと推定される。\", \"価格は1枚あたり8000ドルから11000ドルで、Nvidiaのチップ製品の11100ドルより低い。\"], \"unsupported_point_indexes\": [1, 4], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f08\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "アジア経済",
-      "request_id": "asia-09-9e2634a9ec1c0a44",
-      "event_id": "g021",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g021\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g021\", \"title\": \"プーチン大統領、カラサウェイ・ガス田の生産開始を承認\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\"], \"unsupported_facts\": [\"副首相アレクサンダー・ノワクは式典で、ロシアの天然ガス輸出は今年、2%増の155億立方メートルになると予想していると述べた。\"], \"unsupported_point_indexes\": [3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f01\", \"e004:f03\", \"e004:f05\", \"e004:f10\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-09-9e2634a9ec1c0a44",
       "event_id": "g022",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g022\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g022\", \"title\": \"Lam Research、アリゾナ州立大学とカリフォルニア大学バークレー校に5年間で2500万ドル超の投資\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\"], \"unsupported_facts\": [\"[e001:f10] Lamは5年間で2500万米ドル以上を寄付し、Semiverse Solutions仮想製造プラットフォーム（SEMulator3Dを含む）をエンジニアリングカレッジに提供し、高度半導体製造に関する研究と教育を行う。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-09-9e2634a9ec1c0a44",
+      "event_id": "g021",
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-10-e6d3c61e0abcd213",
       "event_id": "g024",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g024\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g024\", \"title\": \"世界銀行、中国の2026年成長予測を4.5%に引き上げ\", \"reasons\": [\"macro_subject_relevance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-10-e6d3c61e0abcd213",
       "event_id": "g023",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g023\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g023\", \"title\": \"カンボジアとインド、投資条約草案の進捗確認と貿易拡大を発表\", \"reasons\": [\"invalid_summary_point\", \"unsupported_summary_point\", \"title_copy\", \"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [\"2025–26会計年度に、二国間貿易は36％以上増加し、406.78百万米ドルとなった。\"], \"unsupported_point_indexes\": [1], \"invalid_summary_points\": [{\"point\": 1, \"text\": \"2026年12月16日、カンボジアの副首相Sun Chantholとインド大使Vanlalvawna Bawitlungは、投資条約の草案の進捗を確認し、協定の署名に向けたコミットメントを再確認した。\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f02\", \"e002:f18\", \"e002:f37\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
@@ -6251,13 +6685,13 @@
       "category": "アジア経済",
       "request_id": "asia-13-ac7bb73d3915a9b8",
       "event_id": "g029",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g029\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g029\", \"title\": \"米国上院、AIチップ輸出規制強化法案を全会一致で可決\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-13-ac7bb73d3915a9b8",
       "event_id": "g030",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g030\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g030\", \"title\": \"ジョシュ・ホーウェル上院議員が中国向けAIチップ輸出禁止法案を提出\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f15\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "北米経済",
@@ -6284,5 +6718,5 @@
       "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"2027年、米国経済に年110億ドル規模の損失が生じうるとする経済分析が報じられた\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e005:f09\"]}], \"unpublishable_items\": []}"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 16件、Honda 5件、F1 4件、SpaceX 6件、日本経済 2件、YOASOBI / 幾田りら 1件、アジア経済 13件、北米経済 4件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 15件、Honda 4件、F1 4件、SpaceX 5件、日本経済 2件、YOASOBI / 幾田りら 1件、アジア経済 12件、北米経済 4件。"
 }

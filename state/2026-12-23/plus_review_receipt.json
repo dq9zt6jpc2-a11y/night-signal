@@ -4,18 +4,18 @@
   "evidence_sha256": "13c348892f78f7aa2e5bdc18ece217e3f3deb800fdba304b6173fc8a7c271842",
   "requests": 56,
   "candidate_events": 142,
-  "published_cards": 89,
-  "reader_update_cards": 89,
+  "published_cards": 93,
+  "reader_update_cards": 93,
   "reader_duplicate_groups": [],
-  "pending_events": 51,
+  "pending_events": 47,
   "artifact_binding": {
     "schema": "night-signal-edition-binding-v1",
     "issue_date": "2026-12-23",
     "sha256": {
       "evidence.json": "13c348892f78f7aa2e5bdc18ece217e3f3deb800fdba304b6173fc8a7c271842",
       "editor_packet.json": "fb1da5066c9c036bd4d3155e725e6f35b36a6f90350b7ad4a9665b4dab0da93f",
-      "editor_review.json": "147dddc30c035e46ccb47804bb37ddf882c0b27cc5f00c5646efa45ddedfa680",
-      "issue.json": "2291581e02f2417066a30103d57be8607e1d496075dfe5a37f5d1bad6a3ee01f"
+      "editor_review.json": "a4e2b4fcf01172eb6a28aa8420d37e3b24aef5d7a01e29c8b675985dba663fef",
+      "issue.json": "30dafa36b712aeec7ee3f77d889837554b0e70f434f9fea1d4c6522cff73411f"
     }
   },
   "excluded_events": 2,
@@ -81,11 +81,11 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 6,
       "decisions": {
-        "pending_validation": 16,
-        "publish": 27,
+        "pending_validation": 15,
+        "publish": 28,
         "duplicate_previous_event": 1
       },
-      "final_cards": 27,
+      "final_cards": 28,
       "source_checks": 13,
       "unavailable_sources": 1,
       "resolved_searches": 52,
@@ -148,7 +148,7 @@
       "depth_recovery_targeted_queries": 12,
       "depth_recovery_specialist_resolved_candidates": 1,
       "depth_recovery_fallback_queries": 12,
-      "pending_validation": 16,
+      "pending_validation": 15,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -298,10 +298,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 0,
       "decisions": {
-        "publish": 2,
-        "pending_validation": 5
+        "publish": 3,
+        "pending_validation": 4
       },
-      "final_cards": 2,
+      "final_cards": 3,
       "source_checks": 14,
       "unavailable_sources": 5,
       "resolved_searches": 25,
@@ -327,7 +327,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 5,
+      "pending_validation": 4,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -464,10 +464,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 1,
       "decisions": {
-        "pending_validation": 6,
-        "publish": 11
+        "pending_validation": 5,
+        "publish": 12
       },
-      "final_cards": 11,
+      "final_cards": 12,
       "source_checks": 14,
       "unavailable_sources": 1,
       "resolved_searches": 48,
@@ -515,7 +515,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 6,
+      "pending_validation": 5,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -777,10 +777,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 2,
       "decisions": {
-        "publish": 20,
-        "pending_validation": 13
+        "publish": 21,
+        "pending_validation": 12
       },
-      "final_cards": 20,
+      "final_cards": 21,
       "source_checks": 21,
       "unavailable_sources": 9,
       "resolved_searches": 19,
@@ -833,7 +833,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 10,
-      "pending_validation": 13,
+      "pending_validation": 12,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -1712,6 +1712,20 @@
         ]
       },
       {
+        "lead": "auto-014107522b33-2026-12-23.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-014107522b33-2026-12-23.html",
+            "events": [
+              "openai-20-75e4ee22f945babb:g043"
+            ],
+            "source_date": "2026-12-23",
+            "basis_sha256": "0106b21039b0ca86c582cfe250c6098a7aed09bec8abbff61acd9330a9c08427"
+          }
+        ]
+      },
+      {
         "lead": "auto-3c1777fdf28c-2026-12-23.html",
         "identity": null,
         "members": [
@@ -1736,6 +1750,20 @@
             ],
             "source_date": "2026-12-22",
             "basis_sha256": "7065f1ebc46c73021b6bbd20c6ebc26d5488eb5950bddbf9143caa7be16aa9e0"
+          }
+        ]
+      },
+      {
+        "lead": "auto-017275330ec2-2026-12-23.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-017275330ec2-2026-12-23.html",
+            "events": [
+              "honda-01-45c3e0bd77109bff:g001"
+            ],
+            "source_date": "2026-12-21",
+            "basis_sha256": "3def1a94c3c4b866aacbd7f70f2c8f54e0ef980a6a4da0fb2c66d9d2d691f458"
           }
         ]
       },
@@ -1904,6 +1932,20 @@
             ],
             "source_date": "2026-12-22",
             "basis_sha256": "7241d7622147b838e5c5c4f7dfb191d9124ab9a2ce99cc592d3a075bde5aaf9e"
+          }
+        ]
+      },
+      {
+        "lead": "auto-f1e50525fcfd-2026-12-23.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-f1e50525fcfd-2026-12-23.html",
+            "events": [
+              "spacex-03-fd0c11555bcb9df9:g003"
+            ],
+            "source_date": "2026-12-21",
+            "basis_sha256": "623f572097f1bf62954be7c5feda72bb474d186e5f5bb5aa50469710459d13f3"
           }
         ]
       },
@@ -2282,6 +2324,20 @@
             ],
             "source_date": "2026-12-23",
             "basis_sha256": "1a231ae6b4cac33a36612d005482f2108409f78739fe4abc2b71978f85d5411b"
+          }
+        ]
+      },
+      {
+        "lead": "auto-4cb6611fbcb3-2026-12-23.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-4cb6611fbcb3-2026-12-23.html",
+            "events": [
+              "asia-02-5bf41b2cc74c9696:g002"
+            ],
+            "source_date": "2026-12-22",
+            "basis_sha256": "8c7466978d0a8b389ceda749f220802219370c8ba537c11b1abfe8ea6ecb9f28"
           }
         ]
       },
