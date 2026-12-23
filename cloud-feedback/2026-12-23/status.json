@@ -1,13 +1,13 @@
 {
   "contract": "night-signal-cloud-feedback-v1",
   "issue_date": "2026-12-23",
-  "recorded_at": "2026-12-23T07:17:30.273596+00:00",
-  "workflow_run_id": "51273599643",
-  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/51273599643",
-  "recovery_attempt": 0,
-  "status": "failed",
-  "release_verdict": "unverified_failure",
-  "failed_stage": "verify",
+  "recorded_at": "2026-12-23T08:15:36.168977+00:00",
+  "workflow_run_id": "51283928744",
+  "workflow_run_url": "https://github.com/dq9zt6jpc2-a11y/night-signal/actions/runs/51283928744",
+  "recovery_attempt": 1,
+  "status": "success",
+  "release_verdict": "not_reader_verified",
+  "failed_stage": null,
   "first_reader_verification": {
     "issue_date": "2026-12-23",
     "edition_chain": {
@@ -228,16 +228,16 @@
   "step_outcomes": {
     "apply": "success",
     "restore": "success",
-    "gates": "success",
-    "base_guard": "success",
-    "commit": "success",
-    "push": "success",
-    "pages": "success",
+    "gates": "skipped",
+    "base_guard": "skipped",
+    "commit": "skipped",
+    "push": "skipped",
+    "pages": "skipped",
     "pages_retry": "skipped",
-    "pages_watch": "success",
-    "verify": "failure"
+    "pages_watch": "skipped",
+    "verify": "skipped"
   },
-  "validator_log_tail": "HEAD is now at d1f7de09 Publish NIGHT SIGNAL for 2026-12-23\npublisher_checkpoint=d1f7de098d318f9b032becadfda55edec124ae71 site_tree=d35ef27c11dfa169ef8d102cd8a0e567526c9a75\nPUBLICATION AUDIT FAILED: cannot read public URL https://dq9zt6jpc2-a11y.github.io/night-signal/2026-12-23/details/auto-2e5d2fe901e6-2026-12-23.html: HTTP Error 503: Service Unavailable\n",
+  "validator_log_tail": "",
   "rejected_requests": [],
   "summary_diagnostics": [],
   "recall_risk_categories": [],
@@ -712,6 +712,17 @@
       "status": "failed",
       "failed_stage": "verify",
       "recorded_at": "2026-12-23T07:17:30.273596+00:00"
+    },
+    {
+      "workflow_run_id": "51283928744",
+      "workflow_run_attempt": 1,
+      "independent_run_id": "51272833207",
+      "submitted_review_sha256": "a4e2b4fcf01172eb6a28aa8420d37e3b24aef5d7a01e29c8b675985dba663fef",
+      "submitted_evidence_sha256": "13c348892f78f7aa2e5bdc18ece217e3f3deb800fdba304b6173fc8a7c271842",
+      "release_verdict": "not_reader_verified",
+      "status": "success",
+      "failed_stage": null,
+      "recorded_at": "2026-12-23T08:15:36.168977+00:00"
     }
   ]
 }
