@@ -1,0 +1,2724 @@
+{
+  "contract": "codex-plus-editor-v2",
+  "issue_date": "2026-12-24",
+  "evidence_sha256": "8556f629dc4881988010317a3eb3654bff97828701cf402d0c6c2eaf868e7b53",
+  "evaluation": {
+    "provider": "cloudflare-workers-ai",
+    "model": "@cf/zai-org/glm-4.7-flash"
+  },
+  "responses": [
+    {
+      "request_id": "openai-01-1babdcc74b4f9450",
+      "response": {
+        "events": [
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、GPT-Adaを用いた素粒子物理学の数値シミュレーション手法を物理学者と共同で発表",
+                "summary_points": [
+                  {
+                    "text": "OpenAIは月曜に、新パートナープログラムの未リリースモデルであるGPT-Adaが物理学者に2つのプレプリントを作成させたと述べた。そのうちの1つには、コンピュータ上で素粒子物理学をシミュレートする方法に関する証明が含まれている。",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e001:f24"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "GPT-Adaは物理学者と共同で、標準模型の素粒子をコンピュータグリッド上でシミュレートする手法と、M理論における加速宇宙のモデルを含む2つのプレプリント論文を生み出した。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02",
+                      "e001:f23"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Craigらの論文は、Nielsen–Ninomiya定理の回避策として「ペアリング場」を導入し、不要な鏡像粒子を重くして低エネルギー挙動に現れないようにする数値的アプローチを提示した。",
+                    "source_fact_ids": [
+                      "e001:f05",
+                      "e001:f07",
+                      "e001:f10",
+                      "e001:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Craigらの論文は、約1.67×10⁴⁵のサイト数と10⁻⁴²⁴の結合定数という極めて大規模な設定で厳密な境界を示し、別の小規模な構成では32サイトと1,536量子回転子を用いた。",
+                    "source_fact_ids": [
+                      "e001:f10",
+                      "e001:f11",
+                      "e001:f12"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Bruno De Lucaらの論文は、11次元から7次元を巻き上げたデ・シッター空間の加速宇宙モデルを提示し、プランク単位で約7×10⁻³⁵の宇宙定数を報告した。",
+                    "source_fact_ids": [
+                      "e001:f16",
+                      "e001:f17",
+                      "e001:f18"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIは、Craig論文のメインテキストを人間が主に執筆し、補遺をAIが作成したと明らかにした。",
+                    "source_fact_ids": [
+                      "e001:f15"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIは、論文の作成にGPT-Adaの支援を大きく受け、Leanなどの形式証明ツールを用いて検証したと述べている。",
+                    "source_fact_ids": [
+                      "e001:f14",
+                      "e001:f20",
+                      "e001:f21",
+                      "e001:f25"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIは、計算が困難なほど巨大な粒子物理学グリッドのためにGPT-Ada AI証明をリリースした。その課題はスケールである：厳密に証明されたバージョンは、空の各辺に約10⁴⁴のグリッド点を必要とし、シミュレーション用のはるかに小さな設計は、同じ2番目のプレプリントが提案するM理論、11次元の枠組みで加速する宇宙のモデルを持たない。",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "アンソロピック上場後、OpenAI株の私募流通市場で売り注文が買い注文を約30対1で上回る",
+                "summary_points": [
+                  {
+                    "text": "アンソロピックが11月にナスダックへ上場して以降、OpenAI株の私募流通市場では売り注文が買い注文を約30対1で上回っている",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f07",
+                      "e002:f16"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "CaplightはOpenAIの流通市場での評価額を1.1兆ドル（約177.9兆円）と見積もっており、現在の資金調達ラウンドで目標とする1.25兆ドル（約202.1兆円）を下回っている",
+                    "source_fact_ids": [
+                      "e002:f03",
+                      "e002:f15"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "2026年1月から9月にかけて買い手が1.6対1で優勢だった状況からの急激な反転",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e002:f13",
+                      "e002:f14"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-02-d710917f7da8de0f",
+      "response": {
+        "events": [
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、エンタープライズ向けフロンティアモデル販売プログラム「Voyager」を開始、GPT-AdaはセキュリティでCritical判定",
+                "summary_points": [
+                  {
+                    "text": "OpenAIは12月22日、選定企業・研究機関向けにフロンティアAIモデルへのアクセスを提供するプログラム「Voyager」を発表した。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "第一弾モデルはGPT-Adaで、チップ設計、ソフトウェアエンジニアリング、ロボティクス、物理工学、科学研究を対象とする。",
+                    "source_fact_ids": [
+                      "e001:f06"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "料金体系はトークン使用量に基づく従量課金制で、具体的な価格は公表せず、プログラムによっては個別交渉となる。",
+                    "source_fact_ids": [
+                      "e001:f10"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "初期パートナーはAMD、Shopify、Higgsfield、Epic Games、Diode Computersの5社。",
+                    "source_fact_ids": [
+                      "e001:f31"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "GPT-AdaはOpenAIのPreparedness Frameworkでサイバーセキュリティ能力においてCritical（最高危険度）判定を受けている。",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e001:f26"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "12月23日、OpenAIが「The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra」と題した記事を公開した。",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "モデル スコア タスク単価 OpenAI最新モデル（GPT-6.3 Astra） 50.9% 基準 競合モデル（Claude系） 46.8% 約70%高い スコアの差は約4ポイントだが、コスト面でOpenAI側が 約70%安い という点が強調されている。",
+                    "source_fact_ids": [
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-03-5459004ea9238917",
+      "response": {
+        "events": [
+          {
+            "event_id": "g004",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、サイバーセキュリティ特化モデル「GPT-6.2 Cyber」を発表",
+                "summary_points": [
+                  {
+                    "text": "OpenAIはサイバーセキュリティ特化モデル「GPT-6.2 Cyber」を発表した。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "ExploitBench PlusのChromeレンダラーでの任意コード実行検証において、GPT-6.2 Cyberは82.7%のケースで任意コード実行を達成した。",
+                    "source_fact_ids": [
+                      "e001:f09",
+                      "e001:f08"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "RemoteExploitBenchの最大推論設定では、GPT-6.2 Cyberが100%のタスクを完了した。",
+                    "source_fact_ids": [
+                      "e001:f10"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "GPT-6.2 CyberはExploitGymのHardened構成で75.4%のスコアを維持した。",
+                    "source_fact_ids": [
+                      "e001:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "GPT-6.2 CyberはBinary ExploitBenchで90%以上、DeepBinaryでWindowsカーネルの脆弱性を発見した。",
+                    "source_fact_ids": [
+                      "e001:f12"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "あわせて、ゼロデイ脆弱性の発見や検証、修正といったサイバーセキュリティ業務における拒否反応を減らした一般用途モデル3種のアクセス拡大も明らかにした。",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "これは「Gemini Titanium」の63.5%や「Claude Mythos 5.2」の36.5%を上回り、平均出力トークン数はGeminiモデルの5分の1以下にとどまった。",
+                    "source_fact_ids": [
+                      "e001:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-04-dfbb88a0e0a3e6e7",
+      "response": {
+        "events": [
+          {
+            "event_id": "g005",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-05-52a367b7c2951447",
+      "response": {
+        "events": [
+          {
+            "event_id": "g006",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、研究インフラで安全ケース導入と制限付き再開",
+                "summary_points": [
+                  {
+                    "text": "OpenAIは、推論を含む研究ジョブには事前の承認された安全ケースが必要とされるようになった",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "2026年10月20日、制限付きで再開された",
+                    "source_fact_ids": [
+                      "e001:f32"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "その後、監視や紅隊テストなどの防御強化により、セキュリティ、封じ込め、アライメントの評価プロセスが簡素化された",
+                    "source_fact_ids": [
+                      "e001:f35"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "モデルの挙動に関する7つの調査が、他の8件を占めています。",
+                    "source_fact_ids": [
+                      "e001:f67"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "その結果は、10月20日にこれらの実験を再開するための安全なケースを可能にし、当初は64の同時エージェントに制限して開始しましたが、より厳格な監視要件の下で10月28日に2,048エージェントに引き上げました。",
+                    "source_fact_ids": [
+                      "e001:f32"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "cultural_or_audience_signal",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-06-32f04b3843afa1e2",
+      "response": {
+        "events": [
+          {
+            "event_id": "g007",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-07-06077b75278275e6",
+      "response": {
+        "events": [
+          {
+            "event_id": "g008",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g009",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-08-35f75667f65f0fd7",
+      "response": {
+        "events": [
+          {
+            "event_id": "g011",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g012",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g010",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-09-0d96b2c1d277184e",
+      "response": {
+        "events": [
+          {
+            "event_id": "g013",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g014",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g016",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g015",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-10-6d0fd4f4f9c07628",
+      "response": {
+        "events": [
+          {
+            "event_id": "g021",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g017",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g019",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g020",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g018",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-11-d73506e6e29844a0",
+      "response": {
+        "events": [
+          {
+            "event_id": "g023",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g022",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-12-af893e6963304801",
+      "response": {
+        "events": [
+          {
+            "event_id": "g024",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g025",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-13-136da2cf4c9369e8",
+      "response": {
+        "events": [
+          {
+            "event_id": "g028",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g029",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g026",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g030",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g027",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "softbank-01-eec723ce55f70e55",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"ソフトバンクと大和ハウス工業、建設業向けフィジカルAIの共同開発を開始\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g002",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"米国投資銀行がソフトバンクの目標株価を287円に引き上げ、3年間の営業利益成長率を10%と予測\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"バンク・オブ・アメリカ証券の研究レポート：ソフトバンクグループの「買い」評価を維持、目標株価を287…に引き上げ バンク・オブ・アメリカは、2027年度は2350億円（前年比+22%）、2028年度は2800億円、2029年度は3200億円に増加すると予測しており、3年間の営業利益の年平均成長率は18%と堅調である。\", \"バンク・オブ・アメリカ証券の研究レポート：ソフトバンクグループの「買い」評価を維持、目標株価を287…に引き上げ バンク・オブ・アメリカは、2027年度の金融事業の営業利益が1400億円（前年比+62%）に急増し、2028年度は1850億円、2029年度は2400億円に達すると予測している。\", \"バンク・オブ・アメリカ証券の研究レポート：ソフトバンクグループの「買い」評価を維持、目標株価を287…に引き上げ バンク・オブ・アメリカは、2027年度から2029年度までの数値をそれぞれ5700億円、5800億円、5900億円と予測しており、3年間の年平均成長率はわずか2%である。\", \"バンク・オブ・アメリカ証券の研究レポート：ソフトバンクグループの「買い」評価を維持、目標株価を287…に引き上げ 同社は、2027年度から2029年度までのクラウドおよびAIの収益をそれぞれ3400億円、4300億円、5000億円と予測しており、3年間の平均年間成長率は25%である。\"], \"unsupported_point_indexes\": [2, 3, 4, 7], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "honda-01-68cc2bed4076f08d",
+      "response": {
+        "events": [
+          {
+            "event_id": "g004",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ホンダ、ローレンス兄弟の契約を2030年まで延長",
+                "summary_points": [
+                  {
+                    "text": "Jett Lawrenceは2025年1月のA1ラウンドで新契約にサインした",
+                    "source_fact_ids": [
+                      "e001:f07",
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "Hunter Lawrenceの契約は2026年4月に正式締結された",
+                    "source_fact_ids": [
+                      "e001:f18",
+                      "e003:f02",
+                      "e004:f13"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e003",
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "両名は2021年からホンダHRCのファクトリーチームに在籍",
+                    "source_fact_ids": [
+                      "e001:f21"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Jett Lawrenceは現在6つの450クラスチャンピオンを所有",
+                    "source_fact_ids": [
+                      "e004:f12"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "Hunter Lawrenceは2026年夏に初の450クラスチャンピオンを獲得",
+                    "source_fact_ids": [
+                      "e001:f23",
+                      "e003:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "本田は、米国における同社の主要人物の2人と、近年同ブランドの最も重要な瞬間の中心にいたデュオの継続的な存在を確保する。」「HRCホンダと続けていくことがとてもワクワクしたことを覚えている",
+                    "source_fact_ids": [
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g001",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"日産、日産・ホンダ合併交渉再開を報じられ、株価が急騰\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\"], \"unsupported_facts\": [\"ニューヨーク市場で上場している日産の株価は最大15%上昇し、東京市場の水曜日の終値時点で同社の時価総額は9493億円（59億ドル）であった。\", \"同社は第3四半期末に現金および同等物として2.35兆円を保有していた。\"], \"unsupported_point_indexes\": [1], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g003",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"ホンダ、インド法人が新型電動SUV「アルファ」を世界初公開し予約受付開始\", \"reasons\": [\"historical_announcement_as_new\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "honda-02-3f9e025d81be5620",
+      "response": {
+        "events": [
+          {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "2027年型アフリカツイン CRF1150L、BMW R 1300 GSより28hp劣る",
+                "summary_points": [
+                  {
+                    "text": "2027年型アフリカツイン CRF1150Lは117hpを発揮するが、BMW R 1300 GSより28hp劣る",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f16",
+                      "e001:f18"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "2027年型CRF1150Lは1,131ccエンジンを搭載し、最大トルクは88lb-ft（119Nm）",
+                    "source_fact_ids": [
+                      "e001:f03",
+                      "e001:f16",
+                      "e001:f30"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Hondaは2027年モデルでエンジン排気量を1,084ccから1,131ccへ拡大し、出力を75kW（101hp）から87.5kW（117hp）へ引き上げた",
+                    "source_fact_ids": [
+                      "e001:f12",
+                      "e001:f23",
+                      "e001:f29"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Showa EERAセミアクティブサスペンションが標準装備となる",
+                    "source_fact_ids": [
+                      "e001:f12",
+                      "e001:f27"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Hondaはアフリカツイン用エンジンに電動コンプレッサーを適用する特許を申請しており、BMWのR 1300 GSに対抗するための目標は28hpと22lb-ftの向上である",
+                    "source_fact_ids": [
+                      "e001:f31",
+                      "e001:f45",
+                      "e001:f57"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "HondaのAfrica Twinは10年間、ほぼすべての点で優れていましたが、1つの点を除いてはそうではありませんでした。",
+                    "source_fact_ids": [
+                      "e001:f10"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "それでもなお、直列2気筒はボクサーユニットに169ccの差を与え、自然吸気はその不足に対してできる限りのことを行うしかありません。",
+                    "source_fact_ids": [
+                      "e001:f31"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g006",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ホンダ・レーシング（HRC）の渡辺康治社長が2026年末で退任、安田啓一副社長が後任に就く",
+                "summary_points": [
+                  {
+                    "text": "ホンダ・レーシング（HRC）の渡辺康治社長が2026年末で退任し、安田啓一副社長が後任に就く",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "2027年1月1日付で安田副社長がバトンタッチする",
+                    "source_fact_ids": [
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "2027年のF1や国内レースの新体制、岩佐歩夢選手のトヨタ移籍、佐藤琢磨選手のインディ500参戦まで、会見での生の声をまとめました",
+                    "source_fact_ids": [
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "2027年のモータースポーツ体制の発表を兼ねた会見を行ったので、その内容を紹介する",
+                    "source_fact_ids": [
+                      "e002:f11"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "「発表があったように、私は2026年をもってHRCの代表を退任し、ホンダそのものからも去ります。1987年の第2期ホンダF1では、その圧倒的強さに痺れました。ル・マンでNSXがクラス優勝したとき、私は広報担当だったので、このときも感動しましたね」",
+                    "source_fact_ids": [
+                      "e002:f12",
+                      "e002:f15"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "2020年にはF1からの撤退を発表し、ファンに悔しく残念な思いをさせてしまったことは、大変申し訳なく思っています。2026年から復帰することになり、今シーズン参戦しましたが、再挑戦は相当な覚悟をもって発表しました",
+                    "source_fact_ids": [
+                      "e002:f16",
+                      "e002:f17"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "「隠すとか一切なく、本当にノープランで何も考えていないんです（笑）。ただ、モータースポーツには今後もかかわっていきたいですね。とくにホンダがホンダたる所以はF1にあるので、アストンにも頑張ってもらえたらと。あとは後任の安田がなんとかしてくれるはずです」",
+                    "source_fact_ids": [
+                      "e002:f27",
+                      "e002:f29",
+                      "e002:f30"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "「やはりホンダといえばF1やMotoGPあってこそなので、今後もHRCであるからには、ピュアなレース屋でいたいですね。とはいえ、マーチャンダイジングとしてHRCのブランド力強化も引き続き進めていきます。また、来年の東京オートサロンでも、待望のHRCパーツを装着した市販車を発表する予定です」",
+                    "source_fact_ids": [
+                      "e002:f31",
+                      "e002:f33"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "HRCでは、従来の「ホンダ・レーシング・スクール鈴鹿（HRS）」におけるフォーミュラクラスの名称を「ホンダ・レーシング・ドライバーアカデミー（Honda Racing Driver Academy）」へ変更するなど、若手の育成にもさらに注力していく方針だ",
+                    "source_fact_ids": [
+                      "e002:f49"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "HRCがこれまでサポートしてきた岩佐歩夢選手がトヨタ陣営に移籍したというニュースが業界を賑わせたが、これについて安田副社長は「岩佐選手とは今年の夏くらいから何度も相談をしてきましたが、彼の今後のビジョンや夢を考えたときに、いまのHRCでは叶えられないかもしれない領域の話も出てきました。なので、決してけんか別れなどではなく、応援するつもりで『行っておいで』と送り出した経緯があります。彼には引き続き頑張ってもらいたいですね」と、移籍の舞台裏を明らかにした",
+                    "source_fact_ids": [
+                      "e002:f51",
+                      "e002:f52"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "佐藤琢磨選手からは、2027年もインディ500にスポット参戦し、16年ぶりにホンダエンジンを使用する「ドレイヤー＆レインボールド・レーシング（DRR）」23号車のステアリングを握ることが発表された",
+                    "source_fact_ids": [
+                      "e002:f54"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "2027年のインディ500は5月30日（現地時間）に開催される",
+                    "source_fact_ids": [
+                      "e002:f56"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "honda-03-8ca05b663f3d2f33",
+      "response": {
+        "events": [
+          {
+            "event_id": "g009",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g007",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g008",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "honda-04-bf5451343ac85c9a",
+      "response": {
+        "events": [
+          {
+            "event_id": "g010",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g011",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-01-f4567ff603924884",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-02-aff2e3170cf33e26",
+      "response": {
+        "events": [
+          {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "クリスチャン・ホーナー、フェラーリF1代表就任条件を協議中",
+                "summary_points": [
+                  {
+                    "text": "フェラーリ会長のジョン・エルカンが元レッドブル代表のクリスチャン・ホーナーと交渉を再開し、就任条件や具体的な権限の範囲について直接協議を進めている",
+                    "source_fact_ids": [
+                      "e005:f01",
+                      "e005:f08"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "ホーナーと21日に面談し、就任条件を協議した",
+                    "source_fact_ids": [
+                      "e005:f04",
+                      "e005:f06",
+                      "e005:f07",
+                      "e005:f09",
+                      "e005:f38"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "ホーナーには意思決定におけるほぼ完全な自律性、経営上層部からの干渉の最小化、長期契約、さらにはフェラーリCEOを上回る報酬が条件となる可能性がある",
+                    "source_fact_ids": [
+                      "e005:f27"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "フェラーリは22日にもポルシェのフォーミュラE責任者フロリアン・メードリンガーとの面談を予定している",
+                    "source_fact_ids": [
+                      "e005:f30",
+                      "e005:f31"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "マッシモ・リヴォラの招聘は、完全な自律性を求めたことから一時保留となっている",
+                    "source_fact_ids": [
+                      "e005:f02",
+                      "e005:f12",
+                      "e005:f13",
+                      "e005:f14",
+                      "e005:f18",
+                      "e005:f19"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "僕たちはチームのために最善を尽くさなければならない」 「チームとして獲得できるポイントを最大化し、ラスベガスでのような出来事が二度と起こらないようにするため、チームと一緒に解決策を見つけることをずっと考えてきた」 「それが僕の最優先事項だ」 フェラーリF1の王座争いに向けて関係修復を優先 フェラーリが再びタイトルを争えるポジションに返り咲くことを目指すなか、ルクレールはドライバーラインアップの変更ではなく、現在の体制で双方が最大限の力を発揮できる解決策を見つけることが重要だと考えている。",
+                    "source_fact_ids": [
+                      "e006:f11"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"F1、アフリカ大陸への復帰を確約し、2030年代初頭に「Visit Rwanda presents the Formula 1 African Grand Prix」をカレンダーに加える10年間の契約を締結した\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g003",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "each point needs Japanese text and exact source fact IDs"
+          },
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"アストン・マーティン、チーム代表オットマー・ザフナウアーが退任\", \"reasons\": [\"f1_subject_or_importance\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-03-3daa8800cc116f01",
+      "response": {
+        "events": [
+          {
+            "event_id": "g008",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "BYD、2030年のF1参戦へレーシングブルズ買収かウィリアムズへのエンジン供給を検討",
+                "summary_points": [
+                  {
+                    "text": "BYDが2030年のF1参戦へ、レーシングブルズ買収かウィリアムズへのエンジン供給を検討と報道",
+                    "source_fact_ids": [
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "BYDと両チームの具体的な交渉は未確認",
+                    "source_fact_ids": [
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g007",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g006",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-04-6d4942f2cf8bf756",
+      "response": {
+        "events": [
+          {
+            "event_id": "g012",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g010",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g009",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g011",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-05-bde190091db6215d",
+      "response": {
+        "events": [
+          {
+            "event_id": "g014",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g013",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g015",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-01-cf41343ee261019a",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceX、史上初の完全な軌道ロケットの両段階を回収、Starshipフライト16で「ダブルキャッチ」成功",
+                "summary_points": [
+                  {
+                    "text": "SpaceXは2026年12月21日、テキサス州StarbaseのPad 2からVersion 3仕様のStarship（124メートル）を打ち上げ、33基のRaptor 3エンジンで推力を発揮した。",
+                    "source_fact_ids": [
+                      "e003:f16",
+                      "e004:f19"
+                    ],
+                    "evidence_ids": [
+                      "e003",
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは2026年12月21日、Super HeavyブースターをローンチタワーのMechazillaアーム（「クレープスティック」）によってキャッチし、史上初の完全な軌道ロケットの両段階を1ミッションで回収した。",
+                    "source_fact_ids": [
+                      "e003:f19",
+                      "e003:f20",
+                      "e003:f21",
+                      "e003:f38",
+                      "e004:f24",
+                      "e004:f28"
+                    ],
+                    "evidence_ids": [
+                      "e003",
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは2026年12月22日、Ship 43が軌道投入後、24基のStarlink V3衛星を展開し、その後22時間半後に大気圏再突入と着陸燃焼を経て、再びタワーアームによってキャッチされた。",
+                    "source_fact_ids": [
+                      "e003:f26",
+                      "e003:f33",
+                      "e003:f35",
+                      "e003:f36",
+                      "e003:f37",
+                      "e004:f01",
+                      "e004:f04"
+                    ],
+                    "evidence_ids": [
+                      "e003",
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "Sidus Space, Inc.は、垂直統合型の宇宙および防衛技術会社であり、LizzieSat-4は環境試験を成功裏に完了し、LizzieSat-5と共にSpaceX Bandwagon-6 rideshareミッションで打ち上げられるのを待機しており、これは2027年4月以降に予定されている。",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "防衛および商業顧客にとって、その飛行実績こそが、能力のあるプロセッサを自らのミッションに設計可能なものに変えるものである。Bandwagon-6は、その衛星が製造されたのと同じ海岸から打ち上げられる最初のSidusミッションとなる。",
+                    "source_fact_ids": [
+                      "e001:f22"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXの巨大ロケットStarship Flight 16 Ship宇宙船が、2026年12月22日、テキサス州のStarbase発射タワーでアプローチおよび着陸キャッチの様子。",
+                    "source_fact_ids": [
+                      "e001:f41"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Ernst Russ AGは、2隻のハンドメックス・バルカーの取得に合意し、両船をそれぞれ5年間、Cargillにチャーターした。",
+                    "source_fact_ids": [
+                      "e001:f49"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXの巨大ロケットStarshipは、2026年12月22日、テキサス州のStarbase発射タワーでアプローチおよび着陸キャッチの様子。",
+                    "source_fact_ids": [
+                      "e002:f05"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは、NASAのケネディ宇宙センターのパッドを使用して、フロリダ州から最初のStarshipミッションを打ち上げる準備を進めている。",
+                    "source_fact_ids": [
+                      "e002:f33"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "熱シールドで保護された腹部で2,500度を超える高温に耐え、落下するロケットはメキシコを横切り、南テキサス海岸外へと飛び出し、SpaceXのStarbase施設の発射台へと向かって落下した。",
+                    "source_fact_ids": [
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは月曜日にその巨大なStarshipロケットをテキサスから打ち上げ、初めてロケットの両段階を回収するために、発射台でスーパーヘビー・ブースターをキャッチすることに成功した。",
+                    "source_fact_ids": [
+                      "e007:f01"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは、発射タワーを使用してブースターと宇宙船の両方を回収することを目指し、テキサスから16回目のStarship試験飛行を行った。",
+                    "source_fact_ids": [
+                      "e008:f01"
+                    ],
+                    "evidence_ids": [
+                      "e008"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-02-247459ce275d5b9f",
+      "response": {
+        "events": [
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceX、Starshipフライト16でスーパーヘビーボンバーの初の「タワーキャッチ」に成功",
+                "summary_points": [
+                  {
+                    "text": "SpaceXは2026年12月21日、テキサス州StarbaseのローンチタワーにあるMechazillaアームによってSuper Heavyブースター23をキャッチし、軌道クラスローンチビークルとしての初の完全な回収に成功した",
+                    "source_fact_ids": [
+                      "e001:f06",
+                      "e001:f10",
+                      "e001:f15",
+                      "e002:f03",
+                      "e002:f42",
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "Starshipフライト16の上段（Ship 43）は24基のStarlink V3衛星を展開し、軌道投入に成功した",
+                    "source_fact_ids": [
+                      "e001:f05",
+                      "e001:f23",
+                      "e001:f26",
+                      "e002:f12",
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは2026年12月21日の打ち上げ試行をプロペラント漏れのために中止し、フライト16は1日遅れて実施された",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e002:f44"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "スペースXは、燃料漏れにより1日前に遅延を余儀なくされた後、テキサス州スターバースでスーパーヘビー・ブースターが打ち上げから数分後にローンチタワーに着陸した。",
+                    "source_fact_ids": [
+                      "e002:f03"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "7月に、以前の飛行からの映像を公開した。衛星が放棄したスターシップが暗闇の中に見える様子。",
+                    "source_fact_ids": [
+                      "e002:f16"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-03-6a17c9b647b13428",
+      "response": {
+        "events": [
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ソフトバンク、SpaceXと次世代衛星「Starlink Mobile V2」の活用契約を締結",
+                "summary_points": [
+                  {
+                    "text": "ソフトバンクは2026年12月24日、SpaceXと次世代衛星「Starlink Mobile V2」の活用に関する契約を締結した。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e002:f01",
+                      "e004:f01",
+                      "e005:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002",
+                      "e004",
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "国内の商用展開が開始され次第、高速データ通信の提供を目指し、音声通話や対応するIoTデバイスとの直接通信への対応も進める。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e002:f02",
+                      "e004:f02",
+                      "e005:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002",
+                      "e004",
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "Starlink Mobile V2のスループット性能は、現行の第1世代衛星と比較して約20倍である。",
+                    "source_fact_ids": [
+                      "e001:f12",
+                      "e002:f07",
+                      "e003:f05",
+                      "e004:f08"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002",
+                      "e003",
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "cultural_or_audience_signal",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-04-7b55490fa1d45712",
+      "response": {
+        "events": [
+          {
+            "event_id": "g006",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceX、ウクライナ向けStarlinkの通信速度制限を認める ドローン軍事利用防止が理由",
+                "summary_points": [
+                  {
+                    "text": "SpaceXは、2026年10月中旬にウクライナでStarlinkの通信速度に上限を設けたと認め、契約にないドローン軍事利用を防ぐための措置だったと説明している",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e002:f01",
+                      "e003:f01",
+                      "e003:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "上限は時速80マイル（約129km/h）に設定され、これはウクライナの道路の最高制限速度に相当する",
+                    "source_fact_ids": [
+                      "e002:f09",
+                      "e002:f10",
+                      "e003:f05"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "制限はロシア支配地域では継続され、ウクライナ側が支配する地域では民間人保護のため自主的に解除された",
+                    "source_fact_ids": [
+                      "e002:f14",
+                      "e002:f15",
+                      "e003:f09",
+                      "e003:f10"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは、商用Starlinkを平和目的の通信サービスと位置付け、軍事利用を禁止している",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e003:f11"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "米政府が所有・運用するSpace Data Network（SDN）の整備が進み、数週間以内にウクライナで全面的に稼働する見通しである",
+                    "source_fact_ids": [
+                      "e002:f03",
+                      "e002:f16",
+                      "e003:f12",
+                      "e003:f13"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g007",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g005",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-05-7e58b1f66c0d4c33",
+      "response": {
+        "events": [
+          {
+            "event_id": "g008",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-06-34b2d727bffaf6b0",
+      "response": {
+        "events": [
+          {
+            "event_id": "g010",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g011",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g009",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g012",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-07-73e037a63eec8924",
+      "response": {
+        "events": [
+          {
+            "event_id": "g015",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g013",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g014",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g016",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "japan_economy-01-d0977f263c8e3eed",
+      "response": {
+        "events": [
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "日経平均株価、半導体輸出規制懸念で816円安",
+                "summary_points": [
+                  {
+                    "text": "23日の東京株式市場で日経平均株価は前日比816円97銭（1.34%）安の6万0196円63銭で終えた。",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "中国へ半導体製造装置の輸出などを制限する米国の「MATCH法案」を巡り、日本の半導体関連企業への影響を懸念した売りが引き続き重荷となった。",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "その一方で、クリスマスを目前に自動車ではホンダ株が一時、上場来高値に接近するなど、人工知能（AI）関連以外の道を模索する動きも続いている。",
+                    "source_fact_ids": [
+                      "e001:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "東京証券取引所 米議会で先端半導体の輸出規制を強化する法案が可決されたことを受け、前日の米国市場ではＡＩ（人工知能）関連銘柄が売られた。",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "2025年度の家計貯蓄率が0.0％に低下、1人当たり名目GDPはOECD23位",
+                "summary_points": [
+                  {
+                    "text": "内閣府経済社会総合研究所が2026年12月22日に「2025年度国民経済計算（2020年基準・2008SNA）」を公表した。",
+                    "source_fact_ids": [
+                      "e004:f01",
+                      "e004:f11"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "2025年度の家計貯蓄率が0.0％に低下した。",
+                    "source_fact_ids": [
+                      "e004:f07",
+                      "e004:f14"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "日本の1人当たり名目GDPがOECD加盟国の中で23位となった。",
+                    "source_fact_ids": [
+                      "e004:f02",
+                      "e004:f08",
+                      "e004:f17",
+                      "e004:f19"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"米商務省、ユビタスなど日本企業3社をAI半導体の輸出規制リストに追加\", \"reasons\": [\"unchanged_previous_issue_copy\"]}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g002",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"日経平均、800円超高の反発で3営業日ぶりに6万1000円台回復\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"午前9時6分には同839.39円高の6万1036.02円まで上昇し、2営業日ぶりに6万1000円台を回復した。\"], \"unsupported_point_indexes\": [1], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "japan_economy-02-f69114788b1844b8",
+      "response": {
+        "events": [
+          {
+            "event_id": "g005",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g006",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g008",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g007",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g009",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "japan_economy-03-d67fa8ca889cdbf7",
+      "response": {
+        "events": [
+          {
+            "event_id": "g015",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g012",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g014",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g013",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g011",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g010",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "japan_economy-04-4f8f6bf2e78b032b",
+      "response": {
+        "events": [
+          {
+            "event_id": "g020",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g019",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g016",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g018",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g017",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "yoasobi_ikuta-01-d40414cc79883b17",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"幾田りら、COUNTDOWN JAPAN 26/27初出演記念で「百花繚乱」ライブ映像を公開\", \"reasons\": [\"historical_announcement_as_new\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-01-053d893fa65dd368",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米国議会、AIチップ輸出規制強化法案を全会一致で可決、トランプ大統領署名待ち",
+                "summary_points": [
+                  {
+                    "text": "米国下院が331対0の全会一致でAIチップ輸出規制強化法案を可決し、トランプ大統領への送付が完了した",
+                    "source_fact_ids": [
+                      "e001:f04",
+                      "e003:f06",
+                      "e006:f03",
+                      "e007:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e003",
+                      "e006",
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "同法案はAI Overwatch Act、Chip Security Act、MATCH Actの3法案を統合し、中国向け先端AIチップの輸出制限を強化する",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e003:f09",
+                      "e006:f05",
+                      "e007:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e003",
+                      "e006",
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "AI Overwatch ActはNVIDIAなどがBlackwell級AIチップを中国向けに18ヶ月間販売禁止とし、海外データセンターへのアクセスも制限する",
+                    "source_fact_ids": [
+                      "e006:f06",
+                      "e006:f07"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "MATCH Actは日本やオランダなどの同盟国に対し、中国向け半導体製造装置の輸出規制を米国と同等レベルに引き上げるよう求める",
+                    "source_fact_ids": [
+                      "e003:f09",
+                      "e004:f12",
+                      "e006:f08",
+                      "e008:f12"
+                    ],
+                    "evidence_ids": [
+                      "e003",
+                      "e004",
+                      "e006",
+                      "e008"
+                    ]
+                  },
+                  {
+                    "text": "台湾の経済部は、台湾の半導体メーカーが国際顧客と協力して新規輸出管理要件に対応すると表明した",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e005:f01",
+                      "e005:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e005"
+                    ]
+                  },
+                  {
+                    "text": "米中貿易休戦の延長が来年1月10日に期限切れとなるため未確認となっている中、米国は中国に対する先進AIチップの輸出管理を通過させ、トランプ大統領の署名を待っている。観察では、中国が希土類輸出管理などのカードを活用して、米国の半導体輸出管理の強化に対して報復する可能性が指摘されている。",
+                    "source_fact_ids": [
+                      "e003:f18"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "さらに、商務省に対し、同省がセキュリティ法の後半で課したルールに類似する、海外データセンターにおける中国企業の先進チップへのアクセスを制限することを求めている。",
+                    "source_fact_ids": [
+                      "e006:f07"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "下院は、中国向けの先進AIチップに対する包括的な輸出制限を承認し、法案をドナルド・トランプ大統領に署名を求めるため送付した。",
+                    "source_fact_ids": [
+                      "e007:f01"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "アナリストは、KLAの正規化EPSが2027会計年度（6月決算年度）に53%上昇し、2028会計年度にさらに22%上昇すると予想しています： KLA (KLAC): 正規化EPS、実績値とコンセンサス予想、1株あたりドル、2024-2028会計年度（6月決算年度） ( TIKR ) これらの予想は上院投票以前のものです。",
+                    "source_fact_ids": [
+                      "e008:f22"
+                    ],
+                    "evidence_ids": [
+                      "e008"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-02-6f61a76a91fd7089",
+      "response": {
+        "events": [
+          {
+            "event_id": "g003",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g002",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g005",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-03-9f1c6d0250b6a35f",
+      "response": {
+        "events": [
+          {
+            "event_id": "g008",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ASML、MATCH法の下で中国向け半導体装置の保守継続を働きかけ",
+                "summary_points": [
+                  {
+                    "text": "ASMLは、MATCH法の施行方法を変更するよう米国の議員に働きかけ、中国にすでに設置されている半導体製造装置の保守と、輸出許可の個別審査の維持を目指している。",
+                    "source_fact_ids": [
+                      "e001:f04",
+                      "e001:f12",
+                      "e001:f13",
+                      "e001:f14",
+                      "e001:f15",
+                      "e001:f16",
+                      "e001:f17",
+                      "e001:f18",
+                      "e001:f19",
+                      "e001:f20",
+                      "e001:f21",
+                      "e001:f22",
+                      "e001:f23",
+                      "e001:f24",
+                      "e001:f25",
+                      "e001:f26",
+                      "e001:f27",
+                      "e001:f28",
+                      "e001:f29",
+                      "e001:f30",
+                      "e001:f31",
+                      "e001:f32",
+                      "e001:f33",
+                      "e001:f34",
+                      "e001:f35",
+                      "e001:f36",
+                      "e001:f37",
+                      "e001:f38",
+                      "e001:f39",
+                      "e001:f40",
+                      "e001:f41",
+                      "e001:f42",
+                      "e001:f43",
+                      "e002:f01",
+                      "e002:f02",
+                      "e002:f03",
+                      "e002:f04",
+                      "e002:f05",
+                      "e002:f06",
+                      "e002:f07",
+                      "e002:f08",
+                      "e002:f09",
+                      "e002:f10",
+                      "e002:f11",
+                      "e002:f12",
+                      "e002:f13",
+                      "e002:f14",
+                      "e002:f15",
+                      "e002:f16",
+                      "e002:f17",
+                      "e002:f18",
+                      "e002:f19",
+                      "e002:f20",
+                      "e002:f21",
+                      "e002:f22",
+                      "e002:f23",
+                      "e002:f24"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "オランダ、法案に反対 2026年12月21日の声明 で、オランダ政府はMATCH法を「不必要で、賢明さを欠く」と評し、すでに実施している厳格で的を絞った輸出規制に言及した。",
+                    "source_fact_ids": [
+                      "e001:f31"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "cultural_or_audience_signal",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g007",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g006",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-04-31ec0a453d7031c6",
+      "response": {
+        "events": [
+          {
+            "event_id": "g010",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米議会、半導体輸出規制強化法案を可決、ASMLの中国向け保守支援も規制対象に",
+                "summary_points": [
+                  {
+                    "text": "米下院は2026年12月22日、S.6088を賛成331票、反対ゼロで可決した。",
+                    "source_fact_ids": [
+                      "e002:f39",
+                      "e002:f40"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "法案は高度な計算用半導体と、半導体製造装置へのアクセスを厳しく制限する内容だ。",
+                    "source_fact_ids": [
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "中国商務省は22日、米国の輸出管理を他国へ押し付ける行為を批判し、対抗措置を警告した。",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e002:f10",
+                      "e002:f12"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "EUは加盟国の輸出判断権を重視し、同盟国の自主性を損なう規制には反対する姿勢を示した。",
+                    "source_fact_ids": [
+                      "e002:f03",
+                      "e002:f17",
+                      "e002:f20"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "法案は新たな装置の販売だけでなく、中国に設置済みの機器の保守や技術支援にも及ぶ。",
+                    "source_fact_ids": [
+                      "e002:f09",
+                      "e002:f33",
+                      "e002:f34"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ASMLは、中国の顧客への保守支援が難しくなるリスクを警告している。",
+                    "source_fact_ids": [
+                      "e002:f36"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g011",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"米議会、AI半導体の輸出管理を強化する法案を可決\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g012",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g009",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-05-6e671d15feda2651",
+      "response": {
+        "events": [
+          {
+            "event_id": "g015",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g016",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g014",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g013",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-06-701c9dfa8cc267c8",
+      "response": {
+        "events": [
+          {
+            "event_id": "g017",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-07-1c43387fb36e7ac1",
+      "response": {
+        "events": [
+          {
+            "event_id": "g019",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g018",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g020",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-08-66f5761402593344",
+      "response": {
+        "events": [
+          {
+            "event_id": "g022",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g021",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-09-d07b6e06ad1e2af3",
+      "response": {
+        "events": [
+          {
+            "event_id": "g024",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g023",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-10-e74b95c8381b6e11",
+      "response": {
+        "events": [
+          {
+            "event_id": "g025",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-11-2a69bf36559f37a5",
+      "response": {
+        "events": [
+          {
+            "event_id": "g026",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-12-d58db5de9606a644",
+      "response": {
+        "events": [
+          {
+            "event_id": "g028",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g027",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-13-76bb419f86544e10",
+      "response": {
+        "events": [
+          {
+            "event_id": "g029",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g030",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-14-bbccba56d602417e",
+      "response": {
+        "events": [
+          {
+            "event_id": "g031",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "north_america-01-ddba3dc81f94e178",
+      "response": {
+        "events": [
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米国のインフレ率は3.8%で目標を上回るが、消費とAI投資が強い",
+                "summary_points": [
+                  {
+                    "text": "米国の物価は前年比3.8%上昇し、中央銀行の2%目標を上回るが、10月比で0.1%上昇した",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "コア・インフレ率は前年比3.4%上昇し、2023年11月以来の最大の上昇率となった",
+                    "source_fact_ids": [
+                      "e001:f03",
+                      "e001:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "インフレ抑制の進捗に不満を示し、連邦準備制度理事会（FRB）は今年2回目の利上げを行い、来年も利上げを継続すると示唆した",
+                    "source_fact_ids": [
+                      "e001:f05",
+                      "e001:f06",
+                      "e001:f07",
+                      "e001:f08",
+                      "e001:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "米国の失業率は11月に4%と低水準に留まった",
+                    "source_fact_ids": [
+                      "e001:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "米国のGDPは第3四半期に4.3%の成長率を記録し、消費支出は3.9%の急増、AIを反映した民間投資（住宅除く）は15.4%の急増となった",
+                    "source_fact_ids": [
+                      "e001:f10",
+                      "e001:f11",
+                      "e001:f12"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "メキシコ12月前半の消費者物価、前年比4.68％高で中銀の物価目標に近づく",
+                "summary_points": [
+                  {
+                    "text": "メキシコ国家統計地理情報院（INEGI）が12月23日に公表したデータによると、12月前半の消費者物価上昇率は前年同期比4.68％に加速した",
+                    "source_fact_ids": [
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "赤いトマトは前の半月から58.20％値上がりし、総合指数への寄与度は0.502ポイントで、全体の1.02％上昇のほぼ半分に当たる",
+                    "source_fact_ids": [
+                      "e003:f11"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "INEGIが示した2017～2026年の各12月前半の比較では、今回の1.02％はすべての年を上回った",
+                    "source_fact_ids": [
+                      "e003:f19"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "航空輸送の価格は半月で24.49％上がり、寄与度は0.072ポイントと、掲載された個別品目の中で2番目に大きかった",
+                    "source_fact_ids": [
+                      "e003:f21"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "基調的な指数は前の半月比0.45％、前年同期比3.77％上昇した。内訳では、物品が半月で0.38％、サービスが0.52％上がった",
+                    "source_fact_ids": [
+                      "e003:f29",
+                      "e003:f27"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "メキシコ銀行は声明で2027年末までに3％へ収束するとの見通しを維持した",
+                    "source_fact_ids": [
+                      "e003:f50"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "priority",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"2027年のメキシコペソ/円は6.80～8.80円のレンジを想定\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "north_america-02-51fda028a9f941c4",
+      "response": {
+        "events": [
+          {
+            "event_id": "g006",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米PCE物価指数が3.8%上昇、燃料高の転嫁が1月以降に広がる可能性を示唆",
+                "summary_points": [
+                  {
+                    "text": "米国のインフレ率が2027年初めも高止まりするとの見方が強まってきた。",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "中東発のエネルギー高というコスト転嫁が価格改定期の1月以降に広がる可能性があるため、米連邦準備理事会（FRB）でも警戒する声が出ている。",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "米商務省が23日発表した11月の米個人消費支出（PCE）物価指数は前年同月比3.8%上昇した。",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "この投稿は現在非表示に設定されています _ ( _ 更新) Think!",
+                    "source_fact_ids": [
+                      "e001:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g005",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          },
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "Provider rate-limited this run; saved checkpoints retained"
+          }
+        ]
+      }
+    }
+  ]
+}
