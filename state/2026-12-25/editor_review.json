@@ -401,16 +401,106 @@
             ]
           },
           {
+            "event_id": "g008",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "AIBOの事例から学ぶAIモデルの廃止と継続利用の課題",
+                "summary_points": [
+                  {
+                    "text": "AIBOは2006年に生産終了、2014年に公式サポートを終了したが、多くの所有者は感情的に愛着を持ち、修理専門家が公式サポート終了後も修理を続け、記念式典が行われるほどの事例が存在する",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e002:f03",
+                      "e002:f04",
+                      "e002:f05",
+                      "e002:f06",
+                      "e002:f07",
+                      "e002:f08",
+                      "e002:f09",
+                      "e002:f10",
+                      "e002:f11",
+                      "e002:f12",
+                      "e002:f13",
+                      "e002:f14",
+                      "e002:f15",
+                      "e002:f16",
+                      "e002:f17",
+                      "e002:f18",
+                      "e002:f19",
+                      "e002:f20",
+                      "e002:f21",
+                      "e002:f22",
+                      "e002:f23",
+                      "e002:f24",
+                      "e002:f25",
+                      "e002:f26",
+                      "e002:f27",
+                      "e002:f28",
+                      "e002:f29",
+                      "e002:f30",
+                      "e002:f31",
+                      "e002:f32",
+                      "e002:f33",
+                      "e002:f34",
+                      "e002:f35",
+                      "e002:f36",
+                      "e002:f37",
+                      "e002:f38",
+                      "e002:f39",
+                      "e002:f40",
+                      "e002:f41",
+                      "e002:f42",
+                      "e002:f43",
+                      "e002:f44",
+                      "e002:f45",
+                      "e002:f46",
+                      "e002:f47",
+                      "e002:f48",
+                      "e002:f49",
+                      "e002:f50",
+                      "e002:f51",
+                      "e002:f52",
+                      "e002:f53",
+                      "e002:f54",
+                      "e002:f55",
+                      "e002:f56",
+                      "e002:f57",
+                      "e002:f58",
+                      "e002:f59",
+                      "e002:f60",
+                      "e002:f61",
+                      "e002:f62",
+                      "e002:f63",
+                      "e002:f64",
+                      "e002:f65"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "日本には、対話型AIモデルの廃止が単なるソフトウェアの更新ではない理由を説明するのに役立つ、よく知られた例がある。",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_analysis_of_existing_fact"
+              }
+            ]
+          },
+          {
             "event_id": "g009",
             "decision": "pending_validation",
             "items": [],
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-          },
-          {
-            "event_id": "g008",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g008\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g008\", \"title\": \"AIBOは2006年に生産終了、2014年に公式サポートを終了したが、多くの所有者は感情的に愛着を持ち、修理専門家が公式サポート終了後も修理を続け、記念式典が行われるほどの事例が存在する\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f02\", \"e002:f09\", \"e002:f17\", \"e002:f18\", \"e002:f22\", \"e002:f52\", \"e002:f60\", \"e002:f64\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -880,7 +970,7 @@
             "event_id": "g016",
             "decision": "pending_validation",
             "items": [],
-            "reason": "each point needs Japanese text and exact source fact IDs"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -1443,7 +1533,7 @@
             "event_id": "g025",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g025\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g025\", \"title\": \"OpenAI、金融向けChatGPTをGPT-6.3 Astraで更新\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f27\"]}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -1888,7 +1978,7 @@
             "event_id": "g037",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g037\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g037\", \"title\": \"OpenAI、金融向けChatGPTをGPT-6.3 Astraで強化\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"OpenAIは2026年12月23日、金融サービス向けChatGPTを最新モデルGPT-6.3 Astraで強化した。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f20\", \"e003:f22\", \"e003:f25\", \"e003:f28\"]}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -2063,7 +2153,7 @@
             "event_id": "g003",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"米国投資銀行がソフトバンクの株目標値を287円に引き上げ、3年間の営業利益成長率を10%と予測\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"収益については、バンク・オブ・アメリカは2027年3月期の予測を7.53兆円から7.90兆円に引き上げ、これは前年比12.2%の増加であり、会社の年間ガイダンスと一致する。\", \"バンク・オブ・アメリカ・セキュリティーズの研究レポート：ソフトバンクグループの「買い」評価を維持、目標株価を287円に引き上げ バンク・オブ・アメリカは、これが2027年3月期に2350億円（前年比22%増）に増加し、2028年3月期と2029年3月期にはそれぞれ2800億円と3200億円に達すると予測し、これは強力な18%の3年間の営業利益CAGRを反映している。\", \"バンク・オブ・アメリカ・セキュリティーズの研究レポート：ソフトバンクグループの「買い」評価を維持、目標株価を287円に引き上げ バンク・オブ・アメリカは、金融部門の営業利益が2027年3月期に1400億円（前年比62%増）に急増し、2028年3月期と2029年3月期にはそれぞれ1850億円と2400億円に達すると予測する。\", \"バンク・オブ・アメリカ・セキュリティーズの研究レポート：ソフトバンクグループの「買い」評価を維持、目標株価を287円に引き上げ バンク・オブ・アメリカは、2027年3月期から2029年3月期までの数値をそれぞれ5700億円、5800億円、5900億円と予測し、これは2%の3年間CAGRを反映している。\", \"バンク・オブ・アメリカ・セキュリティーズの研究レポート：ソフトバンクグループの「買い」評価を維持、目標株価を287円に引き上げ 47.8013億株（自己株式控除後）で除算すると、目標株価は287.0円となる。\", \"2027年3月期の純利益ガイダンスが610億円に上方修正されたことから、バンク・オブ・アメリカは、2027年3月期から2029年3月期にかけて配当が9.0円、9.2円、9.6円と着実に増加すると予測している。\"], \"unsupported_point_indexes\": [1, 2, 3, 4, 5], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f72\", \"e004:f76\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"米国投資銀行がソフトバンクの目標株価を287円に引き上げ、3年間の営業利益成長率を10%と予測\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"収益については、7.53兆円から7.90兆円へと引き上げ、これは前年比12.2%の増加であり、会社の年間ガイダンスと一致する。\", \"同社は2027年から2029年のクラウドおよびAI収益をそれぞれ3400億円、4300億円、5000億円と予測し、3年間で25%の平均年成長率を達成する。\", \"2027年3月期純利益ガイダンスが610億円へ上方修正されたことから、Bank of Americaは2027年から2029年の配当をそれぞれ9.0円、9.2円、9.6円と着実に上昇すると予想している。\"], \"unsupported_point_indexes\": [2, 4, 6], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f16\", \"e004:f39\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -2296,7 +2386,7 @@
             "event_id": "g001",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"日産、ホンダとの合併交渉再開とトヨタとのエンジン提携模索で株価急騰\", \"reasons\": [\"invalid_summary_point\", \"unsupported_summary_point\", \"unsupported_title\"], \"unsupported_facts\": [\"日産自動車の株価が2026年12月23日の取引で最大14%上昇した\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [{\"point\": 4, \"text\": \"トヨタは資本提携については否定しているが、エンジン供給などの提携は継続検討中\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f01\", \"e002:f21\", \"e003:f05\", \"e004:f01\", \"e004:f03\", \"e004:f07\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"日産、ホンダとの合併交渉再開とトヨタとのエンジン提携模索で株価急騰\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\"], \"unsupported_facts\": [\"投資家はこの動向に好意的に反応し、水曜の東京証券取引所で日産の株価は最大14.55%上昇し、292.80円となった。\", \"日産は資金繰りに関する懸念からホンダとの提携再交渉を再開したと報じられ、投資家は統合と2350億円の現金バッファを注視し、株価は約15%急騰した。\", \"米国上場の日産株はニューヨーク市場で最大15%上昇し、水曜の東京市場の終値時点で時価総額は949.3億円（59億ドル）であった。\", \"同社は9月四半期末時点で2350億円の現金および同等物を保有していた。\", \"水曜の東京市場の終値時点で時価総額は949.3億円、59億ドルに相当し、トヨタやホンダの規模の一部に過ぎない。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -2630,22 +2720,22 @@
             ]
           },
           {
-            "event_id": "g013",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g013\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g013\", \"title\": \"日産モーターはトヨタモーターとのエンジン提携の話し合いに入り、ホンダモーターが自社の日産との関係を見直す可能性がある\", \"reasons\": [\"unsupported_title\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g009",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"日産、ホンダとの合併交渉を再開したと報じられている\", \"reasons\": [\"unsupported_title\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"日産がホンダとの合併交渉を再開したと報じられている\", \"reasons\": [\"unsupported_title\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g011",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"帝拳ジム、村田諒太氏が会長に就任 本田明彦氏は名誉職へ\", \"reasons\": [\"subject_collision_v3\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e007:f01\", \"e007:f10\"]}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
+          },
+          {
+            "event_id": "g013",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g013\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g013\", \"title\": \"日産モーターはトヨタモーターとのエンジン提携の話し合いに入り、ホンダモーターが自社の日産との関係を見直す可能性がある\", \"reasons\": [\"unsupported_title\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -2916,16 +3006,16 @@
             ]
           },
           {
-            "event_id": "g015",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"ホンダ、二輪世界販売を2,210万台に拡大。インド向け大型投資と累計生産5億台を記念\", \"reasons\": [\"regional_total_needs_source_binding\"]}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g014",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"村田諒太氏が帝拳ジムの新会長に就任\", \"reasons\": [\"corporate_subject_unconfirmed\"]}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
+          },
+          {
+            "event_id": "g015",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -2962,7 +3052,7 @@
             "event_id": "g003",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"アストンマーティン、チーム代表オトマー・ザフナウアーが退任\", \"reasons\": [\"f1_subject_or_importance\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"アストンマーティン、チーム代表オトマー・ザフナウアーの退任を発表\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g001",
@@ -3340,7 +3430,7 @@
             "event_id": "g010",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: output exceeded the completion limit"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -3439,7 +3529,7 @@
             "event_id": "g002",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"SpaceX、Starlinkの通信速度制限を認め、ウクライナ向けに議会調査を招く\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"アンソニプの株価は翌日に約200億ドルの増加を記録し、投資家は安全性の評価がアンソニプの収益に変化をもたらさないと判断したと読み取れる。\", \"その読みの限界として、アナリストの200億ドルの上向けのケースとテキサスのデータセンターの賃貸契約に関するニュースが同日にあり、株価はその前の日に7%下落しており、METRはエージェントが何をするかに関する証拠が「どちらの方向にも自信を持って主張するには決定的ではない」と述べている。\"], \"unsupported_point_indexes\": [6, 7], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f02\", \"e001:f09\", \"e001:f38\", \"e003:f07\"]}], \"unpublishable_items\": []}"
+            "reason": "segmented review: incomplete or ungrounded segmented summary"
           }
         ]
       }
@@ -3766,7 +3856,7 @@
             "event_id": "g006",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"SpaceX、Starlink V3衛星24機を展開、Mechazillaでキャッチ成功\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"GuruFocus FCCは、Starmindイニシアチブの下で、スペースXが展開する最大100万個の軌道データセンター衛星のデプロイに関する申請を承認した。\", \"Stocktwitsは、Apollo Global Management関連のエンティティから、加重平均金利8.28%、各トレンシ当たり15%の前払いで、最大513億ドルのGPUおよび関連機器のリースに合意した。\"], \"unsupported_point_indexes\": [1, 2], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f01\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"SpaceX、Starlink V3衛星24機を展開、Mechazillaでキャッチ成功\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"GuruFocus FCCは、Starmindイニシアチブの下で、スペースXが展開する最大100万個の軌道データセンター衛星のデプロイに関する申請を承認した。\", \"Stocktwitsは、Apollo Global Management関連のエンティティから、加重平均金利8.28%、各トランシェあたり15%の前払いで、最大513億ドルのGPUおよび関連機器のリースに合意した。\"], \"unsupported_point_indexes\": [1, 2], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f01\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -3837,7 +3927,7 @@
             "event_id": "g012",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: output exceeded the completion limit"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -4477,16 +4567,16 @@
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
           },
           {
-            "event_id": "g021",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g021\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g021\", \"title\": \"ミルウォーキー湖岸でリリースされる追跡装置付きハイタカ「エディ」\", \"reasons\": [\"unsupported_title\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g020",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: output exceeded the completion limit"
+            "reason": "local free-resource reserve exhausted"
+          },
+          {
+            "event_id": "g021",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g021\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g021\", \"title\": \"ミルウォーキー湖岸で追跡装置付きハイタカ「エディ」がリリースされる\", \"reasons\": [\"unsupported_title\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -5689,7 +5779,7 @@
             "event_id": "g001",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: output exceeded the completion limit"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -5830,13 +5920,13 @@
             "event_id": "g002",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"米国のデータセンターが中国企業にAI GPUの計算能力を提供するループホールが存在\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"米国のデータセンターが中国企業にAI GPUの計算能力を提供するループホールが存在\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g006",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"インテル、中国向けAI GPU「クレセント・アイランド」の購入合意を獲得\", \"reasons\": [\"macro_subject_relevance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -5975,7 +6065,7 @@
             "event_id": "g014",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"インテル、中国向けAIチップ購入契約の合意を発表、米国の輸出管理規制が不確定要素\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [\"1個あたりの価格は8000ドルから11000ドルで、Nvidiaのチップ製品の11040ドルの価格タグより低い。\"], \"unsupported_point_indexes\": [3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"インテル、中国向けAIチップ購入契約の合意を発表、米国の輸出管理規制が不確定要素\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -5991,16 +6081,16 @@
             "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"トランプ、対中AIチップ輸出規制強化法案に署名\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
-            "event_id": "g017",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g017\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g017\", \"title\": \"米下院が対中半導体輸出規制を含む包括的法案を可決し、トランプ大統領へ送付\", \"reasons\": [\"unsupported_title\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f04\"]}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g016",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"中国企業のクリーンエネルギー投資：6カ国の事例分析と地域別対応\", \"reasons\": [\"unsupported_summary_point\", \"unknown_topic_value\"], \"unsupported_facts\": [\"中国企業は、2022年から2025年上半期までに、海外クリーンテクノロジー・プロジェクトで220億ドル以上を発表した。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\"]}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
+          },
+          {
+            "event_id": "g017",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -6738,7 +6828,7 @@
             "event_id": "g003",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"米国は輸出管理近代化法を通じて、最も先端の米国半導体および半導体製造装置の中国向け輸出管理を強化する法案を可決した\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "segmented review: plan omits required source facts: e002:f04, e002:f05"
           }
         ]
       }
@@ -6883,13 +6973,13 @@
             "event_id": "g004",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"メキシコ、ビバ・アエロブスとボラリスの統合に条件付き承認\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f08\", \"e002:f09\", \"e002:f26\", \"e002:f35\", \"e002:f40\", \"e002:f47\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"メキシコ、ビバ・アエロブスとボラリスの統合に条件付き承認\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f05\", \"e002:f07\", \"e002:f08\", \"e002:f09\", \"e002:f10\", \"e002:f11\", \"e002:f12\", \"e002:f13\", \"e002:f14\", \"e002:f15\", \"e002:f16\", \"e002:f18\", \"e002:f19\", \"e002:f21\", \"e002:f22\", \"e002:f23\", \"e002:f24\", \"e002:f25\", \"e002:f26\", \"e002:f27\", \"e002:f28\", \"e002:f29\", \"e002:f30\", \"e002:f31\", \"e002:f32\", \"e002:f33\", \"e002:f34\", \"e002:f35\", \"e002:f37\", \"e002:f38\", \"e002:f39\", \"e002:f40\", \"e002:f41\", \"e002:f42\", \"e002:f43\", \"e002:f44\", \"e002:f45\", \"e002:f46\", \"e002:f48\", \"e002:f49\", \"e002:f50\", \"e002:f52\", \"e002:f53\", \"e002:f54\", \"e002:f55\", \"e002:f56\", \"e002:f57\", \"e002:f58\"]}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g007",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"2027年のメキシコペソ/円は7円台後半から8円台半ばのレンジを想定\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -6902,7 +6992,7 @@
             "event_id": "g008",
             "decision": "pending_validation",
             "items": [],
-            "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f02, e001:f03, e001:f04, e001:f06"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }

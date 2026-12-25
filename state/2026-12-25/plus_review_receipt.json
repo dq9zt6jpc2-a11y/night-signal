@@ -4,18 +4,18 @@
   "evidence_sha256": "fa3fca1159f3fa2214cc93c88fb7be576489db93c993d241eaf8778c3da03fa9",
   "requests": 48,
   "candidate_events": 146,
-  "published_cards": 90,
-  "reader_update_cards": 90,
+  "published_cards": 91,
+  "reader_update_cards": 91,
   "reader_duplicate_groups": [],
-  "pending_events": 53,
+  "pending_events": 52,
   "artifact_binding": {
     "schema": "night-signal-edition-binding-v1",
     "issue_date": "2026-12-25",
     "sha256": {
       "evidence.json": "fa3fca1159f3fa2214cc93c88fb7be576489db93c993d241eaf8778c3da03fa9",
       "editor_packet.json": "df3cbad453ad391c9313c8bf3e33efce2ae5a34254d0485e1012bbce1d5d1316",
-      "editor_review.json": "745b4334052c098399643eca188168cce6cdc4aa4583a1315635a3100bbbe615",
-      "issue.json": "87a5e77a3b2814e0f02c48095b1e270b82230c5ee5d7535097314931ecbf328b"
+      "editor_review.json": "7ef6a0f7031240a73d8b0b7ccc53eef167f9aaa3d98f9ea5b1116933b0f2f815",
+      "issue.json": "6306c8bdc79f453b8a949fca684c2d75581ae566652d2ba04ec150ce48d9db64"
     }
   },
   "excluded_events": 3,
@@ -81,11 +81,11 @@
       "no_material_body_events_without_previous_updates": 1,
       "headline_only_events": 6,
       "decisions": {
-        "publish": 25,
+        "publish": 26,
         "no_material_update": 1,
-        "pending_validation": 12
+        "pending_validation": 11
       },
-      "final_cards": 25,
+      "final_cards": 26,
       "source_checks": 13,
       "unavailable_sources": 1,
       "resolved_searches": 51,
@@ -136,7 +136,7 @@
       "depth_recovery_targeted_queries": 12,
       "depth_recovery_specialist_resolved_candidates": 1,
       "depth_recovery_fallback_queries": 12,
-      "pending_validation": 12,
+      "pending_validation": 11,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -1457,6 +1457,20 @@
             ],
             "source_date": "2026-12-25",
             "basis_sha256": "ad46f7a1a8588b3433e3c9ece9cc6818c561156a819a0e39bde6d6fb1d22079f"
+          }
+        ]
+      },
+      {
+        "lead": "auto-573f50fea174-2026-12-25.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-573f50fea174-2026-12-25.html",
+            "events": [
+              "openai-03-85da1e9deadbf501:g008"
+            ],
+            "source_date": "2026-12-23",
+            "basis_sha256": "ace174985284ab83031a3a3041f53762581a365acf0e149502b5c3eebbbe31da"
           }
         ]
       },
