@@ -707,6 +707,60 @@ def official_results_already_covered(state_root: Path, issue_date: str) -> dict:
     return covered
 
 
+def result_identity(text, team, date):
+    """Parse the completed-results contract. No fuzzy headline or URL-only match."""
+    if not team or not isinstance(date, str):
+        return None
+    from datetime import date as calendar
+    try:
+        played = calendar.fromisoformat(date).strftime("%Y年%m月%d日")
+    except ValueError:
+        return None
+    match = re.fullmatch(
+        re.escape(team) + "[はが]" + re.escape(played)
+        + r"、(ホーム|アウェー)で([^。、]+)と対戦し、([0-9]+)対([0-9]+)で(勝利|敗戦)した。",
+        text,
+    )
+    if match:
+        return (team, date, *match.groups())
+    return None
+
+
+def prior_result_matches(request, record, covered):
+    date = record.get("published_date")
+    facts = covered.get((request.get("category"), record["url"], date), ())
+    text = " ".join(str(record.get("excerpt", "")).split())
+    if text and text in facts:
+        return True
+    team = record.get("result_team")
+    identity = result_identity(text, team, date)
+    return identity is not None and any(result_identity(fact, team, date) == identity for fact in facts)
+
+
+def recovery_routes(pending, audits):
+    """Plan only. Keep the original verdict and every outstanding ID intact."""
+    from night_signal_coverage_triage import stage_of
+    routes = {}
+    for event in pending:
+        reason = event["reason"]
+        lane = stage_of(reason)
+        if reason.startswith("Provider rate-limited this run;"):
+            lane = "wait_for_provider"
+        elif reason.startswith("every submitted fact repeats a previous issue;"):
+            lane = "reader_duplicate"
+        routes.setdefault(lane, []).append([event["request_id"], event["event_id"]])
+    gaps = {}
+    for audit in audits:
+        row = {k: audit[k] for k in (
+            "unreported_official_result_urls", "watch_topics_unverified",
+            "unavailable_sources", "unresolved_body_observations",
+            "coverage_limit_reasons", "strategic_follow_up", "recall_risk",
+        ) if audit.get(k)}
+        if row:
+            gaps[audit["category"]] = row
+    return {"routes": routes, "gaps": gaps, "independent_recall": "unmeasured"}
+
+
 def unreported_official_result_urls(
     requests: list[dict[str, Any]], cards: list[dict[str, Any]],
     *, already_covered: dict | None = None,
@@ -725,10 +779,7 @@ def unreported_official_result_urls(
         and record.get("source_class") == "official"
         and record.get("url")
         and str(record["url"]) not in cited
-        and " ".join(str(record.get("excerpt", "")).split())
-        not in (already_covered or {}).get(
-            (request.get("category"), record["url"], record.get("published_date")), set()
-        )
+        and not prior_result_matches(request, record, already_covered or {})
     })
 
 
@@ -1359,6 +1410,16 @@ def apply_review(
         cards_by_category,
         already_covered=official_results_already_covered(state_root, issue_date),
     )
+    plan = recovery_routes(pending, category_audit)
+    if pending or plan["gaps"]:
+        print("NIGHT_SIGNAL_RECOVERY " + json.dumps({
+            "date": issue_date, "evidence_sha256": evidence_hash,
+            "pending_by_route": {k: len(v) for k, v in plan["routes"].items()},
+            "gap_categories": list(plan["gaps"]),
+            "missing_result_counts": {k: len(v["unreported_official_result_urls"])
+                                      for k, v in plan["gaps"].items()
+                                      if v.get("unreported_official_result_urls")},
+        }, ensure_ascii=False))
     if pending:
         risk_categories = [row["category"] for row in category_audit if row["recall_risk"]]
         if risk_categories:
@@ -1426,6 +1487,7 @@ def apply_review(
         "model_requests_from_repository": 0,
         "additional_paid_api_requests": 0,
         "category_audit": category_audit,
+        "recovery_plan": plan,
         "strategic_follow_up_categories": [audit["category"] for audit in category_audit if audit["strategic_follow_up"]],
         "coverage_limited_categories": [audit["category"] for audit in category_audit if audit["coverage_limit_reasons"]],
         "low_count_categories_needing_follow_up": [
@@ -1490,6 +1552,23 @@ def self_test() -> None:
     result_request["_records"][0]["excerpt"] = "Test team won 83 to 71."
     if unreported_official_result_urls([result_request], [], already_covered=proven) != [result_url]:
         fail("a revised result was hidden as old news")
+
+    raw = "Test teamは2099年01月01日、ホームでOpponentと対戦し、83対71で勝利した。"
+    old = raw.replace("は", "が")
+    proven = {("Test league", result_url, "2099-01-01"): {old}}
+    record = result_request["_records"][0]
+    record["excerpt"] = raw
+    assert not unreported_official_result_urls([result_request], [], already_covered=proven)
+    for field, value in (("url", result_url + "/2"), ("published_date", "2099-01-02"),
+                         ("excerpt", raw + "追記"), ("excerpt", raw.replace("83", "84")),
+                         ("excerpt", raw.replace("Opponent", "Another")),
+                         ("excerpt", raw.replace("ホーム", "アウェー"))):
+        assert not prior_result_matches(result_request, {**record, field: value}, proven)
+    routes = recovery_routes([{"request_id": "r", "event_id": str(i), "reason": reason}
+                              for i, reason in enumerate(["source_recovery_required: missing",
+                                  "Provider rate-limited this run; wait", "unknown"])], [])
+    assert routes["routes"] == {"source_recovery": [["r", "0"]], "wait_for_provider": [["r", "1"]],
+                                "undetermined": [["r", "2"]]}
 
     payload = {
         "category": "OpenAI",
