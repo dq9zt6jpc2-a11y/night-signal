@@ -8,7 +8,7 @@ from pathlib import Path
 import night_signal_independent_editor as engine
 
 
-def eligible(saved, date, run, restored):
+def bound_inputs(saved, date, run, restored):
     if not re.fullmatch(r"20\d\d-\d\d-\d\d", date) or not re.fullmatch(r"[1-9]\d*", run):
         return False
     engine.require_saved_finalization(saved)
@@ -35,6 +35,15 @@ def eligible(saved, date, run, restored):
         return False
     if engine.restore_finalization_input(saved, date, key, engine.ROOT / "state") is None:
         return False
+
+    return True
+
+
+def eligible(saved, date, run, restored):
+    if not bound_inputs(saved, date, run, restored):
+        return False
+    packet = restored / date / "editor_packet.json"
+    evidence = restored / date / "evidence.json"
 
     def disabled(*args, **kwargs):
         raise RuntimeError("Inference forbidden during replay")
