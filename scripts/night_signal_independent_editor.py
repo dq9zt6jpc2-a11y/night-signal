@@ -547,7 +547,23 @@ def category_rounds(tasks):
         strategic = any(editor.core.ai_control_material_title(r.get("title", "")) for r in body)
         return (not body, not strategic, not any(r.get("source_class") == "official" for r in body), index)
 
-    ordered = [sorted(group, key=priority) for group in groups.values()]
+    def spread(group):
+        # Keep the existing first turn and regulatory priority. Within each
+        # category, give untouched body-backed topics an early turn under load.
+        ranked = sorted(group, key=priority)
+        seen, first, later = set(), [], []
+        for i in ranked:
+            topics = {topic for row in tasks[i][1]["evidence"]
+                      if row.get("evidence_depth") == "body"
+                      for topic in (row.get("watch_topic_ids") or [])}
+            if i == ranked[0] or not priority(i)[1] or topics - seen:
+                first.append(i)
+            else:
+                later.append(i)
+            seen.update(topics)
+        return first + later
+
+    ordered = [spread(group) for group in groups.values()]
     return [group[n] for n in range(max(map(len, ordered), default=0)) for group in ordered if n < len(group)]
 
 
