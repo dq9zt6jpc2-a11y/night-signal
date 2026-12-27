@@ -3,6 +3,7 @@
 
 import json
 import sys
+import os
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -10,7 +11,7 @@ from zoneinfo import ZoneInfo
 from publication_timing import CONFIG_PATH, load_policy
 
 
-def assess(report, now, policy, owner_slots, trial_minutes, recovery_cutoff=time(22, 30)):
+def assess(report, now, policy, owner_slots, trial_minutes, recovery_cutoff=time(22, 30), *, saved_only=False):
     zone = ZoneInfo(policy.timezone)
     now = now.astimezone(zone)
     issue = date.fromisoformat(report["issue_date"])
@@ -62,7 +63,10 @@ def assess(report, now, policy, owner_slots, trial_minutes, recovery_cutoff=time
         except (TypeError,ValueError):
             pass
 
-    if issue != now.date():
+    # The checkpoint recovery window already spans midnight. Only a sealed,
+    # inference-disabled replay may use it. Reserve the full downstream budget.
+    overnight = saved_only and issue == now.date() - timedelta(days=1)
+    if issue != now.date() and not overnight:
         reason = "different_issue_day"
     elif report.get("published") or report.get("review_ready") or report.get("correction_ready"):
         reason = "existing_publication_or_review"
@@ -72,6 +76,10 @@ def assess(report, now, policy, owner_slots, trial_minutes, recovery_cutoff=time
         reason = "no_editor_action_requested"
     elif active_owner:
         reason = "active_owner_bounded_lease"
+    elif overnight:
+        end = datetime.combine(now.date(), time(5), zone)
+        reason = ("eligible_for_late_recovery" if now + timedelta(minutes=trial_minutes + downstream) <= end
+                  else "insufficient_deadline_budget")
     elif now < ready_after:
         reason = "waiting_for_web_recovery_window"
     elif now > latest_single and now + timedelta(minutes=2 * trial_minutes + downstream) <= datetime.combine(issue, recovery_cutoff, zone):
@@ -93,10 +101,25 @@ def assess(report, now, policy, owner_slots, trial_minutes, recovery_cutoff=time
     }
 
 
+def queued_saved_only(report):
+    if os.getenv("GITHUB_EVENT_NAME") != "workflow_dispatch" or os.getenv("GITHUB_REF") != "refs/heads/main":
+        return False
+    try:
+        inputs = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["inputs"]
+        return (inputs.get("issue_date") == report["issue_date"]
+                and all(inputs.get(k) in ("true", True) for k in ("watchdog_probe", "finalization_only"))
+                and str(inputs.get("resume_run_id", "")).isdigit()
+                and all(inputs.get(k, "false") in ("false", False)
+                        for k in ("sample", "supplement", "quality_repair", "late_sources")))
+    except (KeyError, TypeError, AttributeError, ValueError, OSError):
+        return False
+
+
 if __name__ == "__main__":
     report = json.loads(Path(sys.argv[1]).read_text())
     config = json.loads(CONFIG_PATH.read_text())
     slots = [time.fromisoformat(slot) for slot in config["editor_owner_heartbeats_jst"]]
     result = assess(report, datetime.now(ZoneInfo(config["timezone"])), load_policy(), slots,
-                    config["independent_editor_trial_budget_minutes"], time.fromisoformat(config["late_recovery_cutoff_jst"]))
+                    config["independent_editor_trial_budget_minutes"], time.fromisoformat(config["late_recovery_cutoff_jst"]),
+                    saved_only=sys.argv[2:] == ["--saved-only"] or queued_saved_only(report))
     print(json.dumps(result))
