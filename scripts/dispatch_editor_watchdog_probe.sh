@@ -21,17 +21,19 @@ dispatch_args=(-f "issue_date=$issue_date" -f watchdog_probe=true)
 finalization_only=false
 previous="$(jq --arg title "$title" '[.[] | select(.displayTitle == $title)]' <<< "$runs")"
 if jq -e 'length == 2 and all(.[]; .conclusion == "failure") and ([.[].headSha] | unique | length == 1)' <<< "$previous" >/dev/null; then
-  # A changed finalizer can recover the already-saved decisions once, but only
-  # the precise same-request collision from a failed zero-inference continuation.
+  # A changed validator may recover any sealed draft that passes the full
+  # offline importer. Never classify eligibility by a past error string.
   # Any third probe already in the ledger prevents further dispatches.
   latest="$(jq -c 'max_by(.databaseId)' <<< "$previous")"
   run_id="$(jq -er '.databaseId' <<< "$latest")"
   old_head="$(jq -er '.headSha' <<< "$latest")"
   [[ "$run_id" =~ ^[0-9]+$ && "$old_head" =~ ^[a-f0-9]{40}$ ]] || exit 0
   git merge-base --is-ancestor "$old_head" HEAD || exit 0
-  old_blob="$(git rev-parse "$old_head:scripts/night_signal_independent_editor.py")" || exit 0
-  new_blob="$(git rev-parse HEAD:scripts/night_signal_independent_editor.py)" || exit 0
-  [[ "$old_blob" != "$new_blob" ]] || exit 0
+  if git diff --quiet "$old_head" HEAD -- scripts/night_signal_{independent_editor,plus_editor,core,reader_events,claim_boundaries,reader_claim_binding_v1,event_contract}.py; then
+    exit 0
+  else
+    [[ $? == 1 ]] || exit 0
+  fi
   repo="${GITHUB_REPOSITORY:?Missing repository}"
   artifacts="$(gh api "repos/$repo/actions/runs/$run_id/artifacts")"
   jq -e 'any(.artifacts[]; .name == "independent-editor-trial" and (.expired | not))' <<< "$artifacts" >/dev/null || exit 0
@@ -40,7 +42,9 @@ if jq -e 'length == 2 and all(.[]; .conclusion == "failure") and ([.[].headSha] 
     rm -rf -- "$marker_dir"
     exit 0
   fi
-  if ! PYTHONPATH=scripts python3 -c 'import sys; from pathlib import Path; import night_signal_independent_editor as e; sys.exit(0 if e.saved_reader_conflict_retry_ready(Path(sys.argv[1]),sys.argv[2],sys.argv[3],Path("state")) else 1)' "$marker_dir" "$issue_date" "$run_id"; then
+  if ! python3 scripts/night_signal_review_artifact.py "$issue_date" --restore-only --state-root "$marker_dir/restored" ||
+     ! python3 scripts/night_signal_replay_gate.py "$marker_dir" "$issue_date" "$run_id" "$marker_dir/restored"; then
+    echo "Saved editorial decisions did not pass isolated replay. Dispatch suppressed."
     rm -rf -- "$marker_dir"
     exit 0
   fi
