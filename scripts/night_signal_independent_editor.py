@@ -782,6 +782,19 @@ def require_saved_finalization(resume, *, sample=False, revision_base=None, repa
 
 
 def saved_reader_conflict_retry_ready(resume, edition, run_id, current_state_root):
+    """Workflow compatibility entry point. Use the same sealed-input gate on both sides."""
+    current_state_root = Path(current_state_root)
+    if (current_state_root / edition / "evidence.json").is_file():
+        from night_signal_replay_gate import bound_inputs
+        return bound_inputs(resume, edition, run_id, current_state_root)
+    # Event-only diagnostic fixtures have no restored Evidence. Never dispatch
+    # from such a fixture inside a workflow.
+    if os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        return False
+    return historical_collision_diagnostic(resume, edition, run_id, current_state_root)
+
+
+def historical_collision_diagnostic(resume, edition, run_id, current_state_root):
     """Read-only eligibility for the one changed-code, no-inference recovery.
 
     This is not publication approval: run_review rebinds the immutable inputs

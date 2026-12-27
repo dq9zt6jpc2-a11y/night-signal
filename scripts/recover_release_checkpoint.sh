@@ -178,7 +178,7 @@ if [[ "$published" == true && "$complete" != true &&
   fi
 fi
 # Other recovery routes keep their existing same-day budgets.
-[[ "$same_day" == true ]] || exit 0
+[[ "$same_day" == true ]] || { echo "Overnight: leave missing drafts to the sealed replay gate."; exit 0; }
 # A committed site must be redeployed, not collected or reviewed again.
 if [[ "$published" != true && -f .night-signal-issue-date &&
       "$(<.night-signal-issue-date)" == "$issue_date" &&

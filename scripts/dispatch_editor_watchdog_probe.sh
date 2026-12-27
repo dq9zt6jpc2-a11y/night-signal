@@ -26,10 +26,25 @@ fi
 dispatch_args=(-f "issue_date=$issue_date" -f watchdog_probe=true)
 finalization_only=false
 previous="$(jq --arg title "$title" '[.[] | select(.displayTitle == $title)]' <<< "$runs")"
+# A queued preflight rejection consumed no editorial attempt. Permit one
+# corrected handoff only when both model usage and generation were skipped.
+if jq -e 'length == 3 and all(.[]; .conclusion == "failure")' <<< "$previous" >/dev/null; then
+  rejected="$(jq -er 'max_by(.databaseId).databaseId' <<< "$previous")"
+  rejected_head="$(jq -er 'max_by(.databaseId).headSha' <<< "$previous")"
+  [[ "$rejected" =~ ^[0-9]+$ && "$rejected_head" =~ ^[a-f0-9]{40}$ ]] || exit 0
+  git merge-base --is-ancestor "$rejected_head" HEAD || exit 0
+  [[ "$(git rev-parse "$rejected_head:scripts/night_signal_independent_editor.py")" != "$(git rev-parse HEAD:scripts/night_signal_independent_editor.py)" ]] || exit 0
+  gh api "repos/${GITHUB_REPOSITORY:?}/actions/runs/$rejected/jobs" | jq -e '
+    .total_count == (.jobs|length) and
+    ([.jobs[].steps[]? | select(.conclusion=="failure") | .name] == ["Verify an explicitly requested saved-collision recovery"]) and
+    ([.jobs[].steps[]? | select(.name=="Generate and validate the independent review") | .conclusion] == ["skipped"]) and
+    ([.jobs[].steps[]? | select(.name=="Reconcile actual previous inference usage before reserving more") | .conclusion] == ["skipped"])' >/dev/null || exit 0
+  previous="$(jq --arg id "$rejected" '[.[] | select((.databaseId|tostring)!=$id)]' <<< "$previous")"
+fi
 if jq -e 'length == 2 and all(.[]; .conclusion == "failure") and ([.[].headSha] | unique | length == 1)' <<< "$previous" >/dev/null; then
   # A changed validator may recover any sealed draft that passes the full
   # offline importer. Never classify eligibility by a past error string.
-  # Any third probe already in the ledger prevents further dispatches.
+  # A third executed probe prevents any further dispatches.
   latest="$(jq -c 'max_by(.databaseId)' <<< "$previous")"
   run_id="$(jq -er '.databaseId' <<< "$latest")"
   old_head="$(jq -er '.headSha' <<< "$latest")"
