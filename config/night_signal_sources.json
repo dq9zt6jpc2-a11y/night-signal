@@ -2,9 +2,20 @@
   "version": "2026-07-19.1",
   "description": "Canonical seed sources for NIGHT SIGNAL collection tasks. Search queries discover additional sources, but these targets are the non-negotiable starting points for official, independent, social, video, and data checks.",
   "categories": {
+    "未来の兆し": [
+      {"label":"ITmedia AI＋","url":"https://www.itmedia.co.jp/aiplus/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media"},
+      {"label":"Innovative Tech（AI＋）","url":"https://www.itmedia.co.jp/aiplus/series/38544/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media"},
+      {"label":"ロボスタ","url":"https://robotstart.info/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media"},
+      {"label":"ロボットダイジェスト","url":"https://www.robot-digest.com/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media"},
+      {"label":"MONOist","url":"https://monoist.itmedia.co.jp/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media"},
+      {"label":"日本フィジカルAI新聞（探索用）","url":"https://www.physicalainews.jp/","source_role":"independent_media_or_data","channel":"web","source_class":"discovered_media"},
+      {"label":"Science Portal（JST）","url":"https://scienceportal.jst.go.jp/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media"},
+      {"label":"ITmedia NEWS","url":"https://www.itmedia.co.jp/news/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media"},
+      {"label":"Impress Watch","url":"https://www.watch.impress.co.jp/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media"},
+      {"label":"nippon.com 日本語版","url":"https://www.nippon.com/ja/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media"},
+      {"label":"NEDO ニュース","url":"https://www.nedo.go.jp/news/","source_role":"primary_or_official","channel":"web","source_class":"official"}
+    ],
     "OpenAI": [
-      {"label":"ITmedia AI+ (Japanese public articles)","url":"https://www.itmedia.co.jp/aiplus/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media","depth_topic_ids":["product_release","enterprise_infrastructure","math_research"]},
-      {"label":"ITmedia Innovative Tech AI (Japanese research explanations)","url":"https://www.itmedia.co.jp/aiplus/series/38544/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media","depth_topic_ids":["math_research","product_release"]},
       {"label": "OpenAI News", "url": "https://openai.com/news/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["ipo_financing", "math_research", "product_release", "enterprise_infrastructure", "safety_security_regulation", "strategic_talent_japan_gtm"]},
       {"label": "OpenAI official releases RSS", "url": "https://openai.com/news/rss.xml", "official_rss_article_prefix": "/index/", "official_rss_verify_article": true, "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["ipo_financing", "math_research", "product_release", "enterprise_infrastructure", "safety_security_regulation", "strategic_talent_japan_gtm"]},
       {"label": "OpenAI API docs changelog", "url": "https://platform.openai.com/docs/changelog", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["product_release", "enterprise_infrastructure", "safety_security_regulation"]},
@@ -20,8 +31,6 @@
       {"label": "OpenAI YouTube", "url": "https://www.youtube.com/@OpenAI", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "SoftBank": [
-      {"label":"日本フィジカルAI新聞（公開・探索用）","url":"https://www.physicalainews.jp/","source_role":"independent_media_or_data","channel":"web","source_class":"discovered_media"},
-      {"label":"MONOist (Japanese public articles)","url":"https://monoist.itmedia.co.jp/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media","depth_topic_ids":["ai_infrastructure","domestic_services"]},
       {"label": "SB Energy US press releases", "url": "https://sbenergy.com/category/press-release/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "official_scope": "sb_energy_us", "depth_topic_ids": ["ai_infrastructure", "power_battery", "corporate_ir_financing"]},
       {"label":"SoftBank Group Japanese press releases","url":"https://group.softbank/news/press","source_role":"primary_or_official","channel":"web","source_class":"official","official_scope":"softbank_group","depth_topic_ids":["ai_infrastructure","corporate_ir_financing","power_battery"]},
       {"label": "SoftBank Group News", "url": "https://group.softbank/en/news", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "official_scope": "softbank_group", "depth_topic_ids": ["ai_infrastructure", "power_battery", "corporate_ir_financing"]},
@@ -41,9 +50,6 @@
       {"label": "SoftBank Group YouTube", "url": "https://www.youtube.com/user/SoftBankCorp", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "Honda": [
-      {"label":"ロボスタ（無料公開記事）","url":"https://robotstart.info/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media","depth_topic_ids":["hybrid_ev_strategy","official_product_demand"]},
-      {"label":"ロボットダイジェスト（無料公開記事）","url":"https://www.robot-digest.com/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media","depth_topic_ids":["regional_production","hybrid_ev_strategy"]},
-      {"label":"MONOist (Japanese public articles)","url":"https://monoist.itmedia.co.jp/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media","depth_topic_ids":["hybrid_ev_strategy","regional_production"]},
       {"label":"Honda official Japan news feed","url":"https://global.honda/jp/rss/hotnews.xml","official_rss_article_prefix":"/jp/news/","source_role":"primary_or_official","channel":"web","source_class":"official"},
       {"label":"Honda Atlas Pakistan official","url":"https://www.honda.com.pk/","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["regional_production","official_product_demand"]},
       {"label": "Honda News", "url": "https://global.honda/en/newsroom/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["earnings_guidance", "china_sales", "hybrid_ev_strategy", "regional_production", "official_product_demand"]},
