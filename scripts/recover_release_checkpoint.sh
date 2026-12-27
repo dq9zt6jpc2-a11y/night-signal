@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Recover only the most advanced sealed same-day checkpoint.
+# Recover the most advanced sealed checkpoint before editorial replay.
 set -euo pipefail
 audit="${1:?Missing operational audit}"
 out="${2:?Missing output file}"
@@ -245,7 +245,7 @@ if [[ "$published" == true ]]; then
       -f "independent_run_id=$supplemented" -f recovery_attempt=1
     exit 0
   fi
-  [[ "$now" < "2045" ]] || { echo "No remaining supplement budget."; exit 0; }
+  [[ "$same_day" == true && "$now" < "2045" ]] || { echo "No remaining supplement budget."; exit 0; }
   if jq -e --arg title "$supplement" 'any(.[]; .displayTitle == $title)' <<< "$editors" >/dev/null; then
     echo "Bounded supplement already attempted."
     exit 0

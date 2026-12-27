@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 audit="${1:?Missing operational audit}"
-decision="$(python3 scripts/night_signal_editor_recovery_decision.py "$audit")"
+requested="$(jq -er .issue_date "$audit")"
+mode=()
+if [[ "$requested" != "$(TZ=Asia/Tokyo date +%F)" ]]; then
+  mode=(--saved-only)
+  [[ -f .night-signal-issue-date && "$requested" > "$(<.night-signal-issue-date)" ]] || exit 0
+fi
+decision="$(python3 scripts/night_signal_editor_recovery_decision.py "$audit" "${mode[@]}")"
 eligible() { jq -e '.reason == "eligible_for_independent_editor" or .reason == "eligible_for_late_recovery"' >/dev/null; }
 if ! eligible <<< "$decision"; then
   exit 0
@@ -51,6 +57,8 @@ if jq -e 'length == 2 and all(.[]; .conclusion == "failure") and ([.[].headSha] 
   rm -rf -- "$marker_dir"
   finalization_only=true
   dispatch_args+=(-f "resume_run_id=$run_id" -f finalization_only=true)
+elif (( ${#mode[@]} )); then
+  exit 0  # Never start fresh work, retry a provider, or spend inference overnight.
 elif [[ "$previous" != '[]' ]]; then
   # Only a first attempt explicitly deferred by the provider can be resumed here.
   run_id="$(jq -r 'if length == 1 and .[0].conclusion == "failure" then .[0].databaseId else empty end' <<< "$previous")"
@@ -68,8 +76,10 @@ fi
 fresh_audit="$(mktemp)"
 trap 'unlink "$fresh_audit"' EXIT
 python3 scripts/night_signal_operational_audit.py "$issue_date" --report-only > "$fresh_audit"
-decision="$(python3 scripts/night_signal_editor_recovery_decision.py "$fresh_audit")"
+decision="$(python3 scripts/night_signal_editor_recovery_decision.py "$fresh_audit" "${mode[@]}")"
+[[ "$(jq -er .issue_date <<< "$decision")" == "$issue_date" ]] || exit 0
 if eligible <<< "$decision"; then
+  [[ "$finalization_only" == true || "$issue_date" == "$(TZ=Asia/Tokyo date +%F)" ]] || exit 0
   if [[ "$finalization_only" == true ]]; then
     # Refuse a changed main or ledger. The queued trial also rechecks its
     # ordinary owner/deadline eligibility and has a hard no-inference mode.
