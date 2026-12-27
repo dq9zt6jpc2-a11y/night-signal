@@ -1,8 +1,10 @@
 {
-  "version": "2026-07-19.1",
+  "version": "2026-12-28.1",
   "description": "Canonical seed sources for NIGHT SIGNAL collection tasks. Search queries discover additional sources, but these targets are the non-negotiable starting points for official, independent, social, video, and data checks.",
   "categories": {
     "OpenAI": [
+      {"label":"Science Portal（JST・科学技術全般）","url":"https://scienceportal.jst.go.jp/","source_class":"specialist_media","source_role":"independent_media_or_data","channel":"web"},
+      {"label":"Impress Watch（技術・ビジネス・暮らし・社会）","url":"https://www.watch.impress.co.jp/","source_class":"specialist_media","source_role":"independent_media_or_data","channel":"web"},
       {"label":"ITmedia AI+ (Japanese public articles)","url":"https://www.itmedia.co.jp/aiplus/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media","depth_topic_ids":["product_release","enterprise_infrastructure","math_research"]},
       {"label":"ITmedia Innovative Tech AI (Japanese research explanations)","url":"https://www.itmedia.co.jp/aiplus/series/38544/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media","depth_topic_ids":["math_research","product_release"]},
       {"label": "OpenAI News", "url": "https://openai.com/news/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["ipo_financing", "math_research", "product_release", "enterprise_infrastructure", "safety_security_regulation", "strategic_talent_japan_gtm"]},
@@ -20,6 +22,7 @@
       {"label": "OpenAI YouTube", "url": "https://www.youtube.com/@OpenAI", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "SoftBank": [
+      {"label":"Impress Watch（技術・ビジネス・暮らし・社会）","url":"https://www.watch.impress.co.jp/","source_class":"specialist_media","source_role":"independent_media_or_data","channel":"web"},
       {"label":"日本フィジカルAI新聞（公開・探索用）","url":"https://www.physicalainews.jp/","source_role":"independent_media_or_data","channel":"web","source_class":"discovered_media"},
       {"label":"MONOist (Japanese public articles)","url":"https://monoist.itmedia.co.jp/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media","depth_topic_ids":["ai_infrastructure","domestic_services"]},
       {"label": "SB Energy US press releases", "url": "https://sbenergy.com/category/press-release/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "official_scope": "sb_energy_us", "depth_topic_ids": ["ai_infrastructure", "power_battery", "corporate_ir_financing"]},
@@ -41,6 +44,8 @@
       {"label": "SoftBank Group YouTube", "url": "https://www.youtube.com/user/SoftBankCorp", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "Honda": [
+      {"label":"Science Portal（JST・科学技術全般）","url":"https://scienceportal.jst.go.jp/","source_class":"specialist_media","source_role":"independent_media_or_data","channel":"web"},
+      {"label":"Impress Watch（技術・ビジネス・暮らし・社会）","url":"https://www.watch.impress.co.jp/","source_class":"specialist_media","source_role":"independent_media_or_data","channel":"web"},
       {"label":"ロボスタ（無料公開記事）","url":"https://robotstart.info/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media","depth_topic_ids":["hybrid_ev_strategy","official_product_demand"]},
       {"label":"ロボットダイジェスト（無料公開記事）","url":"https://www.robot-digest.com/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media","depth_topic_ids":["regional_production","hybrid_ev_strategy"]},
       {"label":"MONOist (Japanese public articles)","url":"https://monoist.itmedia.co.jp/","source_role":"independent_media_or_data","channel":"web","source_class":"specialist_media","depth_topic_ids":["hybrid_ev_strategy","regional_production"]},
@@ -74,6 +79,7 @@
       {"label": "Formula 1 YouTube", "url": "https://www.youtube.com/@Formula1", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "SpaceX": [
+      {"label":"Science Portal（JST・科学技術全般）","url":"https://scienceportal.jst.go.jp/","source_class":"specialist_media","source_role":"independent_media_or_data","channel":"web"},
       {"label": "SpaceX launches", "url": "https://www.spacex.com/launches/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["starship_status", "official_launch_manifest"]},
       {"label": "SpaceX updates", "url": "https://www.spacex.com/updates/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["starship_status", "business_contracts", "ai_mna_compute"]},
       {"label": "NASA missions", "url": "https://www.nasa.gov/missions/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "depth_topic_ids": ["dragon_iss", "official_launch_manifest"]},
@@ -90,6 +96,11 @@
       {"label": "SpaceX YouTube", "url": "https://www.youtube.com/@SpaceX", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "日本経済": [
+      {"label":"TBS NEWS DIG（総合ニュース・公開記事）","url":"https://newsdig.tbs.co.jp/","source_class":"major_media","source_role":"independent_media_or_data","channel":"web"},
+      {"label":"Science Portal（JST・科学技術全般）","url":"https://scienceportal.jst.go.jp/","source_class":"specialist_media","source_role":"independent_media_or_data","channel":"web"},
+      {"label":"Impress Watch（技術・ビジネス・暮らし・社会）","url":"https://www.watch.impress.co.jp/","source_class":"specialist_media","source_role":"independent_media_or_data","channel":"web"},
+      {"label":"JETRO ビジネス短信（世界の産業・政策・貿易）","url":"https://www.jetro.go.jp/biznews/","source_class":"specialist_media","source_role":"independent_media_or_data","channel":"web"},
+      {"label":"nippon.com（社会・経済・文化・国際）","url":"https://www.nippon.com/ja/","source_class":"specialist_media","source_role":"independent_media_or_data","channel":"web"},
       {"label": "Bank of Japan", "url": "https://www.boj.or.jp/en/", "source_role": "primary_or_official", "channel": "web", "source_class": "official", "official_scope": "monetary_policy", "depth_topic_ids": ["prices_wages_boj", "investment_policy_markets"]},
       {"label": "Bank of Japan statistics notices", "url": "https://www.boj.or.jp/rss/statistics.xml", "official_rss_article_prefix": "/statistics/outline/notice_", "official_boj_statistics_pdf": true, "source_role": "primary_or_official", "channel": "web", "source_class": "official", "official_scope": "monetary_policy", "depth_topic_ids": ["prices_wages_boj", "investment_policy_markets"]},
       {"label": "Statistics Bureau of Japan", "url": "https://www.stat.go.jp/english/", "source_role": "primary_or_official", "channel": "web", "source_class": "official_dataset", "official_scope": "national_statistics", "depth_topic_ids": ["prices_wages_boj", "employment_consumption"]},
@@ -116,6 +127,8 @@
       {"label": "YOASOBI YouTube", "url": "https://www.youtube.com/channel/UCvpredjG93ifbCP1Y77JyFA", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "アジア経済": [
+      {"label":"TBS NEWS DIG（総合ニュース・公開記事）","url":"https://newsdig.tbs.co.jp/","source_class":"major_media","source_role":"independent_media_or_data","channel":"web"},
+      {"label":"JETRO ビジネス短信（世界の産業・政策・貿易）","url":"https://www.jetro.go.jp/biznews/","source_class":"specialist_media","source_role":"independent_media_or_data","channel":"web"},
       {"label":"China MOFCOM trade management notices","url":"https://www.mofcom.gov.cn/zcfb/dwmygl/index.html","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["china_macro_policy","ai_compute_semiconductor_controls"]},
       {"label":"China MOFCOM policy releases","url":"https://www.mofcom.gov.cn/zcfb/","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["china_macro_policy","ai_compute_semiconductor_controls"]},
       {"label":"USTR press releases","url":"https://ustr.gov/about/policy-offices/press-office/press-releases","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["china_macro_policy","india_vietnam_markets_supply_chain"]},
@@ -139,6 +152,8 @@
       {"label": "Reserve Bank of India YouTube", "url": "https://www.youtube.com/channel/UCIfCOl43tunZVNYafeC4RQA", "source_role": "social_or_video_signal", "channel": "youtube", "source_class": "youtube_video"}
     ],
     "北米経済": [
+      {"label":"TBS NEWS DIG（総合ニュース・公開記事）","url":"https://newsdig.tbs.co.jp/","source_class":"major_media","source_role":"independent_media_or_data","channel":"web"},
+      {"label":"JETRO ビジネス短信（世界の産業・政策・貿易）","url":"https://www.jetro.go.jp/biznews/","source_class":"specialist_media","source_role":"independent_media_or_data","channel":"web"},
       {"label":"Google official infrastructure announcements","url":"https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/rss/","official_rss_article_prefix":"/innovation-and-ai/infrastructure-and-cloud/global-network/","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["north_america_investment_policy"]},
       {"label":"S&P DJI press release archive","url":"https://press.spglobal.com/index.php?category=784&l=50","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["us_markets_fund_flows_rates"]},
       {"label":"S&P DJI index announcements","url":"https://www.spglobal.com/spdji/en/index-announcements/","source_role":"primary_or_official","channel":"web","source_class":"official","depth_topic_ids":["us_markets_fund_flows_rates"]},
