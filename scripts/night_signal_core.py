@@ -839,7 +839,11 @@ def configured_source_profiles() -> dict[str, tuple[str, str]]:
     if not isinstance(categories, dict):
         fail("source config categories must be an object")
     profiles: dict[str, tuple[str, str]] = {}
-    source_groups = list(categories.values()) + [
+    # An index registers a discovery route, not authority over all historical
+    # items from that host. Directly fetched articles carry their own class.
+    from night_signal_media import ROUTES
+    source_groups = [[s for s in group if not isinstance(s, dict) or s.get("url") not in ROUTES]
+                     for group in categories.values()] + [
         [
             publisher
             for publishers in configured_discovery_publishers().values()
