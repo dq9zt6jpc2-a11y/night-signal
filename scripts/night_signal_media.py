@@ -2,6 +2,7 @@
 from datetime import datetime
 from email.utils import parsedate_to_datetime
 import html
+import hashlib
 import re
 import xml.etree.ElementTree as ET
 from urllib.parse import urljoin, urlsplit
@@ -107,6 +108,47 @@ def fits(core, category, title):
                for t in terms if t!="円")
 
 
+# Discovery labels are leads, never evidence of the change or a publication verdict.
+AXES = {
+    "counterevidence": r"中止|延期|撤回|縮小|未達|失敗|制約|不足|停止|反対|異議|障害|限界",
+    "research": r"研究|自動化|自己改善|自律|検証|実験|実証|AI解析|学習|測定",
+    "resources": r"電力|発電|系統|半導体|製造装置|HBM|GPU|供給|エネルギー|原価",
+    "capital": r"投資|資金|資本|融資|調達|上場|出資|設備|買収",
+    "institutions": r"許認可|規制|法案|施行|制裁|許可|禁輸|制度|義務",
+    "adoption": r"雇用|賃金|人員|教育|導入|実装|生産|稼働|採用|受注|開業|普及",
+}
+
+
+def plan(found, sources, issue, core, limit):
+    """Preserve regulatory and scoped priority, then cover distinct open questions.
+
+    Use the age of the article to vary exploration order within the three-day
+    window. An unvisited item remains visible, including after budget exhaustion.
+    """
+    candidates=[]
+    for day,title,url in found:
+        age=(datetime.fromisoformat(issue)-datetime.fromisoformat(day)).days
+        axes=[key for key,pattern in AXES.items() if re.search(pattern,title,re.I)]
+        scoped=any(fits(core,s["category"],title) for s in sources)
+        control=core.ai_control_material_title(title)
+        slot=int(hashlib.sha256(url.encode()).hexdigest()[:8],16)%3
+        item={"date":day,"title":title,"url":url,"axes":axes,"state":"deferred",
+              "selection":"control" if control else "scope" if scoped else "exploration"}
+        candidates.append((item,slot==age))
+    chosen=[]
+    seen=set()
+    while candidates and len(chosen)<limit:
+        def rank(pair):
+            item,due=pair
+            return ({"control":0,"scope":1,"exploration":2}[item["selection"]],
+                    not bool(set(item["axes"])-seen),not due,not item["axes"])
+        pick=min(candidates,key=rank)
+        chosen.append(pick[0])
+        seen.update(pick[0]["axes"])
+        candidates.remove(pick)
+    return chosen+[item for item,_ in candidates]
+
+
 def collect(sources, issue, snapshots, core, limit=6):
     from concurrent.futures import ThreadPoolExecutor
     from time import monotonic
@@ -129,30 +171,25 @@ def collect(sources, issue, snapshots, core, limit=6):
             found=discover(index,raw,issue,core)
             stats["status"]="dated" if found else "no_recent_date_detected"
             stats["found"]=len(found)
-            def rank(item):
-                title=item[1]
-                return (not core.ai_control_material_title(title),
-                        not any(fits(core,src["category"],title) for src in grouped[index]),
-                        not re.search(r"研究|電力|雇用|資金|規制|生産|実装|供給|投資|開発|実証|中止|延期",title))
-            checked=0
-            for day,title,url in sorted(found,key=rank):
-                item={"date":day,"title":title,"url":url,"state":"deferred"}
-                stats["signals"].append(item)
-                if checked>=limit or monotonic()>=deadline:
-                    continue
-                if checked>=2 and not any(fits(core,s["category"],title) for s in grouped[index]):
-                    item["state"]="discovery_only"
-                    continue
-                checked+=1
+            stats["signals"]=plan(found,grouped[index],issue,core,limit)
+            for item in stats["signals"][:limit]:
+                day,title,url=item["date"],item["title"],item["url"]
+                if monotonic()>=deadline:
+                    break
                 item["state"]="unverified"
                 try:
                     doc,ct,final=snapshots.request(url,timeout=9)
                     if host(url)!=host(final) or urlsplit(url).path.rstrip("/")!=urlsplit(final).path.rstrip("/"):
                         continue
                     body=extract(doc,ct,url,title,day,core)
-                    if not body or "人による確認前" in body[:150]:
+                    if not body:
+                        item["state"]="body_unavailable"
+                        continue
+                    if "人による確認前" in body[:150]:
+                        item["state"]="publisher_unverified"
                         continue
                     item["state"]="outside_current_scope"
+                    item["body_sha256"]=hashlib.sha256(body.encode()).hexdigest()
                     for src in grouped[index]:
                         category=src["category"]
                         if not fits(core,category,title) or not core.editor_candidate_boundary(category,title,body):
@@ -181,4 +218,13 @@ def collect(sources, issue, snapshots, core, limit=6):
         for items,stats in pool.map(read,grouped):
             records.extend(items)
             audit.append(stats)
+    from collections import Counter
+    for entry in audit:
+        signals=entry["signals"]
+        entry["by_state"]=dict(Counter(item["state"] for item in signals))
+        entry["next_review"]=[item["url"] for item in signals
+                              if item["state"]!="body_candidate" and (item["axes"] or item["selection"]!="exploration")]
+        # Exposure is not recall. Keep unavailable bodies and unreviewed leads visible.
+        entry["verified_body_count"]=sum(item["state"] in ("outside_current_scope","body_candidate") for item in signals)
+        entry["editor_candidate_count"]=entry["by_state"].get("body_candidate",0)
     return records,audit
