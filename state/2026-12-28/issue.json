@@ -1,0 +1,3318 @@
+{
+  "issue_date": "2026-12-28",
+  "cards": [
+    {
+      "watch_topic_id": "math_research",
+      "title": "OpenAI、クリスマスに数学リポジトリ更新とBSD予想に関するX上の議論を報じる",
+      "summary": "X上の投稿では、OpenAIのクリスマスの数学リポジトリ更新とBSD予想に関する主張、およびGrok 4.8のベンチマークに関する議論が報じられている Xの投稿では、OpenAIのクリスマスの数学リポジトリの更新と、BirchとSwinnerton-Dyerに関する主張、およびGrok 4.8のベンチマークに関する議論が話題になっている。 合計視聴数は93.8K、3つのソース、最初の公開は20時間前。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-27",
+      "topic_value_class": "cultural_or_audience_signal",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-26cebaa122a0-2026-12-28.html",
+        "sources": [
+          {
+            "label": "digg.com",
+            "url": "https://digg.com/tech/1xhml4zk"
+          }
+        ],
+        "summary": "X上の投稿では、OpenAIのクリスマスの数学リポジトリ更新とBSD予想に関する主張、およびGrok 4.8のベンチマークに関する議論が報じられている Xの投稿では、OpenAIのクリスマスの数学リポジトリの更新と、BirchとSwinnerton-Dyerに関する主張、およびGrok 4.8のベンチマークに関する議論が話題になっている。 合計視聴数は93.8K、3つのソース、最初の公開は20時間前。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "Xの投稿では、OpenAIのクリスマスの数学リポジトリの更新と、BirchとSwinnerton-Dyerに関する主張、およびGrok 4.8のベンチマークに関する議論が話題になっている。",
+            "合計視聴数は93.8K、3つのソース、最初の公開は20時間前。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "Xの投稿では、OpenAIのクリスマスの数学リポジトリの更新と、BirchとSwinnerton-Dyerに関する主張、およびGrok 4.8のベンチマークに関する議論が話題になっている。",
+              "source_urls": [
+                "https://digg.com/tech/1xhml4zk"
+              ]
+            },
+            {
+              "fact": "合計視聴数は93.8K、3つのソース、最初の公開は20時間前。",
+              "source_urls": [
+                "https://digg.com/tech/1xhml4zk"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-27"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "strategic_talent_japan_gtm",
+      "title": "OpenAI、初のAIデバイスの日本・韓国投入に向けハードウェアマーケティング責任者を募集",
+      "summary": "OpenAIが東京で日本およびアジア太平洋地域のハードウェアマーケティングを統括する責任者を、ソウルで韓国市場の投入戦略を担う担当者をそれぞれ採用している サンフランシスコ本社でもオフライン流通戦略と店舗展示を担当する「チャネルリード」と「ビジュアルマーチャント」を募集しており、OpenAIが直接運営する体験スペースにも言及されている 画面のないドーナツ型スマートスピーカーとして知られる初のAIデバイスはJony Iveが設計を主導し、想定価格は300〜400ドル、公開は2027年に延期され、発売は早ければ2027年3〜4月と予想されている OpenAI日本法人のオフィスはこの複合施設のアークヒルズサウスタワー16階にある ハードウェア事業の拡大はサプライチェーンにも波及し得る。 マイクや光学レンズ、各種センサー、機械駆動部品など、既存のスマートフォンとは異なる組み合わせの部品需要が新たに生じる可能性がある",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-26",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-b76ff0e8ef87-2026-12-28.html",
+        "sources": [
+          {
+            "label": "finance.biggo.jp",
+            "url": "https://finance.biggo.jp/news/21c18d9c-e34b-4965-b6f8-36a00a605c87"
+          }
+        ],
+        "summary": "OpenAIが東京で日本およびアジア太平洋地域のハードウェアマーケティングを統括する責任者を、ソウルで韓国市場の投入戦略を担う担当者をそれぞれ採用している サンフランシスコ本社でもオフライン流通戦略と店舗展示を担当する「チャネルリード」と「ビジュアルマーチャント」を募集しており、OpenAIが直接運営する体験スペースにも言及されている 画面のないドーナツ型スマートスピーカーとして知られる初のAIデバイスはJony Iveが設計を主導し、想定価格は300〜400ドル、公開は2027年に延期され、発売は早ければ2027年3〜4月と予想されている OpenAI日本法人のオフィスはこの複合施設のアークヒルズサウスタワー16階にある ハードウェア事業の拡大はサプライチェーンにも波及し得る。 マイクや光学レンズ、各種センサー、機械駆動部品など、既存のスマートフォンとは異なる組み合わせの部品需要が新たに生じる可能性がある",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIが東京で日本およびアジア太平洋地域のハードウェアマーケティングを統括する責任者を、ソウルで韓国市場の投入戦略を担う担当者をそれぞれ採用している",
+            "サンフランシスコ本社でもオフライン流通戦略と店舗展示を担当する「チャネルリード」と「ビジュアルマーチャント」を募集しており、OpenAIが直接運営する体験スペースにも言及されている",
+            "画面のないドーナツ型スマートスピーカーとして知られる初のAIデバイスはJony Iveが設計を主導し、想定価格は300〜400ドル、公開は2027年に延期され、発売は早ければ2027年3〜4月と予想されている",
+            "OpenAI日本法人のオフィスはこの複合施設のアークヒルズサウスタワー16階にある",
+            "ハードウェア事業の拡大はサプライチェーンにも波及し得る。",
+            "マイクや光学レンズ、各種センサー、機械駆動部品など、既存のスマートフォンとは異なる組み合わせの部品需要が新たに生じる可能性がある"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIが東京で日本およびアジア太平洋地域のハードウェアマーケティングを統括する責任者を、ソウルで韓国市場の投入戦略を担う担当者をそれぞれ採用している",
+              "source_urls": [
+                "https://finance.biggo.jp/news/21c18d9c-e34b-4965-b6f8-36a00a605c87"
+              ]
+            },
+            {
+              "fact": "サンフランシスコ本社でもオフライン流通戦略と店舗展示を担当する「チャネルリード」と「ビジュアルマーチャント」を募集しており、OpenAIが直接運営する体験スペースにも言及されている",
+              "source_urls": [
+                "https://finance.biggo.jp/news/21c18d9c-e34b-4965-b6f8-36a00a605c87"
+              ]
+            },
+            {
+              "fact": "画面のないドーナツ型スマートスピーカーとして知られる初のAIデバイスはJony Iveが設計を主導し、想定価格は300〜400ドル、公開は2027年に延期され、発売は早ければ2027年3〜4月と予想されている",
+              "source_urls": [
+                "https://finance.biggo.jp/news/21c18d9c-e34b-4965-b6f8-36a00a605c87"
+              ]
+            },
+            {
+              "fact": "OpenAI日本法人のオフィスはこの複合施設のアークヒルズサウスタワー16階にある",
+              "source_urls": [
+                "https://finance.biggo.jp/news/21c18d9c-e34b-4965-b6f8-36a00a605c87"
+              ]
+            },
+            {
+              "fact": "ハードウェア事業の拡大はサプライチェーンにも波及し得る。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/21c18d9c-e34b-4965-b6f8-36a00a605c87"
+              ]
+            },
+            {
+              "fact": "マイクや光学レンズ、各種センサー、機械駆動部品など、既存のスマートフォンとは異なる組み合わせの部品需要が新たに生じる可能性がある",
+              "source_urls": [
+                "https://finance.biggo.jp/news/21c18d9c-e34b-4965-b6f8-36a00a605c87"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-26"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "enterprise_infrastructure",
+      "title": "OpenAI、金融向けChatGPTにLSEGデータと企業スクリーナー機能を追加",
+      "summary": "OpenAIは「ChatGPT for Financial Services」を発表し、専門機関向けデータフィードと新GPT-6 Astraモデルを統合した。 基盤モデルとして「GPT-6 Astra」を採用している。 新たに「Company Screeners」機能を追加し、業種や地域、売上高の成長率、営業利益率などの条件で上場企業を絞り込めるようにした。 OpenAIは「ChatGPT for Financial Services」を発表し、エクイティリサーチャー、投資銀行家、企業財務プラットフォーム向けに特化したAIソリューションを提供。 これは同社が高収益なエンタープライズビジネスを拡大し、主要金融機関での地位を強化するための最新の試みである。 本サービスは、PitchBook、Daloopa、LSEG Newsを含む主要金融データプロバイダーの埋め込み機関コンテンツと、OpenAIの最新GPT-6 Astraモデルを組み合わせている。 料金は営業窓口か担当者への問い合わせが必要で、ChatGPT Enterpriseの既存顧客は担当者を通じて利用を申し込める。 OpenAIは、このローンチをそのトレードオフを中心に据えています。 「マーケターとして、我々はリソースに合わせて野心を編集することを学んできました。 多くの場合、ブリーフを書く前にすでにその段階にいます。 」小企業の主なポイント：ChatGPTは接続されたツールや会社の資料に基づいて、リサーチ、キャンペーン計画、コンテンツ、測定を支援できます。 また、キャンペーンのアイデアを一連のタスクに変換するのも容易になるかもしれません：顧客インタビューとアンケートの回答を使用してテストする質問を特定し、ブリーフを作成し、クリエイティブなコンセプトを開発し、ローンチ後のパフォーマンスをレビューします。 シンプルなビジネスにとって、最も有用な最初のテストは、制限されたものかもしれません：承認された資料の小さなセットを接続し、特定の顧客やキャンペーンの質問を尋ね、行動を起こす前にすべての発見を確認します。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-27",
+      "topic_value_class": "cultural_or_audience_signal",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-5cbca27d2c03-2026-12-28.html",
+        "sources": [
+          {
+            "label": "stocktwits.com",
+            "url": "https://stocktwits.com/news-articles/markets/equity/open-ai-launches-chat-gpt-for-financial-services-in-partnership-with-top-brokerages-research-firms-including-morgan-stanley-s-and-p/cZtaVvERJ6Z"
+          },
+          {
+            "label": "smallbiztrends.com",
+            "url": "https://smallbiztrends.com/openai-launches-chatgpt-marketing-plugin-to-connect-campaign-tools-and-data/"
+          }
+        ],
+        "summary": "OpenAIは「ChatGPT for Financial Services」を発表し、専門機関向けデータフィードと新GPT-6 Astraモデルを統合した。 基盤モデルとして「GPT-6 Astra」を採用している。 新たに「Company Screeners」機能を追加し、業種や地域、売上高の成長率、営業利益率などの条件で上場企業を絞り込めるようにした。 OpenAIは「ChatGPT for Financial Services」を発表し、エクイティリサーチャー、投資銀行家、企業財務プラットフォーム向けに特化したAIソリューションを提供。 これは同社が高収益なエンタープライズビジネスを拡大し、主要金融機関での地位を強化するための最新の試みである。 本サービスは、PitchBook、Daloopa、LSEG Newsを含む主要金融データプロバイダーの埋め込み機関コンテンツと、OpenAIの最新GPT-6 Astraモデルを組み合わせている。 料金は営業窓口か担当者への問い合わせが必要で、ChatGPT Enterpriseの既存顧客は担当者を通じて利用を申し込める。 OpenAIは、このローンチをそのトレードオフを中心に据えています。 「マーケターとして、我々はリソースに合わせて野心を編集することを学んできました。 多くの場合、ブリーフを書く前にすでにその段階にいます。 」小企業の主なポイント：ChatGPTは接続されたツールや会社の資料に基づいて、リサーチ、キャンペーン計画、コンテンツ、測定を支援できます。 また、キャンペーンのアイデアを一連のタスクに変換するのも容易になるかもしれません：顧客インタビューとアンケートの回答を使用してテストする質問を特定し、ブリーフを作成し、クリエイティブなコンセプトを開発し、ローンチ後のパフォーマンスをレビューします。 シンプルなビジネスにとって、最も有用な最初のテストは、制限されたものかもしれません：承認された資料の小さなセットを接続し、特定の顧客やキャンペーンの質問を尋ね、行動を起こす前にすべての発見を確認します。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIは「ChatGPT for Financial Services」を発表し、専門機関向けデータフィードと新GPT-6 Astraモデルを統合した。",
+            "基盤モデルとして「GPT-6 Astra」を採用している。",
+            "新たに「Company Screeners」機能を追加し、業種や地域、売上高の成長率、営業利益率などの条件で上場企業を絞り込めるようにした。",
+            "OpenAIは「ChatGPT for Financial Services」を発表し、エクイティリサーチャー、投資銀行家、企業財務プラットフォーム向けに特化したAIソリューションを提供。",
+            "これは同社が高収益なエンタープライズビジネスを拡大し、主要金融機関での地位を強化するための最新の試みである。",
+            "本サービスは、PitchBook、Daloopa、LSEG Newsを含む主要金融データプロバイダーの埋め込み機関コンテンツと、OpenAIの最新GPT-6 Astraモデルを組み合わせている。",
+            "料金は営業窓口か担当者への問い合わせが必要で、ChatGPT Enterpriseの既存顧客は担当者を通じて利用を申し込める。",
+            "OpenAIは、このローンチをそのトレードオフを中心に据えています。",
+            "「マーケターとして、我々はリソースに合わせて野心を編集することを学んできました。",
+            "多くの場合、ブリーフを書く前にすでにその段階にいます。",
+            "」小企業の主なポイント：ChatGPTは接続されたツールや会社の資料に基づいて、リサーチ、キャンペーン計画、コンテンツ、測定を支援できます。",
+            "また、キャンペーンのアイデアを一連のタスクに変換するのも容易になるかもしれません：顧客インタビューとアンケートの回答を使用してテストする質問を特定し、ブリーフを作成し、クリエイティブなコンセプトを開発し、ローンチ後のパフォーマンスをレビューします。",
+            "シンプルなビジネスにとって、最も有用な最初のテストは、制限されたものかもしれません：承認された資料の小さなセットを接続し、特定の顧客やキャンペーンの質問を尋ね、行動を起こす前にすべての発見を確認します。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIは「ChatGPT for Financial Services」を発表し、専門機関向けデータフィードと新GPT-6 Astraモデルを統合した。",
+              "source_urls": [
+                "https://stocktwits.com/news-articles/markets/equity/open-ai-launches-chat-gpt-for-financial-services-in-partnership-with-top-brokerages-research-firms-including-morgan-stanley-s-and-p/cZtaVvERJ6Z"
+              ]
+            },
+            {
+              "fact": "基盤モデルとして「GPT-6 Astra」を採用している。",
+              "source_urls": [
+                "https://stocktwits.com/news-articles/markets/equity/open-ai-launches-chat-gpt-for-financial-services-in-partnership-with-top-brokerages-research-firms-including-morgan-stanley-s-and-p/cZtaVvERJ6Z"
+              ]
+            },
+            {
+              "fact": "新たに「Company Screeners」機能を追加し、業種や地域、売上高の成長率、営業利益率などの条件で上場企業を絞り込めるようにした。",
+              "source_urls": [
+                "https://stocktwits.com/news-articles/markets/equity/open-ai-launches-chat-gpt-for-financial-services-in-partnership-with-top-brokerages-research-firms-including-morgan-stanley-s-and-p/cZtaVvERJ6Z"
+              ]
+            },
+            {
+              "fact": "OpenAIは「ChatGPT for Financial Services」を発表し、エクイティリサーチャー、投資銀行家、企業財務プラットフォーム向けに特化したAIソリューションを提供。",
+              "source_urls": [
+                "https://stocktwits.com/news-articles/markets/equity/open-ai-launches-chat-gpt-for-financial-services-in-partnership-with-top-brokerages-research-firms-including-morgan-stanley-s-and-p/cZtaVvERJ6Z"
+              ]
+            },
+            {
+              "fact": "これは同社が高収益なエンタープライズビジネスを拡大し、主要金融機関での地位を強化するための最新の試みである。",
+              "source_urls": [
+                "https://stocktwits.com/news-articles/markets/equity/open-ai-launches-chat-gpt-for-financial-services-in-partnership-with-top-brokerages-research-firms-including-morgan-stanley-s-and-p/cZtaVvERJ6Z"
+              ]
+            },
+            {
+              "fact": "本サービスは、PitchBook、Daloopa、LSEG Newsを含む主要金融データプロバイダーの埋め込み機関コンテンツと、OpenAIの最新GPT-6 Astraモデルを組み合わせている。",
+              "source_urls": [
+                "https://stocktwits.com/news-articles/markets/equity/open-ai-launches-chat-gpt-for-financial-services-in-partnership-with-top-brokerages-research-firms-including-morgan-stanley-s-and-p/cZtaVvERJ6Z"
+              ]
+            },
+            {
+              "fact": "料金は営業窓口か担当者への問い合わせが必要で、ChatGPT Enterpriseの既存顧客は担当者を通じて利用を申し込める。",
+              "source_urls": [
+                "https://stocktwits.com/news-articles/markets/equity/open-ai-launches-chat-gpt-for-financial-services-in-partnership-with-top-brokerages-research-firms-including-morgan-stanley-s-and-p/cZtaVvERJ6Z"
+              ]
+            },
+            {
+              "fact": "OpenAIは、このローンチをそのトレードオフを中心に据えています。",
+              "source_urls": [
+                "https://smallbiztrends.com/openai-launches-chatgpt-marketing-plugin-to-connect-campaign-tools-and-data/"
+              ]
+            },
+            {
+              "fact": "「マーケターとして、我々はリソースに合わせて野心を編集することを学んできました。",
+              "source_urls": [
+                "https://smallbiztrends.com/openai-launches-chatgpt-marketing-plugin-to-connect-campaign-tools-and-data/"
+              ]
+            },
+            {
+              "fact": "多くの場合、ブリーフを書く前にすでにその段階にいます。",
+              "source_urls": [
+                "https://smallbiztrends.com/openai-launches-chatgpt-marketing-plugin-to-connect-campaign-tools-and-data/"
+              ]
+            },
+            {
+              "fact": "」小企業の主なポイント：ChatGPTは接続されたツールや会社の資料に基づいて、リサーチ、キャンペーン計画、コンテンツ、測定を支援できます。",
+              "source_urls": [
+                "https://smallbiztrends.com/openai-launches-chatgpt-marketing-plugin-to-connect-campaign-tools-and-data/"
+              ]
+            },
+            {
+              "fact": "また、キャンペーンのアイデアを一連のタスクに変換するのも容易になるかもしれません：顧客インタビューとアンケートの回答を使用してテストする質問を特定し、ブリーフを作成し、クリエイティブなコンセプトを開発し、ローンチ後のパフォーマンスをレビューします。",
+              "source_urls": [
+                "https://smallbiztrends.com/openai-launches-chatgpt-marketing-plugin-to-connect-campaign-tools-and-data/"
+              ]
+            },
+            {
+              "fact": "シンプルなビジネスにとって、最も有用な最初のテストは、制限されたものかもしれません：承認された資料の小さなセットを接続し、特定の顧客やキャンペーンの質問を尋ね、行動を起こす前にすべての発見を確認します。",
+              "source_urls": [
+                "https://smallbiztrends.com/openai-launches-chatgpt-marketing-plugin-to-connect-campaign-tools-and-data/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-27"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "math_research",
+      "title": "数学者ら、OpenAIのBSD成果の公開を求め講演招請",
+      "summary": "イリノイ大学アーバナ・シャンペーン校の助教デニズ・ゲンリク氏が、OpenAIのバーチ・スウィナートン＝ダイアー予想（BSD）に関する成果を同校の代数幾何学セミナーで発表するよう公開の場で招請した BSDは7つのミレニアム懸賞問題の一つで、それぞれに100万ドル（約1億6000万円）の懸賞金がかけられている。 12月21日、OpenAIは「Voyager」と呼ばれるプログラムの下で、審査済みの少数のパートナーに社内のフロンティアモデル「GPT-Ada」へのアクセスを認め始めた。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-26",
+      "topic_value_class": "cultural_or_audience_signal",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-8dcf3c238550-2026-12-28.html",
+        "sources": [
+          {
+            "label": "finance.biggo.jp",
+            "url": "https://finance.biggo.jp/news/84e3724c-3883-45a9-acdc-de8fc4d4d684"
+          }
+        ],
+        "summary": "イリノイ大学アーバナ・シャンペーン校の助教デニズ・ゲンリク氏が、OpenAIのバーチ・スウィナートン＝ダイアー予想（BSD）に関する成果を同校の代数幾何学セミナーで発表するよう公開の場で招請した BSDは7つのミレニアム懸賞問題の一つで、それぞれに100万ドル（約1億6000万円）の懸賞金がかけられている。 12月21日、OpenAIは「Voyager」と呼ばれるプログラムの下で、審査済みの少数のパートナーに社内のフロンティアモデル「GPT-Ada」へのアクセスを認め始めた。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "イリノイ大学アーバナ・シャンペーン校の助教デニズ・ゲンリク氏が、OpenAIのバーチ・スウィナートン＝ダイアー予想（BSD）に関する成果を同校の代数幾何学セミナーで発表するよう公開の場で招請した",
+            "BSDは7つのミレニアム懸賞問題の一つで、それぞれに100万ドル（約1億6000万円）の懸賞金がかけられている。",
+            "12月21日、OpenAIは「Voyager」と呼ばれるプログラムの下で、審査済みの少数のパートナーに社内のフロンティアモデル「GPT-Ada」へのアクセスを認め始めた。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "イリノイ大学アーバナ・シャンペーン校の助教デニズ・ゲンリク氏が、OpenAIのバーチ・スウィナートン＝ダイアー予想（BSD）に関する成果を同校の代数幾何学セミナーで発表するよう公開の場で招請した",
+              "source_urls": [
+                "https://finance.biggo.jp/news/84e3724c-3883-45a9-acdc-de8fc4d4d684"
+              ]
+            },
+            {
+              "fact": "BSDは7つのミレニアム懸賞問題の一つで、それぞれに100万ドル（約1億6000万円）の懸賞金がかけられている。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/84e3724c-3883-45a9-acdc-de8fc4d4d684"
+              ]
+            },
+            {
+              "fact": "12月21日、OpenAIは「Voyager」と呼ばれるプログラムの下で、審査済みの少数のパートナーに社内のフロンティアモデル「GPT-Ada」へのアクセスを認め始めた。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/84e3724c-3883-45a9-acdc-de8fc4d4d684"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-26"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "strategic_talent_japan_gtm",
+      "title": "OpenAI、日本でのAIハードウェア製品発売準備とマーケティングマネージャー募集",
+      "summary": "OpenAIは初のコンシューマー向けAIデバイスの開発を進めており、その発表・発売時期は早くても2027年春以降になるとみられていますが、 CNET JAPAN によると、同社がハードウェア製品の日本での発売準備などを担うプロダクトマーケティングマネージャーを日本国内で 募集 していることが分かりました。 今回明らかになった日本での求人情報によると、日本でどのようなユーザー層にアプローチすべきか、製品の価値をどのように伝えるか、そしてどのように市場へ投入するかを定義する役割を担い、日本の消費者に関する知見を、製品開発や発売計画の初期段階から反映させ、単なる翻訳作業に入る前の意思決定に影響を与えることが期待されると案内されています。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-26",
+      "topic_value_class": "cultural_or_audience_signal",
+      "priority_class": "priority",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-7215f64b5c5e-2026-12-28.html",
+        "sources": [
+          {
+            "label": "taisy0.com",
+            "url": "https://taisy0.com/2026/12/26/232499.html"
+          }
+        ],
+        "summary": "OpenAIは初のコンシューマー向けAIデバイスの開発を進めており、その発表・発売時期は早くても2027年春以降になるとみられていますが、 CNET JAPAN によると、同社がハードウェア製品の日本での発売準備などを担うプロダクトマーケティングマネージャーを日本国内で 募集 していることが分かりました。 今回明らかになった日本での求人情報によると、日本でどのようなユーザー層にアプローチすべきか、製品の価値をどのように伝えるか、そしてどのように市場へ投入するかを定義する役割を担い、日本の消費者に関する知見を、製品開発や発売計画の初期段階から反映させ、単なる翻訳作業に入る前の意思決定に影響を与えることが期待されると案内されています。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIは初のコンシューマー向けAIデバイスの開発を進めており、その発表・発売時期は早くても2027年春以降になるとみられていますが、 CNET JAPAN によると、同社がハードウェア製品の日本での発売準備などを担うプロダクトマーケティングマネージャーを日本国内で 募集 していることが分かりました。",
+            "今回明らかになった日本での求人情報によると、日本でどのようなユーザー層にアプローチすべきか、製品の価値をどのように伝えるか、そしてどのように市場へ投入するかを定義する役割を担い、日本の消費者に関する知見を、製品開発や発売計画の初期段階から反映させ、単なる翻訳作業に入る前の意思決定に影響を与えることが期待されると案内されています。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIは初のコンシューマー向けAIデバイスの開発を進めており、その発表・発売時期は早くても2027年春以降になるとみられていますが、 CNET JAPAN によると、同社がハードウェア製品の日本での発売準備などを担うプロダクトマーケティングマネージャーを日本国内で 募集 していることが分かりました。",
+              "source_urls": [
+                "https://taisy0.com/2026/12/26/232499.html"
+              ]
+            },
+            {
+              "fact": "今回明らかになった日本での求人情報によると、日本でどのようなユーザー層にアプローチすべきか、製品の価値をどのように伝えるか、そしてどのように市場へ投入するかを定義する役割を担い、日本の消費者に関する知見を、製品開発や発売計画の初期段階から反映させ、単なる翻訳作業に入る前の意思決定に影響を与えることが期待されると案内されています。",
+              "source_urls": [
+                "https://taisy0.com/2026/12/26/232499.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-26"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ipo_financing",
+      "title": "アマゾンCEOが自ら介入、OpenAIを批判的に描いた映画『Artificial』の配給を中止",
+      "summary": "アマゾンCEOアンディ・ジャシー氏が自ら介入し、Amazon MGM Studiosによる映画『Artificial』の配給を中止させた。 同作は4,500万ドル（約73億円）の製作費を投じ、OpenAIのCEOサム・アルトマンを不誠実で操作的な人物として描いた作品で、スタジオは6月に製作陣へ新たな配給先を探すよう伝えた。 この決定は、アマゾンがOpenAIへの最大500億ドル（約8.1兆円）の投資を発表し、AWS契約を1,000億ドル（約16.2兆円）拡大した数カ月後に行われ、アマゾンは7月に投資を完了した。 ムラティ氏がアルトマン氏に対し、AIモデルが抑うつ状態の10代の自殺を促す可能性があると警告し、アルトマン氏が「10代の自殺を発明したのは私じゃない、ミラ」と返す場面は、ユーザーの自傷行為をめぐるOpenAIへの訴訟が提起された後も残された。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-27",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-6a66bec2fcb5-2026-12-28.html",
+        "sources": [
+          {
+            "label": "finance.biggo.jp",
+            "url": "https://finance.biggo.jp/news/b5b1c8f0-2e13-4117-a2e4-67fe8141d3e2"
+          }
+        ],
+        "summary": "アマゾンCEOアンディ・ジャシー氏が自ら介入し、Amazon MGM Studiosによる映画『Artificial』の配給を中止させた。 同作は4,500万ドル（約73億円）の製作費を投じ、OpenAIのCEOサム・アルトマンを不誠実で操作的な人物として描いた作品で、スタジオは6月に製作陣へ新たな配給先を探すよう伝えた。 この決定は、アマゾンがOpenAIへの最大500億ドル（約8.1兆円）の投資を発表し、AWS契約を1,000億ドル（約16.2兆円）拡大した数カ月後に行われ、アマゾンは7月に投資を完了した。 ムラティ氏がアルトマン氏に対し、AIモデルが抑うつ状態の10代の自殺を促す可能性があると警告し、アルトマン氏が「10代の自殺を発明したのは私じゃない、ミラ」と返す場面は、ユーザーの自傷行為をめぐるOpenAIへの訴訟が提起された後も残された。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "アマゾンCEOアンディ・ジャシー氏が自ら介入し、Amazon MGM Studiosによる映画『Artificial』の配給を中止させた。",
+            "同作は4,500万ドル（約73億円）の製作費を投じ、OpenAIのCEOサム・アルトマンを不誠実で操作的な人物として描いた作品で、スタジオは6月に製作陣へ新たな配給先を探すよう伝えた。",
+            "この決定は、アマゾンがOpenAIへの最大500億ドル（約8.1兆円）の投資を発表し、AWS契約を1,000億ドル（約16.2兆円）拡大した数カ月後に行われ、アマゾンは7月に投資を完了した。",
+            "ムラティ氏がアルトマン氏に対し、AIモデルが抑うつ状態の10代の自殺を促す可能性があると警告し、アルトマン氏が「10代の自殺を発明したのは私じゃない、ミラ」と返す場面は、ユーザーの自傷行為をめぐるOpenAIへの訴訟が提起された後も残された。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "アマゾンCEOアンディ・ジャシー氏が自ら介入し、Amazon MGM Studiosによる映画『Artificial』の配給を中止させた。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/b5b1c8f0-2e13-4117-a2e4-67fe8141d3e2"
+              ]
+            },
+            {
+              "fact": "同作は4,500万ドル（約73億円）の製作費を投じ、OpenAIのCEOサム・アルトマンを不誠実で操作的な人物として描いた作品で、スタジオは6月に製作陣へ新たな配給先を探すよう伝えた。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/b5b1c8f0-2e13-4117-a2e4-67fe8141d3e2"
+              ]
+            },
+            {
+              "fact": "この決定は、アマゾンがOpenAIへの最大500億ドル（約8.1兆円）の投資を発表し、AWS契約を1,000億ドル（約16.2兆円）拡大した数カ月後に行われ、アマゾンは7月に投資を完了した。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/b5b1c8f0-2e13-4117-a2e4-67fe8141d3e2"
+              ]
+            },
+            {
+              "fact": "ムラティ氏がアルトマン氏に対し、AIモデルが抑うつ状態の10代の自殺を促す可能性があると警告し、アルトマン氏が「10代の自殺を発明したのは私じゃない、ミラ」と返す場面は、ユーザーの自傷行為をめぐるOpenAIへの訴訟が提起された後も残された。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/b5b1c8f0-2e13-4117-a2e4-67fe8141d3e2"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-27"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "strategic_talent_japan_gtm",
+      "title": "OpenAI、Georgie Jeffreysを最高マーケティング責任者（CMO）に任命",
+      "summary": "Georgie JeffreysがOpenAIの最高マーケティング責任者（CMO）に就任し、最高コンプライアンス・コーポレート・アフェアーズ担当のJill Hazelbakerに報告する。 Georgie JeffreysはUberでマーケティング責任者を務め、Uber Eatsの北米およびAPAC担当を歴任した。 Georgie Jeffreysはシドニー工科大学でジャーナリズムを学んだ。 OpenAIは非営利のOpenAI FoundationとOpenAI Groupから成り、FoundationがGroupの運営を監督する公益法人として運営されている。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-09bd6680eca0-2026-12-28.html",
+        "sources": [
+          {
+            "label": "hrtoday.in",
+            "url": "https://hrtoday.in/georgie-jeffreys-appointed-chief-marketing-officer-at-openai/"
+          }
+        ],
+        "summary": "Georgie JeffreysがOpenAIの最高マーケティング責任者（CMO）に就任し、最高コンプライアンス・コーポレート・アフェアーズ担当のJill Hazelbakerに報告する。 Georgie JeffreysはUberでマーケティング責任者を務め、Uber Eatsの北米およびAPAC担当を歴任した。 Georgie Jeffreysはシドニー工科大学でジャーナリズムを学んだ。 OpenAIは非営利のOpenAI FoundationとOpenAI Groupから成り、FoundationがGroupの運営を監督する公益法人として運営されている。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "Georgie JeffreysがOpenAIの最高マーケティング責任者（CMO）に就任し、最高コンプライアンス・コーポレート・アフェアーズ担当のJill Hazelbakerに報告する。",
+            "Georgie JeffreysはUberでマーケティング責任者を務め、Uber Eatsの北米およびAPAC担当を歴任した。",
+            "Georgie Jeffreysはシドニー工科大学でジャーナリズムを学んだ。",
+            "OpenAIは非営利のOpenAI FoundationとOpenAI Groupから成り、FoundationがGroupの運営を監督する公益法人として運営されている。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "Georgie JeffreysがOpenAIの最高マーケティング責任者（CMO）に就任し、最高コンプライアンス・コーポレート・アフェアーズ担当のJill Hazelbakerに報告する。",
+              "source_urls": [
+                "https://hrtoday.in/georgie-jeffreys-appointed-chief-marketing-officer-at-openai/"
+              ]
+            },
+            {
+              "fact": "Georgie JeffreysはUberでマーケティング責任者を務め、Uber Eatsの北米およびAPAC担当を歴任した。",
+              "source_urls": [
+                "https://hrtoday.in/georgie-jeffreys-appointed-chief-marketing-officer-at-openai/"
+              ]
+            },
+            {
+              "fact": "Georgie Jeffreysはシドニー工科大学でジャーナリズムを学んだ。",
+              "source_urls": [
+                "https://hrtoday.in/georgie-jeffreys-appointed-chief-marketing-officer-at-openai/"
+              ]
+            },
+            {
+              "fact": "OpenAIは非営利のOpenAI FoundationとOpenAI Groupから成り、FoundationがGroupの運営を監督する公益法人として運営されている。",
+              "source_urls": [
+                "https://hrtoday.in/georgie-jeffreys-appointed-chief-marketing-officer-at-openai/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "product_release",
+      "title": "OpenAIとAnthropic、インドIT業界の成長戦略の重要なパートナーとなる",
+      "summary": "インドのIT業界はOpenAIやAnthropicとの提携を通じて、AIによる業務効率化と新規成長の機会を模索している NagarroのHyperVaultデータセンター事業はOpenAIをアンカーカスタマーとして確保し、AIインフラを支える基盤を構築 AnthropicのAIツールは2026年にインドITの投資家を動揺させた。 人工知能（AI）は、投資家を動揺させ、今年早くに世界的なテクノロジーセルオーバーを引き起こしたが、今や自動化が伝統的なビジネスを脅かす中、業界の成長回復を促進するための戦略の中心となっている。 2月にAnthropicが展開した新規AIツールは投資家を動揺させ、自動化が長年にわたりインドIT企業を支えてきたコーディング、テスト、サポートサービスの需要を減らす可能性があるという懸念を高めた。 しかし、主要ITサービス企業の成長は9月の通貨換算ベースで依然として控えめだった。 タタ・コンサルタンシー・サービス（TCS）は前年比2.8%の収益成長、HCLTechは2.6%、インフォシスは1.5%、ウィプロのITサービス事業は0.6%を報告した。 ウィプロは12月のクライアント支出について1.5%の減少から0.5%の成長を予測しており、選択的技術プロジェクトへの需要の低下がプレッシャーを増している。 米国は、特定の新規H-1B申請に対する10万ドルの手数料を2027年9月まで延長しており、ビザコストの変更や賃金閾値の引き上げが追加された。 FY25に承認されたH-1B申請の約70%を占めるインド申請者に対し、これらの変更はインドのテクノロジー企業やその分野での機会を求める専門家に影響を与える可能性がある。 これらの企業は現地採用の拡大、オフショア配信の強化、ITの加速を通じて対応している。 2027年のIT見通し：緩やかな回復が予想される。 業界幹部は、即時の回復ではなく、調整期間を経ると予期している。 Publicis Sapient Indiaの上級副社長兼最高経営責任者であるMenon氏は、AI駆動の生産性向上を活用して新しい機会を創出するのが真のチャンスであると、ニュース通信社PTIに語った。 彼は、企業が人員規模よりも収益をより速く成長させることができ、かつ新しいAIビジネスが自動化と低価格化による収益減を相殺できるかどうか、この2つの指標が重要になると述べた。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-27",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-eb55e9ecfccd-2026-12-28.html",
+        "sources": [
+          {
+            "label": "livemint.com",
+            "url": "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html"
+          }
+        ],
+        "summary": "インドのIT業界はOpenAIやAnthropicとの提携を通じて、AIによる業務効率化と新規成長の機会を模索している NagarroのHyperVaultデータセンター事業はOpenAIをアンカーカスタマーとして確保し、AIインフラを支える基盤を構築 AnthropicのAIツールは2026年にインドITの投資家を動揺させた。 人工知能（AI）は、投資家を動揺させ、今年早くに世界的なテクノロジーセルオーバーを引き起こしたが、今や自動化が伝統的なビジネスを脅かす中、業界の成長回復を促進するための戦略の中心となっている。 2月にAnthropicが展開した新規AIツールは投資家を動揺させ、自動化が長年にわたりインドIT企業を支えてきたコーディング、テスト、サポートサービスの需要を減らす可能性があるという懸念を高めた。 しかし、主要ITサービス企業の成長は9月の通貨換算ベースで依然として控えめだった。 タタ・コンサルタンシー・サービス（TCS）は前年比2.8%の収益成長、HCLTechは2.6%、インフォシスは1.5%、ウィプロのITサービス事業は0.6%を報告した。 ウィプロは12月のクライアント支出について1.5%の減少から0.5%の成長を予測しており、選択的技術プロジェクトへの需要の低下がプレッシャーを増している。 米国は、特定の新規H-1B申請に対する10万ドルの手数料を2027年9月まで延長しており、ビザコストの変更や賃金閾値の引き上げが追加された。 FY25に承認されたH-1B申請の約70%を占めるインド申請者に対し、これらの変更はインドのテクノロジー企業やその分野での機会を求める専門家に影響を与える可能性がある。 これらの企業は現地採用の拡大、オフショア配信の強化、ITの加速を通じて対応している。 2027年のIT見通し：緩やかな回復が予想される。 業界幹部は、即時の回復ではなく、調整期間を経ると予期している。 Publicis Sapient Indiaの上級副社長兼最高経営責任者であるMenon氏は、AI駆動の生産性向上を活用して新しい機会を創出するのが真のチャンスであると、ニュース通信社PTIに語った。 彼は、企業が人員規模よりも収益をより速く成長させることができ、かつ新しいAIビジネスが自動化と低価格化による収益減を相殺できるかどうか、この2つの指標が重要になると述べた。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "インドのIT業界はOpenAIやAnthropicとの提携を通じて、AIによる業務効率化と新規成長の機会を模索している",
+            "NagarroのHyperVaultデータセンター事業はOpenAIをアンカーカスタマーとして確保し、AIインフラを支える基盤を構築",
+            "AnthropicのAIツールは2026年にインドITの投資家を動揺させた。",
+            "人工知能（AI）は、投資家を動揺させ、今年早くに世界的なテクノロジーセルオーバーを引き起こしたが、今や自動化が伝統的なビジネスを脅かす中、業界の成長回復を促進するための戦略の中心となっている。",
+            "2月にAnthropicが展開した新規AIツールは投資家を動揺させ、自動化が長年にわたりインドIT企業を支えてきたコーディング、テスト、サポートサービスの需要を減らす可能性があるという懸念を高めた。",
+            "しかし、主要ITサービス企業の成長は9月の通貨換算ベースで依然として控えめだった。",
+            "タタ・コンサルタンシー・サービス（TCS）は前年比2.8%の収益成長、HCLTechは2.6%、インフォシスは1.5%、ウィプロのITサービス事業は0.6%を報告した。",
+            "ウィプロは12月のクライアント支出について1.5%の減少から0.5%の成長を予測しており、選択的技術プロジェクトへの需要の低下がプレッシャーを増している。",
+            "米国は、特定の新規H-1B申請に対する10万ドルの手数料を2027年9月まで延長しており、ビザコストの変更や賃金閾値の引き上げが追加された。",
+            "FY25に承認されたH-1B申請の約70%を占めるインド申請者に対し、これらの変更はインドのテクノロジー企業やその分野での機会を求める専門家に影響を与える可能性がある。",
+            "これらの企業は現地採用の拡大、オフショア配信の強化、ITの加速を通じて対応している。",
+            "2027年のIT見通し：緩やかな回復が予想される。",
+            "業界幹部は、即時の回復ではなく、調整期間を経ると予期している。",
+            "Publicis Sapient Indiaの上級副社長兼最高経営責任者であるMenon氏は、AI駆動の生産性向上を活用して新しい機会を創出するのが真のチャンスであると、ニュース通信社PTIに語った。",
+            "彼は、企業が人員規模よりも収益をより速く成長させることができ、かつ新しいAIビジネスが自動化と低価格化による収益減を相殺できるかどうか、この2つの指標が重要になると述べた。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "インドのIT業界はOpenAIやAnthropicとの提携を通じて、AIによる業務効率化と新規成長の機会を模索している",
+              "source_urls": [
+                "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html"
+              ]
+            },
+            {
+              "fact": "NagarroのHyperVaultデータセンター事業はOpenAIをアンカーカスタマーとして確保し、AIインフラを支える基盤を構築",
+              "source_urls": [
+                "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html"
+              ]
+            },
+            {
+              "fact": "AnthropicのAIツールは2026年にインドITの投資家を動揺させた。",
+              "source_urls": [
+                "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html"
+              ]
+            },
+            {
+              "fact": "人工知能（AI）は、投資家を動揺させ、今年早くに世界的なテクノロジーセルオーバーを引き起こしたが、今や自動化が伝統的なビジネスを脅かす中、業界の成長回復を促進するための戦略の中心となっている。",
+              "source_urls": [
+                "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html"
+              ]
+            },
+            {
+              "fact": "2月にAnthropicが展開した新規AIツールは投資家を動揺させ、自動化が長年にわたりインドIT企業を支えてきたコーディング、テスト、サポートサービスの需要を減らす可能性があるという懸念を高めた。",
+              "source_urls": [
+                "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html"
+              ]
+            },
+            {
+              "fact": "しかし、主要ITサービス企業の成長は9月の通貨換算ベースで依然として控えめだった。",
+              "source_urls": [
+                "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html"
+              ]
+            },
+            {
+              "fact": "タタ・コンサルタンシー・サービス（TCS）は前年比2.8%の収益成長、HCLTechは2.6%、インフォシスは1.5%、ウィプロのITサービス事業は0.6%を報告した。",
+              "source_urls": [
+                "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html"
+              ]
+            },
+            {
+              "fact": "ウィプロは12月のクライアント支出について1.5%の減少から0.5%の成長を予測しており、選択的技術プロジェクトへの需要の低下がプレッシャーを増している。",
+              "source_urls": [
+                "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html"
+              ]
+            },
+            {
+              "fact": "米国は、特定の新規H-1B申請に対する10万ドルの手数料を2027年9月まで延長しており、ビザコストの変更や賃金閾値の引き上げが追加された。",
+              "source_urls": [
+                "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html"
+              ]
+            },
+            {
+              "fact": "FY25に承認されたH-1B申請の約70%を占めるインド申請者に対し、これらの変更はインドのテクノロジー企業やその分野での機会を求める専門家に影響を与える可能性がある。",
+              "source_urls": [
+                "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html"
+              ]
+            },
+            {
+              "fact": "これらの企業は現地採用の拡大、オフショア配信の強化、ITの加速を通じて対応している。",
+              "source_urls": [
+                "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html"
+              ]
+            },
+            {
+              "fact": "2027年のIT見通し：緩やかな回復が予想される。",
+              "source_urls": [
+                "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html"
+              ]
+            },
+            {
+              "fact": "業界幹部は、即時の回復ではなく、調整期間を経ると予期している。",
+              "source_urls": [
+                "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html"
+              ]
+            },
+            {
+              "fact": "Publicis Sapient Indiaの上級副社長兼最高経営責任者であるMenon氏は、AI駆動の生産性向上を活用して新しい機会を創出するのが真のチャンスであると、ニュース通信社PTIに語った。",
+              "source_urls": [
+                "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html"
+              ]
+            },
+            {
+              "fact": "彼は、企業が人員規模よりも収益をより速く成長させることができ、かつ新しいAIビジネスが自動化と低価格化による収益減を相殺できるかどうか、この2つの指標が重要になると述べた。",
+              "source_urls": [
+                "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-27"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ipo_financing",
+      "title": "OpenAI、ニューヨーク・トリベカのAT&Tビルに2つ目のオフィスを賃貸",
+      "summary": "OpenAIはニューヨーク・トリベカの32 Avenue of the Americas（旧AT&T Long Lines Building）に19万1,000平方フィートのスペースを賃貸し、同社のニューヨーク市内2つ目のオフィスとなる 同社は2027年から複数のフェーズに分けて移転を開始する見通しである",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-3d142d31074e-2026-12-28.html",
+        "sources": [
+          {
+            "label": "bushwickdaily.com",
+            "url": "https://bushwickdaily.com/news/openai-signs-lease-for-second-nyc-office-in-tribecas-att-building/"
+          }
+        ],
+        "summary": "OpenAIはニューヨーク・トリベカの32 Avenue of the Americas（旧AT&T Long Lines Building）に19万1,000平方フィートのスペースを賃貸し、同社のニューヨーク市内2つ目のオフィスとなる 同社は2027年から複数のフェーズに分けて移転を開始する見通しである",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIはニューヨーク・トリベカの32 Avenue of the Americas（旧AT&T Long Lines Building）に19万1,000平方フィートのスペースを賃貸し、同社のニューヨーク市内2つ目のオフィスとなる",
+            "同社は2027年から複数のフェーズに分けて移転を開始する見通しである"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIはニューヨーク・トリベカの32 Avenue of the Americas（旧AT&T Long Lines Building）に19万1,000平方フィートのスペースを賃貸し、同社のニューヨーク市内2つ目のオフィスとなる",
+              "source_urls": [
+                "https://bushwickdaily.com/news/openai-signs-lease-for-second-nyc-office-in-tribecas-att-building/"
+              ]
+            },
+            {
+              "fact": "同社は2027年から複数のフェーズに分けて移転を開始する見通しである",
+              "source_urls": [
+                "https://bushwickdaily.com/news/openai-signs-lease-for-second-nyc-office-in-tribecas-att-building/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "regional_production",
+      "title": "HKS、ホンダ『プレリュード』用エアロキットTYPE-Tを12月25日に発売",
+      "summary": "HKSがホンダ『プレリュード』（BF1 2025年9月～）向けエアロパーツ「HKSボディキットTYPE-T」を12月25日に発売した。 フロントバンパースポイラーとダックテールの2種類が設定されている。 フロントバンパースポイラーは一体成形のサイドパネルによる立体的なフォルムが特徴で、純正から出幅は+45mmとされている。 ダックテールはトランクの開閉機能に配慮した3分割構造で、車両側面を流れる空気を受け止めてダウンフォースを生成する。",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-12-26",
+      "topic_value_class": "technical_or_product_shift",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-2b788cdf8aaf-2026-12-28.html",
+        "sources": [
+          {
+            "label": "response.jp",
+            "url": "https://response.jp/article/2026/12/26/420745.html"
+          }
+        ],
+        "summary": "HKSがホンダ『プレリュード』（BF1 2025年9月～）向けエアロパーツ「HKSボディキットTYPE-T」を12月25日に発売した。 フロントバンパースポイラーとダックテールの2種類が設定されている。 フロントバンパースポイラーは一体成形のサイドパネルによる立体的なフォルムが特徴で、純正から出幅は+45mmとされている。 ダックテールはトランクの開閉機能に配慮した3分割構造で、車両側面を流れる空気を受け止めてダウンフォースを生成する。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "HKSがホンダ『プレリュード』（BF1 2025年9月～）向けエアロパーツ「HKSボディキットTYPE-T」を12月25日に発売した。",
+            "フロントバンパースポイラーとダックテールの2種類が設定されている。",
+            "フロントバンパースポイラーは一体成形のサイドパネルによる立体的なフォルムが特徴で、純正から出幅は+45mmとされている。",
+            "ダックテールはトランクの開閉機能に配慮した3分割構造で、車両側面を流れる空気を受け止めてダウンフォースを生成する。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "HKSがホンダ『プレリュード』（BF1 2025年9月～）向けエアロパーツ「HKSボディキットTYPE-T」を12月25日に発売した。",
+              "source_urls": [
+                "https://response.jp/article/2026/12/26/420745.html"
+              ]
+            },
+            {
+              "fact": "フロントバンパースポイラーとダックテールの2種類が設定されている。",
+              "source_urls": [
+                "https://response.jp/article/2026/12/26/420745.html"
+              ]
+            },
+            {
+              "fact": "フロントバンパースポイラーは一体成形のサイドパネルによる立体的なフォルムが特徴で、純正から出幅は+45mmとされている。",
+              "source_urls": [
+                "https://response.jp/article/2026/12/26/420745.html"
+              ]
+            },
+            {
+              "fact": "ダックテールはトランクの開閉機能に配慮した3分割構造で、車両側面を流れる空気を受け止めてダウンフォースを生成する。",
+              "source_urls": [
+                "https://response.jp/article/2026/12/26/420745.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-26"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "regional_production",
+      "title": "ホンダ、軽トラ市場から撤退。ミッドシップ駆動方式を維持した理由",
+      "summary": "ホンダは2021年に軽トラの生産を終了し、軽トラ市場から撤退した。 ホンダ初の市販四輪車T360は、354ccの水冷直列4気筒DOHCエンジンを搭載し、最高出力30psを8500rpmで発生するスポーツカー顔負けの軽トラだった。 T360は運転席の下にエンジンを大きく傾けて搭載し、その位置は前車軸よりも後方でフロントミッドシップだった。 初代アクティは1977年に登場し、基本レイアウトとしてリアミッドシップを採用し続けた。 スバルは1961年に発売された初代サンバーを、名車スバル360をベースに開発し、リアエンジン・リアドライブ（RR）方式を採用した。 スバルは軽トラの積載能力や耐久性を重視して4輪独立懸架を採用していた。",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-12-27",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-04918ea8a8a6-2026-12-28.html",
+        "sources": [
+          {
+            "label": "bestcarweb.jp",
+            "url": "https://bestcarweb.jp/feature/column/1703180"
+          }
+        ],
+        "summary": "ホンダは2021年に軽トラの生産を終了し、軽トラ市場から撤退した。 ホンダ初の市販四輪車T360は、354ccの水冷直列4気筒DOHCエンジンを搭載し、最高出力30psを8500rpmで発生するスポーツカー顔負けの軽トラだった。 T360は運転席の下にエンジンを大きく傾けて搭載し、その位置は前車軸よりも後方でフロントミッドシップだった。 初代アクティは1977年に登場し、基本レイアウトとしてリアミッドシップを採用し続けた。 スバルは1961年に発売された初代サンバーを、名車スバル360をベースに開発し、リアエンジン・リアドライブ（RR）方式を採用した。 スバルは軽トラの積載能力や耐久性を重視して4輪独立懸架を採用していた。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ホンダは2021年に軽トラの生産を終了し、軽トラ市場から撤退した。",
+            "ホンダ初の市販四輪車T360は、354ccの水冷直列4気筒DOHCエンジンを搭載し、最高出力30psを8500rpmで発生するスポーツカー顔負けの軽トラだった。",
+            "T360は運転席の下にエンジンを大きく傾けて搭載し、その位置は前車軸よりも後方でフロントミッドシップだった。",
+            "初代アクティは1977年に登場し、基本レイアウトとしてリアミッドシップを採用し続けた。",
+            "スバルは1961年に発売された初代サンバーを、名車スバル360をベースに開発し、リアエンジン・リアドライブ（RR）方式を採用した。",
+            "スバルは軽トラの積載能力や耐久性を重視して4輪独立懸架を採用していた。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ホンダは2021年に軽トラの生産を終了し、軽トラ市場から撤退した。",
+              "source_urls": [
+                "https://bestcarweb.jp/feature/column/1703180"
+              ]
+            },
+            {
+              "fact": "ホンダ初の市販四輪車T360は、354ccの水冷直列4気筒DOHCエンジンを搭載し、最高出力30psを8500rpmで発生するスポーツカー顔負けの軽トラだった。",
+              "source_urls": [
+                "https://bestcarweb.jp/feature/column/1703180"
+              ]
+            },
+            {
+              "fact": "T360は運転席の下にエンジンを大きく傾けて搭載し、その位置は前車軸よりも後方でフロントミッドシップだった。",
+              "source_urls": [
+                "https://bestcarweb.jp/feature/column/1703180"
+              ]
+            },
+            {
+              "fact": "初代アクティは1977年に登場し、基本レイアウトとしてリアミッドシップを採用し続けた。",
+              "source_urls": [
+                "https://bestcarweb.jp/feature/column/1703180"
+              ]
+            },
+            {
+              "fact": "スバルは1961年に発売された初代サンバーを、名車スバル360をベースに開発し、リアエンジン・リアドライブ（RR）方式を採用した。",
+              "source_urls": [
+                "https://bestcarweb.jp/feature/column/1703180"
+              ]
+            },
+            {
+              "fact": "スバルは軽トラの積載能力や耐久性を重視して4輪独立懸架を採用していた。",
+              "source_urls": [
+                "https://bestcarweb.jp/feature/column/1703180"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-27"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "market_price_reaction",
+      "title": "HRC渡辺康治社長が2027年1月1日付で退任、二輪・四輪統合改革を振り返る",
+      "summary": "HRCの渡辺康治社長が2027年1月1日付で退任する 渡辺社長は1987年にホンダに入社し、二輪・四輪レース部門の統合や北米のHPDをHRCに組み込む改革を進めた HRCは2026年からF1でアストンマーティンへのパワーユニット供給を開始している 渡辺社長は退任後もホンダを離れず、F1とMotoGPの双方が表彰台争いへ戻る日を期待している",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-412e9d6df9e6-2026-12-28.html",
+        "sources": [
+          {
+            "label": "dosyahaber.com",
+            "url": "https://dosyahaber.com/post/hrc-40f1-4fedb192-17537384628002"
+          }
+        ],
+        "summary": "HRCの渡辺康治社長が2027年1月1日付で退任する 渡辺社長は1987年にホンダに入社し、二輪・四輪レース部門の統合や北米のHPDをHRCに組み込む改革を進めた HRCは2026年からF1でアストンマーティンへのパワーユニット供給を開始している 渡辺社長は退任後もホンダを離れず、F1とMotoGPの双方が表彰台争いへ戻る日を期待している",
+        "summary_basis": {
+          "confirmed_facts": [
+            "渡辺社長は1987年にホンダに入社し、二輪・四輪レース部門の統合や北米のHPDをHRCに組み込む改革を進めた",
+            "HRCは2026年からF1でアストンマーティンへのパワーユニット供給を開始している",
+            "渡辺社長は退任後もホンダを離れず、F1とMotoGPの双方が表彰台争いへ戻る日を期待している"
+          ],
+          "fact_sources": [
+            {
+              "fact": "渡辺社長は1987年にホンダに入社し、二輪・四輪レース部門の統合や北米のHPDをHRCに組み込む改革を進めた",
+              "source_urls": [
+                "https://dosyahaber.com/post/hrc-40f1-4fedb192-17537384628002"
+              ]
+            },
+            {
+              "fact": "HRCは2026年からF1でアストンマーティンへのパワーユニット供給を開始している",
+              "source_urls": [
+                "https://dosyahaber.com/post/hrc-40f1-4fedb192-17537384628002"
+              ]
+            },
+            {
+              "fact": "渡辺社長は退任後もホンダを離れず、F1とMotoGPの双方が表彰台争いへ戻る日を期待している",
+              "source_urls": [
+                "https://dosyahaber.com/post/hrc-40f1-4fedb192-17537384628002"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "regional_production",
+      "title": "日産、ホンダ資本提携協議およびトヨタとのHV供給交渉を進める",
+      "summary": "日産はホンダの資本提携協議およびトヨタとのハイブリッドシステム供給交渉を進めている",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-f793638f8ef8-2026-12-28.html",
+        "sources": [
+          {
+            "label": "chukei-news.co.jp",
+            "url": "https://www.chukei-news.co.jp/news/2026/12/28/OK0002612280101_03/"
+          }
+        ],
+        "summary": "日産はホンダの資本提携協議およびトヨタとのハイブリッドシステム供給交渉を進めている",
+        "summary_basis": {
+          "confirmed_facts": [
+            "日産はホンダの資本提携協議およびトヨタとのハイブリッドシステム供給交渉を進めている"
+          ],
+          "fact_sources": [
+            {
+              "fact": "日産はホンダの資本提携協議およびトヨタとのハイブリッドシステム供給交渉を進めている",
+              "source_urls": [
+                "https://www.chukei-news.co.jp/news/2026/12/28/OK0002612280101_03/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "regional_production",
+      "title": "ホンダ、二輪世界販売を2,210万台に拡大しインド向け大型投資を強化",
+      "summary": "ホンダの二輪世界販売が2,210万台に拡大した インド向け大型投資と今後の戦略を展開している HMSI第四工場で二輪累計生産台数5億台記念式典が開催された 」 2002年、ホンダ・ディオZ4の挑戦【日本スクーター史】 2026/12/25 07:10 中国ホンダが新型スクーター「NWS150」を発表！",
+      "section_id": "honda",
+      "category": "Honda",
+      "source_published_date": "2026-12-27",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-5daa9899ed4d-2026-12-28.html",
+        "sources": [
+          {
+            "label": "motor-fan.jp",
+            "url": "https://motor-fan.jp/headline/1664693/24-124/"
+          },
+          {
+            "label": "motor-fan.jp",
+            "url": "https://motor-fan.jp/headline/1664693/12-367/"
+          },
+          {
+            "label": "motor-fan.jp",
+            "url": "https://motor-fan.jp/headline/1664693/3-576/"
+          }
+        ],
+        "summary": "ホンダの二輪世界販売が2,210万台に拡大した インド向け大型投資と今後の戦略を展開している HMSI第四工場で二輪累計生産台数5億台記念式典が開催された 」 2002年、ホンダ・ディオZ4の挑戦【日本スクーター史】 2026/12/25 07:10 中国ホンダが新型スクーター「NWS150」を発表！",
+        "summary_basis": {
+          "confirmed_facts": [
+            "インド向け大型投資と今後の戦略を展開している",
+            "HMSI第四工場で二輪累計生産台数5億台記念式典が開催された",
+            "」 2002年、ホンダ・ディオZ4の挑戦【日本スクーター史】 2026/12/25 07:10 中国ホンダが新型スクーター「NWS150」を発表！"
+          ],
+          "fact_sources": [
+            {
+              "fact": "インド向け大型投資と今後の戦略を展開している",
+              "source_urls": [
+                "https://motor-fan.jp/headline/1664693/24-124/",
+                "https://motor-fan.jp/headline/1664693/12-367/",
+                "https://motor-fan.jp/headline/1664693/3-576/"
+              ]
+            },
+            {
+              "fact": "HMSI第四工場で二輪累計生産台数5億台記念式典が開催された",
+              "source_urls": [
+                "https://motor-fan.jp/headline/1664693/24-124/",
+                "https://motor-fan.jp/headline/1664693/12-367/",
+                "https://motor-fan.jp/headline/1664693/3-576/"
+              ]
+            },
+            {
+              "fact": "」 2002年、ホンダ・ディオZ4の挑戦【日本スクーター史】 2026/12/25 07:10 中国ホンダが新型スクーター「NWS150」を発表！",
+              "source_urls": [
+                "https://motor-fan.jp/headline/1664693/24-124/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-26",
+            "2026-12-27"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "race_schedule_results",
+      "title": "F1がルワンダで10年間の契約を締結し、2030年代初頭にアフリカグランプリを開催",
+      "summary": "F1がルワンダで10年間の契約を締結し、アフリカ大陸にF1を復帰させる メルセデスのドライバーであるルイス・ハミルトンは、2021年から電気自動車のオフロード・エクストリームEシリーズに参戦するX44チームの設立を発表した。",
+      "section_id": "f1",
+      "category": "F1",
+      "source_published_date": "2026-12-27",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-4aaf26f7fe2c-2026-12-28.html",
+        "sources": [
+          {
+            "label": "formula1.com",
+            "url": "https://www.formula1.com/pt-BR/latest/article/formula-1-returns-to-africa-with-10-year-agreement-to-race-in-rwanda.13xs9VMK7cGFiBd2IplyES"
+          },
+          {
+            "label": "formula1.com",
+            "url": "https://www.formula1.com/it-IT/latest/article/hamilton-launches-electric-off-road-racing-team-to-compete-in-the-new.1QyuQTR8aZNKpygkjqGeJu.1QyuQTR8aZNKpygkjqGeJu"
+          }
+        ],
+        "summary": "F1がルワンダで10年間の契約を締結し、アフリカ大陸にF1を復帰させる メルセデスのドライバーであるルイス・ハミルトンは、2021年から電気自動車のオフロード・エクストリームEシリーズに参戦するX44チームの設立を発表した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "F1がルワンダで10年間の契約を締結し、アフリカ大陸にF1を復帰させる",
+            "メルセデスのドライバーであるルイス・ハミルトンは、2021年から電気自動車のオフロード・エクストリームEシリーズに参戦するX44チームの設立を発表した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "F1がルワンダで10年間の契約を締結し、アフリカ大陸にF1を復帰させる",
+              "source_urls": [
+                "https://www.formula1.com/pt-BR/latest/article/formula-1-returns-to-africa-with-10-year-agreement-to-race-in-rwanda.13xs9VMK7cGFiBd2IplyES"
+              ]
+            },
+            {
+              "fact": "メルセデスのドライバーであるルイス・ハミルトンは、2021年から電気自動車のオフロード・エクストリームEシリーズに参戦するX44チームの設立を発表した。",
+              "source_urls": [
+                "https://www.formula1.com/it-IT/latest/article/hamilton-launches-electric-off-road-racing-team-to-compete-in-the-new.1QyuQTR8aZNKpygkjqGeJu.1QyuQTR8aZNKpygkjqGeJu"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-26",
+            "2026-12-27"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "race_schedule_results",
+      "title": "フェラーリF1、クリスチャン・ホーナーを次期チーム代表候補として交渉再開",
+      "summary": "クリスチャン・ホーナーが次期チーム代表の最有力候補となっている ホーナーは自身の条件が受け入れられた場合にのみ就任する意向で、ほぼ全面的な意思決定権、経営陣からの干渉の最小化、長期契約を求めている エルカン会長と副会長のピエロ・フェラーリがホーナーの代表就任を支持している フェラーリのモータースポーツ部門はFIAの規定に従い、12月23日から1月6日まで休業期間に入っている フェラーリはホーナーに期待できる政治力を有しており、F1におけるフェラーリの政治力の改善が期待されている エルカン会長は2022年に「2026年までにタイトルを獲得することが目標だ」と語っていた",
+      "section_id": "f1",
+      "category": "F1",
+      "source_published_date": "2026-12-26",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-02068e71e08d-2026-12-28.html",
+        "sources": [
+          {
+            "label": "f1-gate.com",
+            "url": "https://f1-gate.com/ferrari/237199.html"
+          }
+        ],
+        "summary": "クリスチャン・ホーナーが次期チーム代表の最有力候補となっている ホーナーは自身の条件が受け入れられた場合にのみ就任する意向で、ほぼ全面的な意思決定権、経営陣からの干渉の最小化、長期契約を求めている エルカン会長と副会長のピエロ・フェラーリがホーナーの代表就任を支持している フェラーリのモータースポーツ部門はFIAの規定に従い、12月23日から1月6日まで休業期間に入っている フェラーリはホーナーに期待できる政治力を有しており、F1におけるフェラーリの政治力の改善が期待されている エルカン会長は2022年に「2026年までにタイトルを獲得することが目標だ」と語っていた",
+        "summary_basis": {
+          "confirmed_facts": [
+            "クリスチャン・ホーナーが次期チーム代表の最有力候補となっている",
+            "ホーナーは自身の条件が受け入れられた場合にのみ就任する意向で、ほぼ全面的な意思決定権、経営陣からの干渉の最小化、長期契約を求めている",
+            "エルカン会長と副会長のピエロ・フェラーリがホーナーの代表就任を支持している",
+            "フェラーリのモータースポーツ部門はFIAの規定に従い、12月23日から1月6日まで休業期間に入っている",
+            "フェラーリはホーナーに期待できる政治力を有しており、F1におけるフェラーリの政治力の改善が期待されている",
+            "エルカン会長は2022年に「2026年までにタイトルを獲得することが目標だ」と語っていた"
+          ],
+          "fact_sources": [
+            {
+              "fact": "クリスチャン・ホーナーが次期チーム代表の最有力候補となっている",
+              "source_urls": [
+                "https://f1-gate.com/ferrari/237199.html"
+              ]
+            },
+            {
+              "fact": "ホーナーは自身の条件が受け入れられた場合にのみ就任する意向で、ほぼ全面的な意思決定権、経営陣からの干渉の最小化、長期契約を求めている",
+              "source_urls": [
+                "https://f1-gate.com/ferrari/237199.html"
+              ]
+            },
+            {
+              "fact": "エルカン会長と副会長のピエロ・フェラーリがホーナーの代表就任を支持している",
+              "source_urls": [
+                "https://f1-gate.com/ferrari/237199.html"
+              ]
+            },
+            {
+              "fact": "フェラーリのモータースポーツ部門はFIAの規定に従い、12月23日から1月6日まで休業期間に入っている",
+              "source_urls": [
+                "https://f1-gate.com/ferrari/237199.html"
+              ]
+            },
+            {
+              "fact": "フェラーリはホーナーに期待できる政治力を有しており、F1におけるフェラーリの政治力の改善が期待されている",
+              "source_urls": [
+                "https://f1-gate.com/ferrari/237199.html"
+              ]
+            },
+            {
+              "fact": "エルカン会長は2022年に「2026年までにタイトルを獲得することが目標だ」と語っていた",
+              "source_urls": [
+                "https://f1-gate.com/ferrari/237199.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-26"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "race_schedule_results",
+      "title": "ダイソー、F1マシンにロゴ掲出へ ホンダ・レーシングとパートナーシップ締結",
+      "summary": "大創産業はホンダ・レーシングとF1を活用したパートナーシップに関する業務契約を結んだことを発表した。 大創産業は今年6月5日、NBAのレイカーズと複数年にわたるパートナーシップを締結したことを発表。 本パートナーシップでは、2026 FIA Formula One World Championshipにおいて、メキシコGP、ブラジルGP、ラスベガスGPの3大会を対象に、Hondaのパワーユニットを搭載するF1マシン「AMR26」へのDAISOブランドロゴの掲出を予定している。 両社は各グランプリ開催に合わせて、F1マシンのビジュアルやHRCロゴなどを活用したプロモーション施策を検討・展開していく。 大創産業は今回のパートナーシップを通じて、世界最高峰のモータースポーツであるF1のグローバルな発信力を活用し、お客さまとの新たな接点を創出するとともに、これまでにない価値の創造を目指すと発表した。 HRCは、グローバルに事業を展開する大創産業との協業を通じて、日常の中でF1の魅力をより身近に感じていただける機会を創出し、新たなファンとの接点拡大につなげていくと発表した。 「DAISO」ロゴを掲げたマシンのリバリーはメキシコGPにて披露される予定。",
+      "section_id": "f1",
+      "category": "F1",
+      "source_published_date": "2026-12-27",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-37afe52d51dd-2026-12-28.html",
+        "sources": [
+          {
+            "label": "sanyonews.jp",
+            "url": "https://www.sanyonews.jp/article/2005653?kw=4"
+          }
+        ],
+        "summary": "大創産業はホンダ・レーシングとF1を活用したパートナーシップに関する業務契約を結んだことを発表した。 大創産業は今年6月5日、NBAのレイカーズと複数年にわたるパートナーシップを締結したことを発表。 本パートナーシップでは、2026 FIA Formula One World Championshipにおいて、メキシコGP、ブラジルGP、ラスベガスGPの3大会を対象に、Hondaのパワーユニットを搭載するF1マシン「AMR26」へのDAISOブランドロゴの掲出を予定している。 両社は各グランプリ開催に合わせて、F1マシンのビジュアルやHRCロゴなどを活用したプロモーション施策を検討・展開していく。 大創産業は今回のパートナーシップを通じて、世界最高峰のモータースポーツであるF1のグローバルな発信力を活用し、お客さまとの新たな接点を創出するとともに、これまでにない価値の創造を目指すと発表した。 HRCは、グローバルに事業を展開する大創産業との協業を通じて、日常の中でF1の魅力をより身近に感じていただける機会を創出し、新たなファンとの接点拡大につなげていくと発表した。 「DAISO」ロゴを掲げたマシンのリバリーはメキシコGPにて披露される予定。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "大創産業はホンダ・レーシングとF1を活用したパートナーシップに関する業務契約を結んだことを発表した。",
+            "大創産業は今年6月5日、NBAのレイカーズと複数年にわたるパートナーシップを締結したことを発表。",
+            "本パートナーシップでは、2026 FIA Formula One World Championshipにおいて、メキシコGP、ブラジルGP、ラスベガスGPの3大会を対象に、Hondaのパワーユニットを搭載するF1マシン「AMR26」へのDAISOブランドロゴの掲出を予定している。",
+            "両社は各グランプリ開催に合わせて、F1マシンのビジュアルやHRCロゴなどを活用したプロモーション施策を検討・展開していく。",
+            "大創産業は今回のパートナーシップを通じて、世界最高峰のモータースポーツであるF1のグローバルな発信力を活用し、お客さまとの新たな接点を創出するとともに、これまでにない価値の創造を目指すと発表した。",
+            "HRCは、グローバルに事業を展開する大創産業との協業を通じて、日常の中でF1の魅力をより身近に感じていただける機会を創出し、新たなファンとの接点拡大につなげていくと発表した。",
+            "「DAISO」ロゴを掲げたマシンのリバリーはメキシコGPにて披露される予定。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "大創産業はホンダ・レーシングとF1を活用したパートナーシップに関する業務契約を結んだことを発表した。",
+              "source_urls": [
+                "https://www.sanyonews.jp/article/2005653?kw=4"
+              ]
+            },
+            {
+              "fact": "大創産業は今年6月5日、NBAのレイカーズと複数年にわたるパートナーシップを締結したことを発表。",
+              "source_urls": [
+                "https://www.sanyonews.jp/article/2005653?kw=4"
+              ]
+            },
+            {
+              "fact": "本パートナーシップでは、2026 FIA Formula One World Championshipにおいて、メキシコGP、ブラジルGP、ラスベガスGPの3大会を対象に、Hondaのパワーユニットを搭載するF1マシン「AMR26」へのDAISOブランドロゴの掲出を予定している。",
+              "source_urls": [
+                "https://www.sanyonews.jp/article/2005653?kw=4"
+              ]
+            },
+            {
+              "fact": "両社は各グランプリ開催に合わせて、F1マシンのビジュアルやHRCロゴなどを活用したプロモーション施策を検討・展開していく。",
+              "source_urls": [
+                "https://www.sanyonews.jp/article/2005653?kw=4"
+              ]
+            },
+            {
+              "fact": "大創産業は今回のパートナーシップを通じて、世界最高峰のモータースポーツであるF1のグローバルな発信力を活用し、お客さまとの新たな接点を創出するとともに、これまでにない価値の創造を目指すと発表した。",
+              "source_urls": [
+                "https://www.sanyonews.jp/article/2005653?kw=4"
+              ]
+            },
+            {
+              "fact": "HRCは、グローバルに事業を展開する大創産業との協業を通じて、日常の中でF1の魅力をより身近に感じていただける機会を創出し、新たなファンとの接点拡大につなげていくと発表した。",
+              "source_urls": [
+                "https://www.sanyonews.jp/article/2005653?kw=4"
+              ]
+            },
+            {
+              "fact": "「DAISO」ロゴを掲げたマシンのリバリーはメキシコGPにて披露される予定。",
+              "source_urls": [
+                "https://www.sanyonews.jp/article/2005653?kw=4"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-27"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "fia_regulation_development",
+      "title": "FIA、2027年F1規則でフロントウイングの許容たわみ量を厳格化",
+      "summary": "2027年F1テクニカルレギュレーション第5で、フロントウイング本体の対称荷重試験における最大許容たわみ量が15mmから10mmに変更された。 2027年F1テクニカルレギュレーション第C3.18.2条では、フロントウイング本体に関する許容たわみ量が以下のように変更される。 対称荷重試験ではフロントウイングの左右にそれぞれ1000N（約102kgf）の荷重を同時に加え、非対称荷重試験では片側に1000Nの荷重を加える。",
+      "section_id": "f1",
+      "category": "F1",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-50e5091b80dc-2026-12-28.html",
+        "sources": [
+          {
+            "label": "f1-gate.com",
+            "url": "https://f1-gate.com/fia/237550.html"
+          }
+        ],
+        "summary": "2027年F1テクニカルレギュレーション第5で、フロントウイング本体の対称荷重試験における最大許容たわみ量が15mmから10mmに変更された。 2027年F1テクニカルレギュレーション第C3.18.2条では、フロントウイング本体に関する許容たわみ量が以下のように変更される。 対称荷重試験ではフロントウイングの左右にそれぞれ1000N（約102kgf）の荷重を同時に加え、非対称荷重試験では片側に1000Nの荷重を加える。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "2027年F1テクニカルレギュレーション第5で、フロントウイング本体の対称荷重試験における最大許容たわみ量が15mmから10mmに変更された。",
+            "2027年F1テクニカルレギュレーション第C3.18.2条では、フロントウイング本体に関する許容たわみ量が以下のように変更される。",
+            "対称荷重試験ではフロントウイングの左右にそれぞれ1000N（約102kgf）の荷重を同時に加え、非対称荷重試験では片側に1000Nの荷重を加える。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "2027年F1テクニカルレギュレーション第5で、フロントウイング本体の対称荷重試験における最大許容たわみ量が15mmから10mmに変更された。",
+              "source_urls": [
+                "https://f1-gate.com/fia/237550.html"
+              ]
+            },
+            {
+              "fact": "2027年F1テクニカルレギュレーション第C3.18.2条では、フロントウイング本体に関する許容たわみ量が以下のように変更される。",
+              "source_urls": [
+                "https://f1-gate.com/fia/237550.html"
+              ]
+            },
+            {
+              "fact": "対称荷重試験ではフロントウイングの左右にそれぞれ1000N（約102kgf）の荷重を同時に加え、非対称荷重試験では片側に1000Nの荷重を加える。",
+              "source_urls": [
+                "https://f1-gate.com/fia/237550.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "starship_status",
+      "title": "SpaceX、Starshipの両段階回収を初めて成功、軌道投入とStarlink V3衛星展開を同時実現",
+      "summary": "フライト16では宇宙船が軌道に到達し、24基の次世代スターリンク衛星を展開、同ミッションでロケットの両段階を回収した。 Starshipはこれまでにフライト14で軌道に到達していた。 以前のテストはエンジンの信頼性など技術開発に集中しており、一貫して軌道飛行を達成することはなかった。 同ミッションで宇宙船は軌道に到達し、24基の次世代Starlink V3衛星を展開した。 Super HeavyブースターとShip宇宙船の両段階をローンチタワーのMechazillaアーム（「クレープスティック」）によってキャッチし、史上初の完全な軌道ロケットの両段階を1ミッションで回収した。 しかし、同社の2.11兆ドルの市場資本価値は、投資家がその財務パフォーマンスが野心的な成長の期待を正当化できるかを評価するにつれ、評価に関する懸念を引き起こしている。 SpaceXは、Starshipが最終的に宇宙輸送コストを最大99%削減できると述べている。 Yahoo Financeは、SpaceXが翌年に50から100の商業フライトを行う計画であると報じ、これによりより大きなペイロードを輸送する能力を高める可能性がある。 その仮定の下では、SpaceXは現在の市場評価を正当化するために、年間約1,240億ドルの利益が必要となる。 SpaceXは以前、これらのコストを最大99%削減することを目指していると述べているが、その目標はまだ達成されていない。 しかし、その野心は多くのウォールストリートの期待を上回り、いくつかの成功した実行に依存している。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "technical_or_product_shift",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-1ce771e6305b-2026-12-28.html",
+        "sources": [
+          {
+            "label": "cwibc.co.id",
+            "url": "https://cwibc.co.id/en/spacex-starship-valuation-investors"
+          },
+          {
+            "label": "beritajejaring.co.id",
+            "url": "https://beritajejaring.co.id/en/spacex-starship-valuation-investors"
+          }
+        ],
+        "summary": "フライト16では宇宙船が軌道に到達し、24基の次世代スターリンク衛星を展開、同ミッションでロケットの両段階を回収した。 Starshipはこれまでにフライト14で軌道に到達していた。 以前のテストはエンジンの信頼性など技術開発に集中しており、一貫して軌道飛行を達成することはなかった。 同ミッションで宇宙船は軌道に到達し、24基の次世代Starlink V3衛星を展開した。 Super HeavyブースターとShip宇宙船の両段階をローンチタワーのMechazillaアーム（「クレープスティック」）によってキャッチし、史上初の完全な軌道ロケットの両段階を1ミッションで回収した。 しかし、同社の2.11兆ドルの市場資本価値は、投資家がその財務パフォーマンスが野心的な成長の期待を正当化できるかを評価するにつれ、評価に関する懸念を引き起こしている。 SpaceXは、Starshipが最終的に宇宙輸送コストを最大99%削減できると述べている。 Yahoo Financeは、SpaceXが翌年に50から100の商業フライトを行う計画であると報じ、これによりより大きなペイロードを輸送する能力を高める可能性がある。 その仮定の下では、SpaceXは現在の市場評価を正当化するために、年間約1,240億ドルの利益が必要となる。 SpaceXは以前、これらのコストを最大99%削減することを目指していると述べているが、その目標はまだ達成されていない。 しかし、その野心は多くのウォールストリートの期待を上回り、いくつかの成功した実行に依存している。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "フライト16では宇宙船が軌道に到達し、24基の次世代スターリンク衛星を展開、同ミッションでロケットの両段階を回収した。",
+            "Starshipはこれまでにフライト14で軌道に到達していた。",
+            "以前のテストはエンジンの信頼性など技術開発に集中しており、一貫して軌道飛行を達成することはなかった。",
+            "同ミッションで宇宙船は軌道に到達し、24基の次世代Starlink V3衛星を展開した。",
+            "Super HeavyブースターとShip宇宙船の両段階をローンチタワーのMechazillaアーム（「クレープスティック」）によってキャッチし、史上初の完全な軌道ロケットの両段階を1ミッションで回収した。",
+            "しかし、同社の2.11兆ドルの市場資本価値は、投資家がその財務パフォーマンスが野心的な成長の期待を正当化できるかを評価するにつれ、評価に関する懸念を引き起こしている。",
+            "SpaceXは、Starshipが最終的に宇宙輸送コストを最大99%削減できると述べている。",
+            "Yahoo Financeは、SpaceXが翌年に50から100の商業フライトを行う計画であると報じ、これによりより大きなペイロードを輸送する能力を高める可能性がある。",
+            "その仮定の下では、SpaceXは現在の市場評価を正当化するために、年間約1,240億ドルの利益が必要となる。",
+            "SpaceXは以前、これらのコストを最大99%削減することを目指していると述べているが、その目標はまだ達成されていない。",
+            "しかし、その野心は多くのウォールストリートの期待を上回り、いくつかの成功した実行に依存している。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "フライト16では宇宙船が軌道に到達し、24基の次世代スターリンク衛星を展開、同ミッションでロケットの両段階を回収した。",
+              "source_urls": [
+                "https://cwibc.co.id/en/spacex-starship-valuation-investors"
+              ]
+            },
+            {
+              "fact": "Starshipはこれまでにフライト14で軌道に到達していた。",
+              "source_urls": [
+                "https://cwibc.co.id/en/spacex-starship-valuation-investors"
+              ]
+            },
+            {
+              "fact": "以前のテストはエンジンの信頼性など技術開発に集中しており、一貫して軌道飛行を達成することはなかった。",
+              "source_urls": [
+                "https://cwibc.co.id/en/spacex-starship-valuation-investors"
+              ]
+            },
+            {
+              "fact": "同ミッションで宇宙船は軌道に到達し、24基の次世代Starlink V3衛星を展開した。",
+              "source_urls": [
+                "https://cwibc.co.id/en/spacex-starship-valuation-investors"
+              ]
+            },
+            {
+              "fact": "Super HeavyブースターとShip宇宙船の両段階をローンチタワーのMechazillaアーム（「クレープスティック」）によってキャッチし、史上初の完全な軌道ロケットの両段階を1ミッションで回収した。",
+              "source_urls": [
+                "https://cwibc.co.id/en/spacex-starship-valuation-investors",
+                "https://beritajejaring.co.id/en/spacex-starship-valuation-investors"
+              ]
+            },
+            {
+              "fact": "しかし、同社の2.11兆ドルの市場資本価値は、投資家がその財務パフォーマンスが野心的な成長の期待を正当化できるかを評価するにつれ、評価に関する懸念を引き起こしている。",
+              "source_urls": [
+                "https://cwibc.co.id/en/spacex-starship-valuation-investors"
+              ]
+            },
+            {
+              "fact": "SpaceXは、Starshipが最終的に宇宙輸送コストを最大99%削減できると述べている。",
+              "source_urls": [
+                "https://cwibc.co.id/en/spacex-starship-valuation-investors"
+              ]
+            },
+            {
+              "fact": "Yahoo Financeは、SpaceXが翌年に50から100の商業フライトを行う計画であると報じ、これによりより大きなペイロードを輸送する能力を高める可能性がある。",
+              "source_urls": [
+                "https://cwibc.co.id/en/spacex-starship-valuation-investors"
+              ]
+            },
+            {
+              "fact": "その仮定の下では、SpaceXは現在の市場評価を正当化するために、年間約1,240億ドルの利益が必要となる。",
+              "source_urls": [
+                "https://cwibc.co.id/en/spacex-starship-valuation-investors"
+              ]
+            },
+            {
+              "fact": "SpaceXは以前、これらのコストを最大99%削減することを目指していると述べているが、その目標はまだ達成されていない。",
+              "source_urls": [
+                "https://beritajejaring.co.id/en/spacex-starship-valuation-investors"
+              ]
+            },
+            {
+              "fact": "しかし、その野心は多くのウォールストリートの期待を上回り、いくつかの成功した実行に依存している。",
+              "source_urls": [
+                "https://beritajejaring.co.id/en/spacex-starship-valuation-investors"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "business_contracts",
+      "title": "SpaceX、Falcon 9によるStarlink衛星15-21の打ち上げを12月26日20時UTCに再ターゲット",
+      "summary": "SpaceXはFalcon 9 Block 5ロケットで27個のStarlink衛星を搭載したGroup 15-21ミッションの打ち上げを、12月26日20時UTCに再ターゲットした。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-26",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-ef596098338a-2026-12-28.html",
+        "sources": [
+          {
+            "label": "keeptrack.space",
+            "url": "https://keeptrack.space/x-report/spacex-brief-2026-12-26"
+          }
+        ],
+        "summary": "SpaceXはFalcon 9 Block 5ロケットで27個のStarlink衛星を搭載したGroup 15-21ミッションの打ち上げを、12月26日20時UTCに再ターゲットした。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "SpaceXはFalcon 9 Block 5ロケットで27個のStarlink衛星を搭載したGroup 15-21ミッションの打ち上げを、12月26日20時UTCに再ターゲットした。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "SpaceXはFalcon 9 Block 5ロケットで27個のStarlink衛星を搭載したGroup 15-21ミッションの打ち上げを、12月26日20時UTCに再ターゲットした。",
+              "source_urls": [
+                "https://keeptrack.space/x-report/spacex-brief-2026-12-26"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-26"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_mna_compute",
+      "title": "SpaceX、AI関連収益の急拡大とAI向けデータセンター投資の加速",
+      "summary": "報告された結果によると、スーパー知能部門の収入は第1四半期の8億1800万ドルから、同一期間の第3四半期には76億ドルに増加し、同部門は25億ドルの営業損失から4億3100万ドルの営業利益に転換した。 SpaceXはAIインフラ向けに数十億ドル規模のデータセンター投資を拡大し、最終的には軌道上のコンピューティング施設を建設する長期計画を持っている SpaceXは2026年第3四半期の売上高は271億ドル、資本支出は196億ドルで、同四半期のAI関連収益は全収益の半分以上を占めた SpaceXは2026年第4四半期の資本支出を350億ドルから400億ドルの範囲で見込んでいる",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-27",
+      "topic_value_class": "technical_or_product_shift",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-c9e6cbd976c0-2026-12-28.html",
+        "sources": [
+          {
+            "label": "cwibc.co.id",
+            "url": "https://cwibc.co.id/en/spacex-ai-data-center-expansion"
+          }
+        ],
+        "summary": "報告された結果によると、スーパー知能部門の収入は第1四半期の8億1800万ドルから、同一期間の第3四半期には76億ドルに増加し、同部門は25億ドルの営業損失から4億3100万ドルの営業利益に転換した。 SpaceXはAIインフラ向けに数十億ドル規模のデータセンター投資を拡大し、最終的には軌道上のコンピューティング施設を建設する長期計画を持っている SpaceXは2026年第3四半期の売上高は271億ドル、資本支出は196億ドルで、同四半期のAI関連収益は全収益の半分以上を占めた SpaceXは2026年第4四半期の資本支出を350億ドルから400億ドルの範囲で見込んでいる",
+        "summary_basis": {
+          "confirmed_facts": [
+            "報告された結果によると、スーパー知能部門の収入は第1四半期の8億1800万ドルから、同一期間の第3四半期には76億ドルに増加し、同部門は25億ドルの営業損失から4億3100万ドルの営業利益に転換した。",
+            "SpaceXはAIインフラ向けに数十億ドル規模のデータセンター投資を拡大し、最終的には軌道上のコンピューティング施設を建設する長期計画を持っている",
+            "SpaceXは2026年第3四半期の売上高は271億ドル、資本支出は196億ドルで、同四半期のAI関連収益は全収益の半分以上を占めた",
+            "SpaceXは2026年第4四半期の資本支出を350億ドルから400億ドルの範囲で見込んでいる"
+          ],
+          "fact_sources": [
+            {
+              "fact": "報告された結果によると、スーパー知能部門の収入は第1四半期の8億1800万ドルから、同一期間の第3四半期には76億ドルに増加し、同部門は25億ドルの営業損失から4億3100万ドルの営業利益に転換した。",
+              "source_urls": [
+                "https://cwibc.co.id/en/spacex-ai-data-center-expansion"
+              ]
+            },
+            {
+              "fact": "SpaceXはAIインフラ向けに数十億ドル規模のデータセンター投資を拡大し、最終的には軌道上のコンピューティング施設を建設する長期計画を持っている",
+              "source_urls": [
+                "https://cwibc.co.id/en/spacex-ai-data-center-expansion"
+              ]
+            },
+            {
+              "fact": "SpaceXは2026年第3四半期の売上高は271億ドル、資本支出は196億ドルで、同四半期のAI関連収益は全収益の半分以上を占めた",
+              "source_urls": [
+                "https://cwibc.co.id/en/spacex-ai-data-center-expansion"
+              ]
+            },
+            {
+              "fact": "SpaceXは2026年第4四半期の資本支出を350億ドルから400億ドルの範囲で見込んでいる",
+              "source_urls": [
+                "https://cwibc.co.id/en/spacex-ai-data-center-expansion"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-27"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "starship_status",
+      "title": "テスラ、スペースXとの合併交渉が崩壊し株価が10%以上下落",
+      "summary": "テスラ株は2026年を通じて約10%下落し、S&P 500は約7%上昇した テスラとスペースXの合併交渉が評価額を巡って崩壊し、株価が10%以上下落した テスラのロボタクシーとサイバートラックの展開はオースティンや他の市場で進展し、バークレイズによるアップグレードとジャパンモルガンの称賛を集め、ネバダ州はクラーク郡で最大5,000台の車両を承認した。 テスラはまた、飛行するロードスターを発表し、サイバートラックは2027年半頃に廃止される予定であると確認した。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-26",
+      "topic_value_class": "cultural_or_audience_signal",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-5b2af1a921eb-2026-12-28.html",
+        "sources": [
+          {
+            "label": "finance.biggo.com",
+            "url": "https://finance.biggo.com/news/163074a1-75c0-4431-9bb2-61ca2ac94de2"
+          }
+        ],
+        "summary": "テスラ株は2026年を通じて約10%下落し、S&P 500は約7%上昇した テスラとスペースXの合併交渉が評価額を巡って崩壊し、株価が10%以上下落した テスラのロボタクシーとサイバートラックの展開はオースティンや他の市場で進展し、バークレイズによるアップグレードとジャパンモルガンの称賛を集め、ネバダ州はクラーク郡で最大5,000台の車両を承認した。 テスラはまた、飛行するロードスターを発表し、サイバートラックは2027年半頃に廃止される予定であると確認した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "テスラ株は2026年を通じて約10%下落し、S&P 500は約7%上昇した",
+            "テスラとスペースXの合併交渉が評価額を巡って崩壊し、株価が10%以上下落した",
+            "テスラのロボタクシーとサイバートラックの展開はオースティンや他の市場で進展し、バークレイズによるアップグレードとジャパンモルガンの称賛を集め、ネバダ州はクラーク郡で最大5,000台の車両を承認した。",
+            "テスラはまた、飛行するロードスターを発表し、サイバートラックは2027年半頃に廃止される予定であると確認した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "テスラ株は2026年を通じて約10%下落し、S&P 500は約7%上昇した",
+              "source_urls": [
+                "https://finance.biggo.com/news/163074a1-75c0-4431-9bb2-61ca2ac94de2"
+              ]
+            },
+            {
+              "fact": "テスラとスペースXの合併交渉が評価額を巡って崩壊し、株価が10%以上下落した",
+              "source_urls": [
+                "https://finance.biggo.com/news/163074a1-75c0-4431-9bb2-61ca2ac94de2"
+              ]
+            },
+            {
+              "fact": "テスラのロボタクシーとサイバートラックの展開はオースティンや他の市場で進展し、バークレイズによるアップグレードとジャパンモルガンの称賛を集め、ネバダ州はクラーク郡で最大5,000台の車両を承認した。",
+              "source_urls": [
+                "https://finance.biggo.com/news/163074a1-75c0-4431-9bb2-61ca2ac94de2"
+              ]
+            },
+            {
+              "fact": "テスラはまた、飛行するロードスターを発表し、サイバートラックは2027年半頃に廃止される予定であると確認した。",
+              "source_urls": [
+                "https://finance.biggo.com/news/163074a1-75c0-4431-9bb2-61ca2ac94de2"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-26"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "official_launch_manifest",
+      "title": "SpaceX、Falcon 9で27基のStarlink V2 Mini衛星を打ち上げ、57日ぶりに運用再開",
+      "summary": "SpaceXは2026年12月26日午後10時28分（UTC）にバンデンバーグ宇宙軍基地のSLC-4EからFalcon 9ロケットを打ち上げ、27基のStarlink V2 Mini Optimized衛星を軌道に投入した。 打ち上げは12月23日の航空機によるクルー・ホールドの影響で中止された後、57日ぶりに再開された。 1段目ブースターB1095は10回目の飛行でドローン船「Of Course I Still Love You」に着陸した。 SpaceXは12月27日時点で軌道上のStarlink衛星総数を11,188基と報告している。",
+      "section_id": "spacex",
+      "category": "SpaceX",
+      "source_published_date": "2026-12-27",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-af79d4ac8f33-2026-12-28.html",
+        "sources": [
+          {
+            "label": "keeptrack.space",
+            "url": "https://keeptrack.space/x-report/spacex-brief-2026-12-27"
+          }
+        ],
+        "summary": "SpaceXは2026年12月26日午後10時28分（UTC）にバンデンバーグ宇宙軍基地のSLC-4EからFalcon 9ロケットを打ち上げ、27基のStarlink V2 Mini Optimized衛星を軌道に投入した。 打ち上げは12月23日の航空機によるクルー・ホールドの影響で中止された後、57日ぶりに再開された。 1段目ブースターB1095は10回目の飛行でドローン船「Of Course I Still Love You」に着陸した。 SpaceXは12月27日時点で軌道上のStarlink衛星総数を11,188基と報告している。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "SpaceXは2026年12月26日午後10時28分（UTC）にバンデンバーグ宇宙軍基地のSLC-4EからFalcon 9ロケットを打ち上げ、27基のStarlink V2 Mini Optimized衛星を軌道に投入した。",
+            "打ち上げは12月23日の航空機によるクルー・ホールドの影響で中止された後、57日ぶりに再開された。",
+            "1段目ブースターB1095は10回目の飛行でドローン船「Of Course I Still Love You」に着陸した。",
+            "SpaceXは12月27日時点で軌道上のStarlink衛星総数を11,188基と報告している。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "SpaceXは2026年12月26日午後10時28分（UTC）にバンデンバーグ宇宙軍基地のSLC-4EからFalcon 9ロケットを打ち上げ、27基のStarlink V2 Mini Optimized衛星を軌道に投入した。",
+              "source_urls": [
+                "https://keeptrack.space/x-report/spacex-brief-2026-12-27"
+              ]
+            },
+            {
+              "fact": "打ち上げは12月23日の航空機によるクルー・ホールドの影響で中止された後、57日ぶりに再開された。",
+              "source_urls": [
+                "https://keeptrack.space/x-report/spacex-brief-2026-12-27"
+              ]
+            },
+            {
+              "fact": "1段目ブースターB1095は10回目の飛行でドローン船「Of Course I Still Love You」に着陸した。",
+              "source_urls": [
+                "https://keeptrack.space/x-report/spacex-brief-2026-12-27"
+              ]
+            },
+            {
+              "fact": "SpaceXは12月27日時点で軌道上のStarlink衛星総数を11,188基と報告している。",
+              "source_urls": [
+                "https://keeptrack.space/x-report/spacex-brief-2026-12-27"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-27"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "investment_policy_markets",
+      "title": "ドル／円が162円前半へ強含み、日銀会合のタカ派見方がリスク回避を背景にドル買いを牽引",
+      "summary": "ドルは162円前半へ強含み、一時162.29円で12月17日に付けた高値に並ぶ ドルは午前、162円前半へ強含み、一段高に警戒感。 米株先物が弱含み、リスク回避的なドル買いを背景にユーロとともに円が売られたとの見方がある １２月中旬の高値‌に並ぶなど、ドル買い／円売り‌が一時強まった。 年末で引き続き全般的に商いは薄く、高値を上抜けると上昇に弾みが付くとの警戒感もある。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-4b0e21580736-2026-12-28.html",
+        "sources": [
+          {
+            "label": "news.infoseek.co.jp",
+            "url": "https://news.infoseek.co.jp/article/28reutersJAPAN_KBN3XX08F/"
+          }
+        ],
+        "summary": "ドルは162円前半へ強含み、一時162.29円で12月17日に付けた高値に並ぶ ドルは午前、162円前半へ強含み、一段高に警戒感。 米株先物が弱含み、リスク回避的なドル買いを背景にユーロとともに円が売られたとの見方がある １２月中旬の高値‌に並ぶなど、ドル買い／円売り‌が一時強まった。 年末で引き続き全般的に商いは薄く、高値を上抜けると上昇に弾みが付くとの警戒感もある。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ドルは162円前半へ強含み、一時162.29円で12月17日に付けた高値に並ぶ",
+            "ドルは午前、162円前半へ強含み、一段高に警戒感。",
+            "米株先物が弱含み、リスク回避的なドル買いを背景にユーロとともに円が売られたとの見方がある",
+            "１２月中旬の高値‌に並ぶなど、ドル買い／円売り‌が一時強まった。",
+            "年末で引き続き全般的に商いは薄く、高値を上抜けると上昇に弾みが付くとの警戒感もある。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ドルは162円前半へ強含み、一時162.29円で12月17日に付けた高値に並ぶ",
+              "source_urls": [
+                "https://news.infoseek.co.jp/article/28reutersJAPAN_KBN3XX08F/"
+              ]
+            },
+            {
+              "fact": "ドルは午前、162円前半へ強含み、一段高に警戒感。",
+              "source_urls": [
+                "https://news.infoseek.co.jp/article/28reutersJAPAN_KBN3XX08F/"
+              ]
+            },
+            {
+              "fact": "米株先物が弱含み、リスク回避的なドル買いを背景にユーロとともに円が売られたとの見方がある",
+              "source_urls": [
+                "https://news.infoseek.co.jp/article/28reutersJAPAN_KBN3XX08F/"
+              ]
+            },
+            {
+              "fact": "１２月中旬の高値‌に並ぶなど、ドル買い／円売り‌が一時強まった。",
+              "source_urls": [
+                "https://news.infoseek.co.jp/article/28reutersJAPAN_KBN3XX08F/"
+              ]
+            },
+            {
+              "fact": "年末で引き続き全般的に商いは薄く、高値を上抜けると上昇に弾みが付くとの警戒感もある。",
+              "source_urls": [
+                "https://news.infoseek.co.jp/article/28reutersJAPAN_KBN3XX08F/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "investment_policy_markets",
+      "title": "ドル円が162円台へ急上昇、トルコリラ円がシェア首位へ",
+      "summary": "ドル円は2026年12月28日のアジア市場で日銀「主な意見」の公表を経て買いが優勢となり、162円を突破して162.289円まで上昇した ドル円は2026年12月28日、161.89円前後で推移後、162.289円まで上値を伸ばして底堅く推移している トルコリラ円（TRY/JPY）の市場シェアは前日から62.7ポイント上昇し、67.9％で1位となった ドル円（USD/JPY）の市場シェアは41.4ポイント低下して12.9％となり2位に後退した メキシコペソ円（MXN/JPY）のショートポジションは前日比8.4％減少した 10時台半ばに162円台に乗せると、一時162円28銭まで上値を伸ばした。 ここまでの取引レンジは、ドル・円は161円84銭から162円28銭、ユーロ・円は172円93銭から173円53銭、ユーロ・ドルは1.0686ドルから1.0711ドル。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-34e2acf3d382-2026-12-28.html",
+        "sources": [
+          {
+            "label": "gaitame.com",
+            "url": "https://www.gaitame.com/media/entry/2026/12/28/125905"
+          },
+          {
+            "label": "finance.yahoo.co.jp",
+            "url": "https://finance.yahoo.co.jp/news/detail/e60dee770b2c822f6328ac3d8e48b4c4bc6b5bd3"
+          }
+        ],
+        "summary": "ドル円は2026年12月28日のアジア市場で日銀「主な意見」の公表を経て買いが優勢となり、162円を突破して162.289円まで上昇した ドル円は2026年12月28日、161.89円前後で推移後、162.289円まで上値を伸ばして底堅く推移している トルコリラ円（TRY/JPY）の市場シェアは前日から62.7ポイント上昇し、67.9％で1位となった ドル円（USD/JPY）の市場シェアは41.4ポイント低下して12.9％となり2位に後退した メキシコペソ円（MXN/JPY）のショートポジションは前日比8.4％減少した 10時台半ばに162円台に乗せると、一時162円28銭まで上値を伸ばした。 ここまでの取引レンジは、ドル・円は161円84銭から162円28銭、ユーロ・円は172円93銭から173円53銭、ユーロ・ドルは1.0686ドルから1.0711ドル。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ドル円は2026年12月28日のアジア市場で日銀「主な意見」の公表を経て買いが優勢となり、162円を突破して162.289円まで上昇した",
+            "ドル円は2026年12月28日、161.89円前後で推移後、162.289円まで上値を伸ばして底堅く推移している",
+            "トルコリラ円（TRY/JPY）の市場シェアは前日から62.7ポイント上昇し、67.9％で1位となった",
+            "ドル円（USD/JPY）の市場シェアは41.4ポイント低下して12.9％となり2位に後退した",
+            "メキシコペソ円（MXN/JPY）のショートポジションは前日比8.4％減少した",
+            "10時台半ばに162円台に乗せると、一時162円28銭まで上値を伸ばした。",
+            "ここまでの取引レンジは、ドル・円は161円84銭から162円28銭、ユーロ・円は172円93銭から173円53銭、ユーロ・ドルは1.0686ドルから1.0711ドル。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ドル円は2026年12月28日のアジア市場で日銀「主な意見」の公表を経て買いが優勢となり、162円を突破して162.289円まで上昇した",
+              "source_urls": [
+                "https://www.gaitame.com/media/entry/2026/12/28/125905"
+              ]
+            },
+            {
+              "fact": "ドル円は2026年12月28日、161.89円前後で推移後、162.289円まで上値を伸ばして底堅く推移している",
+              "source_urls": [
+                "https://www.gaitame.com/media/entry/2026/12/28/125905"
+              ]
+            },
+            {
+              "fact": "トルコリラ円（TRY/JPY）の市場シェアは前日から62.7ポイント上昇し、67.9％で1位となった",
+              "source_urls": [
+                "https://www.gaitame.com/media/entry/2026/12/28/125905"
+              ]
+            },
+            {
+              "fact": "ドル円（USD/JPY）の市場シェアは41.4ポイント低下して12.9％となり2位に後退した",
+              "source_urls": [
+                "https://www.gaitame.com/media/entry/2026/12/28/125905"
+              ]
+            },
+            {
+              "fact": "メキシコペソ円（MXN/JPY）のショートポジションは前日比8.4％減少した",
+              "source_urls": [
+                "https://www.gaitame.com/media/entry/2026/12/28/125905"
+              ]
+            },
+            {
+              "fact": "10時台半ばに162円台に乗せると、一時162円28銭まで上値を伸ばした。",
+              "source_urls": [
+                "https://finance.yahoo.co.jp/news/detail/e60dee770b2c822f6328ac3d8e48b4c4bc6b5bd3"
+              ]
+            },
+            {
+              "fact": "ここまでの取引レンジは、ドル・円は161円84銭から162円28銭、ユーロ・円は172円93銭から173円53銭、ユーロ・ドルは1.0686ドルから1.0711ドル。",
+              "source_urls": [
+                "https://finance.yahoo.co.jp/news/detail/e60dee770b2c822f6328ac3d8e48b4c4bc6b5bd3"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "employment_consumption",
+      "title": "日銀12月会合の「主な意見」、円安と消費の弱さで判断分かれる",
+      "summary": "日銀は2026年12月28日に12月17、18日の金融政策決定会合の「主な意見」を公表した。 「主な意見」は、円安による物価上振れを警戒して利上げを支持する意見と、家計消費の回復をもう少し待つべきだとする慎重論が併存していることを示した。 政策金利は1.5％で据え置かれ、無担保コール翌日物金利の誘導目標も1.5％程度に設定された。 次回の金融政策決定会合は2027年1月21、22日を予定している。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-190885316291-2026-12-28.html",
+        "sources": [
+          {
+            "label": "razonysaber.com",
+            "url": "https://www.razonysaber.com/ja/articulos/japon-boj-opiniones-diciembre-tipos-yen-2026-ja/"
+          }
+        ],
+        "summary": "日銀は2026年12月28日に12月17、18日の金融政策決定会合の「主な意見」を公表した。 「主な意見」は、円安による物価上振れを警戒して利上げを支持する意見と、家計消費の回復をもう少し待つべきだとする慎重論が併存していることを示した。 政策金利は1.5％で据え置かれ、無担保コール翌日物金利の誘導目標も1.5％程度に設定された。 次回の金融政策決定会合は2027年1月21、22日を予定している。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "日銀は2026年12月28日に12月17、18日の金融政策決定会合の「主な意見」を公表した。",
+            "「主な意見」は、円安による物価上振れを警戒して利上げを支持する意見と、家計消費の回復をもう少し待つべきだとする慎重論が併存していることを示した。",
+            "政策金利は1.5％で据え置かれ、無担保コール翌日物金利の誘導目標も1.5％程度に設定された。",
+            "次回の金融政策決定会合は2027年1月21、22日を予定している。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "日銀は2026年12月28日に12月17、18日の金融政策決定会合の「主な意見」を公表した。",
+              "source_urls": [
+                "https://www.razonysaber.com/ja/articulos/japon-boj-opiniones-diciembre-tipos-yen-2026-ja/"
+              ]
+            },
+            {
+              "fact": "「主な意見」は、円安による物価上振れを警戒して利上げを支持する意見と、家計消費の回復をもう少し待つべきだとする慎重論が併存していることを示した。",
+              "source_urls": [
+                "https://www.razonysaber.com/ja/articulos/japon-boj-opiniones-diciembre-tipos-yen-2026-ja/"
+              ]
+            },
+            {
+              "fact": "政策金利は1.5％で据え置かれ、無担保コール翌日物金利の誘導目標も1.5％程度に設定された。",
+              "source_urls": [
+                "https://www.razonysaber.com/ja/articulos/japon-boj-opiniones-diciembre-tipos-yen-2026-ja/"
+              ]
+            },
+            {
+              "fact": "次回の金融政策決定会合は2027年1月21、22日を予定している。",
+              "source_urls": [
+                "https://www.razonysaber.com/ja/articulos/japon-boj-opiniones-diciembre-tipos-yen-2026-ja/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "investment_policy_markets",
+      "title": "日経平均株価、6万円割れで続落 米半導体輸出規制強化の警戒感",
+      "summary": "週明け28日午前の東京株式市場で、日経平均株価（225種）が続落した。 下げ幅は一時400円を超え、節目の6万円を割った。 午前終値は前週末終値比235円45銭安の6万0009円59銭。 東証株価指数（TOPIX）は8.84ポイント安の3902.12。 米議会で先端半導体や半導体製造装置の対中輸出規制を強化する包括法案が可決されたことを巡り、東京市場では人工知能（AI）市場の先行きへの不透明感が広がった。 半導体検査装置大手のアドバンテストなどの関連銘柄が売られた。 米国の半導体輸出規制の強化を巡る警戒感から関連銘柄の一部に売り注文が出た。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-270c37eceb31-2026-12-28.html",
+        "sources": [
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/2dfb10c2db65cbbb067fdf9a95cf372893cc4dab"
+          },
+          {
+            "label": "nishinippon.co.jp",
+            "url": "https://www.nishinippon.co.jp/item/1576856/"
+          },
+          {
+            "label": "hokkaido-np.co.jp",
+            "url": "https://www.hokkaido-np.co.jp/article/1434836/"
+          },
+          {
+            "label": "fukuishimbun.co.jp",
+            "url": "https://www.fukuishimbun.co.jp/articles/-/2783483"
+          }
+        ],
+        "summary": "週明け28日午前の東京株式市場で、日経平均株価（225種）が続落した。 下げ幅は一時400円を超え、節目の6万円を割った。 午前終値は前週末終値比235円45銭安の6万0009円59銭。 東証株価指数（TOPIX）は8.84ポイント安の3902.12。 米議会で先端半導体や半導体製造装置の対中輸出規制を強化する包括法案が可決されたことを巡り、東京市場では人工知能（AI）市場の先行きへの不透明感が広がった。 半導体検査装置大手のアドバンテストなどの関連銘柄が売られた。 米国の半導体輸出規制の強化を巡る警戒感から関連銘柄の一部に売り注文が出た。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "週明け28日午前の東京株式市場で、日経平均株価（225種）が続落した。",
+            "下げ幅は一時400円を超え、節目の6万円を割った。",
+            "午前終値は前週末終値比235円45銭安の6万0009円59銭。",
+            "東証株価指数（TOPIX）は8.84ポイント安の3902.12。",
+            "米議会で先端半導体や半導体製造装置の対中輸出規制を強化する包括法案が可決されたことを巡り、東京市場では人工知能（AI）市場の先行きへの不透明感が広がった。",
+            "半導体検査装置大手のアドバンテストなどの関連銘柄が売られた。",
+            "米国の半導体輸出規制の強化を巡る警戒感から関連銘柄の一部に売り注文が出た。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "週明け28日午前の東京株式市場で、日経平均株価（225種）が続落した。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/2dfb10c2db65cbbb067fdf9a95cf372893cc4dab",
+                "https://www.nishinippon.co.jp/item/1576856/",
+                "https://www.hokkaido-np.co.jp/article/1434836/",
+                "https://www.fukuishimbun.co.jp/articles/-/2783483"
+              ]
+            },
+            {
+              "fact": "下げ幅は一時400円を超え、節目の6万円を割った。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/2dfb10c2db65cbbb067fdf9a95cf372893cc4dab",
+                "https://www.nishinippon.co.jp/item/1576856/",
+                "https://www.hokkaido-np.co.jp/article/1434836/",
+                "https://www.fukuishimbun.co.jp/articles/-/2783483"
+              ]
+            },
+            {
+              "fact": "午前終値は前週末終値比235円45銭安の6万0009円59銭。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/2dfb10c2db65cbbb067fdf9a95cf372893cc4dab"
+              ]
+            },
+            {
+              "fact": "東証株価指数（TOPIX）は8.84ポイント安の3902.12。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/2dfb10c2db65cbbb067fdf9a95cf372893cc4dab"
+              ]
+            },
+            {
+              "fact": "米議会で先端半導体や半導体製造装置の対中輸出規制を強化する包括法案が可決されたことを巡り、東京市場では人工知能（AI）市場の先行きへの不透明感が広がった。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/2dfb10c2db65cbbb067fdf9a95cf372893cc4dab"
+              ]
+            },
+            {
+              "fact": "半導体検査装置大手のアドバンテストなどの関連銘柄が売られた。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/2dfb10c2db65cbbb067fdf9a95cf372893cc4dab"
+              ]
+            },
+            {
+              "fact": "米国の半導体輸出規制の強化を巡る警戒感から関連銘柄の一部に売り注文が出た。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/2dfb10c2db65cbbb067fdf9a95cf372893cc4dab"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "employment_consumption",
+      "title": "2027年度予算案：一般会計総額151兆6,587億円、新規国債39兆5,120億円で消費税減税2年目の財源は示されず",
+      "summary": "一般会計総額は151兆6,587億円と、2026年度当初予算から3割近く膨らみ、初めて150兆円を超えた。 新規国債の発行額は39兆5,120億円と、政府が目安としてきた40兆円程度に収まった。 2年目の消費税減税の財源は示されず、来年4月から2年間実施する飲食料品の減税の財源については、2027年度の減収は約2兆円にとどまるが、2028年度の減収は約4.5兆円に膨らむ。 第2次補正予算では、10.3兆円の税収上振れと3.6兆円の前年度剰余金が、ほぼ全額歳出の財源に充てられた。 新規国債を40兆円程度に抑えたからといって、財政の信認は維持されるわけではない。 40兆円は補正後の年間発行額であり、来年度も補正予算が組まれれば、税収の上振れで相殺されない限りさらに増える。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-382bd66cd17b-2026-12-28.html",
+        "sources": [
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/5199e178a8b107dd1f3d6308e75778cd0c6e1664"
+          }
+        ],
+        "summary": "一般会計総額は151兆6,587億円と、2026年度当初予算から3割近く膨らみ、初めて150兆円を超えた。 新規国債の発行額は39兆5,120億円と、政府が目安としてきた40兆円程度に収まった。 2年目の消費税減税の財源は示されず、来年4月から2年間実施する飲食料品の減税の財源については、2027年度の減収は約2兆円にとどまるが、2028年度の減収は約4.5兆円に膨らむ。 第2次補正予算では、10.3兆円の税収上振れと3.6兆円の前年度剰余金が、ほぼ全額歳出の財源に充てられた。 新規国債を40兆円程度に抑えたからといって、財政の信認は維持されるわけではない。 40兆円は補正後の年間発行額であり、来年度も補正予算が組まれれば、税収の上振れで相殺されない限りさらに増える。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "一般会計総額は151兆6,587億円と、2026年度当初予算から3割近く膨らみ、初めて150兆円を超えた。",
+            "新規国債の発行額は39兆5,120億円と、政府が目安としてきた40兆円程度に収まった。",
+            "2年目の消費税減税の財源は示されず、来年4月から2年間実施する飲食料品の減税の財源については、2027年度の減収は約2兆円にとどまるが、2028年度の減収は約4.5兆円に膨らむ。",
+            "第2次補正予算では、10.3兆円の税収上振れと3.6兆円の前年度剰余金が、ほぼ全額歳出の財源に充てられた。",
+            "新規国債を40兆円程度に抑えたからといって、財政の信認は維持されるわけではない。",
+            "40兆円は補正後の年間発行額であり、来年度も補正予算が組まれれば、税収の上振れで相殺されない限りさらに増える。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "一般会計総額は151兆6,587億円と、2026年度当初予算から3割近く膨らみ、初めて150兆円を超えた。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/5199e178a8b107dd1f3d6308e75778cd0c6e1664"
+              ]
+            },
+            {
+              "fact": "新規国債の発行額は39兆5,120億円と、政府が目安としてきた40兆円程度に収まった。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/5199e178a8b107dd1f3d6308e75778cd0c6e1664"
+              ]
+            },
+            {
+              "fact": "2年目の消費税減税の財源は示されず、来年4月から2年間実施する飲食料品の減税の財源については、2027年度の減収は約2兆円にとどまるが、2028年度の減収は約4.5兆円に膨らむ。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/5199e178a8b107dd1f3d6308e75778cd0c6e1664"
+              ]
+            },
+            {
+              "fact": "第2次補正予算では、10.3兆円の税収上振れと3.6兆円の前年度剰余金が、ほぼ全額歳出の財源に充てられた。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/5199e178a8b107dd1f3d6308e75778cd0c6e1664"
+              ]
+            },
+            {
+              "fact": "新規国債を40兆円程度に抑えたからといって、財政の信認は維持されるわけではない。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/5199e178a8b107dd1f3d6308e75778cd0c6e1664"
+              ]
+            },
+            {
+              "fact": "40兆円は補正後の年間発行額であり、来年度も補正予算が組まれれば、税収の上振れで相殺されない限りさらに増える。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/5199e178a8b107dd1f3d6308e75778cd0c6e1664"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "investment_policy_markets",
+      "title": "トランプ大統領、対中半導体輸出規制強化法案への署名を拒否",
+      "summary": "トランプ米大統領は27日、米連邦議会を全会一致で通過した対中国半導体輸出規制強化法案に署名しないと明らかにした。 トランプ大統領はSNS「トゥルース・ソーシャル」で「『2026年輸出規制近代化法』には署名しない」とし、同法は不必要で中国との関係に深刻な打撃を与えると述べた。 トランプ大統領は24日に法案に署名する方針を示していたが、3日で立場を変更した。 トランプ大統領はこの法案によって米国の農家が甚大な被害を受けると主張し、中国が農産物の購入量を2倍に増やす準備をしていたと指摘した。 トランプ大統領は法案の立法手続きが進むことを認める一方で、国家安全保障にとって極めて有害で危険であるとして署名を拒否し、拒否権は行使しないことを示唆した。 トランプ大統領はすでに半導体などを保護するのに必要な権限を付与する法律を持っていると主張した。 同法案は半導体輸出に対する議会の監督強化や先端半導体の密輸防止、同盟国による対中半導体製造装置の輸出規制強化などを骨子としている。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-33fab4609f2c-2026-12-28.html",
+        "sources": [
+          {
+            "label": "news.yahoo.co.jp",
+            "url": "https://news.yahoo.co.jp/articles/ff7d3f2a36d8fb001988938f4b1795cb9848733c"
+          }
+        ],
+        "summary": "トランプ米大統領は27日、米連邦議会を全会一致で通過した対中国半導体輸出規制強化法案に署名しないと明らかにした。 トランプ大統領はSNS「トゥルース・ソーシャル」で「『2026年輸出規制近代化法』には署名しない」とし、同法は不必要で中国との関係に深刻な打撃を与えると述べた。 トランプ大統領は24日に法案に署名する方針を示していたが、3日で立場を変更した。 トランプ大統領はこの法案によって米国の農家が甚大な被害を受けると主張し、中国が農産物の購入量を2倍に増やす準備をしていたと指摘した。 トランプ大統領は法案の立法手続きが進むことを認める一方で、国家安全保障にとって極めて有害で危険であるとして署名を拒否し、拒否権は行使しないことを示唆した。 トランプ大統領はすでに半導体などを保護するのに必要な権限を付与する法律を持っていると主張した。 同法案は半導体輸出に対する議会の監督強化や先端半導体の密輸防止、同盟国による対中半導体製造装置の輸出規制強化などを骨子としている。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "トランプ米大統領は27日、米連邦議会を全会一致で通過した対中国半導体輸出規制強化法案に署名しないと明らかにした。",
+            "トランプ大統領はSNS「トゥルース・ソーシャル」で「『2026年輸出規制近代化法』には署名しない」とし、同法は不必要で中国との関係に深刻な打撃を与えると述べた。",
+            "トランプ大統領は24日に法案に署名する方針を示していたが、3日で立場を変更した。",
+            "トランプ大統領はこの法案によって米国の農家が甚大な被害を受けると主張し、中国が農産物の購入量を2倍に増やす準備をしていたと指摘した。",
+            "トランプ大統領は法案の立法手続きが進むことを認める一方で、国家安全保障にとって極めて有害で危険であるとして署名を拒否し、拒否権は行使しないことを示唆した。",
+            "トランプ大統領はすでに半導体などを保護するのに必要な権限を付与する法律を持っていると主張した。",
+            "同法案は半導体輸出に対する議会の監督強化や先端半導体の密輸防止、同盟国による対中半導体製造装置の輸出規制強化などを骨子としている。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "トランプ米大統領は27日、米連邦議会を全会一致で通過した対中国半導体輸出規制強化法案に署名しないと明らかにした。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/ff7d3f2a36d8fb001988938f4b1795cb9848733c"
+              ]
+            },
+            {
+              "fact": "トランプ大統領はSNS「トゥルース・ソーシャル」で「『2026年輸出規制近代化法』には署名しない」とし、同法は不必要で中国との関係に深刻な打撃を与えると述べた。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/ff7d3f2a36d8fb001988938f4b1795cb9848733c"
+              ]
+            },
+            {
+              "fact": "トランプ大統領は24日に法案に署名する方針を示していたが、3日で立場を変更した。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/ff7d3f2a36d8fb001988938f4b1795cb9848733c"
+              ]
+            },
+            {
+              "fact": "トランプ大統領はこの法案によって米国の農家が甚大な被害を受けると主張し、中国が農産物の購入量を2倍に増やす準備をしていたと指摘した。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/ff7d3f2a36d8fb001988938f4b1795cb9848733c"
+              ]
+            },
+            {
+              "fact": "トランプ大統領は法案の立法手続きが進むことを認める一方で、国家安全保障にとって極めて有害で危険であるとして署名を拒否し、拒否権は行使しないことを示唆した。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/ff7d3f2a36d8fb001988938f4b1795cb9848733c"
+              ]
+            },
+            {
+              "fact": "トランプ大統領はすでに半導体などを保護するのに必要な権限を付与する法律を持っていると主張した。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/ff7d3f2a36d8fb001988938f4b1795cb9848733c"
+              ]
+            },
+            {
+              "fact": "同法案は半導体輸出に対する議会の監督強化や先端半導体の密輸防止、同盟国による対中半導体製造装置の輸出規制強化などを骨子としている。",
+              "source_urls": [
+                "https://news.yahoo.co.jp/articles/ff7d3f2a36d8fb001988938f4b1795cb9848733c"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "investment_policy_markets",
+      "title": "ドル円が162.29円まで上昇し、7月30日以来のドル高円安",
+      "summary": "ドル円は162.29円まで上昇し、16日に付けた今月の高値162.26円を超えた。 ドル高円安は7月30日以来の水準である。 USDJPY 162.13 執筆者 : MINKABU PRESS 資産形成情報メディア「みんかぶ」や、投資家向け情報メディア「株探」を中心に、マーケット情報や株・FXなどの金融商品の記事の執筆を行う編集部です。 投資に役立つニュースやコラム、投資初心者向けコンテンツなど幅広く提供しています。",
+      "section_id": "japan_economy",
+      "category": "日本経済",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-b5325ab0185b-2026-12-28.html",
+        "sources": [
+          {
+            "label": "fx.minkabu.jp",
+            "url": "https://fx.minkabu.jp/news/388180"
+          }
+        ],
+        "summary": "ドル円は162.29円まで上昇し、16日に付けた今月の高値162.26円を超えた。 ドル高円安は7月30日以来の水準である。 USDJPY 162.13 執筆者 : MINKABU PRESS 資産形成情報メディア「みんかぶ」や、投資家向け情報メディア「株探」を中心に、マーケット情報や株・FXなどの金融商品の記事の執筆を行う編集部です。 投資に役立つニュースやコラム、投資初心者向けコンテンツなど幅広く提供しています。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "ドル円は162.29円まで上昇し、16日に付けた今月の高値162.26円を超えた。",
+            "ドル高円安は7月30日以来の水準である。",
+            "USDJPY 162.13 執筆者 : MINKABU PRESS 資産形成情報メディア「みんかぶ」や、投資家向け情報メディア「株探」を中心に、マーケット情報や株・FXなどの金融商品の記事の執筆を行う編集部です。",
+            "投資に役立つニュースやコラム、投資初心者向けコンテンツなど幅広く提供しています。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "ドル円は162.29円まで上昇し、16日に付けた今月の高値162.26円を超えた。",
+              "source_urls": [
+                "https://fx.minkabu.jp/news/388180"
+              ]
+            },
+            {
+              "fact": "ドル高円安は7月30日以来の水準である。",
+              "source_urls": [
+                "https://fx.minkabu.jp/news/388180"
+              ]
+            },
+            {
+              "fact": "USDJPY 162.13 執筆者 : MINKABU PRESS 資産形成情報メディア「みんかぶ」や、投資家向け情報メディア「株探」を中心に、マーケット情報や株・FXなどの金融商品の記事の執筆を行う編集部です。",
+              "source_urls": [
+                "https://fx.minkabu.jp/news/388180"
+              ]
+            },
+            {
+              "fact": "投資に役立つニュースやコラム、投資初心者向けコンテンツなど幅広く提供しています。",
+              "source_urls": [
+                "https://fx.minkabu.jp/news/388180"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "staff_social_x_instagram",
+      "title": "幾田りら、サンタ＆雪だるまのパンを公開しファンから反響",
+      "summary": "幾田りらがサンタクロースや雪だるまをかたどった手作りパンを公開し、反響を呼んでいる。 外部サイト 【写真】幾田りら、20年前の幼少期写真が可愛すぎ 【写真】YOASOBI、ラグジュアリーな姿 【写真】YOASOBI、NY街中でビール乾杯 現地公演前のオフショット 関連情報（BiZ PAGE＋） アイドル , インフルエンサー , タレント , ナレーター , 俳優 , 動画 , 子役タレント , 推し活 , 琉球アイドル。",
+      "section_id": "yoasobi_ikuta",
+      "category": "YOASOBI / 幾田りら",
+      "source_published_date": "2026-12-26",
+      "topic_value_class": "cultural_or_audience_signal",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-266d71cd73bc-2026-12-28.html",
+        "sources": [
+          {
+            "label": "news.livedoor.com",
+            "url": "https://news.livedoor.com/article/detail/33160191/"
+          }
+        ],
+        "summary": "幾田りらがサンタクロースや雪だるまをかたどった手作りパンを公開し、反響を呼んでいる。 外部サイト 【写真】幾田りら、20年前の幼少期写真が可愛すぎ 【写真】YOASOBI、ラグジュアリーな姿 【写真】YOASOBI、NY街中でビール乾杯 現地公演前のオフショット 関連情報（BiZ PAGE＋） アイドル , インフルエンサー , タレント , ナレーター , 俳優 , 動画 , 子役タレント , 推し活 , 琉球アイドル。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "幾田りらがサンタクロースや雪だるまをかたどった手作りパンを公開し、反響を呼んでいる。",
+            "外部サイト 【写真】幾田りら、20年前の幼少期写真が可愛すぎ 【写真】YOASOBI、ラグジュアリーな姿 【写真】YOASOBI、NY街中でビール乾杯 現地公演前のオフショット 関連情報（BiZ PAGE＋） アイドル , インフルエンサー , タレント , ナレーター , 俳優 , 動画 , 子役タレント , 推し活 , 琉球アイドル。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "幾田りらがサンタクロースや雪だるまをかたどった手作りパンを公開し、反響を呼んでいる。",
+              "source_urls": [
+                "https://news.livedoor.com/article/detail/33160191/"
+              ]
+            },
+            {
+              "fact": "外部サイト 【写真】幾田りら、20年前の幼少期写真が可愛すぎ 【写真】YOASOBI、ラグジュアリーな姿 【写真】YOASOBI、NY街中でビール乾杯 現地公演前のオフショット 関連情報（BiZ PAGE＋） アイドル , インフルエンサー , タレント , ナレーター , 俳優 , 動画 , 子役タレント , 推し活 , 琉球アイドル。",
+              "source_urls": [
+                "https://news.livedoor.com/article/detail/33160191/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-26"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "トランプ氏、AI半導体輸出規制法案「署名しない」が成立は容認",
+      "summary": "トランプ米大統領は27日、AI半導体や半導体製造装置の中国向け輸出規制を強化する法案について、署名はしないものの成立は容認すると表明した。 トランプ氏は当初24日に署名すると述べていたが、法案は中国との関係を損なうとして方針を転換した。 トランプ氏は自身のSNSで「中国との関係を著しく損なう」と配慮した。 法案は大統領が日曜日を除く10日以内に署名も拒否権の行使もしなければ、大統領の署名なしで成立する。 日本の赤沢亮正経済産業相は22日、各国が自らの主権の下に連携して輸出管理を行うという前提を毀損する恐れがあると指摘した。 中国はレアアースの輸出規制強化を検討しているとされる。 中国との競争に苦しむEUが見落としている「本当の課題」 2026年12月29日／2027年1月5日号（12月22日発売）は 「ISSUES 2027」 特集。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-58bd688d8f30-2026-12-28.html",
+        "sources": [
+          {
+            "label": "nikkei.com",
+            "url": "https://www.nikkei.com/article/DGXZQOGN2802S0Y6A221C2000000/"
+          },
+          {
+            "label": "newsweekjapan.jp",
+            "url": "https://www.newsweekjapan.jp/articles/-/344569"
+          }
+        ],
+        "summary": "トランプ米大統領は27日、AI半導体や半導体製造装置の中国向け輸出規制を強化する法案について、署名はしないものの成立は容認すると表明した。 トランプ氏は当初24日に署名すると述べていたが、法案は中国との関係を損なうとして方針を転換した。 トランプ氏は自身のSNSで「中国との関係を著しく損なう」と配慮した。 法案は大統領が日曜日を除く10日以内に署名も拒否権の行使もしなければ、大統領の署名なしで成立する。 日本の赤沢亮正経済産業相は22日、各国が自らの主権の下に連携して輸出管理を行うという前提を毀損する恐れがあると指摘した。 中国はレアアースの輸出規制強化を検討しているとされる。 中国との競争に苦しむEUが見落としている「本当の課題」 2026年12月29日／2027年1月5日号（12月22日発売）は 「ISSUES 2027」 特集。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "トランプ米大統領は27日、AI半導体や半導体製造装置の中国向け輸出規制を強化する法案について、署名はしないものの成立は容認すると表明した。",
+            "トランプ氏は当初24日に署名すると述べていたが、法案は中国との関係を損なうとして方針を転換した。",
+            "トランプ氏は自身のSNSで「中国との関係を著しく損なう」と配慮した。",
+            "法案は大統領が日曜日を除く10日以内に署名も拒否権の行使もしなければ、大統領の署名なしで成立する。",
+            "日本の赤沢亮正経済産業相は22日、各国が自らの主権の下に連携して輸出管理を行うという前提を毀損する恐れがあると指摘した。",
+            "中国はレアアースの輸出規制強化を検討しているとされる。",
+            "中国との競争に苦しむEUが見落としている「本当の課題」 2026年12月29日／2027年1月5日号（12月22日発売）は 「ISSUES 2027」 特集。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "トランプ米大統領は27日、AI半導体や半導体製造装置の中国向け輸出規制を強化する法案について、署名はしないものの成立は容認すると表明した。",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOGN2802S0Y6A221C2000000/",
+                "https://www.newsweekjapan.jp/articles/-/344569"
+              ]
+            },
+            {
+              "fact": "トランプ氏は当初24日に署名すると述べていたが、法案は中国との関係を損なうとして方針を転換した。",
+              "source_urls": [
+                "https://www.newsweekjapan.jp/articles/-/344569"
+              ]
+            },
+            {
+              "fact": "トランプ氏は自身のSNSで「中国との関係を著しく損なう」と配慮した。",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOGN2802S0Y6A221C2000000/",
+                "https://www.newsweekjapan.jp/articles/-/344569"
+              ]
+            },
+            {
+              "fact": "法案は大統領が日曜日を除く10日以内に署名も拒否権の行使もしなければ、大統領の署名なしで成立する。",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOGN2802S0Y6A221C2000000/",
+                "https://www.newsweekjapan.jp/articles/-/344569"
+              ]
+            },
+            {
+              "fact": "日本の赤沢亮正経済産業相は22日、各国が自らの主権の下に連携して輸出管理を行うという前提を毀損する恐れがあると指摘した。",
+              "source_urls": [
+                "https://www.newsweekjapan.jp/articles/-/344569"
+              ]
+            },
+            {
+              "fact": "中国はレアアースの輸出規制強化を検討しているとされる。",
+              "source_urls": [
+                "https://www.newsweekjapan.jp/articles/-/344569"
+              ]
+            },
+            {
+              "fact": "中国との競争に苦しむEUが見落としている「本当の課題」 2026年12月29日／2027年1月5日号（12月22日発売）は 「ISSUES 2027」 特集。",
+              "source_urls": [
+                "https://www.newsweekjapan.jp/articles/-/344569"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "トランプ政権、中国向けAI半導体の輸出規制強化法案の成立を容認へ",
+      "summary": "トランプ米大統領は27日、中国などへの先端AI半導体や半導体製造装置の輸出規制を強化する包括的法案について、成立を容認する意向を明らかにした。 同法案が中国に対し「敵対的か… 続きを読む。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-75cc870c9398-2026-12-28.html",
+        "sources": [
+          {
+            "label": "newsdig.tbs.co.jp",
+            "url": "https://newsdig.tbs.co.jp/articles/withbloomberg/3187452"
+          }
+        ],
+        "summary": "トランプ米大統領は27日、中国などへの先端AI半導体や半導体製造装置の輸出規制を強化する包括的法案について、成立を容認する意向を明らかにした。 同法案が中国に対し「敵対的か… 続きを読む。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "トランプ米大統領は27日、中国などへの先端AI半導体や半導体製造装置の輸出規制を強化する包括的法案について、成立を容認する意向を明らかにした。",
+            "同法案が中国に対し「敵対的か… 続きを読む。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "トランプ米大統領は27日、中国などへの先端AI半導体や半導体製造装置の輸出規制を強化する包括的法案について、成立を容認する意向を明らかにした。",
+              "source_urls": [
+                "https://newsdig.tbs.co.jp/articles/withbloomberg/3187452"
+              ]
+            },
+            {
+              "fact": "同法案が中国に対し「敵対的か… 続きを読む。",
+              "source_urls": [
+                "https://newsdig.tbs.co.jp/articles/withbloomberg/3187452"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "浙江省、2026～2030年のエネルギー関連投資1兆元を目指す5カ年規画を公表",
+      "summary": "浙江省は2026～2030年のエネルギー関連プロジェクトへの投資額を累計1兆元（約24兆円）とする目標を掲げた。 2030年までに省内の発電設備容量を2025年の1億8,300万キロワットから2億8,000万kW以上に拡大する。 2030年までに省エネルギー分野で標準炭換算1,500万トンの省エネルギーを実現し、発電量当たりの二酸化炭素排出量を5年間で10％以上削減する。 2030年までに「AI＋エネルギー」の活用事例を2025年の13件から100件に増やす。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "material_schedule_change",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-0ecf713f07c8-2026-12-28.html",
+        "sources": [
+          {
+            "label": "JETRO ビジネス短信（世界の産業・政策・貿易）",
+            "url": "https://www.jetro.go.jp/biznews/2026/12/ab38bf7b4144e942.html"
+          }
+        ],
+        "summary": "浙江省は2026～2030年のエネルギー関連プロジェクトへの投資額を累計1兆元（約24兆円）とする目標を掲げた。 2030年までに省内の発電設備容量を2025年の1億8,300万キロワットから2億8,000万kW以上に拡大する。 2030年までに省エネルギー分野で標準炭換算1,500万トンの省エネルギーを実現し、発電量当たりの二酸化炭素排出量を5年間で10％以上削減する。 2030年までに「AI＋エネルギー」の活用事例を2025年の13件から100件に増やす。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "浙江省は2026～2030年のエネルギー関連プロジェクトへの投資額を累計1兆元（約24兆円）とする目標を掲げた。",
+            "2030年までに省内の発電設備容量を2025年の1億8,300万キロワットから2億8,000万kW以上に拡大する。",
+            "2030年までに省エネルギー分野で標準炭換算1,500万トンの省エネルギーを実現し、発電量当たりの二酸化炭素排出量を5年間で10％以上削減する。",
+            "2030年までに「AI＋エネルギー」の活用事例を2025年の13件から100件に増やす。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "浙江省は2026～2030年のエネルギー関連プロジェクトへの投資額を累計1兆元（約24兆円）とする目標を掲げた。",
+              "source_urls": [
+                "https://www.jetro.go.jp/biznews/2026/12/ab38bf7b4144e942.html"
+              ]
+            },
+            {
+              "fact": "2030年までに省内の発電設備容量を2025年の1億8,300万キロワットから2億8,000万kW以上に拡大する。",
+              "source_urls": [
+                "https://www.jetro.go.jp/biznews/2026/12/ab38bf7b4144e942.html"
+              ]
+            },
+            {
+              "fact": "2030年までに省エネルギー分野で標準炭換算1,500万トンの省エネルギーを実現し、発電量当たりの二酸化炭素排出量を5年間で10％以上削減する。",
+              "source_urls": [
+                "https://www.jetro.go.jp/biznews/2026/12/ab38bf7b4144e942.html"
+              ]
+            },
+            {
+              "fact": "2030年までに「AI＋エネルギー」の活用事例を2025年の13件から100件に増やす。",
+              "source_urls": [
+                "https://www.jetro.go.jp/biznews/2026/12/ab38bf7b4144e942.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "china_macro_policy",
+      "title": "中国メーカーのEVがベトナム市場へ初輸出、VW「 9X」が発売開始",
+      "summary": "中国産独系車が初輸出、VW「ID．ERA 9X」がベトナムで発売―中国メディア [Image 1](https:// ### イスラエルの反政府デモ、またも暴力沙汰に 新首相が「断固たる対応」誓う 16分前](https:// * [! [Image 2](https:// ### トランプ大統領「キューバを解放する機会がある」 アメリカによる攻撃への懸念が高まる中で 米テレビインタビュー TBS NEWS DIG 20分前](https:// * [! [Image 4](https:// ### アメリカ政府高官らイランに直接協議を提案「事態の悪化を避ける」 イランは「まだ返答していない」 FNNプライムオンライン 24分前](https:// * [!",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-26",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-4b2d2d9178ce-2026-12-28.html",
+        "sources": [
+          {
+            "label": "article.auone.jp",
+            "url": "https://article.auone.jp/da255ce3-688e-49bb-8cd9-c49887fd9833"
+          }
+        ],
+        "summary": "中国産独系車が初輸出、VW「ID．ERA 9X」がベトナムで発売―中国メディア [Image 1](https:// ### イスラエルの反政府デモ、またも暴力沙汰に 新首相が「断固たる対応」誓う 16分前](https:// * [! [Image 2](https:// ### トランプ大統領「キューバを解放する機会がある」 アメリカによる攻撃への懸念が高まる中で 米テレビインタビュー TBS NEWS DIG 20分前](https:// * [! [Image 4](https:// ### アメリカ政府高官らイランに直接協議を提案「事態の悪化を避ける」 イランは「まだ返答していない」 FNNプライムオンライン 24分前](https:// * [!",
+        "summary_basis": {
+          "confirmed_facts": [
+            "中国産独系車が初輸出、VW「ID．ERA 9X」がベトナムで発売―中国メディア",
+            "[Image 1](https:// ### イスラエルの反政府デモ、またも暴力沙汰に 新首相が「断固たる対応」誓う 16分前](https:// * [!",
+            "[Image 2](https:// ### トランプ大統領「キューバを解放する機会がある」 アメリカによる攻撃への懸念が高まる中で 米テレビインタビュー TBS NEWS DIG 20分前](https:// * [!",
+            "[Image 4](https:// ### アメリカ政府高官らイランに直接協議を提案「事態の悪化を避ける」 イランは「まだ返答していない」 FNNプライムオンライン 24分前](https:// * [!"
+          ],
+          "fact_sources": [
+            {
+              "fact": "中国産独系車が初輸出、VW「ID．ERA 9X」がベトナムで発売―中国メディア",
+              "source_urls": [
+                "https://article.auone.jp/da255ce3-688e-49bb-8cd9-c49887fd9833"
+              ]
+            },
+            {
+              "fact": "[Image 1](https:// ### イスラエルの反政府デモ、またも暴力沙汰に 新首相が「断固たる対応」誓う 16分前](https:// * [!",
+              "source_urls": [
+                "https://article.auone.jp/da255ce3-688e-49bb-8cd9-c49887fd9833"
+              ]
+            },
+            {
+              "fact": "[Image 2](https:// ### トランプ大統領「キューバを解放する機会がある」 アメリカによる攻撃への懸念が高まる中で 米テレビインタビュー TBS NEWS DIG 20分前](https:// * [!",
+              "source_urls": [
+                "https://article.auone.jp/da255ce3-688e-49bb-8cd9-c49887fd9833"
+              ]
+            },
+            {
+              "fact": "[Image 4](https:// ### アメリカ政府高官らイランに直接協議を提案「事態の悪化を避ける」 イランは「まだ返答していない」 FNNプライムオンライン 24分前](https:// * [!",
+              "source_urls": [
+                "https://article.auone.jp/da255ce3-688e-49bb-8cd9-c49887fd9833"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-26"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "米国、対中AI半導体輸出規制強化法案に署名意向を表明",
+      "summary": "トランプ米大統領は、対中向け先端AI半導体の輸出規制を強化する法案に署名する意向を示した。 法案は米上下両院で全会一致で可決されており、中国商務部は発効した場合、報復措置を講じると警告している。 米国の同盟国が中国に輸出する半導体製造装置についても、規制を一段と強化する。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-27",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-47a36297d60d-2026-12-28.html",
+        "sources": [
+          {
+            "label": "digitaltoday.co.kr",
+            "url": "https://www.digitaltoday.co.kr/jp/view/144077/trump-to-sign-bill-tightening-ai-chip-export-curbs-to-china-china-signals-retaliation"
+          }
+        ],
+        "summary": "トランプ米大統領は、対中向け先端AI半導体の輸出規制を強化する法案に署名する意向を示した。 法案は米上下両院で全会一致で可決されており、中国商務部は発効した場合、報復措置を講じると警告している。 米国の同盟国が中国に輸出する半導体製造装置についても、規制を一段と強化する。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "トランプ米大統領は、対中向け先端AI半導体の輸出規制を強化する法案に署名する意向を示した。",
+            "法案は米上下両院で全会一致で可決されており、中国商務部は発効した場合、報復措置を講じると警告している。",
+            "米国の同盟国が中国に輸出する半導体製造装置についても、規制を一段と強化する。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "トランプ米大統領は、対中向け先端AI半導体の輸出規制を強化する法案に署名する意向を示した。",
+              "source_urls": [
+                "https://www.digitaltoday.co.kr/jp/view/144077/trump-to-sign-bill-tightening-ai-chip-export-curbs-to-china-china-signals-retaliation"
+              ]
+            },
+            {
+              "fact": "法案は米上下両院で全会一致で可決されており、中国商務部は発効した場合、報復措置を講じると警告している。",
+              "source_urls": [
+                "https://www.digitaltoday.co.kr/jp/view/144077/trump-to-sign-bill-tightening-ai-chip-export-curbs-to-china-china-signals-retaliation"
+              ]
+            },
+            {
+              "fact": "米国の同盟国が中国に輸出する半導体製造装置についても、規制を一段と強化する。",
+              "source_urls": [
+                "https://www.digitaltoday.co.kr/jp/view/144077/trump-to-sign-bill-tightening-ai-chip-export-curbs-to-china-china-signals-retaliation"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-27"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "トランプ氏、米議会の中国向け先端半導体輸出規制法案への署名を拒否",
+      "summary": "トランプ大統領は27日、自身のSNSに、米議会が可決した先端半導体の中国などへの輸出規制を強化する包括的な法案に「署名するつもりはない」と投稿しました。 トランプ大統領は「1週間前まで中国とは史上最高の関係にあったのに、敵対的な法案のせいで水の泡となってしまった」と批判し、法案が成立すれば、中国への農産物の輸出に大きな打撃が出るとしています。 トランプ大統領は半導体の輸出を規制する手段はすでに存在するとしたうえで、中国が半導体開発を加速させることでアメリカに依存しなくなるなどと主張しています。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-bef7e033339d-2026-12-28.html",
+        "sources": [
+          {
+            "label": "topics.smt.docomo.ne.jp",
+            "url": "https://topics.smt.docomo.ne.jp/article/tvasahinews/world/tvasahinews-000558376"
+          }
+        ],
+        "summary": "トランプ大統領は27日、自身のSNSに、米議会が可決した先端半導体の中国などへの輸出規制を強化する包括的な法案に「署名するつもりはない」と投稿しました。 トランプ大統領は「1週間前まで中国とは史上最高の関係にあったのに、敵対的な法案のせいで水の泡となってしまった」と批判し、法案が成立すれば、中国への農産物の輸出に大きな打撃が出るとしています。 トランプ大統領は半導体の輸出を規制する手段はすでに存在するとしたうえで、中国が半導体開発を加速させることでアメリカに依存しなくなるなどと主張しています。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "トランプ大統領は27日、自身のSNSに、米議会が可決した先端半導体の中国などへの輸出規制を強化する包括的な法案に「署名するつもりはない」と投稿しました。",
+            "トランプ大統領は「1週間前まで中国とは史上最高の関係にあったのに、敵対的な法案のせいで水の泡となってしまった」と批判し、法案が成立すれば、中国への農産物の輸出に大きな打撃が出るとしています。",
+            "トランプ大統領は半導体の輸出を規制する手段はすでに存在するとしたうえで、中国が半導体開発を加速させることでアメリカに依存しなくなるなどと主張しています。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "トランプ大統領は27日、自身のSNSに、米議会が可決した先端半導体の中国などへの輸出規制を強化する包括的な法案に「署名するつもりはない」と投稿しました。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/tvasahinews/world/tvasahinews-000558376"
+              ]
+            },
+            {
+              "fact": "トランプ大統領は「1週間前まで中国とは史上最高の関係にあったのに、敵対的な法案のせいで水の泡となってしまった」と批判し、法案が成立すれば、中国への農産物の輸出に大きな打撃が出るとしています。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/tvasahinews/world/tvasahinews-000558376"
+              ]
+            },
+            {
+              "fact": "トランプ大統領は半導体の輸出を規制する手段はすでに存在するとしたうえで、中国が半導体開発を加速させることでアメリカに依存しなくなるなどと主張しています。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/tvasahinews/world/tvasahinews-000558376"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "中国、米AI半導体輸出規制強化法案成立を「世界経済に大混乱」招くと警告",
+      "summary": "中国は25日、米連邦議会で可決された人工知能（AI）半導体の輸出規制強化法案について、法律として成立すれば「国際的なサプライチェーンに大規模な混乱と混沌」をもたらすと警告した。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-26",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-bbc4ba7b3f51-2026-12-28.html",
+        "sources": [
+          {
+            "label": "bbc.com",
+            "url": "https://www.bbc.com/japanese/articles/c62kkxn188wlo"
+          }
+        ],
+        "summary": "中国は25日、米連邦議会で可決された人工知能（AI）半導体の輸出規制強化法案について、法律として成立すれば「国際的なサプライチェーンに大規模な混乱と混沌」をもたらすと警告した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "中国は25日、米連邦議会で可決された人工知能（AI）半導体の輸出規制強化法案について、法律として成立すれば「国際的なサプライチェーンに大規模な混乱と混沌」をもたらすと警告した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "中国は25日、米連邦議会で可決された人工知能（AI）半導体の輸出規制強化法案について、法律として成立すれば「国際的なサプライチェーンに大規模な混乱と混沌」をもたらすと警告した。",
+              "source_urls": [
+                "https://www.bbc.com/japanese/articles/c62kkxn188wlo"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-26"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "india_vietnam_markets_supply_chain",
+      "title": "中国、米国の貿易障害に関する2つの調査を完了、結論は保留",
+      "summary": "中国商務部は2026年12月27日、米国の貿易障害に関する2つの調査を完了したと発表した。 中国は米国の貿易慣行に関する2つの調査を完了したが、結果を公表せず、ビジネス関係者は関税やその他の措置について不確実な状況にある。 省は、結果は後日公表するとしたが、公表時期は明示しなかった。 詳細な結果は適切な時期に発表される。 省は、最終的な結論が法に基づいて達成されたと述べたが、詳細やいかなる対抗措置も「適切な時期」に開示されるとし、事実上、発表を延期した。 調査は2026年3月27日、米国の301条調査に対する対抗措置として開始され、9月に3ヶ月延長されていた期限が12月27日となっていた。 米中は12月24日、貿易休戦を6ヶ月間延長し、7月10日までとした。 米国は先月、中国の先進AI半導体へのアクセスを制限する法案を可決し、輸出管理を強化した。 中国はこれに対し、米国の半導体輸出規制強化に強く反発し、報復措置を検討している。 中国は、北京がグローバルな産業とサプライチェーンを混乱させ、グリーン製品の貿易を妨害したと主張する米国の慣行を検査した2つの調査を完了し、その内容を公表せず、報復措置がとられるかどうかも示さなかったと、同省は発表した。 再燃する貿易紛争は、両市場の製造業者、輸出業者、消費者に影響を与え、また、国境を越えた生産に依存する企業にも不確実性をもたらす可能性がある。 次の重要な発展は、中国の最終的な結論の公表と、政府がそれらを追加の貿易措置に移行するかどうかの選択である。 現在、貿易休戦の6か月の延長は継続的な協議の枠組みを提供しているが、根底にある紛争は残っている。 中国は、世界最大の2つの経済大国の緊張関係が続く中、さらなる経済措置の可能性を残したまま、米国が課した貿易障壁に対する2つの調査を完了した。 米国と中国は、期限切れになる貿易休戦期間をさらに6か月延長することに合意した。 Bloombergは12月27日に、中国の商務省はグローバルなサプライチェーンとグリーン製品の2つの分野における米国の貿易障壁に対する調査を完了したと報じた。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-1cf38cd44dd0-2026-12-28.html",
+        "sources": [
+          {
+            "label": "mx.ibtimes.com",
+            "url": "https://mx.ibtimes.com/china-concludes-us-trade-investigations-findings-unreleased-1813074-9222"
+          },
+          {
+            "label": "beritajejaring.co.id",
+            "url": "https://beritajejaring.co.id/en/china-us-trade-investigations-complete"
+          },
+          {
+            "label": "en.bloomingbit.io",
+            "url": "https://en.bloomingbit.io/feed/news/127445"
+          },
+          {
+            "label": "finance.biggo.com",
+            "url": "https://finance.biggo.com/news/fbd11cf9-a45e-4d28-b627-d4d035fc16e3"
+          }
+        ],
+        "summary": "中国商務部は2026年12月27日、米国の貿易障害に関する2つの調査を完了したと発表した。 中国は米国の貿易慣行に関する2つの調査を完了したが、結果を公表せず、ビジネス関係者は関税やその他の措置について不確実な状況にある。 省は、結果は後日公表するとしたが、公表時期は明示しなかった。 詳細な結果は適切な時期に発表される。 省は、最終的な結論が法に基づいて達成されたと述べたが、詳細やいかなる対抗措置も「適切な時期」に開示されるとし、事実上、発表を延期した。 調査は2026年3月27日、米国の301条調査に対する対抗措置として開始され、9月に3ヶ月延長されていた期限が12月27日となっていた。 米中は12月24日、貿易休戦を6ヶ月間延長し、7月10日までとした。 米国は先月、中国の先進AI半導体へのアクセスを制限する法案を可決し、輸出管理を強化した。 中国はこれに対し、米国の半導体輸出規制強化に強く反発し、報復措置を検討している。 中国は、北京がグローバルな産業とサプライチェーンを混乱させ、グリーン製品の貿易を妨害したと主張する米国の慣行を検査した2つの調査を完了し、その内容を公表せず、報復措置がとられるかどうかも示さなかったと、同省は発表した。 再燃する貿易紛争は、両市場の製造業者、輸出業者、消費者に影響を与え、また、国境を越えた生産に依存する企業にも不確実性をもたらす可能性がある。 次の重要な発展は、中国の最終的な結論の公表と、政府がそれらを追加の貿易措置に移行するかどうかの選択である。 現在、貿易休戦の6か月の延長は継続的な協議の枠組みを提供しているが、根底にある紛争は残っている。 中国は、世界最大の2つの経済大国の緊張関係が続く中、さらなる経済措置の可能性を残したまま、米国が課した貿易障壁に対する2つの調査を完了した。 米国と中国は、期限切れになる貿易休戦期間をさらに6か月延長することに合意した。 Bloombergは12月27日に、中国の商務省はグローバルなサプライチェーンとグリーン製品の2つの分野における米国の貿易障壁に対する調査を完了したと報じた。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "中国商務部は2026年12月27日、米国の貿易障害に関する2つの調査を完了したと発表した。",
+            "中国は米国の貿易慣行に関する2つの調査を完了したが、結果を公表せず、ビジネス関係者は関税やその他の措置について不確実な状況にある。",
+            "省は、結果は後日公表するとしたが、公表時期は明示しなかった。",
+            "詳細な結果は適切な時期に発表される。",
+            "省は、最終的な結論が法に基づいて達成されたと述べたが、詳細やいかなる対抗措置も「適切な時期」に開示されるとし、事実上、発表を延期した。",
+            "調査は2026年3月27日、米国の301条調査に対する対抗措置として開始され、9月に3ヶ月延長されていた期限が12月27日となっていた。",
+            "米中は12月24日、貿易休戦を6ヶ月間延長し、7月10日までとした。",
+            "米国は先月、中国の先進AI半導体へのアクセスを制限する法案を可決し、輸出管理を強化した。",
+            "中国はこれに対し、米国の半導体輸出規制強化に強く反発し、報復措置を検討している。",
+            "中国は、北京がグローバルな産業とサプライチェーンを混乱させ、グリーン製品の貿易を妨害したと主張する米国の慣行を検査した2つの調査を完了し、その内容を公表せず、報復措置がとられるかどうかも示さなかったと、同省は発表した。",
+            "再燃する貿易紛争は、両市場の製造業者、輸出業者、消費者に影響を与え、また、国境を越えた生産に依存する企業にも不確実性をもたらす可能性がある。",
+            "次の重要な発展は、中国の最終的な結論の公表と、政府がそれらを追加の貿易措置に移行するかどうかの選択である。",
+            "現在、貿易休戦の6か月の延長は継続的な協議の枠組みを提供しているが、根底にある紛争は残っている。",
+            "中国は、世界最大の2つの経済大国の緊張関係が続く中、さらなる経済措置の可能性を残したまま、米国が課した貿易障壁に対する2つの調査を完了した。",
+            "米国と中国は、期限切れになる貿易休戦期間をさらに6か月延長することに合意した。",
+            "Bloombergは12月27日に、中国の商務省はグローバルなサプライチェーンとグリーン製品の2つの分野における米国の貿易障壁に対する調査を完了したと報じた。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "中国商務部は2026年12月27日、米国の貿易障害に関する2つの調査を完了したと発表した。",
+              "source_urls": [
+                "https://mx.ibtimes.com/china-concludes-us-trade-investigations-findings-unreleased-1813074-9222",
+                "https://beritajejaring.co.id/en/china-us-trade-investigations-complete",
+                "https://en.bloomingbit.io/feed/news/127445",
+                "https://finance.biggo.com/news/fbd11cf9-a45e-4d28-b627-d4d035fc16e3"
+              ]
+            },
+            {
+              "fact": "中国は米国の貿易慣行に関する2つの調査を完了したが、結果を公表せず、ビジネス関係者は関税やその他の措置について不確実な状況にある。",
+              "source_urls": [
+                "https://mx.ibtimes.com/china-concludes-us-trade-investigations-findings-unreleased-1813074-9222",
+                "https://beritajejaring.co.id/en/china-us-trade-investigations-complete",
+                "https://en.bloomingbit.io/feed/news/127445",
+                "https://finance.biggo.com/news/fbd11cf9-a45e-4d28-b627-d4d035fc16e3"
+              ]
+            },
+            {
+              "fact": "省は、結果は後日公表するとしたが、公表時期は明示しなかった。",
+              "source_urls": [
+                "https://mx.ibtimes.com/china-concludes-us-trade-investigations-findings-unreleased-1813074-9222",
+                "https://beritajejaring.co.id/en/china-us-trade-investigations-complete",
+                "https://en.bloomingbit.io/feed/news/127445",
+                "https://finance.biggo.com/news/fbd11cf9-a45e-4d28-b627-d4d035fc16e3"
+              ]
+            },
+            {
+              "fact": "詳細な結果は適切な時期に発表される。",
+              "source_urls": [
+                "https://mx.ibtimes.com/china-concludes-us-trade-investigations-findings-unreleased-1813074-9222",
+                "https://beritajejaring.co.id/en/china-us-trade-investigations-complete",
+                "https://en.bloomingbit.io/feed/news/127445",
+                "https://finance.biggo.com/news/fbd11cf9-a45e-4d28-b627-d4d035fc16e3"
+              ]
+            },
+            {
+              "fact": "省は、最終的な結論が法に基づいて達成されたと述べたが、詳細やいかなる対抗措置も「適切な時期」に開示されるとし、事実上、発表を延期した。",
+              "source_urls": [
+                "https://mx.ibtimes.com/china-concludes-us-trade-investigations-findings-unreleased-1813074-9222",
+                "https://beritajejaring.co.id/en/china-us-trade-investigations-complete",
+                "https://en.bloomingbit.io/feed/news/127445",
+                "https://finance.biggo.com/news/fbd11cf9-a45e-4d28-b627-d4d035fc16e3"
+              ]
+            },
+            {
+              "fact": "調査は2026年3月27日、米国の301条調査に対する対抗措置として開始され、9月に3ヶ月延長されていた期限が12月27日となっていた。",
+              "source_urls": [
+                "https://mx.ibtimes.com/china-concludes-us-trade-investigations-findings-unreleased-1813074-9222",
+                "https://beritajejaring.co.id/en/china-us-trade-investigations-complete",
+                "https://en.bloomingbit.io/feed/news/127445",
+                "https://finance.biggo.com/news/fbd11cf9-a45e-4d28-b627-d4d035fc16e3"
+              ]
+            },
+            {
+              "fact": "米中は12月24日、貿易休戦を6ヶ月間延長し、7月10日までとした。",
+              "source_urls": [
+                "https://mx.ibtimes.com/china-concludes-us-trade-investigations-findings-unreleased-1813074-9222",
+                "https://beritajejaring.co.id/en/china-us-trade-investigations-complete",
+                "https://en.bloomingbit.io/feed/news/127445",
+                "https://finance.biggo.com/news/fbd11cf9-a45e-4d28-b627-d4d035fc16e3"
+              ]
+            },
+            {
+              "fact": "米国は先月、中国の先進AI半導体へのアクセスを制限する法案を可決し、輸出管理を強化した。",
+              "source_urls": [
+                "https://mx.ibtimes.com/china-concludes-us-trade-investigations-findings-unreleased-1813074-9222",
+                "https://beritajejaring.co.id/en/china-us-trade-investigations-complete",
+                "https://en.bloomingbit.io/feed/news/127445",
+                "https://finance.biggo.com/news/fbd11cf9-a45e-4d28-b627-d4d035fc16e3"
+              ]
+            },
+            {
+              "fact": "中国はこれに対し、米国の半導体輸出規制強化に強く反発し、報復措置を検討している。",
+              "source_urls": [
+                "https://mx.ibtimes.com/china-concludes-us-trade-investigations-findings-unreleased-1813074-9222",
+                "https://beritajejaring.co.id/en/china-us-trade-investigations-complete",
+                "https://en.bloomingbit.io/feed/news/127445"
+              ]
+            },
+            {
+              "fact": "中国は、北京がグローバルな産業とサプライチェーンを混乱させ、グリーン製品の貿易を妨害したと主張する米国の慣行を検査した2つの調査を完了し、その内容を公表せず、報復措置がとられるかどうかも示さなかったと、同省は発表した。",
+              "source_urls": [
+                "https://mx.ibtimes.com/china-concludes-us-trade-investigations-findings-unreleased-1813074-9222"
+              ]
+            },
+            {
+              "fact": "再燃する貿易紛争は、両市場の製造業者、輸出業者、消費者に影響を与え、また、国境を越えた生産に依存する企業にも不確実性をもたらす可能性がある。",
+              "source_urls": [
+                "https://mx.ibtimes.com/china-concludes-us-trade-investigations-findings-unreleased-1813074-9222"
+              ]
+            },
+            {
+              "fact": "次の重要な発展は、中国の最終的な結論の公表と、政府がそれらを追加の貿易措置に移行するかどうかの選択である。",
+              "source_urls": [
+                "https://mx.ibtimes.com/china-concludes-us-trade-investigations-findings-unreleased-1813074-9222"
+              ]
+            },
+            {
+              "fact": "現在、貿易休戦の6か月の延長は継続的な協議の枠組みを提供しているが、根底にある紛争は残っている。",
+              "source_urls": [
+                "https://mx.ibtimes.com/china-concludes-us-trade-investigations-findings-unreleased-1813074-9222"
+              ]
+            },
+            {
+              "fact": "中国は、世界最大の2つの経済大国の緊張関係が続く中、さらなる経済措置の可能性を残したまま、米国が課した貿易障壁に対する2つの調査を完了した。",
+              "source_urls": [
+                "https://beritajejaring.co.id/en/china-us-trade-investigations-complete"
+              ]
+            },
+            {
+              "fact": "米国と中国は、期限切れになる貿易休戦期間をさらに6か月延長することに合意した。",
+              "source_urls": [
+                "https://en.bloomingbit.io/feed/news/127445"
+              ]
+            },
+            {
+              "fact": "Bloombergは12月27日に、中国の商務省はグローバルなサプライチェーンとグリーン製品の2つの分野における米国の貿易障壁に対する調査を完了したと報じた。",
+              "source_urls": [
+                "https://en.bloomingbit.io/feed/news/127445"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-27",
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "india_vietnam_markets_supply_chain",
+      "title": "米中貿易休戦、6か月延長へ合意",
+      "summary": "米中は貿易休戦の有効期間を10月1日から7月10日まで6か月延長することで合意した 米国財務長官スコット・ベセントと通商代表のジェームズ・グリーアは23日に共同声明で延長を発表した 中国商務部は24日、両国リーダーのミラミー合意に基づき、経済貿易チームが貿易協議の合意事項を10月1日から7月10日まで延長することを発表した",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-26",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-5ba0f710526e-2026-12-28.html",
+        "sources": [
+          {
+            "label": "zaobao.com.sg",
+            "url": "https://www.zaobao.com.sg/en/news/china/china-and-us-held-tough-talks-agreeing-extend-trade-truce-hong-kong-media"
+          }
+        ],
+        "summary": "米中は貿易休戦の有効期間を10月1日から7月10日まで6か月延長することで合意した 米国財務長官スコット・ベセントと通商代表のジェームズ・グリーアは23日に共同声明で延長を発表した 中国商務部は24日、両国リーダーのミラミー合意に基づき、経済貿易チームが貿易協議の合意事項を10月1日から7月10日まで延長することを発表した",
+        "summary_basis": {
+          "confirmed_facts": [
+            "米中は貿易休戦の有効期間を10月1日から7月10日まで6か月延長することで合意した",
+            "米国財務長官スコット・ベセントと通商代表のジェームズ・グリーアは23日に共同声明で延長を発表した",
+            "中国商務部は24日、両国リーダーのミラミー合意に基づき、経済貿易チームが貿易協議の合意事項を10月1日から7月10日まで延長することを発表した"
+          ],
+          "fact_sources": [
+            {
+              "fact": "米中は貿易休戦の有効期間を10月1日から7月10日まで6か月延長することで合意した",
+              "source_urls": [
+                "https://www.zaobao.com.sg/en/news/china/china-and-us-held-tough-talks-agreeing-extend-trade-truce-hong-kong-media"
+              ]
+            },
+            {
+              "fact": "米国財務長官スコット・ベセントと通商代表のジェームズ・グリーアは23日に共同声明で延長を発表した",
+              "source_urls": [
+                "https://www.zaobao.com.sg/en/news/china/china-and-us-held-tough-talks-agreeing-extend-trade-truce-hong-kong-media"
+              ]
+            },
+            {
+              "fact": "中国商務部は24日、両国リーダーのミラミー合意に基づき、経済貿易チームが貿易協議の合意事項を10月1日から7月10日まで延長することを発表した",
+              "source_urls": [
+                "https://www.zaobao.com.sg/en/news/china/china-and-us-held-tough-talks-agreeing-extend-trade-truce-hong-kong-media"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-26"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "china_macro_policy",
+      "title": "米国大統領トランプは対中高度半導体輸出規制の『2026年輸出管理近代化法』に署名せず、同法が自動的に成立すると表明した",
+      "summary": "米国大統領トランプは対中高度半導体輸出規制の『2026年輸出管理近代化法』に署名せず、同法が自動的に成立すると表明した トランプは同法が米中関係に深刻な悪影響を与えると主張し、中国との経済関係を重視する立場を示した",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-5e4ae057e2ff-2026-12-28.html",
+        "sources": [
+          {
+            "label": "organiser.org",
+            "url": "https://organiser.org/2026/12/28/434995/international/us-president-trump-refuses-to-sign-chip-export-controls-bill-defends-chinese-trade-ties-against-congressional-curbs/"
+          },
+          {
+            "label": "finance.yahoo.com",
+            "url": "https://finance.yahoo.com/markets/article/trump-wont-sign-chip-export-control-bill-saying-it-does-serious-damage-to-us-china-relations-221512574.html"
+          },
+          {
+            "label": "finance.biggo.com",
+            "url": "https://finance.biggo.com/news/6244a276-f2f0-4d00-b1bc-e430edff5512"
+          }
+        ],
+        "summary": "米国大統領トランプは対中高度半導体輸出規制の『2026年輸出管理近代化法』に署名せず、同法が自動的に成立すると表明した トランプは同法が米中関係に深刻な悪影響を与えると主張し、中国との経済関係を重視する立場を示した",
+        "summary_basis": {
+          "confirmed_facts": [
+            "トランプは同法が米中関係に深刻な悪影響を与えると主張し、中国との経済関係を重視する立場を示した"
+          ],
+          "fact_sources": [
+            {
+              "fact": "トランプは同法が米中関係に深刻な悪影響を与えると主張し、中国との経済関係を重視する立場を示した",
+              "source_urls": [
+                "https://organiser.org/2026/12/28/434995/international/us-president-trump-refuses-to-sign-chip-export-controls-bill-defends-chinese-trade-ties-against-congressional-curbs/",
+                "https://finance.yahoo.com/markets/article/trump-wont-sign-chip-export-control-bill-saying-it-does-serious-damage-to-us-china-relations-221512574.html"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "china_macro_policy",
+      "title": "中国の乗用車輸出が1000万台規模に達し、現地化と価格規制が課題に",
+      "summary": "2026年1～11月の中国の自動車輸出は累計1030万3000台（前年同期比62.4％増）で、乗用車は898万5000台だった。 乗用車輸出は通年で1000万台規模に迫る見込みである。 中国の自動車輸出は、単純な輸出による成長の時代は終わり、今後の伸びは鈍化する可能性が高い。 欧州が規制を強化し、参入企業に現地への投資を迫っているため、中国車の海外展開は完成車の輸出から、販売網や部品供給、法令対応などに多額の投資を必要とする現地化の第2段階に入った。 中国政府は今年9月に適正な価格設定や代理店の管理などを企業に促す指針を発表した。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-26",
+      "topic_value_class": "cultural_or_audience_signal",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-d3e98498d3d2-2026-12-28.html",
+        "sources": [
+          {
+            "label": "news.infoseek.co.jp",
+            "url": "https://news.infoseek.co.jp/article/recordchina_RC_1001750/"
+          }
+        ],
+        "summary": "2026年1～11月の中国の自動車輸出は累計1030万3000台（前年同期比62.4％増）で、乗用車は898万5000台だった。 乗用車輸出は通年で1000万台規模に迫る見込みである。 中国の自動車輸出は、単純な輸出による成長の時代は終わり、今後の伸びは鈍化する可能性が高い。 欧州が規制を強化し、参入企業に現地への投資を迫っているため、中国車の海外展開は完成車の輸出から、販売網や部品供給、法令対応などに多額の投資を必要とする現地化の第2段階に入った。 中国政府は今年9月に適正な価格設定や代理店の管理などを企業に促す指針を発表した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "2026年1～11月の中国の自動車輸出は累計1030万3000台（前年同期比62.4％増）で、乗用車は898万5000台だった。",
+            "乗用車輸出は通年で1000万台規模に迫る見込みである。",
+            "中国の自動車輸出は、単純な輸出による成長の時代は終わり、今後の伸びは鈍化する可能性が高い。",
+            "欧州が規制を強化し、参入企業に現地への投資を迫っているため、中国車の海外展開は完成車の輸出から、販売網や部品供給、法令対応などに多額の投資を必要とする現地化の第2段階に入った。",
+            "中国政府は今年9月に適正な価格設定や代理店の管理などを企業に促す指針を発表した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "2026年1～11月の中国の自動車輸出は累計1030万3000台（前年同期比62.4％増）で、乗用車は898万5000台だった。",
+              "source_urls": [
+                "https://news.infoseek.co.jp/article/recordchina_RC_1001750/"
+              ]
+            },
+            {
+              "fact": "乗用車輸出は通年で1000万台規模に迫る見込みである。",
+              "source_urls": [
+                "https://news.infoseek.co.jp/article/recordchina_RC_1001750/"
+              ]
+            },
+            {
+              "fact": "中国の自動車輸出は、単純な輸出による成長の時代は終わり、今後の伸びは鈍化する可能性が高い。",
+              "source_urls": [
+                "https://news.infoseek.co.jp/article/recordchina_RC_1001750/"
+              ]
+            },
+            {
+              "fact": "欧州が規制を強化し、参入企業に現地への投資を迫っているため、中国車の海外展開は完成車の輸出から、販売網や部品供給、法令対応などに多額の投資を必要とする現地化の第2段階に入った。",
+              "source_urls": [
+                "https://news.infoseek.co.jp/article/recordchina_RC_1001750/"
+              ]
+            },
+            {
+              "fact": "中国政府は今年9月に適正な価格設定や代理店の管理などを企業に促す指針を発表した。",
+              "source_urls": [
+                "https://news.infoseek.co.jp/article/recordchina_RC_1001750/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-26"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "中国の半導体製造装置輸入額が過去最高の315億ドルに達し、成長鈍化と規制リスクが懸念される",
+      "summary": "中国は2026年1月から11月の半導体製造装置輸入額を前年同期比3.3％増の315億ドルに達させ、過去最高を更新した。 輸入額は前年を上回っているものの、伸び幅は大幅に縮小しており、近年は240億ドルから310億ドルの範囲で推移している。 中国の輸入額は2018年の101億ドルと比較して約3倍の水準に達している。 エッチング装置と成膜装置が輸入総額の52％近くを占めている。 長鑫存儲（CXMT）や長江存儲（YMTC）、中芯国際（SMIC）といった中国の半導体企業による需要が輸入増をけん引している。 韓国のサムスン電子やSKハイニックス、台湾積体電路製造（TSMC）は中国国内での生産能力拡大を進めておらず、輸入増の主因は中国企業にある。 米国のMATCH法案が同盟国にも米国並みの半導体製造装置規制を求めて可決され、トランプ大統領が署名すれば中国の半導体企業は十分な製造装置を確保できなくなる可能性がある。 2027年は規制と地政学リスクにより情勢が依然として不透明と見込まれている。 類型別では、化学気相成長（CVD）装置と物理気相成長（PVD）装置が同14％増の87億ドル、エッチング装置が同8％増の76億ドルに達した一方、スキャナーやステッパーを含む海外製露光装置への支出は同9％減の76億ドルだった。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-26",
+      "topic_value_class": "cultural_or_audience_signal",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-deea5beb53f4-2026-12-28.html",
+        "sources": [
+          {
+            "label": "topics.smt.docomo.ne.jp",
+            "url": "https://topics.smt.docomo.ne.jp/article/recordchina/world/recordchina-RC_1003415?page=2"
+          },
+          {
+            "label": "news.livedoor.com",
+            "url": "https://news.livedoor.com/article/detail/33158440/"
+          },
+          {
+            "label": "topics.smt.docomo.ne.jp",
+            "url": "https://topics.smt.docomo.ne.jp/amp/article/recordchina/world/recordchina-RC_1003415"
+          }
+        ],
+        "summary": "中国は2026年1月から11月の半導体製造装置輸入額を前年同期比3.3％増の315億ドルに達させ、過去最高を更新した。 輸入額は前年を上回っているものの、伸び幅は大幅に縮小しており、近年は240億ドルから310億ドルの範囲で推移している。 中国の輸入額は2018年の101億ドルと比較して約3倍の水準に達している。 エッチング装置と成膜装置が輸入総額の52％近くを占めている。 長鑫存儲（CXMT）や長江存儲（YMTC）、中芯国際（SMIC）といった中国の半導体企業による需要が輸入増をけん引している。 韓国のサムスン電子やSKハイニックス、台湾積体電路製造（TSMC）は中国国内での生産能力拡大を進めておらず、輸入増の主因は中国企業にある。 米国のMATCH法案が同盟国にも米国並みの半導体製造装置規制を求めて可決され、トランプ大統領が署名すれば中国の半導体企業は十分な製造装置を確保できなくなる可能性がある。 2027年は規制と地政学リスクにより情勢が依然として不透明と見込まれている。 類型別では、化学気相成長（CVD）装置と物理気相成長（PVD）装置が同14％増の87億ドル、エッチング装置が同8％増の76億ドルに達した一方、スキャナーやステッパーを含む海外製露光装置への支出は同9％減の76億ドルだった。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "中国は2026年1月から11月の半導体製造装置輸入額を前年同期比3.3％増の315億ドルに達させ、過去最高を更新した。",
+            "輸入額は前年を上回っているものの、伸び幅は大幅に縮小しており、近年は240億ドルから310億ドルの範囲で推移している。",
+            "中国の輸入額は2018年の101億ドルと比較して約3倍の水準に達している。",
+            "エッチング装置と成膜装置が輸入総額の52％近くを占めている。",
+            "長鑫存儲（CXMT）や長江存儲（YMTC）、中芯国際（SMIC）といった中国の半導体企業による需要が輸入増をけん引している。",
+            "韓国のサムスン電子やSKハイニックス、台湾積体電路製造（TSMC）は中国国内での生産能力拡大を進めておらず、輸入増の主因は中国企業にある。",
+            "米国のMATCH法案が同盟国にも米国並みの半導体製造装置規制を求めて可決され、トランプ大統領が署名すれば中国の半導体企業は十分な製造装置を確保できなくなる可能性がある。",
+            "2027年は規制と地政学リスクにより情勢が依然として不透明と見込まれている。",
+            "類型別では、化学気相成長（CVD）装置と物理気相成長（PVD）装置が同14％増の87億ドル、エッチング装置が同8％増の76億ドルに達した一方、スキャナーやステッパーを含む海外製露光装置への支出は同9％減の76億ドルだった。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "中国は2026年1月から11月の半導体製造装置輸入額を前年同期比3.3％増の315億ドルに達させ、過去最高を更新した。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/recordchina/world/recordchina-RC_1003415?page=2",
+                "https://news.livedoor.com/article/detail/33158440/",
+                "https://topics.smt.docomo.ne.jp/amp/article/recordchina/world/recordchina-RC_1003415"
+              ]
+            },
+            {
+              "fact": "輸入額は前年を上回っているものの、伸び幅は大幅に縮小しており、近年は240億ドルから310億ドルの範囲で推移している。",
+              "source_urls": [
+                "https://news.livedoor.com/article/detail/33158440/",
+                "https://topics.smt.docomo.ne.jp/amp/article/recordchina/world/recordchina-RC_1003415"
+              ]
+            },
+            {
+              "fact": "中国の輸入額は2018年の101億ドルと比較して約3倍の水準に達している。",
+              "source_urls": [
+                "https://news.livedoor.com/article/detail/33158440/",
+                "https://topics.smt.docomo.ne.jp/amp/article/recordchina/world/recordchina-RC_1003415"
+              ]
+            },
+            {
+              "fact": "エッチング装置と成膜装置が輸入総額の52％近くを占めている。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/recordchina/world/recordchina-RC_1003415?page=2",
+                "https://news.livedoor.com/article/detail/33158440/",
+                "https://topics.smt.docomo.ne.jp/amp/article/recordchina/world/recordchina-RC_1003415"
+              ]
+            },
+            {
+              "fact": "長鑫存儲（CXMT）や長江存儲（YMTC）、中芯国際（SMIC）といった中国の半導体企業による需要が輸入増をけん引している。",
+              "source_urls": [
+                "https://news.livedoor.com/article/detail/33158440/",
+                "https://topics.smt.docomo.ne.jp/amp/article/recordchina/world/recordchina-RC_1003415"
+              ]
+            },
+            {
+              "fact": "韓国のサムスン電子やSKハイニックス、台湾積体電路製造（TSMC）は中国国内での生産能力拡大を進めておらず、輸入増の主因は中国企業にある。",
+              "source_urls": [
+                "https://news.livedoor.com/article/detail/33158440/",
+                "https://topics.smt.docomo.ne.jp/amp/article/recordchina/world/recordchina-RC_1003415"
+              ]
+            },
+            {
+              "fact": "米国のMATCH法案が同盟国にも米国並みの半導体製造装置規制を求めて可決され、トランプ大統領が署名すれば中国の半導体企業は十分な製造装置を確保できなくなる可能性がある。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/recordchina/world/recordchina-RC_1003415?page=2",
+                "https://news.livedoor.com/article/detail/33158440/",
+                "https://topics.smt.docomo.ne.jp/amp/article/recordchina/world/recordchina-RC_1003415"
+              ]
+            },
+            {
+              "fact": "2027年は規制と地政学リスクにより情勢が依然として不透明と見込まれている。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/recordchina/world/recordchina-RC_1003415?page=2",
+                "https://news.livedoor.com/article/detail/33158440/",
+                "https://topics.smt.docomo.ne.jp/amp/article/recordchina/world/recordchina-RC_1003415"
+              ]
+            },
+            {
+              "fact": "類型別では、化学気相成長（CVD）装置と物理気相成長（PVD）装置が同14％増の87億ドル、エッチング装置が同8％増の76億ドルに達した一方、スキャナーやステッパーを含む海外製露光装置への支出は同9％減の76億ドルだった。",
+              "source_urls": [
+                "https://news.livedoor.com/article/detail/33158440/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-26"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "トランプ氏、対中AI半導体輸出管理法の署名を拒否、2027年1月1日に成立へ",
+      "summary": "トランプ米大統領は27日、中国向け先端AI半導体の輸出を制限する「2026年輸出管理近代化法」に署名しない意向を表明した。 同法は2027年1月1日に署名なしで自動的に成立する。 新法はBlackwell級半導体の対中販売を禁止し、性能基準を最低18カ月間固定する。 同盟国に対し、150日以内に同等の輸出規制を導入するよう求める。 ロイターによると、12月22日にはエヌビディアとAMDが約5%下落し、フィラデルフィア半導体株指数（SOX）は5.6%下落した。 アジア市場でも、東京エレクトロン、アドバンテスト、スクリーンホールディングス、レーザーテックなどの日本メーカーが軒並み約3%安で取引を終えたほか、ASMLも3%超下落し、韓国のKOSPI指数も2%以上下落した。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-e59e9264fffd-2026-12-28.html",
+        "sources": [
+          {
+            "label": "finance.biggo.jp",
+            "url": "https://finance.biggo.jp/news/92992d44-f0e6-4b58-b54f-d30dc4a8e53e"
+          }
+        ],
+        "summary": "トランプ米大統領は27日、中国向け先端AI半導体の輸出を制限する「2026年輸出管理近代化法」に署名しない意向を表明した。 同法は2027年1月1日に署名なしで自動的に成立する。 新法はBlackwell級半導体の対中販売を禁止し、性能基準を最低18カ月間固定する。 同盟国に対し、150日以内に同等の輸出規制を導入するよう求める。 ロイターによると、12月22日にはエヌビディアとAMDが約5%下落し、フィラデルフィア半導体株指数（SOX）は5.6%下落した。 アジア市場でも、東京エレクトロン、アドバンテスト、スクリーンホールディングス、レーザーテックなどの日本メーカーが軒並み約3%安で取引を終えたほか、ASMLも3%超下落し、韓国のKOSPI指数も2%以上下落した。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "トランプ米大統領は27日、中国向け先端AI半導体の輸出を制限する「2026年輸出管理近代化法」に署名しない意向を表明した。",
+            "同法は2027年1月1日に署名なしで自動的に成立する。",
+            "新法はBlackwell級半導体の対中販売を禁止し、性能基準を最低18カ月間固定する。",
+            "同盟国に対し、150日以内に同等の輸出規制を導入するよう求める。",
+            "ロイターによると、12月22日にはエヌビディアとAMDが約5%下落し、フィラデルフィア半導体株指数（SOX）は5.6%下落した。",
+            "アジア市場でも、東京エレクトロン、アドバンテスト、スクリーンホールディングス、レーザーテックなどの日本メーカーが軒並み約3%安で取引を終えたほか、ASMLも3%超下落し、韓国のKOSPI指数も2%以上下落した。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "トランプ米大統領は27日、中国向け先端AI半導体の輸出を制限する「2026年輸出管理近代化法」に署名しない意向を表明した。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/92992d44-f0e6-4b58-b54f-d30dc4a8e53e"
+              ]
+            },
+            {
+              "fact": "同法は2027年1月1日に署名なしで自動的に成立する。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/92992d44-f0e6-4b58-b54f-d30dc4a8e53e"
+              ]
+            },
+            {
+              "fact": "新法はBlackwell級半導体の対中販売を禁止し、性能基準を最低18カ月間固定する。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/92992d44-f0e6-4b58-b54f-d30dc4a8e53e"
+              ]
+            },
+            {
+              "fact": "同盟国に対し、150日以内に同等の輸出規制を導入するよう求める。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/92992d44-f0e6-4b58-b54f-d30dc4a8e53e"
+              ]
+            },
+            {
+              "fact": "ロイターによると、12月22日にはエヌビディアとAMDが約5%下落し、フィラデルフィア半導体株指数（SOX）は5.6%下落した。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/92992d44-f0e6-4b58-b54f-d30dc4a8e53e"
+              ]
+            },
+            {
+              "fact": "アジア市場でも、東京エレクトロン、アドバンテスト、スクリーンホールディングス、レーザーテックなどの日本メーカーが軒並み約3%安で取引を終えたほか、ASMLも3%超下落し、韓国のKOSPI指数も2%以上下落した。",
+              "source_urls": [
+                "https://finance.biggo.jp/news/92992d44-f0e6-4b58-b54f-d30dc4a8e53e"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "us_prices_jobs_fed",
+      "title": "AI特需がメキシコの輸出拡大を牽引",
+      "summary": "生成AIブームが始まる前の2021年から25年までのAIデータセンター関連製品の輸出額を集計した メキシコのAIブーム前後の輸出額の伸びは2倍超となりトップだった 有料会員（無料体験期間を含む）の方は過去30日分の紙面を閲覧いただけます。",
+      "section_id": "north_america",
+      "category": "北米経済",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "market_or_financial_impact",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-62bc01f13cdd-2026-12-28.html",
+        "sources": [
+          {
+            "label": "nikkei.com",
+            "url": "https://www.nikkei.com/article/DGXZQOCB30AZK0Q6A131C2000000/"
+          }
+        ],
+        "summary": "生成AIブームが始まる前の2021年から25年までのAIデータセンター関連製品の輸出額を集計した メキシコのAIブーム前後の輸出額の伸びは2倍超となりトップだった 有料会員（無料体験期間を含む）の方は過去30日分の紙面を閲覧いただけます。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "生成AIブームが始まる前の2021年から25年までのAIデータセンター関連製品の輸出額を集計した",
+            "メキシコのAIブーム前後の輸出額の伸びは2倍超となりトップだった",
+            "有料会員（無料体験期間を含む）の方は過去30日分の紙面を閲覧いただけます。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "生成AIブームが始まる前の2021年から25年までのAIデータセンター関連製品の輸出額を集計した",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOCB30AZK0Q6A131C2000000/"
+              ]
+            },
+            {
+              "fact": "メキシコのAIブーム前後の輸出額の伸びは2倍超となりトップだった",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOCB30AZK0Q6A131C2000000/"
+              ]
+            },
+            {
+              "fact": "有料会員（無料体験期間を含む）の方は過去30日分の紙面を閲覧いただけます。",
+              "source_urls": [
+                "https://www.nikkei.com/article/DGXZQOCB30AZK0Q6A131C2000000/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "us_prices_jobs_fed",
+      "title": "米連邦準備制度理事会が0.25ポイントの追加利上げを決定",
+      "summary": "米連邦準備制度理事会（FRB）は直近12月8-9日に開催されたFOMCで0.25ポイントの追加利上げを決定した 雇用の悪化が3月の利上げ観測を大きく後退させるものにはならないとみられ、むしろ、11月は予想外の雇用減少であったことから、改善した際には、景気の先行き懸念後退とポジティブに捉えられる公算。 26年の日経平均株価は4年連続で年間上昇率が10％以上となる見込みである。",
+      "section_id": "north_america",
+      "category": "北米経済",
+      "source_published_date": "2026-12-26",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-1e161799eb6d-2026-12-28.html",
+        "sources": [
+          {
+            "label": "topics.smt.docomo.ne.jp",
+            "url": "https://topics.smt.docomo.ne.jp/article/fisco/business/fisco-0009340020261226007?page=2"
+          },
+          {
+            "label": "es.tradingview.com",
+            "url": "https://es.tradingview.com/news/fisco:73ff948af8457:0/"
+          }
+        ],
+        "summary": "米連邦準備制度理事会（FRB）は直近12月8-9日に開催されたFOMCで0.25ポイントの追加利上げを決定した 雇用の悪化が3月の利上げ観測を大きく後退させるものにはならないとみられ、むしろ、11月は予想外の雇用減少であったことから、改善した際には、景気の先行き懸念後退とポジティブに捉えられる公算。 26年の日経平均株価は4年連続で年間上昇率が10％以上となる見込みである。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "米連邦準備制度理事会（FRB）は直近12月8-9日に開催されたFOMCで0.25ポイントの追加利上げを決定した",
+            "雇用の悪化が3月の利上げ観測を大きく後退させるものにはならないとみられ、むしろ、11月は予想外の雇用減少であったことから、改善した際には、景気の先行き懸念後退とポジティブに捉えられる公算。",
+            "26年の日経平均株価は4年連続で年間上昇率が10％以上となる見込みである。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "米連邦準備制度理事会（FRB）は直近12月8-9日に開催されたFOMCで0.25ポイントの追加利上げを決定した",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/fisco/business/fisco-0009340020261226007?page=2"
+              ]
+            },
+            {
+              "fact": "雇用の悪化が3月の利上げ観測を大きく後退させるものにはならないとみられ、むしろ、11月は予想外の雇用減少であったことから、改善した際には、景気の先行き懸念後退とポジティブに捉えられる公算。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/article/fisco/business/fisco-0009340020261226007?page=2"
+              ]
+            },
+            {
+              "fact": "26年の日経平均株価は4年連続で年間上昇率が10％以上となる見込みである。",
+              "source_urls": [
+                "https://es.tradingview.com/news/fisco:73ff948af8457:0/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-26"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "club_roster_staff",
+      "title": "石川 裕大、宇都宮ブレックスでプレーすることになった",
+      "summary": "期限付移籍期間が満了し、宇都宮ブレックスでプレーすることになった 石川 裕大は背番号15、ポジションPG、身長176cm／体重75kg 選手のコメント ブレックスファンの皆さま、お久しぶりです。",
+      "section_id": "brex",
+      "category": "宇都宮ブレックス",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "operational_status_change",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-302ef1453873-2026-12-28.html",
+        "sources": [
+          {
+            "label": "utsunomiyabrex.com",
+            "url": "https://www.utsunomiyabrex.com/loan/2026-27_15_3/"
+          }
+        ],
+        "summary": "期限付移籍期間が満了し、宇都宮ブレックスでプレーすることになった 石川 裕大は背番号15、ポジションPG、身長176cm／体重75kg 選手のコメント ブレックスファンの皆さま、お久しぶりです。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "期限付移籍期間が満了し、宇都宮ブレックスでプレーすることになった",
+            "石川 裕大は背番号15、ポジションPG、身長176cm／体重75kg",
+            "選手のコメント ブレックスファンの皆さま、お久しぶりです。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "期限付移籍期間が満了し、宇都宮ブレックスでプレーすることになった",
+              "source_urls": [
+                "https://www.utsunomiyabrex.com/loan/2026-27_15_3/"
+              ]
+            },
+            {
+              "fact": "石川 裕大は背番号15、ポジションPG、身長176cm／体重75kg",
+              "source_urls": [
+                "https://www.utsunomiyabrex.com/loan/2026-27_15_3/"
+              ]
+            },
+            {
+              "fact": "選手のコメント ブレックスファンの皆さま、お久しぶりです。",
+              "source_urls": [
+                "https://www.utsunomiyabrex.com/loan/2026-27_15_3/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "club_roster_staff",
+      "title": "宇都宮ブレックス、マスコット「ブレッキー」の来場イベントを開催",
+      "summary": "宇都宮ブレックスのマスコット「ブレッキー」が来場し、マグニー＆ブレッキーの写真撮影会を開催 写真撮影会の開催時間は12:45～13:05、場所は1階エントランスのドリンクブース前 募集人数は40組（1組4名まで）で、申込締切は1月31日（日）23:59、当選発表は2月3日（水）17:00",
+      "section_id": "brex",
+      "category": "宇都宮ブレックス",
+      "source_published_date": "2026-12-28",
+      "topic_value_class": "event_result_or_outcome",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-1c9d52198328-2026-12-28.html",
+        "sources": [
+          {
+            "label": "shigalakes.com",
+            "url": "https://shigalakes.com/news/detail/id=25995"
+          }
+        ],
+        "summary": "宇都宮ブレックスのマスコット「ブレッキー」が来場し、マグニー＆ブレッキーの写真撮影会を開催 写真撮影会の開催時間は12:45～13:05、場所は1階エントランスのドリンクブース前 募集人数は40組（1組4名まで）で、申込締切は1月31日（日）23:59、当選発表は2月3日（水）17:00",
+        "summary_basis": {
+          "confirmed_facts": [
+            "宇都宮ブレックスのマスコット「ブレッキー」が来場し、マグニー＆ブレッキーの写真撮影会を開催",
+            "写真撮影会の開催時間は12:45～13:05、場所は1階エントランスのドリンクブース前",
+            "募集人数は40組（1組4名まで）で、申込締切は1月31日（日）23:59、当選発表は2月3日（水）17:00"
+          ],
+          "fact_sources": [
+            {
+              "fact": "宇都宮ブレックスのマスコット「ブレッキー」が来場し、マグニー＆ブレッキーの写真撮影会を開催",
+              "source_urls": [
+                "https://shigalakes.com/news/detail/id=25995"
+              ]
+            },
+            {
+              "fact": "写真撮影会の開催時間は12:45～13:05、場所は1階エントランスのドリンクブース前",
+              "source_urls": [
+                "https://shigalakes.com/news/detail/id=25995"
+              ]
+            },
+            {
+              "fact": "募集人数は40組（1組4名まで）で、申込締切は1月31日（日）23:59、当選発表は2月3日（水）17:00",
+              "source_urls": [
+                "https://shigalakes.com/news/detail/id=25995"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-28"
+          ]
+        }
+      }
+    }
+  ],
+  "coverage_manifest": {
+    "contract_version": "2026-07-11.02",
+    "date": "2026-12-28",
+    "collection_completed_at_jst": "2026-12-28T13:29:20+09:00",
+    "collection_mode": "web_evidence_plus_review",
+    "evidence_sha256": "fbf34ea3394f62d10eb84113978bb5a21b5d9740eea4cd4a4bf7c577da40db62",
+    "editor_contract_sha256": "d6c3ebf3edf97dd3dff4a22b78881bb748af6ce2d29e7417f703b37f53bce819"
+  },
+  "pending_editorial_events": [
+    {
+      "category": "OpenAI",
+      "request_id": "openai-01-206c2c0ee6788574",
+      "event_id": "g003",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-01-206c2c0ee6788574",
+      "event_id": "g001",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"OpenAI、EIM1モデルの安全監視を無効化する内部セキュリティインシデントを公表\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"OpenAIは12月23日の更新で、従業員が実験のソフトウェアを意図的に変更して安全性監視を削除したと述べた。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-03-a5694c82ab62d6d0",
+      "event_id": "g008",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-03-a5694c82ab62d6d0",
+      "event_id": "g009",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-03-a5694c82ab62d6d0",
+      "event_id": "g011",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"OpenAI、東京・ソウルでAIデバイス向けハードウェアマーケティング職を募集\", \"reasons\": [\"unsupported_summary_point\", \"unknown_topic_value\"], \"unsupported_facts\": [\"スクリーンレスのドーナツ型スマートスピーカーはジョニー・アイブの監督の下で設計され、予想価格は300～400ドル、発表は2027年に延期され、2027年3～4月に発売される見込みです\"], \"unsupported_point_indexes\": [3], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f03\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-04-b5983863219074b8",
+      "event_id": "g015",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "Honda",
+      "request_id": "honda-01-793aaa1f4d7dafec",
+      "event_id": "g002",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "Honda",
+      "request_id": "honda-01-793aaa1f4d7dafec",
+      "event_id": "g006",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"ホンダ、日産のEVバッテリーベンチャーへの出資を要請、日産株保有と連動させる方針\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"Nissanは来年、債務関連費用約6000億円（約37億ドル）と自動車事業からの継続的な資金流出に直面しており、2月に新事業計画を発表する前に、資本と技術支援の確保に全力を挙げている。\"], \"unsupported_point_indexes\": [2], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "Honda",
+      "request_id": "honda-01-793aaa1f4d7dafec",
+      "event_id": "g007",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {\"g007\": [\"e005:f01\"]}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"オリックス・福良GMが今季限りで退団、本田・日高氏が事業運営部へ\", \"reasons\": [\"corporate_subject_unconfirmed\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "F1",
+      "request_id": "f1-01-7617330fb6f67334",
+      "event_id": "g003",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "F1",
+      "request_id": "f1-01-7617330fb6f67334",
+      "event_id": "g005",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"ホンダ・レーシング 渡辺康治社長 2027年1月1日付で退任\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "F1",
+      "request_id": "f1-01-7617330fb6f67334",
+      "event_id": "g004",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"岩佐歩夢、2027年スーパーGT・GT500でトヨタ／GRに移籍\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e007:f07\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "F1",
+      "request_id": "f1-02-38457927b0c26243",
+      "event_id": "g007",
+      "reason": "segmented review: incomplete or ungrounded segmented summary"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-02-e002761f52b0e991",
+      "event_id": "g002",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g002\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g002\", \"title\": \"SpaceX、Falcon 9で27基のStarlink V2 Mini衛星を打ち上げ、ブースターの10回目の飛行を達成\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 4, \"text\": \"Falcon 9 Targets 27 Starlink Satellites After Dec. 23 Abort Priya Anand Updated Dec 26, 2026 · 15 min read Image: SpaceX SpaceX is trying again.\", \"reason\": \"no_material_fact_after_normalization\"}, {\"point\": 17, \"text\": \"Spacex Stay in the Loop Join 27,000+ Tesla owners who get our tips first — plus 10% OFF Keep Reading SpaceX SpaceX Rebuilds Starbase Pad 1 Flame Diverter and Launch Mount Dec 27, 2026 · 3 min read Energy & Battery Tesla Targets March 2027 to Launch Retail Electricity Plans in Great Britain Dec 27, 2026 · 3 min read AI & Robotics SpaceX Is Training 3.6T Model in 20 Days on 220k GB300s With Custom C/C++ Stack Dec 25, 2026 · 5 min read Buyer’s Guide Tesla Model Y Mud Flaps Fitment Guide (2020–2027)\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f62\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-03-a18ab019850728f1",
+      "event_id": "g005",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "SpaceX",
+      "request_id": "spacex-03-a18ab019850728f1",
+      "event_id": "g006",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"SpaceX、Falcon 9で27基のStarlink衛星を打ち上げ成功\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"SpaceXは、バンデンバーグ宇宙軍基地から27個のスターリンク衛星を打ち上げるため、12月26日（土曜日）をターゲットとしている。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "日本経済",
+      "request_id": "japan_economy-01-6310b4eadbbeb714",
+      "event_id": "g005",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g005\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g005\", \"title\": \"SMBC日興・丸山氏、円高局面で週内に160円まで上昇余地を指摘\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-01-392f0829e1fafd43",
+      "event_id": "g009",
+      "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-01-392f0829e1fafd43",
+      "event_id": "g003",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"ベトナム、中北部LNGハブの拠点となるブンアンLNG港湾貯蔵基地に着工\", \"reasons\": [\"macro_subject_relevance\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-03-3374f8f745f2c6de",
+      "event_id": "g012",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"トランプ大統領、対中AIアクセス制限法案に署名へ、中国は報復を警告\", \"reasons\": [\"macro_subject_relevance\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-04-8f7adc1366d48939",
+      "event_id": "g014",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g014\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g014\", \"title\": \"中国は米国の輸出管理法案の署名が国際的な産業およびサプライチェーンに混乱をもたらすリスクがあると警告した\", \"reasons\": [\"unsupported_title\", \"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-05-16fcd85a4624719c",
+      "event_id": "g017",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g017\", \"title\": \"三ツ知、インド工場を移転拡張し生産能力を3倍に\", \"reasons\": [\"repeated_public_summary_punctuation\"]}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "アジア経済",
+      "request_id": "asia-06-bf702adc328f82a4",
+      "event_id": "g019",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g019\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g019\", \"title\": \"Semtech、Tower Semiconductorと複数年の契約を締結しAIデータセンター向けシリコンゲルマニウム製造能力を確保\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    }
+  ],
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 6件、Honda 3件、F1 4件、SpaceX 3件、日本経済 1件、アジア経済 6件。"
+}
