@@ -7456,7 +7456,9 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
         if isinstance(source, dict)
     ]
     snapshots = RegisteredSourceSnapshots()
+    from night_signal_media import collect as collect_public_media
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as executor:
+        media_future = executor.submit(collect_public_media, flat_sources, issue_date, snapshots, sys.modules[__name__])
         news_futures = [
             executor.submit(fetch_news, category, issue_date)
             for category in contracts
@@ -7486,6 +7488,13 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
         fetched.extend(record for future in index_futures for record in future.result())
         fetched.extend(record for future in rss_futures for record in future.result())
         news_results = [future.result() for future in news_futures]
+        media_rows, media_report = media_future.result()
+        known = {(r["category"], r["url"]) for r in fetched}
+        for row in media_rows:
+            key = (row["category"], row["url"])
+            if key not in known:
+                fetched.append(row)
+                known.add(key)
     records_by_category: dict[str, list[dict[str, Any]]] = {
         str(category["label"]): [] for category in contracts
     }
@@ -7532,7 +7541,7 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
             issue_date, checked_at, evidence_contract.bundle_sha256(evidence_path), traces,
         ))
         diagnostics.write(state_dir / "collection_efficiency.json", {
-            **efficiency, "evidence_sha256": evidence_contract.bundle_sha256(evidence_path),
+            **efficiency, "public_media": media_report, "evidence_sha256": evidence_contract.bundle_sha256(evidence_path),
         })
     return {
         **efficiency,
