@@ -204,6 +204,9 @@ ROUTINE_STRATEGY_OVERVIEW_RE = re.compile(
     re.I,
 )
 ENTERTAINMENT_ARTIFACT_RE = re.compile(
+    r"芸能事務所|芸能プロダクション|アイドルグループ|グループ活動|"
+    r"(?:メンバー|所属歌手|アーティスト).{0,36}(?:再契約|専属契約)|"
+    r"\b(?:entertainment agency|record label|boy band|girl group|K[- ]pop|Starship Entertainment)\b|"
     r"(アルバム|楽曲|シングル|歌手|シンガー|リイシュー|映画|ドラマ|"
     r"\b(?:album|song|singer|reissue|music video)\b)",
     re.I,
@@ -7845,6 +7848,13 @@ def self_test() -> None:
         "2099-01-02",
     ):
         fail("SpaceX entertainment-name collision reached the Editor")
+    for title in ("グループ活動継続、STARSHIPと再契約", "メンバー全員がStarshipと再契約",
+                  "Artists renew contracts with Starship Entertainment"):
+        if not record_is_low_importance_routine({"label": "SpaceX"}, title, {}, "2099-01-02"):
+            fail("agency or music contract passed as space industry news")
+    if record_is_low_importance_routine({"label": "SpaceX"}, "SpaceXが衛星打ち上げを発表",
+                                       {"excerpt": "芸能事務所が衛星を使った配信を計画。"}, "2099-01-02"):
+        fail("concrete space context lost to an entertainment mention")
     if record_is_low_importance_routine(
         {"label": "SpaceX"},
         "SpaceXがStarshipの飛行試験を開始",
