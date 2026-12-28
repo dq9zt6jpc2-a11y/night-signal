@@ -5503,6 +5503,7 @@ def enrich_discovered_record(
         return best_partial
 
     candidates: dict[str, tuple[int, str, str, str]] = {}
+    tested_urls = set()
     for query in article_search_queries(record, original_title):
         remaining=12 if start_deadline is None else min(12,start_deadline-monotonic())
         if remaining<1:
@@ -5549,9 +5550,22 @@ def enrich_discovered_record(
             current = candidates.get(candidate_url)
             if current is None or candidate[0] > current[0]:
                 candidates[candidate_url] = candidate
+        # Spend the remaining deadline on an exact publisher hit before
+        # another search. A title match never substitutes for verified facts.
+        if new_policy and candidates:
+            best = max(candidates.values())
+            if best[1] not in tested_urls and best[2].strip() == original_title.strip():
+                tested_urls.add(best[1])
+                hit = resolve_candidates([best])
+                if hit and actual_article_body(hit):
+                    note("lookup.exact_body_verified")
+                    return {**hit, "body_recovery_attempted": True, "body_recovery_deferred": False}
+                if hit:
+                    partial = hit
     if not candidates:
         note("lookup.no_matching_publisher_candidate")
-    result=resolve_candidates(sorted(candidates.values(), reverse=True)) or record
+    remaining_hits = [v for u, v in candidates.items() if u not in tested_urls]
+    result=resolve_candidates(sorted(remaining_hits, reverse=True)) or record
     # A second broad search may discover a new original URL, but the same
     # failed source/body must not trigger identical HTTP work on every pass.
     return {**result,"body_recovery_attempted":True,
@@ -7639,7 +7653,31 @@ def collect_evidence(issue_date: str) -> dict[str, Any]:
     }
 
 
+def check_exact_body_lookup():
+    from unittest.mock import patch
+    title = "OpenAI announces new research model"
+    original = {"title": title, "url": "https://news.google.com/item",
+                "publisher_url": "https://example.org", "article_body_policy": ARTICLE_BODY_POLICY_V2}
+    def feed(path):
+        return (f"<rss><item><title>{title}</title><link>https://example.org/{path}</link></item></rss>".encode(), "", "")
+    for ready, count in ((True, 1), (False, 3)):
+        responses = [None, {"full": ready}, {"full": True}]
+        with patch.dict(globals(), {
+                "article_search_queries": lambda *_: ["a","b","c"],
+                "article_result_matches": lambda *_: True,
+                "category_identity_ok": lambda *_: True,
+                "candidate_matches_publisher": lambda *_: True,
+                "actual_article_body": lambda x: x["full"]}), \
+             patch(__name__+".request_bytes", side_effect=[feed("a"),feed("a"),feed("z")]) as search, \
+             patch(__name__+".article_record_from_candidate", side_effect=responses) as fetch:
+            result = enrich_discovered_record({"label":"OpenAI"}, original)
+            assert result["full"] and search.call_count == count
+            urls = [call.args[3] for call in fetch.call_args_list]
+            assert len(urls) == len(set(urls)) == (2 if ready else 3)
+
+
 def self_test() -> None:
+    check_exact_body_lookup()
     horizons = [{"purpose": "horizon", "watch_topic_ids": [], "locale": {"id": lang}}
                 for lang in ("en-US", "ko-KR", "ko-KR", "vi-VN")]
     outcomes = [(i, [], {"slot_state": "search_unavailable" if i else "checked"})
