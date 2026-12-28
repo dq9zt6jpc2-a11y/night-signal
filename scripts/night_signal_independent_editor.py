@@ -459,6 +459,43 @@ def staged_review(infer, message, event, reserve, feedback="", *, segment_cache=
     return plan
 
 
+def resume_guidance(reason, event_id):
+    """Use only known validation codes for a single, bound retry. Keep raw audit intact."""
+    try:
+        report = json.loads(reason)
+    except (ValueError, TypeError):
+        return reason
+    if not isinstance(report, dict) or report.get("missing_event_ids") != [event_id]:
+        return reason
+    rejected = report.get("rejected_items")
+    if not isinstance(rejected, list) or len(rejected) != 1 or not isinstance(rejected[0], dict):
+        return reason
+    item = rejected[0]
+    if item.get("event_id") != event_id or any(report.get(k) for k in (
+            "conflicting_event_ids", "missing_source_fact_ids_by_event", "unpublishable_items")):
+        return reason
+    if any(item.get(k) for k in ("invalid_source_fact_ids", "uncovered_source_fact_ids")):
+        return reason
+    rules = {
+        "unsupported_summary_point": "Rebuild points from cited sentences only. Separate actors, dates and quantities; do not translate units.",
+        "invalid_summary_point": "Use a complete material sentence with its exact supporting fact IDs for each point.",
+        "unknown_topic_value": "Copy a literal allowed_topic_value_classes value.",
+        "unsupported_title": "Write the headline last using only claims in supported points.",
+        "summary_repetition": "State each fact once without losing distinct facts.",
+        "insufficient_facts": "Check all required facts and their conditions against the source.",
+        "repeated_public_summary_punctuation": "Use a single Japanese sentence terminator.",
+        "macro_subject_relevance": "Identify the economy directly affected, not just the publisher location or comparison country.",
+        "corporate_subject_unconfirmed": "Verify the legal entity and its role, not just a shared name.",
+        "f1_subject_or_importance": "Verify a concrete F1 implication; distinguish other racing series.",
+        "historical_announcement_as_new": "Distinguish the original announcement date from later coverage.",
+        "unchanged_previous_issue_copy": "Compare the decision and result with previous updates before asserting novelty.",
+    }
+    codes = item.get("reasons")
+    if not isinstance(codes, list) or not codes or not all(isinstance(k, str) and k in rules for k in codes):
+        return reason
+    return " ".join(k + ": " + rules[k] for k in dict.fromkeys(codes))
+
+
 def bounded_editor_attempt(call, reserve_retry, reserve_length=None):
     """A transport error and a rejected draft need different recovery actions."""
     seen = set()
@@ -1290,7 +1327,7 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                                  "supports a new material event in this category. Check previous_updates, "
                                  "the actual subject and the source date; use a justified exclusion when "
                                  "appropriate. Otherwise repair the supported event, retaining all required "
-                                 "facts. Do not exclude merely to avoid a validation failure. Diagnostics: " + prior)
+                                 "facts. Do not exclude merely to avoid a validation failure. Diagnostics: " + resume_guidance(prior, event_id))
                 try:
                     if was_truncated:
                         feedback = extra or resume_feedback
