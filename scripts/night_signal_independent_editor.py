@@ -90,6 +90,9 @@ def expand_compact_review(raw, event):
         points = []
         for point in item["points"]:
             # Both encodings carry the same explicit references. Validate every ID below.
+            if (isinstance(point, dict) and set(point) == {"text", "source_fact_ids"}
+                    and isinstance(point["source_fact_ids"], list)):
+                point = [point["text"], *point["source_fact_ids"]]
             if isinstance(point, list) and len(point) == 2 and isinstance(point[1], list):
                 point = [point[0], *point[1]]
             if (not isinstance(point, list) or len(point) < 2 or
@@ -457,6 +460,69 @@ def staged_review(infer, message, event, reserve, feedback="", *, segment_cache=
                     raise SegmentShapeError("incomplete or ungrounded segmented summary")
             item["points"].extend([cache[keys[handle]], *refs] for handle, refs in handles.items())
     return plan
+
+
+def pending_guidance(review, old, current):
+    """Recover diagnostics only, never decisions or article text from a pending draft."""
+    for field in ("contract", "issue_date", "evidence_sha256"):
+        if not old.get(field) or old[field] != review.get(field):
+            return {}
+    for field in ("contract", "issue_date", "policy", "editor_contract_sha256"):
+        if old.get(field) != current.get(field):
+            return {}
+    def contexts(packet):
+        result = {}
+        for req in packet["requests"]:
+            payload = req["payload"]
+            for event in payload["events"]:
+                key = req["request_id"], event["id"]
+                result[key] = None if key in result else (
+                    req["category"], req.get("quality_route"),
+                    {k:v for k,v in payload.items() if k != "events"}, event)
+        return result
+    before, after = contexts(old), contexts(current)
+    hints, seen = {}, set()
+    for part in review["responses"]:
+        for event in part["response"]["events"]:
+            key = part["request_id"], event["event_id"]
+            if key in seen:
+                hints.pop(key, None)
+                continue
+            seen.add(key)
+            if (not before.get(key) or before[key] != after.get(key)
+                    or event.get("decision") != "pending_validation"):
+                continue
+            reason = event.get("reason")
+            if not isinstance(reason, str):
+                continue
+            if reason.startswith("each point needs Japanese text"):
+                hints[key] = "Use [Japanese sentence, exact fact ID, ...] from this event only."
+            elif reason.startswith("every submitted fact repeats a previous issue"):
+                hints[key] = "Check prior coverage and isolate genuinely new facts before publishing."
+            else:
+                data = reason.removeprefix("segmented review: ")
+                guidance = resume_guidance(data, key[1])
+                if guidance != data:
+                    hints[key] = guidance
+                    continue
+                # A rejected point may also leave required facts uncovered.
+                # Pass only identifiers present in this exact event, never free text.
+                try:
+                    report = json.loads(data)
+                    item, = report["rejected_items"]
+                    missing = item.pop("uncovered_source_fact_ids", None)
+                except (ValueError, TypeError, KeyError, AttributeError):
+                    continue
+                allowed = {ref for row in before[key][-1]["evidence"]
+                           for ref in re.findall(r"\[(e[0-9]+:f[0-9]+)\]", row.get("body", ""))
+                           if ref.partition(":")[0] == row["id"]}
+                if (isinstance(missing, list) and missing
+                        and all(isinstance(ref, str) and ref in allowed for ref in missing)):
+                    reduced = json.dumps(report)
+                    guidance = resume_guidance(reduced, key[1])
+                    if guidance != reduced:
+                        hints[key] = guidance + " Also verify uncovered facts: " + ", ".join(missing)
+    return hints
 
 
 def resume_guidance(reason, event_id):
@@ -1089,6 +1155,8 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                 and published_review.get("contract") == packet["contract"]
                 and (published_dir / "editor_packet.json").is_file()
                 and (published_dir / "editor_packet.json").read_bytes() == packet_path.read_bytes()):
+            for ref, hint in pending_guidance(published_review, packet, packet).items():
+                prior_errors.setdefault(ref, hint)
             for part in published_review["responses"]:
                 for event in part["response"]["events"]:
                     if event.get("decision") != "pending_validation":
@@ -1106,6 +1174,8 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                 or revision.sha(packet_path) != manifest["revision_sha256"]["editor_packet.json"]
                 or digest != manifest["revision_sha256"]["evidence.json"]):
             raise ValueError("revision source packet or accepted review changed")
+        for ref, hint in pending_guidance(old_review, old_packet, packet).items():
+            prior_errors.setdefault(ref, hint)
         revision_events = revision.exact_reusable_events(old_packet, old_review, packet)
         diagnostics.write(trial / "v3_revision_work_plan.json", {
             "issue_date": issue_date, "evidence_sha256": digest,

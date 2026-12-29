@@ -1,0 +1,45 @@
+"""Offline regression for bound retry diagnostics."""
+import unittest
+from copy import deepcopy
+import json
+import night_signal_independent_editor as ed
+
+
+class Retry(unittest.TestCase):
+    def setUp(self):
+        self.event = dict(id="g1", evidence=[dict(id="e1", body="[e1:f01] 本文")])
+        self.packet = dict(issue_date="2026-12-29", contract="test", evidence_sha256="a",
+                           requests=[dict(request_id="r",category="test",payload=dict(events=[self.event]))])
+        self.reason = dict(missing_event_ids=["g1"], rejected_items=[
+            dict(event_id="g1", title="DO NOT COPY", reasons=["unsupported_title"],
+                 uncovered_source_fact_ids=["e1:f01"])])
+        self.row = dict(event_id="g1",decision="pending_validation",reason=json.dumps(self.reason))
+        self.review = dict(self.packet,responses=[dict(request_id="r",response=dict(events=[self.row]))])
+
+    def hints(self, packet=None):
+        return ed.pending_guidance(self.review,self.packet,packet or self.packet)
+
+    def test_context(self):
+        hint = self.hints()[("r","g1")]
+        self.assertIn("e1:f01",hint)
+        self.assertNotIn("DO NOT COPY",hint)
+        changed = deepcopy(self.packet)
+        changed["requests"][0]["payload"]["events"][0]["evidence"][0]["body"] += "変更"
+        self.assertEqual(self.hints(changed),{})
+        self.assertEqual(self.hints(dict(self.packet, policy="new")), {})
+        self.review["responses"] *= 2
+        self.assertEqual(self.hints(), {})
+
+    def test_wrong_reference(self):
+        self.row["reason"] = self.row["reason"].replace("e1:f01","e2:f01")
+        self.assertEqual(self.hints(), {})
+
+    def test_point_format(self):
+        def convert(point):
+            return ed.expand_compact_review(dict(items=[dict(points=[point])]),self.event)
+        point = dict(text="本文", source_fact_ids=["e1:f01"])
+        self.assertEqual(convert(point),convert(["本文","e1:f01"]))
+        for bad in (dict(point,evidence_ids=["e2"]),dict(point,source_fact_ids=["e2:f01"]),
+                    dict(point,source_fact_ids=[])):
+            with self.assertRaises(ed.RecoverableReviewError):
+                convert(bad)
