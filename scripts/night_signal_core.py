@@ -5248,6 +5248,14 @@ ARTICLE_INLINE_AD_V2 = re.compile(
 def clean_extracted_body_v2(body: str) -> str:
     """Remove specific publisher boilerplate without truncating after inline ads."""
     body = strip_subscription_access_tail(body)
+    # Remove only complete engagement widgets. Keep surrounding reporting,
+    # including genuine audience numbers, and never edit sealed facts.
+    body = re.sub(
+        r"\bCombined views\s+[\d,.]+[kmb]?\s+\d+\s+Sources?\s*,\s*"
+        r"first seen\s+\d+\s*(?:[smhdw]|minutes?|hours?|days?|weeks?)\s+ago\b"
+        r"(?:\s+[\d,.]+[kmb]?\s+likes?\b)?[。]?",
+        " ", body, flags=re.I,
+    )
     # Apply on acquisition, not against previously sealed evidence.
     chrome = dated_news_list_tail(body)
     if chrome is not None:
@@ -6071,6 +6079,8 @@ def finalize_discovery_checks(
         if original_url:
             enriched_by_url[original_url] = record
     body_index=body_resolution_index(records) if lossless_fact_policy(issue_date) else {}
+    # A later headline alias cannot supersede an already resolved body.
+    enriched_by_url.update(body_index)
     for check in checks:
         if check["slot_state"] == "search_unavailable":
             continue
@@ -6182,7 +6192,6 @@ def candidate_source_recovery_specs(category, issue_date, records, checks, *, al
         if not hosts and not alternate:
             continue
         topic_ids=sorted(group["topics"])
-        topic=topic_ids[0] if topic_ids else ""
         query=event_probe_query(group["title"])
         if not query:
             continue
@@ -6192,7 +6201,7 @@ def candidate_source_recovery_specs(category, issue_date, records, checks, *, al
             continue
         locale={"hl":"ja","gl":"JP","ceid":"JP:ja"} if re.search(r"[\u3040-\u30ff\u3400-\u9fff]",group["title"]) else {"hl":"en","gl":"US","ceid":"US:en"}
         spec={"query_id":query_id,
-            "purpose":"watch_topic" if topic else "horizon","watch_topic_ids":[topic] if topic else [],
+            "purpose":"watch_topic" if topic_ids else "horizon","watch_topic_ids":topic_ids,
             "provider":"google_news_rss" if alternate else "bing_rss",
             "fallback_provider":"bing_rss" if alternate else "google_news_rss","channel":"web","locale":locale,
             "source_recovery_original_urls":sorted(group["urls"])}

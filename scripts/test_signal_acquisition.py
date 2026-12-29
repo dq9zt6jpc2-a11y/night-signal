@@ -1,0 +1,42 @@
+"""Offline source acquisition invariants."""
+import unittest
+from unittest.mock import patch
+import night_signal_core as core
+
+
+class Recovery(unittest.TestCase):
+    def test_same_lead_one_probe_all_topics(self):
+        rows = [dict(url="https://example.org/"+t, watch_topic_ids=[t],
+                     title="Honda Aston Martin engine development and FIA regulations")
+                for t in ("fia_regulation_development", "honda_aston_pu")]
+        checks = [dict(material_urls=[r["url"] for r in rows])]
+        for alternate in (False, True):
+            def build(previous):
+                return core.candidate_source_recovery_specs(
+                    {"label":"F1"}, "2026-12-29", rows, previous, alternate=alternate)
+            spec, = build(checks)
+            self.assertEqual(spec["watch_topic_ids"], ["fia_regulation_development", "honda_aston_pu"])
+            self.assertEqual(spec["source_recovery_original_urls"], checks[0]["material_urls"])
+            self.assertEqual(build(checks + [spec]), [])
+
+    def test_widget_only(self):
+        widget = "Combined views 1.5M 3 Sources , first seen 4d ago "
+        self.assertEqual(core.clean_extracted_body_v2(widget*2+"728 likes。"), "")
+        prose = "Combined views reached 1.5M after 4 days."
+        self.assertEqual(core.clean_extracted_body_v2(widget+prose), prose)
+
+    def test_alias_order(self):
+        body = dict(url="b", original_discovery_url="a", title="verified")
+        stub = dict(url="a", title="empty")
+        with patch.object(core, "actual_article_body", lambda r: r is body), patch.object(
+                core, "record_evidence_depth", lambda title,r: "body" if r is body else "none"):
+            for rows in ([body,stub],[stub,body]):
+                check = dict(slot_state="searched", material_urls=["a","b","c"],
+                             relevant_result_count=3, material_candidate_count=3, evidence_summary="")
+                core.finalize_discovery_checks([check],rows,issue_date="2026-12-29")
+                self.assertEqual(check["resolved_candidate_count"],2)
+                self.assertEqual(check["unresolved_body_urls"],["c"])
+
+
+if __name__ == "__main__":
+    unittest.main()
