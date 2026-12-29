@@ -1001,6 +1001,10 @@ When two independent body sources support it, optionally add to an item:
 "evidence_ids":["e001","e002"]}. Separate inference from confirmed facts.
 If analysis cannot be supported, omit it; never delay or weaken the verified news.
 """
+    if issue_date >= "2026-12-30":
+        instructions += ("\nFor each required fact retain rates, percentage-point changes and power "
+                         "with the actor, period, direction and units in the cited point. "
+                         "Do not substitute another metric or confuse MW with MWh.")
     compact_policy = inference_policy(packet["policy"])
     tasks = [
         (req["request_id"], event, json.dumps({

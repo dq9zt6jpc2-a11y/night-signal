@@ -6804,6 +6804,48 @@ def normalize_analysis_block(
     )
 
 
+def measured_values(text):
+    """Preserve rates, percentage points and power, including equivalent SI scales."""
+    from decimal import Decimal
+    text = unicodedata.normalize("NFKC", text)
+    values = set()
+    for m in re.finditer(
+        r"(?<![\d.])(\d+(?:,\d{3})*(?:\.\d+)?)\s*"
+        r"(percentage\s+points?\b|%ポイント|パーセントポイント|basis\s+points?\b|bps\b|"
+        r"%|percent(?:age)?\b|パーセント|[kMGT]W(?![a-zA-Z時])|キロワット|メガワット|ギガワット|テラワット)",
+        text, re.I,
+    ):
+        n = Decimal(m[1].replace(",", ""))
+        unit = m[2].lower()
+        if "point" in unit or "ポイント" in unit:
+            values.add(("pp", n))
+        elif unit.startswith("b"):
+            values.add(("pp", n / 100))
+        elif unit in {"%", "percent", "percentage", "パーセント"}:
+            values.add(("rate", n))
+        elif m[2] != "mW" and not text[m.end():].startswith(("時", "アワー")):
+            prefix = unit[0]
+            scale = dict(k=-3,m=0,g=3,t=6,キ=-3,メ=0,ギ=3,テ=6)
+            values.add(("MW", n * Decimal(10) ** scale[prefix]))
+    return values
+
+
+def missing_measurements(required, points):
+    """A shared entity, date or citation alone cannot prove a quantity was conveyed."""
+    missing = set()
+    for fact in required:
+        needed = measured_values(fact["text"])
+        if not needed:
+            continue
+        for text, evidence, refs, _ in points:
+            if fact["evidence_id"] in evidence and (
+                    fact["id"] in refs or source_fact_covered_by_summary(fact["text"], text)):
+                needed.difference_update(measured_values(text))
+        if needed:
+            missing.add(fact["id"])
+    return missing
+
+
 def source_fact_covered_by_summary(source_fact: str, summary_point: str) -> bool:
     """Verify that a cited source-fact id is actually represented in the copy."""
     source_numbers = numeric_claims(source_fact)
@@ -7204,6 +7246,11 @@ def normalize_result(
                 for represented in represented_texts
             )
         )
+        # Keep sealed editions reproducible. New issues use the existing
+        # missing-fact repair and full validation, without extra retry slots.
+        if issue_date >= "2026-12-30":
+            covered_source_fact_ids.difference_update(missing_measurements(
+                required_facts_by_event.get(item_event_id, []), point_values))
         facts = point_texts
         summary = " ".join(facts)
         invalid_support_quotes = [
