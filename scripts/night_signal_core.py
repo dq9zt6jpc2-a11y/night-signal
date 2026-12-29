@@ -6107,6 +6107,8 @@ def finalize_discovery_checks(
             check["slot_state"] = "searched_no_results"
         elif check["material_candidate_count"] == 0:
             check["slot_state"] = "searched_no_material_results"
+        elif check.get("unresolved_body_urls"):
+            check["slot_state"] = "searched_unresolved"
         elif resolved:
             check["slot_state"] = "searched_resolved"
         else:
@@ -6148,11 +6150,23 @@ def discovery_gaps(specs, results, required_locales=()):
     return retry
 
 
+def pending_source_index(checks, covered):
+    """One open item per URL across searches, with every originating topic."""
+    pending = {}
+    for check in checks:
+        urls = check.get("unresolved_body_urls", check.get("material_urls", []))
+        for url in urls:
+            if url and url not in covered:
+                pending.setdefault(url, set()).update(check.get("watch_topic_ids", []))
+    return pending
+
+
 def candidate_source_recovery_specs(category, issue_date, records, checks, *, alternate=False):
     if not lossless_fact_policy(issue_date):
         return []
     covered=body_resolution_index(records)
-    wanted = {str(url) for check in checks for url in check.get("material_urls", [])}
+    pending = pending_source_index(checks, covered)
+    wanted = set(pending)
     # Recovery results and redirects can introduce a qualifying lead without
     # preserving the first RSS result's material_urls membership.
     for record in records:
@@ -6182,6 +6196,8 @@ def candidate_source_recovery_specs(category, issue_date, records, checks, *, al
         if publisher and publisher!="news.google.com":
             by_title[key]["publishers"].add(publisher)
         by_title[key]["topics"].update(str(topic) for topic in record.get("watch_topic_ids",[]) if topic in profiles)
+        for url in urls & wanted:
+            by_title[key]["topics"].update(t for t in pending.get(url, ()) if t in profiles)
         by_title[key]["urls"].update(urls & wanted)
     specs=[]
     for key,group in sorted(by_title.items()):
@@ -6224,13 +6240,12 @@ def coverage_tail_specs(category, issue_date, records, checks):
     attempts = {c.get("query_id") for c in checks}
     queries = {c.get("query") for c in checks}
     gaps = {}
-    for c in checks:
-        for url in c.get("material_urls", []):
-            if url in covered or url not in by_url:
-                continue
-            for tid in c.get("watch_topic_ids", []):
-                if tid in topics:
-                    gaps.setdefault(tid, set()).add(url)
+    for url, origins in pending_source_index(checks, covered).items():
+        if url not in by_url:
+            continue
+        for tid in origins:
+            if tid in topics:
+                gaps.setdefault(tid, set()).add(url)
     specs = []
     for tid, urls in sorted(gaps.items()):
         qid = "coverage-tail:" + tid

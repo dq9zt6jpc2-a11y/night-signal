@@ -292,6 +292,32 @@ def _require(condition: bool, message: str) -> None:
         raise EvidenceContractError(message)
 
 
+def recovery_mapping(check, topics):
+    """Shared provenance is allowed only for a bounded recovery of known URLs."""
+    urls = check.get("source_recovery_original_urls")
+    return (str(check.get("query_id", "")).startswith(("source-recovery:", "alternate-source:"))
+            and bool(topics) and len(set(topics)) == len(topics)
+            and isinstance(urls, list) and bool(urls)
+            and all(isinstance(u, str) and normalized_host(u) for u in urls))
+
+
+def resolution_debt(check):
+    """Return original URLs still owed. A different article never pays this debt."""
+    if not any(k in check for k in ("body_resolution_state", "unresolved_body_urls",
+                                    "unresolved_body_candidate_count", "body_resolved_candidate_count")):
+        return None  # historical headline-only contract
+    missing = check.get("unresolved_body_urls")
+    total = check["material_candidate_count"]
+    _require(isinstance(missing, list) and all(isinstance(u, str) and u for u in missing)
+             and len(set(missing)) == len(missing) <= total
+             and check.get("body_resolved_candidate_count") == total - len(missing)
+             and check.get("unresolved_body_candidate_count") == len(missing)
+             and check.get("body_resolution_state") == (
+                 "unresolved" if missing else "resolved" if total else "no_material_candidates"),
+             f"inconsistent body evidence: {check.get('query_id')}")
+    return missing
+
+
 def validate_bundle(
     bundle: dict[str, Any],
     issue_date: str,
@@ -421,6 +447,7 @@ def validate_bundle(
         )
         horizon_searched = False
         unresolved_queries: list[str] = []
+        outstanding = {}
         targeted_query_hosts: dict[str, set[str]] = {}
         topic_resolution = {
             topic: {"material_candidates": 0, "resolved_candidates": 0}
@@ -443,7 +470,7 @@ def validate_bundle(
                 f"{label} discovery_checks[{index}] has invalid watch topics",
             )
             _require(
-                (purpose == "watch_topic" and len(check_topics) == 1)
+                (purpose == "watch_topic" and (len(check_topics) == 1 or recovery_mapping(check, check_topics)))
                 or (purpose == "horizon" and not check_topics),
                 f"{label} discovery_checks[{index}] has an invalid purpose mapping",
             )
@@ -499,24 +526,23 @@ def validate_bundle(
             )
             checked_discovery_channels.add(str(channel))
             if check_state != "search_unavailable":
-                checked_topics.update(str(topic) for topic in check_topics)
+                # A shared follow-up cannot replace independent topic searches.
+                if len(check_topics) == 1:
+                    checked_topics.update(str(topic) for topic in check_topics)
                 horizon_searched = horizon_searched or purpose == "horizon"
                 locale = check.get("locale")
                 if purpose == "horizon" and isinstance(locale, dict) and locale.get("id"):
                     checked_horizon_locales.add(str(locale["id"]))
-            if int(check["material_candidate_count"]) and not int(
-                check["resolved_candidate_count"]
-            ):
-                unresolved_queries.append(str(check.get("query_id", index)))
-            if purpose == "watch_topic":
-                topic = str(check_topics[0])
-                topic_resolution[topic]["material_candidates"] += int(
-                    check["material_candidate_count"]
-                )
-                topic_resolution[topic]["resolved_candidates"] += int(
-                    check["resolved_candidate_count"]
-                )
-
+            debt = resolution_debt(check)
+            qid = str(check.get("query_id", index))
+            for url in debt or ():
+                outstanding.setdefault(url, set()).add(qid)
+            if (debt or check_state == "search_unavailable"
+                    or (check["material_candidate_count"] and not check["resolved_candidate_count"])):
+                unresolved_queries.append(qid)
+            for topic in check_topics:
+                topic_resolution[topic]["material_candidates"] += int(check["material_candidate_count"])
+                topic_resolution[topic]["resolved_candidates"] += int(check["resolved_candidate_count"])
         seed_sources = registry_categories.get(label, [])
         seed_urls = {
             str(source.get("url"))
@@ -617,6 +643,7 @@ def validate_bundle(
             "discovery_checks": len(discovery_checks),
             "unresolved_queries": unresolved_queries,
             "topic_resolution": topic_resolution,
+            "pending_body_sources": {u: sorted(ids) for u, ids in sorted(outstanding.items())},
             "editor_coverage_gaps": editor_coverage_gaps,
         }
         totals["source_checks"] += len(source_checks)

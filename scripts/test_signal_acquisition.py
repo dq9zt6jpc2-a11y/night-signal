@@ -2,6 +2,7 @@
 import unittest
 from unittest.mock import patch
 import night_signal_core as core
+import night_signal_evidence as evidence
 
 
 class Recovery(unittest.TestCase):
@@ -36,6 +37,25 @@ class Recovery(unittest.TestCase):
                 core.finalize_discovery_checks([check],rows,issue_date="2026-12-29")
                 self.assertEqual(check["resolved_candidate_count"],2)
                 self.assertEqual(check["unresolved_body_urls"],["c"])
+                self.assertEqual(check["slot_state"],"searched_unresolved")
+                self.assertEqual(evidence.resolution_debt(check), ["c"])
+                with self.assertRaises(evidence.EvidenceContractError):
+                    evidence.resolution_debt(dict(check, unresolved_body_urls=[]))
+
+    def test_pending_is_per_original_not_per_query(self):
+        checks = [dict(material_urls=["a","b"], watch_topic_ids=["first"]),
+                  dict(unresolved_body_urls=["b"], watch_topic_ids=["second"])]
+        self.assertEqual(core.pending_source_index(checks, {"a":{}, "other":{}}),
+                         {"b":{"first","second"}})
+        self.assertEqual(core.pending_source_index(checks, {"a":{}, "b":{}}), {})
+
+    def test_shared_mapping_restricted_to_recovery(self):
+        check = dict(query_id="source-recovery:abc",
+                     source_recovery_original_urls=["https://example.org/news"])
+        self.assertTrue(evidence.recovery_mapping(check, ["a","b"]))
+        self.assertFalse(evidence.recovery_mapping(check, ["a","a"]))
+        self.assertFalse(evidence.recovery_mapping(dict(check,query_id="ordinary"), ["a","b"]))
+        self.assertFalse(evidence.recovery_mapping(dict(check,source_recovery_original_urls=[]), ["a","b"]))
 
 
 if __name__ == "__main__":
