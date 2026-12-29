@@ -2039,9 +2039,76 @@ def editor_source_fact_inventory(
 QUALIFIED_SUMMARY_FROM = "2026-12-30"
 
 
+def counterevidence(text):
+    """Identify explicit negative findings, not merely cautious adjectives."""
+    patterns = {
+        "causality_unproven": r"因果関係(?:は|が|を)?(?:未確認|不明|未確定|証明されていない|示せない|確認できない|立証されていない)|因果関係を示すものではない|(?:does not|did not|cannot) (?:prove|establish|demonstrate) (?:a )?causal(?:ity| relationship| link)|correlation (?:is not|does not imply) causation",
+        "replication_failed": r"再現(?:できなかった|に失敗|されなかった)|(?:failed|unable) to (?:replicate|reproduce) (?:the |these )?(?:findings?|results?|effect|study)",
+        "not_significant": r"(?:統計的に)?有意(?:な)?差(?:は|が|を)?(?:ない|なし|なかった|認められず|認められなかった)|統計的に有意ではな|not statistically significant|no statistically significant difference",
+    }
+    return {name for name, pattern in patterns.items() if re.search(pattern, text, re.I)}
+
+
+def measurement_transitions(text):
+    """Bind two ordered endpoints in one clause rather than a bag of numbers."""
+    text = unicodedata.normalize("NFKC", text)
+    unit = r"(?:%ポイント|%|パーセントポイント|パーセント|[kMGT]W(?![a-zA-Z時])|キロワット|メガワット|ギガワット|テラワット)"
+    value = r"\d+(?:,\d{3})*(?:\.\d+)?\s*" + unit
+    pairs = set()
+    for m in re.finditer(r"(?:\bfrom\s+("+value+r")\s+to\s+("+value+r")|("+value+r")\s*(?:から|→)\s*("+value+r"))", text, re.I):
+        left, right = (measured_values(v) for v in m.groups() if v is not None)
+        if len(left) == len(right) == 1:
+            a, b = next(iter(left)), next(iter(right))
+            if a[0] == b[0] and a != b:
+                pairs.add((a,b))
+    return pairs
+
+
+def signed_rates(text):
+    """Extract only directly attached movement verbs. Skip ambiguous ranges."""
+    text = unicodedata.normalize("NFKC", text)
+    rates = set()
+    for m in re.finditer(r"(?<![\d.])(\d+(?:\.\d+)?)\s*%(?!ポイント)", text):
+        prefix, suffix = text[:m.start()], text[m.end():]
+        if re.match(r"\s*(?:超|ほど|程度)?(?:下落|低下|減少|減|縮小)", suffix):
+            sign = -1
+        elif re.match(r"\s*(?:超|ほど|程度)?(?:上昇|増加|増|拡大)", suffix):
+            sign = 1
+        elif re.search(r"\b(?:fell|down|dropped|declined|decreased)\s+(?:by\s+)?$", prefix, re.I):
+            sign = -1
+        elif re.search(r"\b(?:rose|up|grew|increased|gained)\s+(?:by\s+)?$", prefix, re.I):
+            sign = 1
+        else:
+            continue
+        rates.add((float(m[1]), sign))
+    return rates
+
+
+def relation_defects(copy, cited, *, headline=False):
+    defects = set()
+    rates = set().union(*(signed_rates(t) for t in cited))
+    if any((v,-sign) in rates and (v,sign) not in rates for v,sign in signed_rates(copy)):
+        defects.add("reversed_rate")
+    src = set().union(*(measurement_transitions(t) for t in cited))
+    dst = measurement_transitions(copy)
+    if any((b,a) in src and (a,b) not in src for a,b in dst):
+        defects.add("reversed_baseline")
+    if not headline and src and not src <= dst:
+        defects.add("missing_ordered_change")
+    negative = set().union(*(counterevidence(t) for t in cited))
+    if not headline:
+        defects.update("missing_" + code for code in negative - counterevidence(copy))
+    asserted = re.search(r"が主因(?:だ|である|となった|と判明)|が原因(?:だ|である|となった|と判明)|因果関係(?:が確認された|を証明した)", copy)
+    if asserted and ("causality_unproven" in negative or not any(re.search(
+            r"主因|原因|起因|引き起こ|因果関係が確認|due to|caused by|because of|driven by|resulted in|led to|main driver",
+            t, re.I) for t in cited)):
+        defects.add("unsupported_causation")
+    return defects
+
+
 def binding_conditions(text):
     """High precision constraints, independent of title overlap or numeric rank."""
-    tags = set()
+    tags = counterevidence(text)
     if re.search(r"適用除外|適用対象外|適用されない|適用しない|対象から除外|規制対象外|規制の対象外|"
                  r"\b(?:is|are|remain|remains|will be) exempt from\b|\bdoes not apply to\b", text, re.I):
         tags.add("exception")
@@ -2058,8 +2125,8 @@ def binding_conditions(text):
 def qualification_defects(copy, cited, *, headline=False):
     """Never promote a proposed action or replace a conditional rule with an absolute."""
     source = " ".join(cited)
-    tags = binding_conditions(source)
-    defects = set()
+    tags = binding_conditions(source) - counterevidence(source)
+    defects = relation_defects(copy, cited, headline=headline)
     if tags and re.search(r"(?:全面|一律|例外なく)禁止(?!ではな|でな|せず|しな|を否定|とは異な)", copy):
         if not re.search(r"全面禁止する|一律禁止する|\boutright ban\b", source, re.I):
             defects.add("absolute_ban_unsupported")
@@ -2143,7 +2210,7 @@ def editor_required_source_facts(
                 continue
             if any(
                 state_contract.materially_same_fact(fact["text"], existing["text"])
-                and (issue_date < QUALIFIED_SUMMARY_FROM or not binding_conditions(fact["text"])
+                and (issue_date < QUALIFIED_SUMMARY_FROM or not (binding_conditions(fact["text"]) or measurement_transitions(fact["text"]))
                      or fact["text"] == existing["text"])
                 for existing in event_facts
             ):
@@ -2193,7 +2260,7 @@ def editor_required_source_facts(
             # event mandatory; other facts remain visible for editorial selection.
             for index, fact in enumerate(event_facts):
                 text = fact["text"]
-                if issue_date >= QUALIFIED_SUMMARY_FROM and binding_conditions(text):
+                if issue_date >= QUALIFIED_SUMMARY_FROM and (binding_conditions(text) or measurement_transitions(text)):
                     selected_indexes.add(index)
                 if state_contract.text_overlap(title,text)>=2 and (
                     MATERIAL_QUALIFIER_RE.search(text) or
@@ -7303,7 +7370,7 @@ def normalize_result(
             covered_source_fact_ids.difference_update(missing_measurements(
                 required_facts_by_event.get(item_event_id, []), point_values))
             for fact in required_facts_by_event.get(item_event_id, []):
-                if binding_conditions(fact["text"]) and not any(
+                if (binding_conditions(fact["text"]) or measurement_transitions(fact["text"])) and not any(
                     fact["id"] in refs and fact["evidence_id"] in ids
                     and not qualification_defects(text, [fact["text"]])
                     for text, ids, refs, _ in point_values

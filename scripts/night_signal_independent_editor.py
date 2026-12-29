@@ -1006,7 +1006,8 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                          "with the actor, period, direction and units in the cited point. "
                          "Do not substitute another metric or confuse MW with MWh. Preserve exemptions, "
                          "license requirements, approval conditions, legislative stage and reporting attribution "
-                         "in the same point as each cited claim.")
+                         "in the same point as each cited claim. Keep before/after values in order, preserve "
+                         "negative findings and failed replication, and never infer causality from sequence.")
     compact_policy = inference_policy(packet["policy"])
     tasks = [
         (req["request_id"], event, json.dumps({
