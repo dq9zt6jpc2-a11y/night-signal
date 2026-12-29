@@ -1,0 +1,3590 @@
+{
+  "contract": "codex-plus-editor-v2",
+  "issue_date": "2026-12-29",
+  "evidence_sha256": "98c3ed95fdcb634effdc95a0dce3745f96fc6525c26c52678dce28f19b58a45d",
+  "evaluation": {
+    "provider": "cloudflare-workers-ai",
+    "model": "@cf/zai-org/glm-4.7-flash"
+  },
+  "responses": [
+    {
+      "request_id": "openai-01-be1addb954b49c89",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、売上成長鈍化と第4四半期目標未達、IPO時期を2027年上半期へ延期",
+                "summary_points": [
+                  {
+                    "text": "OpenAIの年間換算売上高は今年夏に500億ドルに達した後、伸びが鈍化し、11月末時点で約500億ドルで、社内の第4四半期目標を約20%下回った。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f13",
+                      "e001:f15",
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIは上場目標を2027年上半期に修正した。",
+                    "source_fact_ids": [
+                      "e001:f03",
+                      "e001:f18",
+                      "e004:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIは6月にS-1登録届出書の草案を秘密裏に提出しており、直近の資金調達目標は最大200億ドル（約3.3兆円）、評価額1.25兆ドル（約203.2兆円）に引き下げられている。",
+                    "source_fact_ids": [
+                      "e001:f03",
+                      "e001:f04",
+                      "e001:f21",
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "第3四半期の営業損失は135億ドル（約2.2兆円）に達し、2030年までに約6,000億ドル（約97.5兆円）の計算基盤投資を計画する財務負担を反映している。",
+                    "source_fact_ids": [
+                      "e001:f05",
+                      "e001:f22",
+                      "e002:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIのブロックマン社長は従業員に対し、売上成長と運営効率をユーザー規模より優先すると表明した。",
+                    "source_fact_ids": [
+                      "e001:f06",
+                      "e001:f23",
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "競合のAnthropic（NASDAQ:ANT）は11月19日にNasdaqに上場し、評価額は約1.5兆ドル（約243.9兆円）。",
+                    "source_fact_ids": [
+                      "e001:f08",
+                      "e001:f29",
+                      "e002:f06"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ソフトバンクグループはOpenAIの約13%の株式を保有しており、OpenAI株価は関連ニュースに敏感に反応している。",
+                    "source_fact_ids": [
+                      "e001:f09",
+                      "e001:f32",
+                      "e001:f34",
+                      "e001:f35"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、クリスマスに数学リポジトリ更新とBSD予想に関する主張をX上で議論",
+                "summary_points": [
+                  {
+                    "text": "X上の投稿で、OpenAIのクリスマスの数学リポジトリ更新とBSD予想に関する主張が議論されている",
+                    "source_fact_ids": [
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "X上の投稿は議論と未確認の主張であり、確定した結果ではない",
+                    "source_fact_ids": [
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "合計視聴数は96.3K、3つのソース、最初の公開は1日前",
+                    "source_fact_ids": [
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-02-ffa39dc8ecddc4df",
+      "response": {
+        "events": [
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ChatGPTの統合により、Plusユーザー向けの機能制限とUXの回帰が報告される",
+                "summary_points": [
+                  {
+                    "text": "ChatGPTのチャットとワークの統合後、既存の会話が使用制限を超過すると使用不能になる",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02",
+                      "e001:f03",
+                      "e001:f04",
+                      "e001:f05",
+                      "e001:f06",
+                      "e001:f07",
+                      "e001:f08",
+                      "e001:f09",
+                      "e001:f10",
+                      "e001:f11",
+                      "e001:f12",
+                      "e001:f13",
+                      "e001:f14",
+                      "e001:f15",
+                      "e001:f16",
+                      "e001:f17",
+                      "e001:f18",
+                      "e001:f19",
+                      "e001:f20",
+                      "e001:f21",
+                      "e001:f22",
+                      "e001:f23",
+                      "e001:f24",
+                      "e001:f25",
+                      "e001:f26",
+                      "e001:f27",
+                      "e001:f28",
+                      "e001:f29",
+                      "e001:f30",
+                      "e001:f31",
+                      "e001:f32",
+                      "e001:f33",
+                      "e001:f34",
+                      "e001:f35",
+                      "e001:f36",
+                      "e001:f37",
+                      "e001:f38",
+                      "e001:f39",
+                      "e001:f40",
+                      "e001:f41",
+                      "e001:f42",
+                      "e001:f43",
+                      "e001:f44",
+                      "e001:f45",
+                      "e001:f46",
+                      "e001:f47",
+                      "e001:f48",
+                      "e001:f49",
+                      "e001:f50",
+                      "e001:f51",
+                      "e001:f52",
+                      "e001:f53",
+                      "e001:f54",
+                      "e001:f55",
+                      "e001:f56",
+                      "e001:f57",
+                      "e001:f58",
+                      "e001:f59",
+                      "e001:f60",
+                      "e001:f61",
+                      "e001:f62",
+                      "e001:f63",
+                      "e001:f64",
+                      "e001:f65",
+                      "e001:f66",
+                      "e001:f67",
+                      "e001:f68",
+                      "e001:f69",
+                      "e001:f70",
+                      "e001:f71",
+                      "e001:f72",
+                      "e001:f73",
+                      "e001:f74",
+                      "e001:f75",
+                      "e001:f76",
+                      "e001:f77",
+                      "e001:f78",
+                      "e001:f79",
+                      "e001:f80",
+                      "e001:f81",
+                      "e001:f82"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "GPT-5.6 Solモデルの削除とメッセージ編集機能の制限が、ユーザー体験の悪化を招いている",
+                    "source_fact_ids": [
+                      "e002:f03",
+                      "e002:f04",
+                      "e002:f05",
+                      "e002:f06",
+                      "e002:f07",
+                      "e002:f08",
+                      "e002:f09",
+                      "e002:f10",
+                      "e002:f11",
+                      "e002:f12",
+                      "e002:f13",
+                      "e002:f14",
+                      "e002:f15",
+                      "e002:f16",
+                      "e002:f17",
+                      "e002:f18",
+                      "e002:f19",
+                      "e002:f20",
+                      "e002:f21",
+                      "e002:f22",
+                      "e002:f23",
+                      "e002:f24",
+                      "e002:f25"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ChatGPTの最近の更新と機能の削除に関する正式な苦情として、仕事とチャットを統合することは私が提起したい理想ではなく、以下の懸念事項があります：1.",
+                    "source_fact_ids": [
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g004",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ClinicHub、美容・自由診療クリニック向けAI電話に「フルデュプレックス」方式を実装しGPT-Liveを採用",
+                "summary_points": [
+                  {
+                    "text": "zapathが美容クリニック向けAI電話にフルデュプレックス方式を実装した",
+                    "source_fact_ids": [
+                      "e004:f01"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "聞くと話すを同時に行い、相づちや割り込みにも対応した自然な会話を可能にした",
+                    "source_fact_ids": [
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "音声モデルにOpenAIの「GPT-Live」を採用し、設定画面から従来方式と切り替え可能",
+                    "source_fact_ids": [
+                      "e004:f03"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "cultural_or_audience_signal",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-03-d56f0e1382714241",
+      "response": {
+        "events": [
+          {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、金融向けChatGPTにLSEGデータと企業スクリーナー機能を追加",
+                "summary_points": [
+                  {
+                    "text": "OpenAIは金融機関向けの「ChatGPT for Financial Services」を更新し、LSEGの「I/B/E/S」データと「Company Screeners」機能を追加した。",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e001:f17",
+                      "e001:f32"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-04-4b98922d948fa29c",
+      "response": {
+        "events": [
+          {
+            "event_id": "g012",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "投資家がOpenAIの巨額評価額と収益成長の遅れを懸念し、IPO計画に疑義を呈す",
+                "summary_points": [
+                  {
+                    "text": "投資家は、Anthropicに先駆けてIPOを行うことや、収益の着実な成長を示す道筋を確立することに懸念を抱き始めている",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIは2027年頃に上場する際、1兆ドル超の評価額が見込まれているが、その数値は過去数ヶ月で徐々に下落傾向にある",
+                    "source_fact_ids": [
+                      "e001:f03",
+                      "e001:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "同社は11月に1.25兆ドルの評価額で新規資金調達を行い、当初求めていた1.4兆ドルの目標には届かなかった",
+                    "source_fact_ids": [
+                      "e001:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "しかし、その最大のライバルであるAnthropicは、現在公開企業となり、理論上の数字ではなく実際の財務諸表を報告しなければならず、同四半期の約170億ドルの収益は、同じように年換算するとOpenAIの収益を上回る。また、同時期に230億ドルの純損失を計上しており、黒字ではない。結局のところ、投資家は最終的に利益を上げることには好意的であり、特に公開に先を越され、市場シェアを着実に食い荒らす競合他社がいる場合にはそうである。",
+                    "source_fact_ids": [
+                      "e001:f17",
+                      "e001:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g009",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、自らヒューマノイドロボット開発に参入、サンフランシスコで採用を開始",
+                "summary_points": [
+                  {
+                    "text": "OpenAIが自らヒューマノイドロボット開発に参入し、サンフランシスコでソフト・ハードの大型採用を開始",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "cultural_or_audience_signal",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g006",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、第4四半期決算が目標を下回り現金燃焼額135億ドル、売上高成長鈍化",
+                "summary_points": [
+                  {
+                    "text": "OpenAIの第4四半期決算が社内目標を下回り、同AI研究所が135億ドル（約2.2兆円）の現金を燃焼したと報じられている。",
+                    "source_fact_ids": [
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "フィナンシャル・タイムズが、OpenAIの第4四半期決算が社内目標を下回り、同AI研究所が135億ドル（約2.2兆円）の現金を燃焼したと報じたことを受け、ネビウス・グループ、コアウィーブ、オラクルの株価は月曜日に下落した。",
+                    "source_fact_ids": [
+                      "e003:f03",
+                      "e003:f07"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIの売上高成長は、夏季に500億ドル（約8.1兆円）の年換算ランレートに達して以降鈍化しており、グレッグ・ブロックマン社長は従業員に対し、ユーザー数の増加よりも売上高成長と業務効率を優先すると伝えたと報じられている。",
+                    "source_fact_ids": [
+                      "e003:f04",
+                      "e003:f14"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIの2030年までに約6,000億ドル（約97.6兆円）の計算インフラ支出を計画しているにもかかわらず、直近四半期に135億ドル（約2.2兆円）の現金燃焼を記録した。",
+                    "source_fact_ids": [
+                      "e003:f13"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIのクラウドコンピューティング供給企業の株価は月曜日に下落した。",
+                    "source_fact_ids": [
+                      "e003:f06"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "ネビウスとコアウィーブはそれぞれ4%下落し、オラクルは3%下落した。",
+                    "source_fact_ids": [
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "ネビウス・グループ（NASDAQ: NBIS ）は前場取引で4%下落し91.58ドル（約1.5万円）となった一方、 コアウィーブ （NASDAQ:CRWV）は4%下落し54.69ドル（約8,900円）となった。",
+                    "source_fact_ids": [
+                      "e003:f08"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "市場前取引では下落幅がより大きく、コアウィーブとネビウスはそれぞれ5%超下落し、オラクルは3.6%下落していた。",
+                    "source_fact_ids": [
+                      "e003:f10"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "Cerebras Systemsは、OpenAIが前四半期に135億ドル（約2.2兆円）の現金を流出させ、第4四半期の売上目標を下回っているとの報道を受け、9%下落した。",
+                    "source_fact_ids": [
+                      "e006:f01"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIはCerebrasの第3四半期売上の34%、261億ドル（約4.2兆円）の受注残の大部分を占めている。",
+                    "source_fact_ids": [
+                      "e006:f02"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "Cerebrasが200億ドル（約3.3兆円）超と評価するOpenAIの750メガワット契約も、同社が契約済みの261億ドル（約4.2兆円）の売上の大部分を占めている。",
+                    "source_fact_ids": [
+                      "e006:f15"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "このエクスポージャーが重要なのは、OpenAIが2030年までに約6,000億ドル（約97.5兆円）の計算能力契約を賄うため、はるかに速い成長を必要としていると報じられているためだ。",
+                    "source_fact_ids": [
+                      "e006:f16"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "9月末時点で、Cerebrasには引き渡し待ちの契約済み売上が261億ドル（約4.2兆円）あり、経営陣はその大部分をOpenAI契約が占めるとしている。",
+                    "source_fact_ids": [
+                      "e006:f26"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "OpenAI向けの立ち上がりに関する次の手がかりは、来年初旬にCerebrasが第4四半期決算を発表する際に得られる。",
+                    "source_fact_ids": [
+                      "e006:f37"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "投資家は、同社の調整後売上指標である第4四半期のコア売上が、3.1億ドル（約500億円）から3.3億ドル（約540億円）のガイダンスの範囲内に収まるかどうかに注目している。",
+                    "source_fact_ids": [
+                      "e006:f39"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g007",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g008",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g010",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"OpenAI、Q4収益目標の42%遅れと2027年上期のIPO目論見が報じられる\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 4, \"text\": \"Combined views 70.7K 8 Sources , first seen 17d ago Combined views 70.7K 8 Sources , first seen 17d ago 728 likes。\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g011",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "segmented review: {\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"投資家はOpenAIのトランクルダー・ドル級IPO目標に対する「厳しい時期」を予見\", \"reasons\": [\"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-05-39cee2ddddf63ac0",
+      "response": {
+        "events": [
+          {
+            "event_id": "g016",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "Cerebras、OpenAI向け750MW契約の遅延を公表、土地・電力・建設が原因",
+                "summary_points": [
+                  {
+                    "text": "CerebrasはOpenAIとの750メガワットのコンピューティング容量契約で遅延しており、管理陣は遅延の原因が土地、電力、および建設そのものにあると説明している。",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e001:f04",
+                      "e001:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIはCerebrasとの「支払い義務を伴う契約」を締結し、750メガワットの容量を確保している。",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "遅延が90日を超えると、契約の一部をキャンセルできる権利が双方に与えられる。",
+                    "source_fact_ids": [
+                      "e001:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "CerebrasはOpenAI契約が既存の約261億ドルの未履行売上の大多数を占めている。",
+                    "source_fact_ids": [
+                      "e001:f12"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Cerebras株は過去1年間の最高値から約58%下落している。",
+                    "source_fact_ids": [
+                      "e001:f19"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Cerebrasは現金と短期投資が負債を上回っており、遅延によるキャンセルリスクに備えている。",
+                    "source_fact_ids": [
+                      "e001:f24"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g017",
+            "decision": "no_material_update",
+            "items": []
+          },
+          {
+            "event_id": "g013",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAIとAnthropic、複数州の検察総長が安全基準の低下を告発",
+                "summary_points": [
+                  {
+                    "text": "米国の複数州の検察総長が7名のAI研究者の証言を提出し、OpenAIとAnthropicがモデルのリリースを加速するために安全基準を低下させたと告発しました",
+                    "source_fact_ids": [
+                      "e004:f01"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "証言では、OpenAIの社員がモデルの安全性への影響を疑問視したために昇進を妨げられ、AnthropicのCEOは安全基準が「ヘアピンとテープ」でつぎはぎされていることを認めました",
+                    "source_fact_ids": [
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "両社は告発を否定しており、4州は独立した安全審査を要求するために裁判所の差し止め命令を求めています",
+                    "source_fact_ids": [
+                      "e004:f03"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g015",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g014",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "each point needs Japanese text and exact source fact IDs"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-06-cdbdaff46f566613",
+      "response": {
+        "events": [
+          {
+            "event_id": "g019",
+            "decision": "duplicate_previous_event",
+            "items": []
+          },
+          {
+            "event_id": "g018",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "メタプラネット、ビットコイン保有の約15%を売却可能に方針変更、10万BTC目標を撤回",
+                "summary_points": [
+                  {
+                    "text": "メタプラネットは保有分の約15%（約4億ドル相当）を売却できるよう投資方針を変更し、年末までの10万BTC保有目標を撤回した",
+                    "source_fact_ids": [
+                      "e002:f30"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g021",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、iPhone向けアプリのリアルタイムプレビューをCodex Cloudで開始",
+                "summary_points": [
+                  {
+                    "text": "OpenAIは12月28日、AIコーディングツールCodex CloudでiPhoneとiPadアプリのリアルタイムプレビューを提供すると発表した。",
+                    "source_fact_ids": [
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "この機能はChatGPT Plus、Pro、Businessユーザー向けで、AndroidやApple Watchは未対応。",
+                    "source_fact_ids": [
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "プレビューは一部SwiftUI機能に対応しており、ネイティブiOSアプリのビルド、署名、インストールにはMacとXcodeが必要。",
+                    "source_fact_ids": [
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g020",
+            "decision": "duplicate_previous_event",
+            "items": []
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-07-139f5ff5bf956e83",
+      "response": {
+        "events": [
+          {
+            "event_id": "g022",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "Mac用の無料音声アシスタント「flyhigh」がGitHubで公開",
+                "summary_points": [
+                  {
+                    "text": "Mac用の無料音声アシスタント「flyhigh」がGitHubで公開され、約220KBの軽量アプリとして提供されている",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f07",
+                      "e001:f21"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIのMac向け音声操作機能「Skydive」の無料代替として、Hiro DXBが開発した",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e001:f06",
+                      "e001:f18"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "macOS 11以降のIntel Macを含む古いMacでも動作し、グラフィックボードは不要",
+                    "source_fact_ids": [
+                      "e001:f20",
+                      "e001:f21",
+                      "e001:f26"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "画面のテキストを読み取る方式で動作し、Skydiveのライブ画面録画方式とは異なる",
+                    "source_fact_ids": [
+                      "e001:f24",
+                      "e001:f25"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "ユーザーがAIモデルを選択でき、自分のMac上で動作させることも可能",
+                    "source_fact_ids": [
+                      "e001:f15",
+                      "e001:f16",
+                      "e001:f31"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "送信、投稿、支払い、削除、インストールなどの操作前に確認を求める安全機能を備えている",
+                    "source_fact_ids": [
+                      "e001:f28",
+                      "e001:f29",
+                      "e001:f32"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Debianのセキュリティトラッカーは月曜日までにvimパッケージを脆弱としてリストしており、一部のサーバーとラップトップは配布の更新を待っている。 - Vim modeline脆弱性はファイルを開いたときにコマンドを実行する - CVE-2026-160591は修正されていないVimコマンド実行の欠陥 - 時間、音量、残りのバッテリー量などの単純なリクエストはAIに送信されないため、すぐに返される。",
+                    "source_fact_ids": [
+                      "e001:f14"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g023",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "honda-01-998bb2ec30720318",
+      "response": {
+        "events": [
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "HRC渡辺康治社長が2027年1月1日付で退任、二輪・四輪統合改革を振り返る",
+                "summary_points": [
+                  {
+                    "text": "HRCの渡辺康治社長が2027年1月1日付で退任する",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "渡辺社長は1987年にホンダに入社し、二輪・四輪レース部門の統合や北米のHPDをHRCに組み込む改革を進めた",
+                    "source_fact_ids": [
+                      "e001:f08",
+                      "e003:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "HRCは2026年からF1でアストンマーティンへのパワーユニット供給を開始している",
+                    "source_fact_ids": [
+                      "e001:f12",
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "渡辺社長は2020年のF1撤退を苦渋の決断とし、F1を辞めない仕組みや組織を作るために二輪・四輪レース部門をHRCに移管した",
+                    "source_fact_ids": [
+                      "e001:f15",
+                      "e001:f19",
+                      "e003:f06",
+                      "e003:f08"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "渡辺社長は退任後もホンダを離れず、F1とMotoGPの双方が表彰台争いへ戻る日を期待している",
+                    "source_fact_ids": [
+                      "e001:f28",
+                      "e003:f12"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ホンダ、GMとのEV「プロローグ」生産を12月末で終了、日産とのソフトウェア連携へ",
+                "summary_points": [
+                  {
+                    "text": "ホンダは電気SUV「プロローグ」の生産を2026年12月末をもって終了する。",
+                    "source_fact_ids": [
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "この決定はホンダとゼネラルモーターズ（GM）による約25年にわたる共同プロジェクトの終焉を意味する。",
+                    "source_fact_ids": [
+                      "e002:f03"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ホンダはGMや他のパートナーと新たな道を模索している。",
+                    "source_fact_ids": [
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ホンダは日産と次世代のソフトウェア定義型車両向けに、電子制御ユニット（ECU）と標準化されたソフトウェアシステムを共同開発する。",
+                    "source_fact_ids": [
+                      "e002:f20",
+                      "e002:f21"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g003",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e004:f01"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "honda-02-99973353afecfffe",
+      "response": {
+        "events": [
+          {
+            "event_id": "g004",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ホンダ、2021年に軽トラ市場から撤退。リアミッドシップ駆動方式の維持理由",
+                "summary_points": [
+                  {
+                    "text": "ホンダは2021年に軽トラの生産を終了し、軽トラ市場から撤退した。",
+                    "source_fact_ids": [
+                      "e001:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "ホンダ初の市販四輪車T360は、354ccの水冷直列4気筒DOHCエンジンを搭載し、最高出力30psを8500rpmで発生するスポーツカー顔負けの軽トラだった。",
+                    "source_fact_ids": [
+                      "e001:f08",
+                      "e001:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "T360は運転席の下にエンジンを大きく傾けて搭載し、その位置は前車軸よりも後方でフロントミッドシップだった。",
+                    "source_fact_ids": [
+                      "e001:f10",
+                      "e001:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "初代アクティは1977年に登場し、基本レイアウトとしてリアミッドシップを採用し続けた。",
+                    "source_fact_ids": [
+                      "e001:f04",
+                      "e001:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "スバルは1961年に発売された初代サンバーを、名車スバル360をベースに開発し、リアエンジン・リアドライブ（RR）方式を採用した。",
+                    "source_fact_ids": [
+                      "e001:f37"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "スバルは積載能力や耐久性を重視して4輪独立懸架を採用していた。",
+                    "source_fact_ids": [
+                      "e001:f44"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "スバルは2012年に軽自動車の自社生産を終了し、ホンダも2021年に軽トラ市場から撤退した。",
+                    "source_fact_ids": [
+                      "e001:f51"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ホンダ、二輪世界販売を2,210万台に拡大しインド向け大型投資を強化",
+                "summary_points": [
+                  {
+                    "text": "ホンダの二輪世界販売が2,210万台に拡大した",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "インドへの大型投資と今後の戦略を展開している",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "HMSI第四工場で二輪累計生産台数5億台記念式典が開催された",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "」2002年、カスタム派にも愛されたホンダ・トゥデイ【日本スクーター史】 2026/12/26 15:10 ADV160のポジションを調整！",
+                    "source_fact_ids": [
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-01-4ae85fac95283c85",
+      "response": {
+        "events": [
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "FIA、2027年F1規則でフロントウイングの許容たわみ量を厳格化",
+                "summary_points": [
+                  {
+                    "text": "2027年F1テクニカルレギュレーション第5および第C3.18.2条で、フロントウイング本体の対称荷重試験における最大許容たわみ量が15mmから10mmに変更された。",
+                    "source_fact_ids": [
+                      "e003:f02",
+                      "e003:f07"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "非対称荷重試験における許容たわみ量も20mmから15mmに引き下げられる。",
+                    "source_fact_ids": [
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "対称荷重試験ではフロントウイングの左右にそれぞれ1000N（約102kgf）の荷重を同時に加え、非対称荷重試験では片側に1000Nの荷重を加える。",
+                    "source_fact_ids": [
+                      "e003:f08"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "フロントウイングフラップの最大許容たわみ量は10mm、エンドプレートは7mmに据え置かれる。",
+                    "source_fact_ids": [
+                      "e003:f10"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "試験荷重そのものは2026年から変更されない。",
+                    "source_fact_ids": [
+                      "e003:f09"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "小型ターボの採用が裏目に出たフェラーリ 2026年のフェラーリF1マシン『SF-26』は、グリッド上でも屈指のシャシー性能を備えていると評価されていた。",
+                    "source_fact_ids": [
+                      "e002:f03"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "だから、ファクトリーのみんなにそれができない理由はないと思う」 「彼らはもっといい仕事をしてくれると思うし、来年からその面で僕たちに成果をもたらしてくれると全面的に信頼している」 SF-26の長所を生かした正常進化に期待 フェラーリは2026年のF1コンストラクターズランキングで2位を獲得したものの、最後の5戦で表彰台に上がったのは、メキシコGPでのハミルトンの2位だけだった。",
+                    "source_fact_ids": [
+                      "e002:f13"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g001",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-02-7464c668ed98dc24",
+      "response": {
+        "events": [
+          {
+            "event_id": "g004",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "レッドブルF1、シャシーとPUの技術責任者を長期契約で再契約",
+                "summary_points": [
+                  {
+                    "text": "レッドブルF1はシャシーとパワーユニットの両部門を率いる技術責任者を長期にわたって確保する契約延長を発表した",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "自社製パワーユニットで参戦した最初のシーズンに、レッドブルF1は序盤の苦戦を乗り越え、後半戦だけでグランプリ5勝とスプリント1勝を挙げた",
+                    "source_fact_ids": [
+                      "e002:f05"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "シャシーとパワーユニットの開発をさらに統合することで、レッドブルF1は継続的にレースでの勝利と世界選手権タイトルを争うことを目指す",
+                    "source_fact_ids": [
+                      "e002:f06"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ピエール・ワシェは、新風洞や製造設備への投資に加え、パワーユニット部門との連携強化が今後の開発を加速させると期待を寄せている",
+                    "source_fact_ids": [
+                      "e002:f15"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ベン・ホジキンソンは、ゼロから立ち上げたF1パワーユニット開発プロジェクトが初年度から勝利を挙げたことに誇りを示しつつ、最終目標は世界選手権タイトルの獲得にあると語った",
+                    "source_fact_ids": [
+                      "e002:f19"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ダイソー、F1マシンにロゴ掲出へ ホンダ・レーシングとパートナーシップ締結",
+                "summary_points": [
+                  {
+                    "text": "大創産業は16日、ホンダ・レーシングと「F1」を活用したパートナーシップに関する業務契約を結んだことを発表した。",
+                    "source_fact_ids": [
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "本パートナーシップでは、2026 FIA Formula One World Championshipにおいて、メキシコGP、ブラジルGP、ラスベガスGPの3大会を対象に、Hondaのパワーユニットを搭載するF1マシン「AMR26」へのDAISOブランドロゴの掲出を予定している。",
+                    "source_fact_ids": [
+                      "e003:f05"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "大創産業は今回のパートナーシップを通じて、「世界最高峰のモータースポーツであるF1のグローバルな発信力を活用し、お客さまとの新たな接点を創出するとともに、これまでにない価値の創造を目指します」と発表した。",
+                    "source_fact_ids": [
+                      "e003:f07"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "HRCは、グローバルに事業を展開する大創産業との協業を通じて、「日常の中でF1の魅力をより身近に感じていただける機会を創出し、新たなファンとの接点拡大につなげていきます」と発表した。",
+                    "source_fact_ids": [
+                      "e003:f08"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "「DAISO」ロゴを掲げたマシンのリバリーはメキシコGPにて披露される予定。",
+                    "source_fact_ids": [
+                      "e003:f10"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g003",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "each point needs Japanese text and exact source fact IDs"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-03-5da64e8f76f6284e",
+      "response": {
+        "events": [
+          {
+            "event_id": "g007",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"F1映画の続編が2029年完成を目指すとF1 CEOが発表\", \"reasons\": [\"historical_announcement_as_new\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f10\"]}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g006",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"岩佐歩夢、ホンダ／HRCからトヨタ／GRへ移籍\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-01-be7a692ed099f80b",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceX、Starshipフライト16で両段階回収に初成功、軌道投入とStarlink V3衛星展開を同時実現",
+                "summary_points": [
+                  {
+                    "text": "SpaceXはStarshipフライト16で軌道に到達し、24基の次世代Starlink V3衛星を展開した。",
+                    "source_fact_ids": [
+                      "e001:f05",
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Super HeavyブースターとShip宇宙船の両段階をローンチタワーのMechazillaアーム（「クレープスティック」）によってキャッチし、史上初の完全な軌道ロケットの両段階を1ミッションで回収した。",
+                    "source_fact_ids": [
+                      "e001:f06",
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXはStarshipが最終的に宇宙輸送コストを最大99%削減できると述べているが、最新の成功は目標達成の確認ではなく、その目標に向けた進捗を示している。",
+                    "source_fact_ids": [
+                      "e001:f10",
+                      "e001:f11",
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "しかしながら、同社の2.11兆ドルの市場価値は、投資家がその財務パフォーマンスが野心的な成長の期待を正当化できるかどうかを評価するにつき、評価に関する懸念を引き起こしている。",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "その仮定の下では、SpaceXは現在の市場価値を正当化するために、年間約1240億ドルの利益が必要となる。",
+                    "source_fact_ids": [
+                      "e001:f38"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "しかしながら、その野心は多くのウォール街の期待を上回り、いくつかの成功した実行に依存している。その一つの評価分析は、2031年までに12%の年間投資家のリターンと30倍の株価収益率を示唆している。",
+                    "source_fact_ids": [
+                      "e002:f14"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-02-88f01d9adabd532f",
+      "response": {
+        "events": [
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "欧州通信事業者、SpaceXの競争力に対抗するための統合を推進",
+                "summary_points": [
+                  {
+                    "text": "欧州の携帯電話事業者は44社に上り、米国や中国と比較して規模が小さく分散しているため、SpaceXのStarlinkと競争するには統合が必要である",
+                    "source_fact_ids": [
+                      "e001:f07",
+                      "e001:f08",
+                      "e002:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Ericssonの最高経営責任者Per Narvingerは、欧州の携帯電話事業者がSpaceXのStarlinkと競争するには統合が必要であると述べ、欧州の携帯電話市場は分割されすぎて競争力のあるネットワークを構築するコストを賄うことができないと主張している",
+                    "source_fact_ids": [
+                      "e001:f04",
+                      "e001:f05",
+                      "e002:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Narvinger氏は、欧州の携帯電話事業者が6GやAI駆動のネットワークを構築するための次の段階に対応するには、より大きなスケールを持つプレイヤーと競争できる必要があると指摘している",
+                    "source_fact_ids": [
+                      "e001:f04",
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Narvinger氏は、衛星通信事業者は「極めて大きなスケール」を持つとし、欧州の携帯電話事業者はそのようなスケールを持つプレイヤーと競争するには統合が必要であると論じている",
+                    "source_fact_ids": [
+                      "e001:f04",
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Narvinger氏は、欧州の携帯電話事業者が統合することで、より大きな顧客基盤を持ち、供給業者との交渉においてより強い立場を得られると述べている",
+                    "source_fact_ids": [
+                      "e001:f10",
+                      "e002:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Narvinger氏は、2027年1月1日から適用される新しい統合ガイドラインが、スケールのメリットをより重視するため、統合が容易になる可能性があると指摘している",
+                    "source_fact_ids": [
+                      "e001:f13",
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "欧州委員会は2026年12月7日に新しい統合ガイドラインを採用し、スケール、投資、レジリエンスの重要性をより重視するようになった",
+                    "source_fact_ids": [
+                      "e001:f13",
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ドイツテレコム、Orange、Telefónica、Vodafoneは2026年10月19日、EU衛星対携帯電話スペクトルの共同入札を検討する非拘束の覚書に署名した",
+                    "source_fact_ids": [
+                      "e001:f33",
+                      "e002:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "EU通信相は、2GHz衛星バンドを3等分し、EU外の入札者に開放されるのは1つのみとすることを支持した",
+                    "source_fact_ids": [
+                      "e001:f30",
+                      "e002:f12"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ドイツテレコムはすでに2026年3月にSpaceXと提携している",
+                    "source_fact_ids": [
+                      "e001:f27",
+                      "e001:f41"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "ドイツテレコム、Orange、Vodafone、Telefónicaは、SpaceXのStarlinkに対抗するEU衛星スペクトルの共同入札を早期に検討している",
+                    "source_fact_ids": [
+                      "e001:f41",
+                      "e002:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ソフトバンク、SpaceXとStarlink Mobile V2の活用契約を締結",
+                "summary_points": [
+                  {
+                    "text": "ソフトバンクは、SpaceXと次世代衛星「Starlink Mobile V2」の活用に関して契約を締結したと発表しました。",
+                    "source_fact_ids": [
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "Starlink Mobile V2は、衛星とダイレクトで通信することで、地上波圏外エリアでも快適なデータ通信や音声通話が可能になる。",
+                    "source_fact_ids": [
+                      "e003:f06"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "ソフトバンクは2026年4月から「Softbank Starlink Direct」を提供しており、Starlink Mobileの第一世代衛星を活用している。",
+                    "source_fact_ids": [
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "Starlink Mobile V2のスループット性能は、現行の第1世代衛星と比較して約20倍である。",
+                    "source_fact_ids": [
+                      "e003:f08"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "また、料金体系もわかりませんが、サービスが開始されれば、もう電波で困ることはほとんどなくなりそうです。",
+                    "source_fact_ids": [
+                      "e003:f08"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "cultural_or_audience_signal",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g004",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ベトナムでStarlink Mini 2の出荷開始、価格は半額に",
+                "summary_points": [
+                  {
+                    "text": "ベトナムではStarlink Miniの価格が50％引き下げられたばかりだが、SpaceXはデザインと電力面でいくつかのアップグレードを施した最初のMini 2デバイスの出荷を開始した。",
+                    "source_fact_ids": [
+                      "e004:f01"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g003",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-03-f9fdb411eee175c5",
+      "response": {
+        "events": [
+          {
+            "event_id": "g006",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"SpaceX、57日ぶりにバンデンバーグからFalcon 9でStarlink V2 Mini衛星27基を打ち上げ、軍事通信整備を加速\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\"], \"unsupported_facts\": [\"SpaceXは2026年12月18日にフロリダからAmazon Leo衛星を打ち上げ、23日にバンデンバーグでStarlinkの打ち上げを試みたが、航空機が危険区域に入ったため中止された。\"], \"unsupported_point_indexes\": [2], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-04-b93a113e6178e088",
+      "response": {
+        "events": [
+          {
+            "event_id": "g008",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceX、2026年最終打ち上げと2027年初頭の打ち上げを予定",
+                "summary_points": [
+                  {
+                    "text": "SpaceXはカリフォルニア州バンデンバーグ宇宙軍基地から2回のファルコン9打ち上げを予定している。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "12月29日に米宇宙軍の衛星を展開する任務が最終打ち上げとして計画されている。",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e001:f11",
+                      "e001:f12"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "1月2日には27基のスターリンク衛星を展開する任務が計画されている。",
+                    "source_fact_ids": [
+                      "e001:f14"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "カリフォルニア州の住民はサンタバーバラ郡などで打ち上げを観測できる。",
+                    "source_fact_ids": [
+                      "e001:f03",
+                      "e001:f16",
+                      "e001:f19"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g007",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ウクライナ、Starlinkを搭載した「Baton Superstar」ドローンの実用化を承認",
+                "summary_points": [
+                  {
+                    "text": "ウクライナ国防省が「Baton Superstar」ドローンの実用化を承認し、Starlink通信端末を搭載した無人機の供給を可能にした",
+                    "source_fact_ids": [
+                      "e002:f04",
+                      "e002:f07"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Baton Superstarは80キロメートルの飛行範囲、40キロメートルの戦術圏、55分の飛行時間、1.5キログラムのペイロードを備え、開発者はその主な利点として拡張された飛行範囲を挙げている",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f05"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "同ドローンは近い将来、Brave1 MarketとDOT-Chain Defenseプラットフォームで利用可能になる見込みである",
+                    "source_fact_ids": [
+                      "e002:f06"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-05-477c7482de7e5676",
+      "response": {
+        "events": [
+          {
+            "event_id": "g010",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g009",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f02, e001:f07, e001:f10, e001:f51"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-06-47b6620186342b21",
+      "response": {
+        "events": [
+          {
+            "event_id": "g011",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceX、Starshipの両段階回収を初めて成功、軌道投入とStarlink V3衛星展開を同時実現",
+                "summary_points": [
+                  {
+                    "text": "SpaceX、2026年12月21日にフロリダ州ボカチカのスターベースからスーパーヘビーロケットStarshipの16回目のテストフライトを打ち上げ、軌道に到達した。",
+                    "source_fact_ids": [
+                      "e001:f20"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "同フライトはStarshipが軌道に到達する3回目、運用ペイロードを運ぶ3回目、かつ両段階を回収する初のフライトであった。",
+                    "source_fact_ids": [
+                      "e001:f21"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "発射から約6分半後、Super Heavyブースターは打上げプラットフォームに戻り、塔の機械的な「つまみ」がそれに閉じ込められた。SpaceXは以前から古いバージョンのブースターを回収したことがあるが、これはVersion 3 Super Heavyの初回回収であった。",
+                    "source_fact_ids": [
+                      "e001:f22",
+                      "e001:f23"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Starshipの上段は軌道に到達した後、24基のStarlink V3衛星を展開した。",
+                    "source_fact_ids": [
+                      "e001:f25"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "約22.5時間後、上段は大気圏に再突入し、3基のRaptorエンジンで直立姿勢を保ちながらスターベースのアームに着陸し、史上初めて完全に再利用可能な軌道ロケットの両段階を1ミッションで回収した。",
+                    "source_fact_ids": [
+                      "e001:f26",
+                      "e001:f27"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "約22.5時間後に、12月22日の火曜日、上段は地球の大気圏に再突入し、Starbaseへと誘導して戻った。",
+                    "source_fact_ids": [
+                      "e001:f25"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Rocket Labは12月23日の水曜日の午前0時16分に、週の2つのミッションの最初の1つを打ち上げた。",
+                    "source_fact_ids": [
+                      "e001:f29"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g012",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceX、AI関連収益の急拡大と軌道上コンピューティング施設への投資計画",
+                "summary_points": [
+                  {
+                    "text": "SpaceXは2026年第3四半期の売上高を271億ドルとし、AI関連収益は全収益の半分以上を占めた",
+                    "source_fact_ids": [
+                      "e002:f03",
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "同四半期の資本支出は196億ドルに達し、そのうち164億ドルがスーパー知能部門向け",
+                    "source_fact_ids": [
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "スーパー知能部門の収入は第1四半期の8億1800万ドルから第3四半期の76億ドルに増加し、営業損失から営業利益に転換",
+                    "source_fact_ids": [
+                      "e002:f08"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXはAIインフラ向けに数十億ドル規模のデータセンター投資を拡大し、最終的には軌道上のコンピューティング施設を建設する長期計画を持っている",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f02",
+                      "e002:f10",
+                      "e002:f12"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは2026年第4四半期の資本支出を350億ドルから400億ドルの範囲で見込んでいる",
+                    "source_fact_ids": [
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g013",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceX、カリフォルニアからフロンティア9を打ち上げ、アリゾナで観測可能に",
+                "summary_points": [
+                  {
+                    "text": "SpaceXは、フロンティア9ロケットをカリフォルニア州サンタバーバラ郡のヴァンデンバーグ宇宙軍基地の4E発射複合施設から打ち上げる予定である",
+                    "source_fact_ids": [
+                      "e003:f10"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは、フロンティア9ロケットをカリフォルニア州南部から打ち上げ、低軌道にさらなるスターリンクインターネット衛星を運び込む予定である",
+                    "source_fact_ids": [
+                      "e003:f05"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは、来週火曜日の午後6時20分から10時20分の間に打ち上げる予定である",
+                    "source_fact_ids": [
+                      "e003:f06"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g014",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "japan_economy-01-68e1bb63eb300d2a",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "高市早苗政権の成長支援と消費減税が2027年の株価上昇基調を支える",
+                "summary_points": [
+                  {
+                    "text": "高市早苗政権は成長産業への政策支援や消費減税、金利上昇圧力の緩和を3本柱として掲げ、これらが2027年の日本株上昇基調を支えるとする見方が多い。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "地政学的リスクでドル円が急伸、有事のドル買いと円売りが優勢に",
+                "summary_points": [
+                  {
+                    "text": "2026年12月28日、トランプ米大統領がキューバの首都ハバナの軍事施設への攻撃を表明したことを受け、地政学的リスクが急浮上し、有事のドル買いと円売りが強まり、ドル円は162.91円付近まで急伸した",
+                    "source_fact_ids": [
+                      "e002:f21",
+                      "e002:f23"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ロンドン時間の薄商いの中で円売りが先行した後、トランプ米大統領のキューバ軍事施設攻撃表明により「有事のドル買い」が上乗せされ、ドル円は7月下旬以来の円安水準となる162.91円付近まで急伸した",
+                    "source_fact_ids": [
+                      "e002:f21",
+                      "e002:f23"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "米国の追加利上げ観測や為替介入への警戒感が高まる中、年末年始の薄商いによる相場急変に注意が必要である",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "2026年12月28日、ロンドン時間は英・加休場の薄商いの中、トランプ米大統領のキューバ軍事施設攻撃表明を受け、有事のドル買いと円売りが強まり162.911円と163円に迫った",
+                    "source_fact_ids": [
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "2026年12月28日、NY時間は過去最大の米11月貿易赤字やリスク回避の円買いで162.50円まで軟化したが、「質への逃避」のドル買いが再燃し162.70円レベルへ反発した",
+                    "source_fact_ids": [
+                      "e003:f04"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "2026年12月29日、アジア時間のドル円は162円後半で堅調に推移している",
+                    "source_fact_ids": [
+                      "e003:f06"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "外為どっとコム「外貨ネクストネオ」のデータによると、12月28日〜12月29日のドル円取引金額は前日比3148.8％増と急増し、ドル円の市場シェアは前日から54.6ポイント上昇し67.4％となった",
+                    "source_fact_ids": [
+                      "e003:f08",
+                      "e003:f11"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "ドル円の売ポジション（ショート）は前日比4.0％増加、買ポジション（ロング）は2.5％減少しており、売り優勢の構成となっている",
+                    "source_fact_ids": [
+                      "e003:f10",
+                      "e003:f15"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "トルコリラ円（TRY/JPY）のショートは前日比32.7％減少した一方、人民元円（CNH/JPY）のショートは18.8％増加した",
+                    "source_fact_ids": [
+                      "e003:f17"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "トレードで押さえるべき3つの実践ポイント 地政学的リスクのニュースが出た際、初動の値動きに慌てて飛び乗ると、上下に振り回されて損失を拡大させやすくなります。",
+                    "source_fact_ids": [
+                      "e002:f27"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "東証、米半導体輸出規制強化で警戒感、日経平均が6万円割れ",
+                "summary_points": [
+                  {
+                    "text": "東京証券取引所の週明け２８日午前の株式市場で、日経平均株価（２２５種）が続落し、一時４００円を超える下げ幅で節目の６万円を割った。",
+                    "source_fact_ids": [
+                      "e004:f01",
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "米議会で先端半導体や半導体製造装置の対中輸出規制を強化する包括法案が可決されたことを巡り、東京市場では人工知能（ＡＩ）市場の先行きへの不透明感が広がった。",
+                    "source_fact_ids": [
+                      "e004:f06"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "午前終値は前週末終値比２３５円４５銭安の６万０００９円５９銭。",
+                    "source_fact_ids": [
+                      "e004:f04"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "半導体検査装置大手のアドバンテストなどの関連銘柄が売られた。",
+                    "source_fact_ids": [
+                      "e004:f07"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "米国の半導体輸出規制の強化を巡る警戒感から関連銘柄の一部に売り注文が出た。",
+                    "source_fact_ids": [
+                      "e004:f03"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "japan_economy-02-dae3ba4b7292fa9f",
+      "response": {
+        "events": [
+          {
+            "event_id": "g007",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "フィリピン上院、日比新租税条約の批准を可決",
+                "summary_points": [
+                  {
+                    "text": "フィリピン上院は12月14日、日本との新たな租税条約の批准に同意する上院決議を賛成18票、反対0票で可決した。",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "新条約では、投資所得に対する課税について、持ち分保有割合が90％以上で、6カ月以上継続して保有する場合、配当に対する源泉地国での限度税率が現行の10％から5％に引き下げられる。",
+                    "source_fact_ids": [
+                      "e001:f08"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g006",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "2024年の新NISAを上回る家計の円売り、対外証券投資が過去最高ペース",
+                "summary_points": [
+                  {
+                    "text": "2024年の新NISA稼働後、家計の円売りとして投信経由の対外証券投資の動きが注目されている。",
+                    "source_fact_ids": [
+                      "e003:f06"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "1～11月合計では+11兆2701億円の買い越しとなっており、過去最高だった新NISA初年度の2024年（+11兆5069億円）を優に超えそうだ。",
+                    "source_fact_ids": [
+                      "e003:f08"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "米中間選挙における共和党大敗、米エヌビディアのジェンスン・フアンCEOの進退を巡る混乱などを受けて相場が大きく崩れた11月単月でも、+1兆437億円と5か月連続での1兆円超えの買い越しである。",
+                    "source_fact_ids": [
+                      "e003:f09"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "そこでは、半導体関連輸出にけん引されてきた輸出が前年比では失速しそうなこと、一方で原油の国家備蓄放出を行った今年と比べれば輸入は前年比で増加しそうなこと、そしてインバウンド需要に成熟化の兆しが見えつつあること、デジタル赤字は依然高止まりしそうなことなど、複数の面から貿易サービス赤字の拡大余地を議論した。",
+                    "source_fact_ids": [
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g005",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "each point needs Japanese text and exact source fact IDs"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-01-68887d2bf5cf4ac3",
+      "response": {
+        "events": [
+          {
+            "event_id": "g004",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "中国、米半導体規制への対抗策としてレアアース・AI部品輸出制限を検討",
+                "summary_points": [
+                  {
+                    "text": "中国政府はレアアースの輸出規制強化やAI関連部品の輸出制限、外国企業への制裁を対抗策として検討している。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f07",
+                      "e001:f08",
+                      "e001:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "中国はリン化インジウムの輸出規制の対象に加えており、主要材料の供給面でのカードとしても利用する可能性がある。",
+                    "source_fact_ids": [
+                      "e001:f10"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "関連ニュース 米国のキューバ攻撃、中国の中南米戦略に試練 政策・政治（中央） 経済・統計 ( 2026/12/29 11:57 ) インドが中国製PCB加工工具に反ダンピング関税、最大17％ 政策・政治（中央） 産業・企業 電子・半導体 ( 2026/12/29 09:45 ) 米AI輸出新規制、トランプ氏の対中政策転換余地縮小へ＝著名アナリスト 政策・政治（中央） 産業・企業 電子・半導体 ( 2026/12/28 11:12 ) 中国：太陽光発電など生産能力調整へ、27年も工業安定成長を重視 政策・政治（中央） 経済・統計 ( 2026/12/28 10:30 ) トランプ氏が半導体輸出規制強化法案に署名へ、「拒否権は行使せず」 政策・政治（中央） 電子・半導体 ( 2026/12/25 11:04 ) 中国：仮想通貨マイニング規制対象を明確化、専用機器の製造・販売も 政策・政治（中央） 経済・統計 ( 2026/12/24 11:42 ) 安徽・陽産古楼 お知らせ 2026-12-01 年末年始休刊のお知らせ 2026-09-15 国慶節休刊のお知らせ 2026-07-28 お盆休刊のお知らせ 一覧を見る 人気のニュース 1 半導体業界コラム：2027年の中国半導体産業展望、国産化進展と5つのボトルネック 2 中国：7nmの壁に挑む中国AIチップ、華為・中芯連合の実力 3 中国：福建福州港の自動車RORO輸出、年間10万台を初突破 4 中国：「双11」化粧品、天猫の上位10枠に海外勢9つ 5 AI需要でアジアPCB産業の競争激化、中日韓で世界生産額6割超へ 人気の産業レポート 1 中国：電子(26年5月） 2 中国：鉄道(26年10月） 3 中国：家電(26年10月） 4 アジア電子・半導体ウィークリー20261120 5 《Basic》亜州ビジネス自動車20261019。",
+                    "source_fact_ids": [
+                      "e001:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "中国がヒューマノイドの制御・AI学習ソフトを輸出規制へ",
+                "summary_points": [
+                  {
+                    "text": "中国はヒューマノイドの完成品の輸出を自由としつつ、動作制御やAI学習システムなど4種類のソフトウェアと10種類の核心技術の輸出に政府の許可を求める規制を導入する。",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "韓国の産業通商資源部の調査によると、韓国の大学13校におけるヒューマノイドの中国製ハードウェアの割合は92.3％に達し、動作制御ソフトウェアの米国製依存度は84.6％である。",
+                    "source_fact_ids": [
+                      "e002:f14"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "韓国政府は2030年までにヒューマノイド産業の育成に2兆3000億ウォンを投入し、中核部品の国産化率を現在の45％から80％に引き上げる計画を打ち出している。",
+                    "source_fact_ids": [
+                      "e002:f19"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米国のAI半導体規制に伴い、中国のレアアース輸出制限懸念でニューヨーク株式市場でレアアース株が急騰",
+                "summary_points": [
+                  {
+                    "text": "米国の対中AI半導体輸出規制法案の発効を控え、中国がレアアース輸出制限を拡大するとの懸念が高まり、ニューヨーク株式市場でレアアース関連株が急騰した",
+                    "source_fact_ids": [
+                      "e003:f01",
+                      "e003:f04",
+                      "e003:f05"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "Critical Metalsは19.39%上昇の3.51ドル、USA Rare Earthは13.13%上昇の6.90ドルで取引を終えたが、MP Materialsは1.28%の上昇にとどまった",
+                    "source_fact_ids": [
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "中国は磁石用レアアース精製の91%、焼結永久磁石生産の94%を掌握しており、供給途絶が起きれば電気自動車のモーターや風力発電機の生産に打撃が及ぶとみられる",
+                    "source_fact_ids": [
+                      "e003:f03",
+                      "e003:f15"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "国際エネルギー機関（IEA）によると、2024年の世界の磁石用レアアース採掘で中国が占める割合は60%だったが、精製段階では91%、焼結永久磁石の生産では94%にまで跳ね上がる",
+                    "source_fact_ids": [
+                      "e003:f14",
+                      "e003:f16"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "USA Rare Earthは12月、1株5.42ドルで普通株約5,535万株を発行し3億ドル（約490億円）を調達する契約を発表した",
+                    "source_fact_ids": [
+                      "e003:f23"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ベトナム、購買力平価GDPでタイを抜きASEAN2位に、IMFが2026年8.4％成長予測",
+                "summary_points": [
+                  {
+                    "text": "ベトナムは東南アジア諸国連合（ASEAN）加盟国でインドネシアに次ぐ2位、アジアでは9位となり、タイは10位に後退する。",
+                    "source_fact_ids": [
+                      "e004:f01"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "購買力平価でベトナム2兆600億USD、タイ1兆9,800億USD",
+                    "source_fact_ids": [
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "IMFは2026年のベトナムの経済成長率を8.4％と予測する。",
+                    "source_fact_ids": [
+                      "e004:f04"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "名目GDPではタイが依然先行、2028年に逆転予測",
+                    "source_fact_ids": [
+                      "e004:f06",
+                      "e004:f08",
+                      "e004:f09"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "タイの潜在成長率は2.7〜2.8％に低下、構造課題が重荷",
+                    "source_fact_ids": [
+                      "e004:f11",
+                      "e004:f17",
+                      "e004:f18"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "タイは約6,157億USDにとどまる見通しである。",
+                    "source_fact_ids": [
+                      "e004:f09"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "タイ経済、ベトナムに迫られる 2年以内にGDP逆転の可能性",
+                    "source_fact_ids": [
+                      "e004:f27"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-02-9a48737804be2d66",
+      "response": {
+        "events": [
+          {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "トランプ氏、AI半導体輸出規制法案「署名しない」が成立は容認",
+                "summary_points": [
+                  {
+                    "text": "トランプ米大統領は27日、先端半導体や半導体製造装置の中国向け輸出規制を強化する「2026年輸出管理近代化法案」について、署名はしないものの成立は容認すると表明した。",
+                    "source_fact_ids": [
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "議会が可決した法案は、大統領が日曜日を除く10日以内に署名も拒否権の行使もしなければ、大統領の署名なしで成立する。",
+                    "source_fact_ids": [
+                      "e004:f11"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "トランプ氏は自身のSNSで、法案は中国との関係を損なうと警告し、わが国とその国家安全保障にとってあまりにも危険だと指摘した。",
+                    "source_fact_ids": [
+                      "e004:f13",
+                      "e004:f09"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "赤沢亮正経済産業相は22日の会見で、各国が自らの主権の下に連携して輸出管理を行うという前提を毀損する恐れがあると指摘した。",
+                    "source_fact_ids": [
+                      "e004:f20"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "中国との競争に苦しむEUが見落としている「本当の課題」 2026年12月29日／2027年1月5日号（12月22日発売）は 「ISSUES 2027」 特集。",
+                    "source_fact_ids": [
+                      "e004:f20"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g008",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g007",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g007\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g007\", \"title\": \"中国中央銀行、国債市場の「不適切な取引」を監視すると警告\", \"reasons\": [\"unsupported_summary_point\", \"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [\"中国の中央銀行は、12月中旬に10年国債利回りが記録的な低水準に低下し、初めて1.5%を下回ったことを受け、投資家に対し「不合理」とされる債券取引を警告した。\"], \"unsupported_point_indexes\": [1], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f05\"]}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g006",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"中国、企業への不当な費用徴収を規制する処理弁法を公布\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f02\", \"e003:f04\", \"e003:f05\", \"e003:f06\", \"e003:f07\", \"e003:f08\", \"e003:f11\", \"e003:f12\", \"e003:f13\", \"e003:f14\", \"e003:f15\", \"e003:f16\", \"e003:f17\", \"e003:f18\", \"e003:f19\", \"e003:f20\", \"e003:f21\", \"e003:f22\", \"e003:f23\", \"e003:f24\", \"e003:f25\"]}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-03-db9940bc9d570648",
+      "response": {
+        "events": [
+          {
+            "event_id": "g009",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g009\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g009\", \"title\": \"トランプ氏、中国向けAIチップ輸出規制強化法案に署名せず、自動成立へ\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f19\", \"e003:f12\"]}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-04-a1125d20a7107cda",
+      "response": {
+        "events": [
+          {
+            "event_id": "g013",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "中国の化粧品輸出額、前年同期比24％増で1兆5200億円に",
+                "summary_points": [
+                  {
+                    "text": "中国の化粧品と洗浄・ケア用品の輸出額は前年同期比24％増の628億6000万元（約1兆5200億円）に達した",
+                    "source_fact_ids": [
+                      "e001:f13"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "中国の化粧品と洗浄・ケア用品の輸出量は前年同期比28.3％増の182万6200トンに上った",
+                    "source_fact_ids": [
+                      "e001:f13"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "中国税関総署のデータによると、今年1〜11月の輸出額は前年同期比24％増の628億6000万元（約1兆5200億円）に達した",
+                    "source_fact_ids": [
+                      "e001:f13"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "アップグレード、1泊無料など嬉しい特典がいっぱい！",
+                    "source_fact_ids": [
+                      "e001:f15"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "PR 外部リンク 米津玄師、台湾ライブでの発言が中国で「不適切」と物議 中国がロボット核心技術の輸出規制へ、韓国は中国製依存が9割超＝韓国ネット「これを機に脱中国を」 中国を訪れた外国人、高速鉄道を夢中で撮影―中国メディア 中国の通販で偽造金横行、検査で純度99．99％も中身9割タングステン―香港メディア バングラデシュが中国製J-10CE戦闘機の購入協定を締結―中国メディア。",
+                    "source_fact_ids": [
+                      "e001:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g011",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米中貿易休戦、6か月延長へ",
+                "summary_points": [
+                  {
+                    "text": "米中貿易休戦合意は2026年1月10日の期限を迎える予定だったが、2026年12月28日、米国は中国との貿易休戦を6か月延長することで合意した。",
+                    "source_fact_ids": [
+                      "e003:f09",
+                      "e007:f01",
+                      "e007:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003",
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "米国財務長官スコット・ベセントと通商代表ジェームズ・グリーアは、合意の延長を発表した。",
+                    "source_fact_ids": [
+                      "e003:f09",
+                      "e007:f05",
+                      "e007:f06"
+                    ],
+                    "evidence_ids": [
+                      "e003",
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "延長により、米国の農家は最大の国際市場へのアクセスについてより確実性を得る。",
+                    "source_fact_ids": [
+                      "e003:f09",
+                      "e007:f07"
+                    ],
+                    "evidence_ids": [
+                      "e003",
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "米国大統領ドナルド・トランプは、元々法案に署名すると約束していましたが、日曜日（12月27日）に方針を転換し、法案に署名しないと発表しました。法案は米中関係と米国の農家の利益を深刻に損なうと述べましたが、署名なしでも成立させるとしました。",
+                    "source_fact_ids": [
+                      "e003:f05"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "トランプがチップ規制法案に署名するかは不確実です。米中貿易休戦合意は6ヶ月延長されました。",
+                    "source_fact_ids": [
+                      "e003:f08"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "12/29 10:20 トランプはキューバのドローンの写真を公開しましたが、それらが米国に到達できるかについては専門家の間で意見が分かれています。",
+                    "source_fact_ids": [
+                      "e003:f10"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g012",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "三ツ知、インド工場の移転拡張を計画、総投資額約13億円、2028年8月操業開始",
+                "summary_points": [
+                  {
+                    "text": "三ツ知はインド工場を移転拡張し、特殊形状のカスタムファスナーの生産も可能にして競争力を高め、拡大するインドでの需要を獲得する。",
+                    "source_fact_ids": [
+                      "e008:f01"
+                    ],
+                    "evidence_ids": [
+                      "e008"
+                    ]
+                  },
+                  {
+                    "text": "生産設備も新たに導入する予定で、総投資額は約13億円に上る見通し。",
+                    "source_fact_ids": [
+                      "e008:f02"
+                    ],
+                    "evidence_ids": [
+                      "e008"
+                    ]
+                  },
+                  {
+                    "text": "２０２８年８月の操業開始を予定している。",
+                    "source_fact_ids": [
+                      "e008:f03"
+                    ],
+                    "evidence_ids": [
+                      "e008"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g010",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"中国、米国貿易障害に関する二つの調査を完了したが、結果は保留\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e002:f22\", \"e004:f08\", \"e005:f07\", \"e006:f09\"]}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-05-df6240d105614eef",
+      "response": {
+        "events": [
+          {
+            "event_id": "g014",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "インドネシア中銀、政策金利を6.25％に引き上げ、ルピア安抑制へ",
+                "summary_points": [
+                  {
+                    "text": "インドネシア中央銀行は12月16日の金融政策決定会合で、政策金利（BIレート）を0.25ポイント引き上げ、6.25％とした。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "今回の利上げは、ルピア相場の安定を強化し、2027年のインフレ率を政府目標の2.5％±1ポイント以内に維持するための予防的措置としている。",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "インドネシア・ルピアの対ドル為替参照レートは、12月に入ってから1ドル＝1万8,400ルピア前後で推移している。",
+                    "source_fact_ids": [
+                      "e001:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "利上げ決定翌日の12月17日には1ドル＝1万8,448ルピアとなり、ルピア安が進んだ。",
+                    "source_fact_ids": [
+                      "e001:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g015",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米国、対中AI半導体輸出管理法を1月1日に発効へ",
+                "summary_points": [
+                  {
+                    "text": "米国は対中AI半導体輸出管理法を1月1日に発効させる。",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f05"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "トランプ大統領は法案に署名も拒否もせず、議会の全会一致を経て自動成立させる。",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e002:f06",
+                      "e002:f07"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "同法はAI監視法、チップセキュリティ法、MATCH法、BLADE法、リモートアクセスセキュリティ法の5つの措置を含む。",
+                    "source_fact_ids": [
+                      "e002:f10"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "中国は米国の貿易障害に関する調査を完了し、レアアース輸出規制や米国農産品の購入抑制など報復措置を検討している。",
+                    "source_fact_ids": [
+                      "e002:f03",
+                      "e002:f15",
+                      "e002:f16",
+                      "e002:f19"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "米国は中国などに対し、製造における過剰生産や強制労働を用いた輸入品に対する制限が不十分であるとして、301条調査を開始した後、調査が開始された。",
+                    "source_fact_ids": [
+                      "e002:f17"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "north_america-01-53f553d281fe9a7c",
+      "response": {
+        "events": [
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "量子セキュリティ企業EigenQがSPACと合併し、Nasdaq上場へ",
+                "summary_points": [
+                  {
+                    "text": "EigenQ Holdings, Inc.は、Silicon Valley Acquisition Corp.（SVAQ）との事業統合（Business Combination）を完了し、EigenQ Holdingsとして運営を開始する。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02",
+                      "e001:f23",
+                      "e001:f24"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "EigenQ Holdingsの普通株は2026年12月29日にNasdaq Global Marketで「EIGQ」の銘柄コードで、そのワラントはNasdaq Capital Marketで「EIGQW」の銘柄コードで取引を開始する。",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SVAQの株主は2026年12月23日の臨時総会で事業統合を承認し、統合は2026年12月28日に閉鎖条件の充足または免除を経て完了した。",
+                    "source_fact_ids": [
+                      "e001:f22",
+                      "e001:f39"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "登録用書類（Form S-4）は2026年12月3日に有効とされ、代理権行使に関する書類は同日付で提出された。",
+                    "source_fact_ids": [
+                      "e001:f38"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SCHDがS&P 500を大幅リード、2026年のリターン差は21.3ポイント",
+                "summary_points": [
+                  {
+                    "text": "SCHDが2026年31.09%のリターンを記録し、VOOの9.81%を21.3ポイント上回った",
+                    "source_fact_ids": [
+                      "e002:f09",
+                      "e002:f10"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "SCHDは2011年10月20日の設定以来、2026年がVOOに対する最大の年間リード幅となっている",
+                    "source_fact_ids": [
+                      "e002:f10",
+                      "e002:f11"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "2022年にはSCHDが-3.26%、VOOが-18.17%で、2022年が過去の最大リード幅だった",
+                    "source_fact_ids": [
+                      "e002:f11"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "2023年にはVOOが26.32%と大幅にリードし、SCHDは4.54%であった",
+                    "source_fact_ids": [
+                      "e002:f14"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "SCHDは消費財とヘルスケアに20.4%と18.9%を配分し、テクノロジーは11.6%と低水準で、テックセールオフを回避した",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f17",
+                      "e002:f18"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "SCHDの主要保有銘柄である半導体メーカーとバイオテクが2026年にそれぞれ69.3%と45.6%上昇した",
+                    "source_fact_ids": [
+                      "e002:f20"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "SCHDは2025年末に配当1ドルあたり約26ドルで取引されていたが、2026年12月22日時点では約32.50ドルに上昇し、その24%の上昇が価格上昇の主因となった",
+                    "source_fact_ids": [
+                      "e002:f30",
+                      "e002:f32"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "SCHDの開始以来、配当を再投資した1万ドルは、SCHDでは6万7,756ドル、VOOでは8万177ドルに増加しました。VOOは10年以上の期間でも勝り、総リターンは285.60%で、SCHDの232.41%を上回っています。",
+                    "source_fact_ids": [
+                      "e002:f42",
+                      "e002:f44"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "エネルギーはファンドの構成比を19.9%から16.5%に下げ、ヘルスケアは16.2%から18.6%に引き上げた。",
+                    "source_fact_ids": [
+                      "e002:f25"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "連邦準備制度理事会、小切手処理手数料を5%引き上げ、2027年の費用は24.3%増加へ",
+                "summary_points": [
+                  {
+                    "text": "連邦準備制度理事会は、小切手処理の平均価格を5.4%引き上げると発表した。",
+                    "source_fact_ids": [
+                      "e003:f10"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "同理事会は、2027年の小切手処理費用を24.3%増やして1億3770万ドルにすると予測している。",
+                    "source_fact_ids": [
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "同理事会は、2026年を含む今後の小切手取引量が8.1%減少すると予測している。",
+                    "source_fact_ids": [
+                      "e003:f07"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "同理事会は、小切手処理手数料の一部を200%引き上げ、プレミアム小切手サービスの数種類の手数料を約20%引き上げる。",
+                    "source_fact_ids": [
+                      "e003:f09"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "連邦準備制度理事会は、来年の小切手処理収入を1億1080万ドルと予測しており、その目標とする自己資本利益率を考慮する前では、2690万ドルの不足が生じる見込みである。",
+                    "source_fact_ids": [
+                      "e003:f03"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "north_america-02-0e49d9c9497e4bf9",
+      "response": {
+        "events": [
+          {
+            "event_id": "g008",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "AI特需がメキシコの輸出拡大を牽引",
+                "summary_points": [
+                  {
+                    "text": "日本経済新聞が貿易統計をもとに、生成AIブームが始まる前の2021年から25年までのAIデータセンター関連製品の輸出額を集計した",
+                    "source_fact_ids": [
+                      "e001:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "AIブーム前後の輸出額の伸びを比べたところ、メキシコが2倍超となりトップだった",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "有料会員（無料体験期間を含む）の方は過去30日分の紙面を閲覧いただけます。",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "S&P 500バリュー指数の基準変更、フリーキャッシュフローと先行利益を追加",
+                "summary_points": [
+                  {
+                    "text": "S&P Dow Jones Indicesは12月21日の市場開始前にバリュー株の定義を刷新し、フリーキャッシュフロー対株価と先行1年分の利益対株価を新たな選択基準に加えた",
+                    "source_fact_ids": [
+                      "e002:f13",
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "以前の3つの指標（株価純資産比、過去12ヶ月のP/E、売上高対株価）に加え、無形資産調整後の純資産対株価、売上高対株価、フリーキャッシュフロー対株価の4つの指標で株価を評価する",
+                    "source_fact_ids": [
+                      "e002:f13"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "S&P 500 Value Indexのルールが変更されました。その中には、S&P 500 Value Indexの年間売買高率が23.2%から18.7%に低下すること、10年間の年率リターンが12%から12.9%に上昇することが含まれます。",
+                    "source_fact_ids": [
+                      "e002:f17",
+                      "e002:f18"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "S&Pは市場構造や企業のファンダメンタルズ、データ可用性の変化を反映するとして定義変更を説明した",
+                    "source_fact_ids": [
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "iShares S&P 500 Value ETF（IVE）、State Street SPDR Portfolio S&P 500 Value ETF（SPYV）、iShares Core S&P U.S. Value ETF（IUSV）、Vanguard S&P 500 Value ETF（VOOV）の4つの大型ETFが影響を受ける",
+                    "source_fact_ids": [
+                      "e002:f10",
+                      "e002:f11"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "今回の変更により、バリューと成長の両方の定義変更を含め、3,750億ドル超のパッシブファンドの資産運用が影響を受ける",
+                    "source_fact_ids": [
+                      "e002:f26"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "結局のところ、Stock Advisorの平均総リターンは806%*であり、S&P 500の205%と比較して市場を圧倒するパフォーマンスである。",
+                    "source_fact_ids": [
+                      "e002:f37"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "彼らは、投資家が今すぐ買うべき10銘柄を発表したばかりで、Stock Advisorに加入すると利用可能になる。",
+                    "source_fact_ids": [
+                      "e002:f38"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g007",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "メキシコのワイン消費量、2025年に24.8％増",
+                "summary_points": [
+                  {
+                    "text": "ワインは集まりの場でも、より日常的な存在になっている。",
+                    "source_fact_ids": [
+                      "e005:f01"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g006",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"ダラス連銀、価格上昇率3.5%で3年ぶりの最速、2027年は affordability がトランプ氏の弱点と指摘\", \"reasons\": [\"macro_subject_relevance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"米国レアアース企業American Rare Earths、Halleck Creek鉱山の資金調達とNasdaq上場に向け2名の取締役を任命\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"最後の13年間は同社のGlobal Industrials Groupを共同リードし、US$150bnを超える数百件の資金調達およびM&A取引を完了しました。\"], \"unsupported_point_indexes\": [1], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e004:f02\", \"e004:f15\"]}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "brex-01-86f788376e79ac2e",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "石川裕大、宇都宮ブレックスへの期限付移籍期間満了で復帰",
+                "summary_points": [
+                  {
+                    "text": "石川裕大は期限付移籍期間が満了し、宇都宮ブレックスでプレーすることになった",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "石川裕大は背番号15、ポジションPG、身長176cm／体重75kg",
+                    "source_fact_ids": [
+                      "e001:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "選手のコメント ブレックスファンの皆さま、お久しぶりです。",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "宇都宮ブレックス、神戸ストークスに93対74で勝利",
+                "summary_points": [
+                  {
+                    "text": "宇都宮ブレックスは2026年12月27日、ホームで神戸ストークスと対戦し、93対74で勝利した。",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "duplicate_previous_event",
+            "items": []
+          }
+        ]
+      }
+    }
+  ]
+}
