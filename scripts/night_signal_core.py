@@ -5924,6 +5924,9 @@ def fetch_discovery_spec(
     if (spec.get("allowed_hosts") or spec.get("source_recovery_target_title")) and not relevant_urls:
         fallback = discovery_fallback_spec(spec)
         if fallback is not None:
+            if spec.get("official_topic_probe"):
+                fallback.update(query=spec["official_topic_probe"], original_query=spec["query"],
+                                locale={"hl":"en","gl":"US","ceid":"US:en"})
             fallback_records, fallback_check = fetch_discovery_spec(
                 category,
                 issue_date,
@@ -6161,6 +6164,27 @@ def pending_source_index(checks, covered):
     return pending
 
 
+def official_topic_probe(category, topics, hosts, title):
+    """Use curated English terminology for foreign-language discovery only."""
+    if not re.search(r"[ぁ-ヿ一-鿿]", title) or not hosts:
+        return ""
+    foreign = [h for h in hosts if not h.endswith(".jp")]
+    if not foreign:
+        return ""
+    terms = []
+    for topic in category.get("watch_topics", []):
+        if topic.get("id") not in topics:
+            continue
+        for term in topic.get("terms", []):
+            if re.fullmatch(r"[A-Za-z][A-Za-z0-9 -]{2,48}", term) and term not in terms:
+                terms.append(term)
+    if not terms:
+        return ""
+    scope = " OR ".join("site:" + h for h in foreign)
+    words = " OR ".join('"' + t + '"' for t in terms[:8])
+    return f"({scope}) ({words}) when:3d"
+
+
 def candidate_source_recovery_specs(category, issue_date, records, checks, *, alternate=False):
     if not lossless_fact_policy(issue_date):
         return []
@@ -6200,6 +6224,7 @@ def candidate_source_recovery_specs(category, issue_date, records, checks, *, al
             by_title[key]["topics"].update(t for t in pending.get(url, ()) if t in profiles)
         by_title[key]["urls"].update(urls & wanted)
     specs=[]
+    reserved = {c.get("official_topic_probe") for c in checks}
     for key,group in sorted(by_title.items()):
         hosts=sorted({normalized_source_host(source.get("url")) for topic in group["topics"] for source in profiles.get(topic,[]) if normalized_source_host(source.get("url"))})
         if not hosts:
@@ -6213,7 +6238,12 @@ def candidate_source_recovery_specs(category, issue_date, records, checks, *, al
             continue
         digest=hashlib.sha256(key.encode()).hexdigest()[:20]
         query_id = phase + digest
-        if any(check.get("query_id") == query_id for check in checks):
+        prior = next((c for c in checks if c.get("query_id") == query_id), None)
+        if prior is not None:
+            # Preserve late aliases separately. They were never directly fetched by this search.
+            if not alternate:
+                field = "related_late_urls" if prior.get("allowed_hosts") == hosts else "scope_mismatch_urls"
+                prior[field] = sorted(set(prior.get(field, [])) | group["urls"])
             continue
         locale={"hl":"ja","gl":"JP","ceid":"JP:ja"} if re.search(r"[\u3040-\u30ff\u3400-\u9fff]",group["title"]) else {"hl":"en","gl":"US","ceid":"US:en"}
         spec={"query_id":query_id,
@@ -6225,6 +6255,10 @@ def candidate_source_recovery_specs(category, issue_date, records, checks, *, al
             spec.update(query="("+query+") when:3d",source_recovery_target_title=group["title"],source_recovery_excluded_hosts=sorted(group["publishers"]))
         else:
             spec.update(query="("+" OR ".join("site:"+host for host in hosts)+") ("+query+") when:3d",allowed_hosts=hosts)
+            probe = official_topic_probe(category, topic_ids, hosts, group["title"])
+            if probe and probe not in reserved:
+                spec["official_topic_probe"] = probe
+                reserved.add(probe)
         specs.append(spec)
     return specs
 
@@ -6375,6 +6409,10 @@ def source_observation_rows(records_by_url, records, checks, observations):
             outcome = "matching_result_without_confirmed_body"
         else:
             outcome = "no_matching_result"
+        for url in check.get("scope_mismatch_urls", []):
+            followups.setdefault(url, {}).setdefault(kind, "unverified_different_search_scope")
+        for url in check.get("related_late_urls", []):
+            followups.setdefault(url, {}).setdefault(kind, "prior_title_search_" + outcome)
         for url in check.get("source_recovery_original_urls", []):
             followups.setdefault(url, {})[kind] = outcome
     urls = observations.keys() | followups.keys() | {

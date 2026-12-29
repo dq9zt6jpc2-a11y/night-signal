@@ -58,5 +58,30 @@ class Recovery(unittest.TestCase):
         self.assertFalse(evidence.recovery_mapping(dict(check,source_recovery_original_urls=[]), ["a","b"]))
 
 
+    def test_cross_language_fallback_is_bounded(self):
+        category = dict(label="F1", watch_topics=[
+            dict(id="honda_aston_pu", terms=["power unit", "技術"])])
+        records = [dict(url="https://example.org/"+str(i), title="ホンダ新型エンジン"+suffix,
+                        watch_topic_ids=["honda_aston_pu"]) for i,suffix in enumerate(["開発","公開"])]
+        checks = [dict(material_urls=[r["url"] for r in records])]
+        day = "2026-12-29"
+        specs = core.candidate_source_recovery_specs(category, day, records, checks)
+        self.assertEqual(len(specs), 2)
+        spec, = [s for s in specs if s.get("official_topic_probe")]
+        with patch.object(core,"request_bytes",return_value=(b"<rss><channel/></rss>",None,None)) as fetch:
+            rows, result = core.fetch_discovery_spec(category,day,spec)
+        self.assertEqual(fetch.call_count,2)
+        self.assertEqual(rows,[])
+        self.assertIn('"power unit"',result["query"])
+        self.assertEqual(result["original_query"],spec["query"])
+        self.assertEqual(result["allowed_hosts"],spec["allowed_hosts"])
+        late = dict(next(r for r in records if r["url"] in spec["source_recovery_original_urls"]),
+                    url="https://example.org/late")
+        self.assertFalse(core.candidate_source_recovery_specs(category,day,[late],
+                         [result,dict(material_urls=[late["url"]])]))
+        self.assertEqual(result["related_late_urls"],[late["url"]])
+        self.assertNotIn(late["url"],result["source_recovery_original_urls"])
+
+
 if __name__ == "__main__":
     unittest.main()
