@@ -2036,6 +2036,51 @@ def editor_source_fact_inventory(
     ]
 
 
+QUALIFIED_SUMMARY_FROM = "2026-12-30"
+
+
+def binding_conditions(text):
+    """High precision constraints, independent of title overlap or numeric rank."""
+    tags = set()
+    if re.search(r"適用除外|適用対象外|適用されない|適用しない|対象から除外|規制対象外|規制の対象外|"
+                 r"\b(?:is|are|remain|remains|will be) exempt from\b|\bdoes not apply to\b", text, re.I):
+        tags.add("exception")
+    if re.search(r"許可(?:制|が必要|を要する|を必要と|を求める|を義務)|許可の取得が必要|ライセンス(?:制|が必要)|"
+                 r"\brequires? (?:an? )?(?:export )?licen[cs]e\b|\blicen[cs]e is required\b", text, re.I):
+        if not re.search(r"許可制ではな|許可を必要としな|does not require", text, re.I):
+            tags.add("license")
+    if re.search(r"承認を条件|承認が条件|承認を前提|承認を得た場合に限|"
+                 r"\b(?:subject to|conditional (?:on|upon)) (?:\w+ ){0,3}approval\b", text, re.I):
+        tags.add("approval_condition")
+    return tags
+
+
+def qualification_defects(copy, cited, *, headline=False):
+    """Never promote a proposed action or replace a conditional rule with an absolute."""
+    source = " ".join(cited)
+    tags = binding_conditions(source)
+    defects = set()
+    if tags and re.search(r"(?:全面|一律|例外なく)禁止(?!ではな|でな|せず|しな|を否定|とは異な)", copy):
+        if not re.search(r"全面禁止する|一律禁止する|\boutright ban\b", source, re.I):
+            defects.add("absolute_ban_unsupported")
+    if "license" in tags and re.search(r"許可(?:は|が)?不要|許可なしで可能", copy):
+        defects.add("license_reversed")
+    if "approval_condition" in tags and re.search(r"承認済み|承認された|承認を取得した", copy):
+        defects.add("approval_not_established")
+    if (re.search(r"上院(?:で|が|を)?可決|上院を通過|passed (?:the |by the )?senate", source, re.I)
+            and re.search(r"法案(?:が|は)?成立(?!前|後|せず|見込|予定|なら|へ|しな|する可能性|する見通し)|法律が施行された", copy)
+            and not re.search(r"法律となった|法案が成立した|signed into law|became law", source, re.I)):
+        defects.add("legislative_stage_advanced")
+    if not headline:
+        if cited and all(re.search(
+                r"報じ|関係者によると|事情に詳しい|reportedly|according to people|と伝え", t, re.I
+        ) for t in cited) and not re.search(
+                r"報じ|報道|伝え|によると|によれば|としている|とされ|関係者|との情報|とのこと", copy):
+            defects.add("attribution_missing")
+        defects.update("missing_" + tag for tag in tags - binding_conditions(copy))
+    return sorted(defects)
+
+
 def editor_required_source_facts(
     evidence_entries: list[tuple[str, dict[str, Any]]],
     issue_date: str = "",
@@ -2098,6 +2143,8 @@ def editor_required_source_facts(
                 continue
             if any(
                 state_contract.materially_same_fact(fact["text"], existing["text"])
+                and (issue_date < QUALIFIED_SUMMARY_FROM or not binding_conditions(fact["text"])
+                     or fact["text"] == existing["text"])
                 for existing in event_facts
             ):
                 continue
@@ -2146,6 +2193,8 @@ def editor_required_source_facts(
             # event mandatory; other facts remain visible for editorial selection.
             for index, fact in enumerate(event_facts):
                 text = fact["text"]
+                if issue_date >= QUALIFIED_SUMMARY_FROM and binding_conditions(text):
+                    selected_indexes.add(index)
                 if state_contract.text_overlap(title,text)>=2 and (
                     MATERIAL_QUALIFIER_RE.search(text) or
                     (numeric_claims(text) and (PUBLICATION_EVENT_RE.search(text) or MATERIAL_SIGNAL_RE.search(text) or SPORTS_RESULT_RE.search(text)))
@@ -7107,6 +7156,8 @@ def normalize_result(
                 exact_cited_source_facts.extend(cited_texts)
                 issues = list(claim_boundaries.directive_defects(text, cited_texts))
                 issues.extend(claim_boundaries.edition_copy_defects(issue_date, text))
+                if issue_date >= QUALIFIED_SUMMARY_FROM:
+                    issues.extend(qualification_defects(text, cited_texts))
                 if issues:
                     directive_point_diagnostics.append({"point_index": source_index - 1, "codes": issues})
                     unsupported_facts.append(text)
@@ -7251,6 +7302,13 @@ def normalize_result(
         if issue_date >= "2026-12-30":
             covered_source_fact_ids.difference_update(missing_measurements(
                 required_facts_by_event.get(item_event_id, []), point_values))
+            for fact in required_facts_by_event.get(item_event_id, []):
+                if binding_conditions(fact["text"]) and not any(
+                    fact["id"] in refs and fact["evidence_id"] in ids
+                    and not qualification_defects(text, [fact["text"]])
+                    for text, ids, refs, _ in point_values
+                ):
+                    covered_source_fact_ids.discard(fact["id"])
         facts = point_texts
         summary = " ".join(facts)
         invalid_support_quotes = [
@@ -7401,6 +7459,8 @@ def normalize_result(
             (
                 "unsupported_title",
                 (bool(source_records) and not fact_supported_by_records(title, source_records))
+                or (issue_date >= QUALIFIED_SUMMARY_FROM
+                    and bool(qualification_defects(title, exact_cited_source_facts, headline=True)))
                 or (issue_date >= claim_boundaries.ACTIVATION_DATE
                     and claim_boundaries.directive_title_overbroad(title, exact_cited_source_facts)),
             ),

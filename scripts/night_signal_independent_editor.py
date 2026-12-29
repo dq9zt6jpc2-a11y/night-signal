@@ -1004,7 +1004,9 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
     if issue_date >= "2026-12-30":
         instructions += ("\nFor each required fact retain rates, percentage-point changes and power "
                          "with the actor, period, direction and units in the cited point. "
-                         "Do not substitute another metric or confuse MW with MWh.")
+                         "Do not substitute another metric or confuse MW with MWh. Preserve exemptions, "
+                         "license requirements, approval conditions, legislative stage and reporting attribution "
+                         "in the same point as each cited claim.")
     compact_policy = inference_policy(packet["policy"])
     tasks = [
         (req["request_id"], event, json.dumps({
