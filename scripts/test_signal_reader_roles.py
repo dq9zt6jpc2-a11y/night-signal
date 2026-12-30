@@ -32,6 +32,17 @@ class ExplanationTests(unittest.TestCase):
         for change in ("2026年から2027年に延期した。", "売上比率が29％から20％に低下した。"):
             self.check_gap("研究所が新計画を発表し、" + change, change)
 
+    def test_qualifications_are_visible(self):
+        for source, incomplete in [
+            ("調査では第三者に影響を及ぼした証拠は見つかっていない。", "調査では第三者に影響を及ぼした。"),
+            ("規制で輸出を制限するが、既存の契約は適用除外となる。", "規制で輸出を制限する。"),
+            ("通信網の拡張により利用できる地域が増えるが、一部では利用できない。", "通信網の拡張により利用できる地域が増える。"),
+            ("住宅の補助金を拡大し、賃貸でも申請できるようになった。", "住宅の補助金を拡大し、"),
+            ("住宅の補助金を拡大し、賃貸でも申請できるようになった。", "輸出に影響する。"),
+        ]:
+            self.assertFalse(core.reader_context_supported(incomplete, source, True))
+            self.assertTrue(core.reader_context_supported(source, source, True))
+
     def test_no_unrelated_context(self):
         point = ("新計画が発表された。", ["e001"], ["e001:f01"], [])
         for eid, ref, text in [

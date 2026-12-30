@@ -2292,6 +2292,29 @@ def missing_reader_roles(title, inventory, points):
     return {min(values)[1] for values in candidates.values()}
 
 
+def reader_context_supported(text, source, cited):
+    """A matching prefix or ID alone does not establish the consequence."""
+    if source.strip() in text:
+        return True
+    for pattern in (
+        r"証拠(?:は|が)(?:見つかっていない|見つかっておらず|ない|確認されていない)|証拠なし|no evidence",
+        r"対象外|除外|適用されない|例外|免除|exempt",
+        r"利用できない|利用不可|利用できず|利用が制限|利用に制限|利用できる範囲が限られ|unavailable",
+    ):
+        if re.search(pattern, source, re.I) and not re.search(pattern, text, re.I):
+            return False
+    if text.strip().rstrip("。.") in source:
+        return consequence(text) and len(text.strip()) >= len(source.strip()) * .8
+    terms = state_contract.content_terms
+    shared = terms(text) & terms(source)
+    if not shared and re.search(r"[ぁ-んァ-ヶ一-龯]", source):
+        return False
+    return (state_contract.materially_same_fact(text, source)
+            or (cited and consequence(text) and (len(shared) >= 2 or
+                not re.search(r"[ぁ-んァ-ヶ一-龯]", source)))
+            or (len(shared) >= 3 and bool(re.search(r"警戒|ため|迫って|影響|できる|課題|必要", text))))
+
+
 def reader_missing_context(title, inventory, points):
     """Check printed copy against its own source rows, not just the required list."""
     used = {eid for _, ids, _, _ in points for eid in ids}
@@ -2302,10 +2325,7 @@ def reader_missing_context(title, inventory, points):
     for text, ids, refs, _ in points:
         if fact["evidence_id"] not in ids:
             continue
-        if (state_contract.materially_same_fact(text, fact["text"])
-                or (consequence(text) and context in refs)
-                or (state_contract.text_overlap(text, fact["text"]) >= 3
-                    and re.search(r"警戒|ため|迫って|影響|できる|課題|必要", text))):
+        if reader_context_supported(text, fact["text"], context in refs):
             return None
     return context
 

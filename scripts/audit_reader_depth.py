@@ -1,4 +1,4 @@
-"""Offline diagnostic. Pass packet.json review.json. Never publishes or edits."""
+"""Offline diagnostic. Pass packet.json review.json [source_to_translation.json]. Never publishes or edits."""
 import json
 import re
 import sys
@@ -8,7 +8,27 @@ from pathlib import Path
 import night_signal_core as core
 
 
-def audit(packet, review):
+def replay_repair(rows, missing, points, title, facts, translations):
+    """No network fallback. Reuse a translation only for an identical source."""
+    import night_signal_independent_editor as ed
+
+    def translate(_, batch):
+        return {"facts": {row["id"]: translations[row["fact"]]
+                          for row in json.loads(batch) if row["fact"] in translations}}
+
+    try:
+        extra = ed.repair_missing_facts({"evidence": rows}, missing, translate, lambda: True)
+    except ed.RecoverableReviewError:
+        return "repair_unresolved"
+    revised = points + [(p["text"], p["evidence_ids"], p["source_fact_ids"], []) for p in extra]
+    if (core.reader_missing_context(title, facts, revised)
+            or core.missing_reader_roles(title, facts, revised)
+            or core.state_contract.reader_summary_violations(title, " ".join(p[0] for p in revised))):
+        return "repair_unresolved"
+    return "reader_checks_only_passed"
+
+
+def audit(packet, review, translations=None):
     if not packet.get("evidence_sha256") or packet["evidence_sha256"] != review["evidence_sha256"]:
         raise ValueError("review does not match packet")
     events = {(req["request_id"], event["id"]): event["evidence"]
@@ -36,7 +56,9 @@ def audit(packet, review):
                 roles = core.missing_reader_roles(title, facts, points)
                 if old or roles:
                     counts["inspect"] += 1
-                    print(date, title, sorted(roles | ({old} if old else set())))
+                    missing = sorted(roles | ({old} if old else set()))
+                    print(date, title, missing)
+                    counts[replay_repair(rows, missing, points, title, facts, translations or {})] += 1
                 if len(points) < 2 or old:
                     continue
                 required = {ref for row in rows for ref in row["required_fact_ids"]}
