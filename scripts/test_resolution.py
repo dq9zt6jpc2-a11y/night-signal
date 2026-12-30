@@ -35,3 +35,19 @@ class Resolution(unittest.TestCase):
             self.assertEqual(check["resolved_candidate_count"], expected)
             self.assertEqual(check["unresolved_body_candidate_count"], 1-expected)
             self.assertEqual(check["slot_state"], "searched_resolved" if expected else "searched_unresolved")
+
+
+class RecoveryFallback(unittest.TestCase):
+    def test_bounded(self):
+        category = dict(label="Example", identity_terms=["Example"])
+        spec = dict(source_recovery_target_title="【選手】2026-27シーズン 契約情報（2026年12月30日時点）",
+                    query="(2026 27 12) when:3d", source_recovery_excluded_hosts=["example.org"],
+                    provider="google_news_rss", fallback_provider="bing_rss")
+        alternate = core.recovery_fallback(spec, category, "2026-12-31")
+        self.assertEqual(alternate["query"], "(Example 選手 契約情報) when:3d")
+        self.assertEqual(alternate["source_recovery_target_title"],spec["source_recovery_target_title"])
+        self.assertEqual(alternate["source_recovery_excluded_hosts"],["example.org"])
+        self.assertIsNone(core.recovery_fallback(alternate, category, "2026-12-31"))
+        for day, source in [("2026-12-30",spec), ("2026-12-31",dict(spec,allowed_hosts=["a.org"])),
+                            ("2026-12-31",dict(spec,source_recovery_target_title="Example 2026"))]:
+            self.assertEqual(core.recovery_fallback(source,category,day),core.discovery_fallback_spec(source))

@@ -6257,6 +6257,43 @@ def discovery_fallback_spec(spec: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
+def recovery_fallback(spec, category, issue_date):
+    """Spend the one existing alternate-provider retry on complementary anchors."""
+    fallback = discovery_fallback_spec(spec)
+    title = spec.get("source_recovery_target_title")
+    if (not fallback or issue_date < "2026-12-31" or not title
+            or spec.get("allowed_hosts") or not spec["query"].endswith(" when:3d")):
+        return fallback
+    plain = unicodedata.normalize("NFKC", title)
+    clean = re.sub(r"(?<![A-Za-z0-9])(?:19|20)\d{2}(?:[-/]\d{1,2})?(?:年(?:\d{1,2}月(?:\d{1,2}日)?)?)?", " ", plain)
+    identities = [t for t in category.get("identity_terms", []) if len(t) >= 2
+                  and re.search(r"(?<![a-zA-Z0-9])"+re.escape(t)+r"(?![a-zA-Z0-9])",plain,re.I)]
+    anchors = identities[:1]
+    if not anchors and category.get("label") in category.get("identity_terms", []) and category.get("label") not in MACRO_CATEGORY_SCOPE_RE:
+        anchors = [category["label"]]
+    if not anchors:
+        return fallback
+    tokens = re.findall(r"[「『]([^」』]{2,18})[」』]", clean)
+    tokens += re.findall(r"(?<![a-zA-Z0-9])(?:[A-Z]{2,8}|[A-Z][a-z]+[A-Z][A-Za-z]*)(?![a-zA-Z0-9])", clean)
+    if re.search(r"[ぁ-ん一-龥]", clean):
+        tokens += re.findall(r"(?<![a-zA-Z0-9])[A-Z][a-z]{2,}(?![a-zA-Z0-9])", clean)
+    tokens += re.findall(r"[一-龥]{2,10}|[ァ-ヶー]{3,12}", re.sub(r"([一-龥]{2,})[一-龥]([ぁ-ん][一-龥][ぁ-ん])", r"\1 ", clean))
+    tokens += event_probe_terms(clean)
+    words = list(anchors)
+    for token in tokens:
+        if (not re.fullmatch(r"[A-Za-z0-9一-龥ぁ-んァ-ヶー]+", token)
+                or not re.search(r"[a-zA-Z一-龥ァ-ヶ]", token)
+                or token.lower() in {"or","and","not","deal","updated","the","with","months","時点","シーズン"}
+                or any(token.casefold() in w.casefold() or w.casefold() in token.casefold() for w in words)):
+            continue
+        words.append(token)
+        if len(words) == 4:
+            break
+    if len(words) >= 3:
+        fallback.update(original_query=spec["query"],query="("+" ".join(words)+") when:3d")
+    return fallback
+
+
 def fetch_discovery_spec(
     category: dict[str, Any],
     issue_date: str,
@@ -6287,7 +6324,7 @@ def fetch_discovery_spec(
         raw, _, _ = request_bytes(rss_url)
         root = ET.fromstring(raw)
     except (OSError, TimeoutError, urllib.error.URLError, ET.ParseError) as exc:
-        fallback = discovery_fallback_spec(spec)
+        fallback = recovery_fallback(spec, category, issue_date)
         if fallback is not None:
             records, check = fetch_discovery_spec(
                 category,
@@ -6388,7 +6425,7 @@ def fetch_discovery_spec(
         records.append(record)
 
     if (spec.get("allowed_hosts") or spec.get("source_recovery_target_title")) and not relevant_urls:
-        fallback = discovery_fallback_spec(spec)
+        fallback = recovery_fallback(spec, category, issue_date)
         if fallback is not None:
             fallback = diversify_empty_depth(spec, fallback, category, issue_date)
             if spec.get("official_topic_probe"):

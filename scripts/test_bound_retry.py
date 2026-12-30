@@ -92,3 +92,22 @@ class SegmentRoute(unittest.TestCase):
         review["responses"] *= 2
         self.assertFalse(ed.pending_guidance(review, packet, packet, split))
         self.assertFalse(split)
+
+class ScopeRepair(unittest.TestCase):
+    def test_validate_and_rollback(self):
+        row = dict(id="e1", title="インドで関税の審査を開始", body="本文")
+        event = dict(id="g1",evidence=[row])
+        rejected = [dict(event_id="g1",reasons=["macro_subject_relevance"])]
+        item = dict(title="審査を開始", summary_points=[dict(evidence_ids=["e1"])])
+        response = dict(events=[dict(items=[item])])
+        def run(check):
+            return ed.restore_scope_title(response,rejected,event,"アジア経済",check)
+        def fail(_):
+            raise ed.RecoverableReviewError("unsupported")
+        self.assertIsNone(run(fail))
+        self.assertEqual(run(lambda x: None)["events"][0]["items"][0]["title"],row["title"])
+        self.assertEqual(item["title"],"審査を開始")
+        row["id"]="e2"
+        self.assertIsNone(run(lambda x: self.fail()))
+        row.update(id="e1",title="米国のGDPが上昇")
+        self.assertIsNone(run(lambda x: self.fail()))

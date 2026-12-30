@@ -69,6 +69,34 @@ def repair_topic_value(response, rejected, infer, reserve):
     return True
 
 
+def restore_scope_title(response, rejected, event, label, validate):
+    """Try cited source wording only. Keep the original draft on any rejection."""
+    from copy import deepcopy
+    if (label not in editor.core.MACRO_CATEGORY_SCOPE_RE or len(rejected) != 1
+            or rejected[0].get("reasons") != ["macro_subject_relevance"]
+            or rejected[0].get("event_id") != event["id"]):
+        return None
+    items = response["events"][0]["items"]
+    if len(items) != 1:
+        return None
+    cited = {eid for point in items[0]["summary_points"] for eid in point["evidence_ids"]}
+    for row in event["evidence"]:
+        title = row.get("title", "")
+        if (row["id"] not in cited or not row.get("body") or title == items[0]["title"]
+                or not re.search(r"[ぁ-んァ-ヶ一-龯]", title)
+                or not editor.core.MACRO_CATEGORY_SCOPE_RE[label].search(title)
+                or not editor.core.macro_subject_relevant(label, title)):
+            continue
+        candidate = deepcopy(response)
+        candidate["events"][0]["items"][0]["title"] = title
+        try:
+            validate(candidate)
+        except RecoverableReviewError:
+            continue
+        return candidate
+    return None
+
+
 def title_only_rejection(rejection):
     """A title-only failure can be repaired without rewriting verified facts."""
     reasons = rejection.get("reasons", [])
@@ -1575,6 +1603,14 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                     rejected = details.get("rejected_items", [])
                     items = events[0].get("items", [])
                     missing = details.get("missing_source_fact_ids_by_event", {}).get(event_id, [])
+                    if issue_date >= "2026-12-31" and rejected:
+                        restored = restore_scope_title(
+                            response, rejected, source_event,
+                            validation_inputs[(request_id, event_id)][0]["_category_contract"]["label"], validate)
+                        if restored is not None:
+                            response = restored
+                            events = response["events"]
+                            break
                     if "required_scope" not in repaired_kinds and rejected:
                         repaired_scope = editor.core.claim_boundaries.repair_required_reader_scope(response, rejected)
                         if repaired_scope is not None:
