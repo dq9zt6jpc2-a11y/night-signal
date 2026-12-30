@@ -54,6 +54,7 @@ class Index(HTMLParser):
         self.origin = origin
         self.prefix = prefix
         self.anchor = None
+        self.links = set()
         self.rows = {}
         self.ambiguous = set()
         self.date_only = {}
@@ -69,6 +70,7 @@ class Index(HTMLParser):
             key = canonical(url)
             if (key and key[0] == urlsplit(self.origin).hostname
                     and re.fullmatch(re.escape(self.prefix) + r"[A-Za-z0-9_-]+", key[1])):
+                self.links.add(key)
                 self.anchor = (key, url)
         elif tag == "time" and self.anchor:
             key, url = self.anchor
@@ -130,6 +132,8 @@ def pick_releases(raw, index, prefix, start, end):
             if key not in uncertain_window and start < when <= end]
     hits.sort(key=lambda row: (-row[2].timestamp(), row[0]))
     gaps = []
+    if parser.links - parser.rows.keys() - parser.date_only.keys() - parser.ambiguous:
+        gaps.append("release_link_without_timestamp")
     if not dates:
         gaps.append("index_has_no_parseable_dated_releases")
     elif min(dates) > start:
@@ -197,6 +201,52 @@ def citation_trace(path, issue, digest, routes):
             "reader_delivery": "not_measured", "matches": rows}
 
 
+def review_queue(evidence, routes, late_routes, trace):
+    """Exact URL discrepancies are leads, never proof of an omitted event."""
+    by_category = {
+        label: acquisition_index([r for r in part["records"] if isinstance(r, dict)])
+        for label, part in evidence["categories"].items()
+        if isinstance(part, dict) and isinstance(part.get("records"), list)
+    }
+    citations = {(r["route"], canonical(r["url"])): r["status"]
+                 for r in trace.get("matches", [])}
+    unresolved = []
+    leads = []
+    for window, rows in (("collection", routes), ("after_seal", late_routes)):
+        for row in rows:
+            if row["status"] not in ("checked_index_only", "empty_time_window") or row.get("gaps"):
+                unresolved.append({"window": window, "route": row["route"],
+                                   "status": row["status"], "gaps": row.get("gaps", [])})
+            for item in row.get("releases") or []:
+                key = canonical(item["url"])
+                if not key:
+                    continue
+                status = item.get("acquisition", item.get("acquisition_in_sealed_evidence"))
+                citation = citations.get((row["route"], key), "unverified")
+                elsewhere = {name: acquisition(key, index) for name, index in by_category.items()
+                             if name != row["category"] and key in index}
+                if window == "after_seal":
+                    action = "check_next_collection"
+                elif status == "unverified_release":
+                    action = "verify_release"
+                elif status == "release_url_absent" and elsewhere:
+                    action = "check_category_mapping"
+                elif status != "release_present_material_body":
+                    action = {"release_url_absent": "check_discovery",
+                              "release_attempted_not_observed": "check_fetch",
+                              "release_present_no_material_body": "check_body"}.get(status, "verify_release")
+                elif citation != "same_category":
+                    action = "check_editorial_disposition"
+                else:
+                    continue
+                leads.append({"window": window, "route": row["route"], "url": item["url"],
+                              "time": item.get("released_at", item.get("scheduled_at")),
+                              "action": action, "acquisition": status, "other_categories": elsewhere,
+                              "direct_citation": citation})
+    return {"scope": "exact_urls_only", "unresolved_windows": unresolved, "leads": leads,
+            "event_recall": "not_proven"}
+
+
 def from_sealed(root, issue, expected_digest, *, fetch_index=fetch, now=None):
     base = {"issue_date": issue, "scope": "configured_official_index_only",
             "independent_web_coverage": "not_proven", "candidate_and_reader_matching": "not_measured"}
@@ -237,7 +287,11 @@ def from_sealed(root, issue, expected_digest, *, fetch_index=fetch, now=None):
                  "candidate_and_reader_matching":"not_measured",
                  "independent_web_coverage":"not_proven", "routes":[]}
     outcomes = []
-    for route, category, index, prefix in ROUTES:
+    # One request across research, safety, engineering and products.
+    indexes = ROUTES if issue < "2026-12-31" else (
+        ("openai-all", "OpenAI", "https://openai.com/news/?display=list", "/index/"),
+    )
+    for route, category, index, prefix in indexes:
         row = {"route": route, "category": category, "index_url": index}
         section = evidence.get("categories", {}).get(category)
         post = {**row, "status":"not_measured", "releases":None}
@@ -298,8 +352,10 @@ def from_sealed(root, issue, expected_digest, *, fetch_index=fetch, now=None):
             row.setdefault("gaps", []).append("previous_cutoff_unverified")
             if row["status"] == "checked_index_only":
                 row["status"] = "partial_index"
+    trace = citation_trace(root / "state" / issue / "issue.json", issue, actual, outcomes)
     return {**base, "status":"scope_limited_audit" if raw_prior else "partial_current_day_only",
-            "issue_card_trace": citation_trace(root / "state" / issue / "issue.json", issue, actual, outcomes),
+            "issue_card_trace": trace,
+            "review_queue": review_queue(evidence, outcomes, post_seal["routes"], trace),
             "evidence_sha256":actual,
             "previous_seal_sha256":sha256(raw_prior).hexdigest() if raw_prior else None,
             "window_start_exclusive":start.isoformat(), "window_end_inclusive":end.isoformat(),

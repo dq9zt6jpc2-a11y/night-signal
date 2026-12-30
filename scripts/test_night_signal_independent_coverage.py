@@ -250,5 +250,41 @@ class BLSCategoryTest(unittest.TestCase):
         self.assertEqual(len(count), 1)
         self.assertEqual(rows[0]["releases"], [])
 
+
+class IndependentQueueTest(unittest.TestCase):
+    def test_multifield_one_read_and_phase_diagnostics(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            day = "2026-12-31"
+            paths = ["research", "safety", "engineering", "company", "product", "late"]
+            urls = ["https://openai.com/index/"+p+"/" for p in paths]
+            raw = markup(link("/index/old/", "2026-12-28T00:00:00Z"),
+                         *(link(url, day+("T18:30:00" if i==5 else "T11:00:00")+"+09:00")
+                           for i, url in enumerate(urls)), '<a href="/index/undated/">News</a>')
+            records = [{"url": urls[2], "observed": False},
+                       {"url": urls[3], "observed": True, "title": "short"},
+                       {"url": urls[4], "observed": True, "title": "body"}]
+            for d in ("2026-12-30", day):
+                folder = root / "state" / d
+                folder.mkdir(parents=True)
+                data = json.dumps({"issue_date": d, "checked_at_jst": d+"T13:00:00+09:00",
+                    "categories": {"OpenAI": {"records": records},
+                                   "Other": {"records": [{"url": urls[1]}]}}}).encode()
+                (folder / "evidence.json").write_bytes(data)
+            calls = []
+            with patch("night_signal_independent_coverage.record_evidence_depth",
+                       side_effect=lambda _, r: r["title"]):
+                result = from_sealed(root, day, hashlib.sha256(data).hexdigest(),
+                    fetch_index=lambda url: calls.append(url) or raw,
+                    now=lambda: instant(day+"T19:05:00+09:00"))
+            self.assertEqual(calls, ["https://openai.com/news/?display=list"])
+            queue = result["review_queue"]
+            self.assertIn("release_link_without_timestamp", queue["unresolved_windows"][0]["gaps"])
+            self.assertEqual([x["action"] for x in queue["leads"]],
+                             ["check_body", "check_fetch", "check_editorial_disposition",
+                              "check_discovery", "check_category_mapping", "check_next_collection"])
+            self.assertEqual(queue["leads"][-1]["window"], "after_seal")
+
+
 if __name__ == "__main__":
     unittest.main()
