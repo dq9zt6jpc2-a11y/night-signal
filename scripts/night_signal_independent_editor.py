@@ -1007,7 +1007,12 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                          "Do not substitute another metric or confuse MW with MWh. Preserve exemptions, "
                          "license requirements, approval conditions, legislative stage and reporting attribution "
                          "in the same point as each cited claim. Keep before/after values in order, preserve "
-                         "negative findings and failed replication, and never infer causality from sequence.")
+                         "negative findings and failed replication, and never infer causality from sequence. "
+                         "State what changed first. Where supported, give separate concise points for scope, "
+                         "previous vs new state, timing, operational impact and limitations. Do not end at a "
+                         "headline paraphrase when the source supplies specifics. For short sources preserve "
+                         "all material details, never pad or borrow another story. Verify named identifiers "
+                         "against the cited sentences and their source titles.")
     compact_policy = inference_policy(packet["policy"])
     tasks = [
         (req["request_id"], event, json.dumps({

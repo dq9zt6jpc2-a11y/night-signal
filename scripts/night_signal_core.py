@@ -2122,6 +2122,13 @@ def binding_conditions(text):
     return tags
 
 
+def unsupported_named_codes(text, sources):
+    """Protect distinctive capitalized identifiers absent from both citations and source titles."""
+    codes = set(re.findall(r"(?<![a-zA-Z0-9])[A-Z]{4,12}(?![a-zA-Z0-9])", text))
+    evidence = " ".join(sources).upper()
+    return {code for code in codes if code not in evidence}
+
+
 def qualification_defects(copy, cited, *, headline=False):
     """Never promote a proposed action or replace a conditional rule with an absolute."""
     source = " ".join(cited)
@@ -4609,6 +4616,26 @@ def discovery_queries(category: dict[str, Any], issue_date: str) -> list[dict[st
     return queries
 
 
+def shallow_topic_leads(records, issue_date):
+    """A fetched body can still be a teaser. Seek depth without changing evidence status."""
+    if issue_date < "2026-12-30":
+        return {}
+    rich, thin = set(), {}
+    for record in records:
+        title = record_public_title(record)
+        key = record_cluster_key(record) or record.get("url")
+        if not key or not title:
+            continue
+        facts = editor_source_fact_inventory("e001", record, issue_date)
+        if len(facts) >= 2 or sum(len(f["text"]) for f in facts) >= 160:
+            rich.add(key)
+        elif facts:
+            for topic in record.get("watch_topic_ids", []):
+                thin.setdefault(str(topic), []).append((key, title))
+    return {topic: next(title for key, title in candidates if key not in rich)
+            for topic, candidates in thin.items() if any(key not in rich for key, _ in candidates)}
+
+
 def depth_recovery_queries(
     category: dict[str, Any],
     issue_date: str,
@@ -4651,7 +4678,9 @@ def depth_recovery_queries(
         for topic_id in record.get("watch_topic_ids", [])
         if str(topic_id)
     }
-    weak_topics = [topic for topic in topics if str(topic["id"]) not in body_topics or str(topic["id"]) in unresolved_topics]
+    thin_leads = shallow_topic_leads(body_records, issue_date)
+    weak_topics = [topic for topic in topics if str(topic["id"]) not in body_topics
+                   or str(topic["id"]) in unresolved_topics or str(topic["id"]) in thin_leads]
     if not weak_topics:
         return []
     weak_threshold = max(1, (len(topics) + 1) // 2)
@@ -4659,6 +4688,7 @@ def depth_recovery_queries(
         len(body_events) >= 2
         and len(weak_topics) < weak_threshold
         and not headline_topics
+        and not thin_leads
         and not unresolved_topics
         and not any(t.get("id") == AI_CONTROL_TOPIC for t in weak_topics)
     ):
@@ -4780,6 +4810,15 @@ def depth_recovery_queries(
                     "channel": "web",
                 }
             )
+        if topic_id in thin_leads and topic_specs and topic_id not in unresolved_topics:
+            # Retain the first official probe. Focus only the second slot on the
+            # specific event, instead of a second generic topic search.
+            probe = event_probe_query(thin_leads[topic_id])
+            if probe and len(topic_specs) >= 2:
+                slot = topic_specs[1]
+                domain = slot.get("allowed_hosts", [])
+                prefix = "site:" + domain[0] + " " if domain else ""
+                slot["query"] = prefix + "(" + probe + ") when:3d"
         candidates.append(topic_specs)
     # Round-robin gives every weak watch topic one diverse query before a
     # second query is spent on any one topic.
@@ -7225,6 +7264,10 @@ def normalize_result(
                 issues.extend(claim_boundaries.edition_copy_defects(issue_date, text))
                 if issue_date >= QUALIFIED_SUMMARY_FROM:
                     issues.extend(qualification_defects(text, cited_texts))
+                    if unsupported_named_codes(text, cited_texts + [
+                        record_public_title(records_by_id[eid]) for eid in point_ids
+                    ]):
+                        issues.append("uncorroborated_identifier")
                 if issues:
                     directive_point_diagnostics.append({"point_index": source_index - 1, "codes": issues})
                     unsupported_facts.append(text)
