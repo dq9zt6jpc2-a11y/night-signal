@@ -2330,6 +2330,49 @@ def reader_missing_context(title, inventory, points):
     return context
 
 
+def decision_context(text):
+    """Explicit dependencies, disclosure gaps and prospective effects only."""
+    text = unicodedata.normalize("NFKC", text)
+    tags = set()
+    def has(pattern):
+        return re.search(pattern, text, re.I)
+    if not re.search(r"approval|承認|disclos|not (?:say|specify|state)|時期|日程|予定|費用|コスト|契約|財源|調達|総工費|事業費|cost|日.{0,7}未", text, re.I):
+        return tags
+    if has(r"\b(?:still needs?|requires?|awaiting|pending) (?:[\w'’.-]+ ){0,4}approval\b|"
+           r"承認(?:が|は|を)(?:なお|依然|まだ)?(?:必要(?!ではな|な[いく])|要する|待つ)|承認待ち|未承認"):
+        if not has(r"does not require|no longer requires?|既に承認|承認が不要"):
+            tags.add("approval_pending")
+    if has(r"\b(?:does|did) not (?:say|specify|disclose|state) when\b.{0,60}\b(?:launch|start|open|begin|ship)\w*|"
+           r"(?:打ち上げ|打上げ|開始|稼働|発売|導入|開業|出荷|運用).{0,8}(?:時期|日程|日|予定).{0,7}"
+           r"(?:未公表|未発表|未開示|明らかにしていない|示されていない|記載がない|公表されていない|公表していない|明示されていない)"):
+        tags.add("timing_unknown")
+    for tag, en, ja in (
+        ("cost_unknown", r"(?:projected |estimated |total )?costs?", r"費用|総工費|事業費|コスト"),
+        ("value_unknown", r"contract(?:['’]s)? value", r"契約(?:金額|額|総額)"),
+        ("financing_unknown", r"how .{0,24}finance|financing (?:plan|details)", r"資金調達方法|資金の調達方法|調達手段|財源"),
+    ):
+        if has(r"\b(?:did|does|has) not disclos(?:e|ed)\b[^.;]{0,90}\b(?:" + en + r")\b") or has(
+                r"(?:" + ja + r")[^。]{0,26}(?:非公表|未公表|明らかにしていない|未開示|公表していない|不明|開示されていない)"):
+            tags.add(tag)
+    if has(r"\b(?:would|could|aims? to|designed to) (?:cut|reduce|lower) (?:the )?costs?\b|"
+           r"(?:費用|コスト).{0,8}(?:削減|低減|下げ|抑え|減ら).{0,12}(?:狙|目指|見込|可能|期待|でき|とする|という|としている)"):
+        if not has(r"would not|cannot|できない|見込めない|期待できない|削減した|低減した|削減できた|削減を達成"):
+            tags.add("projected_saving")
+    return tags
+
+
+def missing_decision_context(required, points):
+    missing = set()
+    for fact in required:
+        needed = decision_context(fact["text"])
+        if needed and not any(
+            fact["id"] in refs and fact["evidence_id"] in ids and needed <= decision_context(text)
+            for text, ids, refs, _ in points
+        ):
+            missing.add(fact["id"])
+    return missing
+
+
 def count_claims(text):
     text = unicodedata.normalize("NFKC", text)
     units = (r"satellites?\b|基(?!本|準|盤)", r"vehicles?\b|robots?\b|servers?\b|台(?!湾)",
@@ -2348,6 +2391,7 @@ def editor_required_source_facts(
 ) -> dict[str, list[dict[str, str]]]:
     """Deduplicate repeated source facts without discarding distinct additions."""
     required: dict[str, list[dict[str, str]]] = {}
+    context_by_id = {}
     dated_event_context: dict[str, list[str]] = {}
     if issue_date:
         for evidence_id, record in evidence_entries:
@@ -2402,8 +2446,11 @@ def editor_required_source_facts(
                 re.I,
             ):
                 continue
+            if issue_date >= "2026-12-31":
+                context_by_id[fact["id"]] = decision_context(fact["text"])
             if any(
                 state_contract.materially_same_fact(fact["text"], existing["text"])
+                and (issue_date < "2026-12-31" or context_by_id[fact["id"]] == context_by_id[existing["id"]])
                 and (issue_date < "2026-12-31" or count_claims(fact["text"]) == count_claims(existing["text"]))
                 and (issue_date < QUALIFIED_SUMMARY_FROM or not (binding_conditions(fact["text"]) or measurement_transitions(fact["text"]))
                      or fact["text"] == existing["text"])
@@ -2451,6 +2498,16 @@ def editor_required_source_facts(
         }
         if lossless_fact_policy(issue_date):
             if issue_date >= "2026-12-31":
+                # Require an explicit source for each decision dimension even
+                # when low title overlap pushes it outside the numeric ranking.
+                seen = set()
+                for i in sorted(selected_indexes):
+                    seen.update(context_by_id[event_facts[i]["id"]])
+                for i, fact in enumerate(event_facts):
+                    tags = context_by_id[fact["id"]]
+                    if tags - seen:
+                        selected_indexes.add(i)
+                        seen.update(tags)
                 # Keep distinct scale and breakdown facts from the same source
                 # as a headline magnitude. Never promote an unverified title alone.
                 for eid, row in evidence_entries:
@@ -7694,6 +7751,9 @@ def normalize_result(
         # Keep sealed editions reproducible. New issues use the existing
         # missing-fact repair and full validation, without extra retry slots.
         if issue_date >= "2026-12-30":
+            if issue_date >= "2026-12-31":
+                covered_source_fact_ids.difference_update(missing_decision_context(
+                    required_facts_by_event.get(item_event_id, []), point_values))
             covered_source_fact_ids.difference_update(missing_measurements(
                 required_facts_by_event.get(item_event_id, []), point_values,
                 counts=issue_date >= "2026-12-31"))
