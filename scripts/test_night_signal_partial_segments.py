@@ -43,6 +43,25 @@ class SegmentRestartTest(unittest.TestCase):
                              self.context, segment_cache=cache,
                              save_progress=lambda c: save_segment_progress(self.path, self.binding, self.context, c))
 
+    def test_split_interruption_keeps_only_supported_children(self):
+        from night_signal_independent_editor import OutputLimitError
+        def interrupt(rule, payload):
+            if "editorial policy" not in rule:
+                ids = list(json.loads(payload))
+                if len(ids) > 1:
+                    raise OutputLimitError("truncated")
+                if ids == ["g0:2"]:
+                    raise ResourceDeferred("interrupted")
+            return self.infer(rule, payload)
+        with self.assertRaises(ResourceDeferred):
+            self.stage(infer=interrupt)
+        _, cache = load_segment_progress(self.path, self.binding)
+        self.requests.clear()
+        restarted = self.stage(cache=cache)
+        sent = [key for _, payload in self.requests for key in json.loads(payload)]
+        self.assertEqual(sent, ["g0:"+str(i) for i in range(2,7)])
+        self.assertEqual(restarted, self.stage())
+
     def test_single_source_repair(self):
         from night_signal_independent_editor import SegmentShapeError
         def missing(rule, payload):

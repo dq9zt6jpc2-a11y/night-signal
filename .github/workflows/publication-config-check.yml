@@ -67,6 +67,8 @@ jobs:
         run: PYTHONPATH=scripts python3 scripts/test_vision_guard.py
       - name: Verify gross OpenAI tokens only from complete matched scope exports
         run: python3 scripts/test_night_signal_openai_usage.py
+      - name: Verify source resolution, event retention and bound retry diagnostics
+        run: PYTHONPATH=scripts python3 -m unittest test_resolution test_event_retention test_bound_retry
       - name: Verify segmented review can restart without repeating checked facts
         run: python3 scripts/test_night_signal_partial_segments.py
       - name: Test frozen operator replay integrity
