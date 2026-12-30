@@ -2202,6 +2202,90 @@ def reader_context_id(title, inventory):
     return max(candidates)[-1] if candidates else None
 
 
+def reader_roles(text):
+    """Identify concrete explanatory roles independently of citation count."""
+    roles = set()
+    for key, pattern in (
+        ("risk", r"悪影響|混乱を招|リスク|懸念(?!国|地域)|警告|打撃|損なう|(?:warned|warns|fear[s]?|risk[s]?)\b.{0,110}(?:harm|impact|consequences|disrupt|damage|loss)|\b(?:would|could|will) (?:hurt|undermine|upend|disrupt|damage)\b"),
+        ("implementation", r"段階的に|複数の(?:フェーズ|段階)|順次(?:展開|開始|移行)|\b(?:in|over|across) (?:several|multiple|two|three|\d+) (?:phases|stages)\b|\bphased (?:rollout|deployment)\b"),
+        ("remit", r"役割を担|職務内容|主な業務|担当業務|責任を負|responsibilities include|responsible for (?:developing|managing|defining)"),
+        ("stakes", r"懸賞金|賞金総額|報奨金|違約金|罰金|prize money|cash prize|financial penalty|termination fee"),
+    ):
+        if re.search(pattern, text, re.I):
+            roles.add(key)
+    return roles
+
+
+def comparison_values(text):
+    values = set()
+    for unit in ("年", "%"):
+        for number in re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*" + unit, text.replace("％", "%")):
+            if unit != "年" or len(number) == 4:
+                values.add((unit, number))
+    return values
+
+
+def missing_reader_roles(title, inventory, points):
+    """Bind missing context to the same cited row and local source passage."""
+    local = {}
+    for text, ids, refs, _ in points:
+        for ref in refs:
+            eid, _, number = ref.partition(":f")
+            if eid in ids and number.isdigit():
+                local.setdefault(eid, set()).add(int(number))
+    represented = set()
+    by_id = {f["id"]: f["text"] for f in inventory}
+    for text, ids, refs, _ in points:
+        for ref in refs:
+            eid = ref.partition(":")[0]
+            if eid in ids and ref in by_id:
+                represented.update((eid, role) for role in reader_roles(text) & reader_roles(by_id[ref]))
+    candidates = {}
+    for fact in inventory:
+        eid, ref, source = fact["evidence_id"], fact["id"], fact["text"]
+        index = ref.partition(":f")[2]
+        if not index.isdigit() or eid not in local or fragment_only(source):
+            continue
+        if re.search(r"関連記事|外部サイト|記事を読む|【写真】|subscribe now", source, re.I):
+            continue
+        distance = min(abs(int(index)-n) for n in local[eid])
+        if len(source) > 360:
+            continue
+        if distance > 1 and not (re.search(r"延期|前倒し", source) and
+                any(token in source for token in re.findall(r"[A-Za-z][A-Za-z0-9-]{3,}", title))):
+            continue
+        if (state_contract.text_overlap(title, source) or any(
+                eid in ids and state_contract.text_overlap(text, source) >= 1
+                for text, ids, refs, _ in points)) and re.search(
+                r"延期|前倒し|下回|上回|低下|上昇|減少|増加", source):
+            values = comparison_values(source)
+            for unit, cue in (("年", r"延期|前倒し"), ("%", r"下回|上回|低下|上昇|減少|増加")):
+                pair = {v for v in values if v[0] == unit}
+                if len(pair) != 2 or not re.search(cue, source):
+                    continue
+                if not any(eid in ids and pair <= comparison_values(text)
+                           for text, ids, refs, _ in points):
+                    candidates.setdefault((eid, unit, tuple(sorted(pair))), []).append((distance, ref))
+        if distance > 1:
+            continue
+        for role in reader_roles(source):
+            if (eid, role) in represented or any(eid in ids and role in reader_roles(text) and (
+                    ref in refs or state_contract.text_overlap(text, source) >= 2)
+                   for text, ids, refs, _ in points):
+                continue
+            if distance and not (state_contract.text_overlap(title,source) >= 2 or
+                    re.search(r"\b(?:he|she|it|they|the company|the measure)\b|同社|同氏",source,re.I)
+                    or any(token in source for token in re.findall(r"[A-Za-z][A-Za-z0-9-]{3,}",title))):
+                continue
+            if (role == "risk" and re.search("リスク|懸念", source)
+                    and not state_contract.text_overlap(title, source)
+                    and not any(eid in ids and state_contract.text_overlap(text, source) >= 2
+                                for text, ids, refs, _ in points)):
+                continue
+            candidates.setdefault((eid,role), []).append((distance,ref))
+    return {min(values)[1] for values in candidates.values()}
+
+
 def reader_missing_context(title, inventory, points):
     """Check printed copy against its own source rows, not just the required list."""
     used = {eid for _, ids, _, _ in points for eid in ids}
@@ -7337,6 +7421,8 @@ def normalize_result(
                 issues.extend(claim_boundaries.edition_copy_defects(issue_date, text))
                 if issue_date >= QUALIFIED_SUMMARY_FROM:
                     issues.extend(qualification_defects(text, cited_texts))
+                    if re.search(r"外部サイト\s*【写真】|(?:【写真】[^【]{1,100}){2}", text):
+                        issues.append("navigation_not_context")
                     if cited_texts and all(fragment_only(t) for t in cited_texts):
                         issues.append("fragment_only")
                     if unsupported_named_codes(text, cited_texts + [
@@ -7737,11 +7823,14 @@ def normalize_result(
                          and not ARTICLE_REQUIRED_FACT_TAIL_RE.search(f["text"])
                          and not dated_prior_action(f["text"], issue_date)]
             gap = reader_missing_context(title, inventory, point_values)
+            gaps = missing_reader_roles(title, inventory, point_values)
             if gap:
+                gaps.add(gap)
+            for missing_id in sorted(gaps):
                 required = required_facts_by_event.setdefault(item_event_id, [])
-                if not any(f["id"] == gap for f in required):
-                    required.append(source_facts_by_id[gap])
-                covered_source_fact_ids.discard(gap)
+                if not any(f["id"] == missing_id for f in required):
+                    required.append(source_facts_by_id[missing_id])
+                covered_source_fact_ids.discard(missing_id)
         published_event_ids.add(item_event_id)
         covered_source_fact_ids_by_event.setdefault(item_event_id, set()).update(
             covered_source_fact_ids
