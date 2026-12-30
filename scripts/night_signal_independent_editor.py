@@ -222,6 +222,8 @@ def repair_rejected_points(event, response, rejected, infer, reserve):
 def repair_missing_facts(event, missing, infer, reserve):
     """Translate each omitted fact with its exact ID; never trust output ordering."""
     inventory = repair_point_payload(event, missing)
+    if any(editor.core.nonclaim_reason(row["fact"]) for row in inventory):
+        raise RecoverableReviewError("source repair needs complete factual evidence before translation")
     points = {}
     pending = []
     for fact in inventory:
@@ -484,6 +486,7 @@ def staged_review(infer, message, event, reserve, feedback="", *, segment_cache=
                 value = cache.get(keys[handle])
                 facts = [{"text": inventory[ref]["fact"]} for ref in refs]
                 return (isinstance(value, str) and bool(value.strip())
+                        and not editor.core.nonclaim_reason(value)
                         and editor.core.reader_public_copy_ok(value, kind="summary")
                         and editor.core.summary_claims_supported_by_source_facts(value, facts))
 
@@ -499,6 +502,7 @@ def staged_review(infer, message, event, reserve, feedback="", *, segment_cache=
                     for handle, value in sentences.items():
                         facts = [{"text": inventory[ref]["fact"]} for ref in todo[handle]]
                         if (isinstance(value, str) and value.strip()
+                                and not editor.core.nonclaim_reason(value)
                                 and editor.core.reader_public_copy_ok(value, kind="summary")
                                 and editor.core.summary_claims_supported_by_source_facts(value, facts)):
                             cache[keys[handle]] = value

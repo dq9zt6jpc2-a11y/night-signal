@@ -569,6 +569,11 @@ def cards_from_response(
             if issue_date >= EARLY_READER_GATES_FROM:
                 event_id = str(item.get("event_id", ""))
                 defect = sealed_reader_defect(card, prior_by_id.get(event_id, []))
+                if issue_date >= "2026-12-31" and any(
+                    core.nonclaim_reason(str(text))
+                    for text in (card.get("title"), card.get("summary"), card.get("detail", {}).get("summary"))
+                ):
+                    defect = "navigation_not_context"
                 from night_signal_reader_claim_binding_v1 import START, claim_defect
                 if not defect and issue_date >= START:
                     defect = claim_defect(card, records)
@@ -781,7 +786,7 @@ def recovery_routes(pending, audits):
     for audit in audits:
         row = {k: audit[k] for k in (
             "unreported_official_result_urls", "watch_topics_unverified",
-            "unavailable_sources", "unresolved_body_observations",
+            "unavailable_sources", "unresolved_body_observations", "truncated_source_urls",
             "coverage_limit_reasons", "strategic_follow_up", "recall_risk",
         ) if audit.get(k)}
         if row:
@@ -1035,6 +1040,11 @@ def category_review_audit(
         unresolved_body_urls=sorted({str(url) for check in discovery_checks if isinstance(check,dict) for url in check.get("unresolved_body_urls",[])})
         transport_limited_sources=sum(bool(record.get("body_transport_limit_reached")) for record in entry.get("records",[]) if isinstance(record,dict))
         coverage_limit_reasons = []
+        cut_urls = sorted({str(row["url"]) for row in entry.get("records", [])
+                           if isinstance(row, dict) and row.get("url")
+                           and core.nonclaim_reason(str(row.get("excerpt") or "")) == "truncated_source"}) if strict else []
+        if cut_urls:
+            coverage_limit_reasons.append("truncated_source")
         if strict:
             if any(row["failed_queries"] for row in topic_audit):
                 coverage_limit_reasons.append("topic_search_unavailable")
@@ -1092,6 +1102,7 @@ def category_review_audit(
                 "body_claims_without_fact_text": body_claims_without_fact_text,
                 "unresolved_body_observations": unresolved_body_observations,
                 "unresolved_body_urls": unresolved_body_urls,
+                **({"truncated_source_urls": cut_urls} if cut_urls else {}),
                 "transport_limited_sources": transport_limited_sources,
                 "source_fact_overflow": source_fact_overflow,
                 "depth_recovery_queries": depth_queries,

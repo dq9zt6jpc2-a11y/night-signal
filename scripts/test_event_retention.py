@@ -57,3 +57,25 @@ class Retention(unittest.TestCase):
             self.assertFalse(missing(good), source)
         self.assertFalse(core.decision_context("The launch no longer requires approval."))
         self.assertFalse(core.decision_context("The platform still needs to verify the workload."))
+
+class EvidenceQuality(unittest.TestCase):
+    def test_keep_fact_ids_and_real_business_claims(self):
+        texts=["The subscriber base increased 89% to 13.6 million.",
+               "関係者は中国との交渉が… 続きを読む。",
+               "SkyDataLayer Helper is present ✅ Clear。",
+               "有料会員（無料体験期間を含む）の方は過去30日分の紙面を閲覧いただけます。",
+               "[Image 7](https://example.org/?event_id=123)",
+               "The company will invest… Copyright ©2026 News",
+               "ADVERTISEMENT The central bank increased its benchmark rate to 5%.",
+               "有料会員の料金は来月から月額100円引き上げられる。"]
+        facts=[dict(id=f"e001:f{i:02d}",text=t) for i,t in enumerate(texts,1)]
+        self.assertEqual(core.source_claims(facts,"2026-12-30"),facts)
+        clean=core.source_claims(facts,"2026-12-31")
+        self.assertEqual([r["id"] for r in clean],["e001:f01","e001:f07","e001:f08"])
+        self.assertEqual(clean[1]["text"],texts[6].split(" ",1)[1])
+        self.assertEqual(facts[6]["text"],texts[6])
+
+    def test_do_not_generate_missing_text(self):
+        event=dict(evidence=[dict(id="e001",title="報道",body="[e001:f01] 取引は… 続きを読む。")])
+        with self.assertRaises(runner.RecoverableReviewError):
+            runner.repair_missing_facts(event,["e001:f01"],lambda *_:self.fail(),lambda:self.fail())

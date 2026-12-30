@@ -1976,6 +1976,40 @@ def publisher_chrome_v4_record(record: dict[str, Any]) -> dict[str, Any]:
     return revised
 
 
+def nonclaim_reason(text):
+    """Exclude explicit access barriers and machine residue, not news about them."""
+    text = " ".join(text.split())
+    if re.search(r"(?:…|\.{3})\s*(?:続きを読む|記事の続きを|Read (?:more|on)\b|Copyright\s*©|©\s*20\d\d)", text, re.I):
+        return "truncated_source"
+    if re.fullmatch(r"(?:有料)?会員(?:（[^）]{1,35}）)?の方は.{0,50}(?:閲覧|お読み|ご覧)いただけます[。！]?", text):
+        return "access_prompt"
+    if re.fullmatch(r"[\w.-]*(?:DataLayer|Analytics|Tracking|Pixel)\s+Helper is (?:present|active|installed)\W*(?:Clear|Reset)?\W*", text, re.I):
+        return "diagnostic"
+    if re.match(r"^\[Image\s*\d*\]\(https?://", text, re.I) and re.search(
+            r"(?:event_id|integration|tracking_id|pixel_id|advertiser_id)=", text, re.I):
+        return "tracking_pixel"
+    return ""
+
+
+def source_claims(facts, issue_date):
+    """Retain original evidence IDs. Never complete a cut sentence by inference."""
+    if issue_date < "2026-12-31":
+        return facts
+    result = []
+    for fact in facts:
+        text = fact["text"]
+        if nonclaim_reason(text):
+            continue
+        clean = re.sub(r"^.{0,24}メルマガのお申し込みはこちら\s+", "", text)
+        clean = re.sub(r"^ADVERTISEMENT\s+", "", clean)
+        if clean != text:
+            if not clean.strip() or nonclaim_reason(clean) or state_contract.source_material_fact_violations(clean):
+                continue
+            fact = {**fact, "text": clean}
+        result.append(fact)
+    return result
+
+
 def editor_source_fact_inventory(
     evidence_id: str,
     record: dict[str, Any],
@@ -2030,10 +2064,10 @@ def editor_source_fact_inventory(
         facts = [
             fact for index, fact in enumerate(facts) if index in selected_indexes
         ]
-    return [
+    return source_claims([
         {"id": f"{evidence_id}:f{index:02d}", "text": fact}
         for index, fact in enumerate(facts, start=1)
-    ]
+    ], issue_date)
 
 
 QUALIFIED_SUMMARY_FROM = "2026-12-30"
@@ -5718,7 +5752,7 @@ def actual_article_body(record):
     return (record.get("article_body_policy")!="search-snippet-v1"
             and not record.get("body_transport_limit_reached")
             and record_has_material_body(record_public_title(record),record)
-            and bool(editor_source_fact_inventory("e",record,LOSSLESS_FACTS_FROM)))
+            and bool(source_claims(editor_source_fact_inventory("e",record,LOSSLESS_FACTS_FROM), "2026-12-31")))
 
 
 def article_record_from_candidate(
@@ -7647,6 +7681,8 @@ def normalize_result(
                 exact_cited_source_facts.extend(cited_texts)
                 issues = list(claim_boundaries.directive_defects(text, cited_texts))
                 issues.extend(claim_boundaries.edition_copy_defects(issue_date, text))
+                if issue_date >= "2026-12-31" and nonclaim_reason(text):
+                    issues.append("navigation_not_context")
                 if issue_date >= QUALIFIED_SUMMARY_FROM:
                     issues.extend(qualification_defects(text, cited_texts))
                     if re.search(r"外部サイト\s*【写真】|(?:【写真】[^【]{1,100}){2}", text):
