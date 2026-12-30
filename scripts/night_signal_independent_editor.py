@@ -497,7 +497,21 @@ def staged_review(infer, message, event, reserve, feedback="", *, segment_cache=
     return plan
 
 
-def pending_guidance(review, old, current):
+def segment_hint(reason, event):
+    """Bind the failed stage without injecting a prior rejected draft."""
+    if not isinstance(reason, str) or not reason.startswith("segmented review: "):
+        return ""
+    guidance = retry_instruction(reason, event)
+    if guidance:
+        return guidance
+    if reason.endswith("output exceeded the completion limit"):
+        return "Return a compact plan with IDs only in groups. Preserve every required ID and omit repeated background."
+    if reason.startswith("segmented review: plan omits required source facts"):
+        return "Assign all required_fact_ids to supported items. Verify every required ID before returning the plan."
+    return "Recheck the evidence and group related facts with their exact IDs. Keep unrelated claims separate."
+
+
+def pending_guidance(review, old, current, split_targets=None):
     """Recover diagnostics only, never decisions or article text from a pending draft."""
     for field in ("contract", "issue_date", "evidence_sha256"):
         if not old.get(field) or old[field] != review.get(field):
@@ -516,7 +530,7 @@ def pending_guidance(review, old, current):
                     {k:v for k,v in payload.items() if k != "events"}, event)
         return result
     before, after = contexts(old), contexts(current)
-    hints, seen = {}, set()
+    hints, seen, segmented = {}, set(), set()
     for part in review["responses"]:
         for event in part["response"]["events"]:
             key = part["request_id"], event["event_id"]
@@ -530,9 +544,15 @@ def pending_guidance(review, old, current):
             reason = event.get("reason")
             if not isinstance(reason, str):
                 continue
-            hint = retry_instruction(reason, before[key][-1])
+            hint = segment_hint(reason, before[key][-1]) if split_targets is not None else ""
+            if hint:
+                segmented.add(key)
+            else:
+                hint = retry_instruction(reason, before[key][-1])
             if hint:
                 hints[key] = hint
+    if split_targets is not None:
+        split_targets.update(segmented.intersection(hints))
     return hints
 
 
@@ -1214,6 +1234,7 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
 
     # Reuse only the failure classification, never an unchecked draft. The
     # archived packet must exactly match the issue before using even this hint.
+    bound_segment_hints = {}
     split_on_resume = set()
     prior_errors = {}
     if resume is not None:
@@ -1244,8 +1265,10 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                 and published_review.get("contract") == packet["contract"]
                 and (published_dir / "editor_packet.json").is_file()
                 and (published_dir / "editor_packet.json").read_bytes() == packet_path.read_bytes()):
-            for ref, hint in pending_guidance(published_review, packet, packet).items():
+            for ref, hint in pending_guidance(published_review, packet, packet, split_on_resume).items():
                 prior_errors.setdefault(ref, hint)
+                if ref in split_on_resume:
+                    bound_segment_hints[ref] = hint
             for part in published_review["responses"]:
                 for event in part["response"]["events"]:
                     if event.get("decision") != "pending_validation":
@@ -1263,8 +1286,10 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                 or revision.sha(packet_path) != manifest["revision_sha256"]["editor_packet.json"]
                 or digest != manifest["revision_sha256"]["evidence.json"]):
             raise ValueError("revision source packet or accepted review changed")
-        for ref, hint in pending_guidance(old_review, old_packet, packet).items():
+        for ref, hint in pending_guidance(old_review, old_packet, packet, split_on_resume).items():
             prior_errors.setdefault(ref, hint)
+            if ref in split_on_resume:
+                bound_segment_hints[ref] = hint
         revision_events = revision.exact_reusable_events(old_packet, old_review, packet)
         diagnostics.write(trial / "v3_revision_work_plan.json", {
             "issue_date": issue_date, "evidence_sha256": digest,
@@ -1449,6 +1474,15 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                           if resume is not None and repair is None else None)
         was_truncated = (request_id, event_id) in split_on_resume or prior_segments is not None
         resume_feedback, segment_cache = prior_segments if prior_segments else ("", {})
+
+        # Exact partial checkpoints keep their original feedback and cache identity.
+        if was_truncated and prior_segments is None:
+            prior = prior_errors.get((request_id, event_id), "")
+            safe_hint = segment_hint(prior, source_event)
+            if not safe_hint:
+                safe_hint = bound_segment_hints.get((request_id, event_id), "")
+            if safe_hint:
+                resume_feedback = "\n" + safe_hint
 
         # Store only narrowly repairable drafts, separately from accepted checkpoints.
         draft_path = trial / "repair_drafts" / f"{name}.json"
