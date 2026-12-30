@@ -4,18 +4,18 @@
   "evidence_sha256": "ff7a4206ac443e80b2f08705ec2e3585a1d72fd2eef0130174b3b389c26ad57d",
   "requests": 31,
   "candidate_events": 91,
-  "published_cards": 39,
-  "reader_update_cards": 39,
+  "published_cards": 43,
+  "reader_update_cards": 43,
   "reader_duplicate_groups": [],
-  "pending_events": 48,
+  "pending_events": 44,
   "artifact_binding": {
     "schema": "night-signal-edition-binding-v1",
     "issue_date": "2026-12-30",
     "sha256": {
       "evidence.json": "ff7a4206ac443e80b2f08705ec2e3585a1d72fd2eef0130174b3b389c26ad57d",
       "editor_packet.json": "1d583e57cd3036580be81419809bc0b5228134ec05c08bd0caccf9788ecffd32",
-      "editor_review.json": "d9ea800d1021ffd47aa101d8eca3de2233f10dbb8c8cb4aeddbd0cd8c7d3af0e",
-      "issue.json": "e64c84fd2982b87dabdaa7dc443b1a6edfd35cb73e7d2c1fda6347af76d4c2db"
+      "editor_review.json": "948564755af62405138a6c08805cdfcb8a8de3f52ddf0aad8969aadfcde24f00",
+      "issue.json": "920368c23554cf7b8de39dbbf269f7f5e8fc7087d00a155e97fff4fcbb634279"
     }
   },
   "excluded_events": 4,
@@ -357,10 +357,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 0,
       "decisions": {
-        "publish": 5,
-        "pending_validation": 5
+        "publish": 6,
+        "pending_validation": 4
       },
-      "final_cards": 5,
+      "final_cards": 6,
       "source_checks": 12,
       "unavailable_sources": 5,
       "resolved_searches": 33,
@@ -387,7 +387,7 @@
       "depth_recovery_targeted_queries": 4,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 4,
-      "pending_validation": 5,
+      "pending_validation": 4,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -451,11 +451,11 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 5,
       "decisions": {
-        "publish": 6,
-        "pending_validation": 10,
+        "publish": 7,
+        "pending_validation": 9,
         "no_material_update": 1
       },
-      "final_cards": 6,
+      "final_cards": 7,
       "source_checks": 16,
       "unavailable_sources": 3,
       "resolved_searches": 32,
@@ -505,7 +505,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 10,
+      "pending_validation": 9,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -742,10 +742,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 1,
       "decisions": {
-        "publish": 6,
-        "pending_validation": 10
+        "publish": 7,
+        "pending_validation": 9
       },
-      "final_cards": 6,
+      "final_cards": 7,
       "source_checks": 24,
       "unavailable_sources": 8,
       "resolved_searches": 20,
@@ -801,7 +801,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 10,
-      "pending_validation": 10,
+      "pending_validation": 9,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -826,11 +826,11 @@
           "titles": [
             "トランプ、先端半導体輸出規制法案「署名しない」が成立は容認...法案は中国との関係を損なうと警告"
           ],
-          "decision": "pending_validation",
+          "decision": "publish",
           "body_source_count": 1,
           "primary_body_available": false,
           "primary_body_cited": false,
-          "published": false,
+          "published": true,
           "analysis_published": false,
           "had_previous_updates": true
         },
@@ -961,9 +961,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 0,
       "decisions": {
-        "pending_validation": 5
+        "publish": 1,
+        "pending_validation": 4
       },
-      "final_cards": 0,
+      "final_cards": 1,
       "source_checks": 26,
       "unavailable_sources": 7,
       "resolved_searches": 7,
@@ -990,7 +991,7 @@
       "depth_recovery_targeted_queries": 6,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 5,
+      "pending_validation": 4,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -1140,11 +1141,11 @@
         ],
         [
           "openai-04-82572e35a466dc8a",
-          "g013"
+          "g015"
         ],
         [
           "openai-04-82572e35a466dc8a",
-          "g015"
+          "g013"
         ],
         [
           "openai-06-56af9f1722019c94",
@@ -1167,10 +1168,6 @@
           "g008"
         ],
         [
-          "f1-04-b2938f6038340efa",
-          "g009"
-        ],
-        [
           "spacex-03-021d65a689883d27",
           "g007"
         ],
@@ -1181,10 +1178,6 @@
         [
           "spacex-04-d81425c7345aacef",
           "g008"
-        ],
-        [
-          "spacex-05-1ed1cad63d4acfd2",
-          "g013"
         ],
         [
           "japan_economy-02-a5442bcb251c5a4b",
@@ -1201,6 +1194,10 @@
         [
           "asia-01-16d4a79d5fdaefa2",
           "g003"
+        ],
+        [
+          "asia-02-e6d8234a0ed2378e",
+          "g007"
         ],
         [
           "asia-02-e6d8234a0ed2378e",
@@ -1227,10 +1224,6 @@
           "g001"
         ],
         [
-          "north_america-01-dc23fe3e5534ea88",
-          "g002"
-        ],
-        [
           "brex-01-91dafb994e3387df",
           "g005"
         ]
@@ -1245,10 +1238,6 @@
           "g001"
         ],
         [
-          "asia-02-e6d8234a0ed2378e",
-          "g007"
-        ],
-        [
           "north_america-02-fac39403f840e3c5",
           "g004"
         ]
@@ -1261,10 +1250,6 @@
         [
           "spacex-01-b175b783337f94a6",
           "g002"
-        ],
-        [
-          "asia-01-16d4a79d5fdaefa2",
-          "g005"
         ],
         [
           "north_america-01-dc23fe3e5534ea88",
@@ -1676,6 +1661,20 @@
         ]
       },
       {
+        "lead": "auto-cac962c89e27-2026-12-30.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-cac962c89e27-2026-12-30.html",
+            "events": [
+              "f1-04-b2938f6038340efa:g009"
+            ],
+            "source_date": "2026-12-30",
+            "basis_sha256": "8bcd92ab95429c36ba1eb6f1390407baa9fedc8b056bea88dd8f0caa78d5c785"
+          }
+        ]
+      },
+      {
         "lead": "auto-27b3b0bf4965-2026-12-30.html",
         "identity": null,
         "members": [
@@ -1700,6 +1699,20 @@
             ],
             "source_date": "2026-12-30",
             "basis_sha256": "c9365407530923916893fe3f95e6b8078bfc16e6537e26f2d0397604b93fbba6"
+          }
+        ]
+      },
+      {
+        "lead": "auto-1ce771e6305b-2026-12-30.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-1ce771e6305b-2026-12-30.html",
+            "events": [
+              "spacex-05-1ed1cad63d4acfd2:g013"
+            ],
+            "source_date": "2026-12-29",
+            "basis_sha256": "21877b4a476b522ccc75681443b98ae4ca012e8564b3368b8f9387af7f7d429f"
           }
         ]
       },
@@ -1900,6 +1913,20 @@
         ]
       },
       {
+        "lead": "auto-58bd688d8f30-2026-12-30.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-58bd688d8f30-2026-12-30.html",
+            "events": [
+              "asia-01-16d4a79d5fdaefa2:g005"
+            ],
+            "source_date": "2026-12-28",
+            "basis_sha256": "29f232f6b2b8cace5ee2ff23148dd854e64ab9f1c3670727b7360eab157115bd"
+          }
+        ]
+      },
+      {
         "lead": "auto-1e3fa8ec3b74-2026-12-30.html",
         "identity": null,
         "members": [
@@ -1952,6 +1979,20 @@
             ],
             "source_date": "2026-12-29",
             "basis_sha256": "7f104b865bea65088eaa31dd60ff0177fd5b54ebdf29e96c9b576d3ea9f55b06"
+          }
+        ]
+      },
+      {
+        "lead": "auto-e635b69c763d-2026-12-30.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-e635b69c763d-2026-12-30.html",
+            "events": [
+              "north_america-01-dc23fe3e5534ea88:g002"
+            ],
+            "source_date": "2026-12-30",
+            "basis_sha256": "d2c6841559b1cc340eb52871784169da191ffb3081f275e01ec1235852ed3c9e"
           }
         ]
       },
