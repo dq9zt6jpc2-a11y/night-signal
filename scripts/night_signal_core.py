@@ -2263,6 +2263,12 @@ def missing_reader_roles(title, inventory, points):
                 pair = {v for v in values if v[0] == unit}
                 if len(pair) != 2 or not re.search(cue, source):
                     continue
+                if unit == "%" and not re.search(r"前年|前月|前期|昨年|\d+年|\d+月|下回|上回|から.{0,12}[%％]に", source):
+                    continue
+                instruments = set(re.findall(r"\b[A-Z]{3}/[A-Z]{3}\b", source))
+                if instruments and not any(symbol in title or any(symbol in p[0] for p in points)
+                                           for symbol in instruments):
+                    continue
                 if not any(eid in ids and pair <= comparison_values(text)
                            for text, ids, refs, _ in points):
                     candidates.setdefault((eid, unit, tuple(sorted(pair))), []).append((distance, ref))

@@ -35,6 +35,7 @@ class ExplanationTests(unittest.TestCase):
     def test_no_unrelated_context(self):
         point = ("新計画が発表された。", ["e001"], ["e001:f01"], [])
         for eid, ref, text in [
+            ("e001", "f01", "新計画と別の市場（EUR/USD）は前年の5％から3％に低下した。"),
             ("e001", "f01", "懸念国への輸出条件が変更された。"),
             ("e001", "f01", "外部サイト【写真】賞金総額を公表した選手"),
             ("e002", "f01", "新計画は段階的に実施される。"),
