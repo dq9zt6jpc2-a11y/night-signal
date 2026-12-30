@@ -153,6 +153,40 @@ def openai_usage_comparison(old_manifest, old_export, new_manifest, new_export):
     return {"status":"measured","before":old,"after":new,"delta_gross_tokens":new["gross_tokens"]-old["gross_tokens"]}
 
 
+def coverage_exposure(root, issue):
+    """Historical search gaps are not missed articles or reader receipts."""
+    from datetime import date, timedelta
+    days, recurring = {}, {}
+    for age in range(7):
+        key = (date.fromisoformat(issue) - timedelta(days=age)).isoformat()
+        try:
+            doc = load(root / "state" / key / "eval_report.json")
+            queries = doc["metrics"]["unresolved_queries"]
+            diagnostics = doc["source_diagnostics"]
+            if (doc["issue_date"] != key or not isinstance(queries, list)
+                    or not isinstance(diagnostics, dict) or not diagnostics
+                    or len(diagnostics) != doc["metrics"]["categories"]):
+                raise ValueError
+            gaps = set()
+            for label, row in diagnostics.items():
+                topics = row["weak_material_topics"]
+                if not isinstance(topics, list) or not all(isinstance(t, str) and t for t in topics):
+                    raise ValueError
+                gaps.update((label, t) for t in topics)
+        except (OSError, ValueError, KeyError, TypeError):
+            days[key] = {"status": "unverified"}
+            continue
+        days[key] = {"status": "review_required" if queries or gaps else "no_recorded_gap",
+                     "unresolved_queries": len(queries), "weak_topics": len(gaps)}
+        for gap in gaps:
+            recurring.setdefault(gap, []).append(key)
+    return {"certifies_coverage": False, "days": days,
+            "repeated_weak_topics": [
+                {"category": label, "topic": topic, "dates": dates}
+                for (label, topic), dates in sorted(recurring.items(), key=lambda x: (-len(x[1]), x[0]))
+                if len(dates) > 1]}
+
+
 def daily(root, audit, repo):
     issue = audit["issue_date"]
     if not re.fullmatch(r"20\d{2}-\d{2}-\d{2}", issue):
@@ -174,6 +208,7 @@ def daily(root, audit, repo):
     return {
         "issue_date": issue,
         "stage": audit.get("stage"),
+        "coverage_exposure": coverage_exposure(root, issue),
         "edition_complete": audit.get("edition_complete") is True,
         "editor_resolved": audit.get("edition_complete") is True,
         "first_reader_seen_at": audit.get("first_reader_seen_at"),

@@ -6111,6 +6111,32 @@ def remaining_editor_coverage_gaps(
     return remaining
 
 
+def diversify_empty_depth(spec, fallback, category, issue_date):
+    """Reuse the existing empty-result retry, never replace a primary source."""
+    kind = spec.get("target_source_class")
+    topics = spec.get("watch_topic_ids", [])
+    hosts = spec.get("allowed_hosts", [])
+    if (issue_date < "2026-12-30" or kind not in ("specialist_media", "major_media")
+            or len(topics) != 1 or len(hosts) != 1
+            or spec.get("query_id") != f"depth:{kind}:{topics[0]}:bing"):
+        return fallback
+    prefix = "site:" + hosts[0] + " "
+    if not spec["query"].startswith(prefix) or spec["query"].count("site:") != 1:
+        return fallback
+    alternatives = []
+    for publisher in discovery_publishers_for_topic(category["label"], topics[0]):
+        host = normalized_source_host(publisher.get("url"))
+        if (publisher.get("source_class") == kind and host and host != hosts[0]
+                and host not in alternatives):
+            alternatives.append(host)
+    if not alternatives:
+        return fallback
+    host = alternatives[date.fromisoformat(issue_date).toordinal() % len(alternatives)]
+    return dict(fallback, allowed_hosts=[host], original_query=spec["query"],
+                query="site:" + host + " " + spec["query"][len(prefix):],
+                empty_primary_host=hosts[0])
+
+
 def discovery_fallback_spec(spec: dict[str, Any]) -> dict[str, Any] | None:
     fallback_provider = str(spec.get("fallback_provider", ""))
     primary_provider = str(spec.get("provider", ""))
@@ -6262,6 +6288,7 @@ def fetch_discovery_spec(
     if (spec.get("allowed_hosts") or spec.get("source_recovery_target_title")) and not relevant_urls:
         fallback = discovery_fallback_spec(spec)
         if fallback is not None:
+            fallback = diversify_empty_depth(spec, fallback, category, issue_date)
             if spec.get("official_topic_probe"):
                 fallback.update(query=spec["official_topic_probe"], original_query=spec["query"],
                                 locale={"hl":"en","gl":"US","ceid":"US:en"})
