@@ -111,3 +111,16 @@ class ScopeRepair(unittest.TestCase):
         self.assertIsNone(run(lambda x: self.fail()))
         row.update(id="e1",title="米国のGDPが上昇")
         self.assertIsNone(run(lambda x: self.fail()))
+
+class ReviewOrder(unittest.TestCase):
+    def test_no_more_batches_or_lost_topics(self):
+        def task(category, title, depth="body"):
+            event = dict(evidence=[dict(title=title,body="本文",evidence_depth=depth)])
+            return ("r",event,json.dumps(dict(payload=dict(category=category))))
+        tasks = [task("A","製品の新色"), task("B","公演"), task("A","開発者の意見"),
+                 task("A","契約の遅延"),task("A","電力不足","headline"),
+                 task("A","研究結果の再現に失敗")]
+        groups = [[0,2],[1],[3],[4],[5]]
+        self.assertEqual(ed.prioritize_review_groups(tasks,groups),[[3],[1],[5],[0,2],[4]])
+        self.assertEqual(ed.review_urgency(tasks[4][1]),4)
+        self.assertEqual(ed.review_urgency(task("A","契約更新")[1]),4)

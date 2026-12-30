@@ -802,6 +802,50 @@ def simple_batch_candidate(task):
             and not editor.core.ai_control_material_title(rows[0].get("title", "")))
 
 
+def review_urgency(event):
+    """Scheduling only. Require a change tied to a constraint, not a company name."""
+    rank = 4
+    for row in event["evidence"]:
+        if row.get("evidence_depth") != "body" or not str(row.get("body") or "").strip():
+            continue
+        title = row.get("title", "")
+        if editor.core.ai_control_material_title(title):
+            return 0
+        if row.get("source_class") == "official":
+            rank = min(rank, 2)
+        for sentence in [title, *re.split(r"\[e\d+:f\d+\]|[。！？;\n]", row["body"])]:
+            if editor.core.counterevidence(sentence) or re.search(
+                    r"再帰的自己改善|研究の自動化|自律的な研究|recursive self.improvement|automated AI research|"
+                    r"autonomous (?:AI )?research|self.improving (?:models?|AI)", sentence, re.I):
+                return 1
+            if (re.search(r"資金調達|資金繰り|売上|設備投資|契約|融資|電力|受電|送電|雇用|人員|採用数|"
+                          r"\b(?:funding|financing|revenue|capex|contract|power grid|electricity|"
+                          r"grid connection|jobs|payrolls|hiring|layoffs|workforce)\b", sentence, re.I)
+                    and re.search(r"延期|遅延|未達|下回|上回|鈍化|加速|中止|縮小|削減|解雇|増加|減少|不足|"
+                                  r"\b(?:delay\w*|running late|missed|shortfall|cut[s]?|slowed|"
+                                  r"cancel\w*|shortage|halted|fell|rose|exceeded|declin\w*)\b", sentence, re.I)):
+                if sentence == title or (sentence.strip() and sentence in row["body"][:480]):
+                    return 1
+                rank = min(rank, 3)
+    return rank
+
+
+def prioritize_review_groups(tasks, groups):
+    """Keep batch membership, per-category slots and original order among peers."""
+    slots = {}
+    priorities = []
+    for pos, group in enumerate(groups):
+        category = json.loads(tasks[group[0]][2])["payload"]["category"]
+        slots.setdefault(category, []).append(pos)
+        rank = min(review_urgency(tasks[i][1]) for i in group)
+        priorities.append((rank, len(group) if rank == 1 else 0))
+    result = list(groups)
+    for positions in slots.values():
+        for target, origin in zip(positions, sorted(positions, key=priorities.__getitem__)):
+            result[target] = groups[origin]
+    return result
+
+
 def plan_batches(tasks, order, enabled):
     """Preserve round order and every candidate; batches are an optimization, not a quota."""
     if not enabled:
@@ -914,6 +958,8 @@ def review_all_candidates(tasks, review_one, trial, *, allow_pending=False, pref
                 split_groups.append(eligible)
             split_groups.extend([i] for i in group if i not in eligible)
         groups = split_groups
+    if allow_pending:
+        groups = prioritize_review_groups(tasks, groups)
     with ThreadPoolExecutor(max_workers=3) as pool:
         futures = [pool.submit(attempt_batch, group) for group in groups]
         for future in as_completed(futures):
