@@ -1225,6 +1225,51 @@ def official_us_cpi_release_keys(category, records):
     return keys
 
 
+def combine_filing_groups(groups):
+    """Require a common dated filing anchor, not transitive title similarity."""
+    def anchors(group):
+        keys = set()
+        for row in group:
+            title = unicodedata.normalize("NFKC", core.record_public_title(row))
+            if not re.search(r"\b(?:asks?|seeks?|applies|files?|requests?)\b|申請", title, re.I):
+                continue
+            if re.search(r"承認した|却下|撤回|変更|延期|更新|修正|拒否|\b(?:approved|denied|amend\w*|renew\w*|delay\w*|withdraw\w*)\b", title, re.I):
+                continue
+            agencies = re.findall(r"\b(?:FCC|FAA|FDA|SEC|FERC|NRC|EMA)\b|(?:FCC|FAA|FDA|SEC|FERC|NRC|EMA)(?=[にへ])", title)
+            names = set(re.findall(r"[A-Z][a-z][A-Za-z0-9-]{3,}", title)) - {
+                "Satellite", "Asks", "Approval", "Approve", "Seeks", "Files",
+                "Network", "Requests", "Service", "Moon", "Earth", "Satellites", "Project", "Plan"}
+            if len(set(agencies)) == 1 and len(names) >= 2:
+                keys.add((agencies[0], frozenset(names), frozenset(re.findall(r"\d+",title))))
+        return keys
+    result, signatures = [], []
+    for group in groups:
+        keys = anchors(group)
+        days = {str(r.get("published_date",""))[:10] for r in group}
+        matches = []
+        for i,(prior, dates) in enumerate(signatures):
+            if not keys or not prior:
+                continue
+            try:
+                if (date.fromisoformat(max(days|dates))-date.fromisoformat(min(days|dates))).days > 1:
+                    continue
+            except ValueError:
+                continue
+            shared = {(a, n&m, v|w) for a,n,v in prior for b,m,w in keys
+                      if a == b and len(n&m)>=2 and (not v or not w or v==w)
+                      and (n<=m or m<=n)}
+            if shared:
+                matches.append((i,shared))
+        if len(matches)==1:
+            i, shared = matches[0]
+            result[i].extend(group)
+            signatures[i] = (shared, signatures[i][1]|days)
+        else:
+            result.append(list(group))
+            signatures.append((keys,days))
+    return result
+
+
 def publication_candidate_groups(
     category: dict[str, Any],
     issue_date: str,
@@ -1303,6 +1348,8 @@ def publication_candidate_groups(
         separate_f1_personnel=separate_f1_personnel, separate_sports_actions=separate_sports_actions,
         separate_f1_subjects=separate_f1_subjects,
     )
+    if issue_date >= "2026-12-31":
+        semantically_merged = anchored + combine_filing_groups(semantically_merged[len(anchored):])
     bounded = bounded_candidate_groups(category, semantically_merged, issue_date=issue_date)
     print(
         json.dumps(

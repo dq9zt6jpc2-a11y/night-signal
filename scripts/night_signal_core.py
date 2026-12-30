@@ -2330,6 +2330,18 @@ def reader_missing_context(title, inventory, points):
     return context
 
 
+def count_claims(text):
+    text = unicodedata.normalize("NFKC", text)
+    units = (r"satellites?\b|基(?!本|準|盤)", r"vehicles?\b|robots?\b|servers?\b|台(?!湾)",
+             r"aircraft\b|機(?!関|能)", r"employees?\b|jobs?\b|人(?!口|材)|名(?!称)")
+    return {(kind, int(n.replace(",", ""))) for kind, unit in enumerate(units)
+            for n in re.findall(r"(?<![A-Za-z0-9.])([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)\s*(?:-?(?:" + unit + "))", text, re.I)}
+
+
+def concrete_counts(text):
+    return {n for _, n in count_claims(text)}
+
+
 def editor_required_source_facts(
     evidence_entries: list[tuple[str, dict[str, Any]]],
     issue_date: str = "",
@@ -2392,6 +2404,7 @@ def editor_required_source_facts(
                 continue
             if any(
                 state_contract.materially_same_fact(fact["text"], existing["text"])
+                and (issue_date < "2026-12-31" or count_claims(fact["text"]) == count_claims(existing["text"]))
                 and (issue_date < QUALIFIED_SUMMARY_FROM or not (binding_conditions(fact["text"]) or measurement_transitions(fact["text"]))
                      or fact["text"] == existing["text"])
                 for existing in event_facts
@@ -2437,6 +2450,24 @@ def editor_required_source_facts(
             )[:MAX_REQUIRED_SOURCE_FACTS_PER_EVENT]
         }
         if lossless_fact_policy(issue_date):
+            if issue_date >= "2026-12-31":
+                # Keep distinct scale and breakdown facts from the same source
+                # as a headline magnitude. Never promote an unverified title alone.
+                for eid, row in evidence_entries:
+                    if str(row.get("_editor_event_id") or eid) != event_id:
+                        continue
+                    totals = count_claims(record_public_title(row))
+                    if not totals:
+                        continue
+                    counts = [(i, count_claims(f["text"])) for i,f in enumerate(event_facts)
+                              if f["evidence_id"] == eid]
+                    for i, values in counts:
+                        for kind, total in values & totals:
+                            selected_indexes.add(i)
+                            parts = [(j,n) for j,v in counts if i < j <= i+3 and len(v)==1
+                                     for unit,n in v if unit == kind]
+                            if len(parts)>=2 and parts[0][1]+parts[1][1]==total:
+                                selected_indexes.update(j for j,_ in parts[:2])
             # The legacy leading facts are a floor, not a ceiling. Keep every
             # distinct source-backed condition or result strongly tied to the
             # event mandatory; other facts remain visible for editorial selection.
@@ -7230,17 +7261,21 @@ def measured_values(text):
     return values
 
 
-def missing_measurements(required, points):
+def missing_measurements(required, points, *, counts=False):
     """A shared entity, date or citation alone cannot prove a quantity was conveyed."""
     missing = set()
     for fact in required:
         needed = measured_values(fact["text"])
+        if counts:
+            needed.update(count_claims(fact["text"]))
         if not needed:
             continue
         for text, evidence, refs, _ in points:
             if fact["evidence_id"] in evidence and (
                     fact["id"] in refs or source_fact_covered_by_summary(fact["text"], text)):
                 needed.difference_update(measured_values(text))
+                if counts and fact["id"] in refs:
+                    needed.difference_update(count_claims(text))
         if needed:
             missing.add(fact["id"])
     return missing
@@ -7660,7 +7695,8 @@ def normalize_result(
         # missing-fact repair and full validation, without extra retry slots.
         if issue_date >= "2026-12-30":
             covered_source_fact_ids.difference_update(missing_measurements(
-                required_facts_by_event.get(item_event_id, []), point_values))
+                required_facts_by_event.get(item_event_id, []), point_values,
+                counts=issue_date >= "2026-12-31"))
             for fact in required_facts_by_event.get(item_event_id, []):
                 if (binding_conditions(fact["text"]) or measurement_transitions(fact["text"])) and not any(
                     fact["id"] in refs and fact["evidence_id"] in ids
