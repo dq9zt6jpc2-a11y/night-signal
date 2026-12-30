@@ -6056,8 +6056,8 @@ def material_candidate_has_resolved_peer(
         return False
     return any(
         record.get("observed")
-        and record_evidence_depth(record_public_title(record), record) != "none"
         and same_material_event(candidate_title, record_public_title(record))
+        and actual_article_body(record)
         for record in records
     )
 
@@ -6484,6 +6484,9 @@ def finalize_discovery_checks(
             for url in material_urls
             for record in [enriched_by_url.get(str(url))]
         )
+        if lossless_fact_policy(issue_date):
+            check["headline_or_body_candidate_count"] = resolved
+            resolved = check["body_resolved_candidate_count"]
         check["resolved_candidate_count"] = resolved
         if check["relevant_result_count"] == 0:
             check["slot_state"] = "searched_no_results"
@@ -6496,7 +6499,7 @@ def finalize_discovery_checks(
         else:
             check["slot_state"] = "searched_unresolved"
         check["evidence_summary"] += (
-            f" 見出し以上の根拠を確認した重要更新候補は{resolved}件。"
+            f" 確認済みの重要更新候補は{resolved}件。"
         )
         if lossless_fact_policy(issue_date):
             check["evidence_summary"] += (
