@@ -43,3 +43,21 @@ class Retry(unittest.TestCase):
                     dict(point,source_fact_ids=[])):
             with self.assertRaises(ed.RecoverableReviewError):
                 convert(bad)
+
+    def test_compact_bound_attribution(self):
+        row = dict(event_id="g1", reasons=["reported_directive_claim_mismatch"],
+                   directive_point_diagnostics=["DO NOT COPY"])
+        self.row["reason"] = json.dumps([row])
+        hint = self.hints()["r", "g1"]
+        self.assertIn("recipient", hint)
+        self.assertNotIn("DO NOT COPY", hint)
+        for bad in [[dict(row, event_id="g2")], [row, row], [dict(row, reasons=["other"])]]:
+            self.row["reason"] = json.dumps(bad)
+            self.assertEqual(self.hints(), {})
+
+    def test_required_only(self):
+        self.event["evidence"][0]["title"] = "source"
+        for ref in ("e1:f01", "e1:f99", "e2:f01"):
+            self.row["reason"] = json.dumps(dict(missing_event_ids=[], rejected_items=[],
+                missing_source_fact_ids_by_event={"g1": [ref]}))
+            self.assertEqual(bool(self.hints()), ref == "e1:f01")

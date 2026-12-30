@@ -509,6 +509,22 @@ def pending_guidance(review, old, current):
                 # Pass only identifiers present in this exact event, never free text.
                 try:
                     report = json.loads(data)
+                    if not isinstance(report, dict):
+                        continue
+                    missing_map = report.get("missing_source_fact_ids_by_event")
+                    if (isinstance(missing_map, dict) and set(missing_map) == {key[1]}
+                            and report.get("rejected_items") == []
+                            and report.get("missing_event_ids") == []
+                            and not report.get("conflicting_event_ids")
+                            and not report.get("unpublishable_items")):
+                        refs = missing_map[key[1]]
+                        if isinstance(refs, list) and refs and all(isinstance(r, str) for r in refs):
+                            try:
+                                repair_point_payload(before[key][-1], refs)
+                            except RecoverableReviewError:
+                                continue
+                            hints[key] = "Verify missing facts and their conditions in the text: " + ", ".join(dict.fromkeys(refs))
+                        continue
                     item, = report["rejected_items"]
                     missing = item.pop("uncovered_source_fact_ids", None)
                 except (ValueError, TypeError, KeyError, AttributeError):
@@ -531,6 +547,13 @@ def resume_guidance(reason, event_id):
         report = json.loads(reason)
     except (ValueError, TypeError):
         return reason
+    # validate() emits a compact list for attribution and subject failures.
+    # Only consume the bound event and recognized codes, never saved prose.
+    if isinstance(report, list) and len(report) == 1 and isinstance(report[0], dict):
+        codes = report[0].get("reasons")
+        if isinstance(codes, list) and any(c in codes for c in (
+                "reported_directive_claim_mismatch", "cited_subject_out_of_scope")):
+            report = {"missing_event_ids": [event_id], "rejected_items": report}
     if not isinstance(report, dict) or report.get("missing_event_ids") != [event_id]:
         return reason
     rejected = report.get("rejected_items")
@@ -543,6 +566,13 @@ def resume_guidance(reason, event_id):
     if any(item.get(k) for k in ("invalid_source_fact_ids", "uncovered_source_fact_ids")):
         return reason
     rules = {
+        "reported_directive_claim_mismatch": "Preserve who reported what, the recipient and scope. Do not turn a reported instruction into an enacted rule.",
+        "cited_subject_out_of_scope": "Verify the affected entity against the cited passage.",
+        "missing_evidence_id": "Bind each claim to its source.",
+        "empty_summary": "Use only supported material points.",
+        "summary_copy": "Summarize the change in Japanese.",
+        "missing_source": "Use an observed source from this event.",
+        "invalid_source_date": "Verify the original publication date.",
         "unsupported_summary_point": "Rebuild points from cited sentences only. Separate actors, dates and quantities; do not translate units.",
         "invalid_summary_point": "Use a complete material sentence with its exact supporting fact IDs for each point.",
         "unknown_topic_value": "Copy a literal allowed_topic_value_classes value.",
