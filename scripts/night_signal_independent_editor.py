@@ -495,50 +495,57 @@ def pending_guidance(review, old, current):
             reason = event.get("reason")
             if not isinstance(reason, str):
                 continue
-            if reason.startswith("each point needs Japanese text"):
-                hints[key] = "Use [Japanese sentence, exact fact ID, ...] from this event only."
-            elif reason.startswith("every submitted fact repeats a previous issue"):
-                hints[key] = "Check prior coverage and isolate genuinely new facts before publishing."
-            else:
-                data = reason.removeprefix("segmented review: ")
-                guidance = resume_guidance(data, key[1])
-                if guidance != data:
-                    hints[key] = guidance
-                    continue
-                # A rejected point may also leave required facts uncovered.
-                # Pass only identifiers present in this exact event, never free text.
-                try:
-                    report = json.loads(data)
-                    if not isinstance(report, dict):
-                        continue
-                    missing_map = report.get("missing_source_fact_ids_by_event")
-                    if (isinstance(missing_map, dict) and set(missing_map) == {key[1]}
-                            and report.get("rejected_items") == []
-                            and report.get("missing_event_ids") == []
-                            and not report.get("conflicting_event_ids")
-                            and not report.get("unpublishable_items")):
-                        refs = missing_map[key[1]]
-                        if isinstance(refs, list) and refs and all(isinstance(r, str) for r in refs):
-                            try:
-                                repair_point_payload(before[key][-1], refs)
-                            except RecoverableReviewError:
-                                continue
-                            hints[key] = "Verify missing facts and their conditions in the text: " + ", ".join(dict.fromkeys(refs))
-                        continue
-                    item, = report["rejected_items"]
-                    missing = item.pop("uncovered_source_fact_ids", None)
-                except (ValueError, TypeError, KeyError, AttributeError):
-                    continue
-                allowed = {ref for row in before[key][-1]["evidence"]
-                           for ref in re.findall(r"\[(e[0-9]+:f[0-9]+)\]", row.get("body", ""))
-                           if ref.partition(":")[0] == row["id"]}
-                if (isinstance(missing, list) and missing
-                        and all(isinstance(ref, str) and ref in allowed for ref in missing)):
-                    reduced = json.dumps(report)
-                    guidance = resume_guidance(reduced, key[1])
-                    if guidance != reduced:
-                        hints[key] = guidance + " Also verify uncovered facts: " + ", ".join(missing)
+            hint = retry_instruction(reason, before[key][-1])
+            if hint:
+                hints[key] = hint
     return hints
+
+
+def retry_instruction(reason, event):
+    """Use the same event-bound diagnosis for saved failures and published pending rows."""
+    event_id = event["id"]
+    if reason.startswith("each point needs Japanese text"):
+        return "Use [Japanese sentence, exact fact ID, ...] from this event only."
+    elif reason.startswith("every submitted fact repeats a previous issue"):
+        return "Check prior coverage and isolate genuinely new facts before publishing."
+    else:
+        data = reason.removeprefix("segmented review: ")
+        guidance = resume_guidance(data, event_id)
+        if guidance != data:
+            return guidance
+        # A rejected point may also leave required facts uncovered.
+        # Pass only identifiers present in this exact event, never free text.
+        try:
+            report = json.loads(data)
+            if not isinstance(report, dict):
+                return None
+            missing_map = report.get("missing_source_fact_ids_by_event")
+            if (isinstance(missing_map, dict) and set(missing_map) == {event_id}
+                    and report.get("rejected_items") == []
+                    and report.get("missing_event_ids") == []
+                    and not report.get("conflicting_event_ids")
+                    and not report.get("unpublishable_items")):
+                refs = missing_map[event_id]
+                if isinstance(refs, list) and refs and all(isinstance(r, str) for r in refs):
+                    try:
+                        repair_point_payload(event, refs)
+                    except RecoverableReviewError:
+                        return None
+                    return "Verify missing facts and their conditions in the text: " + ", ".join(dict.fromkeys(refs))
+                return None
+            item, = report["rejected_items"]
+            missing = item.pop("uncovered_source_fact_ids", None)
+        except (ValueError, TypeError, KeyError, AttributeError):
+            return None
+        allowed = {ref for row in event["evidence"]
+                   for ref in re.findall(r"\[(e[0-9]+:f[0-9]+)\]", row.get("body", ""))
+                   if ref.partition(":")[0] == row["id"]}
+        if (isinstance(missing, list) and missing
+                and all(isinstance(ref, str) and ref in allowed for ref in missing)):
+            reduced = json.dumps(report)
+            guidance = resume_guidance(reduced, event_id)
+            if guidance != reduced:
+                return guidance + " Also verify uncovered facts: " + ", ".join(missing)
 
 
 def resume_guidance(reason, event_id):
@@ -1440,11 +1447,16 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                 if not extra and not was_truncated:
                     prior = prior_errors.get((request_id, event_id))
                     if prior and prior not in diagnostics.DEFERRAL_REASONS:
+                        # A raw checkpoint error takes precedence over published hints.
+                        # Never echo a rejected draft or an unparseable JSON diagnostic.
+                        hint = retry_instruction(prior, source_event)
+                        if not hint and prior.removeprefix("segmented review: ").lstrip().startswith(("{", "[")):
+                            hint = "Recheck every claim against the current event; previous diagnostics could not be bound."
                         extra = ("\nPrevious attempt failed validation. First reassess whether the body "
                                  "supports a new material event in this category. Check previous_updates, "
                                  "the actual subject and the source date; use a justified exclusion when "
                                  "appropriate. Otherwise repair the supported event, retaining all required "
-                                 "facts. Do not exclude merely to avoid a validation failure. Diagnostics: " + resume_guidance(prior, event_id))
+                                 "facts. Do not exclude merely to avoid a validation failure. Diagnostics: " + (hint or prior))
                 try:
                     if was_truncated:
                         feedback = extra or resume_feedback

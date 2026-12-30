@@ -61,3 +61,11 @@ class Retry(unittest.TestCase):
             self.row["reason"] = json.dumps(dict(missing_event_ids=[], rejected_items=[],
                 missing_source_fact_ids_by_event={"g1": [ref]}))
             self.assertEqual(bool(self.hints()), ref == "e1:f01")
+
+    def test_checkpoint_matches_pending(self):
+        raw = "segmented review: " + self.row["reason"]
+        hint = ed.retry_instruction(raw, self.event)
+        self.assertEqual(hint, self.hints()["r", "g1"])
+        self.assertNotIn("DO NOT COPY", hint)
+        self.assertIsNone(ed.retry_instruction(raw, dict(self.event, id="g2")))
+        self.assertIsNone(ed.retry_instruction(raw[:-5], self.event))
