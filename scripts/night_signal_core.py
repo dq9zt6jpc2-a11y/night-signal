@@ -6512,12 +6512,23 @@ def merge_discovery_results(
     search_results: list[tuple[int, list[dict[str, Any]], dict[str, Any]]],
 ) -> list[dict[str, Any]]:
     """Merge query provenance without dropping a richer duplicate result."""
+    # Resolved articles retain the discovery URL as their dictionary key.
+    # Do not enqueue the same verified version again through a direct link.
+    def version(row):
+        return (row.get("url"), row.get("published_date"), record_public_title(row).strip())
+    aliases = {version(row): row for key, row in records_by_url.items()
+               if row.get("url") and key != row["url"] and row.get("observed")
+               and row.get("published_date") and record_public_title(row).strip()
+               and row.get("article_body_policy") == ARTICLE_BODY_POLICY_V2
+               and actual_article_body(row)}
     checks: list[dict[str, Any]] = []
     for _, records, check in search_results:
         checks.append(check)
         for record in records:
             link = str(record.get("url", ""))
             current = records_by_url.get(link)
+            if current is None and record.get("article_body_policy") == "search-snippet-v1":
+                current = aliases.get(version(record))
             if current is None:
                 records_by_url[link] = record
                 continue

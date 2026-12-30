@@ -51,3 +51,47 @@ class RecoveryFallback(unittest.TestCase):
         for day, source in [("2026-12-30",spec), ("2026-12-31",dict(spec,allowed_hosts=["a.org"])),
                             ("2026-12-31",dict(spec,source_recovery_target_title="Example 2026"))]:
             self.assertEqual(core.recovery_fallback(source,category,day),core.discovery_fallback_spec(source))
+
+class Chain(unittest.TestCase):
+    def test_alias_reuse(self):
+        row = dict(Resolution.peer,article_body_policy=core.ARTICLE_BODY_POLICY_V2,
+                   published_date="2026-12-30",discovery_query_ids=["first"])
+        records = {row["original_discovery_url"]:row}
+        duplicate = dict(row,discovery_query_ids=["next"],article_body_policy="search-snippet-v1")
+        core.merge_discovery_results(records, [(0,[duplicate],{})])
+        self.assertEqual(len(records),1)
+        self.assertEqual(row["discovery_query_ids"],["first","next"])
+        for change in [dict(published_date="2026-12-31"),dict(title="A different event")]:
+            separate={row["original_discovery_url"]:row}
+            core.merge_discovery_results(separate,[(0,[dict(duplicate,**change)],{})])
+            self.assertEqual(len(separate),2)
+
+    def test_accounting(self):
+        from night_signal_plus_editor import verify_event_accounting
+        requests=[dict(request_id="r",payload=dict(events=[dict(id="a"),dict(id="b")]))]
+        responses={"r":dict(events=[dict(event_id="a",decision="publish"),
+                                    dict(event_id="b",decision="pending_validation")])}
+        def check(key, routes):
+            ledger=dict(groups=[dict(members=[dict(events=[key])])])
+            return verify_event_accounting(requests,responses,ledger,routes)
+        routes={"source":[["r","b"]]}
+        self.assertEqual(check("r:a",routes),(2,1,1))
+        for key,bad in [("r:b",routes),("r:a",{}),("r:a",dict(routes,other=[["r","b"]]))]:
+            with self.assertRaises(ValueError):
+                check(key,bad)
+
+class Coverage(unittest.TestCase):
+    def test_incomplete_never_means_no_news(self):
+        from night_signal_plus_editor import topic_discovery_audit
+        cat = {"watch_topics":[{"id":"a"}]}
+        def result(*states):
+            return topic_discovery_audit(cat, [dict(query_id="topic:a:test",slot_state=s)
+                                               for s in states])[0]
+        self.assertEqual(result()["status"], "not_checked")
+        self.assertEqual(result("searched_no_results")["status"], "checked_not_proof_of_completeness")
+        self.assertEqual(result("search_unavailable","searched_resolved")["status"],"search_unavailable")
+        self.assertEqual(result("searched","searched_no_results")["status"],"unknown_result")
+        self.assertEqual(result("search_unavailable","searched_unresolved")["failed_queries"],1)
+        checks=[dict(watch_topic_ids=["a"],slot_state="searched_resolved",unresolved_body_candidate_count=1)]
+        self.assertEqual(topic_discovery_audit(cat,checks)[0]["status"],"unresolved")
+        self.assertEqual(topic_discovery_audit(cat,checks,strict=False)[0]["status"],"checked_not_proof_of_completeness")

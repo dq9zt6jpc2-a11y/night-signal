@@ -737,6 +737,34 @@ def prior_result_matches(request, record, covered):
     return identity is not None and any(result_identity(fact, team, date) == identity for fact in facts)
 
 
+def verify_event_accounting(requests, responses, ledger, routes):
+    """Every input must reach exactly one disposition, even across merged reader cards."""
+    def unique(keys, stage):
+        seen = set()
+        for key in keys:
+            if key in seen:
+                raise ValueError(f"duplicate {stage} identity: {key}")
+            seen.add(key)
+        return seen
+
+    expected = unique(((r["request_id"], e["id"]) for r in requests
+                       for e in r["payload"]["events"]), "candidate")
+    rows = [((rid, e["event_id"]), e["decision"])
+            for rid, response in responses.items() for e in response["events"]]
+    if not expected or unique((key for key, _ in rows), "review") != expected:
+        raise ValueError("candidate/review identity mismatch")
+    target = unique((tuple(key) for group in routes.values() for key in group), "recovery")
+    if target != {key for key, decision in rows if decision == "pending_validation"}:
+        raise ValueError("pending/recovery identity mismatch")
+    published = unique((f"{rid}:{eid}" for (rid, eid), decision in rows
+                        if decision == "publish"), "publication")
+    visible = {key for group in ledger["groups"] for member in group["members"]
+               for key in member["events"]}
+    if published != visible:
+        raise ValueError("published/reader identity mismatch")
+    return len(expected), len(published), len(target)
+
+
 def recovery_routes(pending, audits):
     """Plan only. Keep the original verdict and every outstanding ID intact."""
     from night_signal_coverage_triage import stage_of
@@ -783,7 +811,7 @@ def unreported_official_result_urls(
     })
 
 
-def topic_discovery_audit(category, checks):
+def topic_discovery_audit(category, checks, *, strict=True):
     """Trace actual attempted discovery by watch topic, not article counts."""
     audit = []
     for topic in category.get("watch_topics", []):
@@ -793,15 +821,26 @@ def topic_discovery_audit(category, checks):
         matching = [check for check in checks if isinstance(check, dict) and
                     (tid in check.get("watch_topic_ids", []) or
                      str(check.get("query_id", "")).startswith(("topic:" + tid + ":", "depth:" + tid + ":")))]
+        completed = {"searched_no_results", "searched_no_material_results", "searched_resolved"}
+        failed = sum(c.get("slot_state") == "search_unavailable" for c in matching)
+        unknown = sum(c.get("slot_state") not in completed | {"searched_unresolved", "search_unavailable"}
+                      for c in matching)
+        unresolved = sum(c.get("slot_state") == "searched_unresolved" or
+                         (strict and bool(c.get("unresolved_body_candidate_count") or c.get("unresolved_body_urls")))
+                         for c in matching)
+        status = ("not_checked" if not matching else
+                  "unresolved" if unresolved else
+                  "search_unavailable" if strict and failed else
+                  "unknown_result" if strict and unknown else
+                  "checked_not_proof_of_completeness")
         audit.append({
             "topic": tid,
             "queries_recorded": len(matching),
             "resolved_candidates": sum(int(c.get("resolved_candidate_count", 0)) for c in matching),
-            "unresolved_queries": sum(c.get("slot_state") == "searched_unresolved" for c in matching),
+            "unresolved_queries": unresolved,
+            **({"failed_queries": failed, "unknown_queries": unknown} if strict else {}),
             "leading_signal_queries": sum(":vision-leading:" in str(c.get("query_id", "")) for c in matching),
-            "status": "not_checked" if not matching else
-                      "unresolved" if any(c.get("slot_state") == "searched_unresolved" for c in matching) else
-                      "checked_not_proof_of_completeness",
+            "status": status,
         })
     return audit
 
@@ -923,7 +962,8 @@ def category_review_audit(
         discovery_checks = (
             entry.get("discovery_checks", []) if isinstance(entry, dict) else []
         )
-        topic_audit = topic_discovery_audit(category, discovery_checks)
+        strict = str(evidence.get("issue_date", "")) >= "2026-12-31"
+        topic_audit = topic_discovery_audit(category, discovery_checks, strict=strict)
         unavailable_sources = sum(
             isinstance(check, dict)
             and check.get("slot_state") == "source_unavailable"
@@ -995,6 +1035,11 @@ def category_review_audit(
         unresolved_body_urls=sorted({str(url) for check in discovery_checks if isinstance(check,dict) for url in check.get("unresolved_body_urls",[])})
         transport_limited_sources=sum(bool(record.get("body_transport_limit_reached")) for record in entry.get("records",[]) if isinstance(record,dict))
         coverage_limit_reasons = []
+        if strict:
+            if any(row["failed_queries"] for row in topic_audit):
+                coverage_limit_reasons.append("topic_search_unavailable")
+            if any(row["unknown_queries"] or row["status"] == "not_checked" for row in topic_audit):
+                coverage_limit_reasons.append("topic_search_unverified")
         if unresolved_body_observations:
             coverage_limit_reasons.append("unresolved_material_body_candidates")
         if transport_limited_sources:
@@ -1456,8 +1501,13 @@ def apply_review(
         if structured_rejections:
             raise ReaderProjectionConflict(affected)
     state.validate_issue_state(issue, issue_path, evidence)
-    write_json_atomic(issue_path, issue)
     reader_cards, reader_groups = group_reader_events(issue_date, cards)
+    ledger = None
+    if issue_date >= "2026-12-12":
+        ledger = edition_ledger(issue_date, cards, reader_cards, events_by_slug)
+    if issue_date >= "2026-12-31":
+        verify_event_accounting(requests, response_by_id, ledger, plan["routes"])
+    write_json_atomic(issue_path, issue)
     receipt = {
         "contract": PACKET_CONTRACT,
         "issue_date": issue_date,
@@ -1501,8 +1551,8 @@ def apply_review(
             if audit["recall_risk"]
         ],
     }
-    if issue_date >= "2026-12-12":
-        receipt["event_ledger"] = edition_ledger(issue_date, cards, reader_cards, events_by_slug)
+    if ledger is not None:
+        receipt["event_ledger"] = ledger
     write_json_atomic(state_root / issue_date / "plus_review_receipt.json", receipt)
     return {**receipt, "issue_state": str(issue_path)}
 
