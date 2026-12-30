@@ -1012,7 +1012,12 @@ If analysis cannot be supported, omit it; never delay or weaken the verified new
                          "previous vs new state, timing, operational impact and limitations. Do not end at a "
                          "headline paraphrase when the source supplies specifics. For short sources preserve "
                          "all material details, never pad or borrow another story. Verify named identifiers "
-                         "against the cited sentences and their source titles.")
+                         "against the cited sentences and their source titles. "
+                         "Open with the concrete change including its magnitude or status. Follow with a "
+                         "source-backed operational consequence: who can now do what, who is constrained, "
+                         "or what outcome changed. Preserve conditional language. A result and score or "
+                         "an actionable date and eligibility can suffice. Never turn tag lists or paywall "
+                         "fragments into news. If no impact is documented, do not invent one.")
     compact_policy = inference_policy(packet["policy"])
     tasks = [
         (req["request_id"], event, json.dumps({

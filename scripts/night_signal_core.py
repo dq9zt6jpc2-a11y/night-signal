@@ -2155,6 +2155,71 @@ def qualification_defects(copy, cited, *, headline=False):
     return sorted(defects)
 
 
+READER_DEPTH_FROM = "2026-12-30"
+
+
+def fragment_only(text):
+    """Detect an access stub or a bare list of tags, not short factual copy."""
+    text = text.strip()
+    marker = re.search(r"残り\s*[\d,]+\s*文字\s*[/／]\s*全文|記事をもっと読むには", text)
+    if marker:
+        lead = text[:marker.start()].strip().rstrip("… .・")
+        return not re.search(r"[。！？]|[.!?]\s|した$|する$|したと発表$", lead)
+    words = text.rstrip("。").split()
+    return (len(words) >= 5 and len(text) < 160 and text.endswith("。")
+            and sum(bool(re.fullmatch(r"[A-Z0-9][A-Za-z0-9.-]*", w)) for w in words) >= 4
+            and not re.search(r"[ぁ-ん、，：:！？]|[a-z]{2,}\s+[a-z]", text)
+            and not re.search(r"\d+\s*(?:%|％|対|円|ドル)|勝利|敗退|開始|発表|発売", text))
+
+
+def headline_measurement_gap(title, facts):
+    """A single vague sentence must not stand in for a quantified change."""
+    return len(facts) == 1 and bool(measured_values(title) - measured_values(facts[0]))
+
+
+def consequence(text):
+    """Explicit operational consequence or constraint, not an inferred explanation."""
+    return bool(binding_conditions(text) or re.search(
+        r"可能にな|できるように|できなくな|不要になる|利用でき|受けられ|に限られ|"
+        r"を余儀なく|につなが|を招く|に影響|を削減|を短縮|を支える|を制限|"
+        r"を可能に|を見送|が必要にな|が課題|妨げる|との懸念|をもたら|"
+        r"\b(?:enables?|allows?|prevents?|restricts?|could lead to|will affect|would require|"
+        r"no longer need|can now|will be able to|raises the cost of|reduces the cost of)\b",
+        text, re.I))
+
+
+def reader_context_id(title, inventory):
+    """Find one specific, directly relevant consequence before rank truncation."""
+    candidates = []
+    for index, fact in enumerate(inventory):
+        text = fact["text"]
+        if (not consequence(text) or fragment_only(text) or len(text) > 360
+                or re.search(r"関連記事|記事を読む|こちらをクリック|ログインしてください|会員登録|subscribe now|cookies|terms of use", text, re.I)):
+            continue
+        overlap = state_contract.text_overlap(title, text)
+        if overlap >= 2 and not state_contract.materially_same_fact(title, text):
+            candidates.append((overlap, bool(numeric_claims(text)), -index, fact["id"]))
+    return max(candidates)[-1] if candidates else None
+
+
+def reader_missing_context(title, inventory, points):
+    """Check printed copy against its own source rows, not just the required list."""
+    used = {eid for _, ids, _, _ in points for eid in ids}
+    context = reader_context_id(title, [f for f in inventory if f["evidence_id"] in used])
+    if not context:
+        return None
+    fact = next(f for f in inventory if f["id"] == context)
+    for text, ids, refs, _ in points:
+        if fact["evidence_id"] not in ids:
+            continue
+        if (state_contract.materially_same_fact(text, fact["text"])
+                or (consequence(text) and context in refs)
+                or (state_contract.text_overlap(text, fact["text"]) >= 3
+                    and re.search(r"警戒|ため|迫って|影響|できる|課題|必要", text))):
+            return None
+    return context
+
+
 def editor_required_source_facts(
     evidence_entries: list[tuple[str, dict[str, Any]]],
     issue_date: str = "",
@@ -5776,6 +5841,14 @@ def enrich_discovered_records(
     records: list[dict[str, Any]],
     *, start_deadline=None, observations=None,
 ) -> list[dict[str, Any]]:
+    def usable(record):
+        if issue_date < READER_DEPTH_FROM or record.get("article_body_policy") == "search-snippet-v1":
+            return record
+        if fragment_only(str(record.get("excerpt") or "")):
+            return {**record, "article_body_policy":"search-snippet-v1",
+                    "reader_depth_gap":"fragment_only"}
+        return record
+    records = [usable(r) for r in records]
     targets = enrichment_target_urls(category, issue_date, records)
     # Dict construction is serial; each worker updates only its URL counter.
     if observations is not None:
@@ -5792,7 +5865,7 @@ def enrich_discovered_records(
         if start_deadline is not None and monotonic()+1>=start_deadline:
             note("candidate.deadline_before_enrichment")
             return record
-        return enrich_discovered_record(category, record, start_deadline=start_deadline, note=note)
+        return usable(enrich_discovered_record(category, record, start_deadline=start_deadline, note=note))
     if not lossless_fact_policy(issue_date):
         return [acquire(record) for record in records]
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
@@ -7264,6 +7337,8 @@ def normalize_result(
                 issues.extend(claim_boundaries.edition_copy_defects(issue_date, text))
                 if issue_date >= QUALIFIED_SUMMARY_FROM:
                     issues.extend(qualification_defects(text, cited_texts))
+                    if cited_texts and all(fragment_only(t) for t in cited_texts):
+                        issues.append("fragment_only")
                     if unsupported_named_codes(text, cited_texts + [
                         record_public_title(records_by_id[eid]) for eid in point_ids
                     ]):
@@ -7597,7 +7672,8 @@ def normalize_result(
             ("duplicate_title", title in seen_titles),
             (
                 "insufficient_facts",
-                not facts_add_information_beyond_title(title, facts),
+                not facts_add_information_beyond_title(title, facts)
+                or (issue_date >= READER_DEPTH_FROM and headline_measurement_gap(title, facts)),
             ),
             (
                 "generic_padding",
@@ -7651,6 +7727,21 @@ def normalize_result(
             continue
         seen_titles.add(title)
         seen_clusters.add(item_cluster)
+        if issue_date >= READER_DEPTH_FROM:
+            # Only accepted items may contribute context. Never mix events,
+            # different source rows or navigation material into a repair.
+            inventory = [f for f in source_facts_by_id.values()
+                         if f["evidence_id"] in evidence_ids
+                         and str(records_by_id[f["evidence_id"]].get("_editor_event_id") or f["evidence_id"]) == item_event_id
+                         and not ARTICLE_OPTIONAL_REQUIRED_FACT_RE.search(f["text"])
+                         and not ARTICLE_REQUIRED_FACT_TAIL_RE.search(f["text"])
+                         and not dated_prior_action(f["text"], issue_date)]
+            gap = reader_missing_context(title, inventory, point_values)
+            if gap:
+                required = required_facts_by_event.setdefault(item_event_id, [])
+                if not any(f["id"] == gap for f in required):
+                    required.append(source_facts_by_id[gap])
+                covered_source_fact_ids.discard(gap)
         published_event_ids.add(item_event_id)
         covered_source_fact_ids_by_event.setdefault(item_event_id, set()).update(
             covered_source_fact_ids
