@@ -3225,6 +3225,18 @@ def known_subject_mismatch_v3(category_label: str, title: str, source_text: str 
     return False
 
 
+def roster_name_collision(label, issue_date, title, body):
+    """Require person and sports context together. Keep corporate and team evidence."""
+    if label != "Honda" or issue_date < "2026-12-31":
+        return False
+    text = title + " " + body
+    if "本田" not in text or re.search(
+            r"ホンダ|本田技研|本田自動車|\bHonda\b|\bHRC\b|二輪メーカー|自動車メーカー", text, re.I):
+        return False
+    person = re.search(r"本田(?:[＆&]|選手|投手|監督|[一-龯ぁ-んァ-ヶ]{1,5}(?:選手|投手|氏|、|が|は|を|の|へ))", text)
+    return bool(person and re.search(r"駅伝|往路|区間エントリー|球団|移籍|入団|退団|現役引退|ドラフト指名|育成契約", text))
+
+
 def known_subject_mismatch_v4(category_label: str, title: str, source_text: str = "") -> bool:
     """Reproduced subject collisions not covered by the previous detector."""
     if category_label == "Honda" and re.search(r"木更津総合.{0,20}強打者|Honda.{0,30}硬式野球部", title + " " + source_text[:250], re.I):
@@ -3299,6 +3311,7 @@ def publication_evidence_record(
         or spacex_aviation_name_collision(category_label, title, [title], issue_date, excerpt)
         or (issue_date >= EDITOR_SCOPE_POLICY_V2_FROM and known_subject_mismatch_v2(category_label, title))
         or (not active_business_scope and issue_date >= EDITOR_SCOPE_POLICY_V3_FROM and known_subject_mismatch_v3(category_label, title))
+        or roster_name_collision(category_label, issue_date, title, excerpt)
         or (issue_date >= EDITOR_PUBLISHER_CHROME_V4_FROM and known_subject_mismatch_v4(category_label, title, excerpt))
         or not editor_candidate_boundary(
             category_label,
@@ -5992,6 +6005,7 @@ def discovery_record_is_relevant(
     return bool(
         valid_date(record.get("published_date"), issue_date)
         and record_document_is_current(record, issue_date)
+        and not roster_name_collision(category.get("label"), issue_date, title, excerpt)
         and not (category.get("label") == "SoftBank" and issue_date >= business_scope.ACTIVATION_DATE
                  and business_scope.source_reason(title, excerpt))
         and editor_candidate_boundary(
@@ -7734,6 +7748,7 @@ def normalize_result(
             ("subject_collision_v3", not active_business_scope and issue_date >= EDITOR_SCOPE_POLICY_V3_FROM and known_subject_mismatch_v3(
                 str(category.get("label", "")), title,
                 " ".join(record_public_title(record) + " " + article_source_window(record) for record in source_records))),
+            ("sports_person_only", roster_name_collision(category.get("label"), issue_date, title, summary)),
             ("subject_collision_v4", issue_date >= EDITOR_PUBLISHER_CHROME_V4_FROM and known_subject_mismatch_v4(
                 str(category.get("label", "")), title,
                 " ".join(record_public_title(record) + " " + article_source_window(record) for record in source_records))),

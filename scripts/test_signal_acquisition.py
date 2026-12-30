@@ -6,6 +6,14 @@ import night_signal_evidence as evidence
 
 
 class Recovery(unittest.TestCase):
+    def test_roster_identity(self):
+        check = core.roster_name_collision
+        for title in ("駅伝区間エントリー、本田＆増子が往路へ", "本田風智、期限付き移籍", "球団を退団、引退の本田＆日高氏"):
+            self.assertTrue(check("Honda", "2026-12-31", title, ""))
+            self.assertFalse(check("Honda", "2026-12-30", title, ""))
+            self.assertFalse(check("Honda", "2026-12-31", title, "本田技研工業が協賛"))
+            self.assertFalse(check("F1", "2026-12-31", title, ""))
+
     def test_named_subject_in_recovery(self):
         category = {"identity_terms": ["OpenAI", "本田", "Arm"]}
         with patch.object(core, "event_probe_query", return_value="new agreement"):
