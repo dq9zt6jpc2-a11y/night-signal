@@ -187,6 +187,31 @@ def coverage_exposure(root, issue):
                 if len(dates) > 1]}
 
 
+def pending_breakdown(path, issue, digest):
+    """Only classify the bound edition's own pending records. Never infer zero."""
+    try:
+        doc = json.loads(path.read_bytes())
+        manifest = doc["coverage_manifest"]
+        rows = doc["pending_editorial_events"]
+        if (not digest or doc["issue_date"] != issue or manifest["date"] != issue
+                or manifest["evidence_sha256"] != digest or not isinstance(rows, list)):
+            raise ValueError
+        seen, groups = set(), {}
+        for row in rows:
+            category, reason = row["category"], row["reason"]
+            key = (row["request_id"], row["event_id"])
+            if not all(isinstance(s, str) and s.strip() for s in (*key, category, reason)) or key in seen:
+                raise ValueError
+            seen.add(key)
+            group = groups.setdefault(category, {"source_recovery": 0, "other_pending": 0})
+            group["source_recovery" if reason.startswith("source_recovery_required:")
+                  else "other_pending"] += 1
+        return {"status": "pending" if rows else "none_recorded", "total": len(rows),
+                "by_category": groups}
+    except (OSError, TypeError, ValueError, KeyError):
+        return {"status": "unverified", "total": None}
+
+
 def daily(root, audit, repo):
     issue = audit["issue_date"]
     if not re.fullmatch(r"20\d{2}-\d{2}-\d{2}", issue):
@@ -209,6 +234,7 @@ def daily(root, audit, repo):
         "issue_date": issue,
         "stage": audit.get("stage"),
         "coverage_exposure": coverage_exposure(root, issue),
+        "pending_by_origin": pending_breakdown(root / "state" / issue / "issue.json", issue, digest),
         "edition_complete": audit.get("edition_complete") is True,
         "editor_resolved": audit.get("edition_complete") is True,
         "first_reader_seen_at": audit.get("first_reader_seen_at"),

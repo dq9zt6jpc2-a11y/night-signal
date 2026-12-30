@@ -6550,6 +6550,24 @@ def official_topic_probe(category, topics, hosts, title):
     return f"({scope}) ({words}) when:3d"
 
 
+def recovery_search_terms(category, issue_date, title):
+    """Keep a named subject actually present in the headline in the same query."""
+    query = event_probe_query(title)
+    if issue_date < "2026-12-30" or not query:
+        return query
+    terms = sorted((t for t in category.get("identity_terms", []) if isinstance(t, str)
+                    and len(t.strip()) >= 2), key=len, reverse=True)
+    for term in terms:
+        if re.fullmatch(r"[一-龯]{2}", term) and re.search(re.escape(term) + r"[一-龯]{2,}", title):
+            continue
+        pattern = r"(?<![a-zA-Z0-9])" + re.escape(term) + r"(?![a-zA-Z0-9])"
+        if re.search(pattern, title, re.I):
+            if re.search(pattern, query, re.I):
+                return query
+            return term + " " + query
+    return query
+
+
 def candidate_source_recovery_specs(category, issue_date, records, checks, *, alternate=False):
     if not lossless_fact_policy(issue_date):
         return []
@@ -6598,7 +6616,7 @@ def candidate_source_recovery_specs(category, issue_date, records, checks, *, al
         if not hosts and not alternate:
             continue
         topic_ids=sorted(group["topics"])
-        query=event_probe_query(group["title"])
+        query=recovery_search_terms(category, issue_date, group["title"])
         if not query:
             continue
         digest=hashlib.sha256(key.encode()).hexdigest()[:20]

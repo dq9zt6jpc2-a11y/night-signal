@@ -6,6 +6,16 @@ import night_signal_evidence as evidence
 
 
 class Recovery(unittest.TestCase):
+    def test_named_subject_in_recovery(self):
+        category = {"identity_terms": ["OpenAI", "本田", "Arm"]}
+        with patch.object(core, "event_probe_query", return_value="new agreement"):
+            def search(title, date="2026-12-30"):
+                return core.recovery_search_terms(category, date, title)
+            self.assertEqual(search("OpenAI agreement"), "OpenAI new agreement")
+            self.assertEqual(search("OpenAI agreement", "2026-12-29"), "new agreement")
+            self.assertEqual(search("本田風智の移籍"), "new agreement")
+            self.assertEqual(search("Army agreement"), "new agreement")
+
     def test_same_lead_one_probe_all_topics(self):
         rows = [dict(url="https://example.org/"+t, watch_topic_ids=[t],
                      title="Honda Aston Martin engine development and FIA regulations")

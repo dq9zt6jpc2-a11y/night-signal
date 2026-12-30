@@ -162,6 +162,41 @@ def acquisition(key, by_key):
     return "release_present_material_body"
 
 
+def citation_trace(path, issue, digest, routes):
+    """Match exact official URLs in the bound issue, never infer reader delivery."""
+    try:
+        doc = json.loads(path.read_bytes())
+        manifest = doc["coverage_manifest"]
+        if (doc["issue_date"] != issue or manifest["date"] != issue
+                or manifest["evidence_sha256"] != digest or not isinstance(doc["cards"], list)):
+            raise ValueError
+        cited = {}
+        for card in doc["cards"]:
+            sources = card["detail"]["sources"]
+            if not isinstance(sources, list):
+                raise ValueError
+            for source in sources:
+                key = canonical(source["url"])
+                if key:
+                    cited.setdefault(key, set()).add(card["category"])
+    except (OSError, KeyError, ValueError, TypeError):
+        return {"status": "unverified_issue_cards"}
+    rows = []
+    for route in routes:
+        for item in route.get("releases") or []:
+            key = canonical(item.get("url"))
+            if not key or item.get("acquisition") == "unverified_release":
+                continue
+            categories = sorted(cited.get(key, ()))
+            rows.append({"url": item["url"], "route": route["route"],
+                         "acquisition": item.get("acquisition"),
+                         "cited_categories": categories,
+                         "status": ("same_category" if route["category"] in categories
+                                    else "other_category" if categories else "no_direct_citation")})
+    return {"status": "exact_issue_urls_only" if rows else "no_comparable_release",
+            "reader_delivery": "not_measured", "matches": rows}
+
+
 def from_sealed(root, issue, expected_digest, *, fetch_index=fetch, now=None):
     base = {"issue_date": issue, "scope": "configured_official_index_only",
             "independent_web_coverage": "not_proven", "candidate_and_reader_matching": "not_measured"}
@@ -175,14 +210,22 @@ def from_sealed(root, issue, expected_digest, *, fetch_index=fetch, now=None):
         if not expected_digest or expected_digest != actual:
             return {**base, "status": "unbound_sealed_evidence"}
         evidence = json.loads(raw)
-        raw_prior = (root / "state" / previous / "evidence.json").read_bytes()
-        prior = json.loads(raw_prior)
-        end, start = instant(evidence["checked_at_jst"]), instant(prior["checked_at_jst"])
-        if (evidence["issue_date"] != issue or prior["issue_date"] != previous
-                or end.astimezone(ZoneInfo("Asia/Tokyo")).date() != issue_day
-                or start.astimezone(ZoneInfo("Asia/Tokyo")).date() != issue_day - timedelta(days=1)
-                or end <= start or end - start > timedelta(hours=48)):
-            raise ValueError("invalid audit window")
+        end = instant(evidence["checked_at_jst"])
+        zone = ZoneInfo("Asia/Tokyo")
+        if evidence["issue_date"] != issue or end.astimezone(zone).date() != issue_day:
+            raise ValueError("invalid current seal")
+        try:
+            raw_prior = (root / "state" / previous / "evidence.json").read_bytes()
+            prior = json.loads(raw_prior)
+            start = instant(prior["checked_at_jst"])
+            if (prior["issue_date"] != previous
+                    or start.astimezone(zone).date() != issue_day - timedelta(days=1)
+                    or end <= start or end - start > timedelta(hours=48)):
+                raise ValueError("invalid prior seal")
+        except (OSError, TypeError, ValueError, KeyError, OverflowError):
+            # Exclusive lower bound includes exactly midnight in Japan.
+            raw_prior = None
+            start = datetime.combine(issue_day, time.min, zone) - timedelta(microseconds=1)
     except (OSError, TypeError, ValueError, KeyError, OverflowError):
         return {**base, "status":"unverified_collection_window"}
 
@@ -250,7 +293,14 @@ def from_sealed(root, issue, expected_digest, *, fetch_index=fetch, now=None):
         post_seal["routes"].extend({"route": row["route"], "category":row["category"],
                                     "index_url":row["index_url"], "status":"not_measured", "releases":None}
                                    for row in bls_rows)
-    return {**base, "status":"scope_limited_audit", "evidence_sha256":actual,
-            "previous_seal_sha256":sha256(raw_prior).hexdigest(),
+    if raw_prior is None:
+        for row in outcomes:
+            row.setdefault("gaps", []).append("previous_cutoff_unverified")
+            if row["status"] == "checked_index_only":
+                row["status"] = "partial_index"
+    return {**base, "status":"scope_limited_audit" if raw_prior else "partial_current_day_only",
+            "issue_card_trace": citation_trace(root / "state" / issue / "issue.json", issue, actual, outcomes),
+            "evidence_sha256":actual,
+            "previous_seal_sha256":sha256(raw_prior).hexdigest() if raw_prior else None,
             "window_start_exclusive":start.isoformat(), "window_end_inclusive":end.isoformat(),
             "routes":outcomes, "post_seal_through_deadline":post_seal}

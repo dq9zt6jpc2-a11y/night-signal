@@ -47,6 +47,40 @@ class IndependentCoverageTest(unittest.TestCase):
         digest = hashlib.sha256(self.sealed.read_bytes()).hexdigest()
         return from_sealed(self.root, DAY, digest, fetch_index=lambda _:content)
 
+    def test_missing_prior_keeps_midnight_and_marks_gap(self):
+        self.write([])
+        self.prior.unlink()
+        result = self.run_audit(markup(
+            link("/index/midnight/", DAY+"T00:00:00+09:00"),
+            link("/index/earlier/", PRIOR+"T23:59:59+09:00")))
+        self.assertEqual(result["status"], "partial_current_day_only")
+        self.assertIsNone(result["previous_seal_sha256"])
+        row = result["routes"][0]
+        self.assertIn("previous_cutoff_unverified", row["gaps"])
+        self.assertEqual(row["status"], "partial_index")
+        self.assertEqual([r["url"] for r in row["releases"]], ["https://openai.com/index/midnight/"])
+        self.assertEqual(result["issue_card_trace"]["status"], "unverified_issue_cards")
+
+    def test_only_bound_cards_supply_citations(self):
+        self.write([])
+        digest = hashlib.sha256(self.sealed.read_bytes()).hexdigest()
+        for category, url, bound, expected in [
+            ("OpenAI", ARTICLE, True, "same_category"),
+            ("Other", ARTICLE, True, "other_category"),
+            ("OpenAI", ARTICLE+"extra", True, "no_direct_citation"),
+            ("OpenAI", ARTICLE, False, "unverified_issue_cards"),
+        ]:
+            self.sealed.with_name("issue.json").write_text(json.dumps({
+                "issue_date": DAY, "coverage_manifest": {"date": DAY,
+                    "evidence_sha256": digest if bound else "old"},
+                "cards": [{"category":category, "detail":{"sources":[{"url":url}]}}]}))
+            trace = self.run_audit()["issue_card_trace"]
+            if bound:
+                self.assertEqual(trace["matches"][0]["status"], expected)
+                self.assertEqual(trace["reader_delivery"], "not_measured")
+            else:
+                self.assertEqual(trace["status"], expected)
+
     def test_replay_verified_official_release_against_frozen_real_evidence(self):
         for day, target in [(DAY, self.sealed),(PRIOR,self.prior)]:
             target.write_bytes(subprocess.check_output(
