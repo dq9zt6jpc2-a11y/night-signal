@@ -6265,9 +6265,25 @@ def diversify_empty_depth(spec, fallback, category, issue_date):
         if (publisher.get("source_class") == kind and host and host != hosts[0]
                 and host not in alternatives):
             alternatives.append(host)
+    offset = 0
+    if issue_date >= "2026-12-31" and kind == "specialist_media":
+        # Topic matches keep the first probe. Give untargeted registered
+        # publishers a turn on the existing empty-result fallback only.
+        broad = []
+        for publisher in configured_depth_publishers().get(category["label"], []):
+            host = normalized_source_host(publisher.get("url"))
+            if (publisher.get("source_class") == kind and host and host != hosts[0]
+                    and "registered_seed_depth" in publisher.get("roles", [])
+                    and not publisher.get("topic_ids_by_category", {}).get(category["label"])
+                    and host not in broad):
+                broad.append(host)
+        if broad:
+            alternatives = broad + [h for h in alternatives if h not in broad]
+            offset = next((i for i, t in enumerate(category.get("watch_topics", []))
+                           if t.get("id") == topics[0]), 0)
     if not alternatives:
         return fallback
-    host = alternatives[date.fromisoformat(issue_date).toordinal() % len(alternatives)]
+    host = alternatives[(date.fromisoformat(issue_date).toordinal() + offset) % len(alternatives)]
     return dict(fallback, allowed_hosts=[host], original_query=spec["query"],
                 query="site:" + host + " " + spec["query"][len(prefix):],
                 empty_primary_host=hosts[0])

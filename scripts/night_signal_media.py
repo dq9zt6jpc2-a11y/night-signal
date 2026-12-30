@@ -64,18 +64,23 @@ def links(index, raw):
             yield url, re.sub(r'<[^>]+>',' ',heading[1] if heading else block), day
 
 
-def discover(index, raw, issue, core):
+def discover(index, raw, issue, core, stats=None):
     found = {}
+    listed = dated = 0
     for url,title,when in links(index,raw):
         try:
             if host(url)!=host(index) or not urlsplit(url).path.strip("/") or "#" in url:
                 continue
+            listed += 1
             day=stamp(when)
+            dated += 1
         except (TypeError, ValueError, OverflowError):
             continue
         title=core.compact_text(html.unescape(title),220)
         if len(title)>=6 and core.valid_date(day,issue):
             found.setdefault(url,(day,title))
+    if stats is not None:
+        stats.update(listed=listed, dated_links=dated, missing_date=listed-dated)
     return sorted(((d,t,u) for u,(d,t) in found.items()),key=lambda r:r[0],reverse=True)
 
 def extract(raw, content_type, url, title, day, core):
@@ -117,6 +122,22 @@ AXES = {
     "institutions": r"許認可|規制|法案|施行|制裁|許可|禁輸|制度|義務",
     "adoption": r"雇用|賃金|人員|教育|導入|実装|生産|稼働|採用|受注|開業|普及",
 }
+
+
+def lead_subject(core, category, title, body):
+    """Only a named actor performing a change in the lead, never a passing mention."""
+    lead = re.split(r"[。！？!?\n]|(?<=\.)\s", body.strip()[:360], maxsplit=1)[0]
+    if not lead or not core.macro_subject_relevant(category, title, lead):
+        return False
+    for term in core.category_identity_terms(category):
+        if len(term) < 3:
+            continue
+        actor = r"^(?:米国?|英|日本の|米国の|米AI企業の)?[「『]?" + re.escape(term)
+        if (re.search(actor + r"[」』]?(?:社)?(?:は|が|\s+(?:has|announced|launched|released|cut|raised)\b)", lead, re.I)
+                and core.editor_candidate_boundary(category, title, lead)
+                and core.material_event_candidate("", lead)):
+            return True
+    return False
 
 
 def plan(found, sources, issue, core, limit):
@@ -168,8 +189,10 @@ def collect(sources, issue, snapshots, core, limit=6):
             raw,_,resolved=snapshots.request(target,timeout=9)
             if host(resolved)!=host(target) or len(raw)>=350000:
                 return rows,stats
-            found=discover(index,raw,issue,core)
-            stats["status"]="dated" if found else "no_recent_date_detected"
+            found=discover(index,raw,issue,core,stats)
+            stats["status"]=("unverified" if not stats["listed"] else
+                             "partial_dates" if stats["missing_date"] else
+                             "dated" if found else "no_recent_date_detected")
             stats["found"]=len(found)
             stats["signals"]=plan(found,grouped[index],issue,core,limit)
             for item in stats["signals"][:limit]:
@@ -192,7 +215,10 @@ def collect(sources, issue, snapshots, core, limit=6):
                     item["body_sha256"]=hashlib.sha256(body.encode()).hexdigest()
                     for src in grouped[index]:
                         category=src["category"]
-                        if not fits(core,category,title) or not core.editor_candidate_boundary(category,title,body):
+                        headline = fits(core,category,title)
+                        if not headline and (issue < "2026-12-31" or not lead_subject(core, category, title, body)):
+                            continue
+                        if not core.editor_candidate_boundary(category,title,body):
                             continue
                         record=dict(src,url=url,resolved_url=final,observed=True,title=title,
                                     published_date=day,excerpt=body,verification_method="direct_fetch",
@@ -203,6 +229,8 @@ def collect(sources, issue, snapshots, core, limit=6):
                             if not core.publication_evidence_record(core.configured_category_contracts()[category],issue,record):
                                 item.setdefault("filtered",[]).append(category)
                                 continue
+                            if not headline:
+                                item.setdefault("lead_subject_categories", []).append(category)
                             rows.append(record)
                             item["state"]="body_candidate"
                             item.setdefault("categories",[]).append(category)
@@ -223,7 +251,7 @@ def collect(sources, issue, snapshots, core, limit=6):
         signals=entry["signals"]
         entry["by_state"]=dict(Counter(item["state"] for item in signals))
         entry["next_review"]=[item["url"] for item in signals
-                              if item["state"]!="body_candidate" and (item["axes"] or item["selection"]!="exploration")]
+                              if item["state"]!="body_candidate" and (issue >= "2026-12-31" or item["axes"] or item["selection"]!="exploration")]
         # Exposure is not recall. Keep unavailable bodies and unreviewed leads visible.
         entry["verified_body_count"]=sum(item["state"] in ("outside_current_scope","body_candidate") for item in signals)
         entry["editor_candidate_count"]=entry["by_state"].get("body_candidate",0)
