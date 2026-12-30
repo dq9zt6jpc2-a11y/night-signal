@@ -7019,6 +7019,39 @@ def collection_checked_at(issue_date: str) -> str:
     return now.isoformat(timespec="seconds")
 
 
+def field_report(record, issue_date):
+    """Classify the publication channel separately from the platform owner."""
+    if issue_date < "2026-12-31":
+        return False
+    for field in ("publisher_url", "resolved_url", "url"):
+        url = record.get(field)
+        if not url:
+            continue
+        host = normalized_source_host(url)
+        path = urllib.parse.urlsplit(url).path.lower()
+        if (set(host.split(".")) & {"community", "communities", "forum", "forums", "discuss"}
+                or re.match(r"^/(?:community|forums?|discussions?)/", path)
+                or any(host == domain or host.endswith("." + domain)
+                       for domain in ("reddit.com", "news.ycombinator.com"))):
+            return True
+    label = str(record.get("label", "")).strip().casefold()
+    return bool(re.search(r"(?:^|[. ])(?:community|forums?|discuss)(?:[. ]|$)", label))
+
+
+def editorial_origin(record, issue_date):
+    if field_report(record, issue_date):
+        return {"source_class": "community_report",
+                "source": "コミュニティ投稿（公式発表として扱わず、投稿者の観測と明記。全体への一般化は不可） " + str(record.get("label") or "")}
+    return {"source": record.get("label"), "source_class": effective_source_class(record)}
+
+
+def attributed_title(title, records, issue_date):
+    tag = "【投稿情報】"
+    if records and all(field_report(r, issue_date) for r in records) and not title.startswith(tag):
+        return tag + title
+    return title
+
+
 def category_prompt(
     category: dict[str, Any],
     issue_date: str,
@@ -7071,8 +7104,7 @@ def category_prompt(
                         )
                     ),
                     "date": record.get("published_date"),
-                    "source": record.get("label"),
-                    "source_class": effective_source_class(record),
+                    **editorial_origin(record, issue_date),
                     "title": title,
                     "evidence_depth": evidence_depth,
                     "body": " ".join(
@@ -7287,6 +7319,7 @@ def analysis_publisher_host(record: dict[str, Any]) -> str:
 def normalize_analysis_block(
     raw: Any,
     records_by_id: dict[str, dict[str, Any]],
+    *, issue_date: str = "",
 ) -> tuple[dict[str, Any] | None, list[str]]:
     """Validate optional multi-source analysis separately from confirmed facts."""
     if raw is None:
@@ -7321,7 +7354,8 @@ def normalize_analysis_block(
         for record in records
     ):
         reasons.append("analysis_requires_body_evidence")
-    if records and not any(record_has_trusted_editor_source(record) for record in records):
+    if records and not any(not field_report(record, issue_date) and record_has_trusted_editor_source(record)
+                           for record in records):
         reasons.append("analysis_requires_trusted_source")
     if inference and not ANALYSIS_INFERENCE_RE.search(inference):
         reasons.append("analysis_not_labeled_as_inference")
@@ -7768,9 +7802,10 @@ def normalize_result(
             for evidence_id in evidence_ids
             if evidence_id in records_by_id
         ]
+        title = attributed_title(title, source_records, issue_date)
         analysis, analysis_reasons = normalize_analysis_block(
             item.get("analysis"),
-            records_by_id,
+            records_by_id, issue_date=issue_date,
         )
         if analysis_reasons:
             print(
