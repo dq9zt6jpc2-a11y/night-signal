@@ -43,6 +43,26 @@ class SegmentRestartTest(unittest.TestCase):
                              self.context, segment_cache=cache,
                              save_progress=lambda c: save_segment_progress(self.path, self.binding, self.context, c))
 
+    def test_single_source_repair(self):
+        from night_signal_independent_editor import SegmentShapeError
+        def missing(rule, payload):
+            if "editorial policy" in rule:
+                return {"decision":"publish","items":[{"groups":[self.ids]}]}
+            return {"sentences":{}}
+        self.ids = self.ids[:1]
+        row = self.event["evidence"][0]
+        row["required_fact_ids"] = self.ids
+        fact = "同社は新工場で製品の量産を開始した。"
+        row["body"] = "[e001:f01] " + fact
+        self.assertEqual(self.stage(infer=missing)["items"][0]["points"], [[fact, *self.ids]])
+        row["body"] = "[e001:f01] 本文が未確認…"
+        with self.assertRaises(SegmentShapeError):
+            self.stage(infer=missing)
+        row["body"] = "[e001:f01] " + fact
+        with patch("night_signal_core.summary_claims_supported_by_source_facts", return_value=False):
+            with self.assertRaises(SegmentShapeError):
+                self.stage(infer=missing)
+
     def setup_interrupted(self):
         def stop(rule, payload):
             if len(self.requests) == 2:

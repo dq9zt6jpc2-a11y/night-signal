@@ -454,6 +454,21 @@ def staged_review(infer, message, event, reserve, feedback="", *, segment_cache=
                             and editor.core.reader_public_copy_ok(value, kind="summary")
                             and editor.core.summary_claims_supported_by_source_facts(value, facts)):
                         cache[keys[handle]] = value
+                # A failed generation may reuse one short, complete Japanese
+                # source sentence. Never splice facts or bypass event validation.
+                for handle, refs in todo.items():
+                    if keys[handle] in cache or len(refs) != 1:
+                        continue
+                    source = inventory[refs[0]]["fact"]
+                    if (not 12 <= len(source) <= 100 or not source.endswith("。")
+                            or source.count("。") != 1 or not re.search(r"[ぁ-ん]", source)
+                            or editor.core.fragment_only(source)
+                            or editor.core.source_requires_japanese_translation(source)
+                            or editor.core.contaminated_reader_fact_v3(source)):
+                        continue
+                    cache[keys[handle]] = source
+                    if not valid_sentence(handle, refs):
+                        cache.pop(keys[handle], None)
                 if save_progress:
                     save_progress(cache)
                 if any(keys[handle] not in cache for handle in todo):
