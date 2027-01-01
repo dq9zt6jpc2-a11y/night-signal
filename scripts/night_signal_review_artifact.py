@@ -217,7 +217,11 @@ def stage_editor_input(directory: Path, day: str, destination: Path, run_id: int
     evidence, original, _ = validate_download(directory, day)
     saved = json.loads(original.read_text(encoding="utf-8"))
     target = destination / "editor_packet.json"
-    if (STATE_ROOT / day / "issue.json").exists() or (destination / "issue.json").exists():
+    # Collection republishes an immutable handoff, including its original
+    # fragment filenames. Only downstream editorial consumers may rebind.
+    if (os.environ.get("GITHUB_WORKFLOW") == "NIGHT SIGNAL Evidence Collection"
+            or (STATE_ROOT / day / "issue.json").exists()
+            or (destination / "issue.json").exists()):
         shutil.copy2(original, target)
         return
     requests = saved.get("requests")
