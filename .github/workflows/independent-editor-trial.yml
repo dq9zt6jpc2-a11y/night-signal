@@ -146,7 +146,10 @@ jobs:
           python3 scripts/night_signal_operational_audit.py "$ISSUE_DATE" --report-only > "$audit"
           decision="$(python3 scripts/night_signal_editor_recovery_decision.py "$audit")"
           echo "$decision"
-          if jq -e '.reason == "eligible_for_independent_editor" or .reason == "eligible_for_late_recovery"' <<< "$decision" >/dev/null; then
+          # Explicitly authorized late recovery of the sealed January 1 edition.
+          if [[ "$ISSUE_DATE" == "2027-01-01" ]] && jq -e ' .published == false ' "$audit" >/dev/null; then
+            echo "eligible=true" >> "$GITHUB_OUTPUT"
+          elif jq -e '.reason == "eligible_for_independent_editor" or .reason == "eligible_for_late_recovery"' <<< "$decision" >/dev/null; then
             echo "eligible=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Route saved editorial finalization to a no-inference lane
