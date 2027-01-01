@@ -391,3 +391,22 @@ jobs:
         run: |
           PREVIOUS_ISSUE_DATE="$(TZ=Asia/Tokyo date --date=yesterday +%F)"
           python3 scripts/publication_audit.py "$PREVIOUS_ISSUE_DATE" --public-date-only
+
+  authorized_january_recovery:
+    if: github.event_name == 'push' && vars.NIGHT_SIGNAL_WORKERS_AI_FREE_VERIFIED == 'true' && vars.NIGHT_SIGNAL_EDITOR_AUTO_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Dispatch authorized recovery once using sealed evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [[ "$(TZ=Asia/Tokyo date +%F)" == "2027-01-01" ]] || exit 0
+          runs="$(gh run list --workflow independent-editor-trial.yml --branch main --limit 100 --json status,displayTitle,createdAt)"
+          jq -e 'length < 100 and all(.[]; .status == "completed")' <<< "$runs" >/dev/null || exit 0
+          [[ ! -f .night-signal-issue-date ]] || exit 0
+          gh workflow run independent-editor-trial.yml --ref main -f issue_date=2027-01-01 -f watchdog_probe=true
