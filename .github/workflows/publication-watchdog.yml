@@ -1,3 +1,4 @@
+# Recovery audit also validates retained evidence before any publication.
 name: Audit and recover NIGHT SIGNAL publication
 run-name: Audit NIGHT SIGNAL publication ${{ inputs.issue_date || github.run_id }}
 
