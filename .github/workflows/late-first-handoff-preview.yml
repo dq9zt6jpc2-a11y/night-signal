@@ -1,0 +1,80 @@
+name: Validate trusted late first publication handoff
+run-name: Validate late first publication handoff ${{ inputs.issue_date }} run ${{ inputs.producer_run }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue_date:
+        description: "Exact past issue date (JST)."
+        required: true
+        type: string
+      producer_run:
+        description: "Successful independent-editor run on trusted main for this issue."
+        required: true
+        type: string
+      expected_review_sha:
+        description: "Approved exact editor review SHA-256."
+        required: true
+        type: string
+      expected_issue_sha:
+        description: "Approved exact issue SHA-256."
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Authenticate producer and restore exact sealed inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_DATE: ${{ inputs.issue_date }}
+          PRODUCER_RUN: ${{ inputs.producer_run }}
+        run: |
+          set -euo pipefail
+          python3 scripts/night_signal_late_producer.py "$ISSUE_DATE" "$PRODUCER_RUN" "$GITHUB_REPOSITORY"
+          io="$RUNNER_TEMP/late-producer"
+          gh run download "$PRODUCER_RUN" --name independent-editor-trial --dir "$io"
+          dest="$io/state/$ISSUE_DATE"
+          [[ -f "$io/candidate_review.json" && ! -f "$io/revision.json" ]]
+          [[ -f "$dest/issue.json" && -f "$dest/plus_review_receipt.json" && -f "$dest/editor_packet.json" ]]
+          python3 scripts/night_signal_review_artifact.py "$ISSUE_DATE" --restore-only
+          cmp "state/$ISSUE_DATE/editor_packet.json" "$dest/editor_packet.json"
+          cp "state/$ISSUE_DATE/evidence.json" "$dest/evidence.json"
+          cp "$io/candidate_review.json" "$dest/editor_review.json"
+      - name: Prove dated absence and latest reader baseline, then run unchanged release gates
+        env:
+          ISSUE_DATE: ${{ inputs.issue_date }}
+          EXPECTED_REVIEW: ${{ inputs.expected_review_sha }}
+          EXPECTED_ISSUE: ${{ inputs.expected_issue_sha }}
+        run: |
+          set -euo pipefail
+          url='https://dq9zt6jpc2-a11y.github.io/night-signal/'
+          scan="request=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          curl --fail --silent --show-error --max-time 20 --header 'Cache-Control: no-cache' \
+            "$url?$scan" --output "$RUNNER_TEMP/latest-reader.html"
+          dated_status="$(curl --silent --show-error --max-time 20 --header 'Cache-Control: no-cache' \
+            "${url}${ISSUE_DATE}/index.html?$scan" --output /dev/null --write-out '%{http_code}')"
+          python3 scripts/night_signal_late_first_publication.py --repo . \
+            --edition "$RUNNER_TEMP/late-producer/state/$ISSUE_DATE" --issue "$ISSUE_DATE" \
+            --output "$RUNNER_TEMP/late-validated" --review-sha "$EXPECTED_REVIEW" \
+            --issue-sha "$EXPECTED_ISSUE" --reader-root "$RUNNER_TEMP/latest-reader.html" \
+            --reader-dated-http-status "$dated_status" | tee -a "$GITHUB_STEP_SUMMARY"
+      # This job cannot publish. Keep diagnostic receipt only, not the issue text.
+      - uses: actions/upload-artifact@v7.0.1
+        with:
+          name: late-first-stage-receipt-${{ inputs.issue_date }}
+          path: ${{ runner.temp }}/late-validated/stage-receipt.json
+          if-no-files-found: error
+          retention-days: 14
