@@ -3,6 +3,8 @@ name: Check NIGHT SIGNAL editorial quality
 on:
   pull_request:
     paths:
+      - 'scripts/**'
+      - 'config/**'
       - 'scripts/night_signal_v3_ledger.py'
       - 'scripts/night_signal_event_contract.py'
       - 'scripts/test_night_signal_event_contract.py'
@@ -44,6 +46,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   editorial-quality:
@@ -53,6 +56,40 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+      - name: Verify compatibility with sealed unpublished edition before merging
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        run: |
+          python3 - <<'PY'
+          import json
+          from datetime import datetime
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from zoneinfo import ZoneInfo
+          import night_signal_review_artifact as artifacts
+          import night_signal_plus_editor as editor
+
+          day = datetime.now(ZoneInfo("Asia/Tokyo")).date().isoformat()
+          if (Path("state") / day / "issue.json").exists():
+              print("Edition already created", day)
+              raise SystemExit(0)
+          ids = artifacts.artifact_run_ids(day)
+          if not ids:
+              print("No sealed edition yet", day)
+              raise SystemExit(0)
+          if len(set(ids)) != 1:
+              raise SystemExit("Ambiguous active edition; verify producer selection")
+          with TemporaryDirectory() as temp:
+              root = Path(temp)
+              if not artifacts.restore_run(ids[0], day, root):
+                  raise SystemExit("Active edition could not be verified")
+              packet = json.loads((root / day / "editor_packet.json").read_text())
+              evidence = json.loads((root / day / "evidence.json").read_text())
+              current = editor.review_requests(day, evidence, Path("state").resolve())
+              print("Producer", ids[0], "sealed", len(packet["requests"]), "current", len(current))
+              editor.bind_immutable_packet_requests(packet, current)
+          PY
       - name: Replay v3 shadow ledger on four sealed historical editions
         run: PYTHONPATH=scripts python3 scripts/test_night_signal_v3_ledger.py
       - name: Verify typed event identities and exact source anchors
