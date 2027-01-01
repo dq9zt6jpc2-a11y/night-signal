@@ -5610,6 +5610,49 @@ def retrospective_sources_only(records: list[dict]) -> bool:
     )
 
 
+def aggregate_report_example_as_new_event(title: str, records: list[dict]) -> bool:
+    """Reject an isolated action headline supported only by annual aggregate examples.
+
+    Keep the newly released aggregate itself eligible. A separate direct report
+    can establish a genuinely new individual action. Do not infer a date for
+    an example from the publication date of its surrounding report.
+    """
+    annual = re.compile(
+        r"20\d{2}年|年末|年間|年次|通年|今年|総括|"
+        r"\b(?:20\d{2}|annual|year.end|full.year|this year|year in review)\b", re.I
+    )
+    aggregate = re.compile(
+        r"件数|総額|市場全体|市場動向|市場規模|市場の規模|過去最高ペース|"
+        r"前年比|通年比|年次集計|年間ランキング|業界全体|M&Aを席巻|"
+        r"\b(?:aggregate|market trends?|deal volume|total value|year.over.year|"
+        r"acquisitions surge|industry trends?|annual rankings?)\b", re.I
+    )
+    example = re.compile(
+        r"単年最大案件|年間最大案件|その象徴となった|代表的な事例|代表例|"
+        r"事例のひとつ|事例の一つ|一例として|筆頭に|"
+        r"\b(?:for example|one example|the year.s largest deal|"
+        r"the biggest deal of the year|among the largest deals)\b", re.I
+    )
+    action = re.compile(
+        r"買収|合併|出資|資金調達|契約|発表|公開|発売|承認|稼働|着工|打ち上げ|"
+        r"\b(?:acquir\w*|merg\w*|fundrais\w*|rais\w*|launch\w*|"
+        r"announc\w*|releas\w*|approv\w*|sign\w*)\b", re.I
+    )
+    if not records or not action.search(title) or aggregate.search(title):
+        return False
+
+    def aggregate_example_record(record: dict) -> bool:
+        source_title = record_public_title(record)
+        lead = article_source_window(record)
+        return bool(
+            annual.search(source_title)
+            and aggregate.search(source_title)
+            and example.search(source_title + " " + lead[:8000])
+        )
+
+    return all(aggregate_example_record(record) for record in records)
+
+
 def historical_headline_with_mixed_updates(title: str, facts: list[str], issue_date: str, *, source_facts: list[str] | None = None) -> bool:
     """Do not let a different current announcement validate an old named release."""
     if explicitly_historical_announcement(title, "。".join(facts), issue_date):
@@ -8141,6 +8184,8 @@ def normalize_result(
                      for fact in sentence_parts(article_source_window(record), limit=8000)
                  ])),
             ("retrospective_without_current_evidence", retrospective_sources_only(source_records)),
+            ("aggregate_example_as_new_event", issue_date >= "2027-01-01"
+             and aggregate_report_example_as_new_event(title, source_records)),
             ("unsupported_summary_point", bool(unsupported_facts)),
             (
                 "invalid_source_fact_id",
@@ -8639,6 +8684,25 @@ def self_test() -> None:
     clean = clean_extracted_body_v2("SpaceX has pledged to use Nvidia processors. This Rare Signal Is Flashing Again. The company disclosed a contract. As the Lord Leads, Pray with Us… For wisdom for US officials.")
     assert "pledged" in clean and "disclosed a contract" in clean and "Flashing" not in clean and "For wisdom" not in clean
     assert "Login to comment" not in clean_extracted_body_v2("Article text. [Login to comment] This comment is not evidence.")
+    aggregate_example_record = {
+        "title": "10億ドル超のスタートアップ買収が過去最高ペース — SpaceX/Anysphereの600億ドル筆頭に、AIとバイオが2026年M&Aを席巻",
+        "excerpt": "12月30日に集計記事を公開。2026年の買収件数は73件。単年最大案件はSpaceXによるAnysphereの600億ドル買収だ。",
+    }
+    assert aggregate_report_example_as_new_event(
+        "SpaceX、AIコーディングツール「Cursor」を開発するAnysphereを600億ドルで買収",
+        [aggregate_example_record])
+    assert not aggregate_report_example_as_new_event(
+        "2026年の大型スタートアップ買収件数が73件、総額3200億ドル超", [aggregate_example_record])
+    assert not aggregate_report_example_as_new_event(
+        "SpaceX、Anysphereを買収", [aggregate_example_record,
+        {"title": "SpaceXがAnysphereの買収完了を発表", "excerpt": "買収完了を本日発表した。"}])
+    assert not aggregate_report_example_as_new_event(
+        "Honda、新工場の稼働開始を発表", [{"title": "Honda、新工場が稼働", "excerpt": "本日稼働を開始した。"}])
+    assert aggregate_report_example_as_new_event(
+        "Company A launches a new product", [
+        {"title": "2026 annual industry trends and market trends",
+         "excerpt": "For example, Company A launched a new product earlier in the year."}])
+    assert not aggregate_report_example_as_new_event("Company A acquires B", [])
     assert historical_ipo_headline_v2("SpaceX、史上最大規模のIPOを実施し、約20%の株式を個人投資家に割り当て", ["The offering took place on June 11, 2026."], "2026-12-01")
     assert not historical_ipo_headline_v2("SpaceX、IPOの個人投資家への配分内訳が判明", ["The offering took place on June 11, 2026."], "2026-12-01")
     assert macro_subject_relevant("アジア経済", "オランダ首相がG20でトランプ大統領とMATCH法の対話を計画", "中国向け製造装置の規制")
