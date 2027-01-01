@@ -31,6 +31,18 @@ def verify_changes(before, after, patch):
             continue
         if any(c["title"] == row["previous_title"] for c in after["cards"]):
             raise ValueError("explicitly corrected published title still present")
+    allowed_new_titles = []
+    for row in patch["changes"]:
+        if row["decision"] != "publish":
+            continue
+        if row["previous_decision"] == "publish":
+            allowed_new_titles.append(row["replacement_title"])
+        else:
+            allowed_new_titles.extend(item["title"] for item in row["replacement_items"])
+    new_cards = [c for c in after["cards"]
+                 if json.dumps(c, ensure_ascii=False, sort_keys=True) not in expected]
+    if sorted(c["title"] for c in new_cards) != sorted(allowed_new_titles):
+        raise ValueError("frozen correction must remove exactly the declared cards and add exactly the declared replacements; unrelated new card or declared replacement missing")
     old, new = pending(before), pending(after)
     automated = patch.get("automated_pending_recovery", False)
     if not isinstance(automated, bool):
