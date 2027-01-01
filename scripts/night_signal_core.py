@@ -3465,6 +3465,20 @@ def publication_evidence_records(
                 record_public_title(record), editor_source_text(record, 2200)
             )
         ]
+    if issue_date >= TEMPORAL_SOURCE_V1_FROM:
+        # Establish the actual source date before cluster selection; an old
+        # syndication cannot crowd out an independently dated newer event.
+        corrected_records = []
+        for record in records:
+            stamp = headline_dateline(str(record.get("title") or ""), str(record.get("excerpt") or ""), date.fromisoformat(issue_date))
+            if stamp is not None:
+                if not valid_date(stamp.isoformat(), issue_date):
+                    continue
+                if stamp.isoformat() != record.get("published_date"):
+                    record = {**record, "discovery_published_date": record.get("discovery_published_date") or record.get("published_date"),
+                              "published_date": stamp.isoformat()}
+            corrected_records.append(record)
+        records = corrected_records
     for record in select_clustered_evidence(category, records, issue_date):
         url = str(record.get("url", ""))
         if (
@@ -5318,6 +5332,91 @@ def embedded_document_date(value: str) -> date | None:
     return None
 
 
+# Activated for new editions only; sealed historical reviews retain their IDs.
+TEMPORAL_SOURCE_V1_FROM = "2027-01-01"
+_HEADER_STAMP = re.compile(
+    r"(?<!\d)(?:(20\d{2})[./年-])?(\d{1,2})[./月-](\d{1,2})日?"
+    r"\s*[(（]([月火水木金土日])[)）]\s*(?:[01]?\d|2[0-3]):[0-5]\d(?!\d)"
+)
+_REL_YEAR_MONTH = re.compile(r"(来年|翌年|今年|本年|昨年|前年)\s*(\d{1,2})月(?:\s*(\d{1,2})日)?")
+_ABS_YEAR_MONTH = re.compile(r"(?<!\d)(20\d{2})\s*年\s*(\d{1,2})月(?:\s*(\d{1,2})日)?")
+
+
+def headline_dateline(title: str, body: str, reference: date) -> date | None:
+    """Find a publication stamp attached to the article's own headline.
+
+    A date in the article body, navigation, or the related-news list cannot
+    refresh a syndicated article. For yearless stamps use the latest plausible
+    past calendar date and cross-check the explicitly displayed weekday.
+    """
+    title = compact_text(unicodedata.normalize("NFKC", title), 220)
+    text = compact_text(unicodedata.normalize("NFKC", body), 2400)
+    if len(title) < 15:
+        return None
+    candidates = set()
+    # The discovery headline can be truncated; allow only a short continuation
+    # of that headline, not a sentence of article content.
+    for hit in re.finditer(re.escape(title.rstrip("…")), text[:1800], re.I):
+        following = text[hit.end():hit.end() + 80]
+        m = _HEADER_STAMP.search(following)
+        if not m or m.start() > 36 or re.search(r"[。！？!?；;]|関連記事|関連ニュース|新着記事|最新ニュース|Related", following[:m.start()], re.I):
+            continue
+        year, month, day, weekday = m.groups()
+        try:
+            value = date(int(year) if year else reference.year, int(month), int(day))
+            if not year and value > reference:
+                value = value.replace(year=reference.year - 1)
+        except ValueError:
+            continue
+        if value <= reference and "月火水木金土日"[value.weekday()] == weekday:
+            candidates.add(value)
+    return next(iter(candidates)) if len(candidates) == 1 else None
+
+
+def source_publication_day(record: dict[str, Any], reference: date) -> date | None:
+    """Prefer the document's own dated headline to search-feed timestamps."""
+    stamp = headline_dateline(str(record.get("title") or ""), str(record.get("excerpt") or ""), reference)
+    if stamp:
+        return stamp
+    try:
+        return date.fromisoformat(str(record.get("published_date") or ""))
+    except ValueError:
+        return None
+
+
+def relative_calendar_conflict(copy: str, cited: list[tuple[str, date | None]], reader_day: date | None = None) -> bool:
+    """Check relative-year/month translations by exact calendar value.
+
+    Unlike generic approximate numeric comparison, 2026 and 2027 are never
+    interchangeable. Only compare a month/day actually present in the cited
+    source; explicit competing dates remain ambiguous rather than guessed.
+    """
+    relative = set()
+    explicit = set()
+    offsets = {"来年": 1, "今年": 0, "本年": 0, "昨年": -1}
+    for text, anchor in cited:
+        for year, month, day in _ABS_YEAR_MONTH.findall(text):
+            explicit.add((int(year), int(month), int(day) if day else None))
+        if anchor:
+            # 翌年/前年 may refer to a prior event rather than publication.
+            # Do not infer their meaning from publication time.
+            for word, month, day in _REL_YEAR_MONTH.findall(text):
+                if word in offsets:
+                    relative.add((anchor.year + offsets[word], int(month), int(day) if day else None))
+    claims = {(int(year), int(month), int(day) if day else None)
+              for year, month, day in _ABS_YEAR_MONTH.findall(copy)}
+    if reader_day:
+        claims.update((reader_day.year + offsets[word], int(month), int(day) if day else None)
+                      for word, month, day in _REL_YEAR_MONTH.findall(copy) if word in offsets)
+    for claimed in claims:
+        def matches_period(value):
+            return value[1] == claimed[1] and (claimed[2] is None or value[2] is None or claimed[2] == value[2])
+        relevant = {v for v in relative | explicit if matches_period(v)}
+        if relevant and not any(v[0] == claimed[0] for v in relevant):
+            return True
+    return False
+
+
 def url_document_month(value: str) -> tuple[int, int] | None:
     match = re.search(r"/(20\d{2})/(0?[1-9]|1[0-2])(?:/|$)", str(value))
     return (int(match.group(1)), int(match.group(2))) if match else None
@@ -5634,6 +5733,10 @@ def record_document_is_current(record: dict[str, Any], issue_date: str) -> bool:
         issue_day = date.fromisoformat(issue_date)
     except ValueError:
         return False
+    if issue_date >= TEMPORAL_SOURCE_V1_FROM:
+        actual_day = headline_dateline(str(record.get("title") or ""), str(record.get("excerpt") or ""), issue_day)
+        if actual_day is not None and not valid_date(actual_day.isoformat(), issue_date):
+            return False
     text = f"{record.get('title', '')} {record.get('excerpt', '')}"
     title_dates = explicit_title_event_dates(str(record.get("title", "")), issue_day)
     if title_dates and all(
@@ -5862,6 +5965,14 @@ def article_record_from_candidate(
         page_date = sb_energy_release_dateline(effective_url, combined) or embedded_document_date(
             page_raw.decode("utf-8", errors="ignore")
         )
+        discovered_day = str(record.get("published_date") or "")
+        if discovered_day >= TEMPORAL_SOURCE_V1_FROM:
+            try:
+                stamped_day = headline_dateline(original_title, combined, date.fromisoformat(discovered_day))
+            except ValueError:
+                stamped_day = None
+            if stamped_day:
+                page_date = stamped_day
         resolved_label = (
             str(record.get("label", ""))
             if reader_resolved_discovery
@@ -5876,6 +5987,7 @@ def article_record_from_candidate(
             "url": effective_url,
             "publisher_url": publisher_url,
             "published_date": page_date.isoformat() if page_date else record.get("published_date"),
+            **({"discovery_published_date": discovered_day} if discovered_day >= TEMPORAL_SOURCE_V1_FROM and page_date and page_date.isoformat() != discovered_day else {}),
             "original_discovery_url": str(record.get("original_discovery_url") or record.get("url", "")),
             "article_body_policy": ARTICLE_BODY_POLICY_V2,
             "body_transport_limit_reached": len(page_raw)>=2_000_000,
@@ -7582,6 +7694,10 @@ def normalize_result(
     if evidence_entries is None:
         evidence_entries = editor_evidence_records(category, issue_date, records)
     records_by_id = dict(evidence_entries)
+    publication_days = {
+        eid: source_publication_day(record, date.fromisoformat(issue_date))
+        for eid, record in evidence_entries
+    } if issue_date >= TEMPORAL_SOURCE_V1_FROM else {}
     required_facts_by_event = editor_required_source_facts(evidence_entries, issue_date)
     # Classify only original source widgets. An editor cannot drop a required
     # claim by adding a navigation label to the summary. Keep packet IDs fixed.
@@ -7743,6 +7859,11 @@ def normalize_result(
                         record_public_title(records_by_id[eid]) for eid in point_ids
                     ]):
                         issues.append("uncorroborated_identifier")
+                if issue_date >= TEMPORAL_SOURCE_V1_FROM and relative_calendar_conflict(text, [
+                    (fact["text"], publication_days.get(fact["evidence_id"]))
+                    for fact in cited_source_facts
+                ], date.fromisoformat(issue_date)):
+                    issues.append("relative_calendar_date_conflict")
                 if issues:
                     directive_point_diagnostics.append({"point_index": source_index - 1, "codes": issues})
                     unsupported_facts.append(text)
@@ -7952,7 +8073,17 @@ def normalize_result(
         ]
         if active_business_scope and business_scope.preferred_topic(title) in valid_topics:
             topic = business_scope.preferred_topic(title)
+        cited_refs = {ref for _, _, _, refs, _ in indexed_point_values for ref in refs}
         rejection_checks = [
+            ("relative_calendar_headline_conflict", issue_date >= TEMPORAL_SOURCE_V1_FROM
+             and relative_calendar_conflict(title, [
+                 (fact["text"], publication_days.get(fact["evidence_id"]))
+                 for fact in source_facts_by_id.values() if fact["evidence_id"] in evidence_ids
+                 and fact["id"] in cited_refs
+             ], date.fromisoformat(issue_date))),
+            ("stale_source_dateline", issue_date >= TEMPORAL_SOURCE_V1_FROM and bool(source_records)
+             and all((stamp := headline_dateline(str(record.get("title") or ""), str(record.get("excerpt") or ""), date.fromisoformat(issue_date))) is not None
+                     and not valid_date(stamp.isoformat(), issue_date) for record in source_records)),
             ("edition_copy_conflict", bool(claim_boundaries.edition_copy_defects(issue_date, title))),
             ("official_appointment_identity_conflict", verified_honda_appointment_reader_conflict(
                 category, issue_date, title, point_texts,
