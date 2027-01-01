@@ -210,6 +210,54 @@ def local_final_status(directory: Path, issue_date: str) -> int:
     return 0
 
 
+def stage_editor_input(directory: Path, day: str, destination: Path, run_id: int) -> None:
+    """Keep the producer seal. Derive a separate revision before first review only."""
+    import night_signal_plus_editor as editor
+
+    evidence, original, _ = validate_download(directory, day)
+    saved = json.loads(original.read_text(encoding="utf-8"))
+    target = destination / "editor_packet.json"
+    if (STATE_ROOT / day / "issue.json").exists() or (destination / "issue.json").exists():
+        shutil.copy2(original, target)
+        return
+    requests = saved.get("requests")
+    if not isinstance(requests, list) or not requests:
+        raise ValueError("missing producer requests")
+    keys = [r["request_id"] for r in requests]
+    boundaries = [editor.request_boundary_signature(r) for r in requests]
+    if not all(keys) or len(set(keys)) != len(keys) or len(set(boundaries)) != len(keys):
+        raise ValueError("invalid producer request identities")
+    current = editor.review_requests(day, editor.read_json(evidence), STATE_ROOT)
+    if boundaries == [editor.request_boundary_signature(r) for r in current]:
+        editor.bind_immutable_packet_requests(saved, current)
+        shutil.copy2(original, target)
+        return
+    if not current or any((destination / name).exists() for name in
+                          ("review.json", "review_receipt.json", "candidate_review.json")):
+        raise ValueError("cannot revise empty or reviewed edition")
+    # Both consumers use the normal producer and strict binder. Never edit a
+    # request, reuse a decision by position or change the sealed Evidence.
+    with tempfile.TemporaryDirectory(dir=destination) as tmp:
+        revision = Path(tmp) / "editor_packet.json"
+        editor.prepare_packet(day, evidence_path=evidence, state_root=STATE_ROOT,
+                              output_path=revision)
+        derived = editor.read_json(revision)
+        if (derived["issue_date"] != day or derived["contract"] != saved["contract"]
+                or derived["evidence_sha256"] != saved["evidence_sha256"]
+                or hashlib.sha256(evidence.read_bytes()).hexdigest() != saved["evidence_sha256"]
+                or derived["requests"] != [editor.public_request(r) for r in current]):
+            raise ValueError("non-reproducible editorial revision")
+        editor.bind_immutable_packet_requests(derived, current)
+        old = hashlib.sha256(original.read_bytes()).hexdigest()
+        new = hashlib.sha256(revision.read_bytes()).hexdigest()
+        print(json.dumps(dict(producer=run_id, evidence=saved["evidence_sha256"],
+                              original_packet=old, revised_packet=new,
+                              removed_requests=len(set(keys)-{r["request_id"] for r in current}),
+                              added_requests=len({r["request_id"] for r in current}-set(keys)))))
+        shutil.copy2(original, destination / ("producer-" + old + ".json"))
+        revision.replace(target)
+
+
 def restore_run(run_id: int, issue_date: str, state_root: Path) -> bool:
     with tempfile.TemporaryDirectory(prefix="night-signal-artifact-") as temporary:
         directory = Path(temporary)
@@ -249,7 +297,7 @@ def restore_run(run_id: int, issue_date: str, state_root: Path) -> bool:
         destination = state_root / issue_date
         destination.mkdir(parents=True, exist_ok=True)
         shutil.copy2(evidence_path, destination / "evidence.json")
-        shutil.copy2(packet_path, destination / "editor_packet.json")
+        stage_editor_input(directory, issue_date, destination, run_id)
         if eval_path is not None:
             shutil.copy2(eval_path, destination / "eval_report.json")
     print(
