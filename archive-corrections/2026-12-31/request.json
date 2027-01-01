@@ -1,0 +1,32 @@
+{
+  "contract": "night-signal-archive-correction-v1",
+  "delivery": "next_archive_window",
+  "issue_date": "2026-12-31",
+  "source_commit": "b00cf9e3f0cb47b53220058fd805639f352dce41",
+  "patch": {
+    "contract": "night-signal-operator-correction-v1",
+    "issue_date": "2026-12-31",
+    "source_commit": "b00cf9e3f0cb47b53220058fd805639f352dce41",
+    "base_review_blob": "f91e6c599463433fb5d896cd4d9fb912d92ad756",
+    "provenance": "interactive-editorial-audit",
+    "manual_published_defect_replay": true,
+    "changes": [
+      {
+        "request_id": "asia-02-99bacbf2a6a60678",
+        "event_id": "g007",
+        "previous_decision": "publish",
+        "previous_title": "米中貿易休戦は2026年1月まで延長、先端半導体規制は維持方針",
+        "decision": "no_material_update",
+        "reason": "掲載元の本来の発表は2026-12-14（中央日報 https://japanese.joins.com/JArticle/358990 、保存本文にも12/14(月) 11:59と明記）。12/31新着は誤り。原文の来年1月は2027年1月。中国商務部12/24の公式発表 https://www.mofcom.gov.cn/syxwfb/art/2026/art_53ed777ad568450b8ea17c31a795f9f1.html は期限を2027-01-10から2027-07-10へ延長する合意を確認。古い発言を12/31の新規事象として追加しない。公式発表を独立の新事実として保持する。"
+      },
+      {
+        "request_id": "spacex-05-0195ab4c0103b794",
+        "event_id": "g005",
+        "previous_decision": "publish",
+        "previous_title": "SpaceX、AIコーディングツール「Cursor」を開発するAnysphereを600億ドルで買収",
+        "decision": "no_material_update",
+        "reason": "SpaceXの2026年8月14日付SEC Form 8-K（https://www.sec.gov/Archives/edgar/data/1181412/000162828026056945/spcx-20260814.htm）によれば、合併契約は6月16日、合併効力発生は8月14日。12月30日公表のCrunchbase集計（https://news.crunchbase.com/venture/billion-dollar-startup-acquisitions-surge-as-ai-biotech-boom-2026-data/）の過去案件例を新規買収として掲載した誤りを訂正。新しい集計自体は別の事象として区別し、12月中旬までの10億ドル以上の買収合意73件、件数前年比30.4%増、開示金額総額3200億ドル超、金額前年比40.5%増を訂正内訳に明示する。原典・過去案件を保持し、同号の他の記事や保留は変更しない。"
+      }
+    ]
+  }
+}
