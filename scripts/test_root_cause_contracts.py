@@ -114,9 +114,27 @@ class RootCauseTest(unittest.TestCase):
         with patch.object(core, "record_evidence_depth", return_value="headline"), \
              patch.object(core, "body_resolution_index", return_value={}):
             result = core.finalize_discovery_checks([raw], [row], issue_date=DAY)[0]
-        self.assertEqual(result["resolved_candidate_count"], 1)
+        # Current production contract: a headline is discovered evidence,
+        # not a resolved article body. Preserve both counts independently.
+        self.assertEqual(result["headline_or_body_candidate_count"], 1)
+        self.assertEqual(result["resolved_candidate_count"], 0)
+        self.assertEqual(result["body_resolved_candidate_count"], 0)
         self.assertEqual(result["body_resolution_state"], "unresolved")
+        self.assertEqual(result["slot_state"], "searched_unresolved")
         self.assertEqual(result["unresolved_body_candidate_count"], 1)
+
+        resolved_raw = {"slot_state": "searched", "relevant_result_count": 1,
+                        "material_candidate_count": 1, "material_urls": [row["url"]],
+                        "evidence_summary": ""}
+        with patch.object(core, "record_evidence_depth", return_value="body"), \
+             patch.object(core, "body_resolution_index", return_value={row["url"]: row}):
+            recovered = core.finalize_discovery_checks([resolved_raw], [row], issue_date=DAY)[0]
+        self.assertEqual(recovered["headline_or_body_candidate_count"], 1)
+        self.assertEqual(recovered["body_resolved_candidate_count"], 1)
+        self.assertEqual(recovered["resolved_candidate_count"], 1)
+        self.assertEqual(recovered["body_resolution_state"], "resolved")
+        self.assertEqual(recovered["slot_state"], "searched_resolved")
+        self.assertEqual(recovered["unresolved_body_candidate_count"], 0)
 
     def test_reader_completeness_requires_reconciliation_for_real_issues(self):
         # Read the four independently reconciled files at the editions' pinned
