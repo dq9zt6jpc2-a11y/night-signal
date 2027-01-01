@@ -1,0 +1,17 @@
+{
+  "contract": "night-signal-operator-correction-v1",
+  "issue_date": "2026-12-31",
+  "base_review_blob": "f91e6c599463433fb5d896cd4d9fb912d92ad756",
+  "provenance": "interactive-editorial-audit",
+  "source_commit": "b00cf9e3f0cb47b53220058fd805639f352dce41",
+  "changes": [
+    {
+      "request_id": "spacex-05-0195ab4c0103b794",
+      "event_id": "g005",
+      "previous_decision": "publish",
+      "previous_title": "SpaceX、AIコーディングツール「Cursor」を開発するAnysphereを600億ドルで買収",
+      "decision": "pending_validation",
+      "reason": "SEC Form 8-K https://www.sec.gov/Archives/edgar/data/1181412/000162828026056945/spcx-20260814.htm confirms closing on 2026-08-14; the cited December year-end report https://ai.freelance-job.com/article/6b358676511c2372e173ae50 summarizes Crunchbase's 2026 aggregate data, not a new acquisition. The 2026-12-30 report publication date in packet novelty_context is not the acquisition date. Remove the stale standalone acquisition headline; retain evidence for re-review of genuinely new aggregate M&A data with the correct subject, date and category. Do not suppress a verified fresh market aggregate or change any unrelated accepted event."
+    }
+  ]
+}
