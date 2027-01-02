@@ -479,7 +479,7 @@
             "event_id": "g010",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"OpenAI、20億ドルの資金調達ラウンドで11億ドルを調達、残り9億ドルを年末に目指す\", \"reasons\": [\"invalid_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"unknown_topic_value\", \"invalid_source_date\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 1, \"text\": \"The company was seeking to raise $20 billion at a $1.25 trillion valuation before the new money.\", \"reason\": \"no_material_fact_after_normalization\"}, {\"point\": 2, \"text\": \"By early November it had pulled in $11 billion, including cash from MGX, and it was aiming to close the remaining $9 billion by year-end.\", \"reason\": \"no_material_fact_after_normalization\"}, {\"point\": 3, \"text\": \"That leaves 45% of the round still open when the clock started running down.\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "[{\"event_id\": \"g010\", \"reasons\": [\"reported_directive_claim_mismatch\", \"unsupported_summary_point\", \"unsupported_title\", \"unknown_topic_value\"], \"directive_point_diagnostics\": [{\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}]}]"
           }
         ]
       }
@@ -515,16 +515,16 @@
             ]
           },
           {
-            "event_id": "g012",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "segmented review: invalid planned source reference"
-          },
-          {
             "event_id": "g011",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"OpenAI、数学的推論能力に関する新たな主張を提示\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"OpenAI、数学的推論能力に関する新たな主張を提示\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g012",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -533,6 +533,127 @@
       "request_id": "openai-08-e3037aa65b07e4a8",
       "response": {
         "events": [
+          {
+            "event_id": "g016",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、自社ウェーハ製造工場の建設を排除しないと表明",
+                "summary_points": [
+                  {
+                    "text": "OpenAIのハードウェア担当副社長リチャード・ホーは、自社ウェーハ製造工場（ファブ）の建設を排除しない可能性を示唆した。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f04",
+                      "e001:f05",
+                      "e001:f06",
+                      "e001:f07",
+                      "e001:f08",
+                      "e001:f80"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "同社はNVIDIA GPUからBroadcomとの共同開発AIチップ「Jalapeño」への移行を進め、自社モデル向けの推論シナリオに特化したカスタムチップを導入している。",
+                    "source_fact_ids": [
+                      "e001:f10",
+                      "e001:f12",
+                      "e001:f13",
+                      "e001:f14",
+                      "e001:f15",
+                      "e001:f16",
+                      "e001:f17",
+                      "e001:f18",
+                      "e001:f19",
+                      "e001:f20",
+                      "e001:f21",
+                      "e001:f22",
+                      "e001:f23",
+                      "e001:f24",
+                      "e001:f25",
+                      "e001:f26",
+                      "e001:f27",
+                      "e001:f28",
+                      "e001:f29",
+                      "e001:f30",
+                      "e001:f31",
+                      "e001:f32",
+                      "e001:f33",
+                      "e001:f34",
+                      "e001:f35",
+                      "e001:f36",
+                      "e001:f37",
+                      "e001:f38",
+                      "e001:f39",
+                      "e001:f40",
+                      "e001:f41",
+                      "e001:f42",
+                      "e001:f43",
+                      "e001:f44",
+                      "e001:f45",
+                      "e001:f46",
+                      "e001:f47",
+                      "e001:f48",
+                      "e001:f49",
+                      "e001:f50",
+                      "e001:f51",
+                      "e001:f52",
+                      "e001:f53",
+                      "e001:f54",
+                      "e001:f55",
+                      "e001:f56",
+                      "e001:f57",
+                      "e001:f58",
+                      "e001:f59",
+                      "e001:f60",
+                      "e001:f61",
+                      "e001:f62",
+                      "e001:f63",
+                      "e001:f64",
+                      "e001:f65",
+                      "e001:f66",
+                      "e001:f67",
+                      "e001:f68",
+                      "e001:f69",
+                      "e001:f70",
+                      "e001:f71",
+                      "e001:f72",
+                      "e001:f73",
+                      "e001:f74",
+                      "e001:f75",
+                      "e001:f76",
+                      "e001:f77",
+                      "e001:f78",
+                      "e001:f79",
+                      "e001:f80",
+                      "e001:f81",
+                      "e001:f82",
+                      "e001:f83",
+                      "e001:f84"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIは2028年にオハイオ州のデータセンターを稼働させ、計画IT計算力8GWを備え、自社開発のJalapeñoアクセラレータを展開する予定である。",
+                    "source_fact_ids": [
+                      "e001:f29"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
           {
             "event_id": "g014",
             "decision": "publish",
@@ -571,12 +692,6 @@
             "decision": "pending_validation",
             "items": [],
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-          },
-          {
-            "event_id": "g016",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"OpenAI、自社ウェーハ製造工場の建設を排除しないと表明\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"このプロジェクトの初期投資は約168億ドルで、100万平方フィート以上の製造スペースを建設する計画である。\"], \"unsupported_point_indexes\": [5], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f36\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1377,7 +1492,7 @@
             "event_id": "g015",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"FIA会長がレース数削減と中国チーム参入を支持、既存チームの分配金減少を反論\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f22\"]}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -1390,7 +1505,7 @@
             "event_id": "g001",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: output exceeded the completion limit"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -2008,7 +2123,7 @@
             "event_id": "g002",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: plan omits required source facts: e006:f02, e006:f20"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -2017,6 +2132,103 @@
       "request_id": "asia-03-98ab75435475448d",
       "response": {
         "events": [
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米国、中国製車の輸入・販売を15年間禁止する法律を成立",
+                "summary_points": [
+                  {
+                    "text": "トランプ米大統領は、中国製車両の輸入および米国での販売を15年、あるいはそれ以上の期間禁止する法案に署名したと、ホワイトハウスは木曜日に発表した。",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "トランプが水曜日に署名した2026年車両接続セキュリティ法は、国家安全保障などの懸念に基づき、中国の自動車メーカーが大量の位置情報やその他の車両・ユーザーデータを収集することを防ぐことを目的としている。",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "この法律は、中国製車両が大量の位置情報やその他の車両・ユーザーデータを収集することを防ぐことを目的としている。",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "同法は、中国、ロシア、イラン、北朝鮮とリンクした車両を対象としており、2029年まではこれらの国のエンティティが25％以上の所有権を有するメーカーも対象となる。",
+                    "source_fact_ids": [
+                      "e001:f05",
+                      "e001:f06"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "2030年には閾値が20％以上に引き下げられる。",
+                    "source_fact_ids": [
+                      "e001:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "商務長官はこの禁止措置を5年ごとに延長し、特定の車両については例外を認めることができる。",
+                    "source_fact_ids": [
+                      "e001:f08"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "中国商務省はこの法律を「典型的な一方的かつ保護主義的な措置」として強く反対し、世界貿易機関の基本原則を深刻に侵害していると批判した。",
+                    "source_fact_ids": [
+                      "e001:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "米国大統領ドナルド・トランプは、国家安全保障と雇用の懸念を挙げて、水曜日に米国市場への中国車の輸入を少なくとも2042年まで制限する法案に署名した。",
+                    "source_fact_ids": [
+                      "e007:f01"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "この法律は、制限を無期限に延長できる条項を含み、重厚長大車を2032年まで制限する。また、トランプは精製銅の輸入に対して15%の関税を課し、1年後に倍増させる。",
+                    "source_fact_ids": [
+                      "e007:f02"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
           {
             "event_id": "g008",
             "decision": "publish",
@@ -2286,16 +2498,10 @@
             ]
           },
           {
-            "event_id": "g003",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"米国、中国製車の輸入・販売を15年間禁止する法律を成立\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"2026年2月20日、ワシントンのホワイトハウスで記者会見を行ったドナルド・トランプ大統領は、ホワイトハウスが木曜日に発表した通り、中国製車両の輸入と米国での販売を15年間、さらにその後も禁止する法律に署名した。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\"]}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g006",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"米国、対中半導体輸出規制強化法案を成立\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "local free-resource reserve exhausted"
           }
         ]
       }
@@ -2392,13 +2598,13 @@
             "event_id": "g013",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: incomplete or ungrounded segmented summary"
+            "reason": "segmented review: {\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g013\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g013\", \"title\": \"米国、AIチップ輸出規制法を成立\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}, {\"event_id\": \"g013\", \"title\": \"中国、米国のAIチップ規制に対抗し希土類輸出規制を検討\", \"reasons\": [\"invalid_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 1, \"text\": \"中国はトランプ氏のAIチップ規制に対抗して希土類輸出規制を検討しており、北京は新たな輸出規制を検討中で、ワシントンが規制を進めれば報復措置を取ると警告している。\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g012",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"米国、AIチップ輸出規制法を成立\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"米国、AIチップ輸出規制法を成立\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g011",
@@ -2475,7 +2681,7 @@
             "event_id": "g002",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: output exceeded the completion limit"
+            "reason": "segmented review: incomplete or ungrounded segmented summary"
           }
         ]
       }

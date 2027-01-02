@@ -537,6 +537,57 @@
       }
     },
     {
+      "watch_topic_id": "enterprise_infrastructure",
+      "title": "OpenAI、自社ウェーハ製造工場の建設を排除しないと表明",
+      "summary": "OpenAIのハードウェア担当副社長リチャード・ホーは、自社ウェーハ製造工場（ファブ）の建設を排除しない可能性を示唆した。 同社はNVIDIA GPUからBroadcomとの共同開発AIチップ「Jalapeño」への移行を進め、自社モデル向けの推論シナリオに特化したカスタムチップを導入している。 OpenAIは2028年にオハイオ州のデータセンターを稼働させ、計画IT計算力8GWを備え、自社開発のJalapeñoアクセラレータを展開する予定である。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2026-12-31",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-3cffb9b6a727-2027-01-02.html",
+        "sources": [
+          {
+            "label": "eu.36kr.com",
+            "url": "https://eu.36kr.com/en/p/4135464432854533"
+          }
+        ],
+        "summary": "OpenAIのハードウェア担当副社長リチャード・ホーは、自社ウェーハ製造工場（ファブ）の建設を排除しない可能性を示唆した。 同社はNVIDIA GPUからBroadcomとの共同開発AIチップ「Jalapeño」への移行を進め、自社モデル向けの推論シナリオに特化したカスタムチップを導入している。 OpenAIは2028年にオハイオ州のデータセンターを稼働させ、計画IT計算力8GWを備え、自社開発のJalapeñoアクセラレータを展開する予定である。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "OpenAIのハードウェア担当副社長リチャード・ホーは、自社ウェーハ製造工場（ファブ）の建設を排除しない可能性を示唆した。",
+            "同社はNVIDIA GPUからBroadcomとの共同開発AIチップ「Jalapeño」への移行を進め、自社モデル向けの推論シナリオに特化したカスタムチップを導入している。",
+            "OpenAIは2028年にオハイオ州のデータセンターを稼働させ、計画IT計算力8GWを備え、自社開発のJalapeñoアクセラレータを展開する予定である。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "OpenAIのハードウェア担当副社長リチャード・ホーは、自社ウェーハ製造工場（ファブ）の建設を排除しない可能性を示唆した。",
+              "source_urls": [
+                "https://eu.36kr.com/en/p/4135464432854533"
+              ]
+            },
+            {
+              "fact": "同社はNVIDIA GPUからBroadcomとの共同開発AIチップ「Jalapeño」への移行を進め、自社モデル向けの推論シナリオに特化したカスタムチップを導入している。",
+              "source_urls": [
+                "https://eu.36kr.com/en/p/4135464432854533"
+              ]
+            },
+            {
+              "fact": "OpenAIは2028年にオハイオ州のデータセンターを稼働させ、計画IT計算力8GWを備え、自社開発のJalapeñoアクセラレータを展開する予定である。",
+              "source_urls": [
+                "https://eu.36kr.com/en/p/4135464432854533"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-31"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "ipo_financing",
       "title": "OpenAI、コード生成プラットフォーム「Codex Cloud」でiPhone・iPadアプリのライブプレビューを開始",
       "summary": "2026年12月28日、OpenAIはコード生成プラットフォーム「Codex Cloud」でiPhoneおよびiPadアプリのライブプレビュー機能を開始した。 開発者はXcodeを設定せずに自然言語でアプリを記述し、ChatGPT上で動作するプロトタイプをテスト・修正できる。 この機能はChatGPT Plus、Pro、Businessサブスクライバーで利用可能で、ブラウザ上で動作するが、ネイティブアプリのビルド・署名・インストールにはMacが必要。",
@@ -2026,6 +2077,110 @@
       }
     },
     {
+      "watch_topic_id": "china_macro_policy",
+      "title": "米国、中国製車の輸入・販売を15年間禁止する法律を成立",
+      "summary": "トランプ米大統領は、中国製車両の輸入および米国での販売を15年、あるいはそれ以上の期間禁止する法案に署名したと、ホワイトハウスは木曜日に発表した。 トランプが水曜日に署名した2026年車両接続セキュリティ法は、国家安全保障などの懸念に基づき、中国の自動車メーカーが大量の位置情報やその他の車両・ユーザーデータを収集することを防ぐことを目的としている。 この法律は、中国製車両が大量の位置情報やその他の車両・ユーザーデータを収集することを防ぐことを目的としている。 同法は、中国、ロシア、イラン、北朝鮮とリンクした車両を対象としており、2029年まではこれらの国のエンティティが25％以上の所有権を有するメーカーも対象となる。 2030年には閾値が20％以上に引き下げられる。 商務長官はこの禁止措置を5年ごとに延長し、特定の車両については例外を認めることができる。 中国商務省はこの法律を「典型的な一方的かつ保護主義的な措置」として強く反対し、世界貿易機関の基本原則を深刻に侵害していると批判した。 米国大統領ドナルド・トランプは、国家安全保障と雇用の懸念を挙げて、水曜日に米国市場への中国車の輸入を少なくとも2042年まで制限する法案に署名した。 この法律は、制限を無期限に延長できる条項を含み、重厚長大車を2032年まで制限する。 また、トランプは精製銅の輸入に対して15%の関税を課し、1年後に倍増させる。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2027-01-01",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-0f7f7939730c-2027-01-02.html",
+        "sources": [
+          {
+            "label": "mainichi.jp",
+            "url": "https://mainichi.jp/english/articles/20270101/p2g/00m/0bu/024000c"
+          },
+          {
+            "label": "mid-day.com",
+            "url": "https://www.mid-day.com/news/world-news/article/us-bans-chinese-cars-until-2042-trump-imposes-15-per-cent-copper-tariff-23666357"
+          }
+        ],
+        "summary": "トランプ米大統領は、中国製車両の輸入および米国での販売を15年、あるいはそれ以上の期間禁止する法案に署名したと、ホワイトハウスは木曜日に発表した。 トランプが水曜日に署名した2026年車両接続セキュリティ法は、国家安全保障などの懸念に基づき、中国の自動車メーカーが大量の位置情報やその他の車両・ユーザーデータを収集することを防ぐことを目的としている。 この法律は、中国製車両が大量の位置情報やその他の車両・ユーザーデータを収集することを防ぐことを目的としている。 同法は、中国、ロシア、イラン、北朝鮮とリンクした車両を対象としており、2029年まではこれらの国のエンティティが25％以上の所有権を有するメーカーも対象となる。 2030年には閾値が20％以上に引き下げられる。 商務長官はこの禁止措置を5年ごとに延長し、特定の車両については例外を認めることができる。 中国商務省はこの法律を「典型的な一方的かつ保護主義的な措置」として強く反対し、世界貿易機関の基本原則を深刻に侵害していると批判した。 米国大統領ドナルド・トランプは、国家安全保障と雇用の懸念を挙げて、水曜日に米国市場への中国車の輸入を少なくとも2042年まで制限する法案に署名した。 この法律は、制限を無期限に延長できる条項を含み、重厚長大車を2032年まで制限する。 また、トランプは精製銅の輸入に対して15%の関税を課し、1年後に倍増させる。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "トランプ米大統領は、中国製車両の輸入および米国での販売を15年、あるいはそれ以上の期間禁止する法案に署名したと、ホワイトハウスは木曜日に発表した。",
+            "トランプが水曜日に署名した2026年車両接続セキュリティ法は、国家安全保障などの懸念に基づき、中国の自動車メーカーが大量の位置情報やその他の車両・ユーザーデータを収集することを防ぐことを目的としている。",
+            "この法律は、中国製車両が大量の位置情報やその他の車両・ユーザーデータを収集することを防ぐことを目的としている。",
+            "同法は、中国、ロシア、イラン、北朝鮮とリンクした車両を対象としており、2029年まではこれらの国のエンティティが25％以上の所有権を有するメーカーも対象となる。",
+            "2030年には閾値が20％以上に引き下げられる。",
+            "商務長官はこの禁止措置を5年ごとに延長し、特定の車両については例外を認めることができる。",
+            "中国商務省はこの法律を「典型的な一方的かつ保護主義的な措置」として強く反対し、世界貿易機関の基本原則を深刻に侵害していると批判した。",
+            "米国大統領ドナルド・トランプは、国家安全保障と雇用の懸念を挙げて、水曜日に米国市場への中国車の輸入を少なくとも2042年まで制限する法案に署名した。",
+            "この法律は、制限を無期限に延長できる条項を含み、重厚長大車を2032年まで制限する。",
+            "また、トランプは精製銅の輸入に対して15%の関税を課し、1年後に倍増させる。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "トランプ米大統領は、中国製車両の輸入および米国での販売を15年、あるいはそれ以上の期間禁止する法案に署名したと、ホワイトハウスは木曜日に発表した。",
+              "source_urls": [
+                "https://mainichi.jp/english/articles/20270101/p2g/00m/0bu/024000c"
+              ]
+            },
+            {
+              "fact": "トランプが水曜日に署名した2026年車両接続セキュリティ法は、国家安全保障などの懸念に基づき、中国の自動車メーカーが大量の位置情報やその他の車両・ユーザーデータを収集することを防ぐことを目的としている。",
+              "source_urls": [
+                "https://mainichi.jp/english/articles/20270101/p2g/00m/0bu/024000c"
+              ]
+            },
+            {
+              "fact": "この法律は、中国製車両が大量の位置情報やその他の車両・ユーザーデータを収集することを防ぐことを目的としている。",
+              "source_urls": [
+                "https://mainichi.jp/english/articles/20270101/p2g/00m/0bu/024000c"
+              ]
+            },
+            {
+              "fact": "同法は、中国、ロシア、イラン、北朝鮮とリンクした車両を対象としており、2029年まではこれらの国のエンティティが25％以上の所有権を有するメーカーも対象となる。",
+              "source_urls": [
+                "https://mainichi.jp/english/articles/20270101/p2g/00m/0bu/024000c"
+              ]
+            },
+            {
+              "fact": "2030年には閾値が20％以上に引き下げられる。",
+              "source_urls": [
+                "https://mainichi.jp/english/articles/20270101/p2g/00m/0bu/024000c"
+              ]
+            },
+            {
+              "fact": "商務長官はこの禁止措置を5年ごとに延長し、特定の車両については例外を認めることができる。",
+              "source_urls": [
+                "https://mainichi.jp/english/articles/20270101/p2g/00m/0bu/024000c"
+              ]
+            },
+            {
+              "fact": "中国商務省はこの法律を「典型的な一方的かつ保護主義的な措置」として強く反対し、世界貿易機関の基本原則を深刻に侵害していると批判した。",
+              "source_urls": [
+                "https://mainichi.jp/english/articles/20270101/p2g/00m/0bu/024000c"
+              ]
+            },
+            {
+              "fact": "米国大統領ドナルド・トランプは、国家安全保障と雇用の懸念を挙げて、水曜日に米国市場への中国車の輸入を少なくとも2042年まで制限する法案に署名した。",
+              "source_urls": [
+                "https://www.mid-day.com/news/world-news/article/us-bans-chinese-cars-until-2042-trump-imposes-15-per-cent-copper-tariff-23666357"
+              ]
+            },
+            {
+              "fact": "この法律は、制限を無期限に延長できる条項を含み、重厚長大車を2032年まで制限する。",
+              "source_urls": [
+                "https://www.mid-day.com/news/world-news/article/us-bans-chinese-cars-until-2042-trump-imposes-15-per-cent-copper-tariff-23666357"
+              ]
+            },
+            {
+              "fact": "また、トランプは精製銅の輸入に対して15%の関税を課し、1年後に倍増させる。",
+              "source_urls": [
+                "https://www.mid-day.com/news/world-news/article/us-bans-chinese-cars-until-2042-trump-imposes-15-per-cent-copper-tariff-23666357"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2027-01-01"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "ai_compute_semiconductor_controls",
       "title": "米国の輸出管理法改正で中国半導体メーカーの設備更新コストが60%上昇、SMICのASML装置置換コストは約1億2300万ドルと試算",
       "summary": "米国の輸出管理法改正（Export Controls Modernization Act of 2026）が2027年1月1日に発効し、MATCH Actの規定により既存機械の再輸送やサービスが制限される。 SMICの北京子会社のASML浸漬露光装置の置換コストは、2021年の帳簿原価5億1600万人民元から、2025年8月時点で8億2100万人民元（約1億2300万ドル）と試算され、約60%高くなっている。 江蘇省神州半導体技術は、米日系サプライヤーの技術サポートチームの段階的撤退により脆弱性が生じていることを、2025年11月のIPO概要で警告している。 同社はAMECとの提携を技術サポートから自社製RF電源の供給へと拡大し、2023年から2025年の技術サポート収益は約22%増の2億7600万人民元となった。",
@@ -2510,31 +2665,25 @@
       "category": "OpenAI",
       "request_id": "openai-06-ba5381711d01395e",
       "event_id": "g010",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"OpenAI、20億ドルの資金調達ラウンドで11億ドルを調達、残り9億ドルを年末に目指す\", \"reasons\": [\"invalid_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"unknown_topic_value\", \"invalid_source_date\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 1, \"text\": \"The company was seeking to raise $20 billion at a $1.25 trillion valuation before the new money.\", \"reason\": \"no_material_fact_after_normalization\"}, {\"point\": 2, \"text\": \"By early November it had pulled in $11 billion, including cash from MGX, and it was aiming to close the remaining $9 billion by year-end.\", \"reason\": \"no_material_fact_after_normalization\"}, {\"point\": 3, \"text\": \"That leaves 45% of the round still open when the clock started running down.\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-07-ac623fbd90187cf8",
-      "event_id": "g012",
-      "reason": "segmented review: invalid planned source reference"
+      "reason": "[{\"event_id\": \"g010\", \"reasons\": [\"reported_directive_claim_mismatch\", \"unsupported_summary_point\", \"unsupported_title\", \"unknown_topic_value\"], \"directive_point_diagnostics\": [{\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}]}]"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-07-ac623fbd90187cf8",
       "event_id": "g011",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"OpenAI、数学的推論能力に関する新たな主張を提示\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"OpenAI、数学的推論能力に関する新たな主張を提示\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+    },
+    {
+      "category": "OpenAI",
+      "request_id": "openai-07-ac623fbd90187cf8",
+      "event_id": "g012",
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-08-e3037aa65b07e4a8",
       "event_id": "g015",
       "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-08-e3037aa65b07e4a8",
-      "event_id": "g016",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"OpenAI、自社ウェーハ製造工場の建設を排除しないと表明\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"このプロジェクトの初期投資は約168億ドルで、100万平方フィート以上の製造スペースを建設する計画である。\"], \"unsupported_point_indexes\": [5], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f36\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "Honda",
@@ -2570,13 +2719,13 @@
       "category": "F1",
       "request_id": "f1-04-7cd93b074cb59fc3",
       "event_id": "g015",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"FIA会長がレース数削減と中国チーム参入を支持、既存チームの分配金減少を反論\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f22\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
       "request_id": "spacex-01-9845380341b8ffab",
       "event_id": "g001",
-      "reason": "segmented review: output exceeded the completion limit"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "SpaceX",
@@ -2624,19 +2773,13 @@
       "category": "アジア経済",
       "request_id": "asia-02-a46cc2e5d678f3ad",
       "event_id": "g002",
-      "reason": "segmented review: plan omits required source facts: e006:f02, e006:f20"
-    },
-    {
-      "category": "アジア経済",
-      "request_id": "asia-03-98ab75435475448d",
-      "event_id": "g003",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"米国、中国製車の輸入・販売を15年間禁止する法律を成立\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"2026年2月20日、ワシントンのホワイトハウスで記者会見を行ったドナルド・トランプ大統領は、ホワイトハウスが木曜日に発表した通り、中国製車両の輸入と米国での販売を15年間、さらにその後も禁止する法律に署名した。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\"]}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-03-98ab75435475448d",
       "event_id": "g006",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"米国、対中半導体輸出規制強化法案を成立\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "local free-resource reserve exhausted"
     },
     {
       "category": "アジア経済",
@@ -2648,13 +2791,13 @@
       "category": "アジア経済",
       "request_id": "asia-04-07712ca518e67c05",
       "event_id": "g013",
-      "reason": "segmented review: incomplete or ungrounded segmented summary"
+      "reason": "segmented review: {\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g013\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g013\", \"title\": \"米国、AIチップ輸出規制法を成立\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}, {\"event_id\": \"g013\", \"title\": \"中国、米国のAIチップ規制に対抗し希土類輸出規制を検討\", \"reasons\": [\"invalid_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"invalid_source_date\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 1, \"text\": \"中国はトランプ氏のAIチップ規制に対抗して希土類輸出規制を検討しており、北京は新たな輸出規制を検討中で、ワシントンが規制を進めれば報復措置を取ると警告している。\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-04-07712ca518e67c05",
       "event_id": "g012",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"米国、AIチップ輸出規制法を成立\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"米国、AIチップ輸出規制法を成立\", \"reasons\": [\"unsupported_title\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
@@ -2684,8 +2827,8 @@
       "category": "北米経済",
       "request_id": "north_america-02-f24b9b3dce206d0b",
       "event_id": "g002",
-      "reason": "segmented review: output exceeded the completion limit"
+      "reason": "segmented review: incomplete or ungrounded segmented summary"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 8件、Honda 1件、F1 5件、SpaceX 7件、日本経済 1件、アジア経済 7件、北米経済 4件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 7件、Honda 1件、F1 5件、SpaceX 7件、日本経済 1件、アジア経済 6件、北米経済 4件。"
 }

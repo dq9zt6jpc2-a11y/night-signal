@@ -4,18 +4,18 @@
   "evidence_sha256": "64f0f58a7801d86a16f11f37ecc303b940754e4c128ff392f582320c3b8b26ea",
   "requests": 25,
   "candidate_events": 72,
-  "published_cards": 36,
-  "reader_update_cards": 36,
+  "published_cards": 38,
+  "reader_update_cards": 38,
   "reader_duplicate_groups": [],
-  "pending_events": 33,
+  "pending_events": 31,
   "artifact_binding": {
     "schema": "night-signal-edition-binding-v1",
     "issue_date": "2027-01-02",
     "sha256": {
       "evidence.json": "64f0f58a7801d86a16f11f37ecc303b940754e4c128ff392f582320c3b8b26ea",
       "editor_packet.json": "63784d1c1d78960cbfdb447148501f56c2c234caf5972c1b56f1bc169c1f9a55",
-      "editor_review.json": "488c2fa1f968ef3ebe1dfc59103330aeade103dbea1efd46f2bc84246754acc1",
-      "issue.json": "9aa10d63f8cc4f58831ee687f20304ca09c41c9a085243282f9c229b3388527d"
+      "editor_review.json": "1c3fd5f775647453e330b4c7c3e3837b835d67b8fc907e537711b977b2070589",
+      "issue.json": "42057ddc830504fb30d9b1e8a6ce08e0159d223d2fdec7ff2340b5a40282495a"
     }
   },
   "excluded_events": 3,
@@ -100,11 +100,11 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 4,
       "decisions": {
-        "publish": 7,
+        "publish": 8,
         "wrong_entity_or_category": 1,
-        "pending_validation": 8
+        "pending_validation": 7
       },
-      "final_cards": 7,
+      "final_cards": 8,
       "source_checks": 18,
       "unavailable_sources": 3,
       "resolved_searches": 48,
@@ -135,7 +135,7 @@
       "depth_recovery_targeted_queries": 12,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 8,
+      "pending_validation": 7,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -146,11 +146,11 @@
           "titles": [
             "OpenAI Doesn’t Rule Out Building Its Own Wafer Fabrication Plant: Key Insights Into AI Chip Manufacturing Ambitions"
           ],
-          "decision": "pending_validation",
+          "decision": "publish",
           "body_source_count": 1,
           "primary_body_available": false,
           "primary_body_cited": false,
-          "published": false,
+          "published": true,
           "analysis_published": false,
           "had_previous_updates": false
         }
@@ -806,10 +806,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 1,
       "decisions": {
-        "publish": 6,
-        "pending_validation": 7
+        "publish": 7,
+        "pending_validation": 6
       },
-      "final_cards": 6,
+      "final_cards": 7,
       "source_checks": 24,
       "unavailable_sources": 9,
       "resolved_searches": 16,
@@ -909,7 +909,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 10,
-      "pending_validation": 7,
+      "pending_validation": 6,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -1250,22 +1250,16 @@
           "g004"
         ]
       ],
-      "editorial_or_validation": [
+      "undetermined": [
         [
           "openai-06-ba5381711d01395e",
           "g010"
-        ],
-        [
-          "openai-07-ac623fbd90187cf8",
-          "g012"
-        ],
+        ]
+      ],
+      "editorial_or_validation": [
         [
           "openai-07-ac623fbd90187cf8",
           "g011"
-        ],
-        [
-          "openai-08-e3037aa65b07e4a8",
-          "g016"
         ],
         [
           "honda-01-594199252e37a59e",
@@ -1276,32 +1270,12 @@
           "g004"
         ],
         [
-          "f1-04-7cd93b074cb59fc3",
-          "g015"
-        ],
-        [
-          "spacex-01-9845380341b8ffab",
-          "g001"
-        ],
-        [
           "spacex-03-a71db4c8befea3fb",
           "g006"
         ],
         [
           "spacex-05-f187f3ae8eb916ad",
           "g011"
-        ],
-        [
-          "asia-02-a46cc2e5d678f3ad",
-          "g002"
-        ],
-        [
-          "asia-03-98ab75435475448d",
-          "g003"
-        ],
-        [
-          "asia-03-98ab75435475448d",
-          "g006"
         ],
         [
           "asia-04-07712ca518e67c05",
@@ -1322,6 +1296,28 @@
         [
           "north_america-02-f24b9b3dce206d0b",
           "g002"
+        ]
+      ],
+      "resource_or_time": [
+        [
+          "openai-07-ac623fbd90187cf8",
+          "g012"
+        ],
+        [
+          "f1-04-7cd93b074cb59fc3",
+          "g015"
+        ],
+        [
+          "spacex-01-9845380341b8ffab",
+          "g001"
+        ],
+        [
+          "asia-02-a46cc2e5d678f3ad",
+          "g002"
+        ],
+        [
+          "asia-03-98ab75435475448d",
+          "g006"
         ]
       ],
       "reader_duplicate": [
@@ -1595,6 +1591,20 @@
             ],
             "source_date": "2027-01-02",
             "basis_sha256": "5c2a53e286c46852f252ff86ce981a602d89ea755b57816ad7b508ae4663cb29"
+          }
+        ]
+      },
+      {
+        "lead": "auto-3cffb9b6a727-2027-01-02.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-3cffb9b6a727-2027-01-02.html",
+            "events": [
+              "openai-08-e3037aa65b07e4a8:g016"
+            ],
+            "source_date": "2026-12-31",
+            "basis_sha256": "03804aca1ba9caa3d4bacea562c4f1448869eaedcc75cdd39d5f555412ef951d"
           }
         ]
       },
@@ -1931,6 +1941,20 @@
             ],
             "source_date": "2026-12-31",
             "basis_sha256": "105d799d060f5dd54e94924303405050241627ecd27b7028f87d5ce562aa3f4c"
+          }
+        ]
+      },
+      {
+        "lead": "auto-0f7f7939730c-2027-01-02.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-0f7f7939730c-2027-01-02.html",
+            "events": [
+              "asia-03-98ab75435475448d:g003"
+            ],
+            "source_date": "2027-01-01",
+            "basis_sha256": "90aa4d50d2eb79827a54f5cceb87d39c4323e2f5890af853be1663ef90c018da"
           }
         ]
       },
