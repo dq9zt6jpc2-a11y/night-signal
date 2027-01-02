@@ -369,6 +369,7 @@ def prepare_packet(
         "editor_contract_sha256": state.editor_contract_sha256(),
         "policy": {
             "no_publication_quota": True,
+            "event_scope": "Separate unrelated events even with a common company or topic. Exclude sidebar and related-story text. For each data transfer cite the underlying fact ID, naming sender, data, recipient and applicable setting together. Distinguish mitigation, deletion in progress and completion.",
             "coverage_before_analysis": True,
             "analysis_must_never_suppress_a_verified_news_item": True,
             "review_every_event": True,
@@ -522,6 +523,76 @@ def sealed_reader_defect(card: dict[str, Any], previous_updates: list[dict[str, 
     return ""
 
 
+def evidence_scope_errors(item, evidence):
+    """Use the full supplied body, independently of required_fact_ids."""
+    points = item.get("summary_points") or []
+    points = [p for p in points if isinstance(p, dict)]
+    title = str(item.get("title", ""))
+    by_id = {}
+    for point in points:
+        for eid in point.get("evidence_ids") or []:
+            if not isinstance(eid, str):
+                continue
+            by_id.setdefault(eid, []).append(point)
+    errors = []
+    # A common publisher, topic tag or publication date cannot bind two events.
+    def anchors(text):
+        words = set(re.findall(r"[a-z][a-z0-9-]{2,}", text.lower()))
+        for word in re.findall(r"[一-龥]{2,}|[ァ-ヶー]{3,}", text):
+            if re.match(r"[ァ-ヶー]", word):
+                words.add(word)
+            else:
+                words.update(word[i:i+2] for i in range(len(word)-1))
+        return words - {"した", "発表", "予定", "開始", "公開", "提供", "向上", "開発"}
+    if re.search(r"(?:^|[。！？]\s*)(?:次の記事|関連ニュース|関連記事|こちらもおすすめ|もっと見る)(?:[：:\s。]|$)", "。".join(str(p.get("text", "")) for p in points)):
+        errors.append("unrelated_page_tail")
+    headline = anchors(title)
+    evidence = [v for v in evidence if isinstance(v, dict)]
+    for rec in evidence:
+        eid = rec.get("id")
+        group = by_id.get(eid, [])
+        if not group:
+            continue
+        text = " ".join(str(p.get("text", "")) for p in group)
+        if len(by_id) > 1 and len(headline) >= 2 and len(text) >= 40:
+            others = " ".join(str(p.get("text", "")) for p in points if p not in group)
+            peer_titles = [v.get("title") for v in evidence if v.get("id") in by_id and v.get("id") != eid]
+            primary = max((q for q in points if q not in group), key=lambda q: len(headline & anchors(str(q.get("text", "")))), default={})
+            shared = anchors(text).intersection(anchors(str(primary.get("text", ""))))
+            local = headline.intersection(anchors(text))
+            if (others and rec.get("title") not in peer_titles
+                    and len(headline.intersection(anchors(others))) >= 2
+                    and (not shared and not local or
+                         len(text) >= 80 and len(local) <= 1 and not (shared - local))):
+                errors.append("unlinked_event:" + eid)
+        body = str(rec.get("body", ""))
+        # Check the action, specific object and recipient in the same clause.
+        # Do not infer completion from a plan, or merge different senders.
+        for fid, fact in re.findall(r"\[([^\]]+:f\d+)\]\s*(.*?)(?=\[[^\]]+:f\d+\]|\Z)", body, re.S):
+            match = re.search(r"\b([A-Z][\w.-]+)(?:\s+desktop app)?\s+(?:disclosed that it |said it )?(?:mistakenly |unintentionally )?(?:sent|transmitted|shared|uploaded)\s+(.{2,85}?)\s+(?:to|with)\s+([A-Z][A-Za-z0-9.-]+)\b", fact)
+            if not match:
+                continue
+            actor, obj, recipient = match.groups()
+            recipient = recipient.rstrip(".")
+            if not re.search(r"analytics|privacy|mistakenly|unintentionally|fraud|without consent", fact, re.I):
+                continue
+            objects = [(r"code changes|diffs", r"コード.{0,6}(?:変更|差分)|変更差分"),
+                       (r"titles?", r"タイトル|件名"), (r"location", r"位置情報"),
+                       (r"emails?", r"メール"), (r"contacts?", r"連絡先")]
+            terms = [jp for en, jp in objects if re.search(en, obj, re.I)]
+            clauses = [s for p in group if fid in (p.get("source_fact_ids") or [])
+                       for s in re.split(r"[。！？\n]", str(p.get("text", "")))]
+            if not any(re.search(re.escape(actor) + r"(?:の[^。、]{1,16})?(?:は|が|では|から)", s, re.I)
+                       and re.search(re.escape(recipient) + r"(?:の(?:自社)?サーバー?)?(?:に|へ|と)", s, re.I)
+                       and re.search("送信|送った|共有|転送|渡した|提供", s)
+                       and all(re.search(t, s) for t in terms)
+                       and (not re.search(r"analytics (?:disabled|off)", fact, re.I)
+                            or re.search(r"(解析|分析|アナリティクス).{0,12}(オフ|無効|停止)", s))
+                       for s in clauses):
+                errors.append("missing_transfer_context:" + fid)
+    return errors
+
+
 def cards_from_response(
     raw: dict[str, Any],
     request: dict[str, Any],
@@ -546,6 +617,17 @@ def cards_from_response(
     )
     failures: list[str] = []
     rejected = list(normalized["rejected_items"])
+    if issue_date >= "2027-01-02":
+        full = {e["id"]: e.get("evidence", []) for e in request.get("payload", {}).get("events", []) if isinstance(e, dict) and "id" in e}
+        for event in raw.get("events", []) or []:
+            if not isinstance(event, dict) or event.get("decision") != "publish":
+                continue
+            key = str(event.get("event_id"))
+            for candidate in event.get("items", []) or []:
+                if isinstance(candidate, dict):
+                    problems = evidence_scope_errors(candidate, full.get(key, []))
+                    if problems:
+                        rejected.append({"event_id": key, "title": candidate.get("title", ""), "reasons": problems})
     cards: list[dict[str, Any]] = []
     prior_by_id = {
         str(event["id"]): event.get("previous_updates", [])
@@ -1570,6 +1652,16 @@ def apply_review(
 
 
 def self_test() -> None:
+    ev = [{"id":"e001","body":"[e001:f02] Atlas sent code changes to Orion servers with analytics disabled."}]
+    point = {"text":"Atlasはデータを削除中。", "evidence_ids":["e001"], "source_fact_ids":["e001:f01"]}
+    sample = {"title":"情報送信", "summary_points":[point]}
+    assert evidence_scope_errors(sample, ev) == ["missing_transfer_context:e001:f02"]
+    point.update(text="Atlasは解析をオフにしてもコード変更差分をOrionへ送信した。", source_fact_ids=["e001:f02"])
+    assert not evidence_scope_errors(sample, ev)
+    point["text"] = "Orionが解析をオフにしてもコード変更差分をAtlasへ送信した。"
+    assert evidence_scope_errors(sample, ev)
+    point["text"] = "関連ニュース 別の記事。"
+    assert "unrelated_page_tail" in evidence_scope_errors(sample, [])
     # The last gate also matches normalized prefixes. Keep event provenance.
     headline = "OpenAI、Telangana向けAIインフラ投資ロードマップ策定へ"
     sample = [{"title": title, "detail": {"slug": slug, "sources": []},
