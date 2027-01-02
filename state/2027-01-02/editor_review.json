@@ -1,0 +1,2344 @@
+{
+  "contract": "codex-plus-editor-v2",
+  "issue_date": "2027-01-02",
+  "evidence_sha256": "64f0f58a7801d86a16f11f37ecc303b940754e4c128ff392f582320c3b8b26ea",
+  "evaluation": {
+    "provider": "cloudflare-workers-ai",
+    "model": "@cf/zai-org/glm-4.7-flash"
+  },
+  "responses": [
+    {
+      "request_id": "openai-01-3a5fdf916562a883",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、AIが執筆したブラックホール仮説に関する6つの原稿を公開",
+                "summary_points": [
+                  {
+                    "text": "OpenAIが2027年1月1日、AIモデルが執筆した6つの原稿を公開し、重力崩壊に関する宇宙的監禁の仮説に挑戦する数学的シナリオを提示した。",
+                    "source_fact_ids": [
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "このビデオは、Ads Managerの設定方法、最初のキャンペーンの開始方法、およびその早期の結果の確認方法を説明します。",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "更新：1分前 ChatGPT Adsの始め方は簡単です。",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "このクイックスタートビデオでは、Ads Manager Betaで最初のキャンペーンを開始するための3つの主要なステップ（アカウントの作成、キャンペーンの構築、および開始後の早期のパフォーマンスシグナルの監視）について説明します。",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "コンテキストヒントを追加して、その広告グループの関連する会話タイプを記述できます。広告：ChatGPTに表示されるクリエイティブ（タイトル、コピー、画像、ランディングページを含む）。キャンペーン設定の一部として、以下を行います。キャンペーンを作成し、目的を選択します。広告グループを作成し、コンテキストヒントを定義します。タイトル、説明、画像、ランディングページを含む広告を作成します。キャンペーンをレビューのために提出します。ベストプラクティスについては、以下を確認してください。ChatGPT Adsのキャンペーン作成、ChatGPT Adsの広告グループ作成、Ads Managerでの広告作成。ステップ3：開始とシグナルの監視。キャンペーンが提出され承認された後、Ads Manager Betaでキャンペーンのステータスを監視し、広告が配信されていることを確認します。",
+                    "source_fact_ids": [
+                      "e001:f26"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "広告またはキャンペーンの編集と再提出で多くの問題を解決できますが、ポリシー上の理由で広告が拒否されたり、アカウントレビュー、ビジネス認証、請求処理が必要な場合に配信が停止されたりする場合があります。",
+                    "source_fact_ids": [
+                      "e001:f28"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "『科创板日報』12月31日付（編集者 宋子喬）によると、OpenAIから出資を受け、黄仁勲氏に「ジャケット」を贈ったヒューマノイドロボットのスタートアップ企業1X（1X Technologies）が、家庭用ロボットNEOの初回納品を開始した。",
+                    "source_fact_ids": [
+                      "e003:f04"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "この機種は2025年10月に予約受付を開始し、価格は2万ドルで、月額499ドルのリースプランも用意されています。",
+                    "source_fact_ids": [
+                      "e003:f12"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "cultural_or_audience_signal",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-02-63abedf570e22f73",
+      "response": {
+        "events": [
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、Metaが開発者向け音声エージェントを展開、SoundHoundの競争環境に影響",
+                "summary_points": [
+                  {
+                    "text": "OpenAIの最新音声モデルとMeta Platforms（NASDAQ: META）のMuse Realtime Voiceは、対話を維持し顧客アカウント情報を取得できる対話型エージェントを開発者に構築可能にした。",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f03"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "同社は2026年7月にビジネス向けの「Presence」というAIエージェント製品を発表し、電話やチャットラインへのAIエージェント配置を可能にしていた。",
+                    "source_fact_ids": [
+                      "e002:f05",
+                      "e002:f06"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "SoundHoundは、対話型AIプラットフォームであるLivePersonの買収契約を4月に締結し、9月に取引が完了した。この買収により、数百の既存の顧客サービスアカウントが帳簿に加わり、見出しの収益数値が増加した。",
+                    "source_fact_ids": [
+                      "e002:f10"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "SoundHoundの第3四半期の売上高は6240万ドルに達したが、LivePersonの寄与分を除くと基礎的な売上は縮小し、利益率も前年比で低下している。",
+                    "source_fact_ids": [
+                      "e002:f07",
+                      "e002:f08"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "投資家は、買収に依存せずに資本力のある競合他社に対し、新規のエンタープライズ顧客サービス契約を獲得できるかを懸念している。",
+                    "source_fact_ids": [
+                      "e002:f15"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "対照的に、OpenAIとAnthropicによるより消費者向けの12月のローンチは、企業のコールセンターではなく、個人生産性をターゲットにする別の競争次元を表している。",
+                    "source_fact_ids": [
+                      "e002:f12"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "SOUNの株価は2026年を通じてすでに約74%の価値を失い、株価は約12億3000万ドルの時価総額と、2.24ドルから12.31ドルまでの52週間のレンジを残している。",
+                    "source_fact_ids": [
+                      "e002:f16"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g002",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "segmented review: output exceeded the completion limit"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-03-17b5c66caa8b6562",
+      "response": {
+        "events": [
+          {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、2026年12月31日に内部AI生成の数学研究手稿55本をGitHubに公開",
+                "summary_points": [
+                  {
+                    "text": "2026年12月31日、OpenAIはGitHub上で内部AIモデルが生成した研究手稿55本を公開した。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f08"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "55本の手稿は数論39本、一般相対性理論6本、流体力学5本、ニュートン多体引力問題5本の4グループに分かれる。",
+                    "source_fact_ids": [
+                      "e001:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIは、55本の手稿は「生の研究データ」として扱われ、査読を受けておらず、形式化検証の網羅性も不完全であると述べている。",
+                    "source_fact_ids": [
+                      "e001:f13",
+                      "e001:f51"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "リポジトリ全体では主要結果の約42%がLeanによる形式化を完了しており、計821本の手稿が386の研究ファミリーに分類されている。",
+                    "source_fact_ids": [
+                      "e001:f16",
+                      "e001:f17",
+                      "e001:f15"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "リポジトリの説明によれば、結果の大半は同一の非公開内部モデルから得られたもので、1件あたり平均約3時間のChatGPT Pro思考計算資源を使用し、評価プロセス全体でモデルに約4,000件の質問を投げかけた。",
+                    "source_fact_ids": [
+                      "e001:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "▲カリフォルニア工科大学の物理学者John Preskill氏（@preskill）は2027年1月1日、Xに投稿し、OpenAIの結果が正しければ、同氏とKip Thorne氏が1997年にStephen Hawking氏と交わした宇宙検閲仮説の賭けは彼らの勝利になると述べた。",
+                    "source_fact_ids": [
+                      "e001:f55"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "原文は「I’m not completely sure, but (if correct) this recently announced result from OpenAI seems to settle in our favor a bet Kip Thorne and I made with Stephen Hawking in 1997 concerning cosmic censorship in general relativity.」で、日本語訳は「完全に確信しているわけではないが、（結果が正しければ）OpenAIが最近発表したこの成果は、キップ・ソーンと私が1997年にスティーブン・ホーキングと一般相対性理論における宇宙検閲仮説について交わした賭けを、我々の勝利で決着させるように見える」となる。",
+                    "source_fact_ids": [
+                      "e001:f56"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-04-1dda972da7587956",
+      "response": {
+        "events": [
+          {
+            "event_id": "g006",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ニューヨーク州RAISE Actが1月1日施行、大規模フロンティア開発者は72時間以内の安全インシデント報告義務",
+                "summary_points": [
+                  {
+                    "text": "ニューヨーク州のAI安全法RAISE Actが2027年1月1日に施行され、Anthropic、Google、Meta、Microsoft、OpenAI、SpaceX Super Intelligenceの6社が大規模フロンティア開発者として登録され、同法の対象となった。",
+                    "source_fact_ids": [
+                      "e001:f06",
+                      "e002:f03",
+                      "e003:f08"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "RAISE Actは米国内で最も厳格なAI安全法の一つであり、大規模フロンティア開発者は安全インシデントを発見してから72時間以内にニューヨーク州DIGIT当局へ報告する義務を負う。",
+                    "source_fact_ids": [
+                      "e001:f07",
+                      "e002:f15",
+                      "e003:f06"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "安全インシデントが身体的危害の差し迫った脅威をもたらす場合は、24時間以内に公共安全当局へ通知する義務も課される。",
+                    "source_fact_ids": [
+                      "e001:f09",
+                      "e002:f16",
+                      "e003:f10"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e002",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "OpenAIは本法案を正式に支持しており、最高グローバル渉外責任者のChris Lehaneは9月の声明で、議会の対応を待つ間も州法によるAI安全エコシステム強化を支持すると述べている。",
+                    "source_fact_ids": [
+                      "e001:f12",
+                      "e001:f13",
+                      "e003:f13"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "イリノイ州でも同日施行された類似法が2028年までに第三者監査とリスク軽減計画の公開を義務付ける。",
+                    "source_fact_ids": [
+                      "e001:f08",
+                      "e003:f26"
+                    ],
+                    "evidence_ids": [
+                      "e001",
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "Anthropic自身は12月に責任あるスケーリングポリシーを拡大し、従業員に安全とガバナンス違反を報告するための新たな道筋を提供した。",
+                    "source_fact_ids": [
+                      "e001:f21"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "新しい法律の下では、大規模開発者は3ヶ月ごとに内部のカタストロフィックリスク評価に関する機密報告書を提出しなければならず、規制当局が代替の報告スケジュールを承認しない限りである。",
+                    "source_fact_ids": [
+                      "e002:f17"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g007",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-05-e538af1de4d59290",
+      "response": {
+        "events": [
+          {
+            "event_id": "g008",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、Jalapeño推論チップの導入計画とTSMCによる優先株投資を発表",
+                "summary_points": [
+                  {
+                    "text": "OpenAIは2028年からオハイオ州PORTS-Pikeテクノロジーキャンパスを段階的に稼働させ、全体で約8GWのIT演算容量を確保する。初回800MWは2028年に稼働予定で、6年間の建設期間は2032年まで続く見込みだ。",
+                    "source_fact_ids": [
+                      "e001:f15",
+                      "e001:f14"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "自社開発の推論チップ「Jalapeño」を導入することで、推論コストを下げ、利益率を高めることができる。",
+                    "source_fact_ids": [
+                      "e001:f35"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "TSMCの取締役会は11月、最高5億ドル（約810億円）でOpenAIの優先株を引き受けることを承認した。",
+                    "source_fact_ids": [
+                      "e001:f40"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "月産能力約2万枚の先端ウエハー工場の建設費は約250億〜350億ドル（約4.1兆〜5.7兆円）と推計されており、OpenAIが2027年に計画する1.3GWのJalapeño注文は、こうした工場をフル稼働させるのに約6週間分にしかならない。",
+                    "source_fact_ids": [
+                      "e001:f43"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "AIインフラの高コストへの市場の懸念が高まる中、OpenAIは新規株式公開（IPO）に向けて前進しており、Jalapeñoチップは同社にとって重要な一歩となる。",
+                    "source_fact_ids": [
+                      "e001:f34"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g009",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-06-ba5381711d01395e",
+      "response": {
+        "events": [
+          {
+            "event_id": "g010",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "[{\"event_id\": \"g010\", \"reasons\": [\"reported_directive_claim_mismatch\", \"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"unknown_topic_value\", \"invalid_source_date\"], \"directive_point_diagnostics\": [{\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}]}]"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-07-ac623fbd90187cf8",
+      "response": {
+        "events": [
+          {
+            "event_id": "g012",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "segmented review: {\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"SpaceXSI、Grok 5のベータ版を開始し、コーディング性能とコスト効率でOpenAIやAnthropicと競争\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 5, \"text\": \"SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g011",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"OpenAI、数学研究におけるAIの能力に関する主張を更新\", \"reasons\": [\"summary_repetition\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g013",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "segmented review: output exceeded the completion limit"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "openai-08-e3037aa65b07e4a8",
+      "response": {
+        "events": [
+          {
+            "event_id": "g014",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、コード生成プラットフォーム「Codex Cloud」でiPhone・iPadアプリのライブプレビューを開始",
+                "summary_points": [
+                  {
+                    "text": "2026年12月28日、OpenAIはコード生成プラットフォーム「Codex Cloud」でiPhoneおよびiPadアプリのライブプレビュー機能を開始した。開発者はXcodeを設定せずに自然言語でアプリを記述し、ChatGPT上で動作するプロトタイプをテスト・修正できる。この機能はChatGPT Plus、Pro、Businessサブスクライバーで利用可能で、ブラウザ上で動作するが、ネイティブアプリのビルド・署名・インストールにはMacが必要。",
+                    "source_fact_ids": [
+                      "e002:f04",
+                      "e002:f05",
+                      "e002:f06",
+                      "e002:f08",
+                      "e002:f09",
+                      "e002:f10",
+                      "e002:f11",
+                      "e002:f12",
+                      "e002:f13",
+                      "e002:f14"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g015",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g016",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"OpenAI、自社ウェーハ製造工場の建設を排除しないと表明\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"このプロジェクトの初期投資は約168億ドルで、100万平方フィート以上の製造スペースを建設する計画です。\"], \"unsupported_point_indexes\": [4], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f36\"]}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "honda-01-594199252e37a59e",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ホンダ、二輪世界販売を2,210万台に拡大しインド向け大型投資を強化",
+                "summary_points": [
+                  {
+                    "text": "ホンダの二輪世界販売が2,210万台に拡大した",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "インド向け大型投資と今後の戦略を展開している",
+                    "source_fact_ids": [
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "HMSI第四工場で二輪累計生産台数5億台記念式典が開催された",
+                    "source_fact_ids": [
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "写真で解説｜モンキー・ゴリラ・原付スクーターの定番カスタム術 2026/12/31 07:10 ホンダCB250Tの空冷4スト並列パラレルツインにスーパーチャージャー搭載！",
+                    "source_fact_ids": [
+                      "e002:f05"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "cultural_or_audience_signal",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g006",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "Honda HRC、2027年からStefan Bradlをスポーツコーディネーターに就任",
+                "summary_points": [
+                  {
+                    "text": "Stefan Bradlが2027年シーズンからHonda HRCのスポーツコーディネーターに就任する。",
+                    "source_fact_ids": [
+                      "e004:f01",
+                      "e004:f04",
+                      "e004:f11"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "Honda HRC CastrolはFabio QuartararoとDiogo Moreiraの体制で2027年を迎える。",
+                    "source_fact_ids": [
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "Honda Racing Corporationは2026年11月20日、ポルトガルGPの前日にこの人事を発表した。",
+                    "source_fact_ids": [
+                      "e004:f05"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "MotoGPは2027年に850ccマシンとPirelliタイヤへ移行する。",
+                    "source_fact_ids": [
+                      "e004:f03",
+                      "e004:f20"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "Bradlは各サーキットに赴き、Hondaのワークスライダーをサポートするとともに、HRCのマネジメント陣を強化する。",
+                    "source_fact_ids": [
+                      "e004:f06",
+                      "e004:f07"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "実質的な役割はライダーとエンジニアをつなぐ橋渡し役で、Hondaの若手ライダー育成プログラムにも携わる。",
+                    "source_fact_ids": [
+                      "e004:f08"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "HondaはMikihiko Kawaseを新チームディレクターに据え、Alberto Puigはアドバイザーに移る。",
+                    "source_fact_ids": [
+                      "e004:f12"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "2027年シーズンは、Marc Márquezの引退後、彼がグリッドにいない初めてのシーズンでもある。",
+                    "source_fact_ids": [
+                      "e004:f22"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "2027年シーズンは3月5日から7日にかけてタイGPが開幕戦として開催される。",
+                    "source_fact_ids": [
+                      "e004:f27"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "Stefan Bradl Honda HRC Fabio Quartararo Diogo Moreira MotoGP Honda HRC Castrol dxtadaptadoの元記事をもとに執筆： Stefan Bradl estrena en 2027 su cargo de coordinador deportivo de Honda HRC con Fabio Quartararo y Diogo Moreira ニュースをもっと見る Diogo Moreira、飲酒運転で6台に衝突し謝罪 500ユーロの罰金と免許4点減点の見込み Bradl、Márquezへの嫉妬を告白「非常に嫉妬していた」 MotoGP 2027年プレシーズンテスト日程発表、BagnaiaとQuartararoはわずか4日間 🔥 直近48時間の注目ニュース Paul George、左肘負傷は「麻痺しただけ」と説明 33得点でCelticsは14連勝 Tauron Liga前半ベスト7発表、Wilfredo Leonはベンチ「今回は回復の時間を与えている」。",
+                    "source_fact_ids": [
+                      "e004:f27"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ホンダ、四竈真人氏が新社長に就任、三部敏宏氏は会長へ",
+                "summary_points": [
+                  {
+                    "text": "四竈真人氏が現取締役として新社長に就任し、三部敏宏氏は会長に就任する",
+                    "source_fact_ids": [
+                      "e005:f01"
+                    ],
+                    "evidence_ids": [
+                      "e005"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "event_result_or_outcome",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g004",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "フェルナンド・アロンソ、2027年型ホンダF1パワーユニットの電力供給と過給圧の改善を求める",
+                "summary_points": [
+                  {
+                    "text": "フェルナンド・アロンソが2027年型パワーユニットの電力供給と過給圧の改善を求めている。",
+                    "source_fact_ids": [
+                      "e006:f01"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g003",
+            "decision": "duplicate_previous_event",
+            "items": []
+          },
+          {
+            "event_id": "g005",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "segmented review: invalid segmented summary group IDs"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-01-bb0c0ef7417eafcf",
+      "response": {
+        "events": [
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "F1とトップスが長期パートナーシップを更新",
+                "summary_points": [
+                  {
+                    "text": "F1とトップスが公式ライセンス契約を再締結し、ファナティクス傘下のトップスがF1トレーディングカードおよびステッカーコレクションの公式ライセンスを継続する",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "FIAが2027年F1パワートレイン規則を改定、内燃機関と電気モーターの出力配分を53:47から58:42へ",
+                "summary_points": [
+                  {
+                    "text": "FIAは2027年から2028年にかけて3段階のロードマップに基づき、2026年シーズン前半のバッテリー充電への過度な依存を解消するためのパワートレイン規則の改定を発表した。",
+                    "source_fact_ids": [
+                      "e007:f01",
+                      "e007:f02",
+                      "e007:f03"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "F1は、アフリカ大陸にスポーツを戻す画期的な10年間の合意を発表し、Visit Rwandaが冠提供するF1アフリカグランプリが2030年代初頭にカレンダーに加わる予定です。",
+                    "source_fact_ids": [
+                      "e003:f01"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "電気モーターの出力は350kWから300kWに低下しますが、オーバーテイクのための350kWモードは維持されます。",
+                    "source_fact_ids": [
+                      "e007:f05"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "一方、内燃機関の燃料流量制限は5%増加して出力を向上させ、2028年には燃料タンクが大型化され、燃料流量がさらに13%増加します。",
+                    "source_fact_ids": [
+                      "e007:f06"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "Tombazisディレクターは、燃料流量の増加によりエンジン出力が約20kW上昇すると予測し、さらなる技術開発により追加で10〜15kWを確保できる可能性があると述べています。",
+                    "source_fact_ids": [
+                      "e007:f07"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "'2026 Export Control Modernization Act'は2日に発効し、芸術の流れを制限する道を開きました。Affirm HoldingsはWall Streetで下落、評価額に焦点が当てられる中、2027年1月1日に65.32ドルで終値をつけ、1.15%低下しました。Microsoftはセクターの警戒と資本支出の懸念により株価が下落、2027年1月1日に457.31ドルで終値をつけ、1.05%低下しました。Palantir Technologiesは高評価に注目が集まり、株価は1.12%低下して210.54ドルで終値をつけました。Arsenalは2-1でFulhamに勝利し、プレミアリーグのリードを拡大しました。次の記事：2027年の株価動向は金利とAI投資のリターンに依存します。",
+                    "source_fact_ids": [
+                      "e007:f18"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g005",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g001",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"F1の新規定適用に伴い、RB18は開幕戦までに大幅に進化するとRed Bullが示唆\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"『F1の規定変更はおそらく30〜40年で最大のものだ。\"], \"unsupported_point_indexes\": [2], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f04\"]}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"アストン・マーティン、チーム代表オトマー・ザフナウアーが即時退任\", \"reasons\": [\"f1_subject_or_importance\", \"unsupported_title\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g006",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e008:f01, e008:f04, e008:f09"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-02-5deba57d2184cea7",
+      "response": {
+        "events": [
+          {
+            "event_id": "g008",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ホンダ、F1復帰の約半年前にPUメーカー登録へ技術動向把握が目的",
+                "summary_points": [
+                  {
+                    "text": "ホンダはF1再参戦が正式決定する約半年前の2022年11月末に、PUメーカーとしてFIAに登録を行った。",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "登録の目的は、世界最高峰のレースの技術動向を把握することだった。",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "新規ルールの技術的な魅力やアメリカでのF1人気が後押しし、正式なF1復帰につながった。",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g007",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "フェラーリF1、2026年シーズン終了後のチーム代表人事は2027年まで持ち越される可能性",
+                "summary_points": [
+                  {
+                    "text": "シーズン終了後、フレデリック・バスールが電撃辞任を発表。フェラーリのCEO（最高経営責任者）であるベネデット・ビーニャが暫定的にその役割を引き継いでいる。フェラーリは2027年以降のチームを率いる新たな代表の任命を目指しており、レッドブルF1の元チーム代表であるクリスチャン・ホーナーや、MotoGPのアプリリア・レーシングでCEOを務めるマッシモ・リボラなどが後任候補として取り沙汰されている。大きなプレッシャーを伴うこの役職に誰が就くにしても、ハミルトンとルクレールの関係だけでなく、2026年終盤にフェラーリが陥った失速にも対処しなければならない。",
+                    "source_fact_ids": [
+                      "e002:f46",
+                      "e002:f47",
+                      "e002:f48",
+                      "e002:f49"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ルイス・ハミルトンが移籍後初勝利を挙げ、シャルル・ルクレールも1勝を記録したが、シーズン後半の開発競争で後れを取り、18年ぶりのタイトル獲得には届かなかった。",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "7度のF1ワールドチャンピオンであるハミルトンを13回上回った一方で、ルクレールにとって2026年は2020年以来初めてポールポジションを獲得できなかったシーズンとなった。",
+                    "source_fact_ids": [
+                      "e002:f15"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "F1公式サイトはバルセロナでハミルトンが表彰台の頂点に返り咲いた場面を選出した。",
+                    "source_fact_ids": [
+                      "e002:f23"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ただし、フェラーリが明確なナンバー1ドライバーとナンバー2ドライバーを設けていた時代に戻る可能性は低いとみられる。",
+                    "source_fact_ids": [
+                      "e002:f41"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "ルクレールはモータースポーツでのキャリアのほぼすべてをフェラーリに捧げてきた一方、ハミルトンはF1で最も象徴的なチームで自身8度目のタイトルを獲得するという夢を追い続けている。",
+                    "source_fact_ids": [
+                      "e002:f43"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "material_update"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-03-7c20d180ee20cc47",
+      "response": {
+        "events": [
+          {
+            "event_id": "g011",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "LEGOが2027年3月に274ピースのAudi F1風洞セットを発売予定",
+                "summary_points": [
+                  {
+                    "text": "LEGOは2027年3月に274ピースのLEGO City風洞セット「F1 Wind Tunnel with Audi F1 Race Car」を発売する計画である",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "LEGOは2027年にさらにF1関連製品を発売すると公式に表明している",
+                    "source_fact_ids": [
+                      "e001:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "LEGOとF1は2024年に複数年のパートナーシップを締結し、2025年から開始される",
+                    "source_fact_ids": [
+                      "e001:f10"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "LEGOグループのJulia Goldinは、LEGOでF1カーを再現する歴史を持ち、このパートナーシップがファンにスポーツの魅力をより没入感のある形で届けると述べている",
+                    "source_fact_ids": [
+                      "e001:f12"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "technical_or_product_shift",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g010",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "2027年フェラーリ499 P2の空力設計方針とレギュレーション制約",
+                "summary_points": [
+                  {
+                    "text": "フェラーリ499 P2は、マシンの特定領域への集中ではなく各所への手を加えによってパフォーマンスを向上させる方針を採用し、1秒分の改善を目指す。",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "現在のレギュレーションはパフォーマンスに上限を設けており、開発可能な範囲には一定の境界線があるため、劇的な飛躍は期待しにくい。",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e002:f03"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g009",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "フェラーリF1、ホーナー招聘の条件としてCEOの辞任を示唆",
+                "summary_points": [
+                  {
+                    "text": "クリスチャン・ホーナーがチーム代表に就任した場合、フェラーリのCEOを務めるベネデット・ヴィーニャが辞任する可能性があるとイタリア紙『Il Giornale』が報じた。",
+                    "source_fact_ids": [
+                      "e003:f01",
+                      "e003:f10",
+                      "e003:f12"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "対立の焦点は報酬ではなく、F1部門の指揮命令系統と意思決定権にあるとされる。",
+                    "source_fact_ids": [
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "ホーナーはヴィーニャやフェラーリの企業部門を介さず、エルカン会長に直接報告する体制を望んでいる。",
+                    "source_fact_ids": [
+                      "e003:f18",
+                      "e003:f20",
+                      "e003:f23"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "ホーナーはレッドブル時代に年間約800万ポンドの報酬を受け取っていたとされるが、フェラーリへの加入にあたっては減額を受け入れる必要がある。",
+                    "source_fact_ids": [
+                      "e003:f35",
+                      "e003:f36"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "フェラーリは2027年のF1世界選手権開幕までに新チーム代表を決定する方針を示している。",
+                    "source_fact_ids": [
+                      "e003:f54"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "エルカンはルイス・ハミルトンの獲得によってフェラーリF1に大きな変革をもたらそうとしたが、現時点ではタイトル獲得という結果には結びついていない。",
+                    "source_fact_ids": [
+                      "e003:f57"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "フェラーリ側は年間500万～670万ポンド程度の報酬を想定し、約20年ぶりとなるワールドチャンピオン獲得を実現した場合には、大型の成功報酬を支払う形を検討していると報じられている。",
+                    "source_fact_ids": [
+                      "e003:f36"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g014",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "マックス・ベストペン、F1からの撤退をほぼ決意していたと明かす",
+                "summary_points": [
+                  {
+                    "text": "マックス・ベストペンは、レッドブルが2026年シーズン序盤に苦戦した後、F1からの撤退をほぼ決意していたと明かした。",
+                    "source_fact_ids": [
+                      "e004:f02"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "彼は2026年シーズン開幕7戦で表彰台に上がったのは1回のみだったが、その後2回のDNFを除き、最終8戦で全レースで表彰台に立ち、チャンピオンシップは2位で終えた。",
+                    "source_fact_ids": [
+                      "e004:f05",
+                      "e004:f06"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "フェラーリのCEO Benedetto Vignaは、Frederic Vasseurの後任についての議論が続く中、ファンからの辞任を求めるメッセージでInstagramが埋め尽くされた。",
+                    "source_fact_ids": [
+                      "e004:f08"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g013",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g012",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "f1-04-7cd93b074cb59fc3",
+      "response": {
+        "events": [
+          {
+            "event_id": "g015",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"FIA会長がレース数削減と中国チーム参入を支持\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f07\", \"e001:f09\", \"e001:f19\", \"e001:f21\"]}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-01-9845380341b8ffab",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "segmented review: output exceeded the completion limit"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-02-03e3c8123b9a4c93",
+      "response": {
+        "events": [
+          {
+            "event_id": "g004",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceX、AnthropicのAIモデル利用規約違反でGrok訓練プロジェクトを停止",
+                "summary_points": [
+                  {
+                    "text": "SpaceXはAnthropicのAIモデル利用規約違反として、数百人のエンジニアがAnthropicのモデルを使って自社のチャットボット「Grok」を訓練していたプロジェクトを停止した。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02",
+                      "e001:f03",
+                      "e001:f10",
+                      "e001:f11"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXとTeslaのエンジニアは先月、Anthropicのモデルへのアクセスが「直ちに無効化される」と通告された。",
+                    "source_fact_ids": [
+                      "e001:f08",
+                      "e001:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "AnthropicはSpaceXによるモデル利用状況を監査する権利を得た。",
+                    "source_fact_ids": [
+                      "e001:f12"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXのAI部門の第3四半期売上高は76億ドル（約1.2兆円）で、前年同期比830%増加した。",
+                    "source_fact_ids": [
+                      "e001:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceX株は水曜日、3%超下落した。",
+                    "source_fact_ids": [
+                      "e001:f05"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Anthropicは第3四半期売上高の34.5%を占め、Alphabet（GOOGL）は2026年10月開始の契約に基づき、Google事業の対価としてSpaceXに月額9.2億ドル（約1,500億円）を支払っている。",
+                    "source_fact_ids": [
+                      "e001:f26"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "指標 2026年第3四半期 総売上高 146億ドル（約2.4兆円） AIソリューション・インフラ部門売上高 76億ドル（約1.2兆円、前年同期比830%増） Anthropicの売上高構成比 34.5% Anthropicの2029年までの最大契約額 1,205億ドル（約19.6兆円） 容量引き渡し後の予想月額支払額 31億ドル（約5,000億円） 注：数値はSpaceXの2026年第3四半期決算およびAnthropicのIPO申請書類による。",
+                    "source_fact_ids": [
+                      "e001:f27"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "水曜日の下落にもかかわらず、SpaceX株は過去1カ月で約12%上昇している。",
+                    "source_fact_ids": [
+                      "e001:f33"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "2026年、ファルコン9の打ち上げ回数は133回、ファルコン・ヘビーは3回、Starshipは5回で合計141回に終了",
+                "summary_points": [
+                  {
+                    "text": "2026年、SpaceXはファルコン9を133回、ファルコン・ヘビーを3回、Starshipを5回打ち上げ、合計141回のミッションを完了した。",
+                    "source_fact_ids": [
+                      "e002:f04",
+                      "e002:f07"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "2025年にスペースXが記録的な170回の打ち上げを行ったのを下回り、約17%減少している。",
+                    "source_fact_ids": [
+                      "e002:f05"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-03-a71db4c8befea3fb",
+      "response": {
+        "events": [
+          {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceXのColossus 2が世界最大級のAI計算インフラを獲得、マスク氏が120万枚超のBlackwell GPU稼働を表明",
+                "summary_points": [
+                  {
+                    "text": "SpaceXのColossus 2は約147.5万枚のH100 GPU相当の演算性能を有し、2位のOpenAI「スターゲート」の約45%上回って世界首位を獲得した",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "マスク氏はSNSでエヌビディアのブラックウェルチップ120万枚以上が稼働中であり、そのうち約100万枚がGB300であると表明した",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e001:f25"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Colossus 2の推定IT電力は約1246メガワット、資本支出は約472億ドルである",
+                    "source_fact_ids": [
+                      "e001:f08",
+                      "e001:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXはColossus 2をAnthropic、Cursor、Reflectionなどの顧客にも計算能力を提供しており、自社開発モデルから計算能力のリースやクラウドサービスへと転換している",
+                    "source_fact_ids": [
+                      "e001:f18",
+                      "e001:f19",
+                      "e001:f20"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXの第3四半期「スーパーアプリ」セグメントの売上高は約75.6億ドルで、同社の総売上高の半分以上を占め、前年同期は8.13億ドルだった",
+                    "source_fact_ids": [
+                      "e001:f16"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは第4四半期の設備投資額を350億～400億ドルと見込んでいる",
+                    "source_fact_ids": [
+                      "e001:f17"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "2位の「スターゲート」アビリーン拠点は、H100相当の演算能力が約101.9万枚、IT電力が824メガワット、資本支出が312億ドルです。",
+                    "source_fact_ids": [
+                      "e001:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g006",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"SpaceX、AIコーディングツールCursorを開発するAnysphereを600億ドルで買収\", \"reasons\": [\"aggregate_example_as_new_event\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-04-917157407923fba0",
+      "response": {
+        "events": [
+          {
+            "event_id": "g007",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "SpaceX、2026年は136機のファルコン9/ファルコン・ヒューイ打ち上げ、5回のスターシップ飛行で終了",
+                "summary_points": [
+                  {
+                    "text": "2026年、SpaceXは136機のファルコン9/ファルコン・ヒューイミッションと5回のスターシップ飛行を行った",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "ファルコン9/ファルコン・ヒューイの打ち上げ数は前年の165機から減少した",
+                    "source_fact_ids": [
+                      "e001:f03"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXは2026年10月30日から12月26日まで、ファルコン9によるStarlink衛星打ち上げを0回行い、2022年以来最長の空白期間となった",
+                    "source_fact_ids": [
+                      "e001:f14"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "SpaceXはまた、2028年以降はすべての商業打ち上げを停止し、その後は一部の連邦契約ミッションのみFalcon 9を飛ばすと米政府に報告したとされる。",
+                    "source_fact_ids": [
+                      "e001:f29"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "Starship Flight 16は、多惑星居住を実現するために必要な根本的なブレークスルーとなる、軌道ロケットが完全に回収された初めての事例だった。V3コンステレーションに加え、Starshipの完全再利用可能なアーキテクチャとペイロード能力は、SpaceXの軌道データセンター・コンステレーションであるStarmindの構築にも重要になる。",
+                    "source_fact_ids": [
+                      "e001:f25"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "operational_status_change",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g008",
+            "decision": "duplicate_previous_event",
+            "items": []
+          },
+          {
+            "event_id": "g009",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g010",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "spacex-05-f187f3ae8eb916ad",
+      "response": {
+        "events": [
+          {
+            "event_id": "g012",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g011",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "segmented review: output exceeded the completion limit"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "japan_economy-01-d472b38e3c3baab8",
+      "response": {
+        "events": [
+          {
+            "event_id": "g003",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米国、中国向け先端半導体の輸出規制強化法案が成立",
+                "summary_points": [
+                  {
+                    "text": "米国で、中国などへの先端半導体の輸出規制を強化する法案が2日までに成立した。",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "中国側は対抗措置を示唆しており、このところ激しい対立を避けてきた米中の経済関係が悪化する恐れがある。",
+                    "source_fact_ids": [
+                      "e001:f02"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "食料品消費税が4月1日から1％に引き下げられる",
+                "summary_points": [
+                  {
+                    "text": "食料品の消費税が2027年4月から1％に引き下げられる。",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e002:f06"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "高市総理は国会審議で、平均すれば国民一人当たり3万6000円の負担軽減になると強調した。",
+                    "source_fact_ids": [
+                      "e002:f07"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "年明け値上げ4086品目の衝撃…高市総理は「本気で戻す」 2年後の7％大増税に家計は耐えられるか TBSテレビ 2027年1月2日(土) 06:00 経済 経済部 蓮井 啓介 「年間110万円」国民一人当たりが負担している税金の総額だ。",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "歴史上初めての消費税減税も…富裕層ほど恩恵が大きく 少子高齢化を見据えて、安定した税収を確保することなどを目的に、1989年に導入された消費税はこれまで3％、5％、8％、そして10％へと段階的に引き上げられてきた。",
+                    "source_fact_ids": [
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "総務省の家計調査のデータを元に試算すると、年収200万円以下の世帯では年間約4万円の負担軽減にとどまる一方、年収1500万円を超える世帯では約7万7000円の負担軽減となることが分かっている。",
+                    "source_fact_ids": [
+                      "e002:f11"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g002",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "韓国、半導体好調で輸出額が過去最高の1兆1931億ドルに更新、日本を抜いて世界4位へ",
+                "summary_points": [
+                  {
+                    "text": "韓国の2026年の輸出額は前年比68.2％増の1兆1931億ドルで過去最高を達成し、ドイツ、米国、中国に次ぐ世界4位となった。",
+                    "source_fact_ids": [
+                      "e007:f04",
+                      "e007:f02"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "輸出をけん引したのは、前年比208％増の5342億ドルを記録した半導体で、全体の44.8％を占めた。",
+                    "source_fact_ids": [
+                      "e007:f08",
+                      "e007:f07"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "貿易収支は4048億ドルの黒字で、前年（774億ドル）の5.2倍となった。",
+                    "source_fact_ids": [
+                      "e007:f12"
+                    ],
+                    "evidence_ids": [
+                      "e007"
+                    ]
+                  },
+                  {
+                    "text": "同省は、２６年１～９月の輸出額で韓国は中国、米国、ドイツ、オランダに次ぐ５位だったが、１０～１２月の実績や他国の増加率などを勘案し、年間ではオランダを抜くと予測した。",
+                    "source_fact_ids": [
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "もっと見る 関連ニュース 2027.01.02 17:35 「テロ計画の規模拡大」＝イラン関連情報の一部公開―米 2027.01.02 17:26 「あからさまな主権侵害」＝対イラン攻撃非難―中国 2027.01.02 16:43 米イスラエル、イランに大規模攻撃＝指導者標的、大型爆弾投下―こう着打開へ、混迷再び 最新ニュース 「テロ計画の規模拡大」＝イラン関連情報の一部公開―米 ３日まで強い冬型、大雪警戒＝北海道と東北、北陸―気象庁 「あからさまな主権侵害」＝対イラン攻撃非難―中国 明大、連覇に王手＝帝京大は２大会ぶり決勝―全国大学ラグビー 神村学園など８強＝高校サッカー 写真特集 ラリードライバー 篠塚建次郎 巨人・江川卓投手 元祖“怪物” つば九郎 ヤクルトの球団マスコット 【野球】「サイ・ヤング賞右腕」トレバー・バウアー 【野球】イチローさん 【スノーボード男子】成田緑夢 【カーリング】藤沢五月 【高校通算140本塁打の強打者】佐々木麟太郎 もっと見る。",
+                    "source_fact_ids": [
+                      "e006:f07"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "家計の金融資産残高が過去最高の2,522兆円に更新、リスク性資産の割合が拡大",
+                "summary_points": [
+                  {
+                    "text": "日本銀行が2026年12月17日に発表した資金循環統計（速報）によると、家計の金融資産残高は2026年9月末時点で2,522兆円となり、6四半期連続で過去最高を更新しました。",
+                    "source_fact_ids": [
+                      "e004:f11",
+                      "e004:f04"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "家計の金融資産全体の前年比伸び率は8.8％で、現金・預金は前年比0.0％の1,122兆円、国債などの債務証券は+19.8％、投資信託は+26.5％、株式等は+37.4％となっています。",
+                    "source_fact_ids": [
+                      "e004:f12",
+                      "e004:f16",
+                      "e004:f17",
+                      "e004:f19"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "家計の金融資産に占めるリスク性資産の割合は1年前の2025年9月末に比べ、現預金が48.4％から44.5％に減少し、債券証券が1.4％から1.6％、投資信託が6.6％から7.7％、株式等が15.5％から19.5％に増加しています。",
+                    "source_fact_ids": [
+                      "e004:f22",
+                      "e004:f23"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "reader_duplicate_conflict: 同一事象か、読者に未掲載の新事実がないかを原典で確認する"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-01-c37e568bb9a726a0",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f01, e001:f02, e001:f04, e001:f07, e001:f09"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-02-a46cc2e5d678f3ad",
+      "response": {
+        "events": [
+          {
+            "event_id": "g002",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "segmented review: output exceeded the completion limit"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-03-98ab75435475448d",
+      "response": {
+        "events": [
+          {
+            "event_id": "g008",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米国の輸出管理法改正で中国半導体メーカーの設備更新コストが60%上昇、SMICのASML装置置換コストは約1億2300万ドルと試算",
+                "summary_points": [
+                  {
+                    "text": "米国の輸出管理法改正（Export Controls Modernization Act of 2026）が2027年1月1日に発効し、MATCH Actの規定により既存機械の再輸送やサービスが制限される。",
+                    "source_fact_ids": [
+                      "e002:f04"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "SMICの北京子会社のASML浸漬露光装置の置換コストは、2021年の帳簿原価5億1600万人民元から、2025年8月時点で8億2100万人民元（約1億2300万ドル）と試算され、約60%高くなっている。",
+                    "source_fact_ids": [
+                      "e002:f06"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "江蘇省神州半導体技術は、米日系サプライヤーの技術サポートチームの段階的撤退により脆弱性が生じていることを、2025年11月のIPO概要で警告している。",
+                    "source_fact_ids": [
+                      "e002:f14"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "同社はAMECとの提携を技術サポートから自社製RF電源の供給へと拡大し、2023年から2025年の技術サポート収益は約22%増の2億7600万人民元となった。",
+                    "source_fact_ids": [
+                      "e002:f17"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "market_or_financial_impact",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g007",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米国、2027年1月1日から中国向けAIチップ輸出規制を強化",
+                "summary_points": [
+                  {
+                    "text": "米国は2027年1月1日、トランプ大統領の署名なしで発効する輸出管理近代化法（Export Controls Modernization Act of 2026）に基づき、中国向けのNVIDIA Blackwellなどの高度AIチップの輸出ライセンス発行を禁止する。",
+                    "source_fact_ids": [
+                      "e003:f01",
+                      "e003:f03",
+                      "e003:f08",
+                      "e003:f10"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "同法は、中国に加え、ロシア、イラン、北朝鮮、キューバなど米国がリスクとみなす国・地域も対象とし、違反に対する罰金を約37万4000ドルから120万ドルに引き上げる。",
+                    "source_fact_ids": [
+                      "e003:f11",
+                      "e003:f15"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "米国はトランプ氏が署名しなかった法律に基づき、中国への最も高度なAIチップの販売を禁止。より低性能なH200などのチップは販売可能。より低性能なプロセッサ、例えばH200は認可を得て販売可能であり、15日以内に議会に通達が必要。また、密輸や仲介業者の利用を抑制する。",
+                    "source_fact_ids": [
+                      "e003:f04",
+                      "e003:f12"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "輸出されたサーバーには1年以内に転用防止メカニズムを組み込み、中国顧客による高度計算機器の遠隔アクセスを政府が規制する。",
+                    "source_fact_ids": [
+                      "e003:f13",
+                      "e003:f14"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "中国はレアアース輸出規制などの報復措置を検討している。",
+                    "source_fact_ids": [
+                      "e003:f06",
+                      "e003:f22"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  },
+                  {
+                    "text": "法律はドナルド・トランプ大統領の署名なしで2027年1月1日に発効する。",
+                    "source_fact_ids": [
+                      "e003:f02"
+                    ],
+                    "evidence_ids": [
+                      "e003"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g004",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "中国、米国のAI半導体輸出規制に対し段階的報復を検討",
+                "summary_points": [
+                  {
+                    "text": "中国は米国のAI監視法、チップセキュリティ法、マッチ法による高性能AIチップ輸出規制に対し、初期の警告的措置を経て重要鉱物や貿易分野で段階的に報復する方針を示している。",
+                    "source_fact_ids": [
+                      "e004:f01",
+                      "e004:f07",
+                      "e004:f08",
+                      "e004:f15",
+                      "e004:f16",
+                      "e004:f17"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "中国はレアアースやイットリウムなどの重要素材の輸出管理を強化し、中重レアアース関連品目に対して2025年4月に輸出規制を導入して許可制とした。",
+                    "source_fact_ids": [
+                      "e004:f09",
+                      "e004:f10",
+                      "e004:f12",
+                      "e004:f13"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "米国のマッチ法は主要規制施行前に150日の協議期間を設けており、一部の措置は2027年後半に先送りされる可能性がある。",
+                    "source_fact_ids": [
+                      "e004:f18"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  },
+                  {
+                    "text": "トランプ米大統領は輸出規制法に拒否権を行使しない方針であり、中国は米政府の執行強度を見極めるための猶予期間を利用する可能性がある。",
+                    "source_fact_ids": [
+                      "e004:f05",
+                      "e004:f06"
+                    ],
+                    "evidence_ids": [
+                      "e004"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "トランプ米大統領、先端半導体輸出規制法案は「中国との関係を損なう」―海外メディア",
+                "summary_points": [
+                  {
+                    "text": "トランプ米大統領は先端半導体輸出規制法案について、中国との関係を損なうとし、敵対的で侮辱的であるとして批判した。",
+                    "source_fact_ids": [
+                      "e006:f01",
+                      "e006:f08"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "トランプ氏は自身のSNS「トゥルース・ソーシャル」への投稿で、法案は不要な措置だと指摘し、中国の米国技術への依存を低下させると主張した。",
+                    "source_fact_ids": [
+                      "e006:f06",
+                      "e006:f07"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "トランプ氏は法案可決を受け、中国は半導体の国産化を大幅に加速させるだろうと警鐘を鳴らした。",
+                    "source_fact_ids": [
+                      "e006:f11"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "中国は反発し、成立すれば対抗措置を講じると警告し、レアアース（希土類）の輸出規制強化を検討しているとされる。",
+                    "source_fact_ids": [
+                      "e006:f05"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "日本やオランダは主要半導体製造装置メーカーを抱えるため懸念を表明し、イェッテンオランダ首相は「管轄権を超えた」と反発した。",
+                    "source_fact_ids": [
+                      "e006:f03",
+                      "e006:f13"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "赤沢亮正経済産業相は各国が自らの主権の下に連携して輸出管理を行うという前提を毀損する恐れがあるとした。",
+                    "source_fact_ids": [
+                      "e006:f14"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  },
+                  {
+                    "text": "半導体産業については「主要半導体メーカー各社が米国内に工場を建設しており、さらなる建設計画の発表も準備している」として、自身の政策が成果を生んでいると強調。",
+                    "source_fact_ids": [
+                      "e006:f10"
+                    ],
+                    "evidence_ids": [
+                      "e006"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g003",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"米国、中国製車の輸入・販売を15年間禁止する法律を成立\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"米国大統領ドナルド・トランプは2026年2月20日、ワシントンのホワイトハウスで記者会見を行い、中国製車の輸入・販売を15年間禁止する法律に署名した。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\", \"e001:f02\"]}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g006",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g006\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g006\", \"title\": \"米国、対中半導体輸出規制強化法案を成立\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "asia-04-07712ca518e67c05",
+      "response": {
+        "events": [
+          {
+            "event_id": "g009",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "NVIDIA CEOが証言でチップ密輸を認め、Super Microの中国向け不正輸出スキャンダルが明らかになる",
+                "summary_points": [
+                  {
+                    "text": "NVIDIA CEO Jensen Huangが証言で、NVIDIA製チップ搭載コンピュータが米国から密輸されていると認めた",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "株主訴訟は、制限されたAIサーバーを中国へ搬送するための25億ドルの疑わしいスキームがどのように運営されていたかを詳細に明らかにしている。制限されたNvidia搭載サーバーは、現金支払い、賄賂、偽造書類を通じて中国の購入者に届いた。元販売ディレクターFE-4は、取引ごとに仲介人がSuper Microの従業員に5万ドルから10万ドルを渡してGPU割り当てを確保し、違法な輸送を手配したと述べた。同元従業員は、同社の輸出コンプライアンス枠組みは実質的に芝居であり、「公開された輸出コンプライアンスポリシーはすべて見せかけであった」と述べた。同訴訟は、アジア太平洋地域のデータセンター検査を担当するNvidiaの従業員が賄賂を受け取り、検査が合格するように仕組んでいたと主張している。Super Microの共同創業者Yih-Shyan「Wally」Liawは、偽造書類とダミーサーバーを使用してコンプライアンススタッフと米国の輸出管理官を欺いたとして、3月に公表された連邦起訴状で告発された後、取締役会を退任した。2人目の元従業員FE-1は、CEO Charles LiangがLiawの疑わしい活動を完全に知っていたと証言し、Liangは中国販売における共同創業者の役割について「100％」知っていたと主張した。訴訟は、Liang、Liaw、元CFO David Weigandを個人の被告として、会社自身と共に名指しし、関連期間にSuper Micro証券を購入した投資家のために損害賠償を求めている。",
+                    "source_fact_ids": [
+                      "e002:f02",
+                      "e002:f04",
+                      "e002:f05",
+                      "e002:f06",
+                      "e002:f07",
+                      "e002:f08",
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Super Microの共同創業者Wally Liawが、偽造書類やダミーサーバーを使って輸出管理官を欺いたとして連邦 indicted された",
+                    "source_fact_ids": [
+                      "e002:f07",
+                      "e002:f08",
+                      "e002:f09"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "Super Microの株価は前日比0.23%下落し、NVIDIAは前日比2.46%下落した",
+                    "source_fact_ids": [
+                      "e002:f11"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "元従業員FE-1は、調査員に対し、CEOのCharles LiangがLiawの alleged activities（主張される活動）を「100%」知っていたと主張し、Liangは創業者の中国販売における役割を知っていたと述べた。",
+                    "source_fact_ids": [
+                      "e002:f08"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "市場では、Super Microの株は1.03%下落した後、翌日の取引で0.23%下落し$26.01となった。一方、Nvidiaは2.46%下落した後、翌日の取引で少し上昇し$136.68となった。",
+                    "source_fact_ids": [
+                      "e002:f11"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g010",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g012",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"米国、AIチップ輸出規制法を成立\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f01\"]}], \"unpublishable_items\": []}"
+          },
+          {
+            "event_id": "g013",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "segmented review: incomplete or ungrounded segmented summary"
+          },
+          {
+            "event_id": "g011",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"米国の輸出規制がASMLの中国向けDUV設備出荷に新たな制約を課す\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 3, \"text\": \"重要な情報は元のソースで確認してください。\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "north_america-01-c73130acd7a2977a",
+      "response": {
+        "events": [
+          {
+            "event_id": "g001",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "segmented review: output exceeded the completion limit"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "north_america-02-f24b9b3dce206d0b",
+      "response": {
+        "events": [
+          {
+            "event_id": "g005",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米国、精製銅の輸入に15％の関税を課す大統領令を発出",
+                "summary_points": [
+                  {
+                    "text": "ドナルド・トランプ米大統領が2026年12月31日、精製銅の輸入に15％の関税を課す大統領令に署名した。",
+                    "source_fact_ids": [
+                      "e002:f01"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  },
+                  {
+                    "text": "この措置は供給への懸念を高め、トレーダーによる銅の保有量増加を促した。",
+                    "source_fact_ids": [
+                      "e002:f02"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
+            "event_id": "g003",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g004",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
+          },
+          {
+            "event_id": "g002",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "segmented review: output exceeded the completion limit"
+          }
+        ]
+      }
+    }
+  ]
+}
