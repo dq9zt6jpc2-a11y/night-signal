@@ -4,21 +4,21 @@
   "evidence_sha256": "64f0f58a7801d86a16f11f37ecc303b940754e4c128ff392f582320c3b8b26ea",
   "requests": 25,
   "candidate_events": 72,
-  "published_cards": 32,
-  "reader_update_cards": 32,
+  "published_cards": 36,
+  "reader_update_cards": 36,
   "reader_duplicate_groups": [],
-  "pending_events": 38,
+  "pending_events": 33,
   "artifact_binding": {
     "schema": "night-signal-edition-binding-v1",
     "issue_date": "2027-01-02",
     "sha256": {
       "evidence.json": "64f0f58a7801d86a16f11f37ecc303b940754e4c128ff392f582320c3b8b26ea",
       "editor_packet.json": "63784d1c1d78960cbfdb447148501f56c2c234caf5972c1b56f1bc169c1f9a55",
-      "editor_review.json": "83e6612aa7adb4b51174a675330a44560270a3174e5284a0d0705aa39abf03cb",
-      "issue.json": "76640463960e8bfd0c61ccc05c0174c94241d9e2318b38ef8f7ef8f6422e1516"
+      "editor_review.json": "488c2fa1f968ef3ebe1dfc59103330aeade103dbea1efd46f2bc84246754acc1",
+      "issue.json": "9aa10d63f8cc4f58831ee687f20304ca09c41c9a085243282f9c229b3388527d"
     }
   },
-  "excluded_events": 2,
+  "excluded_events": 3,
   "model_requests_from_repository": 0,
   "additional_paid_api_requests": 0,
   "category_audit": [
@@ -100,10 +100,11 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 4,
       "decisions": {
-        "publish": 6,
-        "pending_validation": 10
+        "publish": 7,
+        "wrong_entity_or_category": 1,
+        "pending_validation": 8
       },
-      "final_cards": 6,
+      "final_cards": 7,
       "source_checks": 18,
       "unavailable_sources": 3,
       "resolved_searches": 48,
@@ -134,7 +135,7 @@
       "depth_recovery_targeted_queries": 12,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 10,
+      "pending_validation": 8,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -399,10 +400,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 3,
       "decisions": {
-        "publish": 8,
-        "pending_validation": 7
+        "publish": 10,
+        "pending_validation": 5
       },
-      "final_cards": 8,
+      "final_cards": 10,
       "source_checks": 12,
       "unavailable_sources": 6,
       "resolved_searches": 30,
@@ -431,7 +432,7 @@
       "depth_recovery_targeted_queries": 6,
       "depth_recovery_specialist_resolved_candidates": 1,
       "depth_recovery_fallback_queries": 6,
-      "pending_validation": 7,
+      "pending_validation": 5,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -805,10 +806,10 @@
       "no_material_body_events_without_previous_updates": 0,
       "headline_only_events": 1,
       "decisions": {
-        "pending_validation": 8,
-        "publish": 5
+        "publish": 6,
+        "pending_validation": 7
       },
-      "final_cards": 5,
+      "final_cards": 6,
       "source_checks": 24,
       "unavailable_sources": 9,
       "resolved_searches": 16,
@@ -908,7 +909,7 @@
       "depth_recovery_targeted_queries": 10,
       "depth_recovery_specialist_resolved_candidates": 0,
       "depth_recovery_fallback_queries": 10,
-      "pending_validation": 8,
+      "pending_validation": 7,
       "low_count_status": "pending_validation",
       "recall_risk": false,
       "unreported_official_result_urls": [],
@@ -919,11 +920,11 @@
           "titles": [
             "先端半導体の輸出規制を強化する法案、米議会で可決…日本企業への影響は必至"
           ],
-          "decision": "pending_validation",
+          "decision": "publish",
           "body_source_count": 1,
           "primary_body_available": false,
           "primary_body_cited": false,
-          "published": false,
+          "published": true,
           "analysis_published": false,
           "had_previous_updates": true
         },
@@ -1251,8 +1252,8 @@
       ],
       "editorial_or_validation": [
         [
-          "openai-02-63abedf570e22f73",
-          "g002"
+          "openai-06-ba5381711d01395e",
+          "g010"
         ],
         [
           "openai-07-ac623fbd90187cf8",
@@ -1263,20 +1264,12 @@
           "g011"
         ],
         [
-          "openai-07-ac623fbd90187cf8",
-          "g013"
-        ],
-        [
           "openai-08-e3037aa65b07e4a8",
           "g016"
         ],
         [
           "honda-01-594199252e37a59e",
           "g005"
-        ],
-        [
-          "f1-01-bb0c0ef7417eafcf",
-          "g001"
         ],
         [
           "f1-01-bb0c0ef7417eafcf",
@@ -1312,11 +1305,11 @@
         ],
         [
           "asia-04-07712ca518e67c05",
-          "g012"
+          "g013"
         ],
         [
           "asia-04-07712ca518e67c05",
-          "g013"
+          "g012"
         ],
         [
           "asia-04-07712ca518e67c05",
@@ -1331,24 +1324,10 @@
           "g002"
         ]
       ],
-      "undetermined": [
-        [
-          "openai-06-ba5381711d01395e",
-          "g010"
-        ]
-      ],
       "reader_duplicate": [
-        [
-          "f1-01-bb0c0ef7417eafcf",
-          "g006"
-        ],
         [
           "japan_economy-01-d472b38e3c3baab8",
           "g004"
-        ],
-        [
-          "asia-01-c37e568bb9a726a0",
-          "g001"
         ]
       ]
     },
@@ -1606,6 +1585,20 @@
         ]
       },
       {
+        "lead": "auto-5f7932a47150-2027-01-02.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-5f7932a47150-2027-01-02.html",
+            "events": [
+              "openai-07-ac623fbd90187cf8:g013"
+            ],
+            "source_date": "2027-01-02",
+            "basis_sha256": "5c2a53e286c46852f252ff86ce981a602d89ea755b57816ad7b508ae4663cb29"
+          }
+        ]
+      },
+      {
         "lead": "auto-5409f3f668b8-2027-01-02.html",
         "identity": null,
         "members": [
@@ -1676,6 +1669,20 @@
         ]
       },
       {
+        "lead": "auto-0ecb9b294f1b-2027-01-02.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-0ecb9b294f1b-2027-01-02.html",
+            "events": [
+              "f1-01-bb0c0ef7417eafcf:g001"
+            ],
+            "source_date": "2027-01-02",
+            "basis_sha256": "f6748e139b888c7030678decbac1a360c310f786397b735dec7a18889fdfc58f"
+          }
+        ]
+      },
+      {
         "lead": "auto-0aeb9149cd38-2027-01-02.html",
         "identity": null,
         "members": [
@@ -1700,6 +1707,20 @@
             ],
             "source_date": "2027-01-02",
             "basis_sha256": "8b36aa27a7337f52468f9525e515532d3ceb79808a4b666248d7f78aa5c4a87a"
+          }
+        ]
+      },
+      {
+        "lead": "auto-5903c1b97bfd-2027-01-02.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-5903c1b97bfd-2027-01-02.html",
+            "events": [
+              "f1-01-bb0c0ef7417eafcf:g006"
+            ],
+            "source_date": "2026-12-31",
+            "basis_sha256": "a7f5bc617e765aa91ec71fecfafc64dbafc66d183cf758df286633d9b8d2fb79"
           }
         ]
       },
@@ -1896,6 +1917,20 @@
             ],
             "source_date": "2027-01-02",
             "basis_sha256": "771929d75ef49599349b912699da22c981c1ea395b633bdad4501399a71c6c3d"
+          }
+        ]
+      },
+      {
+        "lead": "auto-6d30ca52f9f4-2027-01-02.html",
+        "identity": null,
+        "members": [
+          {
+            "slug": "auto-6d30ca52f9f4-2027-01-02.html",
+            "events": [
+              "asia-01-c37e568bb9a726a0:g001"
+            ],
+            "source_date": "2026-12-31",
+            "basis_sha256": "105d799d060f5dd54e94924303405050241627ecd27b7028f87d5ce562aa3f4c"
           }
         ]
       },

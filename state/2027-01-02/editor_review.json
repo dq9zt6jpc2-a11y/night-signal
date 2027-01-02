@@ -106,6 +106,11 @@
       "response": {
         "events": [
           {
+            "event_id": "g002",
+            "decision": "wrong_entity_or_category",
+            "items": []
+          },
+          {
             "event_id": "g003",
             "decision": "publish",
             "items": [
@@ -191,12 +196,6 @@
             "decision": "pending_validation",
             "items": [],
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
-          },
-          {
-            "event_id": "g002",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "segmented review: output exceeded the completion limit"
           }
         ]
       }
@@ -480,7 +479,7 @@
             "event_id": "g010",
             "decision": "pending_validation",
             "items": [],
-            "reason": "[{\"event_id\": \"g010\", \"reasons\": [\"reported_directive_claim_mismatch\", \"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"unknown_topic_value\", \"invalid_source_date\"], \"directive_point_diagnostics\": [{\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}]}]"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"OpenAI、20億ドルの資金調達ラウンドで11億ドルを調達、残り9億ドルを年末に目指す\", \"reasons\": [\"invalid_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"unknown_topic_value\", \"invalid_source_date\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 1, \"text\": \"The company was seeking to raise $20 billion at a $1.25 trillion valuation before the new money.\", \"reason\": \"no_material_fact_after_normalization\"}, {\"point\": 2, \"text\": \"By early November it had pulled in $11 billion, including cash from MGX, and it was aiming to close the remaining $9 billion by year-end.\", \"reason\": \"no_material_fact_after_normalization\"}, {\"point\": 3, \"text\": \"That leaves 45% of the round still open when the clock started running down.\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -490,22 +489,42 @@
       "response": {
         "events": [
           {
+            "event_id": "g013",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "OpenAI、コード送信バグとAnthropicのタイトル送信問題でデータ削除を開始",
+                "summary_points": [
+                  {
+                    "text": "AnthropicとOpenAIは、ユーザーが予期していた以上のユーザーデータがアプリを離れたと認め、それを削除している。OpenAIは12月31日にバグを認識し、アップロード機能を無効化した。Claudeのウェブおよびデスクトップアプリでは、この問題は2024年6月から2026年12月まで続いていた。",
+                    "source_fact_ids": [
+                      "e002:f01",
+                      "e002:f07",
+                      "e002:f11"
+                    ],
+                    "evidence_ids": [
+                      "e002"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "risk_or_safety_signal",
+                "priority_class": "priority",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g012",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: {\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"SpaceXSI、Grok 5のベータ版を開始し、コーディング性能とコスト効率でOpenAIやAnthropicと競争\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 5, \"text\": \"SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+            "reason": "segmented review: invalid planned source reference"
           },
           {
             "event_id": "g011",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"OpenAI、数学研究におけるAIの能力に関する主張を更新\", \"reasons\": [\"summary_repetition\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-          },
-          {
-            "event_id": "g013",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "segmented review: output exceeded the completion limit"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"OpenAI、数学的推論能力に関する新たな主張を提示\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -557,7 +576,7 @@
             "event_id": "g016",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"OpenAI、自社ウェーハ製造工場の建設を排除しないと表明\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"このプロジェクトの初期投資は約168億ドルで、100万平方フィート以上の製造スペースを建設する計画です。\"], \"unsupported_point_indexes\": [4], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f36\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"OpenAI、自社ウェーハ製造工場の建設を排除しないと表明\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"このプロジェクトの初期投資は約168億ドルで、100万平方フィート以上の製造スペースを建設する計画である。\"], \"unsupported_point_indexes\": [5], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f36\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -793,6 +812,51 @@
       "response": {
         "events": [
           {
+            "event_id": "g001",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "F1の新規定適用に伴い、RB18は開幕戦までに大幅に進化するとRed Bullが示唆",
+                "summary_points": [
+                  {
+                    "text": "Red Bullのチーム責任者Christian Hornerは、2022年シーズン中にRB18が「非常に、非常に速く」進化すると予期している。",
+                    "source_fact_ids": [
+                      "e001:f02",
+                      "e001:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "RB18は2022年2月9日に初公開されたが、Hornerは開幕戦であるバーレーンGP（3月20日）までに車両が大きく異なる外見になるだろうと示唆した。",
+                    "source_fact_ids": [
+                      "e001:f01",
+                      "e001:f04",
+                      "e001:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "HornerはRB18が発表車両とは大きく異なるだろうと認め、Red Bullはドライバーのタイトル防衛に向けて準備を進めている。しかし、完全に新しい規則セットは開発に焦点を当てる。F1にとっておそらく30〜40年間で最大の規則変更であるため、開発は急速かつ多岐にわたり、もちろんコストキャップの制約もあり、効率的でなければならない。",
+                    "source_fact_ids": [
+                      "e001:f07"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g003",
             "decision": "publish",
             "items": [
@@ -888,28 +952,67 @@
             ]
           },
           {
+            "event_id": "g006",
+            "decision": "publish",
+            "items": [
+              {
+                "title": "ダイソー、F1マシンにロゴ掲出へ ホンダ・レーシングと業務契約締結",
+                "summary_points": [
+                  {
+                    "text": "大創産業は16日、ホンダ・レーシングと「F1」を活用したパートナーシップに関する業務契約を結んだことを発表した。",
+                    "source_fact_ids": [
+                      "e008:f01"
+                    ],
+                    "evidence_ids": [
+                      "e008"
+                    ]
+                  },
+                  {
+                    "text": "本パートナーシップでは、2026 FIA Formula One World Championshipにおいて、メキシコGP、ブラジルGP、ラスベガスGPの3大会を対象に、Hondaのパワーユニットを搭載するF1マシン「AMR26」へのDAISOブランドロゴの掲出を予定している。",
+                    "source_fact_ids": [
+                      "e008:f04"
+                    ],
+                    "evidence_ids": [
+                      "e008"
+                    ]
+                  },
+                  {
+                    "text": "両社は各グランプリ開催に合わせて、F1マシンのビジュアルやHRCロゴなどを活用したプロモーション施策を検討・展開していく。",
+                    "source_fact_ids": [
+                      "e008:f05"
+                    ],
+                    "evidence_ids": [
+                      "e008"
+                    ]
+                  },
+                  {
+                    "text": "「DAISO」ロゴを掲げたマシンのリバリーはメキシコGPにて披露される予定。",
+                    "source_fact_ids": [
+                      "e008:f09"
+                    ],
+                    "evidence_ids": [
+                      "e008"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "standard",
+                "change_class": "new_event"
+              }
+            ]
+          },
+          {
             "event_id": "g005",
             "decision": "pending_validation",
             "items": [],
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
           },
           {
-            "event_id": "g001",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"F1の新規定適用に伴い、RB18は開幕戦までに大幅に進化するとRed Bullが示唆\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"『F1の規定変更はおそらく30〜40年で最大のものだ。\"], \"unsupported_point_indexes\": [2], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f04\"]}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g004",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"アストン・マーティン、チーム代表オトマー・ザフナウアーが即時退任\", \"reasons\": [\"f1_subject_or_importance\", \"unsupported_title\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-          },
-          {
-            "event_id": "g006",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e008:f01, e008:f04, e008:f09"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"アストンマーティン、チーム代表オットマー・ザフナウアーの退任を発表\", \"reasons\": [\"f1_subject_or_importance\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1274,7 +1377,7 @@
             "event_id": "g015",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"FIA会長がレース数削減と中国チーム参入を支持\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f07\", \"e001:f09\", \"e001:f19\", \"e001:f21\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"FIA会長がレース数削減と中国チーム参入を支持、既存チームの分配金減少を反論\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f22\"]}], \"unpublishable_items\": []}"
           }
         ]
       }
@@ -1853,9 +1956,46 @@
         "events": [
           {
             "event_id": "g001",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f01, e001:f02, e001:f04, e001:f07, e001:f09"
+            "decision": "publish",
+            "items": [
+              {
+                "title": "米議会、対中AI半導体輸出規制強化法案を可決、製造装置規制を義務化",
+                "summary_points": [
+                  {
+                    "text": "トランプ大統領が1月1日までに署名せず差し戻さない場合、法律として成立する。",
+                    "source_fact_ids": [
+                      "e001:f01"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "法案にはチップセキュリティー法（密輸対策を義務付け）、AIオーバーウォッチ法（議会への事前通知を義務付け）、MATCH法（製造装置の対中規制、同盟国に要請）が盛り込まれている。",
+                    "source_fact_ids": [
+                      "e001:f04"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  },
+                  {
+                    "text": "オランダの半導体製造装置メーカーASMLは、新法によって旧式の装置や保守サービスにも規制が課される可能性がある。",
+                    "source_fact_ids": [
+                      "e001:f07",
+                      "e001:f09"
+                    ],
+                    "evidence_ids": [
+                      "e001"
+                    ]
+                  }
+                ],
+                "information_complete": true,
+                "topic_value_class": "decision_or_policy",
+                "priority_class": "top",
+                "change_class": "new_event"
+              }
+            ]
           }
         ]
       }
@@ -1868,7 +2008,7 @@
             "event_id": "g002",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: output exceeded the completion limit"
+            "reason": "segmented review: plan omits required source facts: e006:f02, e006:f20"
           }
         ]
       }
@@ -2149,7 +2289,7 @@
             "event_id": "g003",
             "decision": "pending_validation",
             "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"米国、中国製車の輸入・販売を15年間禁止する法律を成立\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"米国大統領ドナルド・トランプは2026年2月20日、ワシントンのホワイトハウスで記者会見を行い、中国製車の輸入・販売を15年間禁止する法律に署名した。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\", \"e001:f02\"]}], \"unpublishable_items\": []}"
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"米国、中国製車の輸入・販売を15年間禁止する法律を成立\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"2026年2月20日、ワシントンのホワイトハウスで記者会見を行ったドナルド・トランプ大統領は、ホワイトハウスが木曜日に発表した通り、中国製車両の輸入と米国での販売を15年間、さらにその後も禁止する法律に署名した。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\"]}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g006",
@@ -2249,16 +2389,16 @@
             "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
           },
           {
-            "event_id": "g012",
-            "decision": "pending_validation",
-            "items": [],
-            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"米国、AIチップ輸出規制法を成立\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f01\"]}], \"unpublishable_items\": []}"
-          },
-          {
             "event_id": "g013",
             "decision": "pending_validation",
             "items": [],
             "reason": "segmented review: incomplete or ungrounded segmented summary"
+          },
+          {
+            "event_id": "g012",
+            "decision": "pending_validation",
+            "items": [],
+            "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"米国、AIチップ輸出規制法を成立\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
           },
           {
             "event_id": "g011",
@@ -2277,7 +2417,7 @@
             "event_id": "g001",
             "decision": "pending_validation",
             "items": [],
-            "reason": "segmented review: output exceeded the completion limit"
+            "reason": "segmented review: incomplete or ungrounded segmented summary"
           }
         ]
       }

@@ -486,6 +486,57 @@
       }
     },
     {
+      "watch_topic_id": "enterprise_infrastructure",
+      "title": "OpenAI、コード送信バグとAnthropicのタイトル送信問題でデータ削除を開始",
+      "summary": "AnthropicとOpenAIは、ユーザーが予期していた以上のユーザーデータがアプリを離れたと認め、それを削除している。 OpenAIは12月31日にバグを認識し、アップロード機能を無効化した。 Claudeのウェブおよびデスクトップアプリでは、この問題は2024年6月から2026年12月まで続いていた。",
+      "section_id": "openai",
+      "category": "OpenAI",
+      "source_published_date": "2027-01-02",
+      "topic_value_class": "risk_or_safety_signal",
+      "priority_class": "priority",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-5f7932a47150-2027-01-02.html",
+        "sources": [
+          {
+            "label": "en.wowtale.net",
+            "url": "https://en.wowtale.net/2027/01/02/236809/"
+          }
+        ],
+        "summary": "AnthropicとOpenAIは、ユーザーが予期していた以上のユーザーデータがアプリを離れたと認め、それを削除している。 OpenAIは12月31日にバグを認識し、アップロード機能を無効化した。 Claudeのウェブおよびデスクトップアプリでは、この問題は2024年6月から2026年12月まで続いていた。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "AnthropicとOpenAIは、ユーザーが予期していた以上のユーザーデータがアプリを離れたと認め、それを削除している。",
+            "OpenAIは12月31日にバグを認識し、アップロード機能を無効化した。",
+            "Claudeのウェブおよびデスクトップアプリでは、この問題は2024年6月から2026年12月まで続いていた。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "AnthropicとOpenAIは、ユーザーが予期していた以上のユーザーデータがアプリを離れたと認め、それを削除している。",
+              "source_urls": [
+                "https://en.wowtale.net/2027/01/02/236809/"
+              ]
+            },
+            {
+              "fact": "OpenAIは12月31日にバグを認識し、アップロード機能を無効化した。",
+              "source_urls": [
+                "https://en.wowtale.net/2027/01/02/236809/"
+              ]
+            },
+            {
+              "fact": "Claudeのウェブおよびデスクトップアプリでは、この問題は2024年6月から2026年12月まで続いていた。",
+              "source_urls": [
+                "https://en.wowtale.net/2027/01/02/236809/"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2027-01-02"
+          ]
+        }
+      }
+    },
+    {
       "watch_topic_id": "ipo_financing",
       "title": "OpenAI、コード生成プラットフォーム「Codex Cloud」でiPhone・iPadアプリのライブプレビューを開始",
       "summary": "2026年12月28日、OpenAIはコード生成プラットフォーム「Codex Cloud」でiPhoneおよびiPadアプリのライブプレビュー機能を開始した。 開発者はXcodeを設定せずに自然言語でアプリを記述し、ChatGPT上で動作するプロトタイプをテスト・修正できる。 この機能はChatGPT Plus、Pro、Businessサブスクライバーで利用可能で、ブラウザ上で動作するが、ネイティブアプリのビルド・署名・インストールにはMacが必要。",
@@ -763,6 +814,71 @@
     },
     {
       "watch_topic_id": "race_schedule_results",
+      "title": "F1の新規定適用に伴い、RB18は開幕戦までに大幅に進化するとRed Bullが示唆",
+      "summary": "Red Bullのチーム責任者Christian Hornerは、2022年シーズン中にRB18が「非常に、非常に速く」進化すると予期している。 RB18は2022年2月9日に初公開されたが、Hornerは開幕戦であるバーレーンGP（3月20日）までに車両が大きく異なる外見になるだろうと示唆した。 HornerはRB18が発表車両とは大きく異なるだろうと認め、Red Bullはドライバーのタイトル防衛に向けて準備を進めている。 しかし、完全に新しい規則セットは開発に焦点を当てる。 F1にとっておそらく30〜40年間で最大の規則変更であるため、開発は急速かつ多岐にわたり、もちろんコストキャップの制約もあり、効率的でなければならない。",
+      "section_id": "f1",
+      "category": "F1",
+      "source_published_date": "2027-01-02",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-0ecb9b294f1b-2027-01-02.html",
+        "sources": [
+          {
+            "label": "formula1.com",
+            "url": "https://www.formula1.com/fr-FR/latest/article/horner-admits-rb18-wont-look-very-much-like-launch-car-as-red-bull-prepare.6MJiaUFkHyPBoNQcrsoflm"
+          }
+        ],
+        "summary": "Red Bullのチーム責任者Christian Hornerは、2022年シーズン中にRB18が「非常に、非常に速く」進化すると予期している。 RB18は2022年2月9日に初公開されたが、Hornerは開幕戦であるバーレーンGP（3月20日）までに車両が大きく異なる外見になるだろうと示唆した。 HornerはRB18が発表車両とは大きく異なるだろうと認め、Red Bullはドライバーのタイトル防衛に向けて準備を進めている。 しかし、完全に新しい規則セットは開発に焦点を当てる。 F1にとっておそらく30〜40年間で最大の規則変更であるため、開発は急速かつ多岐にわたり、もちろんコストキャップの制約もあり、効率的でなければならない。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "Red Bullのチーム責任者Christian Hornerは、2022年シーズン中にRB18が「非常に、非常に速く」進化すると予期している。",
+            "RB18は2022年2月9日に初公開されたが、Hornerは開幕戦であるバーレーンGP（3月20日）までに車両が大きく異なる外見になるだろうと示唆した。",
+            "HornerはRB18が発表車両とは大きく異なるだろうと認め、Red Bullはドライバーのタイトル防衛に向けて準備を進めている。",
+            "しかし、完全に新しい規則セットは開発に焦点を当てる。",
+            "F1にとっておそらく30〜40年間で最大の規則変更であるため、開発は急速かつ多岐にわたり、もちろんコストキャップの制約もあり、効率的でなければならない。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "Red Bullのチーム責任者Christian Hornerは、2022年シーズン中にRB18が「非常に、非常に速く」進化すると予期している。",
+              "source_urls": [
+                "https://www.formula1.com/fr-FR/latest/article/horner-admits-rb18-wont-look-very-much-like-launch-car-as-red-bull-prepare.6MJiaUFkHyPBoNQcrsoflm"
+              ]
+            },
+            {
+              "fact": "RB18は2022年2月9日に初公開されたが、Hornerは開幕戦であるバーレーンGP（3月20日）までに車両が大きく異なる外見になるだろうと示唆した。",
+              "source_urls": [
+                "https://www.formula1.com/fr-FR/latest/article/horner-admits-rb18-wont-look-very-much-like-launch-car-as-red-bull-prepare.6MJiaUFkHyPBoNQcrsoflm"
+              ]
+            },
+            {
+              "fact": "HornerはRB18が発表車両とは大きく異なるだろうと認め、Red Bullはドライバーのタイトル防衛に向けて準備を進めている。",
+              "source_urls": [
+                "https://www.formula1.com/fr-FR/latest/article/horner-admits-rb18-wont-look-very-much-like-launch-car-as-red-bull-prepare.6MJiaUFkHyPBoNQcrsoflm"
+              ]
+            },
+            {
+              "fact": "しかし、完全に新しい規則セットは開発に焦点を当てる。",
+              "source_urls": [
+                "https://www.formula1.com/fr-FR/latest/article/horner-admits-rb18-wont-look-very-much-like-launch-car-as-red-bull-prepare.6MJiaUFkHyPBoNQcrsoflm"
+              ]
+            },
+            {
+              "fact": "F1にとっておそらく30〜40年間で最大の規則変更であるため、開発は急速かつ多岐にわたり、もちろんコストキャップの制約もあり、効率的でなければならない。",
+              "source_urls": [
+                "https://www.formula1.com/fr-FR/latest/article/horner-admits-rb18-wont-look-very-much-like-launch-car-as-red-bull-prepare.6MJiaUFkHyPBoNQcrsoflm"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2027-01-02"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "race_schedule_results",
       "title": "F1とトップスが長期パートナーシップを更新",
       "summary": "F1とトップスが公式ライセンス契約を再締結し、ファナティクス傘下のトップスがF1トレーディングカードおよびステッカーコレクションの公式ライセンスを継続する",
       "section_id": "f1",
@@ -906,6 +1022,64 @@
           "source_dates": [
             "2027-01-01",
             "2027-01-02"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "race_schedule_results",
+      "title": "ダイソー、F1マシンにロゴ掲出へ ホンダ・レーシングと業務契約締結",
+      "summary": "大創産業は16日、ホンダ・レーシングと「F1」を活用したパートナーシップに関する業務契約を結んだことを発表した。 本パートナーシップでは、2026 FIA Formula One World Championshipにおいて、メキシコGP、ブラジルGP、ラスベガスGPの3大会を対象に、Hondaのパワーユニットを搭載するF1マシン「AMR26」へのDAISOブランドロゴの掲出を予定している。 両社は各グランプリ開催に合わせて、F1マシンのビジュアルやHRCロゴなどを活用したプロモーション施策を検討・展開していく。 「DAISO」ロゴを掲げたマシンのリバリーはメキシコGPにて披露される予定。",
+      "section_id": "f1",
+      "category": "F1",
+      "source_published_date": "2026-12-31",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "standard",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-5903c1b97bfd-2027-01-02.html",
+        "sources": [
+          {
+            "label": "sanyonews.jp",
+            "url": "https://www.sanyonews.jp/article/2005653"
+          }
+        ],
+        "summary": "大創産業は16日、ホンダ・レーシングと「F1」を活用したパートナーシップに関する業務契約を結んだことを発表した。 本パートナーシップでは、2026 FIA Formula One World Championshipにおいて、メキシコGP、ブラジルGP、ラスベガスGPの3大会を対象に、Hondaのパワーユニットを搭載するF1マシン「AMR26」へのDAISOブランドロゴの掲出を予定している。 両社は各グランプリ開催に合わせて、F1マシンのビジュアルやHRCロゴなどを活用したプロモーション施策を検討・展開していく。 「DAISO」ロゴを掲げたマシンのリバリーはメキシコGPにて披露される予定。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "大創産業は16日、ホンダ・レーシングと「F1」を活用したパートナーシップに関する業務契約を結んだことを発表した。",
+            "本パートナーシップでは、2026 FIA Formula One World Championshipにおいて、メキシコGP、ブラジルGP、ラスベガスGPの3大会を対象に、Hondaのパワーユニットを搭載するF1マシン「AMR26」へのDAISOブランドロゴの掲出を予定している。",
+            "両社は各グランプリ開催に合わせて、F1マシンのビジュアルやHRCロゴなどを活用したプロモーション施策を検討・展開していく。",
+            "「DAISO」ロゴを掲げたマシンのリバリーはメキシコGPにて披露される予定。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "大創産業は16日、ホンダ・レーシングと「F1」を活用したパートナーシップに関する業務契約を結んだことを発表した。",
+              "source_urls": [
+                "https://www.sanyonews.jp/article/2005653"
+              ]
+            },
+            {
+              "fact": "本パートナーシップでは、2026 FIA Formula One World Championshipにおいて、メキシコGP、ブラジルGP、ラスベガスGPの3大会を対象に、Hondaのパワーユニットを搭載するF1マシン「AMR26」へのDAISOブランドロゴの掲出を予定している。",
+              "source_urls": [
+                "https://www.sanyonews.jp/article/2005653"
+              ]
+            },
+            {
+              "fact": "両社は各グランプリ開催に合わせて、F1マシンのビジュアルやHRCロゴなどを活用したプロモーション施策を検討・展開していく。",
+              "source_urls": [
+                "https://www.sanyonews.jp/article/2005653"
+              ]
+            },
+            {
+              "fact": "「DAISO」ロゴを掲げたマシンのリバリーはメキシコGPにて披露される予定。",
+              "source_urls": [
+                "https://www.sanyonews.jp/article/2005653"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-31"
           ]
         }
       }
@@ -1802,6 +1976,57 @@
     },
     {
       "watch_topic_id": "ai_compute_semiconductor_controls",
+      "title": "米議会、対中AI半導体輸出規制強化法案を可決、製造装置規制を義務化",
+      "summary": "トランプ大統領が1月1日までに署名せず差し戻さない場合、法律として成立する。 法案にはチップセキュリティー法（密輸対策を義務付け）、AIオーバーウォッチ法（議会への事前通知を義務付け）、MATCH法（製造装置の対中規制、同盟国に要請）が盛り込まれている。 オランダの半導体製造装置メーカーASMLは、新法によって旧式の装置や保守サービスにも規制が課される可能性がある。",
+      "section_id": "asia",
+      "category": "アジア経済",
+      "source_published_date": "2026-12-31",
+      "topic_value_class": "decision_or_policy",
+      "priority_class": "top",
+      "change_class": "new_event",
+      "detail": {
+        "slug": "auto-6d30ca52f9f4-2027-01-02.html",
+        "sources": [
+          {
+            "label": "topics.smt.docomo.ne.jp",
+            "url": "https://topics.smt.docomo.ne.jp/amp/article/npn/nation/npn-300626062"
+          }
+        ],
+        "summary": "トランプ大統領が1月1日までに署名せず差し戻さない場合、法律として成立する。 法案にはチップセキュリティー法（密輸対策を義務付け）、AIオーバーウォッチ法（議会への事前通知を義務付け）、MATCH法（製造装置の対中規制、同盟国に要請）が盛り込まれている。 オランダの半導体製造装置メーカーASMLは、新法によって旧式の装置や保守サービスにも規制が課される可能性がある。",
+        "summary_basis": {
+          "confirmed_facts": [
+            "トランプ大統領が1月1日までに署名せず差し戻さない場合、法律として成立する。",
+            "法案にはチップセキュリティー法（密輸対策を義務付け）、AIオーバーウォッチ法（議会への事前通知を義務付け）、MATCH法（製造装置の対中規制、同盟国に要請）が盛り込まれている。",
+            "オランダの半導体製造装置メーカーASMLは、新法によって旧式の装置や保守サービスにも規制が課される可能性がある。"
+          ],
+          "fact_sources": [
+            {
+              "fact": "トランプ大統領が1月1日までに署名せず差し戻さない場合、法律として成立する。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/amp/article/npn/nation/npn-300626062"
+              ]
+            },
+            {
+              "fact": "法案にはチップセキュリティー法（密輸対策を義務付け）、AIオーバーウォッチ法（議会への事前通知を義務付け）、MATCH法（製造装置の対中規制、同盟国に要請）が盛り込まれている。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/amp/article/npn/nation/npn-300626062"
+              ]
+            },
+            {
+              "fact": "オランダの半導体製造装置メーカーASMLは、新法によって旧式の装置や保守サービスにも規制が課される可能性がある。",
+              "source_urls": [
+                "https://topics.smt.docomo.ne.jp/amp/article/npn/nation/npn-300626062"
+              ]
+            }
+          ],
+          "source_dates": [
+            "2026-12-31"
+          ]
+        }
+      }
+    },
+    {
+      "watch_topic_id": "ai_compute_semiconductor_controls",
       "title": "米国の輸出管理法改正で中国半導体メーカーの設備更新コストが60%上昇、SMICのASML装置置換コストは約1億2300万ドルと試算",
       "summary": "米国の輸出管理法改正（Export Controls Modernization Act of 2026）が2027年1月1日に発効し、MATCH Actの規定により既存機械の再輸送やサービスが制限される。 SMICの北京子会社のASML浸漬露光装置の置換コストは、2021年の帳簿原価5億1600万人民元から、2025年8月時点で8億2100万人民元（約1億2300万ドル）と試算され、約60%高くなっている。 江蘇省神州半導体技術は、米日系サプライヤーの技術サポートチームの段階的撤退により脆弱性が生じていることを、2025年11月のIPO概要で警告している。 同社はAMECとの提携を技術サポートから自社製RF電源の供給へと拡大し、2023年から2025年の技術サポート収益は約22%増の2億7600万人民元となった。",
       "section_id": "asia",
@@ -2271,12 +2496,6 @@
     },
     {
       "category": "OpenAI",
-      "request_id": "openai-02-63abedf570e22f73",
-      "event_id": "g002",
-      "reason": "segmented review: output exceeded the completion limit"
-    },
-    {
-      "category": "OpenAI",
       "request_id": "openai-04-1dda972da7587956",
       "event_id": "g007",
       "reason": "source_recovery_required: no usable body in sealed Evidence; do not repeat inference"
@@ -2291,25 +2510,19 @@
       "category": "OpenAI",
       "request_id": "openai-06-ba5381711d01395e",
       "event_id": "g010",
-      "reason": "[{\"event_id\": \"g010\", \"reasons\": [\"reported_directive_claim_mismatch\", \"unsupported_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"unknown_topic_value\", \"invalid_source_date\"], \"directive_point_diagnostics\": [{\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}, {\"point_index\": 0, \"codes\": [\"missing_ordered_change\"]}]}]"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g010\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g010\", \"title\": \"OpenAI、20億ドルの資金調達ラウンドで11億ドルを調達、残り9億ドルを年末に目指す\", \"reasons\": [\"invalid_summary_point\", \"missing_evidence_id\", \"empty_summary\", \"summary_copy\", \"insufficient_facts\", \"missing_source\", \"unknown_topic_value\", \"invalid_source_date\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 1, \"text\": \"The company was seeking to raise $20 billion at a $1.25 trillion valuation before the new money.\", \"reason\": \"no_material_fact_after_normalization\"}, {\"point\": 2, \"text\": \"By early November it had pulled in $11 billion, including cash from MGX, and it was aiming to close the remaining $9 billion by year-end.\", \"reason\": \"no_material_fact_after_normalization\"}, {\"point\": 3, \"text\": \"That leaves 45% of the round still open when the clock started running down.\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-07-ac623fbd90187cf8",
       "event_id": "g012",
-      "reason": "segmented review: {\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"SpaceXSI、Grok 5のベータ版を開始し、コーディング性能とコスト効率でOpenAIやAnthropicと競争\", \"reasons\": [\"invalid_summary_point\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [{\"point\": 5, \"text\": \"SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic\", \"reason\": \"no_material_fact_after_normalization\"}], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
+      "reason": "segmented review: invalid planned source reference"
     },
     {
       "category": "OpenAI",
       "request_id": "openai-07-ac623fbd90187cf8",
       "event_id": "g011",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"OpenAI、数学研究におけるAIの能力に関する主張を更新\", \"reasons\": [\"summary_repetition\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "OpenAI",
-      "request_id": "openai-07-ac623fbd90187cf8",
-      "event_id": "g013",
-      "reason": "segmented review: output exceeded the completion limit"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g011\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g011\", \"title\": \"OpenAI、数学的推論能力に関する新たな主張を提示\", \"reasons\": [\"summary_repetition\", \"insufficient_facts\", \"unknown_topic_value\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "OpenAI",
@@ -2321,7 +2534,7 @@
       "category": "OpenAI",
       "request_id": "openai-08-e3037aa65b07e4a8",
       "event_id": "g016",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"OpenAI、自社ウェーハ製造工場の建設を排除しないと表明\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"このプロジェクトの初期投資は約168億ドルで、100万平方フィート以上の製造スペースを建設する計画です。\"], \"unsupported_point_indexes\": [4], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f36\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g016\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g016\", \"title\": \"OpenAI、自社ウェーハ製造工場の建設を排除しないと表明\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"このプロジェクトの初期投資は約168億ドルで、100万平方フィート以上の製造スペースを建設する計画である。\"], \"unsupported_point_indexes\": [5], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f36\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "Honda",
@@ -2338,20 +2551,8 @@
     {
       "category": "F1",
       "request_id": "f1-01-bb0c0ef7417eafcf",
-      "event_id": "g001",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g001\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g001\", \"title\": \"F1の新規定適用に伴い、RB18は開幕戦までに大幅に進化するとRed Bullが示唆\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"『F1の規定変更はおそらく30〜40年で最大のものだ。\"], \"unsupported_point_indexes\": [2], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f04\"]}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "F1",
-      "request_id": "f1-01-bb0c0ef7417eafcf",
       "event_id": "g004",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"アストン・マーティン、チーム代表オトマー・ザフナウアーが即時退任\", \"reasons\": [\"f1_subject_or_importance\", \"unsupported_title\", \"insufficient_facts\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
-    },
-    {
-      "category": "F1",
-      "request_id": "f1-01-bb0c0ef7417eafcf",
-      "event_id": "g006",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e008:f01, e008:f04, e008:f09"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g004\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g004\", \"title\": \"アストンマーティン、チーム代表オットマー・ザフナウアーの退任を発表\", \"reasons\": [\"f1_subject_or_importance\", \"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "F1",
@@ -2369,7 +2570,7 @@
       "category": "F1",
       "request_id": "f1-04-7cd93b074cb59fc3",
       "event_id": "g015",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"FIA会長がレース数削減と中国チーム参入を支持\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f07\", \"e001:f09\", \"e001:f19\", \"e001:f21\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g015\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g015\", \"title\": \"FIA会長がレース数削減と中国チーム参入を支持、既存チームの分配金減少を反論\", \"reasons\": [\"f1_subject_or_importance\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f22\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "SpaceX",
@@ -2421,21 +2622,15 @@
     },
     {
       "category": "アジア経済",
-      "request_id": "asia-01-c37e568bb9a726a0",
-      "event_id": "g001",
-      "reason": "every submitted fact repeats a previous issue; already considered source fact IDs: e001:f01, e001:f02, e001:f04, e001:f07, e001:f09"
-    },
-    {
-      "category": "アジア経済",
       "request_id": "asia-02-a46cc2e5d678f3ad",
       "event_id": "g002",
-      "reason": "segmented review: output exceeded the completion limit"
+      "reason": "segmented review: plan omits required source facts: e006:f02, e006:f20"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-03-98ab75435475448d",
       "event_id": "g003",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"米国、中国製車の輸入・販売を15年間禁止する法律を成立\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"米国大統領ドナルド・トランプは2026年2月20日、ワシントンのホワイトハウスで記者会見を行い、中国製車の輸入・販売を15年間禁止する法律に署名した。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\", \"e001:f02\"]}], \"unpublishable_items\": []}"
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g003\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g003\", \"title\": \"米国、中国製車の輸入・販売を15年間禁止する法律を成立\", \"reasons\": [\"unsupported_summary_point\"], \"unsupported_facts\": [\"2026年2月20日、ワシントンのホワイトハウスで記者会見を行ったドナルド・トランプ大統領は、ホワイトハウスが木曜日に発表した通り、中国製車両の輸入と米国での販売を15年間、さらにその後も禁止する法律に署名した。\"], \"unsupported_point_indexes\": [0], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e001:f01\"]}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
@@ -2452,14 +2647,14 @@
     {
       "category": "アジア経済",
       "request_id": "asia-04-07712ca518e67c05",
-      "event_id": "g012",
-      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"米国、AIチップ輸出規制法を成立\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": [\"e003:f01\"]}], \"unpublishable_items\": []}"
+      "event_id": "g013",
+      "reason": "segmented review: incomplete or ungrounded segmented summary"
     },
     {
       "category": "アジア経済",
       "request_id": "asia-04-07712ca518e67c05",
-      "event_id": "g013",
-      "reason": "segmented review: incomplete or ungrounded segmented summary"
+      "event_id": "g012",
+      "reason": "{\"event_response\": {\"missing_event_ids\": [], \"duplicate_event_ids\": [], \"unknown_event_ids\": [], \"cross_event_evidence_ids\": [], \"cross_event_source_fact_ids\": [], \"unknown_source_fact_ids\": [], \"invalid_event_decisions\": {}, \"malformed_event_results\": 0}, \"missing_event_ids\": [\"g012\"], \"conflicting_event_ids\": [], \"missing_source_fact_ids_by_event\": {}, \"rejected_items\": [{\"event_id\": \"g012\", \"title\": \"米国、AIチップ輸出規制法を成立\", \"reasons\": [\"unsupported_title\"], \"unsupported_facts\": [], \"unsupported_point_indexes\": [], \"invalid_summary_points\": [], \"invalid_source_fact_ids\": [], \"uncovered_source_fact_ids\": []}], \"unpublishable_items\": []}"
     },
     {
       "category": "アジア経済",
@@ -2471,7 +2666,7 @@
       "category": "北米経済",
       "request_id": "north_america-01-c73130acd7a2977a",
       "event_id": "g001",
-      "reason": "segmented review: output exceeded the completion limit"
+      "reason": "segmented review: incomplete or ungrounded segmented summary"
     },
     {
       "category": "北米経済",
@@ -2492,5 +2687,5 @@
       "reason": "segmented review: output exceeded the completion limit"
     }
   ],
-  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 10件、Honda 1件、F1 7件、SpaceX 7件、日本経済 1件、アジア経済 8件、北米経済 4件。"
+  "hero_copy": "眠りにつく前に、世界の輪郭を整える。次の朝に見落としたくない変化だけを、出典と日付を残して読む。 速報版。原典照合を通過した記事を掲載しています。編集確認中 OpenAI 8件、Honda 1件、F1 5件、SpaceX 7件、日本経済 1件、アジア経済 7件、北米経済 4件。"
 }
